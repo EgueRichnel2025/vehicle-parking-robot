@@ -1,0 +1,287 @@
+# Feuille de route générale — Vehicle Parking Robot
+Version : 1.0
+Date : 10 décembre 2026
+Objectif : construire une démonstration numérique 3D complète, crédible et compréhensible du système de stationnement robotisé, destinée à présenter le projet à un partenaire technique ou financier.
+
+## 1. Vision du livrable final
+
+Nous voulons montrer, dans un parking propre, vivant et réaliste, comment un véhicule peut être pris en charge par deux plateformes robotisées coordonnées, soulevé, transporté puis déposé dans une place de stationnement, sans manœuvre de stationnement conventionnelle effectuée par le conducteur.
+
+La démonstration doit réunir :
+- une scène extérieure de parking avec voitures, marquages et piétons ;
+- le modèle 3D assemblé des plateformes ;
+- un véhicule avec carrosserie et dessous suffisamment détaillés pour comprendre les interactions ;
+- les mécanismes de prise des pneus et de levage ;
+- le déplacement coordonné du véhicule ;
+- la perception, la localisation, la planification de trajectoire et l'évitement d'obstacles ;
+- plusieurs caméras, dont une vue sous le véhicule et des vues techniques ;
+- une séquence narrative et une vidéo finale de présentation.
+
+**Ce livrable est d'abord un prototype numérique.** Les simulations ne seront pas présentées comme une preuve de sécurité ou de performance physique tant que le matériel réel n'aura pas été construit et testé.
+
+## 2. Scénario général de la démonstration
+
+### Scène A — Le problème de stationnement
+1. Montrer un parking moderne, propre, éclairé et déjà occupé par plusieurs véhicules.
+2. Ajouter des piétons animés dans les zones de circulation piétonne.
+3. Montrer une seule place libre entre deux voitures stationnées.
+4. Faire arriver un véhicule et simuler une tentative conventionnelle de stationnement dans cet espace étroit.
+5. Illustrer un contact à très faible vitesse avec l'une des voitures voisines, avec arrêt immédiat et indication visuelle du contact. Cette séquence est une illustration contrôlée du problème, pas une collision spectaculaire.
+6. Revenir à l'état initial du parking pour rejouer la situation avec le système robotisé.
+
+### Scène B — Prise en charge du véhicule
+1. Le véhicule arrive dans une zone de prise en charge dégagée et s'immobilise.
+2. Le conducteur sort du véhicule et rejoint une zone piétonne sécurisée.
+3. Le système vérifie que la zone de travail est libre et que le véhicule est prêt à être pris en charge.
+4. Les deux plateformes robotisées sont affectées à la mission : une pour chaque essieu selon l'architecture de travail actuelle.
+5. Les plateformes se dirigent vers le véhicule et s'alignent avec leurs références de position.
+6. Une caméra extérieure suit leur approche ; une vue supérieure montre leur position relative au véhicule.
+
+### Scène C — Insertion et prise des roues
+1. La caméra descend virtuellement sous le véhicule et révèle le dessous du châssis.
+2. Montrer les plateformes entrant dans l'espace disponible sous le véhicule.
+3. Afficher des vues rapprochées des roues, des rouleaux, galets suiveurs, vis TR24×5 et cales inclinées.
+4. Montrer le positionnement des bras/mécanismes autour des pneus.
+5. Les rouleaux viennent au contact des pneus et la prise est vérifiée par les capteurs simulés.
+6. Les mécanismes soulèvent progressivement les roues.
+7. Montrer l'état du verrouillage et les mesures de course/position.
+8. La caméra remonte et révèle le véhicule soutenu par les deux plateformes.
+
+### Scène D — Localisation et déplacement
+1. Afficher la carte du parking, la position estimée des plateformes et celle du véhicule.
+2. Montrer les obstacles détectés par les capteurs simulés.
+3. Afficher la trajectoire planifiée et la trajectoire réellement suivie.
+4. Déplacer les deux plateformes de façon coordonnée, en maintenant le véhicule stable.
+5. Simuler les corrections de trajectoire.
+6. Si un piéton ou un obstacle entre dans une zone de sécurité, les plateformes ralentissent ou s'arrêtent ; elles ne poursuivent pas leur route aveuglément.
+7. Montrer l'arrivée à la place de destination.
+
+### Scène E — Dépose et fin de mission
+1. Les plateformes s'alignent dans la place cible.
+2. Les roues du véhicule sont abaissées progressivement jusqu'au sol.
+3. Le contact au sol et la stabilité du véhicule sont vérifiés.
+4. Les mécanismes libèrent les pneus et se replient.
+5. Les plateformes ressortent de sous le véhicule et quittent la zone.
+6. Montrer le résultat final : le véhicule est correctement stationné entre les deux voitures.
+7. Terminer par une vue générale du parking et un récapitulatif du fonctionnement.
+
+## 3. État réel du travail au 10 décembre 2026
+
+### Réalisé — sous-systèmes isolés
+- Architecture mécanique préliminaire du robot et première enveloppe dimensionnelle.
+- Modèle de commande LiftSupervisor relié à une simulation déterministe ; sept scénarios nominaux et de défaut.
+- Première simulation MuJoCo d'une roue avec charge représentative, chariot et six rouleaux porteurs.
+- Modèle MuJoCo v3 du mécanisme vis–cale TR24×5 à 8°, avec contrôle automatisé de dix assertions.
+- Audit des interférences géométriques du modèle vis–cale et correction de la géométrie v3.
+- Pré-dimensionnement analytique provisoire du moteur et de la transmission, sans sélection commerciale.
+- Étude de sensibilité des pertes et du cycle de service.
+- Protocole de caractérisation expérimentale préparé pour une future phase avec matériel.
+
+### Partiellement réalisé
+- Le mécanisme de levage d'une roue est simulé, mais il n'est pas encore intégré dans un assemblage 3D complet des deux plateformes.
+- Les défauts du contrôleur sont simulés, mais ils ne sont pas encore reliés à la navigation et à la scène du parking.
+- Des animations techniques existent, mais il n'existe pas encore de scène complète de parking avec véhicule, conducteur et piétons.
+- Les dimensions de référence du véhicule sont disponibles à titre préliminaire, mais son dessous n'est pas un modèle OEM validé.
+- La cinématique des vis est idéale dans MuJoCo ; les filetages réels, l'arbre commun, la goupille physique et les résistances structurelles ne sont pas encore modélisés complètement.
+
+### À réaliser
+Le modèle assemblé du robot et du véhicule, leur intégration, la scène de parking, la navigation, la coordination des plateformes, la séquence complète, les caméras et la vidéo de présentation restent à construire.
+
+## 4. Plan de travail détaillé
+
+### Phase 0 — Cadrage et règles du prototype numérique
+- [x] Définir l'objectif de présentation du projet.
+- [x] Recenser les simulations et documents déjà produits.
+- [ ] Fixer les dimensions d'encombrement de la plateforme complète.
+- [ ] Confirmer l'architecture exacte des deux plateformes et la façon dont chacune prend en charge les roues d'un essieu.
+- [ ] Définir les hypothèses du véhicule de référence et distinguer enveloppe approximative et géométrie réellement vérifiée.
+- [ ] Fixer les unités, les repères et les conventions de nommage 3D.
+- [ ] Choisir le pipeline de production : MuJoCo pour la dynamique et les contacts ; Blender ou un moteur 3D équivalent pour la scène, les personnages, les caméras et le rendu ; Python pour la logique, les capteurs synthétiques et les scénarios. Confirmer la compatibilité sur le PC avant de produire les assets.
+
+### Phase 1 — Environnement 3D du parking
+- [ ] Construire le sol et le plan du parking à l'échelle.
+- [ ] Créer les places, lignes, bordures, voies et zones piétonnes.
+- [ ] Ajouter éclairage, matériaux, végétation et mobilier urbain.
+- [ ] Modéliser les deux véhicules voisins et le véhicule pris en charge.
+- [ ] Ajouter des personnages animés avec trajectoires confinées aux zones piétonnes.
+- [ ] Définir la zone d'arrivée et la zone de prise en charge.
+- [ ] Définir une place de destination et la place étroite utilisée pour illustrer le problème.
+- [ ] Construire une scène réinitialisable afin de rejouer les deux versions du scénario.
+
+**Critère de fin :** une scène de parking lisible et crédible, avec véhicules, piétons et places correctement dimensionnées.
+
+### Phase 2 — Modèle 3D complet des plateformes
+- [ ] Construire le châssis complet et ses pièces d'assemblage.
+- [ ] Intégrer les roues motrices, roulettes ou organes de direction selon l'architecture de mobilité retenue.
+- [ ] Modéliser les deux modules/plateformes et leur synchronisation de mission.
+- [ ] Intégrer les mécanismes de levage déjà étudiés : vis, écrous, cales, galets, bras et rouleaux.
+- [ ] Ajouter moteurs, réducteurs, courroie ou arbre commun comme modèles représentatifs.
+- [ ] Ajouter les capteurs, boîtiers, protections et éléments visibles nécessaires à la compréhension.
+- [ ] Construire les assemblages et vérifier les degrés de liberté.
+- [ ] Créer des vues éclatées et des vues rapprochées.
+- [ ] Documenter les composants non dimensionnés et les volumes provisoires.
+
+**Critère de fin :** deux plateformes complètes, assemblées, animables et sans interférences géométriques non prévues.
+
+### Phase 3 — Véhicule 3D et dessous
+- [ ] Choisir/produire le modèle extérieur du véhicule de référence.
+- [ ] Construire un dessous simplifié mais cohérent : plancher, longerons, traverses, échappement, suspension, roues et zones de dégagement.
+- [ ] Positionner précisément les quatre roues dans le repère véhicule.
+- [ ] Définir l'enveloppe de passage disponible pour les plateformes.
+- [ ] Vérifier la garde au sol locale, et pas seulement la garde au sol minimale annoncée pour le véhicule.
+- [ ] Préparer les matériaux transparents ou une carrosserie masquable pour les vues techniques.
+- [ ] Définir les points de contact et les limites où les plateformes peuvent circuler.
+
+**Critère de fin :** véhicule visible de l'extérieur et compréhensible par dessous, avec géométrie de dégagement explicitement qualifiée comme approximative ou vérifiée.
+
+### Phase 4 — Intégration robot–véhicule et prise des pneus
+- [ ] Placer les deux plateformes dans le parking et définir leurs chemins d'approche.
+- [ ] Tester l'insertion sous le véhicule sans collision avec le sol, le plancher, l'échappement ou la suspension.
+- [ ] Définir les références de position par essieu et par roue.
+- [ ] Synchroniser les plateformes et empêcher une prise en charge si l'une est mal alignée.
+- [ ] Animer les bras et les rouleaux jusqu'au contact des pneus.
+- [ ] Détecter le contact et vérifier les états de prise simulés.
+- [ ] Synchroniser les vis et les mécanismes de levage.
+- [ ] Modéliser le transfert progressif de la charge et le décollement des pneus du sol.
+- [ ] Vérifier la stabilité du véhicule et les quatre points de prise.
+- [ ] Montrer le verrouillage et les interverrouillages.
+- [ ] Définir les réactions en cas de contact absent, prise asymétrique ou verrouillage non confirmé.
+
+**Critère de fin :** la séquence d'insertion, de prise et de levage fonctionne dans la simulation sans interférence interdite ni perte de support.
+
+### Phase 5 — Mobilité des plateformes
+- [ ] Choisir l'architecture de déplacement : différentielle, roues orientables, omnidirectionnelle ou autre, selon les contraintes géométriques.
+- [ ] Définir cinématique, vitesses, accélérations, rayon de braquage et enveloppe au sol.
+- [ ] Modéliser roues motrices, contacts avec le sol et limites d'adhérence.
+- [ ] Construire un contrôleur de vitesse et de trajectoire.
+- [ ] Synchroniser les deux plateformes pour conserver leur écartement et l'orientation du véhicule.
+- [ ] Ajouter des arrêts progressifs et des limites de vitesse.
+- [ ] Simuler des erreurs de suivi et des pertes d'adhérence.
+
+**Critère de fin :** les deux plateformes transportent ensemble le véhicule sur une trajectoire test sans divergence non maîtrisée.
+
+### Phase 6 — Perception, localisation et navigation
+- [ ] Définir les repères du parking, du véhicule, de chaque plateforme et de chaque capteur.
+- [ ] Ajouter des caméras RGB et/ou profondeur simulées.
+- [ ] Ajouter un LiDAR simulé pour la géométrie et les obstacles.
+- [ ] Ajouter des capteurs de proximité pour la zone sous le véhicule.
+- [ ] Ajouter encodeurs et IMU simulés.
+- [ ] Générer des observations synthétiques avec bruit, latence et pertes contrôlées.
+- [ ] Détecter et classifier véhicules, piétons, murs et objets.
+- [ ] Construire une carte du parking et une représentation des zones libres/occupées.
+- [ ] Estimer la position et l'orientation des plateformes.
+- [ ] Fusionner odométrie, IMU, LiDAR et repères visuels selon le pipeline retenu.
+- [ ] Détecter la place de destination et calculer une trajectoire.
+- [ ] Suivre la trajectoire avec retour capteurs.
+- [ ] Détecter les obstacles dynamiques et appliquer ralentissement/arrêt/replanification.
+- [ ] Afficher ce que chaque plateforme voit et estime.
+
+**Critère de fin :** la plateforme ne se déplace pas à partir d'une simple trajectoire préenregistrée sans retour : sa position est estimée, les obstacles sont représentés et le contrôleur réagit aux changements.
+
+### Phase 7 — Coordination, sécurité et scénarios de défaut
+- [ ] Créer une machine à états globale : attente, arrivée, autorisation, insertion, prise, levage, verrouillage, transport, dépose, retrait et fin.
+- [ ] Définir l'échange d'état entre plateformes et superviseur central.
+- [ ] Ajouter les interverrouillages : zone libre, véhicule immobilisé, prise confirmée, levage synchronisé et verrouillage confirmé.
+- [ ] Simuler perte caméra/LiDAR, incohérence de localisation et perte de communication.
+- [ ] Simuler obstacle ou piéton entrant dans la zone de sécurité.
+- [ ] Simuler défaut moteur, asymétrie de levage et perte d'un capteur de position.
+- [ ] Simuler arrêt d'urgence et reprise contrôlée.
+- [ ] Vérifier que les plateformes s'arrêtent dans un état cohérent et ne déposent pas le véhicule sans autorisation.
+
+**Critère de fin :** chaque défaut majeur a un comportement défini, visible et testé.
+
+### Phase 8 — Orchestration et validation de la simulation complète
+- [ ] Relier la scène 3D, les modèles mécaniques, la perception et les contrôleurs dans une seule chronologie.
+- [ ] Créer les deux versions de la démonstration : stationnement conventionnel difficile puis intervention robotisée.
+- [ ] Ajouter des traces horodatées des positions, états, contacts, forces et capteurs.
+- [ ] Définir des tests automatiques pour chaque phase.
+- [ ] Tester plusieurs dimensions de véhicules et tolérances géométriques si le modèle le permet.
+- [ ] Tester obstacles statiques et dynamiques.
+- [ ] Tester les scénarios de défaut.
+- [ ] Vérifier la répétabilité de la mission après réinitialisation.
+- [ ] Documenter les hypothèses, simplifications et limites.
+
+**Critère de fin :** la mission complète est rejouable du début à la fin, avec résultats, tests et limites explicitement documentés.
+
+### Phase 9 — Caméras, rendu et vidéo de présentation
+- [ ] Caméra générale du parking.
+- [ ] Caméra latérale de la manœuvre et du transport.
+- [ ] Caméra supérieure pour la coordination et les trajectoires.
+- [ ] Caméra embarquée sur chaque plateforme.
+- [ ] Caméra sous le véhicule.
+- [ ] Gros plans sur les rouleaux, pneus, cales, vis et verrouillage.
+- [ ] Vue technique/HUD : perception, carte, position, orientation, trajectoire et états.
+- [ ] Réaliser un storyboard et une liste de plans.
+- [ ] Enregistrer une séquence cinématique complète.
+- [ ] Ajouter légendes et explications à l'écran.
+- [ ] Monter la vidéo finale et exporter une version haute résolution.
+- [ ] Préparer une courte démonstration en direct et un dossier de présentation au partenaire.
+
+**Critère de fin :** une personne extérieure comprend le problème, le fonctionnement mécanique, la navigation autonome et les limites du prototype numérique sans explication préalable longue.
+
+### Phase 10 — Validation physique ultérieure
+Cette phase ne commence qu'après l'obtention du matériel et la construction d'un prototype réel.
+- [ ] Acheter/fabriquer les pièces et assembler un premier module.
+- [ ] Vérifier les dimensions, jeux et alignements.
+- [ ] Tester les actionneurs et capteurs sans charge.
+- [ ] Tester levage progressif sur banc sécurisé avec instrumentation.
+- [ ] Qualifier verrouillage, stabilité, freinage et arrêt d'urgence.
+- [ ] Faire des essais de charge contrôlés et documentés.
+- [ ] Comparer mesures et simulation, puis recalibrer les modèles.
+- [ ] Tester l'intégration des deux plateformes sur véhicule d'essai dans un environnement contrôlé.
+- [ ] Effectuer une analyse de risques et une validation indépendante avant toute utilisation opérationnelle.
+
+## 5. Architecture technique de travail proposée
+
+- **MuJoCo :** dynamique, contacts, articulations et mécanismes déjà étudiés.
+- **Blender ou moteur 3D équivalent :** parking, personnages, matériaux, caméras et rendu de présentation.
+- **Python :** logique de mission, contrôleurs, orchestration, traitement des capteurs synthétiques et tests.
+- **Échange de données :** définir un format stable pour synchroniser états physiques, trajectoires et animation visuelle.
+- **Pipeline à confirmer :** un prototype technique court doit vérifier l'import/export des modèles et la synchronisation des temps avant de produire toute la scène complète.
+
+## 6. Décisions techniques à ne pas masquer
+
+1. Architecture exacte de mobilité des plateformes : roues différentielles, orientables, omnidirectionnelles ou autre.
+2. Géométrie finale des plateformes et nombre exact de mécanismes de prise.
+3. Zones d'entrée sous le véhicule et dégagement réel du dessous.
+4. Mode de synchronisation mécanique des vis.
+5. Nature du verrouillage physique et résistance de ses éléments.
+6. Capteurs réellement installés et leur emplacement.
+7. Algorithme de localisation/navigation à retenir après essais comparatifs.
+8. Limites de charge, vitesse, pente, adhérence et stabilité.
+9. Pipeline de rendu final et format d'échange.
+10. Cycle d'utilisation et stratégie énergétique.
+
+Une décision non prise doit rester marquée « à définir » ; ne pas la remplacer silencieusement par une valeur inventée.
+
+## 7. Règles de crédibilité pour la présentation
+
+- Distinguer clairement résultat simulé, hypothèse, calcul analytique et mesure physique.
+- Ne pas présenter le dessous du véhicule de référence comme une géométrie constructeur si elle est reconstruite ou approximative.
+- Ne pas présenter une collision de démonstration comme un essai réel ; elle sert uniquement à illustrer la difficulté d'une place étroite.
+- Ne pas annoncer de performance de sécurité, de charge utile ou de précision non démontrée.
+- Montrer aussi les capteurs, les trajectoires et les états de contrôle, pas seulement un rendu esthétique.
+- Conserver les scénarios de défaut : ils renforcent la crédibilité technique.
+
+## 8. Définition de « démonstration complète prête à présenter »
+
+Le projet sera considéré prêt pour une première présentation lorsque :
+1. le parking et les véhicules sont visibles dans une scène 3D cohérente ;
+2. les deux plateformes sont modélisées et assemblées ;
+3. elles peuvent être montrées sous le véhicule et interagir avec les quatre roues dans le modèle ;
+4. la prise, le levage, le transport et la dépose sont animés et reliés à des états de contrôle ;
+5. la localisation, les capteurs et l'évitement d'obstacles sont visibles ;
+6. la scène peut être rejouée sans intervention manuelle entre les étapes ;
+7. les vues caméra montrent le processus extérieur et sous le véhicule ;
+8. la vidéo explique les bénéfices et mentionne honnêtement les limites du prototype numérique.
+
+## 9. Suivi des tâches
+
+Le registre détaillé est dans docs/project-task-register-v1.csv. Mettre à jour son statut au fur et à mesure :
+- DONE : terminé et vérifié dans le périmètre indiqué ;
+- PARTIAL : un sous-système existe, mais l'intégration ou les validations manquent ;
+- TODO : à réaliser ;
+- BLOCKED : nécessite une décision, une donnée ou un prérequis ;
+- FUTURE_PHYSICAL : dépendra de la disponibilité du matériel réel.
+
+Aucune tâche ne doit passer à DONE uniquement parce qu'une animation visuelle existe : le livrable attendu doit être vérifié.

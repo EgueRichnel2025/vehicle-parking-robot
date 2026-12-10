@@ -1,0 +1,68 @@
+id,phase,tache,statut,priorite,dependances,livrable_ou_critere
+P0-01,Cadrage,Inventorier les simulations et documents existants,DONE,Haute,,Inventaire projet
+P0-02,Cadrage,Confirmer architecture exacte des deux plateformes,TODO,Critique,P0-01,Architecture figée
+P0-03,Cadrage,Fixer conventions unités repères et nommage,TODO,Haute,P0-01,Convention 3D
+P0-04,Cadrage,Confirmer pipeline MuJoCo rendu 3D Python,TODO,Haute,P0-03,Prototype import/export
+ENV-01,Parking,Construire plan du parking à l'échelle,TODO,Haute,P0-02,Plan 3D
+ENV-02,Parking,Créer places voies marquages et zones piétonnes,TODO,Haute,ENV-01,Parking aménagé
+ENV-03,Parking,Créer éclairage matériaux végétation mobilier,TODO,Moyenne,ENV-01,Scène habillée
+ENV-04,Parking,Créer véhicules voisins,TODO,Haute,ENV-01,Deux voitures stationnées
+ENV-05,Parking,Créer véhicule de démonstration,TODO,Haute,VEH-01,Véhicule animé
+ENV-06,Parking,Ajouter personnages et animations piétonnes,TODO,Moyenne,ENV-02,Personnages animés
+ENV-07,Parking,Créer zone de prise en charge et destination,TODO,Haute,ENV-01,Zones définies
+ENV-08,Parking,Créer scénario stationnement difficile avec contact lent,TODO,Haute,ENV-04;ENV-05,Scène illustrative rejouable
+ENV-09,Parking,Créer reset/rejouer la scène,TODO,Haute,ENV-08,Deux passages comparables
+ROB-01,Plateformes,Créer châssis complet d'une plateforme,TODO,Critique,P0-02,Assemblage 3D
+ROB-02,Plateformes,Définir et modéliser mobilité roues/roulettes/direction,BLOCKED,Critique,ROB-01,Architecture locomotion choisie
+ROB-03,Plateformes,Intégrer mécanisme de levage déjà simulé,PARTIAL,Haute,ROB-01,Module levage intégré
+ROB-04,Plateformes,Modéliser moteurs réducteurs et transmission représentatifs,TODO,Haute,ROB-03,Ensemble entraînement
+ROB-05,Plateformes,Ajouter capteurs boîtiers protections et câblage visuel,TODO,Moyenne,ROB-01,Plateforme détaillée
+ROB-06,Plateformes,Dupliquer et assembler deuxième plateforme,TODO,Critique,ROB-01;ROB-03,Deux plateformes
+ROB-07,Plateformes,Vérifier degrés de liberté et interférences,TODO,Critique,ROB-06,Assemblage validé numériquement
+VEH-01,Véhicule,Créer modèle extérieur du véhicule,TODO,Haute,P0-04,Carrosserie 3D
+VEH-02,Véhicule,Créer dessous simplifié cohérent,TODO,Critique,VEH-01,Sous-bassement
+VEH-03,Véhicule,Placer quatre roues et points de référence,TODO,Critique,VEH-02,Repère véhicule
+VEH-04,Véhicule,Définir et vérifier corridors d'insertion sous caisse,BLOCKED,Critique,VEH-02;ROB-01,Dégagements documentés
+VEH-05,Véhicule,Créer carrosserie masquable/vues techniques,TODO,Moyenne,VEH-01;VEH-02,Caméra sous véhicule
+INT-01,Intégration,Définir chemins d'approche des plateformes,TODO,Critique,ENV-07;ROB-02;VEH-03,Trajectoires d'approche
+INT-02,Intégration,Intégrer une plateforme sous chaque essieu,TODO,Critique,INT-01;VEH-04,Positionnement sous véhicule
+INT-03,Intégration,Aligner mécanismes avec les pneus,TODO,Critique,INT-02;ROB-03,Alignement vérifié
+INT-04,Intégration,Animer contact rouleaux-pneus,PARTIAL,Haute,INT-03,Contacts roues
+INT-05,Intégration,Synchroniser levage et verrouillage des deux plateformes,TODO,Critique,INT-04,Quatre roues prises
+INT-06,Intégration,Vérifier stabilité et absence de collision interdite,TODO,Critique,INT-05,Levage complet réussi
+MOB-01,Mobilité,Définir cinématique et paramètres de déplacement,BLOCKED,Critique,ROB-02,Modèle mobilité
+MOB-02,Mobilité,Modéliser dynamique contacts roues-sol,TODO,Haute,MOB-01,Déplacement simulé
+MOB-03,Mobilité,Créer contrôle vitesse et trajectoire,TODO,Haute,MOB-02,Suivi trajectoire
+MOB-04,Mobilité,Synchroniser déplacement des deux plateformes,TODO,Critique,MOB-03;INT-05,Transport coordonné
+PER-01,Perception,Définir repères capteurs et plateformes,TODO,Haute,P0-03;ROB-05,Repères TF
+PER-02,Perception,Simuler caméras RGB/profondeur,TODO,Haute,PER-01,Images synthétiques
+PER-03,Perception,Simuler LiDAR et capteurs proximité,TODO,Haute,PER-01,Nuages/mesures
+PER-04,Perception,Simuler encodeurs et IMU avec bruit,TODO,Haute,MOB-02,Mesures odométriques
+PER-05,Perception,Détection objets véhicules piétons obstacles,TODO,Haute,PER-02;PER-03,Objets détectés
+PER-06,Perception,Construire carte occupation du parking,TODO,Haute,PER-03,Carte locale/globale
+PER-07,Perception,Estimer position et orientation des plateformes,TODO,Critique,PER-04;PER-06,Localisation fusionnée
+NAV-01,Navigation,Planifier trajectoire vers destination,TODO,Critique,PER-06;PER-07;MOB-01,Chemin calculé
+NAV-02,Navigation,Suivre trajectoire avec retour capteurs,TODO,Critique,NAV-01;MOB-03,Trajectoire suivie
+NAV-03,Navigation,Éviter obstacles statiques et dynamiques,TODO,Critique,PER-05;NAV-02,Arrêt/replanification
+NAV-04,Navigation,Afficher perception localisation et trajectoire,TODO,Haute,PER-05;PER-07;NAV-01,HUD technique
+CTL-01,Commande,Créer machine à états de mission globale,TODO,Critique,INT-05;MOB-04,États complets
+CTL-02,Commande,Coordonner plateformes et vérifier cohérence,TODO,Critique,CTL-01;MOB-04,Superviseur central
+CTL-03,Commande,Définir zones de sécurité et autorisations,TODO,Critique,PER-05;CTL-01,Interverrouillages
+CTL-04,Commande,Simuler pertes capteurs communication et localisation,TODO,Haute,CTL-02;PER-07,Scénarios de défaut
+CTL-05,Commande,Simuler obstacle piéton et arrêt d'urgence,TODO,Critique,NAV-03;CTL-03,Arrêt sûr simulé
+SIM-01,Simulation,Relier 3D dynamique contrôleurs et capteurs,TODO,Critique,P0-04;CTL-02;PER-07,Chronologie commune
+SIM-02,Simulation,Créer scénario bout-en-bout et reset,TODO,Critique,SIM-01;ENV-09,Simulation complète rejouable
+SIM-03,Simulation,Ajouter traces CSV/JSON et tests automatiques,TODO,Haute,SIM-02,Résultats reproductibles
+SIM-04,Simulation,Tester défauts géométriques navigation et capteurs,TODO,Haute,SIM-03,Campagne de tests
+CAM-01,Caméras,Créer caméras générale latérale et supérieure,TODO,Haute,ENV-01;SIM-02,Plans extérieurs
+CAM-02,Caméras,Créer caméra sous véhicule,TODO,Critique,INT-02;VEH-05,Vue sous caisse
+CAM-03,Caméras,Créer caméras embarquées plateformes,TODO,Haute,PER-02;ROB-05,Vues robot
+CAM-04,Caméras,Créer gros plans mécanisme et HUD,TODO,Haute,ROB-03;NAV-04,Plans techniques
+VID-01,Présentation,Rédiger storyboard et texte explicatif,PARTIAL,Haute,,Storyboard v1
+VID-02,Présentation,Enregistrer séquence complète,TODO,Critique,SIM-02;CAM-01;CAM-02;CAM-03;CAM-04,Film brut
+VID-03,Présentation,Monter vidéo et exporter haute résolution,TODO,Haute,VID-02,Vidéo finale
+VID-04,Présentation,Préparer dossier technique pour partenaire,TODO,Haute,SIM-03;VID-03,Dossier de présentation
+PHY-01,Validation physique,Construire prototype physique,FUTURE_PHYSICAL,Critique,Disponibilité matériel,Prototype assemblé
+PHY-02,Validation physique,Essais banc sécurisés et instrumentation,FUTURE_PHYSICAL,Critique,PHY-01,Mesures documentées
+PHY-03,Validation physique,Comparer modèle et mesures puis recalibrer,FUTURE_PHYSICAL,Haute,PHY-02,Modèle corrélé
+PHY-04,Validation physique,Essais intégrés contrôlés avec véhicule,FUTURE_PHYSICAL,Critique,PHY-03,Validation terrain
