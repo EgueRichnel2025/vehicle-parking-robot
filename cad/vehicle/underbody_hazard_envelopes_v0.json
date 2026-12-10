@@ -1,0 +1,229 @@
+{
+  "vehicle": "2025 Hyundai Elantra SE, US specification (provisional reference)",
+  "coordinate_system": {
+    "X": "front/rear; +X is front",
+    "Y": "left/right",
+    "Z": "height above ground"
+  },
+  "minimum_ground_clearance_mm": 140.0,
+  "robot_retracted_height_mm": 110.0,
+  "nominal_vertical_gap_mm": 30.0,
+  "robot_axle_positions_x_mm": {
+    "front": 1360.0,
+    "rear": -1360.0
+  },
+  "robot_base_envelope_mm": {
+    "length_x": 900.0,
+    "width_y": 460.0,
+    "height_z": 110.0
+  },
+  "zones": [
+    {
+      "id": "front_under_cover_left",
+      "label": "Front engine-room under-cover \u2014 LH",
+      "group": "under_cover",
+      "bounds_mm": [
+        650,
+        2300,
+        260,
+        850,
+        140,
+        205
+      ],
+      "source": "exact_se_parts_catalog + engine_room_under_cover_service_reference",
+      "status": "qualitative footprint; z_min is global ground-clearance lower bound"
+    },
+    {
+      "id": "front_under_cover_right",
+      "label": "Front engine-room under-cover \u2014 RH",
+      "group": "under_cover",
+      "bounds_mm": [
+        650,
+        2300,
+        -850,
+        -260,
+        140,
+        205
+      ],
+      "source": "exact_se_parts_catalog + engine_room_under_cover_service_reference",
+      "status": "qualitative footprint; z_min is global ground-clearance lower bound"
+    },
+    {
+      "id": "front_subframe",
+      "label": "Front subframe and steering envelope",
+      "group": "suspension",
+      "bounds_mm": [
+        900,
+        1750,
+        -650,
+        650,
+        140,
+        360
+      ],
+      "source": "front_suspension_service_reference",
+      "status": "qualitative bounding envelope; not OEM dimensions"
+    },
+    {
+      "id": "front_left_suspension",
+      "label": "Front LH lower-arm / axle risk zone",
+      "group": "suspension",
+      "bounds_mm": [
+        850,
+        1580,
+        360,
+        850,
+        140,
+        420
+      ],
+      "source": "front_suspension_service_reference",
+      "status": "qualitative bounding envelope; excludes wheel/tire itself"
+    },
+    {
+      "id": "front_right_suspension",
+      "label": "Front RH lower-arm / axle risk zone",
+      "group": "suspension",
+      "bounds_mm": [
+        850,
+        1580,
+        -850,
+        -360,
+        140,
+        420
+      ],
+      "source": "front_suspension_service_reference",
+      "status": "qualitative bounding envelope; excludes wheel/tire itself"
+    },
+    {
+      "id": "exhaust_front",
+      "label": "Front pipe / catalytic converter envelope",
+      "group": "exhaust",
+      "bounds_mm": [
+        520,
+        1450,
+        -180,
+        180,
+        140,
+        360
+      ],
+      "source": "exact_se_parts_catalog + exhaust_heat_shield_service_reference + undercarriage_photo",
+      "status": "qualitative central envelope; z_min anchored to global clearance lower bound"
+    },
+    {
+      "id": "exhaust_center",
+      "label": "Central exhaust and heat-shield corridor",
+      "group": "exhaust",
+      "bounds_mm": [
+        -1250,
+        520,
+        -190,
+        190,
+        140,
+        300
+      ],
+      "source": "exhaust_heat_shield_service_reference + undercarriage_photo",
+      "status": "qualitative centerline envelope; no exact pipe route/diameter asserted"
+    },
+    {
+      "id": "rear_muffler",
+      "label": "Rear muffler / heat-shield envelope",
+      "group": "exhaust",
+      "bounds_mm": [
+        -2200,
+        -1580,
+        -300,
+        300,
+        140,
+        330
+      ],
+      "source": "exact_se_parts_catalog + exhaust_heat_shield_service_reference",
+      "status": "qualitative rear volume; no exact muffler dimensions asserted"
+    },
+    {
+      "id": "rear_torsion_beam",
+      "label": "Rear torsion-beam axle",
+      "group": "suspension",
+      "bounds_mm": [
+        -1640,
+        -1180,
+        -700,
+        700,
+        140,
+        330
+      ],
+      "source": "rear_torsion_beam_service_reference",
+      "status": "qualitative transverse envelope; not OEM dimensions"
+    },
+    {
+      "id": "rear_left_spring_shock",
+      "label": "Rear LH spring / shock risk zone",
+      "group": "suspension",
+      "bounds_mm": [
+        -1550,
+        -1170,
+        360,
+        850,
+        140,
+        510
+      ],
+      "source": "rear_torsion_beam_service_reference",
+      "status": "qualitative risk zone; detailed location/height not dimensioned"
+    },
+    {
+      "id": "rear_right_spring_shock",
+      "label": "Rear RH spring / shock risk zone",
+      "group": "suspension",
+      "bounds_mm": [
+        -1550,
+        -1170,
+        -850,
+        -360,
+        140,
+        510
+      ],
+      "source": "rear_torsion_beam_service_reference",
+      "status": "qualitative risk zone; detailed location/height not dimensioned"
+    }
+  ],
+  "sources": {
+    "hyundai_usa_se_dimensions": {
+      "url": "https://www.hyundaiusa.com/us/en/vehicles/2025-elantra/se",
+      "supports": "Hyundai USA lists 5.5 in minimum ground clearance for 2025 Elantra SE (approximately 139.7 mm, rounded to 140 mm).",
+      "limitation": "Published vehicle-level minimum only; does not provide local underbody heights or a free-corridor profile."
+    },
+    "exact_se_parts_catalog": {
+      "url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5",
+      "supports": "2025 Elantra SE listing includes front pipe, under cover, floor pan assembly; left/right under-cover entries 84217-AA000 and 84227-AA000.",
+      "limitation": "Parts listing and exploded categories; does not give spatial dimensions or installed heights."
+    },
+    "engine_room_under_cover_service_reference": {
+      "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_room_under_cover-3284.html",
+      "image_url": "https://www.helantra7.com/images/engine_room_under_cover-3284/3259/scnem10001d.webp",
+      "supports": "Visual extent and U-shaped front engine-room under-cover arrangement in the CN7 service reference.",
+      "limitation": "2021-2026 CN7 service family, not a dimensioned 2025 SE CAD drawing."
+    },
+    "front_suspension_service_reference": {
+      "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+      "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+      "supports": "Front subframe, front axle, stabilizer bar, steering gearbox and lower arms exist around the front axle.",
+      "limitation": "Exploded/component-location illustration; no installed coordinates or height dimensions."
+    },
+    "rear_torsion_beam_service_reference": {
+      "url": "https://www.helantra7.com/hyundai_elantra_cn7_rear_torsion_beam_axle-3487.html",
+      "image_url": "https://www.helantra7.com/images/rear_torsion_beam_axle-3487/3259/scnss10304d.webp",
+      "supports": "Rear suspension includes a transverse torsion beam axle and chassis brackets.",
+      "limitation": "Component illustration; not a dimensioned underbody drawing."
+    },
+    "exhaust_heat_shield_service_reference": {
+      "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_and_transaxle_assembly-3286.html",
+      "supports": "Front muffler/pipe and heat protector are adjacent beneath the body.",
+      "limitation": "Service procedure image identifies the shield but gives no installed height or full route."
+    },
+    "undercarriage_photo": {
+      "url": "https://bidmotors.bg/en/hyundai-elantra-sel-sport-2025-kmhlm4dg8su868416",
+      "image_url": "https://vis.iaai.com/resizer?height=633&imageKeys=42703025~SID~B151~S1~I154~RW2576~H1932~TH0&width=845",
+      "supports": "Photographic qualitative view of a 2025 Elantra SEL Sport underside with powertrain, exhaust and shields.",
+      "limitation": "Different trim from SE; auction photo not dimensioned and not a substitute for the exact SE underside."
+    }
+  },
+  "important": "Footprints are qualitative. Vertical clearance calculation uses only the published minimum-ground-clearance lower bound; no exact installed underbody heights have been recovered."
+}
