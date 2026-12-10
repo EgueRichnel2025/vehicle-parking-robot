@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Blender temporary and backup files
+*.blend1
+*.blend@
+
+# Build artifacts
+build/
+dist/
+
+# Local assistant activity trace (never commit)
+/logs/assistant-activity.local.md
+
+# Regenerable intermediate simulation frame sequences (keep local, don't version)
+/simulation/results/*_frames_v*/
+
+# Generated visual exports (keep on workstation; commit curated previews only)
+/assets/renders/*.png
+/assets/renders/*.jpg
+/assets/animations/*.gif
