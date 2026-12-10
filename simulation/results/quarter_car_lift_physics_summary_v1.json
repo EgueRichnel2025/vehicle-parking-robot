@@ -1,0 +1,98 @@
+{
+  "engine": "MuJoCo 4.1.0",
+  "model": "single wheel + quarter sprung mass + vertical suspension + six rotating support rollers + actuated lift carriage",
+  "simulation": {
+    "physics_timestep_s": 0.001,
+    "total_time_s": 10.0,
+    "settle_s": 1.0,
+    "target_lift_mm": 40.0,
+    "commanded_lift_speed_mm_s": 5.0,
+    "quarter_vehicle_static_load_N": 3924.0,
+    "expected_supported_weight_including_wheel_and_carrier_N": 4120.2,
+    "suspension_stiffness_N_m": 60000.0,
+    "spring_preload_mm": 65.4
+  },
+  "geometry": {
+    "tire_radius_mm": 317.25,
+    "tire_width_mm": 195.0,
+    "roller_radius_mm": 15.0,
+    "roller_count": 6,
+    "roller_axis": "parallel to wheel axle (Y)",
+    "contact_x_mm": 230.3,
+    "roller_center_z_mm": 77.76728141680034
+  },
+  "checks": {
+    "carriage_reaches_39mm": true,
+    "six_roller_contacts_at_end": true,
+    "each_individual_roller_has_contact": true,
+    "tire_lifted_clear_of_floor": true,
+    "wheel_lift_tracks_carriage": true,
+    "vertical_contact_force_balances_sprung_plus_unsprung_weight": true
+  },
+  "all_checks_passed": true,
+  "results": {
+    "final_carriage_lift_mm": 39.144,
+    "final_wheel_center_z_mm": 356.299,
+    "wheel_lift_relative_to_settled_mm": 39.113,
+    "final_chassis_z_mm": 939.042,
+    "chassis_lift_relative_to_settled_mm": 39.105,
+    "max_roller_tire_normal_force_N": 5747.31,
+    "final_roller_tire_normal_force_N": 5717.83,
+    "final_roller_tire_vertical_component_N": 4120.56,
+    "vertical_force_balance_error_vs_supported_weight_N": 0.36,
+    "individual_roller_normal_forces_N": {
+      "left_0": 952.97,
+      "left_1": 952.97,
+      "left_2": 952.97,
+      "right_0": 952.97,
+      "right_1": 952.97,
+      "right_2": 952.97
+    },
+    "min_individual_roller_normal_force_N": 952.97,
+    "max_individual_roller_normal_force_N": 952.97,
+    "roller_normal_force_spread_N": 0.0,
+    "individual_roller_contact_counts": {
+      "left_0": 1,
+      "left_1": 1,
+      "left_2": 1,
+      "right_0": 1,
+      "right_1": 1,
+      "right_2": 1
+    },
+    "final_ground_tire_normal_force_N": 0.0,
+    "max_actuator_force_N": 4330.96845028046,
+    "max_roller_tire_contacts": 6,
+    "final_roller_tire_contacts": 6
+  },
+  "outputs": {
+    "mjcf": "simulation/models/quarter_car_lift_mujoco_v1.xml",
+    "csv": "simulation/results/quarter_car_lift_physics_v1.csv",
+    "height_plot": "assets/renders/quarter_car_lift_heights_mujoco_v1.png",
+    "contact_plot": "assets/renders/quarter_car_contact_forces_mujoco_v1.png",
+    "individual_roller_load_plot": "assets/renders/quarter_car_individual_roller_loads_mujoco_v1.png",
+    "animation": "assets/animations/quarter_car_lift_physics_mujoco_v1.gif",
+    "render_frames": [
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_00.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_01.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_02.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_03.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_04.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_05.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_06.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_07.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_08.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_09.png",
+      "simulation/results/quarter_car_mujoco_frames_v1/quarter_car_10.png"
+    ]
+  },
+  "limitations": [
+    "One wheel / one corner of vehicle only; not four-wheel coupled vehicle.",
+    "The tire is represented by a rigid cylinder, not a deformable pneumatic tire.",
+    "Suspension is a vertical spring-damper degree of freedom; no wishbones, steering, camber or tire compliance.",
+    "Rollers, cradle and wedge are simplified; the wedge is represented by a vertical prismatic lift actuator.",
+    "The chassis is a quarter-car sprung mass with only vertical heave, not full-body pitch/roll.",
+    "No floor unevenness, wheel slip study, structural stress, fatigue or lock-pin strength calculation.",
+    "The 400 kg corner load, spring stiffness, preload, friction and actuator limit are model assumptions, not verified vehicle data.",
+    "The six identical forces are a consequence of the symmetric rigid-tire and equal-height roller arrangement in this ideal model; real tire compliance, tolerances, and uneven ground will produce unequal sharing."
+  ]
+}
