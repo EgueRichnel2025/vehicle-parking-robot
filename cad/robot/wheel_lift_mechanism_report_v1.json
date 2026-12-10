@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "design": "tread-supported roller cassette with wedge lift carriage",
+  "number_of_robots": 2,
+  "wheel_modules_per_robot": 2,
+  "support_arms_per_wheel": 2,
+  "support_arms_per_vehicle": 8,
+  "rollers_per_arm": 3,
+  "rollers_per_vehicle": 24,
+  "lift_stroke_mm": 40.0,
+  "wheel_lift_mm": 40.0,
+  "contact_surface": "tyre tread / lower tread shoulder via rollers; no intentional sidewall clamping",
+  "actuation": {
+    "deployment_reference": "opposed double-nut screw and arm links, inspired by WO2026089261A1",
+    "vertical_lift": "two synchronized TR24x5 wedge screws per wheel module",
+    "drive_motor": "one geared motor per wheel module for wedge lifting (4 per vehicle); one deployment motor per wheel module (4 per vehicle)",
+    "secondary_safety": "mechanical lock pins at full lift, plus load sensing and end-position sensing",
+    "motor_count_per_vehicle": 8
+  },
+  "sizing": {
+    "assumptions": {
+      "vehicle_mass_kg": 1600.0,
+      "front_static_load_fraction": 0.6,
+      "rear_static_load_fraction": 0.4,
+      "dynamic_factor": 1.5,
+      "arm_load_imbalance_fraction": 0.6,
+      "lift_stroke_mm": 40.0,
+      "wedge_angle_deg": 8.0,
+      "wedge_friction_coefficient": 0.12,
+      "actuator_allowance_factor": 1.25,
+      "steel_grade_assumed": "S355",
+      "elastic_modulus_MPa": 210000.0,
+      "steel_yield_MPa": 355.0,
+      "note": "Provisional sizing scenario; vehicle mass, axle distribution, friction, material and load factors must be verified."
+    },
+    "axle_loads": {
+      "front_static_N": 9417.6,
+      "rear_static_N": 6278.400000000001,
+      "front_design_N": 14126.400000000001,
+      "rear_design_N": 9417.6,
+      "front_design_per_wheel_N": 7063.200000000001,
+      "rear_design_per_wheel_N": 4708.8,
+      "front_nominal_per_arm_N": 3531.6000000000004,
+      "rear_nominal_per_arm_N": 2354.4,
+      "front_imbalanced_per_arm_N": 4237.92,
+      "rear_imbalanced_per_arm_N": 2825.28,
+      "controlling_design_arm_load_N": 4237.92
+    },
+    "wedge_actuator": {
+      "angle_deg": 8.0,
+      "stroke_mm": 284.61478889536835,
+      "friction_angle_deg": 6.84277341263094,
+      "horizontal_force_per_wedge_N": 1403.865061864931,
+      "two_wedge_screw_torque_Nm": 6.845843617695726,
+      "motor_torque_before_gearbox_Nm": 0.4278652261059829,
+      "selected_motor_nominal_torque_Nm": 0.75,
+      "lead_screw": "TR24x5 trapezoidal screw (conceptual selection)",
+      "lead_angle_deg": 4.334051094292076,
+      "thread_friction_angle_deg": 7.081750491935746,
+      "thread_self_locking_under_assumed_mu": true,
+      "secondary_mechanical_lock_required": true
+    },
+    "arm_beam": {
+      "section_mm": [
+        70.0,
+        45.0
+      ],
+      "cantilever_span_mm": 668.0,
+      "section_modulus_mm3": 23625.0,
+      "second_moment_mm4": 531562.5,
+      "bending_moment_Nmm": 2830930.56,
+      "bending_stress_MPa": 119.82774857142857,
+      "yield_factor_of_safety": 2.9625859137993125,
+      "tip_deflection_mm": 3.7721352577451244,
+      "status": "screening calculation only; holes, welds, local buckling and fatigue not included"
+    },
+    "roller_pin": {
+      "roller_diameter_mm": 30.0,
+      "roller_pin_diameter_mm": 15.0,
+      "rollers_per_arm": 3,
+      "load_per_roller_N": 1412.64,
+      "pin_double_shear_stress_MPa": 7.993907157665246,
+      "status": "pin shear only; bearing life, roller contact pressure and tyre pressure not checked"
+    },
+    "screw": {
+      "nominal_diameter_mm": 24.0,
+      "root_diameter_assumed_mm": 18.5,
+      "lead_mm": 5.0,
+      "axial_stress_MPa": 5.2226632936114115,
+      "Euler_critical_load_N_pinned_pinned": 132413.8286347629,
+      "buckling_factor_of_safety": 94.32090891902453,
+      "free_length_mm": 300.0,
+      "status": "approximate screw screening; nut engagement, fatigue, bearing and support details to verify"
+    },
+    "loads_per_car": {
+      "lifting_modules": 4,
+      "support_arms": 8,
+      "roller_count": 24,
+      "wedge_screw_count": 8,
+      "wedge_pair_drive_motors": 4,
+      "deployment_double_nut_screws": 4,
+      "deployment_motors": 4,
+      "total_lift_and_deployment_motors": 8,
+      "robots": 2
+    }
+  },
+  "outputs": {
+    "module_stowed": "assets/renders/wheel_lift_module_stowed_v1.png",
+    "module_deployed": "assets/renders/wheel_lift_module_deployed_v1.png",
+    "module_raised": "assets/renders/wheel_lift_module_raised_v1.png",
+    "module_gltf_deployed": "cad/robot/wheel_lift_module_deployed_v1.gltf",
+    "module_gltf_raised": "cad/robot/wheel_lift_module_raised_v1.gltf",
+    "vehicle_system_png": "assets/renders/vehicle_two_robot_tread_lift_system_v1.png",
+    "vehicle_system_gltf": "cad/robot/vehicle_two_robot_tread_lift_system_v1.gltf",
+    "comparison_board": "assets/renders/wheel_lift_mechanism_design_board_v1.jpg",
+    "load_cases_csv": "cad/robot/wheel_lift_mechanism_load_cases_v1.csv",
+    "technical_drawing_svg": "assets/technical-drawings/04-tire-lifting-mechanism-v1.svg"
+  },
+  "engineering_limits": [
+    "1600 kg is a design scenario, not verified vehicle curb mass.",
+    "Front/rear load split 60/40 and dynamic factor 1.5 are assumptions.",
+    "S355 material and section dimensions are preliminary; no fatigue, weld, local buckling or detailed connection check.",
+    "Wedge friction coefficient 0.12 and trapezoidal thread friction 0.12 are assumptions; actual lubrication changes backdrivability and torque.",
+    "The 40 mm lift carriage is shown schematically; guide clearance and structural packaging are not yet fully dimensioned.",
+    "The 8-degree wedge needs about 285 mm translation to create 40 mm lift; this long screw/wedge package must be checked against the 668 mm support-arm envelope and its moving clearances.",
+    "The 70 x 45 mm beam stress model is an equivalent solid-section cantilever; the actual telescoping overlap, welds, pin joints, holes and local load introduction are not modelled, so the 2.96 yield ratio is not a final structural factor of safety.",
+    "The 0.75 Nm motor is a provisional motor-shaft rating before the 20:1 reduction; speed, duty cycle, start-up torque, thermal rating and exact gearbox output must be selected.Roller contact pressure, bearing life, pin bending, tyre tread pressure and uneven load sharing need detailed checks.",
+    "The vehicle must be detected and its tyres correctly aligned; the two axle robots need synchronized load and height control.",
+    "The actual wheel lift should be tested in simulation with suspension compliance, tyre deformation, chassis pitch/roll and robot floor unevenness."
+  ],
+  "sources": [
+    {
+      "name": "Hyundai WIA patent WO2026089261A1",
+      "url": "https://patents.google.com/patent/WO2026089261A1/en",
+      "use": "general lifting arms, linked deployment, roller and self-raising stopper concept"
+    },
+    {
+      "name": "Hyundai Motor Group 2026 parking robot overview",
+      "url": "https://www.hyundaimotorgroup.com/en/infographics/parking-robot-smarter-space-utilization-safer-parking-experience",
+      "use": "wheel lifting and synchronized two-robot operation context"
+    }
+  ]
+}

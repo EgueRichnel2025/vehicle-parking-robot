@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+<title>Vue 03 — Implantation conceptuelle des deux robots</title>
+<desc>Vue supérieure : un robot au centre de chaque essieu ; bras vers les roues. Empreintes non dimensionnées.</desc>
+<defs>
+  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <rect width="10" height="10" fill="#F4E9E4"/>
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#C98272" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <pattern id="blueHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <rect width="10" height="10" fill="#E7F1F5"/>
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#5A9AB2" stroke-width="2" opacity=".45"/>
+  </pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6" fill="none" stroke="#287FA5" stroke-width="1.2"/>
+  </marker>
+  <marker id="arrowBoth" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse">
+    <path d="M0,0 L6,3 L0,6" fill="none" stroke="#287FA5" stroke-width="1.2"/>
+  </marker>
+  <style>
+    text { font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #243746; }
+    .title { font-size: 30px; font-weight: 700; fill: #17324D; }
+    .subtitle { font-size: 14px; fill: #647889; }
+    .section { font-size: 18px; font-weight: 700; fill: #17324D; }
+    .label { font-size: 14px; fill: #243746; }
+    .small { font-size: 12px; fill: #647889; }
+    .tiny { font-size: 10px; fill: #647889; }
+    .dim { font-size: 14px; font-weight: 700; fill: #287FA5; }
+    .note { font-size: 13px; fill: #243746; }
+    .body { fill: #E8EDF1; stroke: #17324D; stroke-width: 3; }
+    .glass { fill: #D7E5ED; stroke: #8299AA; stroke-width: 1.5; }
+    .tire { fill: #334451; stroke: #101D27; stroke-width: 2; }
+    .wheel { fill: #C5D0D8; stroke: #F7F9FB; stroke-width: 2; }
+    .part { fill: #CAD6DE; stroke: #8196A6; stroke-width: 1.5; }
+    .unknown { fill: url(#hatch); stroke: #B84A4A; stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .highlight { fill: url(#blueHatch); stroke: #287FA5; stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .robot { fill: #DDEEF2; stroke: #287FA5; stroke-width: 2.5; stroke-dasharray: 8 5; }
+    .arm { stroke: #D88A32; stroke-width: 9; stroke-linecap: round; fill: none; }
+    .contact { fill: #D88A32; stroke: #7C4B13; stroke-width: 1.5; }
+    .centerline { stroke: #94A7B5; stroke-width: 1.2; stroke-dasharray: 8 7; }
+    .thin { stroke: #647889; stroke-width: 1.4; fill: none; }
+    .dimension { stroke: #287FA5; stroke-width: 1.6; fill: none; marker-start: url(#arrowBoth); marker-end: url(#arrowBoth); }
+    .leader { stroke: #287FA5; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .danger { fill: #B84A4A; }
+    .orangeText { fill: #9A5B16; font-weight: 700; }
+    .greenText { fill: #3D8775; font-weight: 700; }
+    .footer { font-size: 11px; fill: #647889; }
+    .panel { fill: #FFFFFF; stroke: #D4DEE6; stroke-width: 1.2; }
+  </style>
+</defs>
+<rect width="1500" height="1050" fill="#F7F9FB"/>
+<rect x="34" y="28" width="1432" height="994" rx="15" fill="#FFFFFF" stroke="#D4DEE6" stroke-width="1.4"/>
+<text x="64" y="78" class="title" text-anchor="start">Vue 03 — Implantation conceptuelle des deux robots</text>
+<text x="64" y="105" class="subtitle" text-anchor="start">Vue supérieure : un robot au centre de chaque essieu ; bras vers les roues. Empreintes non dimensionnées.</text>
+<rect x="1240" y="48" width="190" height="42" rx="8" fill="#E9F0F5" stroke="#D4DEE6"/>
+<text x="1335" y="75" class="dim" text-anchor="middle">VUE 03 / IMPLANTATION</text>
+<text x="750" y="145" class="section" text-anchor="middle">AVANT</text><path d="M675 175 Q750 148 825 175 Q880 200 890 275 L890 790 Q880 865 825 892 L675 892 Q620 865 610 790 L610 275 Q620 200 675 175 Z" class="body"/><path d="M665 220 Q750 195 835 220 L850 310 L650 310 Z" class="glass"/><rect x="663" y="370" width="174" height="320" rx="18" class="glass" /><path d="M650 738 L850 738 L830 845 Q750 868 670 845 Z" class="glass"/><line x1="750" y1="155" x2="750" y2="915" class="centerline" /><rect x="615.5" y="292" width="30" height="96" rx="8" class="tire" /><rect x="621.5" y="306" width="18" height="68" rx="5" class="wheel" /><rect x="615.5" y="700" width="30" height="96" rx="8" class="tire" /><rect x="621.5" y="714" width="18" height="68" rx="5" class="wheel" /><rect x="854.5" y="292" width="30" height="96" rx="8" class="tire" /><rect x="860.5" y="306" width="18" height="68" rx="5" class="wheel" /><rect x="854.5" y="700" width="30" height="96" rx="8" class="tire" /><rect x="860.5" y="714" width="18" height="68" rx="5" class="wheel" /><rect x="718" y="301" width="64" height="78" rx="8" class="robot" /><text x="750" y="345" class="dim" text-anchor="middle">Robot A</text><line x1="718" y1="340" x2="646" y2="340" class="arm" /><line x1="782" y1="340" x2="854" y2="340" class="arm" /><circle cx="646" cy="340" r="8" class="contact" /><circle cx="854" cy="340" r="8" class="contact" /><text x="750" y="286" class="tiny" text-anchor="middle">empreinte centrale non cotée</text><rect x="718" y="709" width="64" height="78" rx="8" class="robot" /><text x="750" y="753" class="dim" text-anchor="middle">Robot B</text><line x1="718" y1="748" x2="646" y2="748" class="arm" /><line x1="782" y1="748" x2="854" y2="748" class="arm" /><circle cx="646" cy="748" r="8" class="contact" /><circle cx="854" cy="748" r="8" class="contact" /><text x="750" y="694" class="tiny" text-anchor="middle">empreinte centrale non cotée</text><line x1="970" y1="515" x2="1110" y2="515" class="leader" /><text x="1120" y="510" class="small" text-anchor="start">Déplacement latéral</text><line x1="970" y1="565" x2="970" y2="445" class="leader" /><text x="990" y="448" class="small" text-anchor="start">Longitudinal</text><line x1="630.5" y1="285" x2="869.5" y2="285" class="dimension" /><text x="750" y="270" class="dim" text-anchor="middle">Voie avant : 1 593 mm</text><line x1="960" y1="340" x2="960" y2="748" class="dimension" /><text x="985" y="545" class="small" text-anchor="start">Empattement</text><text x="985" y="568" class="dim" text-anchor="start">2 720 mm</text><path d="M854 340 L1060 310 L1125 310" class="leader"/><text x="1135" y="304" class="label" text-anchor="start">Zone de contact pneu</text><text x="1135" y="326" class="small" text-anchor="start">position exacte à concevoir</text><path d="M750 748 L1050 780 L1125 780" class="leader"/><text x="1135" y="774" class="label" text-anchor="start">Robot B — essieu arrière</text><text x="1135" y="796" class="small" text-anchor="start">bras et base non dimensionnés</text><rect x="100" y="925" width="1300" height="66" rx="10" class="panel" /><text x="125" y="952" class="note" text-anchor="start">Architecture appuyée sur la description Hyundai : deux robots, un à l&#x27;essieu avant et un à l&#x27;essieu arrière.</text><text x="125" y="975" class="small" text-anchor="start">Les bras vers les roues illustrent le principe ; aucune dimension de robot ou cinématique finale n&#x27;est encore validée.</text>
+<line x1="64" y1="957" x2="1436" y2="957" class="thin" />
+<text x="66" y="984" class="footer" text-anchor="start">Sources : Hyundai Robotics (20 juin 2024) ; brevet Hyundai WIA WO2026089261A1.</text>
+<text x="1434" y="984" class="footer" text-anchor="end">SCHEMAS PRÉLIMINAIRES — NON COTÉS POUR FABRICATION</text>
+</svg>
