@@ -588,3 +588,29 @@ Répertoire : `assets/references/underbody_photos/`.
 - Le plan distingue les sous-systèmes déjà simulés de l'intégration 3D non commencée ; la locomotion des plateformes et les corridors de passage sous le véhicule restent des décisions/prérequis.
 - La cible immédiate est la démonstration numérique destinée à présenter le projet. Les mesures, l'achat de matériel et la validation physique sont une phase future, pas un prérequis pour poursuivre la scène virtuelle.
 - README mis à jour. Aucun commit ni push.
+
+## 2026-12-10 — Séparation des stacks logicielles
+
+- Audit du dépôt : les répertoires `src/control`, `src/coordination`, `src/navigation`,
+  `src/perception`, `cad/` et `simulation/` existaient déjà, mais aucune frontière de
+  dépendances n'était formalisée ; seul `requirements-physics.txt` était présent.
+- Décision : conserver un monorepo et les chemins des scripts existants. Une extraction
+  multi-repositories ou une migration massive des scripts aurait créé du risque sans
+  apporter de bénéfice immédiat, plusieurs stacks fonctionnelles restant à construire.
+- Ajout de `pyproject.toml` avec paquet editable `vehicle-parking-robot`, découverte du
+  paquet `src` et extras optionnels `visualization`, `perception`, `physics`, `dev` et
+  `all`. Compatibilité déclarée Python >=3.12 et <3.15.
+- Ajout des profils `requirements-cad.txt`, `requirements-perception.txt`, `requirements-physics.txt` et `requirements-dev.txt`.
+- Ajout des initialiseurs de paquets `src/` et sous-modules. Les packages navigation,
+  perception et coordination sont des frontières réservées, pas des algorithmes
+  prétendument implémentés.
+- Documentation des règles de dépendance et de l'état réel dans
+  `docs/architecture/STACKS_AND_BOUNDARIES.md`, et mise à jour du README.
+- Limite : les scripts CAD/simulation restent à leurs chemins actuels ; leur migration
+  en modules importables se fera par étapes. Aucun service distribué/ROS 2 n'est créé.
+- Test ajouté : `tests/test_package_boundaries.py` lance le contrôle dans un interpréteur
+  Python sans site-packages et vérifie qu'aucun import MuJoCo, VTK, OpenCV, NumPy ou
+  Pillow n'est requis. Les environnements locaux `.venv-*` sont désormais ignorés par Git.
+- Inspection du venv historique MuJoCo : `include-system-site-packages = true` et
+  visibilité des paquets ROS 2 système. Il n'est donc pas considéré comme un venv
+  réellement isolé ; la documentation prescrit de nouveaux environnements propres.

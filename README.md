@@ -36,17 +36,46 @@ La scène `underbody` superpose les premières enveloppes qualitatives ; `underb
 
 Le véhicule de travail est une Hyundai Elantra SE 2025 (marché États-Unis). La page Hyundai USA spécifique à la finition indique une longueur d'environ 4 676 mm ; le manuel général donne 4 710 mm pour plusieurs modèles. La valeur spécifique SE est retenue provisoirement et l'écart documentaire reste tracé.
 
-## Organisation du dépôt
+## Organisation du dépôt et séparation des stacks
 
-| Répertoire | Contenu |
-|---|---|
-| `docs/` | Cahier des charges, feuille de route, recherche, architecture et études mécaniques |
-| `cad/` | Modèles 3D du véhicule, des robots et du mécanisme de levage |
-| `simulation/` | Modèles, environnements et scénarios de simulation |
-| `src/` | Commande, navigation, perception et coordination |
-| `assets/` | Références, dessins techniques, rendus et vidéos |
-| `tests/` | Tests logiciels et scénarios de validation |
-| `logs/engineering-log.md` | Journal d'ingénierie partageable |
+Le dépôt reste un **monorepo**, mais les responsabilités logicielles et les dépendances
+sont séparées. Les scripts et leurs chemins historiques sont conservés pour ne pas
+casser les générations CAO et les simulations déjà documentées.
+
+| Stack | Répertoire | Dépendances isolables |
+|---|---|---|
+| Contrôle / logique métier | `src/control/` | Bibliothèque standard Python |
+| Coordination multi-robots | `src/coordination/` | À définir avec l'implémentation |
+| Navigation / localisation | `src/navigation/` | À définir avec l'implémentation |
+| Perception | `src/perception/` | `requirements-perception.txt` |
+| CAO / visualisation 3D | `cad/`, `assets/` | `requirements-cad.txt` |
+| Simulation déterministe | `simulation/` | Noyau Python ; rendu optionnel |
+| Physique multibody | `simulation/models/` | `requirements-physics.txt` |
+| Tests | `tests/` | `requirements-dev.txt` |
+| Documentation et architecture | `docs/` | Aucune |
+
+Les profils sont déclarés dans `pyproject.toml`. Les détails des frontières, du sens
+des dépendances et des environnements sont décrits dans
+[docs/architecture/STACKS_AND_BOUNDARIES.md](docs/architecture/STACKS_AND_BOUNDARIES.md).
+
+### Installer une stack
+
+Depuis la racine du dépôt, dans un environnement virtuel dédié :
+
+```bash
+python3 -m venv .venv-physics
+source .venv-physics/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-physics.txt
+```
+
+Remplacer `physics` par `cad` ou `perception` pour installer uniquement le profil
+correspondant. Pour l'environnement complet de développement, utiliser
+`requirements-dev.txt`. Éviter d'installer ces dépendances dans le Python système.
+
+`src/` est installable en mode editable (`python -m pip install -e .`) ; les extras
+optionnels permettent de ne pas charger MuJoCo, VTK ou OpenCV pour exécuter la logique
+de contrôle seule.
 
 ## Principes de travail
 
