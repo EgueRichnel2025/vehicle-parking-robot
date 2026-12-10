@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-parking-robot"
+version = "0.1.0"
+description = "Simulation-first coordinated vehicle parking robot research project"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = []
+
+[project.optional-dependencies]
+visualization = ["numpy>=1.26", "Pillow>=10", "vtk>=9.3"]
+perception = ["numpy>=1.26", "opencv-python>=4.9"]
+physics = ["numpy>=1.26", "Pillow>=10", "mujoco-core==4.1.0", "PyOpenGL==3.1.10", "glfw==2.11.1"]
+dev = ["pytest>=8"]
+all = ["numpy>=1.26", "Pillow>=10", "vtk>=9.3", "opencv-python>=4.9", "mujoco-core==4.1.0", "PyOpenGL==3.1.10", "glfw==2.11.1", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
