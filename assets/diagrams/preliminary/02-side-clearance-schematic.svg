@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<title>Vue 02 — Profil latéral et dégagement sous caisse</title>
+<desc>Schéma de principe : garde au sol minimale publiée ≠ hauteur libre uniforme sous tout le véhicule.</desc>
+<defs>
+  <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <rect width="10" height="10" fill="#F4E9E4"/>
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#C98272" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <pattern id="blueHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <rect width="10" height="10" fill="#E7F1F5"/>
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#5A9AB2" stroke-width="2" opacity=".45"/>
+  </pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L6,3 L0,6" fill="none" stroke="#287FA5" stroke-width="1.2"/>
+  </marker>
+  <marker id="arrowBoth" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto-start-reverse">
+    <path d="M0,0 L6,3 L0,6" fill="none" stroke="#287FA5" stroke-width="1.2"/>
+  </marker>
+  <style>
+    text { font-family: 'DejaVu Sans', 'Arial', sans-serif; fill: #243746; }
+    .title { font-size: 30px; font-weight: 700; fill: #17324D; }
+    .subtitle { font-size: 14px; fill: #647889; }
+    .section { font-size: 18px; font-weight: 700; fill: #17324D; }
+    .label { font-size: 14px; fill: #243746; }
+    .small { font-size: 12px; fill: #647889; }
+    .tiny { font-size: 10px; fill: #647889; }
+    .dim { font-size: 14px; font-weight: 700; fill: #287FA5; }
+    .note { font-size: 13px; fill: #243746; }
+    .body { fill: #E8EDF1; stroke: #17324D; stroke-width: 3; }
+    .glass { fill: #D7E5ED; stroke: #8299AA; stroke-width: 1.5; }
+    .tire { fill: #334451; stroke: #101D27; stroke-width: 2; }
+    .wheel { fill: #C5D0D8; stroke: #F7F9FB; stroke-width: 2; }
+    .part { fill: #CAD6DE; stroke: #8196A6; stroke-width: 1.5; }
+    .unknown { fill: url(#hatch); stroke: #B84A4A; stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .highlight { fill: url(#blueHatch); stroke: #287FA5; stroke-width: 1.8; stroke-dasharray: 7 5; }
+    .robot { fill: #DDEEF2; stroke: #287FA5; stroke-width: 2.5; stroke-dasharray: 8 5; }
+    .arm { stroke: #D88A32; stroke-width: 9; stroke-linecap: round; fill: none; }
+    .contact { fill: #D88A32; stroke: #7C4B13; stroke-width: 1.5; }
+    .centerline { stroke: #94A7B5; stroke-width: 1.2; stroke-dasharray: 8 7; }
+    .thin { stroke: #647889; stroke-width: 1.4; fill: none; }
+    .dimension { stroke: #287FA5; stroke-width: 1.6; fill: none; marker-start: url(#arrowBoth); marker-end: url(#arrowBoth); }
+    .leader { stroke: #287FA5; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+    .danger { fill: #B84A4A; }
+    .orangeText { fill: #9A5B16; font-weight: 700; }
+    .greenText { fill: #3D8775; font-weight: 700; }
+    .footer { font-size: 11px; fill: #647889; }
+    .panel { fill: #FFFFFF; stroke: #D4DEE6; stroke-width: 1.2; }
+  </style>
+</defs>
+<rect width="1500" height="900" fill="#F7F9FB"/>
+<rect x="34" y="28" width="1432" height="844" rx="15" fill="#FFFFFF" stroke="#D4DEE6" stroke-width="1.4"/>
+<text x="64" y="78" class="title" text-anchor="start">Vue 02 — Profil latéral et dégagement sous caisse</text>
+<text x="64" y="105" class="subtitle" text-anchor="start">Schéma de principe : garde au sol minimale publiée ≠ hauteur libre uniforme sous tout le véhicule.</text>
+<rect x="1240" y="48" width="190" height="42" rx="8" fill="#E9F0F5" stroke="#D4DEE6"/>
+<text x="1335" y="75" class="dim" text-anchor="middle">VUE 02 / PROFIL</text>
+<line x1="170" y1="730" x2="1330" y2="730" class="thin" /><text x="1270" y="758" class="small" text-anchor="end">SOL</text><circle cx="480" cy="674" r="56" class="tire" /><circle cx="480" cy="674" r="27" class="wheel" /><circle cx="480" cy="674" r="7" class="point" /><circle cx="975" cy="674" r="56" class="tire" /><circle cx="975" cy="674" r="27" class="wheel" /><circle cx="975" cy="674" r="7" class="point" /><path d="M290 620 L315 565 Q360 530 440 525 L510 470 Q560 420 640 407 L840 407 Q920 414 978 470 L1085 515 Q1160 535 1200 590 L1215 620 L1198 650 L1100 655 L1045 642 L1015 633 L945 633 L905 650 L550 650 L510 635 L455 635 L410 650 L300 650 Z" class="body"/><path d="M535 475 Q580 425 645 423 L828 423 Q900 429 950 475 Z" class="glass"/><line x1="742" y1="423" x2="742" y2="478" class="thin" /><line x1="915" y1="478" x2="915" y2="620" class="thin" /><rect x="555" y="624" width="185" height="23" rx="5" class="highlight" /><rect x="742" y="634" width="210" height="12" rx="5" class="unknown" /><rect x="1000" y="624" width="105" height="25" rx="5" class="unknown" /><circle cx="780" cy="705" r="6" class="contact" /><line x1="780" y1="705" x2="780" y2="730" class="dimension" /><line x1="760" y1="705" x2="805" y2="705" class="thin" /><text x="805" y="700" class="dim" text-anchor="start">140 mm min.</text><text x="805" y="719" class="tiny" text-anchor="start">valeur publiée ; emplacement exact non localisé</text><line x1="480" y1="790" x2="975" y2="790" class="dimension" /><line x1="480" y1="735" x2="480" y2="805" class="thin" /><line x1="975" y1="735" x2="975" y2="805" class="thin" /><text x="727" y="779" class="dim" text-anchor="middle">Empattement : 2 720 mm</text><line x1="290" y1="835" x2="1215" y2="835" class="dimension" /><text x="752" y="827" class="small" text-anchor="middle">Longueur SE USA : 4 676 mm ; manuel général : 4 710 mm</text><text x="875" y="289" class="small" text-anchor="start">H_robot et empreinte :</text><text x="875" y="311" class="small" text-anchor="start">non définis ; robot non dessiné ici.</text><rect x="180" y="165" width="430" height="125" rx="10" class="panel" /><text x="205" y="195" class="section" text-anchor="start">À retenir</text><text x="205" y="223" class="note" text-anchor="start">La cote 140 mm décrit un minimum publié,</text><text x="205" y="246" class="note" text-anchor="start">pas un couloir continu de 140 mm sous la caisse.</text><text x="205" y="269" class="small" text-anchor="start">Le robot doit passer sous les points bas locaux.</text><rect x="850" y="165" width="450" height="155" rx="10" class="panel" /><text x="875" y="195" class="section" text-anchor="start">Inconnues géométriques</text><text x="875" y="223" class="note" text-anchor="start">Profil réel du cache avant, échappement,</text><text x="875" y="246" class="note" text-anchor="start">plancher, protections et variations de suspension.</text><text x="875" y="269" class="small" text-anchor="start">À obtenir par vue de dessous ou mesures cotées.</text>
+<line x1="64" y1="807" x2="1436" y2="807" class="thin" />
+<text x="66" y="834" class="footer" text-anchor="start">Sources : Hyundai USA 2025 Elantra ; manuel propriétaire 2025, chapitre 10.</text>
+<text x="1434" y="834" class="footer" text-anchor="end">SCHEMAS PRÉLIMINAIRES — NON COTÉS POUR FABRICATION</text>
+</svg>
