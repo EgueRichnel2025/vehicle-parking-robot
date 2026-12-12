@@ -1,160 +1,205 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Vehicle Parking Robot
 
-**Prototype numérique d’un système robotisé de prise en charge et de déplacement de véhicules.**
-Dépôt d’ingénierie regroupant conception mécanique, géométrie 3D, commande, expériences de simulation et documentation technique.
+<p align="center">
+  <strong>Étude d’un système robotisé capable de prendre en charge et de déplacer un véhicule dans un parking.</strong>
+  <br>
+  <em>Conception mécanique · CAO paramétrique · commande · simulation physique</em>
+</p>
 
-> **Statut — 12 décembre 2026 :** plusieurs sous-systèmes disposent de modèles CAO, de scripts et d’expériences isolées. L’intégration complète des deux plateformes, du véhicule, de la mobilité, de la perception et de la navigation reste en développement. Le projet n’est pas un produit prêt à être déployé.
+<p align="center">
+  <a href="https://github.com/EgueRichnel2025/vehicle-parking-robot/actions/workflows/ci.yml">
+    <img src="https://github.com/EgueRichnel2025/vehicle-parking-robot/actions/workflows/ci.yml/badge.svg?branch=main" alt="Python CI">
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.12%20to%203.14-blue" alt="Python 3.12 to 3.14">
+  <img src="https://img.shields.io/badge/Project-prototype%20num%C3%A9rique-orange" alt="Prototype numérique">
+</p>
 
-## 1. Objectif du projet
+<p align="center">
+  <img src="assets/renders/vehicle_two_robot_tread_lift_system_v1.png"
+       alt="Assemblage CAO de concept : deux plateformes robotisées sous un véhicule, avec quatre modules de prise en charge des pneus"
+       width="100%">
+</p>
 
-Étudier un système capable de déplacer un véhicule dans un parking sans lui demander d’effectuer lui-même sa manœuvre de stationnement. Le concept de travail repose sur **deux plateformes mobiles coordonnées** : l’une prend en charge les roues de l’essieu avant, l’autre celles de l’essieu arrière. Elles doivent s’approcher du véhicule, s’insérer sous lui, prendre appui sur les pneus, le soulever, le transporter puis le déposer à sa destination.
+<p align="center">
+  <em>Vue d’ensemble CAO du concept à deux robots et quatre modules de levage sous les pneus.</em>
+</p>
 
-Le projet s’inspire fonctionnellement des robots de stationnement présentés par Hyundai WIA. Cette référence industrielle sert à guider l’étude ; elle ne signifie ni reproduction exacte du produit ni équivalence de performances.
+> **État au 12 décembre 2026 — prototype numérique en développement.** Le dépôt regroupe plusieurs sous-systèmes conçus et étudiés séparément. L’intégration complète des deux plateformes, de leur mobilité, de la perception et de la navigation reste à réaliser. Aucun prototype physique n’est présenté comme construit ou qualifié.
 
-La première cible est un **prototype numérique** permettant d’étudier la géométrie, les mécanismes, les commandes et les séquences opérationnelles. La fabrication, les essais avec un véhicule réel et toute qualification de sécurité sont hors du périmètre actuel.
+## Le concept
 
-## 2. État technique
+Le système étudié repose sur **deux plateformes mobiles coordonnées** : l’une prend en charge les roues de l’essieu avant, l’autre celles de l’essieu arrière. Chaque roue est associée à un module de levage. Le but est de déplacer le véhicule sans lui demander d’effectuer lui-même sa manœuvre de stationnement.
 
-Le dépôt contient actuellement :
+Le concept mécanique représenté dans la vue d’ensemble comprend quatre modules de prise en charge des pneus. Chaque module est étudié autour de bras de support, de rouleaux, d’un chariot à coin synchronisé et de dispositifs de retenue et de verrouillage.
 
-- des générateurs CAO et des exports géométriques du robot, du véhicule et de leurs assemblages ;
-- des études de soubassement et de dégagement, avec rapports de collision et hypothèses géométriques documentées ;
-- des concepts de mécanismes de levage des pneus, de vis–écrou, de transmission et de rétraction ;
-- un superviseur logiciel de levage et des expériences de commande/d’injection de défauts ;
-- des modèles MuJoCo et des scripts d’expériences couvrant notamment le levage, le transport, la dépose, le retrait de plateformes et des scénarios de mission ;
-- une documentation d’ingénierie, des résultats numériques et un journal des décisions et interventions.
+La séquence fonctionnelle envisagée est la suivante :
 
-### Ce qui n’est pas encore démontré
+1. **Approche et alignement** des plateformes avec le véhicule.
+2. **Insertion** des mécanismes sous les roues.
+3. **Prise de contact et levage** contrôlé des pneus.
+4. **Déplacement coordonné**, dépose du véhicule et retrait des plateformes.
 
-La présence d’un script, d’un modèle ou d’un résultat isolé ne signifie pas que la mission complète est intégrée ou validée. Restent notamment à consolider :
+Cette séquence décrit l’objectif d’ingénierie. Elle ne constitue pas la démonstration d’une mission complète déjà intégrée.
 
-- l’architecture définitive et le modèle assemblé des deux plateformes ;
-- la cinématique et la commande de mobilité des plateformes ;
-- l’intégration bout en bout de la prise en charge, du levage et du transport ;
-- la perception, la localisation, la planification et le suivi de trajectoire ;
-- les comportements de sécurité et les scénarios de défaut à l’échelle du système complet.
+<p align="center">
+  <img src="assets/renders/vehicle_lift_sequence_storyboard_v1.jpg"
+       alt="Storyboard conceptuel de la séquence de prise en charge et de levage du véhicule"
+       width="92%">
+</p>
+<p align="center">
+  <em>Storyboard de scénario simulé — déploiement, contact, levage et verrouillage ; l’état READY autorise la translation dans ce scénario à une levée simulée de 40 mm.</em>
+</p>
 
-Les géométries du véhicule et de son soubassement comportent encore des hypothèses. Les recouvrements, jeux et résultats numériques issus des modèles ne prouvent pas le passage réel sous un véhicule, la résistance des pièces, la stabilité d’un prototype ou sa sécurité. Les exports glTF/STL/OBJ sont des formats d’échange ou de visualisation ; ils ne doivent pas être confondus avec des plans de fabrication ou des sources CAO natives.
+## Exploration mécanique
 
-## 3. Organisation du dépôt
+Les rendus ci-dessous donnent deux niveaux de lecture : la géométrie d’une plateforme compacte déployée et le détail d’un module de levage.
 
-Le projet est conservé dans un **monorepo d’ingénierie** : les sources de conception, les modèles de simulation, les résultats et les preuves restent rapprochés pour préserver leur traçabilité.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/renders/parking_robot_compact_v2_deployed_iso.png"
+           alt="Vue isométrique d’une plateforme robotisée compacte déployée"
+           width="100%">
+      <strong>Plateforme compacte — V2</strong>
+      <br>
+      <sub>Configuration déployée du concept CAO.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/renders/wheel_lift_module_exploded_v1.png"
+           alt="Vue éclatée du module mécanique de levage d’une roue"
+           width="100%">
+      <strong>Module de levage</strong>
+      <br>
+      <sub>Vue éclatée d’inspection de la transmission et des composants.</sub>
+    </td>
+  </tr>
+</table>
+
+Les modèles CAO et leurs rapports associés sont répertoriés dans le [catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md). Les études de mécanismes, de transmission et de dégagement sont documentées séparément dans les dossiers cad, docs/mechanical et simulation.
+
+## Commande et simulation
+
+Le dépôt contient notamment :
+
+- un superviseur logiciel de levage et des expériences d’injection de défauts ;
+- des modèles physiques et des scènes MuJoCo ;
+- des études isolées du contact roue–rouleaux, des hauteurs de levage, des efforts et des mécanismes de transmission ;
+- des scénarios de mission qui explorent progressivement les étapes de transport, de dépose et de retrait.
+
+Les résultats de simulation sont des résultats de modèles et d’expériences délimités par leurs hypothèses. Ils ne démontrent pas à eux seuls les performances d’un robot réel, la résistance des pièces ou la sécurité du système complet.
+
+## État du projet et limites connues
+
+| Domaine | État actuel |
+|---|---|
+| Géométrie CAO du robot et du véhicule | Plusieurs modèles et exports disponibles ; hypothèses géométriques encore présentes. |
+| Mécanismes de levage et de déploiement | Plusieurs concepts et études de sous-systèmes documentés. |
+| Commande du levage | Superviseur logiciel et essais isolés disponibles. |
+| Simulation physique | Modèles MuJoCo et expériences ciblées disponibles. |
+| Intégration des deux plateformes | En développement ; intégration bout en bout non démontrée. |
+| Mobilité, perception et navigation | Architecture et frontières de modules en cours de construction. |
+| Prototype physique et sécurité | Non réalisés / non validés dans ce dépôt. |
+
+**Ce que les rendus et simulations ne prouvent pas :**
+
+- le passage réel des plateformes sous un véhicule ;
+- la capacité de charge, la résistance à la fatigue ou la durée de vie des composants ;
+- la stabilité du véhicule et des plateformes dans toutes les conditions ;
+- la fiabilité de la coordination, de la perception ou de la navigation ;
+- la conformité à des exigences de sécurité pour une utilisation réelle.
+
+Les exports glTF, STL et OBJ sont des formats d’échange ou de visualisation. Ils ne doivent pas être assimilés à des plans de fabrication ou à des sources CAO natives. Les références photographiques et industrielles ont leur propre statut de droits ; voir l’audit indiqué dans la section Licences.
+
+## Organisation du dépôt
+
+Le projet est conservé dans un **monorepo d’ingénierie** afin de rapprocher les sources de conception, les modèles, les expériences, les résultats et leur documentation.
 
 | Répertoire | Responsabilité |
 |---|---|
-| `cad/robot/` | Générateurs, paramètres et outils de conception des robots et mécanismes. |
-| `cad/vehicle/` | Modèle de référence, soubassement, mesures et études du véhicule. |
-| `cad/exports/` | Exports géométriques du robot et du véhicule. |
-| `cad/assemblies/` | Assemblages véhicule–robot et sous-systèmes intégrés. |
-| `cad/reports/` | Rapports de géométrie, de collision et de dimensionnement. |
-| `assets/` | Références, schémas, rendus et médias du projet. |
-| `simulation/models/` | Modèles physiques et ressources associées, notamment MJCF. |
-| `simulation/worlds/` | Scènes et environnements de simulation. |
-| `simulation/scenarios/` | Configurations de scénarios et paramètres de mission. |
-| `simulation/experiments/` | Scripts regroupés par domaine : `dynamics/`, `mechanical-design/`, `integration/`, `mission-scenarios/`, `scenes/` et `visualization/`. |
-| `simulation/results/` | Résultats numériques et rapports issus des expériences. |
-| `src/` | Modules Python du système : contrôle, coordination, navigation et perception. |
-| `tests/` | Vérifications automatisées du dépôt. |
-| `docs/` | Spécifications, documentation mécanique, architecture logicielle, validation et feuille de route. |
-| `logs/` | Journal d’ingénierie et historique des travaux. |
+| cad/ | Générateurs, modèles, exports, assemblages et rapports de conception. |
+| src/ | Modules logiciels de contrôle, coordination, navigation et perception. |
+| simulation/ | Modèles, mondes, scénarios, expériences et résultats MuJoCo. |
+| assets/ | Rendus, diagrammes, animations et références du projet. |
+| tests/ | Vérifications automatisées. |
+| docs/ | Spécifications, conception mécanique, architecture et validation. |
+| tools/ | Outils de développement et d’inspection. |
+| logs/ | Journal d’ingénierie et historique des travaux. |
 
-Les dossiers `src/coordination/`, `src/navigation/` et `src/perception/` définissent actuellement des frontières de modules ; ils ne constituent pas encore des piles fonctionnelles complètes. L’implémentation active du cœur de commande se trouve notamment dans `src/control/lift_supervisor.py`.
+Les dossiers src/coordination/, src/navigation/ et src/perception/ définissent pour l’instant des frontières de modules ; ils ne représentent pas encore des piles fonctionnelles complètes. L’implémentation active du cœur de commande comprend notamment src/control/lift_supervisor.py.
 
-## 4. Démarrer dans le dépôt
+## Démarrer dans le dépôt
 
-Le projet requiert **Python 3.12 ou supérieur, et inférieur à 3.15**. Les dépendances sont réparties en profils optionnels afin d’éviter d’installer les bibliothèques de simulation ou de visualisation pour travailler uniquement sur le cœur logiciel.
+Le projet requiert **Python 3.12 ou supérieur, et inférieur à 3.15**. Les dépendances sont réparties en profils optionnels pour éviter d’installer les bibliothèques de CAO, de simulation ou de perception lorsqu’elles ne sont pas nécessaires.
 
-Depuis la racine du dépôt, créer un environnement de développement minimal :
+Créer un environnement de développement minimal depuis la racine :
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev]"
-```
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -e ".[dev]"
 
-Lancer les tests automatisés :
+Lancer les tests :
 
-```bash
-python -m pytest -q
-```
+    python -m pytest -q
 
 ### Installer une pile spécialisée
 
 Dans un environnement virtuel séparé, installer uniquement les dépendances nécessaires :
 
-```bash
-# Physique multibody avec MuJoCo
-python3 -m venv .venv-physics
-source .venv-physics/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-physics.txt
-```
+    # Simulation physique avec MuJoCo
+    python3 -m venv .venv-physics
+    source .venv-physics/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements-physics.txt
 
-```bash
-# CAO et visualisation 3D
-python3 -m venv .venv-cad
-source .venv-cad/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-cad.txt
-```
+    # CAO et visualisation 3D
+    python3 -m venv .venv-cad
+    source .venv-cad/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements-cad.txt
 
-```bash
-# Traitement d’images et perception
-python3 -m venv .venv-perception
-source .venv-perception/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-perception.txt
-```
+    # Traitement d’images et perception
+    python3 -m venv .venv-perception
+    source .venv-perception/bin/activate
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements-perception.txt
 
-`requirements-dev.txt` installe l’ensemble des extras du projet ; il est plus lourd que l’environnement minimal. Éviter d’installer ces dépendances dans le Python système.
+requirements-dev.txt installe l’ensemble des extras et est plus lourd que l’environnement minimal. Éviter d’installer ces dépendances dans le Python système.
 
-Pour afficher les options du visualiseur CAO sans lancer de génération :
+Pour consulter les options du visualiseur CAO :
 
-```bash
-python cad/tools/view_model.py --help
-```
+    python cad/tools/view_model.py --help
 
-Les scripts de construction CAO et les expériences peuvent écrire ou remplacer des fichiers dans `cad/`, `simulation/models/`, `simulation/results/`, `assets/renders/` ou `assets/animations/`. Avant d’en lancer un, lire ses chemins d’entrée/sortie et vérifier les fichiers existants. Une simple vérification de syntaxe ou un test automatisé ne nécessite pas de reconstruire les modèles ni les médias.
+Les scripts de construction et les expériences peuvent écrire ou remplacer des fichiers dans cad/, simulation/, assets/ ou leurs sous-dossiers. Avant d’en lancer un, lire ses chemins d’entrée et de sortie et vérifier les fichiers existants.
 
-## 5. Repères documentaires
+## Documentation technique
 
 | Sujet | Document |
 |---|---|
 | Exigences et cycle fonctionnel | [Spécification fonctionnelle](docs/project/specifications/functional-specification.md) |
-| Feuille de route détaillée | [Roadmap de la démonstration complète](docs/project/PROJECT_ROADMAP_COMPLETE_DEMONSTRATION_V1.md) |
-| Registre des tâches | [Registre de tâches — statuts, preuves et limites](docs/project/project-task-register-v1.csv) |
+| Feuille de route | [Roadmap de la démonstration complète](docs/project/PROJECT_ROADMAP_COMPLETE_DEMONSTRATION_V1.md) |
+| Avancement détaillé | [Registre des tâches et preuves](docs/project/project-task-register-v1.csv) |
 | Véhicule de référence | [Étude des véhicules candidats](docs/project/research/reference-vehicle-study.md) |
 | Mécanismes de levage | [Conception du mécanisme de levage](docs/mechanical/wheel-lift-mechanism-design.md) |
 | Dégagement sous caisse | [Étude du soubassement](docs/mechanical/underbody-clearance-study.md) |
-| Catalogue des modèles robot | [Catalogue CAO du robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md) |
-| Architecture des piles logicielles | [Frontières et environnements logiciels](docs/software/architecture/STACKS_AND_BOUNDARIES.md) |
-| Architecture et migration du dépôt | [Plan initial d’architecture (historique)](docs/REPOSITORY_ARCHITECTURE_TARGET_2026-12-11.md) · [État de migration fichier par fichier](docs/REPOSITORY_MIGRATION_MAP_2026-12-11.csv) |
-| Déroulé de la démonstration | [Storyboard](docs/project/presentation/DEMO_STORYBOARD_V1.md) |
-| Contribution au dépôt | [Guide de contribution](CONTRIBUTING.md) |
-| Conduite et signalement | [Code de conduite](CODE_OF_CONDUCT.md) |
+| Catalogue CAO | [Catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md) |
+| Architecture logicielle | [Frontières et environnements logiciels](docs/software/architecture/STACKS_AND_BOUNDARIES.md) |
+| Migration du dépôt | [Matrice de migration fichier par fichier](docs/REPOSITORY_MIGRATION_MAP_2026-12-11.csv) |
+| Déroulé de démonstration | [Storyboard](docs/project/presentation/DEMO_STORYBOARD_V1.md) |
 
-## 6. Travailler sur le projet
+## Contribuer
 
-Avant de modifier un sous-système, consulter sa documentation, ses scripts de génération, ses dépendances et les résultats déjà présents. Pour garder le dépôt compréhensible et reproductible :
+Les contributions doivent préserver la traçabilité entre hypothèses, modèles, résultats et validations. Avant de modifier un sous-système, consulter sa documentation, ses scripts de génération, ses dépendances et les résultats existants.
 
-1. effectuer les changements par petits lots cohérents ;
-2. préserver les résultats et les fichiers locaux qui ne font pas partie du changement ;
-3. mettre à jour les chemins, imports, documentations et tests concernés ;
-4. distinguer explicitement mesures documentées, hypothèses, résultats simulés et éléments non validés ;
-5. consigner les décisions, problèmes rencontrés et validations dans le journal d’ingénierie.
+- [Guide de contribution](CONTRIBUTING.md)
+- [Code de conduite](CODE_OF_CONDUCT.md)
+- Formulaires d’issues et modèle de pull request dans .github/
 
-Les essais logiciels et les simulations vérifient seulement les propriétés couvertes par leurs tests et leurs modèles. Ils ne remplacent pas une analyse de sécurité, des essais instrumentés ni une validation physique. Les rapports de bug et propositions de fonctionnalités utilisent les formulaires GitHub du dossier .github/ISSUE_TEMPLATE/; les pull requests disposent d'un modèle dédié et sont contrôlées par GitHub Actions sur Python 3.12 à 3.14.
+Les changements logiciels sont contrôlés par GitHub Actions sur Python 3.12, 3.13 et 3.14.
 
 ## Licences et réutilisation
 
-Le dépôt utilise plusieurs licences selon la nature des fichiers : Apache-2.0
-pour le code et les modèles de simulation source, CERN-OHL-W-2.0 pour les
-futures sources matérielles éligibles, et CC-BY-4.0 pour la documentation et
-les schémas originaux explicitement marqués. Les photographies, références
-industrielles, exports, rendus et résultats ne sont pas automatiquement
-couverts. Consulter [`LICENSE`](LICENSE) et [`LICENSES/README.md`](LICENSES/README.md)
-avant toute réutilisation.
+Le dépôt utilise plusieurs licences selon la nature des fichiers : Apache-2.0 pour le code et les modèles de simulation source, CERN-OHL-W-2.0 pour les futures sources matérielles éligibles, et CC-BY-4.0 pour la documentation et les schémas originaux explicitement marqués. Les photographies, références industrielles, exports, rendus et résultats ne sont pas automatiquement couverts.
 
-Un audit des médias tiers et un registre de provenance sont disponibles dans [`l’audit des droits des ressources tierces`](docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md) et son [registre CSV](docs/project/repository/THIRD_PARTY_ASSET_REGISTER_2026-12-12.csv).
+Consulter [LICENSE](LICENSE) et [LICENSES/README.md](LICENSES/README.md) avant toute réutilisation. L’[audit des droits des ressources tierces](docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md) et son [registre de provenance](docs/project/repository/THIRD_PARTY_ASSET_REGISTER_2026-12-12.csv) précisent le statut des médias de référence.
