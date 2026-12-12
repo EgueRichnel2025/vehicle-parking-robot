@@ -1,0 +1,196 @@
+{
+  "model": "arm_pivot_crossroller_v1",
+  "status": "preliminary load-screen and visual assembly; not production design",
+  "basis": {
+    "vehicle_mass_kg": 1600.0,
+    "front_axle_fraction": 0.6,
+    "dynamic_factor": 1.5,
+    "arm_imbalance_fraction": 0.6,
+    "arm_span_mm": 668.0,
+    "pivot_factor": 1.3,
+    "controlling_arm_vertical_load_N": 4237.92,
+    "nominal_root_moment_Nm": 2830.9305600000002,
+    "design_axial_load_N": 5509.296,
+    "design_tilting_moment_Nm": 3680.2097280000003,
+    "radial_load_sensitivity_kN": [
+      0.0,
+      5.0,
+      10.0
+    ]
+  },
+  "bearing": {
+    "manufacturer": "THK",
+    "series": "RB-H crossed-roller ring",
+    "designation": "RB20035H",
+    "configuration": "inner ring rotation; split outer ring fixed in support housing",
+    "bore_d_mm": 200.0,
+    "outer_d_D_mm": 295.0,
+    "roller_pitch_d_dp_mm": 247.7,
+    "width_B_mm": 35.0,
+    "dynamic_load_C_kN": 175.0,
+    "static_load_C0_kN": 296.0,
+    "mass_kg": 9.82,
+    "source_catalog": "THK RB-H/RE-H/RU-H Cross-Roller Ring, Specification Table RB-H"
+  },
+  "THK_equations": {
+    "static_equivalent_load": "P0 = X0*(Fr + 2*M/dp) + Y0*Fa; X0=1, Y0=0.44",
+    "dynamic_equivalent_load": "Pc = X*(Fr + 2*M/dp) + Y*Fa; X=1, Y=0.45 for Fa/(Fr+2M/dp)<=1.5",
+    "static_permissible_moment": "M0 = C0*(dp/2)*1e-3",
+    "THK_static_factor_guidance": "minimum 1-2 normal, 2-3 impact; THK recommends 7 or above for better life/performance",
+    "source": "THK Cross-Roller Ring Series catalogue and RB-H/RE-H/RU-H catalogue"
+  },
+  "loads": {
+    "cases": [
+      {
+        "Fr_sensitivity_kN": 0.0,
+        "Fa_design_kN": 5.509296,
+        "M_design_kNm": 3.6802097280000003,
+        "2M_over_dp_kN": 29.71505634234962,
+        "static_equivalent_radial_P0_kN": 32.139146582349625,
+        "static_safety_factor_C0_over_P0": 9.209952082628078,
+        "dynamic_equivalent_radial_Pc_kN": 32.19423954234962,
+        "C_over_Pc_ratio": 5.435755044619017,
+        "passes_THK_recommended_static_factor_7": true,
+        "formula_load_ratio_Fa_over_Fr_plus_2Mdp": 0.18540419161676644
+      },
+      {
+        "Fr_sensitivity_kN": 5.0,
+        "Fa_design_kN": 5.509296,
+        "M_design_kNm": 3.6802097280000003,
+        "2M_over_dp_kN": 29.71505634234962,
+        "static_equivalent_radial_P0_kN": 37.13914658234962,
+        "static_safety_factor_C0_over_P0": 7.970026972581918,
+        "dynamic_equivalent_radial_Pc_kN": 37.19423954234962,
+        "C_over_Pc_ratio": 4.705029653872713,
+        "passes_THK_recommended_static_factor_7": true,
+        "formula_load_ratio_Fa_over_Fr_plus_2Mdp": 0.15870047698234888
+      },
+      {
+        "Fr_sensitivity_kN": 10.0,
+        "Fa_design_kN": 5.509296,
+        "M_design_kNm": 3.6802097280000003,
+        "2M_over_dp_kN": 29.71505634234962,
+        "static_equivalent_radial_P0_kN": 42.13914658234962,
+        "static_safety_factor_C0_over_P0": 7.024347287659176,
+        "dynamic_equivalent_radial_Pc_kN": 42.19423954234962,
+        "C_over_Pc_ratio": 4.147485578555233,
+        "passes_THK_recommended_static_factor_7": true,
+        "formula_load_ratio_Fa_over_Fr_plus_2Mdp": 0.1387205887990957
+      }
+    ],
+    "static_permissible_moment_M0_kNm": 36.6596,
+    "M0_over_design_moment": 9.961280119739957,
+    "max_radial_sensitivity_for_static_factor_7_kN": 10.14656770336466,
+    "candidate_comparison_at_Fr5kN": [
+      {
+        "model": "RB20030H",
+        "dp_mm": 240.0,
+        "D_mm": 280.0,
+        "B_mm": 30.0,
+        "C_kN": 130.0,
+        "C0_kN": 229.0,
+        "mass_kg": 6.82,
+        "P0_kN_at_Fr5": 38.09250464,
+        "static_safety_factor_at_Fr5": 6.011681357374772,
+        "static_moment_M0_kNm": 27.48
+      },
+      {
+        "model": "RB20035H",
+        "dp_mm": 247.7,
+        "D_mm": 295.0,
+        "B_mm": 35.0,
+        "C_kN": 175.0,
+        "C0_kN": 296.0,
+        "mass_kg": 9.82,
+        "P0_kN_at_Fr5": 37.13914658234962,
+        "static_safety_factor_at_Fr5": 7.970026972581918,
+        "static_moment_M0_kNm": 36.6596
+      },
+      {
+        "model": "RB25030H",
+        "dp_mm": 287.5,
+        "D_mm": 330.0,
+        "B_mm": 30.0,
+        "C_kN": 147.0,
+        "C0_kN": 283.0,
+        "mass_kg": 8.27,
+        "P0_kN_at_Fr5": 33.02554921739131,
+        "static_safety_factor_at_Fr5": 8.569123200257689,
+        "static_moment_M0_kNm": 40.68125
+      },
+      {
+        "model": "RB25040H",
+        "dp_mm": 300.7,
+        "D_mm": 355.0,
+        "B_mm": 40.0,
+        "C_kN": 224.0,
+        "C0_kN": 403.0,
+        "mass_kg": 15.1,
+        "P0_kN_at_Fr5": 31.90170732014633,
+        "static_safety_factor_at_Fr5": 12.632552733173013,
+        "static_moment_M0_kNm": 60.591049999999996
+      }
+    ]
+  },
+  "shaft_screen": {
+    "central_neck_diameter_mm": 80.0,
+    "material_yield_assumed_MPa": 355.0,
+    "solid_circular_section_modulus_mm3": 50265.48245743669,
+    "nominal_bending_stress_MPa": 73.21544622825996,
+    "nominal_yield_factor": 4.848703631379028,
+    "limitations": "Nominal section screening only; no stress concentrations, flange flexibility, keyways, bolt group, weld, fatigue or finite-element analysis."
+  },
+  "packaging": {
+    "current_frame_mm": [
+      620.0,
+      384.0
+    ],
+    "current_pivot_mm": [
+      220.0,
+      168.0,
+      25.0
+    ],
+    "support_flange_od_mm": 350.0,
+    "support_flange_thickness_mm": 20.0,
+    "bearing_height_mm": 35.0,
+    "rotor_flange_thickness_mm": 20.0,
+    "pivot_stack_height_mm": 75.0,
+    "robot_height_reference_mm": 90.0,
+    "current_frame_fit": false,
+    "overhang_x_mm": 85.0,
+    "overhang_outboard_y_mm": 151.0,
+    "overhang_inboard_y_mm": 0.0,
+    "finding": "The bearing and support flange cannot be fully supported inside the current 620x384 mm frame at the current pivot location (220,168). A local outrigger/frame redesign or pivot relocation is mandatory before integration."
+  },
+  "checks": {
+    "bearing_model_has_catalog_dimensions": true,
+    "THK_static_equivalent_load_formula_applied": true,
+    "THK_dynamic_equivalent_load_formula_applied": true,
+    "static_factor_meets_THK_recommended_7_at_Fr5kN": true,
+    "static_moment_rating_exceeds_design_moment": true,
+    "hub_neck_nominal_yield_factor_above_2": true,
+    "bearing_plus_support_flange_stack_below_90mm": true,
+    "support_flange_covers_bearing_OD": true,
+    "overhang_from_current_base_is_quantified": true
+  },
+  "checks_passed": 9,
+  "checks_total": 9,
+  "integration_ready": false,
+  "limitations": [
+    "Vehicle mass, axle distribution, dynamic factor and arm imbalance are inherited preliminary assumptions, not verified vehicle data.",
+    "The 5 kN radial load is a sensitivity case, not a measured or complete lateral load case.",
+    "The catalogue RB20035H load ratings are not a substitute for THK's application-specific selection and approval.",
+    "The bearing support flange and outer-ring clamp must support the raceway over the full circumference; the current base envelope does not do this.",
+    "The outer ring split/clamp, bolt pattern, bolt preloads, flange thickness, local frame stiffness, flatness and surface finish have not been designed.",
+    "The 80 mm hub neck calculation is a simple nominal bending screen and is not a finished shaft design.",
+    "The pivot yaw-lock pin is a position-lock placeholder only; its shear, bearing, impact and fail-safe behavior are not calculated.",
+    "No fatigue/life calculation for oscillatory motion, lubrication, fretting, contamination, thermal, tolerance, stress/FEA or physical testing is complete."
+  ],
+  "outputs": {
+    "gltf": "cad/exports/robot/mechanisms/arm-pivots/arm_pivot_crossroller_v1.gltf",
+    "main": "assets/renders/arm_pivot_crossroller_v1.png",
+    "top": "assets/renders/arm_pivot_crossroller_v1_top.png",
+    "board": "assets/renders/arm_pivot_crossroller_v1_board.png",
+    "load_cases_csv": "simulation/results/arm_pivot_crossroller_v1_load_cases.csv"
+  }
+}
