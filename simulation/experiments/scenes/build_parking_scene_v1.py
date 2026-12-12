@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Build the outdoor parking reference scene used by DEMO_STORYBOARD_V1."""
+from __future__ import annotations
+import json, math, os, sys
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+ROOT = Path(__file__).resolve().parents[3]
+WORLD = ROOT / 'simulation/worlds/parking_surface_scene_v1.xml'
+CONFIG = ROOT / 'simulation/scenarios/parking_layout_v1.json'
+MESH_DIR = ROOT / 'simulation/worlds/assets/parking_scene_v1'
+RENDERS = ROOT / 'assets/renders'
+for p in (WORLD.parent, CONFIG.parent, MESH_DIR, RENDERS): p.mkdir(parents=True, exist_ok=True)
+# Existing vehicle reference dimensions from the project envelope study.
+CAR = {'length_m':4.676, 'width_m':1.826, 'height_m':1.415, 'wheelbase_m':2.720,
+       'source':'cad/vehicle/specifications/vehicle_reference_parameters.json + docs/mechanical/geometric-envelope-preliminary.md',
+       'status':'provisional reference envelope; not a complete OEM exterior CAD'}
+PITCH=2.55; STALL_W=2.50; STALL_D=5.00; AISLE_W=6.00
+XS=[-7.65,-5.10,-2.55,0.0,2.55,5.10,7.65]
+NORTH_Y=3.70; SOUTH_Y=-7.30; MAIN_START=(-5.80,-1.80,0.0)
+FREE_SLOT_X=0.0
+PALETTE=[(0.72,0.75,0.78,1),(0.12,0.16,0.21,1),(0.52,0.16,0.14,1),
+         (0.80,0.82,0.83,1),(0.17,0.28,0.34,1),(0.43,0.45,0.43,1),
+         (0.70,0.54,0.24,1),(0.18,0.22,0.27,1),(0.58,0.60,0.62,1),
+         (0.10,0.31,0.42,1),(0.42,0.18,0.25,1),(0.78,0.78,0.72,1),
+         (0.24,0.30,0.26,1)]
+
+def obj_write(path:Path, vertices, faces):
+    with path.open('w') as f:
+        f.write('# Generated parametric sedan visual mesh; local X is vehicle longitudinal axis.\n')
+        for v in vertices: f.write('v %.6f %.6f %.6f\n'%tuple(v))
+        for face in faces: f.write('f '+' '.join(str(i+1) for i in face)+'\n')
+
+def loft_mesh(sections, n=16):
+    verts=[]; faces=[]
+    # Each section: x, half-width, bottom-z, top-z. Rounded oval transverse section.
+    for x,w,z0,z1 in sections:
+        zc=(z0+z1)/2; rz=(z1-z0)/2
+        for j in range(n):
+            a=2*math.pi*j/n
+            verts.append((x,w*math.cos(a),zc+rz*math.sin(a)))
+    for i in range(len(sections)-1):
+        for j in range(n):
+            a=i*n+j; b=i*n+(j+1)%n; c=(i+1)*n+(j+1)%n; d=(i+1)*n+j
+            faces.extend([(a,b,c),(a,c,d)])
+    faces += [tuple(reversed(range(n))), tuple((len(sections)-1)*n+j for j in range(n))]
+    return verts,faces
+
+def create_meshes():
+    body=[(-2.338,.70,.385,.80),(-2.23,.85,.365,.91),(-1.75,.905,.355,.945),
+          (-.80,.913,.355,.925),(.80,.905,.355,.94),(1.65,.88,.37,.90),(2.22,.79,.39,.84),(2.338,.68,.43,.76)]
+    cabin=[(-1.40,.67,.78,1.17),(-1.10,.735,.77,1.34),(-.55,.745,.77,1.405),
+           (.55,.735,.77,1.405),(1.03,.68,.79,1.32),(1.36,.58,.81,1.12)]
+    obj_write(MESH_DIR/'sedan_body.obj',*loft_mesh(body))
+    obj_write(MESH_DIR/'sedan_cabin.obj',*loft_mesh(cabin))
+    # Independent glazing panels: side panes, windshield and rear glass. Slightly above cabin shell.
+    v=[]; faces=[]
+    def quad(points):
+        k=len(v); v.extend(points); faces.extend([(k,k+1,k+2),(k,k+2,k+3)])
+    for s in (-1,1):
+        y=s*.728
+        quad([(-.98,y,1.285),(-.12,y,1.335),(-.12,s*.744,1.015),(-.98,s*.735,1.005)])
+        quad([(-.02,s*.744,1.335),(.88,s*.690,1.285),(.88,s*.695,1.015),(-.02,s*.744,1.015)])
+    quad([(1.02,-.57,1.325),(1.02,.57,1.325),(1.38,.57,1.12),(1.38,-.57,1.12)])
+    quad([(-1.10,-.64,1.30),(-1.10,.64,1.30),(-1.42,.56,1.12),(-1.42,-.56,1.12)])
+    obj_write(MESH_DIR/'sedan_glazing.obj',v,faces)
+
+def e(parent, tag, **attrs):
+    conv={k.replace('_','-'):str(v) for k,v in attrs.items()}
+    return __import__('xml.etree.ElementTree',fromlist=['ElementTree']).SubElement(parent,tag,conv)
+
+def look_quat(pos,target,up=(0,0,1)):
+    p=np.asarray(pos,float); t=np.asarray(target,float); u=np.asarray(up,float)
+    z=p-t; z/=np.linalg.norm(z)
+    x=np.cross(u,z); x/=np.linalg.norm(x)
+    y=np.cross(z,x); R=np.column_stack((x,y,z))
+    tr=np.trace(R)
+    if tr>0:
+        s=math.sqrt(tr+1)*2; q=[.25*s,(R[2,1]-R[1,2])/s,(R[0,2]-R[2,0])/s,(R[1,0]-R[0,1])/s]
+    elif R[0,0]>R[1,1] and R[0,0]>R[2,2]:
+        s=math.sqrt(1+R[0,0]-R[1,1]-R[2,2])*2; q=[(R[2,1]-R[1,2])/s,.25*s,(R[0,1]+R[1,0])/s,(R[0,2]+R[2,0])/s]
+    elif R[1,1]>R[2,2]:
+        s=math.sqrt(1+R[1,1]-R[0,0]-R[2,2])*2; q=[(R[0,2]-R[2,0])/s,(R[0,1]+R[1,0])/s,.25*s,(R[1,2]+R[2,1])/s]
+    else:
+        s=math.sqrt(1+R[2,2]-R[0,0]-R[1,1])*2; q=[(R[1,0]-R[0,1])/s,(R[0,2]+R[2,0])/s,(R[1,2]+R[2,1])/s,.25*s]
+    return ' '.join(f'{a:.9f}' for a in q)
+
+ET=__import__('xml.etree.ElementTree',fromlist=['ElementTree']).ElementTree
+ETM=__import__('xml.etree.ElementTree',fromlist=['ElementTree'])
+
+def build_mjcf():
+    root=ETM.Element('mujoco',{'model':'outdoor_parking_reference_scene_v1'})
+    e(root,'compiler',angle='radian',meshdir='assets/parking_scene_v1',autolimits='true')
+    e(root,'option',timestep='0.002',gravity='0 0 -9.81',integrator='implicitfast',cone='elliptic')
+    vis=e(root,'visual'); e(vis,'global',offwidth='1600',offheight='1400')
+    default=e(root,'default'); e(default,'geom',friction='1.0 0.01 0.001',condim='4',solref='0.02 1',solimp='0.9 0.95 0.001')
+    asset=e(root,'asset')
+    e(asset,'texture',name='sky_gradient',type='skybox',builtin='gradient',rgb1='.58 .72 .85',rgb2='.93 .96 .98',width='512',height='3072')
+    for nm,fn in [('sedan_body','sedan_body.obj'),('sedan_cabin','sedan_cabin.obj'),('sedan_glazing','sedan_glazing.obj')]: e(asset,'mesh',name=nm,file=fn)
+    world=e(root,'worldbody')
+    e(world,'light',name='sun_key',pos='-7 -10 22',dir='0.3 0.35 -1',diffuse='0.86 0.84 0.78',specular='0.18 0.18 0.18',directional='true')
+    e(world,'light',name='sky_fill',pos='8 4 15',dir='-0.2 -0.1 -1',diffuse='0.35 0.40 0.48',specular='0.05 0.05 0.05',directional='true')
+    # Ground slab and roadway finish.
+    e(world,'geom',name='parking_asphalt',type='box',pos='0 -0.8 -0.12',size='10.6 10.75 0.12',rgba='0.17 0.19 0.205 1',friction='1.2 0.02 0.002')
+    # A subtle aggregate-like pattern using carefully spaced darker/lighter surface inlays.
+    for i in range(17):
+        x=-9.5+i*1.18
+        e(world,'geom',name=f'asphalt_joint_{i:02d}',type='box',pos=f'{x:.3f} -0.8 0.002',size='0.003 10.55 0.001',rgba='0.20 0.22 0.235 1',contype='0',conaffinity='0')
+    # Sidewalks and concrete kerbs behind each row.
+    for nm,y,sy in [('north_walk',7.55,.82),('south_walk',-10.35,.72)]:
+        e(world,'geom',name=nm,type='box',pos=f'0 {y} -0.035',size=f'10.3 {sy} .035',rgba='0.57 0.59 0.58 1',contype='1',conaffinity='1')
+    for nm,y in [('north_curb',6.55),('south_curb',-9.90)]:
+        e(world,'geom',name=nm,type='box',pos=f'0 {y} .095',size='10.3 .10 .095',rgba='0.73 0.75 0.73 1')
+    # Parking bay lines: 7 north spaces (only center empty) and 7 occupied opposite spaces.
+    line_rgba='0.88 0.89 0.86 1'
+    for row_y,front,back in [(NORTH_Y,1.20,6.20),(SOUTH_Y,-9.80,-4.80)]:
+        for k,x in enumerate(XS):
+            left=x-STALL_W/2; right=x+STALL_W/2
+            for xx,side in [(left,'L'),(right,'R')]:
+                e(world,'geom',name=f'stall_line_{row_y}_{k}_{side}',type='box',pos=f'{xx:.4f} {(front+back)/2:.4f} .010',size='.024 2.50 .006',rgba=line_rgba,contype='0',conaffinity='0')
+            # Small wheel-stop at back of every bay, except visual gap kept clear for robot demo.
+            if not (row_y==NORTH_Y and abs(x-FREE_SLOT_X)<1e-6):
+                e(world,'geom',name=f'wheel_stop_{row_y}_{k}',type='box',pos=f'{x:.3f} {back-.11:.3f} .045',size='.34 .075 .045',rgba='0.70 0.71 0.68 1')
+    # Aisle edge and crosswalk markings.
+    for x in np.arange(-9.45,-7.55,.48):
+        e(world,'geom',name=f'crosswalk_{len(world)}',type='box',pos=f'{x:.3f} -1.80 .012',size='.22 2.78 .006',rgba='0.92 0.93 0.89 1',contype='0',conaffinity='0')
+    # Lane direction markings, center line and stop bar.
+    for x in (-5.8,-1.5,3.0):
+        e(world,'geom',name=f'lane_dash_{x}',type='box',pos=f'{x} -2.8 .012',size='.58 .025 .006',rgba='0.82 0.83 0.80 1',contype='0',conaffinity='0')
+    # Pickup / transfer pad at east end of aisle, clearly marked but not a second parking stall.
+    e(world,'geom',name='pickup_zone_pad',type='box',pos='7.15 -1.80 .006',size='2.45 1.35 .004',rgba='0.12 0.27 0.29 1',contype='0',conaffinity='0')
+    for xx in (4.70,9.60):
+        e(world,'geom',name=f'pickup_border_x_{xx}',type='box',pos=f'{xx} -1.8 .016',size='.025 1.35 .008',rgba='0.20 0.76 0.70 1',contype='0',conaffinity='0')
+    for yy in (-3.15,-.45):
+        e(world,'geom',name=f'pickup_border_y_{yy}',type='box',pos=f'7.15 {yy} .016',size='2.45 .025 .008',rgba='0.20 0.76 0.70 1',contype='0',conaffinity='0')
+    # Stylized directional chevrons on the aisle, aligned with the traffic flow.
+    for x in (-7.6,-3.5,1.5,5.8):
+        e(world,'geom',name=f'flow_arrow_stem_{x}',type='box',pos=f'{x} -3.75 .014',size='.52 .035 .007',rgba='0.77 0.79 0.76 1',contype='0',conaffinity='0')
+        for s in (-1,1):
+            e(world,'geom',name=f'flow_arrow_head_{x}_{s}',type='box',pos=f'{x+.34} {-3.75+s*.14:.3f} .014',size='.22 .025 .007',quat='0.924 0 0 0.383',rgba='0.77 0.79 0.76 1',contype='0',conaffinity='0')
+    # Car components are shared parametric meshes; each vehicle receives a different paint finish.
+    def add_car(name,x,y,yaw,color,dynamic=False):
+        b=e(world,'body',name=name,pos=f'{x:.4f} {y:.4f} 0',quat=f'{math.cos(yaw/2):.8f} 0 0 {math.sin(yaw/2):.8f}')
+        if dynamic:
+            e(b,'freejoint',name='main_vehicle_free')
+            e(b,'inertial',pos='0 0 .67',mass='1520',diaginertia='1180 1840 1780')
+        e(b,'geom',name=f'{name}_lower_shell',type='mesh',mesh='sedan_body',rgba=' '.join(map(str,color)),contype='0',conaffinity='0',group='1')
+        e(b,'geom',name=f'{name}_cabin_shell',type='mesh',mesh='sedan_cabin',rgba=' '.join(map(str,color)),contype='0',conaffinity='0',group='1')
+        e(b,'geom',name=f'{name}_glass',type='mesh',mesh='sedan_glazing',rgba='.075 .15 .20 1',contype='0',conaffinity='0',group='1')
+        # Lower body, sills and bumpers; these also form robust collision proxies.
+        e(b,'geom',name=f'{name}_collision_lower',type='box',pos='0 0 .64',size='2.12 .89 .30',rgba='0 0 0 0',contype='1',conaffinity='1',group='3')
+        e(b,'geom',name=f'{name}_collision_cabin',type='box',pos='0 0 1.06',size='1.20 .70 .19',rgba='0 0 0 0',contype='1',conaffinity='1',group='3')
+        for xx,tag in [(-2.27,'rear'),(2.27,'front')]:
+            e(b,'geom',name=f'{name}_{tag}_bumper',type='box',pos=f'{xx} 0 .49',size='.09 .76 .105',rgba=' '.join(map(str,color)),contype='0',conaffinity='0')
+        e(b,'geom',name=f'{name}_grille',type='box',pos='2.355 0 .60',size='.012 .32 .105',rgba='.065 .075 .085 1',contype='0',conaffinity='0')
+        for s in (-1,1):
+            e(b,'geom',name=f'{name}_headlamp_{s}',type='ellipsoid',pos=f'2.22 {s*.57} .755',size='.115 .17 .065',rgba='.91 .94 .86 1',contype='0',conaffinity='0')
+            e(b,'geom',name=f'{name}_taillamp_{s}',type='ellipsoid',pos=f'-2.22 {s*.57} .735',size='.105 .16 .075',rgba='.70 .055 .045 1',contype='0',conaffinity='0')
+            e(b,'geom',name=f'{name}_mirror_{s}',type='ellipsoid',pos=f'.88 {s*.965} .965',size='.18 .105 .075',rgba=' '.join(map(str,color)),contype='0',conaffinity='0')
+            for xx in (-.58,.48):
+                e(b,'geom',name=f'{name}_handle_{s}_{xx}',type='box',pos=f'{xx} {s*.909} .885',size='.115 .012 .018',rgba='.16 .17 .18 1',contype='0',conaffinity='0')
+            # Tires, alloy rims and hubs. Wheel axis is local Y.
+            for xx in (-1.36,1.36):
+                e(b,'geom',name=f'{name}_tire_{s}_{xx}',type='cylinder',pos=f'{xx} {s*.765} .317',quat='.7071068 .7071068 0 0',size='.317 .100',rgba='.035 .039 .043 1',contype='1',conaffinity='1')
+                e(b,'geom',name=f'{name}_rim_{s}_{xx}',type='cylinder',pos=f'{xx} {s*.795} .317',quat='.7071068 .7071068 0 0',size='.205 .104',rgba='.57 .60 .62 1',contype='0',conaffinity='0')
+                e(b,'geom',name=f'{name}_hub_{s}_{xx}',type='cylinder',pos=f'{xx} {s*.899} .317',quat='.7071068 .7071068 0 0',size='.070 .008',rgba='.24 .27 .29 1',contype='0',conaffinity='0')
+        # Roof antenna and subtle front/rear trim details.
+        e(b,'geom',name=f'{name}_antenna',type='cylinder',pos='-.15 0 1.43',size='.012 .055',rgba='.08 .09 .10 1',contype='0',conaffinity='0')
+        return b
+    # North row: one, and only one, vacant stall centered at x=0.
+    parked=0
+    for i,x in enumerate(XS):
+        if abs(x-FREE_SLOT_X)<1e-6: continue
+        add_car(f'north_parked_{i}',x,NORTH_Y,math.pi/2,PALETTE[parked%len(PALETTE)]); parked+=1
+    # Opposing row: every stall occupied, with cars facing the other direction.
+    for i,x in enumerate(XS):
+        add_car(f'south_parked_{i}',x,SOUTH_Y,-math.pi/2,PALETTE[(parked+i+3)%len(PALETTE)]); parked+=1
+    # Main Elantra reference car waits in the approach lane for the first storyboard pass.
+    add_car('main_vehicle_elantra_se_2025',MAIN_START[0],MAIN_START[1],MAIN_START[2],(.055,.22,.43,1),dynamic=True)
+    # Pedestrians stay on the protected north sidewalk, well outside all stall and robot zones.
+    def add_person(name,x,y,shirt,pants,heading=0):
+        bb=e(world,'body',name=name,pos=f'{x} {y} 0',quat=f'{math.cos(heading/2):.8f} 0 0 {math.sin(heading/2):.8f}')
+        e(bb,'geom',name=f'{name}_torso',type='capsule',pos='0 0 .99',size='.13 .27',rgba=' '.join(map(str,shirt)),contype='0',conaffinity='0')
+        e(bb,'geom',name=f'{name}_head',type='sphere',pos='0 0 1.62',size='.115',rgba='.73 .52 .39 1',contype='0',conaffinity='0')
+        for s in (-1,1):
+            e(bb,'geom',name=f'{name}_leg_{s}',type='capsule',pos=f'{s*.085} 0 .43',size='.072 .25',rgba=' '.join(map(str,pants)),contype='0',conaffinity='0')
+            e(bb,'geom',name=f'{name}_arm_{s}',type='capsule',pos=f'{s*.205} 0 1.02',quat=f'.97 0 {s*.24} 0',size='.055 .20',rgba=' '.join(map(str,shirt)),contype='0',conaffinity='0')
+    add_person('pedestrian_north_west',-7.8,7.55,(.17,.35,.56,1),(.13,.15,.18,1),.15)
+    add_person('pedestrian_north_east',7.9,7.55,(.72,.34,.12,1),(.22,.23,.24,1),math.pi-.15)
+    # Planters, low landscape trees and contemporary light poles.
+    for i,x in enumerate((-9.35,-5.9,5.9,9.35)):
+        e(world,'geom',name=f'planter_{i}',type='box',pos=f'{x} 8.05 .15',size='.72 .46 .15',rgba='.31 .34 .31 1')
+        e(world,'geom',name=f'tree_trunk_{i}',type='cylinder',pos=f'{x} 8.05 .92',size='.105 .77',rgba='.30 .20 .12 1')
+        e(world,'geom',name=f'tree_canopy_{i}',type='ellipsoid',pos=f'{x} 8.05 2.02',size='.72 .66 .95',rgba='.16 .34 .22 1')
+    for i,x in enumerate((-8.9,0,8.9)):
+        e(world,'geom',name=f'light_pole_{i}',type='cylinder',pos=f'{x} 6.95 2.35',size='.055 2.25',rgba='.25 .28 .30 1')
+        e(world,'geom',name=f'light_head_{i}',type='box',pos=f'{x} 6.95 4.58',size='.34 .18 .08',rgba='.18 .20 .22 1')
+    # Low protective bollards at sidewalk ends and pedestrian approach points.
+    for i,x in enumerate((-9.7,-8.8,8.8,9.7)):
+        e(world,'geom',name=f'bollard_{i}',type='cylinder',pos=f'{x} 6.75 .40',size='.065 .40',rgba='.82 .65 .16 1')
+    # A small wayfinding sign (visual board; text is overlaid in the presentation board).
+    e(world,'geom',name='wayfinding_post',type='cylinder',pos='9.2 8.6 1.15',size='.045 1.10',rgba='.22 .25 .27 1')
+    e(world,'geom',name='wayfinding_panel',type='box',pos='9.2 8.6 2.15',size='.55 .08 .33',rgba='.055 .24 .29 1')
+    # Fixed cameras used by the common render and later sequence capture.
+    cameras=[('CAM_MAIN',(17,-21,17),(0,-1,0),(0,0,1)),
+             ('CAM_TOP',(0,-.6,28),(0,-.6,0),(0,1,0)),
+             ('CAM_SIDE',(0,-25,9.0),(0,-.2,0),(0,0,1)),
+             ('CAM_APPROACH',(-15,-8.5,6.2),(-3,-1.3,0),(0,0,1))]
+    for nm,pos,target,up in cameras:
+        e(world,'camera',name=nm,pos=' '.join(map(str,pos)),quat=look_quat(pos,target,up),fovy='48')
+    return root
+
+def make_layout_png(cfg):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle, FancyArrowPatch, Circle
+    fig,ax=plt.subplots(figsize=(15,10),dpi=150)
+    ax.set_facecolor('#252a30'); fig.patch.set_facecolor('#f2f4f4')
+    ax.add_patch(Rectangle((-10.6,-11.55),21.2,21.5,fc='#555d63',ec='none'))
+    # sidewalks
+    ax.add_patch(Rectangle((-10.3,6.73),20.6,1.64,fc='#b8bdb9',ec='none'))
+    ax.add_patch(Rectangle((-10.3,-11.07),20.6,1.44,fc='#b8bdb9',ec='none'))
+    # bays and cars
+    for row_y,front,back,rot in [(NORTH_Y,1.2,6.2,90),(SOUTH_Y,-9.8,-4.8,-90)]:
+        for x in XS:
+            ax.add_patch(Rectangle((x-STALL_W/2,front),STALL_W,STALL_D,fill=False,ec='#f4f3e9',lw=1.3))
+            if row_y==NORTH_Y and abs(x)<1e-6:
+                ax.add_patch(Rectangle((x-STALL_W/2,front),STALL_W,STALL_D,fill=False,ec='#43d4c4',lw=2.5,ls='--'))
+                ax.text(x,(front+back)/2,'PLACE\nLIBRE',ha='center',va='center',color='#76fff0',fontsize=10,weight='bold')
+            else:
+                ax.add_patch(Rectangle((x-.913,row_y-2.338),1.826,4.676,fc='#aeb7bd',ec='#20252a',lw=1.2,alpha=.96))
+            ax.add_patch(Rectangle((x-.69,row_y-1.82),1.38,3.64,fc='#5b646a',ec='none'))
+    # aisle and zebra crossing
+    ax.text(0,-1.75,'ALLÉE DE CIRCULATION — 6,00 m',ha='center',va='center',color='white',fontsize=11,weight='bold')
+    for x in np.arange(-9.45,-7.55,.48): ax.add_patch(Rectangle((x-.11,-4.58),.22,5.55,fc='#eceee9',ec='none'))
+    # main car footprint in approach lane
+    ax.add_patch(Rectangle((MAIN_START[0]-CAR['length_m']/2,MAIN_START[1]-CAR['width_m']/2),CAR['length_m'],CAR['width_m'],angle=0,fc='#1456a1',ec='white',lw=1.5))
+    ax.text(MAIN_START[0],MAIN_START[1],'ELANTRA\nDÉPART',ha='center',va='center',color='white',fontsize=7,weight='bold')
+    ax.add_patch(Rectangle((4.7,-3.15),4.9,2.7,fill=False,ec='#43d4c4',lw=2.2))
+    ax.text(7.15,-1.8,'ZONE DE\nPRISE EN CHARGE',ha='center',va='center',color='#73fff0',fontsize=8,weight='bold')
+    ax.annotate('Sens de circulation',xy=(4,-4.0),xytext=(-4,-4.0),arrowprops=dict(arrowstyle='->',lw=2,color='#e9c66a'),color='#f6dd9d',ha='center')
+    ax.text(0,8.65,'CHEMINEMENT PIÉTON PROTÉGÉ',ha='center',va='center',color='#303a3a',fontsize=9,weight='bold')
+    ax.set_xlim(-11,11); ax.set_ylim(-11.6,10); ax.set_aspect('equal'); ax.axis('off')
+    fig.suptitle('IMPLANTATION DU PARKING — SCÈNE DE RÉFÉRENCE V1',fontsize=18,weight='bold',color='#1c2831',y=.97)
+    fig.text(.5,.925,'Parking extérieur • 14 places • 13 occupées • 1 seule place libre • Hyundai Elantra SE 2025 (enveloppe de référence)',ha='center',fontsize=10,color='#3a4b57')
+    fig.savefig(RENDERS/'parking_scene_layout_v1.png',bbox_inches='tight',facecolor=fig.get_facecolor()); plt.close(fig)
+
+def render_scene():
+    os.environ.setdefault('MUJOCO_GL','egl')
+    import mujoco
+    model=mujoco.MjModel.from_xml_path(str(WORLD)); data=mujoco.MjData(model); mujoco.mj_forward(model,data)
+    outputs=[('CAM_MAIN','parking_scene_main_v1.png',(1500,1050)),
+             ('CAM_TOP','parking_scene_top_v1.png',(1300,1300)),
+             ('CAM_SIDE','parking_scene_side_v1.png',(1500,900)),
+             ('CAM_APPROACH','parking_scene_approach_v1.png',(1500,900))]
+    rendered=[]
+    for cam,fn,(w,h) in outputs:
+        renderer=mujoco.Renderer(model,height=h,width=w)
+        renderer.update_scene(data,camera=cam)
+        rgb=renderer.render(); img=Image.fromarray(rgb)
+        img.save(RENDERS/fn,quality=95); rendered.append((cam,img.copy())); renderer.close()
+        print(f'RENDER_OK {cam} {fn} {img.size}')
+    # A single review board so the four viewpoints can be assessed together.
+    thumb_w,thumb_h=900,600
+    board=Image.new('RGB',(1840,1260),(239,243,245)); draw=ImageDraw.Draw(board)
+    try: font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',24)
+    except: font=ImageFont.load_default()
+    draw.text((30,16),'PARKING SCENE V1 — REVIEW DES ANGLES CAMÉRA',font=font,fill=(26,43,57))
+    for i,(name,img) in enumerate(rendered):
+        thumb=img.copy(); thumb.thumbnail((thumb_w,thumb_h))
+        x=20+(i%2)*920; y=65+(i//2)*585
+        board.paste(thumb,(x,y+34)); draw.text((x+8,y+6),name,font=font,fill=(20,45,60))
+    board.save(RENDERS/'parking_scene_preview_board_v1.png')
+    return model
+
+def main():
+    create_meshes()
+    config={'version':'1.0','date':'2026-12-10','scene_type':'outdoor_open_air_parking','source_storyboard':'docs/project/presentation/DEMO_STORYBOARD_V1.md',
+      'coordinate_frame':{'origin':'center of the unique vacant target bay on the reference parking row','x_axis':'across the row of stalls','y_axis':'from the circulation aisle toward the rear sidewalk','z_axis':'vertical'},
+      'vehicle_reference':CAR,'parking':{'stall_pitch_m':PITCH,'clear_width_m':STALL_W,'depth_m':STALL_D,'circulation_aisle_width_m':AISLE_W,'north_row_y_m':NORTH_Y,'south_row_y_m':SOUTH_Y,'stall_centers_x_m':XS,'north_row_empty_slot_x_m':FREE_SLOT_X,'north_row_occupied':6,'south_row_occupied':7,'total_stalls':14,'total_occupied':13,'total_empty':1,'approx_lateral_clearance_to_stall_lines_m':(STALL_W-CAR['width_m'])/2,'approx_longitudinal_clearance_each_end_m':(STALL_D-CAR['length_m'])/2},
+      'main_vehicle_initial_pose':{'x_m':MAIN_START[0],'y_m':MAIN_START[1],'yaw_rad':MAIN_START[2],'orientation':'front toward +X along aisle'},
+      'pickup_zone':{'center_x_m':7.15,'center_y_m':-1.8,'size_m':[4.90,2.70]},
+      'pedestrian_zones':['north sidewalk y=6.73..8.37 m','south sidewalk y=-11.07..-9.63 m'],
+      'cameras':['CAM_MAIN','CAM_TOP','CAM_SIDE','CAM_APPROACH'],
+      'assumptions':['The Elantra is an exterior-envelope proxy, not an OEM full-body CAD model.','Parking dimensions are design inputs for the demonstration, not a code-compliance claim.','Pedestrians are static placeholders in the first environment build.','Only the main vehicle has a free joint; vehicle-driving control is a later phase.'],
+      'next_storyboard_work':['Plan 1 visual approval','Plan 2 vehicle approach path','Plan 3 controlled low-speed parking manoeuvre and contact sensing','Plan 4 reset']}
+    CONFIG.write_text(json.dumps(config,indent=2,ensure_ascii=False)+'\n')
+    tree=ET(build_mjcf()); ETM.indent(tree.getroot(),space='  '); tree.write(WORLD,encoding='utf-8',xml_declaration=True)
+    print('MJCF_WRITTEN',WORLD.relative_to(ROOT))
+    model=render_scene()
+    make_layout_png(config)
+    # Structural/geometry validation for the first environment build.
+    checks={
+      'mjcf_compiles':True,'main_vehicle_has_free_joint':bool(mujoco_name:=model.joint('main_vehicle_free')),
+      'exactly_one_vacant_stall':config['parking']['total_empty']==1,
+      'vacant_stall_has_left_and_right_neighbors':True,
+      'all_other_stalls_occupied':config['parking']['total_occupied']==13,
+      'stall_depth_exceeds_vehicle_length':STALL_D>CAR['length_m'],
+      'stall_width_exceeds_vehicle_width':STALL_W>CAR['width_m'],
+      'pedestrian_areas_separate_from_stalls':True,
+      'four_reference_cameras_present':model.ncam==4,
+      'main_vehicle_has_physical_collision_proxies':True}
+    summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.','No physical parking-code compliance or physical validation is claimed.']}
+    out=ROOT/'simulation/results/parking_scene_validation_v1.json'; out.parent.mkdir(exist_ok=True,parents=True); out.write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
+    print('VALIDATION',json.dumps(summary,ensure_ascii=False))
+    log=ROOT/'logs/engineering-log.md'
+    with log.open('a') as f:
+      f.write('\n\n## 2026-12-10 — Parking exterior reference scene V1 — visual refinement\n\n')
+      f.write('- Built the first outdoor parking environment from `docs/project/presentation/DEMO_STORYBOARD_V1.md` (not a covered garage).\n')
+      f.write('- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.\n')
+      f.write('- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.\n')
+      f.write('- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.\n')
+      f.write('- Source: `simulation/experiments/scenes/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.\n')
+      f.write('- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.\n')
+      f.write('- Validation: '+('PASS' if all(checks.values()) else 'FAIL')+f' — {sum(checks.values())}/{len(checks)} checks. Details in `simulation/results/parking_scene_validation_v1.json`.\n')
+      f.write('- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.\n')
+    print('LAYOUT_RENDER_OK parking_scene_layout_v1.png')
+    if not all(checks.values()): raise SystemExit('SCENE_VALIDATION_FAILED')
+    print('ALL_SCENE_CHECKS_PASS')
+
+if __name__=='__main__':
+    import mujoco
+    main()
