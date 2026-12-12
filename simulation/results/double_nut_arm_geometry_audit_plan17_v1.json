@@ -1,0 +1,59 @@
+{
+  "source_file": "cad/robot/builders/build_tire_lift_mechanism_v1.py",
+  "comparison_scope": "dimensional consistency screen only; not proof of patent geometry or structural validity",
+  "cad_dimensions": {
+    "arm_pivot_x_mm": 220.0,
+    "arm_pivot_y_mm": 128.0,
+    "arm_pivot_z_mm": 25.0,
+    "arm_link_attachment_radius_mm": 45.0,
+    "nut_x_abs_mm": 90.0,
+    "nut_axis_y_mm": 100.0,
+    "nut_axis_z_mm": 65.0,
+    "deployment_link_box_length_mm": 110.0,
+    "deployment_link_center_x_abs_mm": 49.5,
+    "deployment_link_center_y_abs_mm": 112.0,
+    "deployment_link_center_z_mm": 45.0,
+    "deployment_screw_axis": "X",
+    "deployment_screw_length_mm": 360.0
+  },
+  "derived_direct_link": {
+    "arm_pin_left_mm": [
+      -220.0,
+      173.0,
+      25.0
+    ],
+    "nut_center_left_mm": [
+      -90.0,
+      100.0,
+      65.0
+    ],
+    "straight_3d_distance_mm": 154.36644713149292,
+    "planar_link_length_after_40mm_drop_bracket_mm": 149.093930124603,
+    "vertical_offset_to_bridge_mm": 40.0
+  },
+  "current_cad_link_box": {
+    "left_link_center_x_mm": -49.5,
+    "left_link_x_limits_mm": [
+      -104.5,
+      5.5
+    ],
+    "distance_from_left_nut_x_to_link_center_mm": 40.5,
+    "direct_link_length_difference_mm": -39.09393012460299,
+    "direct_link_length_shortfall_percent_vs_required": 26.221007181131274
+  },
+  "plan17_prototype_assumptions": {
+    "link_length_mm": 149.093930124603,
+    "attachment_radius_mm": 45.0,
+    "vertical_drop_bracket_mm": 40.0,
+    "nut_separation_deployed_mm": 180.0,
+    "nut_separation_stowed_mm": 57.1177711093,
+    "screw_lead_test_mm_rev": 10.0
+  },
+  "findings": [
+    "The CAD generator defines a 110 mm deployment-link box; a direct fixed-length link between the current nut-center and the 45 mm arm-pin location measures about 154.37 mm in 3D, or 149.09 mm after the proposed 40 mm vertical offset bracket.",
+    "The conceptual link geometry in the current CAD source therefore does not yet dimensionally match the simple direct-link topology used by the Plan17 kinematic proof.",
+    "The Plan17 10 mm/rev screw lead is a provisional test value; the current CAD source does not declare a deployment screw lead.",
+    "The CAD link boxes are centered at x=±49.5 mm. Their role and exact pin-center connections are not sufficiently specified to infer a production linkage without an explicit joint/clevis drawing."
+  ],
+  "recommendation": "Do not merge Plan17 motion directly into the full vehicle model yet. First revise or dimension the arm-link pin locations, link effective length, nut centers, and the 40 mm vertical offset bracket in CAD; then regenerate the linkage and rerun the kinematic closure audit."
+}

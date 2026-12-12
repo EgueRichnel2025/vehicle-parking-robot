@@ -1,0 +1,90 @@
+{
+  "model": "vehicle_transport_plan13_v1",
+  "simulation_kind": "dynamic traction preflight; two free axle platforms, eight driven wheels, free rigid vehicle body",
+  "trajectory": {
+    "target_distance_m": 1.5,
+    "max_speed_m_s": 0.15,
+    "acceleration_m_s2": 0.1,
+    "movement_duration_s": 11.500000000000002,
+    "total_duration_s": 14.500000000000002,
+    "timestep_s": 0.001,
+    "frames_saved": 440,
+    "fps": 30
+  },
+  "assumptions": {
+    "platform_drive_wheel_radius_m": 0.045,
+    "drive_wheels_per_platform": 4,
+    "drive_wheel_axis": "Y",
+    "rolling_direction": "vehicle +X",
+    "traction_friction_coefficient": 1.4,
+    "platform_base_geometry": "one shared CAD base per axle; mirrored wheel-lift module pair",
+    "vehicle_suspension": "rigid wheel-to-chassis attachment",
+    "lift_locks": "ideal positional equalities held at captured lift positions"
+  },
+  "results": {
+    "vehicle_dx_m": 1.4843633721455562,
+    "front_platform_dx_m": 1.4843633720420253,
+    "rear_platform_dx_m": 1.48436338117638,
+    "max_front_rear_platform_sync_error_mm": 2.328921744343404e-05,
+    "max_vehicle_to_platform_slip_mm": 0.002754800259664736,
+    "max_vehicle_roll_deg": 0.0005287870155978278,
+    "max_vehicle_pitch_deg": 2.264803476993936e-05,
+    "max_lock_drift_mm": {
+      "fr": 8.202265361356709e-05,
+      "fl": 7.994935008470705e-05,
+      "rr": 8.19812214225557e-05,
+      "rl": 7.97890820081193e-05
+    },
+    "minimum_roller_tire_contact_pairs": {
+      "fr": 6,
+      "fl": 6,
+      "rr": 6,
+      "rl": 6
+    },
+    "max_drive_wheel_ground_contacts": {
+      "front": 8,
+      "rear": 8
+    },
+    "minimum_obstacle_gap_m": 0.5776365671295958,
+    "max_unexpected_contacts": 0,
+    "peak_drive_wheel_actuator_torque_Nm": 1.2312956258781966,
+    "estimated_drive_wheel_travel_m": {
+      "front_-1_-1": 1.4851747544312017,
+      "front_-1_1": 1.4851238736769878,
+      "front_1_-1": 1.4851747121982537,
+      "front_1_1": 1.4851238267384101,
+      "rear_-1_-1": 1.4851731395662429,
+      "rear_-1_1": 1.485122379216026,
+      "rear_1_-1": 1.4851730966591479,
+      "rear_1_1": 1.4851223315544935
+    }
+  },
+  "checks": {
+    "two_mobile_axle_platforms_instantiated": true,
+    "eight_driven_wheels_instantiated": true,
+    "both_platforms_travel_at_least_1_4m": true,
+    "front_rear_platform_sync_within_20mm": true,
+    "vehicle_follows_platforms_within_20mm": true,
+    "vehicle_roll_pitch_below_1deg": true,
+    "lift_locks_drift_below_0_1mm": true,
+    "each_wheel_module_keeps_tire_roller_contact": true,
+    "all_platform_traction_wheels_contact_ground": true,
+    "no_tire_returns_to_ground": true,
+    "obstacle_clearance_above_0_5m": true,
+    "no_unexpected_drive_or_tire_contacts": true
+  },
+  "all_checks_passed": true,
+  "files": {
+    "mjcf": "simulation/models/vehicle_transport_plan13_v1.xml",
+    "csv": "simulation/results/vehicle_transport_plan13_v1.csv",
+    "summary": "simulation/results/vehicle_transport_plan13_summary_v1.json",
+    "states": "simulation/results/vehicle_transport_plan13_states_v1.npz"
+  },
+  "limitations": [
+    "The platform drive wheel motors are velocity-servo idealizations; no electrical motor model, reduction gearbox or thermal limits.",
+    "Vehicle suspension is not articulated and wheels remain rigidly attached to the chassis.",
+    "Roller support uses existing simplified CAD proxies and idealized screw/lock constraints.",
+    "No structural, tire deformation, chassis stress, fatigue, tolerance, manufacturing or physical prototype validation.",
+    "The robot bases are modeled as two common rigid axle platforms; no lateral/holonomic motion is modeled."
+  ]
+}

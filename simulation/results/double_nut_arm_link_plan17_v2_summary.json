@@ -1,0 +1,80 @@
+{
+  "model": "double_nut_arm_link_plan17_v2",
+  "status": "single-module kinematic and packaging proof; not a loaded structural validation",
+  "geometry_mm": {
+    "pivot_x": 220.0,
+    "pivot_y": 168.0,
+    "pivot_z": 25.0,
+    "nut_axis_y": 165.0,
+    "nut_axis_z": 90.0,
+    "common_link_plane_z": 90.0,
+    "arm_link_pin_radius": 45.0,
+    "arm_pin_riser": 65.0,
+    "link_length": 138.57849761056008,
+    "screw_lead_test_value": 10.0,
+    "stowed_nut_x_abs": 36.453978765177055,
+    "nut_travel_each": 53.54602123482294,
+    "stowed_nut_separation": 72.91367511955954
+  },
+  "results": {
+    "final_arm_angles_deg": {
+      "left": -89.84405994483679,
+      "right": 89.84405994483741
+    },
+    "max_link_closure_error_mm": 0.0004798507724627768,
+    "max_helical_coupling_error_mm": 0.032293732203474146,
+    "max_arm_symmetry_error_deg": 6.233887175668493e-13,
+    "peak_actuator_torque_Nm": 1.3345738553758881,
+    "clearances_mm": {
+      "screw_to_rail_y_mm": 9.0,
+      "nut_to_rail_y_mm": 2.0,
+      "nut_to_rail_z_mm": 6.0,
+      "link_to_rail_top_mm": 13.999999999999986,
+      "pivot_to_rail_y_mm": 2.0000000000000284,
+      "arm_to_rail_y_mm": 20.0,
+      "bracket_attachment_overlap_mm": 0.0,
+      "stowed_nut_face_gap_mm": 28.913675119559542
+    }
+  },
+  "render": {
+    "video": "assets/animations/double_nut_arm_link_plan17_v2.mp4",
+    "board": "assets/renders/double_nut_arm_link_plan17_board_v2.png",
+    "frames": 197,
+    "fps": 30.0,
+    "width": 1280,
+    "height": 720,
+    "duration_s": 6.566666666666666,
+    "qa_passed": true
+  },
+  "checks": {
+    "both_arms_reach_90deg_stow_within_3deg": true,
+    "both_nuts_move_inward": true,
+    "screw_coupling_error_below_0_1mm": true,
+    "link_closure_below_1mm": true,
+    "arm_symmetry_below_1deg": true,
+    "final_nut_spacing_within_5mm": true,
+    "screw_clears_rail_by_5mm": true,
+    "nut_clears_rail_by_1mm": true,
+    "nut_clears_rail_top_by_5mm": true,
+    "link_clears_rail_top_by_10mm": true,
+    "pivot_clears_rail_by_1mm": true,
+    "arm_starts_outboard_of_rail": true,
+    "stowed_nuts_do_not_overlap": true,
+    "render_decodes_all_frames": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Single arm pair only; not yet integrated under the complete vehicle.",
+    "The pivot mounting bracket is a conceptual bolted/welded interface; sizing, fasteners and local rail reinforcement are not checked.",
+    "The 10 mm/rev screw lead remains a provisional test value.",
+    "Screw/nut kinematics are imposed with ideal constraints; no thread contact, friction, backlash, motor or gearbox model.",
+    "Clearances are static axis-aligned envelope checks, not tolerance-stack or full continuous collision validation.",
+    "No load-bearing, stress, buckling, fatigue, wear, manufacturability or physical prototype validation."
+  ],
+  "files": {
+    "mjcf": "simulation/models/double_nut_arm_link_plan17_v2.xml",
+    "csv": "simulation/results/double_nut_arm_link_plan17_v2.csv",
+    "summary": "simulation/results/double_nut_arm_link_plan17_v2_summary.json",
+    "states": "simulation/results/double_nut_arm_link_plan17_v2_states.npz"
+  }
+}

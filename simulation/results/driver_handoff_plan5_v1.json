@@ -1,0 +1,60 @@
+{
+  "scenario": "driver_transfer_and_safety_authorization_plan5_v1",
+  "source_storyboard": "docs/project/presentation/DEMO_STORYBOARD_V1.md",
+  "engine": "MuJoCo 4.1.0",
+  "method": "kinematic prescribed vehicle arrival; articulated kinematic door hinge; mocap driver with articulated limbs; prescribed protected egress path; explicit state-machine checks before mission authorization",
+  "vehicle_start_pose": {
+    "x_m": -5.8,
+    "y_m": -1.8
+  },
+  "pickup_zone_center": {
+    "x_m": 7.15,
+    "y_m": -1.8
+  },
+  "vehicle_drive_duration_s": 19.586111111111112,
+  "door_open_angle_deg": 77.35,
+  "driver_end_pose": {
+    "x_m": 9.9,
+    "y_m": 7.5
+  },
+  "driver_distance_to_robot_work_zone_m": 7.9556583637056715,
+  "parking_brake_engaged": true,
+  "door_closed": true,
+  "driver_in_protected_sidewalk": true,
+  "work_zone_clear_of_people": true,
+  "mission_authorized": true,
+  "vehicle_parked_car_contacts_during_arrival": [],
+  "fps": 30,
+  "frames": 1259,
+  "duration_s": 41.93333333333333,
+  "video": "assets/animations/driver_handoff_plan5_v1.mp4",
+  "review_board": "assets/renders/driver_handoff_plan5_storyboard_v1.png",
+  "safety_layout": "assets/renders/driver_handoff_safety_layout_v1.png",
+  "trajectory_csv": "simulation/results/driver_handoff_trajectory_v1.csv",
+  "checks": {
+    "reference_scene_compiles": true,
+    "vehicle_arrives_at_pickup_zone": true,
+    "vehicle_stops_before_driver_exit": true,
+    "parking_brake_engaged_before_exit": true,
+    "driver_door_articulated_and_closes": true,
+    "door_panel_remains_visible_before_driver_exit": true,
+    "avatar_hidden_until_exit_phase": true,
+    "pedestrian_egress_markings_remain_visible": true,
+    "driver_exits_vehicle": true,
+    "driver_reaches_protected_sidewalk": true,
+    "driver_clear_of_robot_work_zone": true,
+    "work_zone_clear_of_people": true,
+    "mission_authorized_only_after_safety_conditions": true,
+    "vehicle_arrival_path_has_no_parked_car_contact": true,
+    "video_rendered_at_30_fps": true,
+    "review_board_exported": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "The car drives on a prescribed kinematic path; no steering, tire-force or autonomous path planner is integrated in this plan.",
+    "The door is a simplified articulated visual panel layered onto the exterior-envelope proxy; it is not an OEM door CAD model.",
+    "The driver is an articulated geometric avatar animated by prescribed mocap and limb angles, not a biomechanical or collision-avoidance human model.",
+    "Parking-brake and mission authorization are explicit simulated state-machine conditions, not a validated vehicle electrical interface.",
+    "The safety corridor and robot work-zone boundary are provisional design markings for this storyboard phase."
+  ]
+}

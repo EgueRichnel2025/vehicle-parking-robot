@@ -1,0 +1,46 @@
+{
+  "purpose": "visual_only_exploded_tire_contact_inspection",
+  "tire_hidden_in_render_only": true,
+  "contact_source": "MuJoCo data.contact wheel/roller pairs at final plan 11 state",
+  "front_roller_contacts": [
+    "robot_F01_arm_-1_1_roller_0",
+    "robot_F01_arm_-1_1_roller_1",
+    "robot_F01_arm_-1_1_roller_2",
+    "robot_F01_arm_1_1_roller_0",
+    "robot_F01_arm_1_1_roller_1",
+    "robot_F01_arm_1_1_roller_2"
+  ],
+  "rear_roller_contacts": [
+    "robot_R01_arm_-1_-1_roller_0",
+    "robot_R01_arm_-1_-1_roller_1",
+    "robot_R01_arm_-1_-1_roller_2",
+    "robot_R01_arm_1_-1_roller_0",
+    "robot_R01_arm_1_-1_roller_1",
+    "robot_R01_arm_1_-1_roller_2"
+  ],
+  "front_support_arms": [
+    "robot_F01_arm_-1_1",
+    "robot_F01_arm_1_1"
+  ],
+  "rear_support_arms": [
+    "robot_R01_arm_-1_-1",
+    "robot_R01_arm_1_-1"
+  ],
+  "checks": {
+    "front_has_six_actual_contacts": true,
+    "rear_has_six_actual_contacts": true,
+    "two_support_arms_per_axle": true,
+    "front_and_rear_details_exported": true,
+    "board_exported": true
+  },
+  "all_checks_passed": true,
+  "outputs": [
+    "assets/renders/robot_front_wheel_contact_exposed_v3.png",
+    "assets/renders/robot_rear_wheel_contact_exposed_v3.png",
+    "assets/renders/robot_wheel_contact_exposed_board_v3.png"
+  ],
+  "limitations": [
+    "The tire envelope is represented by a 2D ghost outline; the tire geometry is hidden only in these illustrative detail views.",
+    "No collision geometry, contact pair or robot pose was changed."
+  ]
+}

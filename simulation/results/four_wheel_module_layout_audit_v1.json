@@ -1,0 +1,191 @@
+{
+  "model": "four_wheel_module_layout_audit_v1",
+  "units": "mm",
+  "source_dimensions": {
+    "wheelbase": 2720.0,
+    "front_track": 1593.0,
+    "rear_track": 1603.0,
+    "local_wheel_center": [
+      0.0,
+      796.5,
+      317.25
+    ]
+  },
+  "modules": [
+    {
+      "module_id": "front_right",
+      "axle": "front",
+      "side": "right",
+      "root_translation_mm": [
+        1360.0,
+        0.0,
+        0.0
+      ],
+      "root_yaw_deg": 0.0,
+      "root_rotation_matrix": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transformed_wheel_center_mm": [
+        1360.0,
+        796.5,
+        317.25
+      ],
+      "expected_wheel_center_mm": [
+        1360.0,
+        796.5,
+        317.25
+      ]
+    },
+    {
+      "module_id": "front_left",
+      "axle": "front",
+      "side": "left",
+      "root_translation_mm": [
+        1360.0,
+        -0.0,
+        0.0
+      ],
+      "root_yaw_deg": 180.0,
+      "root_rotation_matrix": [
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transformed_wheel_center_mm": [
+        1360.0,
+        -796.5,
+        317.25
+      ],
+      "expected_wheel_center_mm": [
+        1360.0,
+        -796.5,
+        317.25
+      ]
+    },
+    {
+      "module_id": "rear_right",
+      "axle": "rear",
+      "side": "right",
+      "root_translation_mm": [
+        -1360.0,
+        5.0,
+        0.0
+      ],
+      "root_yaw_deg": 0.0,
+      "root_rotation_matrix": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transformed_wheel_center_mm": [
+        -1360.0,
+        801.5,
+        317.25
+      ],
+      "expected_wheel_center_mm": [
+        -1360.0,
+        801.5,
+        317.25
+      ]
+    },
+    {
+      "module_id": "rear_left",
+      "axle": "rear",
+      "side": "left",
+      "root_translation_mm": [
+        -1360.0,
+        -5.0,
+        0.0
+      ],
+      "root_yaw_deg": 180.0,
+      "root_rotation_matrix": [
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "transformed_wheel_center_mm": [
+        -1360.0,
+        -801.5,
+        317.25
+      ],
+      "expected_wheel_center_mm": [
+        -1360.0,
+        -801.5,
+        317.25
+      ]
+    }
+  ],
+  "inventory": {
+    "module_count": 4,
+    "CAD_primitives": 432,
+    "rollers": 24,
+    "support_arms": 8,
+    "wedge_sliders": 8,
+    "TR24x5_screws": 8
+  },
+  "checks": {
+    "four_modules_defined": true,
+    "front_track_matches_1593mm": true,
+    "rear_track_matches_1603mm": true,
+    "wheelbase_matches_2720mm": true,
+    "all_wheel_centres_match_expected": true,
+    "left_modules_mirrored_about_vehicle_centerline": true,
+    "right_modules_keep_native_orientation": true,
+    "four_modules_retain_432_CAD_primitives": true,
+    "four_modules_retain_24_tread_rollers": true,
+    "four_modules_retain_8_support_arms": true
+  },
+  "all_checks_passed": true,
+  "status": "coordinate-transform audit only; no dynamic integration or collision validation",
+  "next_step": "instantiate four independently actuated CAD-aligned modules around one vehicle body and validate synchronized lifting, body attitude, load sharing, clearances and return"
+}

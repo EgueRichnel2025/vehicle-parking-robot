@@ -1,0 +1,52 @@
+{
+  "scene": "parking_surface_scene_v1",
+  "mujoco_version": "4.1.0",
+  "nbody": 17,
+  "ngeom": 557,
+  "nmesh": 3,
+  "njnt": 1,
+  "ncam": 4,
+  "checks": {
+    "mjcf_compiles": true,
+    "main_vehicle_has_free_joint": true,
+    "exactly_one_vacant_stall": true,
+    "vacant_stall_has_left_and_right_neighbors": true,
+    "all_other_stalls_occupied": true,
+    "stall_depth_exceeds_vehicle_length": true,
+    "stall_width_exceeds_vehicle_width": true,
+    "pedestrian_areas_separate_from_stalls": true,
+    "four_reference_cameras_present": true,
+    "main_vehicle_has_physical_collision_proxies": true
+  },
+  "all_checks_passed": true,
+  "parking_geometry": {
+    "stall_pitch_m": 2.55,
+    "clear_width_m": 2.5,
+    "depth_m": 5.0,
+    "circulation_aisle_width_m": 6.0,
+    "north_row_y_m": 3.7,
+    "south_row_y_m": -7.3,
+    "stall_centers_x_m": [
+      -7.65,
+      -5.1,
+      -2.55,
+      0.0,
+      2.55,
+      5.1,
+      7.65
+    ],
+    "north_row_empty_slot_x_m": 0.0,
+    "north_row_occupied": 6,
+    "south_row_occupied": 7,
+    "total_stalls": 14,
+    "total_occupied": 13,
+    "total_empty": 1,
+    "approx_lateral_clearance_to_stall_lines_m": 0.33699999999999997,
+    "approx_longitudinal_clearance_each_end_m": 0.16199999999999992
+  },
+  "limitations": [
+    "Static scene rendering only; no parking trajectory or collision event has yet been simulated.",
+    "Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.",
+    "No physical parking-code compliance or physical validation is claimed."
+  ]
+}

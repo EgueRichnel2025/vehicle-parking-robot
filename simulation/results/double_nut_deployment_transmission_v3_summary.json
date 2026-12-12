@@ -1,0 +1,70 @@
+{
+  "model": "double_nut_deployment_transmission_v3",
+  "scope": "dynamic ideal-gear kinematic proof; the belt is represented by an ideal ratio constraint, not tooth contact or belt elasticity",
+  "geometry": {
+    "nut_travel_each_mm": 53.54602123482294,
+    "screw_lead_mm_rev": 5.0,
+    "planetary_ratio": 10.0,
+    "belt_ratio": 2.0,
+    "total_reduction": 20.0,
+    "motor_target_angle_rad": 1345.7582955222624,
+    "screw_target_angle_rad": 67.28791477611313,
+    "motor_revolutions": 214.18408493929175,
+    "screw_revolutions": 10.709204246964589
+  },
+  "results": {
+    "final_angles_deg": {
+      "motor": 77105.42858144875,
+      "planetary_output": 7710.542489173792,
+      "screw": 3855.2712439979236,
+      "arm_left": -89.88614354334305,
+      "arm_right": 89.88614354334305
+    },
+    "max_planetary_ratio_error_rad": 0.007278754272988408,
+    "max_belt_ratio_error_rad": 1.6573437193301288e-05,
+    "max_screw_lead_error_mm": 0.04065722479429379,
+    "max_link_closure_error_mm": 7.445784578392403e-05,
+    "max_arm_symmetry_error_deg": 5.088887490341627e-14,
+    "final_nut_spacing_mm": 72.91206256959994,
+    "final_nut_face_gap_mm": 28.91206256959994,
+    "peak_servo_torque_Nm": 28.30220246225582
+  },
+  "render": {
+    "video": "assets/animations/double_nut_deployment_transmission_v3.mp4",
+    "board": "assets/renders/double_nut_deployment_transmission_v3_board.png",
+    "decoded_frames": 349,
+    "fps": 30.0,
+    "width": 1280,
+    "height": 720,
+    "duration_s": 11.633333333333333,
+    "qa_passed": true
+  },
+  "checks": {
+    "planetary_ratio_error_below_0_05rad": true,
+    "belt_ratio_error_below_0_05rad": true,
+    "screw_lead_error_below_0_1mm": true,
+    "link_closure_error_below_1mm": true,
+    "arms_reach_90deg_within_3deg": true,
+    "arms_remain_symmetric_within_1deg": true,
+    "opposed_nuts_reach_stowed_positions": true,
+    "stowed_nut_housings_do_not_overlap": true,
+    "total_reduction_is_20_to_1": true,
+    "motor_rotation_is_20x_screw_rotation": true,
+    "render_decodes_all_frames": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Planetary and timing-belt ratios use ideal equality constraints. Belt stretch, tooth engagement, backlash and efficiency are not modeled.",
+    "The servo torque is an ideal model result, not motor selection or a loaded torque requirement.",
+    "The 5 mm/rev opposed-hand 5 mm screw lead is provisional; no supplier geometry or thread contact is modeled.",
+    "Guide bearings are represented as simplified visual bodies and do not yet constrain the nut carriage with actual bushing contact.",
+    "This is a single paired-arm module only, not the four-wheel vehicle integration.",
+    "No motor thermal, gearbox service factor, belt tensile rating, shaft torsion, bearing life, structural fatigue or physical prototype validation."
+  ],
+  "files": {
+    "mjcf": "simulation/models/double_nut_deployment_transmission_v3.xml",
+    "csv": "simulation/results/double_nut_deployment_transmission_v3.csv",
+    "summary": "simulation/results/double_nut_deployment_transmission_v3_summary.json",
+    "states": "simulation/results/double_nut_deployment_transmission_v3_states.npz"
+  }
+}
