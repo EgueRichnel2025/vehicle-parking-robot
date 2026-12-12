@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Supervisory controller for four synchronized wheel-lift cassettes.
 
 Reference implementation for simulation and design iteration only. It is not

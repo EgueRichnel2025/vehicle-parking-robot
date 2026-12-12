@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Smoke tests for the optional-dependency boundary around core control."""
 
 import subprocess
