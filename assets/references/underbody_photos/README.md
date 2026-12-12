@@ -22,7 +22,7 @@ Source : https://www.copart.com/lot/70725496/Photos/clean-title-2025-hyundai-ela
 - Ne pas extraire des mesures métriques depuis ces photos en perspective.
 - Ne pas transposer les hauteurs d'une SEL Sport 2025 ou d'une SEL 2021 à la finition SE 2025.
 - Utiliser les photos pour identifier la topologie, distinguer caches / sous-châssis / échappement / écrans thermiques, et préparer des zones de mesure.
-- L'outil `cad/vehicle/underbody_photo_calibrator.py` exige une vue suffisamment complète avec les quatre centres de roues. Aucune des photos locales ne couvre aujourd'hui les quatre roues de manière exploitable ; elles ne doivent donc pas être utilisées pour une calibration pleine longueur.
+- L'outil `cad/vehicle/tools/underbody_photo_calibrator.py` exige une vue suffisamment complète avec les quatre centres de roues. Aucune des photos locales ne couvre aujourd'hui les quatre roues de manière exploitable ; elles ne doivent donc pas être utilisées pour une calibration pleine longueur.
 - Les hauteurs Z nécessitent une mesure indépendante ou un plan coté.
 
 
@@ -35,6 +35,13 @@ Les photos annotées se trouvent dans `annotated/` :
 
 La planche `underbody_annotated_evidence_board.jpg` présente les trois images annotées et leurs limites. La planche `underbody_photo_to_cad_comparison_v1.jpg` met côte à côte les photos et l'assemblage CAO sous caisse v1.
 
-Le fichier `cad/vehicle/underbody_photo_component_evidence_v1.json` relie les 25 identifiants de composants du modèle à leurs références photo et service. Le rapport `cad/robot/underbody_component_collision_report_v1.json` contient également ces références.
+Le fichier `cad/vehicle/references/underbody_photo_component_evidence_v1.json` relie les 25 identifiants de composants du modèle à leurs références photo et service. Le rapport `cad/reports/robot/underbody_component_collision_report_v1.json` contient également ces références.
 
 Important : une photo peut soutenir une zone (par exemple le groupe avant) sans identifier chaque organe individuellement. Le manuel de service est utilisé pour confirmer le nom/la famille des pièces. Les positions, sections et hauteurs dans la CAO restent hypothétiques ; aucune coordonnée pixel n'a été convertie en millimètres et la géométrie n'a pas été recalibrée.
+
+
+## Droits et redistribution
+
+**Les photographies de ce dossier ne sont pas placées sous CC-BY-4.0 par la licence de la documentation du projet.** Les images originales proviennent de sources tierces (IAAI, Extraljuskungen, Cardoc et un rapport NHTSA préparé par Applus+ IDIADA KARCO). Les annotations, recadrages, planches composites et comparaisons qui intègrent ces photographies restent soumis aux droits des sources d'origine. Aucune autorisation générale de redistribution n'est enregistrée à ce jour.
+
+Avant toute publication publique, consulter [`docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md`](../../../docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md) et le registre CSV associé. Le lien vers une source ne vaut pas licence.

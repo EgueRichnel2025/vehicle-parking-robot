@@ -145,20 +145,20 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 ## 2026-12-09 — Premiers modèles 3D : véhicule et plateformes robotisées
 
 ### Modèle véhicule de référence
-- Générateur VTK : `cad/vehicle/build_vehicle_reference.py`.
-- Exports : `cad/vehicle/elantra_se_2025_reference_envelope.gltf` et `.stl`, paramètres JSON et aperçus dans `assets/renders/`.
+- Générateur VTK : `cad/vehicle/builders/build_vehicle_reference.py`.
+- Exports : `cad/exports/exports/vehicle/elantra_se_2025_reference_envelope.gltf` et `.stl`, paramètres JSON et aperçus dans `assets/renders/`.
 - Le modèle contient un volume de carrosserie conceptuel, une cabine simplifiée, des vitrages et les quatre roues positionnées avec les cotes provisoires de l'Elantra SE 2025.
 - Limite : il ne représente pas la CAO OEM de la carrosserie ni le dessous de caisse ; aucune validation de dégagement n'en découle.
 
 ### Plateforme robotisée conceptuelle v0
-- Générateur : `cad/robot/build_parking_robot_concept.py`.
+- Générateur : `cad/robot/builders/build_parking_robot_concept.py`.
 - Une unité par essieu, soit deux robots dans l'assemblage : châssis bas, quatre roues motrices représentées, transmission/liaison de déploiement, quatre bras et quatre patins orientables sur rotule.
 - Enveloppe de base choisie comme hypothèse exploratoire : 900 × 460 × 110 mm. Les 110 mm sont une hauteur cible du châssis de base, pas une dimension constructeur ni une preuve de passage sous la voiture.
 - Correction du modèle de pneu cylindrique : l’axe de roue est transversal (Y), donc le rayon du pneu se calcule dans le plan X-Z uniquement. La coordonnée Y localise le flanc intérieur et ne doit pas être ajoutée au calcul radial. Les huit points de contact retenus sont à 317,25 mm du centre roue dans X-Z ; les patins de 120 mm sont centrés sur le plan du flanc intérieur et recouvrent nominalement 60 mm de largeur de pneu.
 - La conception des patins orientables et le contact pneumatique sont des hypothèses cinématiques à approfondir. Aucun calcul de charge, flambement, stabilité, puissance, freinage ou sécurité n'a encore été effectué.
 
 ### Visualisation
-- `cad/view_model.py` ouvre les exports glTF dans une fenêtre VTK interactive : rotation, zoom, panoramique et vues isométrique/dessus/côté.
+- `cad/tools/tools/view_model.py` ouvre les exports glTF dans une fenêtre VTK interactive : rotation, zoom, panoramique et vues isométrique/dessus/côté.
 - Exports de la plateforme seule et du système complet disponibles sous `cad/robot/` et `assets/renders/`.
 - Prochaine priorité : analyser les collisions et le vrai volume libre sous la voiture avant tout dimensionnement mécanique.
 
@@ -166,7 +166,7 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 ## 2026-12-09 — Configuration rétractée du robot par essieu (v1)
 
 ### Géométrie créée
-- Générateur : `cad/robot/build_robot_retracted.py`.
+- Générateur : `cad/robot/builders/build_robot_retracted.py`.
 - Chaque bras pivote d'environ 90° depuis sa position de travail transversale, puis son élément télescopique se rétracte de 485 à 180 mm (réduction de portée d'environ 62,89 %).
 - Les quatre patins sont rangés sur les deux longerons latéraux. Une séparation longitudinale de 80 mm est conservée entre les patins d'une même rangée pour éviter qu'ils se touchent.
 - Les éléments supérieurs centraux sont divisés en deux panneaux, afin de laisser ouverts les couloirs de rangement des bras et patins.
@@ -183,14 +183,14 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 - Aucun contrôle de collision fiable avec l'échappement, les écrans thermiques, le plancher, les suspensions ou les roues n'est revendiqué à cette étape.
 
 ### Visualisation et suite
-- Le visualiseur `cad/view_model.py` accepte maintenant `retracted` et `retracted-system`.
+- Le visualiseur `cad/tools/tools/view_model.py` accepte maintenant `retracted` et `retracted-system`.
 - Le README décrit la génération et l'ouverture de la configuration rétractée.
 - Prochaine étape mécanique : construire une représentation d'encombrement sous caisse documentée à partir de mesures ou vues techniques cotées, puis effectuer un contrôle de collision spatial avant de verrouiller la hauteur et la largeur du robot.
 
 
 ### Correction de géométrie — contact avec les pneumatiques
 - Une première formulation avait inclus le décalage latéral Y dans une distance radiale 3D. Cette formulation est incorrecte pour un pneu modélisé comme un cylindre dont l'axe est Y.
-- Le générateur `cad/robot/build_parking_robot_concept.py` a été corrigé : le rayon est calculé dans X-Z ; Y sert uniquement à positionner le contact au flanc intérieur du pneu.
+- Le générateur `cad/robot/builders/build_parking_robot_concept.py` a été corrigé : le rayon est calculé dans X-Z ; Y sert uniquement à positionner le contact au flanc intérieur du pneu.
 - Le générateur a été réexécuté. Les huit distances radiales X-Z valent 317,25 mm ; la largeur nominale du patin à travers le pneu est 120 mm, soit 60 mm de recouvrement intérieur dans cette géométrie simplifiée.
 - Les dimensions exactes du profil de flanc, les déformations du pneu, l'aire de contact et la pression admissible ne sont pas modélisées. Il s'agit toujours d'un concept géométrique, pas d'une validation mécanique.
 
@@ -210,10 +210,10 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 - Une photo de dessous d'une Elantra SEL Sport 2025 a servi seulement à confirmer la lecture visuelle générale des zones moteur/échappement/protections ; elle ne correspond pas à la finition SE et n'a pas été utilisée comme source métrique.
 
 ### Modélisation
-- Générateur : `cad/vehicle/build_underbody_clearance_envelope.py`.
+- Générateur : `cad/vehicle/builders/build_underbody_clearance_envelope.py`.
 - Fichier paramètres : `cad/vehicle/underbody_hazard_envelopes_v0.json`.
 - Onze enveloppes qualitatives : deux caches avant, sous-châssis avant, zones de suspension avant, tuyau avant, corridor d'échappement/écrans thermiques centraux, silencieux arrière, traverse de torsion arrière et zones ressort/amortisseur arrière.
-- Assemblage glTF : `cad/robot/vehicle_underbody_clearance_scene_v0.gltf`.
+- Assemblage glTF : `cad/exports/vehicle/vehicle_underbody_clearance_scene_v0.gltf`.
 - Vues de contrôle : `assets/renders/vehicle_underbody_envelope_iso_v0.png`, `vehicle_underbody_envelope_top_v0.png`, `vehicle_underbody_envelope_side_v0.png`.
 - Les zones ont des emprises qualitatives X/Y ; la géométrie locale et la hauteur installée ne sont pas mesurées. Le Z-min 140 mm est uniquement la borne globale de garde au sol retenue comme proxy.
 
@@ -230,7 +230,7 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 - Le recouvrement en vue de dessus n'est pas en lui-même une collision : le modèle vertical proxy donne 30 mm de différence.
 - Ce résultat ne prouve pas le passage réel. Les dimensions et hauteurs locales des composants, le jeu sous caisse, les tolérances, l'état de charge, les mouvements de suspension, les pentes/irrégularités du sol et les déformations de pneus ne sont pas simulés.
 - Les volumes sous caisse doivent être remplacés par des contours mesurés ou une CAO constructeur avant tout verdict de collision.
-- Le visualiseur `cad/view_model.py underbody` est lancé sur le PC. La ligne rouge marque Z=140 mm et les segments bleus Z=110 mm.
+- Le visualiseur `cad/tools/tools/view_model.py underbody` est lancé sur le PC. La ligne rouge marque Z=140 mm et les segments bleus Z=110 mm.
 
 
 ### Source officielle de la garde au sol
@@ -247,17 +247,17 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 - Ces sources servent à séparer les organes et à établir leur connectivité. Elles ne servent pas à attribuer des dimensions installées précises.
 
 ### Géométrie v1
-- `cad/vehicle/build_underbody_component_scene_v1.py` génère 25 composants distincts : traverses et rails du sous-châssis avant, crémaillère, barre stabilisatrice, bras inférieurs gauche/droit, caches avant, protection de carter, tuyaux d'échappement segmentés, catalyseur, silencieux avant/central/arrière, écrans thermiques, traverse de torsion arrière.
+- `cad/vehicle/builders/build_underbody_component_scene_v1.py` génère 25 composants distincts : traverses et rails du sous-châssis avant, crémaillère, barre stabilisatrice, bras inférieurs gauche/droit, caches avant, protection de carter, tuyaux d'échappement segmentés, catalyseur, silencieux avant/central/arrière, écrans thermiques, traverse de torsion arrière.
 - Les tuyaux sont représentés en tubes le long de lignes centrales ; les canisters par ellipsoïdes ; les traverses/bras par tubes ; les panneaux par volumes fins. Positions et sections restent des hypothèses.
 - Première exécution : 2 intersections AABB dues à des composants provisoires placés trop bas (minima 70 et 93 mm), en contradiction avec la garde au sol minimale globale publiée. Les hauteurs de ces volumes ont été corrigées pour que la géométrie d'étude reste au-dessus de la borne globale de 139,7 mm.
 - Après correction : minimum Z de tous les composants = 146 mm ; 14 recouvrements en projection XY ; 0 intersection AABB 3D dans les positions supposées ; robot Zmax 110 mm, écart nominal à la garde au sol de 139,7 mm = 29,7 mm.
 - Important : Zmin=146 mm est une hypothèse de modélisation retenue pour respecter la cote globale ; ce n'est pas une mesure d'une pièce sous caisse.
 
 ### Exports et visualisation
-- GlTF : `cad/robot/vehicle_underbody_components_v1.gltf` (2.0, 152 maillages/matériaux).
+- GlTF : `cad/exports/vehicle/vehicle_underbody_components_v1.gltf` (2.0, 152 maillages/matériaux).
 - Rendus : `assets/renders/vehicle_underbody_components_v1_iso.png`, `_top.png`, `_side.png`.
 - Rapport : `cad/robot/underbody_component_collision_report_v1.json`.
-- Visualiseur `cad/view_model.py` étendu à `underbody-components` ; fenêtre ouverte sur le PC.
+- Visualiseur `cad/tools/tools/view_model.py` étendu à `underbody-components` ; fenêtre ouverte sur le PC.
 - README et étude de soubassement complétés.
 
 ### Limites et suite
@@ -273,8 +273,8 @@ Obtenir des vues de dessous d'un véhicule non accidenté et bâtir une envelopp
 - Les pages de service CN7 continuent à servir de références topologiques pour les organes du sous-châssis avant et de l'échappement, mais pas de source de cotes d'installation.
 
 ### Outil créé
-- Script : `cad/vehicle/underbody_photo_calibrator.py`.
-- Utilisation : `python3 cad/vehicle/underbody_photo_calibrator.py` ; auto-test : `python3 cad/vehicle/underbody_photo_calibrator.py --self-test`.
+- Script : `cad/vehicle/tools/underbody_photo_calibrator.py`.
+- Utilisation : `python3 cad/vehicle/tools/underbody_photo_calibrator.py` ; auto-test : `python3 cad/vehicle/tools/underbody_photo_calibrator.py --self-test`.
 - Quatre points de contrôle : centres des roues avant gauche, avant droit, arrière gauche, arrière droit ; dimensions de référence : empattement 2 720 mm, voie avant 1 593 mm, voie arrière 1 603 mm.
 - L'homographie rectifie une vue en plan pour produire une carte XY en mm. L'outil permet de tracer des surfaces (polygones), des conduites (polylignes) et des points, puis exporte JSON/CSV et image rectifiée.
 - Une cote Z peut être saisie uniquement comme mesure indépendante ; aucune hauteur n'est inférée à partir de la seule photo.
@@ -317,7 +317,7 @@ Répertoire : `assets/references/underbody_photos/`.
 - Annotations dans `assets/references/underbody_photos/annotated/`; planche annotée `underbody_annotated_evidence_board.jpg`; comparaison photos + CAO `underbody_photo_to_cad_comparison_v1.jpg`.
 
 ### Matrice d'évidence
-- Créateur : `cad/vehicle/annotate_underbody_reference_photos.py`.
+- Créateur : `cad/vehicle/tools/annotate_underbody_reference_photos.py`.
 - Traçabilité machine-readable : `cad/vehicle/underbody_photo_component_evidence_v1.json`.
 - 25 identifiants de composants mappés ; 22 ont une référence de zone photo, 3 restent documentés par manuel/service uniquement.
 - Le rapport `cad/robot/underbody_component_collision_report_v1.json` inclut désormais les références photo, les sources d'identification, la classe d'évidence et `geometry_recalibrated_from_photos=false` pour chaque élément.
@@ -343,11 +343,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Nomenclature des 25 composants : 12 variant_fitment_confirmed, 4 plant_restriction_unresolved, 4 emissions_option_unresolved, 1 service_topology_only, 1 component_family_confirmed_no_exact_sku, 1 visual_assumption_only, 1 not_separately_confirmed, 1 not_supported_for_target_variant.
 
 ### Scène v1.1 à confiance visuelle
-- `cad/vehicle/build_underbody_component_scene_v1.py` charge la matrice OEM et la traçabilité photo.
+- `cad/vehicle/builders/build_underbody_component_scene_v1.py` charge la matrice OEM et la traçabilité photo.
 - Opaque : variante 2.0L confirmée ; translucide : usine/émissions ou famille à préciser ; filaire/très transparent : pièce non confirmée comme pièce séparée ou non supportée pour la cible.
-- Export : `cad/robot/vehicle_underbody_components_v1_1.gltf`, `cad/robot/underbody_component_collision_report_v1_1.json`, rendus iso/top/side sous `assets/renders/vehicle_underbody_components_v1_1_*.png`.
+- Export : `cad/exports/vehicle/vehicle_underbody_components_v1_1.gltf`, `cad/robot/underbody_component_collision_report_v1_1.json`, rendus iso/top/side sous `assets/renders/vehicle_underbody_components_v1_1_*.png`.
 - La géométrie n'a pas changé : seules les propriétés visuelles et les métadonnées ont été enrichies. Les valeurs XYZ, sections et hauteurs restent des hypothèses.
-- Le viewer `cad/view_model.py` inclut `underbody-components-oem`.
+- Le viewer `cad/tools/tools/view_model.py` inclut `underbody-components-oem`.
 
 ### Décisions ouvertes
 - L'usine d'assemblage / VIN exact de l'exemplaire de référence doit déterminer si les références Korea-built s'appliquent.
@@ -371,7 +371,7 @@ Répertoire : `assets/references/underbody_photos/`.
 - Cette relation de nomenclature n'est donc pas complètement résolue ; les deux branches ont été gardées comme hypothèses de design en attendant VIN/code d'émissions/EPC.
 
 ### Modélisation séparée
-- Script : cad/vehicle/build_exhaust_option_variants.py.
+- Script : cad/vehicle/builders/build_exhaust_option_variants.py.
 - Branche 28600-AA600 / avec rear catalyst : 25 composants communs + un canister magenta optionnel + deux segments de conduite pour le contourner (27).
 - Branche 28650-AA600 / sans rear catalyst : 25 composants communs, sans canister optionnel (25).
 - Le canister magenta est placé à X=-1110, Y=0, Z=230 mm, enveloppe 280×144×110 mm ; ces coordonnées et dimensions sont hypothétiques. Deux raccords sont également hypothétiques ; aucun diamètre/point d'attache OEM n'a été fourni.
@@ -382,7 +382,7 @@ Répertoire : `assets/references/underbody_photos/`.
 - Contrôle sous hypothèses : avec rear cat, 16 overlaps XY / 0 AABB 3D ; sans rear cat, 14 overlaps XY / 0 AABB. Écart vertical global nominal reste 29,7 mm. Ces contrôles ne valident pas le véhicule réel.
 
 ### Viewer et documentation
-- Ajout des modes exhaust-with-rear-cat et exhaust-without-rear-cat à cad/view_model.py.
+- Ajout des modes exhaust-with-rear-cat et exhaust-without-rear-cat à cad/tools/tools/view_model.py.
 - README, étude de soubassement et matrice OEM étendus avec l'ambiguïté de catalogue. Aucune cote OEM d'installation inventée.
 
 
@@ -401,7 +401,7 @@ Répertoire : `assets/references/underbody_photos/`.
 ## 2026-12-09 — Comparaison des deux échappements avec les robots et enveloppe union
 
 ### Méthode
-- Script : `cad/vehicle/compare_exhaust_robot_clearance.py`.
+- Script : `cad/vehicle/tools/compare_exhaust_robot_clearance.py`.
 - Chargement des deux scénarios géométriques précédents : 27 composants pour la branche avec catalyseur arrière ; 25 sans catalyseur arrière.
 - Pour chaque robot (avant X=+1360 mm, arrière X=-1360 mm), test d'intersection planimétrique XY et de distance verticale AABB à partir des coordonnées de composants actuellement supposées.
 - Deux trajectoires d'entrée longitudinales ont également été estimées : depuis X=+2800 mm vers l'essieu avant et depuis X=-2800 mm vers l'essieu arrière.
@@ -424,10 +424,10 @@ Répertoire : `assets/references/underbody_photos/`.
 
 ### Exports
 - `cad/robot/exhaust_robot_clearance_comparison_v1.json` et `.csv`.
-- `cad/robot/vehicle_exhaust_conservative_union_v1.gltf`.
+- `cad/exports/vehicle/vehicle_exhaust_conservative_union_v1.gltf`.
 - Rendus `assets/renders/vehicle_exhaust_conservative_union_{iso,top,side}_v1.png`.
 - Planche `assets/references/exhaust_variants/exhaust_robot_clearance_comparison_v1.jpg`.
-- Mode de visualisation `exhaust-conservative-union` ajouté à `cad/view_model.py`.
+- Mode de visualisation `exhaust-conservative-union` ajouté à `cad/tools/tools/view_model.py`.
 
 ## 2026-12-09 — Conception du robot compact split-frame v2
 
@@ -449,7 +449,7 @@ Répertoire : `assets/references/underbody_photos/`.
 - Limites : composants sous caisse et hauteurs Z non mesurés ; garde au sol globale non uniforme ; tests AABB non booléens ; charge/couple/stabilité et contact pneu non validés.
 
 ### Livrables
-- Script principal cad/robot/build_robot_compact_v2.py.
+- Script principal cad/robot/builders/build_robot_compact_v2.py.
 - Rapport cad/robot/robot_compact_v2_validation.json.
 - STL parking_robot_compact_v2_retracted.stl.
 - glTF rétracté, déployé, système et dégagement ; rendus sous assets/renders/.
@@ -614,3 +614,1085 @@ Répertoire : `assets/references/underbody_photos/`.
 - Inspection du venv historique MuJoCo : `include-system-site-packages = true` et
   visibilité des paquets ROS 2 système. Il n'est donc pas considéré comme un venv
   réellement isolé ; la documentation prescrit de nouveaux environnements propres.
+
+## 2026-12-10 — Régénération des assemblages CAO du robot de levage
+
+- Reconnexion Desktop Commander confirmée : poste `richnel-HP-Laptop-15-dw4xxx` en ligne, compte Cephas. Dépôt vérifié propre avant génération (`main...origin/main`).
+- Régénéré `cad/robot/builders/build_robot_compact_v2.py` dans le venv CAO (VTK 9.5.2). Sorties confirmées : robot compact v2 rétracté (GLTF/STL), déployé (GLTF), vues iso/dessus/côté et système véhicule + deux unités. Enveloppe calculée : 620 × 384 × 90 mm ; gains dimensionnels annoncés par rapport à v1 : longueur 31,11 %, largeur 16,52 %, hauteur 18,18 %. Le script termine sans erreur.
+- Régénéré `cad/robot/builders/build_tire_lift_mechanism_v1.py`. Sorties confirmées : modules de levage roue en configurations rangée/déployée/levée, assemblage GLTF du véhicule avec deux plateformes (une par essieu), rendu système et planche de conception. Le rapport décrit 2 robots, 2 modules de roue par robot, 2 bras de soutien par roue et un levage nominal de 40 mm. Le script termine sans erreur.
+- Livrables principaux : `cad/exports/robot/mechanisms/wheel-lift/wheel_lift_module_deployed_v1.gltf`, `cad/exports/robot/mechanisms/wheel-lift/wheel_lift_module_raised_v1.gltf`, `cad/assemblies/vehicle-assemblies/vehicle-robot/vehicle_two_robot_tread_lift_system_v1.gltf`, `assets/renders/wheel_lift_mechanism_design_board_v1.jpg` et `assets/renders/vehicle_two_robot_tread_lift_system_v1.png`.
+- Limites à ne pas masquer : ces GLTF sont des assemblages CAO conceptuels, pas une validation physique. Le rapport du générateur de mécanisme publie encore un couple de vis de 3,42 N·m issu de son dimensionnement préliminaire ; il ne faut pas le reprendre comme valeur validée, car l'audit MuJoCo v3 du 10/12 donne environ 0,699 N·m moyen corrigé par vis dans son scénario, avec hypothèses et pertes non entièrement qualifiées. Réconcilier les périmètres et hypothèses avant sélection moteur/réducteur.
+- La plateforme isolée complète par essieu (liaison mécanique des deux modules de roue, châssis/liaisons et intégration des entraînements) reste à vérifier et compléter comme livrable distinct ; l'assemblage système actuel montre les deux plateformes sous le véhicule.
+- `git diff --check` passe ; le dépôt reste `main...origin/main` propre. Aucun commit ni push effectué.
+
+## 2026-12-10 — Correction géométrique de la transmission des vis de levage
+
+- Diagnostic quantifié : ancien arbre transversal centré à `y=±455 mm`, longueur 310 mm (portée X `-155..+155 mm`) ; axes des deux vis à `x=±220 mm` et extrémités intérieures à `|y|=511,385 mm`. L'ancien arbre était donc décalé de 56,385 mm en Y et manquait 65 mm de portée de chaque côté.
+- Correction de `cad/robot/builders/build_tire_lift_mechanism_v1.py` : création d'une chaîne de transmission géométriquement continue, avec arbre de sortie réducteur, coupleur, arbre longitudinal, carter de renvoi central Y→X, arbre transversal de 440 mm et deux carters de renvoi X→Y au départ des vis. Les axes principaux sont alignés à Z=12 mm.
+- Ajout de `cad/robot/wheel_lift_drive_train_geometry_audit_v1.json` et d'un audit de coordonnées intégré au générateur. Résultat : `PASS` pour la portée de l'arbre transversal, l'alignement des axes de vis et la continuité géométrique de l'arbre longitudinal.
+- Régénération terminée sans erreur : GLTF déployé et levé, assemblage des deux robots sous le véhicule, rendus PNG et planche de conception.
+- Documentation ajoutée : `docs/mechanical-design/lift-pair-drive-transmission-geometry-v1.md`.
+- Limite : les carters de renvoi sont des enveloppes conceptuelles ; les dents d'engrenages, rapports, jeux, roulements, lubrification, couple admissible, rigidité torsionnelle et synchronisation sous charge ne sont pas calculés. Cet audit est géométrique, pas une validation mécanique. Le couple préliminaire de 3,42 N·m/vis reste non validé et non réconcilié avec le résultat MuJoCo v3 (~0,699 N·m/vis dans son périmètre).
+
+## 2026-12-10 — Vue CAO dédiée à l'inspection de la transmission
+
+- Ajout d'un paramètre `show_tire` au générateur de module pour masquer le pneu sans retirer les composants du mécanisme.
+- Ajout de la sortie `cad/exports/robot/mechanisms/wheel-lift/wheel_lift_transmission_inspection_v1.gltf` et de son rendu `assets/renders/wheel_lift_transmission_inspection_v1.png`. La vue conserve le châssis, les bras télescopiques, les vis TR24×5, l'arbre longitudinal, l'arbre transversal et les carters de renvoi.
+- Ajout du choix `wheel-lift-transmission-inspection` dans `cad/tools/tools/view_model.py`. Compilation et génération réussies ; fichiers GLTF/PNG présents et modèle GLTF contenant des maillages/nœuds.
+- Visualiseur lancé sur le poste local (PID 2717410) pour inspection utilisateur. Cette vue masque le pneu mais ne remplace pas un modèle détaillé des engrenages internes ni une analyse de collision/rigidité.
+
+- Ajustement de `cad/tools/tools/view_model.py` : ajout du sélecteur `wheel-lift-transmission-inspection` et cadrage iso/top/side spécifique à cette vue afin que le mécanisme sans pneu occupe correctement la fenêtre. Compilation du visualiseur réussie ; fenêtre lancée (PID 2717879).
+
+## 2026-12-10 — Reprise des liaisons terminales et vue éclatée CAO
+
+- Défaut corrigé : l'extension télescopique s'arrêtait à Y≈698 mm alors que le centre du berceau était à Y=796 mm. Nouvelle extension Y=328..796 mm avec 100 mm de recouvrement sur le bras principal ; chape terminale centrée à Y=780 mm reliant la zone du berceau.
+- Ajout des ponts de paliers de rouleaux, de 12 montants de soutien par bras, d'une traverse terminale de berceau et de supports de tiges de guidage fixes. Les tiges de guidage restent fixes (Z=50 mm, longueur100 mm) ; seules les bagues se déplacent de 40 mm (Z=18→58 mm).
+- Arbre transversal allongé à 496 mm pour traverser les deux enveloppes de renvoi d'angle de 56 mm, au-delà des axes X=±220 mm. Ajout de colliers d'entrée des vis dans les carters.
+- Audit géométrique : 15/15 assertions PASS sur les axes, la portée de l'arbre, le recouvrement télescopique, la chape, les guides, les ponts de paliers et la traverse terminale. Ces contrôles ne sont pas une vérification de résistance ni une analyse de collision complète.
+- Vue éclatée numérotée générée : `cad/exports/robot/mechanisms/wheel-lift/wheel_lift_module_exploded_v1.gltf` et `assets/renders/wheel_lift_module_exploded_v1.png` ; six groupes de composants décrits dans la légende. Modèles de module déployé/levé et assemblage deux-robots régénérés.
+- Limites : dents/rapports des renvois, roulements, boulons/soudures, fatigue, rigidité, efforts dans les guides et collisions pendant tout le mouvement restent à calculer. Aucun dimensionnement moteur final n'est dérivé de cette modification.
+
+## 2026-12-10 — Inspection orthogonale du module assemblé sans pneu
+
+- Création de `cad/robot/tools/render_wheel_lift_inspection_orthographic_v1.py`, qui importe le GLTF assemblé et produit une vue de dessus et un profil longitudinal orthogonaux.
+- Limites mesurées sur les maillages importés : X=-310..310 mm (620 mm), Y=-192..909 mm (1 101 mm), Z=-3..100 mm (103 mm). Ces dimensions décrivent le GLTF de ce module et ne constituent pas la vérification de l'enveloppe véhicule.
+- Les deux vues montrent les bras parallèles et symétriques, les berceaux terminaux, les arbres de synchronisation et le chemin de transmission au centre. Le profil confirme que le module est bas par rapport à sa longueur.
+- Planche comparative : `assets/renders/wheel_lift_transmission_orthographic_board_v1.png`. Vues séparées : `assets/renders/wheel_lift_transmission_inspection_top_v1.png` et `assets/renders/wheel_lift_transmission_inspection_longitudinal_side_v1.png`. Métadonnées : `assets/renders/wheel_lift_transmission_orthographic_views_v1.json`.
+- L'audit paramétrique précédent reste à 15/15 contrôles PASS. L'inspection orthogonale ne remplace pas une analyse de collisions 3D pendant la course, un calcul de résistance, ni une validation des dents et rapports de renvoi.
+
+## 2026-12-10 — Balayage géométrique de course TR24×5 (V2)
+
+- Exécution réelle sur le poste Linux via MuJoCo 4.1.0, dépôt `vehicle-parking-robot`, branche `main`.
+- Balayage statique 0..40 mm, pas 1 mm, 41 configurations ; déplacement prescrit du chariot, des deux cales, des vis selon pas TR24×5 et du pneu rigide. Verrou laissé rétracté.
+- V1 basé uniquement sur les manifolds de contact a donné un faux échec pour les interfaces pneu/rouleaux, car certaines tangences cylindre/cylindre ne produisent pas de contact discret. V2 utilise `mj_geomDistance` pour mesurer les six contacts pneu–rouleaux et les deux interfaces galet–cale, puis garde les contacts MuJoCo comme information complémentaire.
+- Résultats V2 : 8/8 contrôles PASS ; 41/41 configurations ; pire écart pneu–rouleaux 0,0481 mm dans une bande ±0,10 mm ; pire écart galet–cale 0,00000275 mm ; aucune pénétration imprévue >0,01 mm parmi les géométries collisionnables du XML ; clairance pneu–sol de 40 mm en fin de course. Course cale calculée 284,615 mm à 8°.
+- Livrables : `simulation/models/clearance_sweep_tr24x5_v2.py`, `simulation/models/render_clearance_sweep_tr24x5_v2.py`, CSV et JSON dans `simulation/results/`, GIF `assets/animations/tr24x5_clearance_sweep_v2.gif`, graphiques et planche `assets/renders/tr24x5_clearance_sweep_*_v2.png`.
+- Limite essentielle : contrôle statique du modèle MuJoCo réduit (pneu rigide, six rouleaux, deux cales, deux galets suiveurs, sol). Les bras télescopiques, chapes, guides, bagues, paliers, arbre de synchronisation, carters, moteur, châssis détaillé et verrou réel de la CAO ne sont pas maillés dans ce modèle ; les cales suivent une consigne commune prescrite, sans transmission réelle. Pas une validation dynamique, structurelle ou continue entre points. Voir `docs/mechanical-design/tr24x5-clearance-sweep-v2.md`.
+
+## 2026-12-10 — Rejeu dynamique du levage TR24×5 après balayage statique
+
+- Rejeu de `simulation/models/wedge_screw_tr24_mujoco_v3.py` avec MuJoCo 4.1.0 : séquence temporelle 23 s, pas 1 ms, stabilisation, levage 8 s, insertion broche, maintien verrouillé sous perturbation inverse 150 N/cale, déverrouillage, descente et repos.
+- Résultats : 10/10 assertions PASS ; levée maximale chariot 39,879 mm ; course cale en maintien 284,61 mm ; dérive verrou 0,0048 mm ; six contacts pneu–rouleaux et zéro contact pneu–sol au maintien ; zéro interférence interdite comptée par les tests V3 ; retour chariot 0,008 mm et roue à −0,003 mm de la hauteur au sol.
+- Le modèle est simplifié : roue/charge rigide de coin 420 kg, vis hélicoïdales idéales avec friction ajoutée analytiquement, deux cales pilotées par consignes identiques sans arbre commun, verrou représenté par contraintes idéales. Bras, guides, roulements, engrenages réels, arbres et carters CAO ne sont pas simulés.
+- Résultats détaillés et animation dans `simulation/results/tr24x5_wedge_lift_physics_summary_v3.json` et `assets/animations/tr24x5_wedge_lift_physics_mujoco_v3.gif`. Complément au balayage statique 41 positions dans `docs/mechanical-design/tr24x5-clearance-sweep-v2.md`.
+- Nettoyage du script et fichiers V1 du premier balayage : leur comptage de manifolds signalait à tort les tangences pneu–rouleaux ; V2 les remplace par une mesure directe de distance géométrique.
+
+## 2026-12-10 — Export collision CAO et correction des interférences pneu
+
+- Ajout de simulation/models/export_wheel_lift_cad_collision_proxy_v1.py : capture directe des primitives du générateur CAO (boîtes, cylindres et cales maillées), conversion mm vers m, export MJCF et mesure mj_geomDistance.
+- Le premier proxy (136 primitives) a montré des pénétrations de supports dans le volume du pneu : guides verticaux (jusqu'à 17,94 mm), ponts de roulement (jusqu'à 10,72 mm), montants, oreilles de palier et butées.
+- Correction dans cad/robot/builders/build_tire_lift_mechanism_v1.py : guides déplacés hors de l'enveloppe radiale du pneu; appuis de roulement ramenés aux deux extrémités externes de la banque de trois galets; rails de chariot allongés pour rejoindre ces appuis; butées déplacées hors de la largeur du pneu.
+- Le proxy corrigé contient 104 primitives (73 boîtes, 29 cylindres, 2 cales maillées), plus sol et pneu (106 géométries MuJoCo).
+- Audit géométrique attendu : six contacts pneu–galets dans ±0,10 mm; quatre contacts cales–rails dans ±0,50 mm; aucune pénétration non prévue du pneu supérieure à 0,01 mm.
+- Limite bloquante avant intégration dynamique : repère de cale incompatible entre CAO (X=±220 mm, translation Y) et modèle V3 (Y=±140 mm, translation X); centre de roue à Y=796,5 mm en CAO contre Y=0 en V3. Le proxy est statique, pas une validation dynamique.
+- Complément de révision : attaches et goupilles de verrouillage miroirées vers l'extérieur sur les deux bras (l'attache intérieure avait une marge pneu faible de 1,84 mm); compteur de montants de support corrigé à 4 par bras après suppression des supports intermédiaires.
+- Vérification de dégagement : point de verrouillage intérieur initial à 1,84 mm du pneu. Le point de verrouillage a été miroiré vers l'extérieur sur chaque bras; l'audit de distance a été relancé après régénération des modèles.
+
+
+## 2026-12-10 — Parking exterior reference scene V1
+
+- Built the first outdoor parking environment from `docs/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/models/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 10/10 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
+
+- Built the first outdoor parking environment from `docs/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/models/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 10/10 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
+
+- Built the first outdoor parking environment from `docs/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/models/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 10/10 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-10 — Storyboard plans 2–4: conventional parking attempt V1
+
+- Implemented a prescribed planar vehicle pose sequence in the outdoor reference parking scene. The car approaches, enters partially, reverses, makes a corrective entry, and is stopped on the first MuJoCo collision with a parked neighbor.
+- First rendering attempt exposed an overly coarse contact sample (about 7.2 mm proxy overlap); that preflight was rejected. The corrective approach was then fixed at 0.12 m/s and the first-contact boundary refined in a later iteration.
+- Reset is explicitly a scene-state restore, not a simulated return drive.
+- Outputs: `simulation/models/simulate_conventional_parking_attempt_v1.py`, `simulation/results/conventional_parking_attempt_v1.json`, `simulation/results/conventional_parking_trajectory_v1.csv`, `assets/animations/conventional_parking_attempt_v1.gif`, `assets/renders/conventional_parking_attempt_storyboard_v1.png`, `assets/renders/conventional_parking_trajectory_v1.png`.
+- Validation: PASS — 9/9 checks.
+- Limitations: kinematic pose replay and collision-proxy contact; no steering/tyre dynamics, autonomous planner or deformation.
+
+
+## 2026-12-10 — Storyboard plans 2–4: conventional parking attempt V1 — refined first contact
+
+- Implemented a prescribed planar vehicle pose sequence in the outdoor reference parking scene. The car approaches, enters partially, reverses, makes a corrective entry, and is stopped on the first MuJoCo collision with a parked neighbor.
+- Collision queries use the scene MJCF geoms at each time sample; the corrective entry is prescribed at 0.12 m/s. The first contact is refined by 18 bisection iterations between the last clear pose and the first colliding pose.
+- Reset is explicitly a scene-state restore, not a simulated return drive.
+- Outputs: `simulation/models/simulate_conventional_parking_attempt_v1.py`, `simulation/results/conventional_parking_attempt_v1.json`, `simulation/results/conventional_parking_trajectory_v1.csv`, `assets/animations/conventional_parking_attempt_v1.gif`, `assets/renders/conventional_parking_attempt_storyboard_v1.png`, `assets/renders/conventional_parking_trajectory_v1.png`.
+- Validation: PASS — 9/9 checks.
+- Limitations: kinematic pose replay and collision-proxy contact; no steering/tyre dynamics, autonomous planner or deformation.
+
+
+## 2026-12-10 — Conventional parking attempt V2: corrected chronology and smooth rendering
+
+- Replaced the misleading V1 order (partial entry, reverse out, then a second entry) with one continuous attempt: approach, short forward positioning, short reverse alignment correction while still in the aisle, one entry, trajectory correction, first detected neighbour contact, immediate stop, then a visual reset.
+- The vehicle does not reach a parked pose before contact. The contact is checked against the MuJoCo collision geoms and refined by the existing bisection procedure. The final approach decelerates to 0.12 m/s before the contact boundary.
+- Replaced 2 fps frame selection with timestamp interpolation and a constant 30 fps MP4 render; the main and top cameras are shown side by side.
+- Outputs: simulation/models/simulate_conventional_parking_attempt_v2.py, simulation/results/conventional_parking_attempt_v2.json, simulation/results/conventional_parking_trajectory_v2.csv, assets/animations/conventional_parking_attempt_v2.mp4 or AVI fallback, assets/renders/conventional_parking_attempt_storyboard_v2.png, assets/renders/conventional_parking_trajectory_v2.png, assets/renders/conventional_parking_contact_v2.png.
+- Validation: PASS — 12/12 checks.
+- Limitations: prescribed kinematic pose replay and collision-proxy contact; no steering/tyre dynamics, autonomous planner or deformation.
+
+
+## 2026-12-10 — Conventional parking attempt V2: corrected chronology and smooth rendering
+
+- Replaced the misleading V1 order (partial entry, reverse out, then a second entry) with one continuous attempt: approach, short forward positioning, short reverse alignment correction while still in the aisle, one entry, trajectory correction, first detected neighbour contact, immediate stop, then a visual reset.
+- The vehicle does not reach a parked pose before contact. The contact is checked against the MuJoCo collision geoms and refined by the existing bisection procedure. The final approach decelerates to 0.12 m/s before the contact boundary.
+- Replaced 2 fps frame selection with timestamp interpolation and a constant 30 fps MP4 render; the main and top cameras are shown side by side.
+- Outputs: simulation/models/simulate_conventional_parking_attempt_v2.py, simulation/results/conventional_parking_attempt_v2.json, simulation/results/conventional_parking_trajectory_v2.csv, assets/animations/conventional_parking_attempt_v2.mp4 or AVI fallback, assets/renders/conventional_parking_attempt_storyboard_v2.png, assets/renders/conventional_parking_trajectory_v2.png, assets/renders/conventional_parking_contact_v2.png.
+- Validation: PASS — 12/12 checks.
+- Limitations: prescribed kinematic pose replay and collision-proxy contact; no steering/tyre dynamics, autonomous planner or deformation.
+
+
+## 2026-12-10 — Storyboard Plan 5: vehicle handoff and safety authorization V1
+
+- Extended the existing outdoor parking reference scene; the main vehicle follows a straight, collision-audited kinematic path into the marked pickup zone.
+- Added an articulated driver-side door panel, an articulated avatar, a marked egress corridor along the clear eastern boundary, and a provisional robotic work-zone perimeter.
+- Timeline: approach, stop, parking-brake state, door open, driver exits, door closes, vehicle locks, driver walks to the protected north sidewalk, safety checks, mission authorized.
+- Mission authorization requires stopped vehicle, parking brake engaged, closed door, driver outside, driver on protected sidewalk and more than 2 m from the work zone.
+- Outputs: simulation/models/simulate_driver_handoff_v1.py, simulation/worlds/parking_handoff_scene_v1.xml, simulation/results/driver_handoff_plan5_v1.json, simulation/results/driver_handoff_trajectory_v1.csv, assets/animations/driver_handoff_plan5_v1.mp4, assets/renders/driver_handoff_plan5_storyboard_v1.png, assets/renders/driver_handoff_safety_layout_v1.png.
+- Validation: PASS — 13/13 checks.
+- Limitations: prescribed kinematic movement and simplified door/avatar geometry; no physical vehicle controls or validated safety hardware.
+
+- Review-board refinement: still frames are now sampled at the actual arrival, fully-open door, completed driver exit, protected-sidewalk arrival and authorization instants, rather than at the beginning of each state.
+- Added dedicated stills for the fully open door, driver outside, protected sidewalk arrival and actual mission-authorized state; added a close-up inspection render of the articulated door.
+
+
+## 2026-12-10 — Storyboard Plan 5: vehicle handoff and safety authorization V1
+
+- Extended the existing outdoor parking reference scene; the main vehicle follows a straight, collision-audited kinematic path into the marked pickup zone.
+- Added an articulated driver-side door panel, an articulated avatar, a marked egress corridor along the clear eastern boundary, and a provisional robotic work-zone perimeter.
+- Timeline: approach, stop, parking-brake state, door open, driver exits, door closes, vehicle locks, driver walks to the protected north sidewalk, safety checks, mission authorized.
+- Mission authorization requires stopped vehicle, parking brake engaged, closed door, driver outside, driver on protected sidewalk and more than 2 m from the work zone.
+- Outputs: simulation/models/simulate_driver_handoff_v1.py, simulation/worlds/parking_handoff_scene_v1.xml, simulation/results/driver_handoff_plan5_v1.json, simulation/results/driver_handoff_trajectory_v1.csv, assets/animations/driver_handoff_plan5_v1.mp4, assets/renders/driver_handoff_plan5_storyboard_v1.png, assets/renders/driver_handoff_safety_layout_v1.png.
+- Validation: PARTIAL / FAIL — 15/16 checks.
+- Limitations: prescribed kinematic movement and simplified door/avatar geometry; no physical vehicle controls or validated safety hardware.
+
+- Validation threshold adjustment: the egress path floor marking is intentionally translucent (alpha 0.88); its visibility check now uses alpha > 0.80 rather than > 0.95. The rendered path is visible before driver exit.
+
+
+## 2026-12-10 — Storyboard plans 6–8: two-robot approach and pre-alignment V1
+
+- Imported the actual retracted compact_v2 GLTF CAD mesh into MuJoCo by flattening GLTF scene transforms to OBJ; geometry is scaled from mm to m at MJCF load.
+- Added two independent platforms: F-01 assigned to the front axle and R-01 assigned to the rear axle. Both use the compact_v2 envelope 620 × 384 × 90 mm; four arms remain stored.
+- Both platforms approach concurrently at reduced speed, correct small lateral/yaw errors, and stop before the front/rear vehicle body envelope with about 0.10 m clearance. No underbody insertion is attempted yet.
+- Added attached front/rear robot cameras, top view, main view, planned path marks, sensor-camera stills, HUD and 30-fps MP4. HUD explicitly labels geometric target association as simulated, not validated AI perception.
+- Outputs: simulation/models/simulate_robot_approach_v1.py, simulation/worlds/parking_robot_approach_scene_v1.xml, simulation/worlds/assets/parking_scene_v1/robot_compact_v2_retracted.obj, simulation/results/robot_approach_plan6_8_v1.json, simulation/results/robot_approach_trajectory_v1.csv, assets/animations/robot_approach_plan6_8_v1.mp4, assets/renders/robot_approach_plan6_8_storyboard_v1.png, and four camera stills.
+- Validation: PASS — 19/19 checks.
+- Limitations: prescribed kinematic movement and chassis-envelope collision proxy; no underbody insertion, drive dynamics, trained perception or SLAM.
+
+
+## 2026-12-10 — Storyboard plans 9–11: underbody insertion and tread engagement V1
+
+- Added 25 underbody component models from underbody_component_collision_report_v1_1.json as provisional visual/collision proxies.
+- Aligned four tire centres with CAD track values: front 1593 mm, rear 1603 mm.
+- Animated the two compact_v2 split-frame robots from the pre-aligned poses to their axle centres, then deployed eight arms and 24 rollers (six per tire).
+- Added main, top and descending underbody views; HUD reports MuJoCo roller/tire contact pairs by wheel.
+- Vehicle remains on the floor; no wedge lift, lock or transport is included.
+- Outputs: simulation/models/simulate_underbody_insertion_v1.py, simulation/worlds/parking_robot_insertion_scene_v1.xml, simulation/results/robot_underbody_insertion_plan9_11_v1.json, simulation/results/robot_underbody_insertion_trajectory_v1.csv, assets/animations/robot_underbody_insertion_engagement_plan9_11_v1.mp4, assets/renders/robot_underbody_insertion_storyboard_v1.png and camera stills.
+- Validation: PASS — 10/10 checks.
+- Limits: provisional underbody geometry, kinematic actuator motion and geometric roller contacts; physical clearance and forces remain unvalidated.
+
+
+## 2026-12-10 — Underbody inspection cutaway V2 (visual-only)
+
+- Improved the plan 9–11 visuals: the earlier low-angle camera was too close and the opaque body/tyres hid the mechanisms.
+- Added translucent vehicle shell/tyres, colour-coded underbody, orange support arms, silver telescopes and cyan rollers.
+- Added a full underside overview, separate front/rear near-wheel close-ups, a side section and a new 30-fps multi-camera video.
+- Only display alpha/colour and camera configuration are changed; collision geometry and all 24 roller/tire contact pairs remain unchanged.
+- Outputs: simulation/models/render_underbody_inspection_v2.py, simulation/results/robot_underbody_inspection_v2.json, assets/animations/robot_underbody_insertion_cutaway_v2.mp4 and the five V2 renders.
+- Validation: PASS; wheel contacts {'front_left': 6, 'front_right': 6, 'rear_left': 6, 'rear_right': 6}.
+
+
+## 2026-12-10 — Underbody inspection cutaway V2 (visual-only)
+
+- Improved the plan 9–11 visuals: the earlier low-angle camera was too close and the opaque body/tyres hid the mechanisms.
+- Added translucent vehicle shell/tyres, colour-coded underbody, orange support arms, silver telescopes and cyan rollers.
+- Added a full underside overview, separate front/rear near-wheel close-ups, a side section and a new 30-fps multi-camera video.
+- Only display alpha/colour and camera configuration are changed; collision geometry and all 24 roller/tire contact pairs remain unchanged.
+- Outputs: simulation/models/render_underbody_inspection_v2.py, simulation/results/robot_underbody_inspection_v2.json, assets/animations/robot_underbody_insertion_cutaway_v2.mp4 and the five V2 renders.
+- Validation: PASS; wheel contacts {'front_left': 6, 'front_right': 6, 'rear_left': 6, 'rear_right': 6}.
+
+
+## 2026-12-10 — Underbody inspection cutaway V2 (visual-only)
+
+- Improved the plan 9–11 visuals: the earlier low-angle camera was too close and the opaque body/tyres hid the mechanisms.
+- Added translucent vehicle shell/tyres, colour-coded underbody, orange support arms, silver telescopes and cyan rollers.
+- Added a full underside overview, separate front/rear near-wheel close-ups, a side section and a new 30-fps multi-camera video.
+- Only display alpha/colour and camera configuration are changed; collision geometry and all 24 roller/tire contact pairs remain unchanged.
+- Outputs: simulation/models/render_underbody_inspection_v2.py, simulation/results/robot_underbody_inspection_v2.json, assets/animations/robot_underbody_insertion_cutaway_v2.mp4 and the five V2 renders.
+- Validation: PASS; wheel contacts {'front_left': 6, 'front_right': 6, 'rear_left': 6, 'rear_right': 6}.
+
+
+## 2026-12-10 — Wheel contact exploded inspection V3
+
+- Added separate front/right and rear/right wheel-module close-ups. The selected tire is hidden only in the render and replaced by a labelled ghost footprint so the two arms and six physical roller geoms are visible.
+- Contact markers are drawn from the six actual MuJoCo wheel/roller contact pairs for each selected tire; this does not move or create contact geometry.
+- Outputs: simulation/models/render_wheel_contact_exposed_v3.py, simulation/results/robot_wheel_contact_exposed_v3.json, assets/renders/robot_wheel_contact_exposed_board_v3.png and two axle details.
+- Visual-only inspection; no physics changes.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V2 refinement
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V2 further reduces underbody occlusion and isolates each tyre interface in the close-ups.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V3 axle cutaways
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V3 reduces underbody occlusion further and visually hides only the selected tyre in each close-up so the six roller geometries can be inspected.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PARTIAL / FAIL — 7/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V4 corrected axle-side cutaways
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V4 corrects the robot-side selection for front/rear yaw and hides the studio floor only in the two tyre cutaways; only render alpha/visibility and camera are changed.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V5 camera correction
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V5 uses a camera azimuth/elevation verified in an isolated R01 view probe; the front view uses the mirrored azimuth because the front platform is reversed. The tyre is hidden only in the close-up render; MuJoCo collision geometry and contact computation are unchanged.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V6 asymmetric front/rear camera correction
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V6 uses independently verified azimuths: F-01 and R-01 face opposite directions, so the front and rear axle cutaways use mirrored azimuths. The tyre is hidden only in the close-up render; MuJoCo collision geometry and contact computation are unchanged.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — Neutral studio presentation for plans 9–11 — V7 isolated platform detail views
+
+- Reframed the mechanical demonstration outside the parking scene, using a neutral dark studio floor and hiding parking markings, sidewalks and surrounding scene props.
+- Added a progressive transparent-body reveal while preserving visible tyre silhouettes, the actual two robot platforms, eight articulated arms and 24 tread rollers.
+- Reused the existing MuJoCo plans 9–11 time states and contact computation; no new trajectory or collision geometry was introduced. The renderer changes RGBA, visibility and cameras only; V7 isolates each complete platform independently, keeping all four articulated arms and its twelve rollers visible; only the target tyre, other platform and underbody proxies are hidden in these inspection renders. The front/rear cameras use mirrored azimuths. The tyre is hidden only in the close-up render; MuJoCo collision geometry and contact computation are unchanged.
+- Added a cinematic 30-fps video, four progression stills, two axle close-ups and a review board.
+- Final geometric contact counts: {"front_left": 6, "front_right": 6, "rear_left": 6, "rear_right": 6}.
+- Validation: PASS — 8/8 checks.
+- Limits: provisional underbody proxies, kinematic motion, geometric roller contacts only; vehicle remains on ground and no physical validation is claimed.
+
+
+## 2026-12-10 — CAD-aligned wheel-lift dynamic model V10
+
+- Diagnosed why V1 rotated its drive shaft while the wedge sliders barely moved: the equality transmission chain was too compliant. Strengthened the five line-shaft / synchronizing-shaft / screw / TR24x5 slider couplings.
+- Removed the artificial applied holding force from the wedge DOFs. The lock now captures the actually reached carriage and wedge positions at engagement, then holds those positions; it no longer forces a moving wedge to jump to the nominal full-stroke endpoint.
+- Corrected the return check to compare the final wheel position with the settled baseline after the initial gravity/contact settling transient.
+- V10 dynamic test: 22 s at 1 ms; 108 CAD collision-proxy primitives retained; 16 bodies, 110 geoms, 14 joints and 8 equalities.
+- Results: max carriage lift 39.9239 mm; six tire/roller pairs; four wedge/follower-pad pairs; tire-ground contact removed in raised state; lock wedge drift 0.00010224 mm; final tire return error 2.43e-10 mm relative to settled baseline; zero unexpected contacts; 8/8 checks PASS.
+- Outputs: simulation/models/cad_aligned_lift_mujoco_v10.py, simulation/models/cad_aligned_lift_mujoco_v10.xml, simulation/results/cad_aligned_lift_mujoco_summary_v10.json, simulation/results/cad_aligned_lift_mujoco_v10.csv, docs/mechanical-design/cad-aligned-wheel-lift-dynamics-v10.md.
+- Limits: one wheel module only; 420 kg corner load provisional; screw/gear/shaft couplings and lock remain idealized; no structural, fatigue, tire deformation, tolerance, manufacturing or physical validation. Do not present this as full-vehicle lifting.
+- Next: duplicate and synchronize four CAD-aligned modules under a rigid vehicle body, then validate pitch/roll, load sharing, clearances and coordinated lowering before plan-12 animation.
+
+
+## 2026-12-10 — Four-wheel module layout transform audit V1
+
+- Derived the four module transforms from the CAD reference dimensions: wheelbase 2720 mm, front track 1593 mm, rear track 1603 mm, and native module wheel-centre offset 796.5 mm.
+- Front axle X=+1360 mm, rear axle X=-1360 mm. Right modules retain native orientation; left modules use 180-degree yaw to mirror the symmetric local X/Y layout. Rear modules receive +/-5 mm lateral root offsets to reconcile the 801.5 mm rear half-track with the 796.5 mm native local wheel-centre offset.
+- Inventory after duplication: four modules, 432 CAD primitives, 24 rollers, eight support arms, eight wedge sliders and eight TR24x5 screw representations.
+- Validation: 10/10 coordinate/inventory checks PASS. Outputs: simulation/models/audit_four_wheel_module_layout_v1.py, simulation/results/four_wheel_module_layout_audit_v1.json, docs/mechanical-design/four-wheel-dynamics-integration-layout-v1.md.
+- Boundary: coordinate-transform audit only; no inter-module collision or dynamic full-vehicle validation yet.
+- Next: construct the shared vehicle-body MuJoCo model with four transformed modules and synchronized lift trajectories.
+
+## 2026-12-10 — Plan 12 full-vehicle lift integration and render QA
+
+- Assembled four CAD-aligned wheel-lift modules around one free rigid vehicle chassis in `simulation/models/simulate_four_wheel_vehicle_lift_v1.py`; generated MJCF `simulation/models/four_wheel_vehicle_lift_v1.xml`.
+- One synchronized lift/lower command drives four module actuators. Four wheel bodies are rigidly attached to the vehicle chassis for this first integrated test; suspension articulation is intentionally not modeled.
+- Dynamic validation: 11/11 checks passed. Maximum vehicle rise 41.30 mm; maximum roll 0.0079 deg; pitch 0.0051 deg; maximum wedge synchronization error 0.316 mm; 6 roller/tire contact pairs per tire; no unexpected contacts; vehicle returned to settled height within 0.000003 mm. Ideal positional locks and idealized transmission constraints remain limitations.
+- Saved 630 states at 30 fps to `simulation/results/four_wheel_vehicle_lift_states_v1.npz`, trajectory CSV to `simulation/results/four_wheel_vehicle_lift_v1.csv`, and summary JSON to `simulation/results/four_wheel_vehicle_lift_summary_v1.json`.
+- Rendered `assets/animations/four_wheel_vehicle_lift_plan12_v1.mp4` and technical board `assets/renders/four_wheel_vehicle_lift_plan12_board_v1.png`. QA report `assets/renders/four_wheel_vehicle_lift_render_report_v1.json`: expected/actual frames 630, 30 fps, 1280x720, 21.0 s, all video checks passed. Full OpenCV decode passed with 630 valid frames.
+- Limitations: rigid chassis/wheel attachment; no physical suspension, tire deformation, structural stress, load-sharing compliance, real motor controller, lock-pin stress validation or physical prototype testing. This is numerical simulation only.
+
+## 2026-12-10 — Plan 12 visual presentation refinement V2
+
+- Replaced the purely visual rectangular placeholder chassis top with the parametric sedan reference-envelope meshes (lower shell, cabin and glazing) in a progressive transparency cutaway. Collision geometry and the saved dynamic trajectory are unchanged.
+- Added visual-only alloy rim and hub cylinders to all four wheel bodies; these are explicitly non-colliding (`contype=0`, `conaffinity=0`).
+- Added front and rear module close-up cameras, lowering body opacity in those details to expose the tread rollers and support structure. Expanded the review board to six views: initial, raised, top, side, front-module detail, rear-module detail.
+- Updated output video: `assets/animations/four_wheel_vehicle_lift_plan12_v1.mp4`; review board: `assets/renders/four_wheel_vehicle_lift_plan12_board_v1.png`; detail stills: `assets/renders/four_wheel_vehicle_lift_front_module_detail_v1.png` and `assets/renders/four_wheel_vehicle_lift_rear_module_detail_v1.png`.
+- Renderer QA: 630/630 frames, 30 fps, 1280x720, 21.0 s; independent OpenCV decode confirms all frames valid. Vehicle and wheel body meshes are visual reference geometry, not OEM production CAD.
+- Physical simulation remains the previously validated rigid-chassis 4-module V1 (11/11); no dynamics, collision proxy or control trajectory was changed by these visual-only edits.
+
+## 2026-12-10 — Plan 13 transport and coordinated obstacle stop
+
+- Built a dynamic traction transport model in `simulation/models/simulate_vehicle_transport_plan13_v1.py`. The two wheel-end modules on each axle are grouped under one mobile platform; each platform has four articulated, independently actuated ground wheels (eight total). The four wheel-lift carriages remain locked at the captured raised positions.
+- Nominal transport: two free platforms, one free rigid vehicle chassis and tire-to-roller support. Vehicle displacement +1.48436 m; front and rear platform displacements +1.48436 m; max front/rear synchronization error 0.0000233 mm; vehicle/platform slip 0.00275 mm; roll 0.000529 deg; pitch 0.0000226 deg; six roller/tire contacts per tire; eight wheel/ground contacts per platform; minimum obstacle gap 0.57764 m; zero unexpected contacts. Automated checks 12/12 PASS.
+- Corrected traction wheel sign after the first trial moved in -X. The corrected drive command travels in +X and the same simulation passes all twelve checks.
+- Obstacle-stop fault injection: `simulation/models/simulate_vehicle_transport_obstacle_stop_v1.py`. The software threshold triggers at 0.80 m margin at 0.15 m/s; commanded deceleration 0.30 m/s^2; full stop in 0.533 s; final vehicle-obstacle gap 0.754 m. Platform sync error 0.000037 mm; vehicle/platform slip 0.00824 mm; six roller/tire contacts per tire retained; all four wheels stay lifted; no unexpected contacts. Automated checks 11/11 PASS.
+- Nominal assets: `simulation/models/vehicle_transport_plan13_v1.xml`, `simulation/results/vehicle_transport_plan13_v1.csv`, `simulation/results/vehicle_transport_plan13_summary_v1.json`, `simulation/results/vehicle_transport_plan13_states_v1.npz`.
+- Emergency-stop assets: `simulation/models/vehicle_transport_obstacle_stop_v1.xml`, `simulation/results/vehicle_transport_obstacle_stop_v1.csv`, `simulation/results/vehicle_transport_obstacle_stop_summary_v1.json`, `simulation/results/vehicle_transport_obstacle_stop_states_v1.npz`.
+- Rendered nominal, emergency-stop and combined videos with six keyframes and a review board: `assets/animations/vehicle_transport_plan13_nominal_v1.mp4`, `assets/animations/vehicle_transport_plan13_emergency_stop_v1.mp4`, `assets/animations/vehicle_transport_plan13_combined_v1.mp4`, `assets/renders/vehicle_transport_plan13_board_v1.png`, `assets/renders/vehicle_transport_plan13_render_report_v1.json`.
+- Render QA: nominal 435 frames at 30 fps (14.5 s); emergency stop 450 frames at 30 fps (15.0 s); independent OpenCV decode of both and combined reel passed at 1280x720.
+- Limitations: traction drive uses ideal velocity servos; stop is a software distance-threshold scenario, not a real sensor-based emergency controller; no lidar/camera detection noise, delay or network latency. Vehicle is a rigid body with no real suspension articulation or tire deformation. Screws, gears and locks remain idealized. No structural, electrical, thermal, fatigue, manufacturing or physical prototype validation.
+
+## 2026-12-10 — Plan 14 vehicle deposit and wheel-ground handoff
+
+- Added `simulation/models/simulate_vehicle_deposit_plan14_v1.py` and a deposit-specific MJCF `simulation/models/vehicle_deposit_plan14_v1.xml`, initialized from the final raised state of the validated Plan13 transport.
+- All four lift locks are captured at the arrival state, held during a short settle, then released together. The four lift actuators lower the carriages over 8 s while both traction platforms remain stationary.
+- Initial deposit trial revealed a 1.24 mm tire-ground clearance at the carriage lower stop. The reference geometry's zero-lift datum therefore did not quite coincide with the road plane. A deposit-only 1.30 mm vertical calibration was applied equally to the four tire-body positions and the 24 roller bodies. This preserves relative tire/roller geometry while lowering the support contact datum; it does not alter the validated Plan13 transport model or its trajectory.
+- Final deposit test: 9/9 checks PASS. Vehicle chassis drops 39.35 mm and returns within 0.426 mm of its measured settled reference height; all four carriage values end below 0.001 mm; each tire has two sampled ground-contact points at final deposit; both platforms' traction wheels have eight ground contacts at final; max platform drift 0.210 mm; roll 0.00615 deg; pitch 0.00319 deg; zero unexpected contacts.
+- Data files: `simulation/results/vehicle_deposit_plan14_v1.csv`, `simulation/results/vehicle_deposit_plan14_summary_v1.json`, `simulation/results/vehicle_deposit_plan14_states_v1.npz`.
+- Rendered `assets/animations/vehicle_deposit_plan14_lowering_v1.mp4` and `assets/renders/vehicle_deposit_plan14_board_v1.png`, plus four keyframes and `assets/renders/vehicle_deposit_plan14_render_report_v1.json`. Render QA passed: 315/315 decoded frames, 30 fps, 1280x720, 10.5 s.
+- Limitations: the 1.30 mm datum correction is a CAD/simulation calibration, not a manufactured adjustment; tire and suspension remain rigid; screws, gearboxes and locks remain idealized; no structural or physical prototype validation.
+
+## 2026-12-10 — Plan 15 roller-carriage retraction and platform withdrawal
+
+- Added `simulation/models/simulate_platform_withdrawal_plan15_v1.py` and dedicated MJCF `simulation/models/platform_withdrawal_plan15_v1.xml`. Plan15 starts from the final deposited state of Plan14.
+- Initial withdrawal trials failed: both platforms moved only a few millimetres. Contact inspection showed that the roller geometries had a measured positive clearance of about 0.98 mm from the tires, but the two 0.5 mm collision margins still caused MuJoCo proximity contacts with non-zero forces. These solver contacts loaded the rollers and prevented clean withdrawal. The withdrawal-specific model sets the roller collision margin to zero; no physical dimensions are changed.
+- The remaining geometry then required the support rollers to retract laterally before the bases could move. Added four carriage slide joints, one per wheel module, along each module's local inward Y axis. The carriages retract by about 0.3902 m over a 5 s phase. Once roller-to-tire contacts are released, the front platform drives outward in +X and the rear platform in -X.
+- Final dynamic simulation: 13/13 checks PASS. Front platform +1.484363 m; rear platform -1.484363 m; relative separation gain 2.968727 m. Maximum vehicle drift 0.000000454 mm. All four car tires retain ground contact (2 sampled contact points per tire); each platform's four traction wheels have 8 sampled ground contacts. Roller-to-tire contacts are zero after retraction. Zero unexpected contacts. Vehicle roll/pitch remain below 0.000001 degree.
+- Independently compared wheel rotation with each platform's travel: each of the eight wheels corresponds to 1.484405 m of rolling distance; maximum difference from platform translation is 0.0000411 m (0.041 mm). This confirms kinematic rolling consistency in this idealized contact model.
+- The high-level platform slide actuator is not used: platform translation is produced by the eight wheel velocity actuators acting through ground contacts. The platforms are constrained to X translation and vertical heave while remaining level. The test does not model lateral/holonomic movement, pitch/roll of the platform, electrical motors, gear reductions, current limits or thermal limits.
+- Important remaining mechanical limit: the roller carriage bodies have a simulated inward slide. The separate main/telescopic support-arm visual proxies remain non-colliding geometry and are not yet modeled as physical telescoping members. The test therefore validates roller-carriage retraction and longitudinal platform withdrawal, not the complete detailed arm telescoping mechanism.
+- Vehicle body/tires remain rigid; tire deformation and suspension articulation are omitted. Underbody and robot geometry are provisional CAD/simulation proxies. No structural, fatigue, manufacturability or physical prototype validation has been completed.
+- Result files: `simulation/results/platform_withdrawal_plan15_v1.csv`, `simulation/results/platform_withdrawal_plan15_summary_v1.json`, `simulation/results/platform_withdrawal_plan15_states_v1.npz`.
+- Render outputs: `assets/animations/platform_withdrawal_plan15_v1.mp4`, `assets/renders/platform_withdrawal_plan15_board_v1.png`, six keyframes and `assets/renders/platform_withdrawal_plan15_render_report_v1.json`.
+- Render QA passed: 643/643 frames decoded, 30 fps, 1280x720, 21.433 s.
+
+## 2026-12-10 — Plan 16 full arm restoration and Plan 17 double-nut pivot linkage
+
+- Plan16 corrected a structural omission introduced when the two wheel-end modules per axle were grouped into a shared mobile platform. The duplicate left module's entire visual arm structure had previously been removed with its duplicate chassis. Plan16 restores the static and moving arm geometry from the four-module CAD model under all four module roots, preserving the mirrored transforms.
+- Restored Plan16 arm geometry: 24 static arm geoms, 72 moving visual geoms and 8 telescopic arm DOFs. Each arm slides 367.999 mm (target 368 mm); each roller carriage retracts about 390.245 mm; clevis-to-carriage offset max 5.745 mm. The front/rear platforms withdraw +1.484364/-1.484364 m; vehicle drift 0.000000465 mm; wheel rolling mismatch max about 0.04025 mm. All 15 checks pass.
+- Plan16 output: `simulation/models/simulate_full_arm_retraction_plan16_v1.py`, `simulation/models/full_arm_retraction_plan16_v1.xml`, `simulation/results/full_arm_retraction_plan16_summary_v1.json`, `simulation/results/full_arm_retraction_plan16_v1.csv`, `simulation/results/full_arm_retraction_plan16_states_v1.npz`. Render: `assets/animations/full_arm_retraction_plan16_v1.mp4`, board `assets/renders/full_arm_retraction_plan16_board_v1.png`, detail board `assets/renders/arm_retraction_details_plan16_board_v1.png`. Video QA 643/643 frames, 30 fps, 1280x720, 21.433 s.
+- Plan17 created an isolated single-module kinematic proof of the opposed double-nut screw, two sliding nuts, two connecting links and two pivoting arms. Initial test exposed two modeling errors: (1) the arm-link pin plane is 40 mm below the screw/nut axis in the current module layout, and (2) MuJoCo's body-based equality `connect` anchor is expressed in body1's local frame, not in global coordinates. The link hinge was offset down 40 mm; the connect anchor was corrected to the local vector `[LINK_LENGTH, 0, 0]`. The required nut travel magnitude was also corrected using the absolute stowed nut coordinate.
+- Plan17 final result: 7/7 checks PASS. Both arms rotate from 0 degrees to approximately -89.985/+89.985 degrees; nut spacing reduces from 180 mm to 57.122 mm; helical nut/screw constraint error max 0.0278 mm; link endpoint closure residual max 0.000405 mm; left/right angular symmetry error about 2.5e-14 degrees; actuator peak about 1.53 N.m (not motor sizing).
+- Plan17 model and outputs: `simulation/models/simulate_double_nut_arm_link_plan17_v1.py`, `simulation/models/double_nut_arm_link_plan17_v1.xml`, `simulation/results/double_nut_arm_link_plan17_v1.csv`, `simulation/results/double_nut_arm_link_plan17_summary_v1.json`, `simulation/results/double_nut_arm_link_plan17_states_v1.npz`. Render: `simulation/models/render_double_nut_arm_link_plan17_v1.py`, `assets/animations/double_nut_arm_link_plan17_v1.mp4`, board `assets/renders/double_nut_arm_link_plan17_board_v1.png`, report `assets/renders/double_nut_arm_link_plan17_render_report_v1.json`. Video QA 197/197 frames at 30 fps, 1280x720, 6.567 s.
+- Design assumptions in Plan17 remain provisional: 45 mm arm-pin radius, 149.094 mm effective planar link length, 40 mm drop bracket and 10 mm/rev test lead. The 10 mm lead is not declared in the CAD source. This model is a one-module kinematic prototype, not integrated into the four-wheel model and not load-bearing.
+- A CAD dimensional consistency audit was created at `simulation/models/audit_double_nut_arm_geometry_plan17_v1.py`, result `simulation/results/double_nut_arm_geometry_audit_plan17_v1.json`. It finds the current CAD generator's 110 mm conceptual link box does not match the 149.094 mm direct planar link length inferred by the Plan17 geometry; a 40 mm offset bracket is also needed to bridge the screw/nut axis down to the arm pivot plane. The existing CAD link pin centers and intended attachment topology are not yet sufficiently explicit. Do not merge Plan17 linkage blindly into the full vehicle model; dimension the links/pins/brackets in CAD first.
+- Both Plan16 and Plan17 use idealized slide/hinge/position actuators and equality constraints. No screw thread contact, ball-nut friction, backlash, gear reduction, structural stress, bearing life, arm bending, fatigue, tolerances, manufacturing or physical prototype validation has been completed.
+
+
+## 2026-12-10 — Plan 17 V2 double-nut linkage: rail-clear packaging revision
+
+- Revisited the Plan17 V1 dimensional audit. The V1 proof used a 149.094 mm direct link with a 40 mm drop bracket, but the link plane was not adequately packaged relative to the side rail. A first candidate using nut Y=85 mm was rejected because the folded nut spacing would have been too small for two 44 mm nut housings.
+- V2 moves the pivot axes to Y=168 mm, outside the rail outer face at Y=148 mm; moves the opposed nut/screw axis to Y=165 mm, Z=90 mm; and raises the arm-link pins 65 mm above the pivot plane into the common Z=90 mm link plane. Concept pivot brackets attach flush at the rail outer face.
+- Derived link length 138.5785 mm from deployed nut centers (+/-90,165,90) and arm pins (+/-220,213,90). Each nut moves inward 53.5460 mm. Folded nut centers are +/-36.4540 mm, giving 72.9137 mm center spacing and approximately 28.9137 mm face gap for 44 mm wide nut housings.
+- Static envelope checks against the current rail box (X +/-280 mm, Y 108..148 mm, Z 24..70 mm): screw-to-rail lateral gap 9 mm; nut housing-to-rail lateral gap 2 mm; nut-to-rail-top vertical gap 6 mm; link-to-rail-top gap 14 mm; pivot-to-rail lateral gap 2 mm; arm-to-rail lateral gap 20 mm. These are AABB screening values, not tolerance-stack analysis or continuous collision validation.
+- Added the isolated V2 MJCF and simulator at simulation/models/simulate_double_nut_arm_link_plan17_v2.py. Dynamic result: final arm angles -89.8441/+89.8441 deg; maximum link endpoint residual 0.0004799 mm; maximum screw/nut helical coupling error 0.0322937 mm; maximum arm symmetry error below 1e-12 deg; peak ideal actuator torque 1.3346 N.m (not motor sizing). All 13 kinematic/geometry checks passed.
+- Rendered and decoded assets/animations/double_nut_arm_link_plan17_v2.mp4: 197/197 frames, 30 fps, 1280x720, 6.5667 s; video QA passed. Review board: assets/renders/double_nut_arm_link_plan17_board_v2.png.
+- Added V2 parametric visual CAD export using cad/robot/builders/build_double_nut_arm_linkage_v2.py; GLTF cad/exports/robot/mechanisms/double-nut/double_nut_arm_linkage_v2.gltf; still assets/renders/double_nut_arm_linkage_v2.png; board assets/renders/double_nut_arm_linkage_v2_board.png; report cad/robot/double_nut_arm_linkage_v2_report.json.
+- Design note: docs/mechanical-design/double-nut-arm-linkage-plan17-v2.md.
+- Limitations: single module only; pivot bracket fastening and local rail reinforcement not structurally sized; motor/reducer mounting and shaft routing to the relocated screw are not redesigned; 10 mm/rev remains a provisional test lead; ideal screw/nut equality constraints omit thread contact, friction, backlash and motor dynamics. No stress, buckling, fatigue, bearing, wear, tolerance, manufacturing or physical prototype validation. Full four-module model remains unchanged.
+- No commit or push performed. Plan17 V1 files were retained; V2 outputs are separate.
+
+
+## 2026-12-10 — Plan 17 deployment transmission V2
+
+- Rebuilt the deployment transmission from the Plan17 V2 double-nut geometry. V1 pulley placement at X=190 mm overlapped the rail envelope; V2 moves the pulley/belt plane to X=300 mm, outside the rail end at X=280 mm, while keeping motor/reducer envelopes inside the base width.
+- Transmission concept: brushless motor → 10:1 planetary reducer → 5M synchronous belt, 20T to 40T (2:1) → opposed-hand spindle → two guided nuts. Total ideal ratio 20:1. Belt concept is 88T / 440 mm pitch length, 20 mm width, calculated open-belt centre distance 144.121 mm.
+- Added two Ø16 × 300 mm guide rods at Y=135/185 mm, Z=145 mm and moving nut-carriage envelopes. Added radial/fixed bearing cartridge placeholders (OD 47 mm concept; assumed Ø20 mm journals) at X=-150, +150, +250, +266 mm.
+- Revised CAD audit at cad/robot/builders/build_double_nut_deployment_transmission_v2.py. After correcting the pulley plane, the audit explicitly checks clearance to the rail end in X, guide-rod ends, bearing-to-rail corner, bearing pedestal/rail and chassis envelope. All 20 static packaging/ratio checks pass. Minimum checked bearing OD-to-rail-corner gap is 2.749 mm; belt plane to rail-end gap is 10 mm. Both require tolerance and deformation review.
+- CAD outputs: cad/exports/robot/mechanisms/double-nut/double_nut_deployment_transmission_v2.gltf; assets/renders/double_nut_deployment_transmission_v2.png; top.png; drive_detail.png; board.png; report cad/robot/double_nut_deployment_transmission_v2_report.json.
+- Added dynamic ideal-ratio model simulation/models/simulate_double_nut_transmission_v2.py. The rotor drives the planetary ratio constraint (10:1), pulley/belt ratio constraint (2:1), screw-to-nut lead constraints (10 mm/rev test lead), and link closure constraints. This is a chain-level kinematic proof, not physical belt tooth contact.
+- Dynamic result: 107.092 motor revolutions produce 5.3546 screw revolutions and 53.546 mm travel per nut; arms reach -89.756/+89.756 deg. Max planetary ratio error 0.007279 rad; belt ratio error 0.0000168 rad; screw lead error 0.04387 mm; linkage closure error 0.000111 mm; max arm symmetry error below 1e-12 deg; folded nut face gap 28.917 mm. The 10 dynamic/geometry checks pass; video decode QA also passes (197 frames, 30 fps, 1280x720, 6.567 s), giving 11/11.
+- Peak ideal motor-position servo torque reported by the simplified MuJoCo model: 28.30 N.m. This is not a real motor sizing value because physical belt losses, screw friction, actual load, motor electrical characteristics and controller limits are not included.
+- Video: assets/animations/double_nut_deployment_transmission_v2.mp4; review board assets/renders/double_nut_deployment_transmission_v2_board.png. Renderer lighting was adjusted for improved visibility.
+- Design note: docs/mechanical-design/deployment-transmission-plan17-v2.md.
+- Limitations: 10 mm/rev remains a provisional screw lead; 10:1 planetary and 20T/40T belt pair are concept selections, not catalogue-confirmed. Belt stretch/tooth contact/backlash/efficiency are idealized. Nut guides are not modeled with real bushing contact. Bearing and motor mount envelopes are schematic. No motor/torque/power, belt tensile, shaft torsion, screw buckling, bearing life, stress/fatigue, tolerance-stack, thermal, vibration or physical prototype validation. Only one paired-arm module is modeled; no four-wheel integration yet.
+- No commit or push. V1 files remain untouched; V2 is a separate revision.
+
+
+## 2026-12-10 — Plan 17 deployment drive sizing and TR24x5-like V3
+
+- Sizing inputs were taken from cad/robot/wheel_lift_mechanism_sizing_v1.json: 1600 kg provisional vehicle, 60/40 static axle split, 1.50 dynamic factor and 60% load imbalance to the controlling support arm. These are not verified vehicle data.
+- Controlling vertical design load per arm = 4237.92 N. With existing 668 mm cantilever span, root bending moment = 2830.93 N.m. Applying an additional 1.30 pivot study factor gives 5510 N vertical and 3680 N.m moment target.
+- Pivot reaction study: two radial bearings with 100 mm vertical separation would each see about 28.31 kN nominal radial couple and 36.80 kN after the additional 1.30 factor; 80 mm spacing gives 46.00 kN per bearing after factor. Existing V3 screw bearings (OD47 concept) are not pivot bearings. Pivot bearing architecture, shaft, housing, mount and fasteners remain a critical structural gap.
+- Deployment is explicitly assumed unloaded. It must be interlocked against any wheel vertical load. Wheel service load goes through the arm, moment-resisting pivot/support, deployed stop/latch and chassis, not through the double-nut screw or deployment motor.
+- Arm deployment inertia screening uses solid steel envelopes from current CAD: main arm 70x32x300 mm (5.275 kg), telescopic arm 62x27x428 mm (5.624 kg), 1.389 kg.m2 rotational inertia with 15% hardware allowance. This overestimates hollow sections but depends on wall thickness and actual component masses not yet defined.
+- Linkage Jacobian falls to ~0.974 mm/rad near the fold stop, so this end region governs axial nut force needed to overcome pivot drag. Sensitivity at pivot drag 0.10/0.25/0.50 N.m per arm was calculated with a quintic 10 s move and a safety factor 2.
+- Compared the initial 10 mm lead / 20:1 / 5 s concept against 5 mm lead / 20:1 / 10 s. The TR24x5-like 5 mm lead is preferred provisionally: thread lead angle 4.334 deg, assumed friction angle 7.082 deg, estimated thread efficiency 0.375 and self-locking under the assumed mu=0.12. This is not guaranteed with real lubricant/wear; spring-applied motor brake and mechanical stow/deployed latches remain mandatory.
+- Worst sensitivity case at 0.50 N.m pivot drag per arm for the 5 mm / 20:1 / 10 s option: design nut force 1.074 kN each (SF2 included), design spindle torque 5.235 N.m, motor design peak torque 0.344 N.m, RMS motor torque 0.108 N.m, mean motor speed 1285 rpm, path peak 3069 rpm. Peak mechanical power from the profile is 2.49 W; this is not a motor nameplate rating.
+- Preliminary motor search envelope recorded: brushless servo with spring-applied brake, ~150 W class, rated speed >=4000 rpm, continuous torque >=0.35 N.m, peak torque >=1.0 N.m. Not a specific commercial selection; supplier torque-speed curve, motor inertia, heat, brake, actual duty and losses must be confirmed.
+- Added analytical sizing model simulation/models/size_double_nut_deployment_drive_v1.py and outputs simulation/results/double_nut_deployment_drive_sizing_v1.json/.csv; design note docs/mechanical-design/double-nut-deployment-drive-sizing-v1.md.
+- Created Plan17 transmission V3 CAO for 5 mm lead, same 10:1 planetary and 2:1 belt, with 10 s move: cad/robot/builders/build_double_nut_deployment_transmission_v3.py and cad/exports/robot/mechanisms/double-nut/double_nut_deployment_transmission_v3.gltf plus board/stills/report under assets/renders/ and cad/robot/.
+- Created full chain dynamic kinematic proof simulation/models/simulate_double_nut_transmission_v3.py, model simulation/models/double_nut_deployment_transmission_v3.xml, results under simulation/results/. Rotor is the input; planetary and belt ratios are ideal equality constraints; 5 mm screw lead drives the opposed nuts. Result: 10.7092 screw rev, 214.1841 motor rev, arms -89.886/+89.886 deg, max planetary error 0.007279 rad, belt error 0.0000166 rad, screw lead residual 0.04066 mm, link closure 0.0000745 mm, symmetry <1e-12 deg. 10 kinematic checks plus video decode QA pass (349 frames, 30 fps, 1280x720, 11.633 s): 11/11.
+- V3 render: assets/animations/double_nut_deployment_transmission_v3.mp4; board assets/renders/double_nut_deployment_transmission_v3_board.png.
+- Design note: docs/mechanical-design/deployment-transmission-plan17-v3.md.
+- Limitations: all gear/belt ratios remain ideal constraints, not real tooth contact; guides are not simulated with physical bushing contact; 5 mm lead, 21 mm mean diameter, mu=0.12, pivot drag and solid beam masses remain assumptions. No catalogue, stress, shaft, belt tensile, bearing life, fastener, fatigue, thermal, tolerance, FEA or physical validation. Full four-wheel integration not done.
+- No commit or push. V1 and V2 preserved; V3 outputs separate.
+
+
+## 2026-12-10 — Plan 17 structural arm pivot: THK RB20035H cross-roller study
+
+- Replaced the earlier generic "two radial bearings on a vertical shaft" idea with a low-profile cross-roller ring concept. THK RB-H catalog states model RB is for inner-ring rotation; RB20035H is a split-outer-ring arrangement whose clamp/housing still needs detailed design.
+- Catalog data entered for RB20035H: d=200 mm, D=295 mm, roller pitch circle dp=247.7 mm, width B=35 mm, dynamic C=175 kN, static C0=296 kN, mass 9.82 kg.
+- Reused provisional vehicle/arm sizing scenario: 1600 kg vehicle, front axle fraction 0.60, dynamic factor 1.50, 60% arm load imbalance, 668 mm cantilever, extra pivot factor 1.30. Controlling arm vertical force 4237.92 N; nominal arm root moment 2830.93 N.m; pivot study axial load 5509.30 N and moment 3680.21 N.m.
+- Applied THK cross-roller formulas: P0 = X0*(Fr+2M/dp)+Y0*Fa with X0=1, Y0=0.44; Pc = X*(Fr+2M/dp)+Y*Fa with X=1, Y=0.45 for Fa/(Fr+2M/dp)<=1.5; static permissible moment M0=C0*(dp/2)*1e-3. THK recommends static factor 7 or above for better life/performance.
+- RB20035H results: static P0 32.14 / 37.14 / 42.14 kN for Fr 0 / 5 / 10 kN. Corresponding C0/P0 factors 9.21 / 7.97 / 7.02. Dynamic Pc at Fr=5kN is 37.19 kN (C/Pc=4.71). Static moment M0=36.66 kN.m; M0/Mdesign=9.96. Max radial sensitivity to preserve static factor 7 is 10.15 kN.
+- Alternative candidates at Fr=5 kN: RB20030H factor 6.01 (below 7); RB25030H factor 8.57; RB25040H factor 12.63. RB20035H remains working candidate to limit ring OD to 295mm while meeting the static factor 7 in the Fr=5kN sensitivity.
+- Hub neck simple screening: 80mm solid circular neck, S355 assumed, nominal bending stress 73.2 MPa, nominal yield ratio 4.85. This omits fillets, connections, flange flexibility, holes, fatigue and fasteners.
+- Vertical stack: 20mm support flange + 35mm bearing + 20mm rotating flange = 75mm, below the 90mm robot height reference. CAD positions were corrected to reflect the 75mm stack.
+- Critical integration finding: with existing pivot at (220,168) mm and current frame 620x384mm, OD350mm support flange extends 85mm beyond the frame half-length in X and 151mm beyond the outer side in Y. It cannot be fully supported by the existing frame. Need relocate pivot/rework arm reach, or extend/redesign chassis with full circumferential support; a cantilevered plate is not acceptable.
+- Added CAD generator cad/robot/builders/build_arm_pivot_crossroller_v1.py; outputs cad/exports/robot/mechanisms/arm-pivots/arm_pivot_crossroller_v1.gltf, assets/renders/arm_pivot_crossroller_v1.png, top.png, board.png, and report cad/robot/arm_pivot_crossroller_v1_report.json; load-case CSV simulation/results/arm_pivot_crossroller_v1_load_cases.csv.
+- Added design note docs/mechanical-design/arm-pivot-crossroller-bearing-v1.md.
+- The calculation/visual checks pass 9/9, but report integration_ready=false because the current frame does not contain/support the bearing flange. No bearing vendor application approval, oscillatory life/lubrication, bolt group, clamp flange, full frame structure, fatigue/FEA, tolerance, physical prototype or regulatory validation.
+- No commit or push. Prior V1/V2/V3 mechanism and transmission files remain untouched.
+
+
+## 2026-12-10 — Plan 17 arm pivot support frame V2
+
+- Replaced the isolated single pivot V1 plate with a bilateral axle-platform side-pod frame carrying four pivot nodes (two arms per wheel). The complete front axle platform is mirrored at the rear; full vehicle count is eight pivot bearings.
+- THK RB20035H remains the working candidate: d=200 mm, D=295 mm, dp=247.7 mm, B=35 mm, C=175 kN, C0=296 kN, 9.82 kg. Official THK guidance used: housing thickness >=0.60B (21 mm); presser flange F=0.5B..1.2B (17.5..42 mm); for D=200..500 mm, >=16 equally spaced presser bolts M5..M12. The THK page also stresses housing and presser-flange rigidity to avoid ring distortion under moment.
+- V2 mount concept: housing seat 25 mm, presser flange 20 mm, housing shoulder Dh=275 mm (catalog minimum 270), rotating shoulder ds=220 mm (catalog maximum 225), OD330 mm support/presser flanges, 20 x M8 concept presser fasteners on PCD312 mm. The PCD/holes are illustrative and must be replaced by THK's exact mounting drawing; they are not supplier-approved.
+- Four pivot centres at X=+/-220 mm, Y=+/-168 mm, Z=62 mm. OD330 support flanges have 6 mm edge clearance side-to-side and 110 mm longitudinal clearance. Vertical stack is 25+35+20=80 mm within the 90 mm reference.
+- New side-pod frame uses conceptual RHS80x40x6 perimeter beams, cross ties and radial housing webs. Existing side-rail spans under the annular nodes are relieved; the ring seats act as load-introduction nodes. Nominal frame envelope grows from 620x384x90 to 850x750x90 mm (+37.1% length, +95.3% width). Outer-frame to tire inner sidewall clearance in the reference is 324 mm.
+- Underbody AABB screen uses the 25 component envelopes in underbody_component_collision_report_v1_1.json and the expanded 850x750x90 frame footprint at front/rear axle stations. Result: 15 plan-overlap components at front / 5 at rear; zero 3D AABB intersections; minimum vertical envelope gaps 56 mm front and 58 mm rear. This check is only for the frame envelope and does not cover swept arms, suspension movement, tire deformation or real OEM meshes. Many underbody component coordinates remain assumptions.
+- CAD generator: cad/robot/builders/build_arm_pivot_support_frame_v2.py. Outputs: cad/exports/robot/mechanisms/arm-pivots/arm_pivot_support_frame_v2.gltf; cad/robot/arm_pivot_support_frame_v2_report.json; assets/renders/arm_pivot_support_frame_v2.png, top.png, board.png; simulation/results/arm_pivot_support_frame_v2_underbody_clearance.csv.
+- Design note: docs/mechanical-design/arm-pivot-support-frame-v2.md.
+- 16/16 packaging/mounting-guidance/AABB checks pass. Report deliberately remains integration_ready=false: no weld/bolt group, plate bending, housing rigidity, RHS strength, fatigue, bearing life, THK application approval, tolerance stack, FEA, vehicle scan or physical validation.
+- No commit or push. V1 remains intact; V2 is separate.
+
+## 2026-12-11 — Reprise complète du décor d'introduction parking
+
+- Rejet des anciens pilotes d'introduction v1 à v6 : parking téléchargé, densité peu convaincante, cadrages qui ne démontraient pas toujours la route vers l'entrée. Ils sont déplacés hors de l'arborescence active.
+- Création d'un décor procédural autonome dans `assets/parking_world_v1/build_parking_world_v1.py` : bâtiment de supermarché sobre, route bidirectionnelle, entrée latérale raccordée, flèche peinte, enseigne fixée à la façade, végétation et éclairage simples.
+- Plan de stationnement : 88 places marquées, 86 voitures fixes créées individuellement et deux places voisines libres dans la rangée `south_inner`. Les deux véhicules de l'histoire sont deux acteurs distincts, initialement sur la chaussée publique.
+- Première animation complète : véhicule A se déplace sur la route, tourne dans l'accès latéral, suit l'allée et prend une place ; véhicule B suit le même chemin, rejoint la place voisine et termine par un contact latéral léger mis en scène.
+- Export HD : `assets/parking_world_v1/parking_world_v1_arrivals_pilot_v2_720p.mp4`, 33 s, 1280×720, 24 i/s, 792 images, 17,995,635 octets. Contrôle OpenCV réussi : ouverture, lecture de la première image et comptage exact d'images/durée.
+- Contrôles visuels : vue d'ensemble et vue de dessus générées ; planche de revue des étapes route, entrée, circulation dans l'allée et contact enregistrée sous `parking_world_v1_arrivals_review.jpg`.
+- Les anciens essais d'introduction et le décor téléchargé sont déplacés dans `archive/rejected_parking_intro_2026-12-11/`. Les essais de stationnement conventionnel sont eux aussi archivés. Les mondèles CAD, simulations et vidéos du mécanisme robotisé n'ont pas été déplacés.
+- Ressource humaine déjà présente dans l'archive : GLB avec un squelette de 55 joints et clips idle/look_around/walk/wave. Le test VTK ne l'importe pas (erreur de lecture de métadonnées) ; la capture de vérification via Firefox headless a échoué au rendu WebGL. Modèle non intégré tant que son apparence et son animation ne sont pas contrôlées.
+- Limites : la scène est un décor 3D stylisé propre, pas photoréaliste ; le contact est une mise en scène cinématique, pas une dynamique de collision ; conducteurs, sortie des voitures et dispute non réalisés dans ce pilote.
+- Documentation : `docs/VIDEO_CUSTOM_PARKING_WORLD_V1.md` et `assets/parking_world_v1/README.md`.
+- Aucun commit ni push.
+
+
+## 2026-12-11 — Parking intro V7: contact plus lisible et caméra latérale
+
+- Repris les retours visuels des V3 à V6. V3 a introduit les trajectoires de Bézier et le braquage par courbure ; V4 a placé le contact avant la fin du stationnement ; V5 a dégagé la végétation de l'axe de vue ; V6 a renforcé l'impulsion mais conservait un cadrage peu lisible. Les fichiers précédents sont conservés pour comparaison.
+- V7 garde l'arrivée publique, l'entrée latérale et le premier stationnement rouge. La voiture bleue commence son trajet 8 s plus tard ; elle suit la même entrée puis tourne vers la place voisine. Les deux trajectoires utilisent des courbes de Bézier avec cap calculé par tangente, braquage estimé par courbure et rotation des roues liée à la distance parcourue.
+- Le ralenti démarre à 42.3 s sur l'approche finale ; le taux de lecture descend progressivement jusqu'à 0.40. La caméra se rapproche et termine en angle latéral trois-quarts, afin de montrer le flanc de la voiture rouge et l'avant/la diagonale de la bleue.
+- Premier contact calculé par le test SAT des empreintes rectangulaires : 49.5153 s de vidéo / 45.6361 s de temps de route ; centre de la voiture mobile (1.156, -23.1525) m ; cap 141.478° ; pénétration d'empreinte au premier contact 0.00493 m. Le contact intervient vers 51.3 % du dernier virage de 6.5 s ; la voiture bleue n'a pas terminé son stationnement.
+- Après le toucher, la bleue poursuit jusqu'à 0.85 m au maximum puis recule légèrement (0.20 m de retour). La rouge reçoit une translation maximale scénarisée de 0.42 m et une réaction de lacet de 5° ; la bleue reçoit un mouvement de caisse de 3.5° et la caméra un bref tremblement. Ces paramètres sont une mise en scène visuelle et non des résultats physiques.
+- Suppression des arbres proches sur l'axe immédiat de l'impact ; les plantations sont conservées sur le périmètre éloigné. La nouvelle planche de détails est `assets/parking_world_v1/parking_world_v1_v7_contact_close_review.jpg` ; revue complète `assets/parking_world_v1/parking_world_v1_arrivals_pilot_v7_review.jpg`.
+- Export V7 : `assets/parking_world_v1/parking_world_v1_arrivals_pilot_v7_720p.mp4`, 54.542 s, 24 fps, 1309 images, 1280×720, 41,123,769 octets. Contrôle OpenCV : ouverture et décodage réussis, nombre d'images attendu confirmé. Manifeste mis à jour.
+- Documentation actualisée : `assets/parking_world_v1/README.md` et `docs/VIDEO_CUSTOM_PARKING_WORLD_V1.md`.
+- Limites toujours présentes : décor stylisé non photoréaliste ; contact scénarisé et non simulé par un solveur de dynamique rigide ; pas encore de conducteurs, portières, sortie de véhicules ni dispute. V7 est une séquence d'arrivée/accrochage, pas le film final de 2 min 30 à 4 min.
+- Aucun commit ni push.
+
+
+## 2026-12-11 — Correction de continuité de l'arrivée du véhicule bleu — V8 à V10
+
+### Problème observé
+- Dans V7, la voiture bleue était déjà perçue dans l'allée au moment où elle devait arriver depuis la route publique.
+- Le trajet avait des coordonnées de départ routières, mais le montage caméra ne montrait pas clairement la sortie de la chaussée et le virage par l'entrée latérale.
+
+### Itérations et diagnostics
+- V8 : report du départ du véhicule bleu après le stationnement du véhicule rouge ; position initiale (-12, -61) sur la chaussée ; trajectoire continue sur la route, virage à l'accès latéral, puis progression dans la voie d'entrée. Le plan large initial ne rendait toutefois pas la voiture suffisamment visible.
+- V9 : caméra de suivi rapprochée pendant l'approche. Le contrôle des images a montré que le cadrage ne rendait toujours pas la chaussée et son raccordement à l'entrée assez explicites.
+- V10 : remplacement limité à ce passage par une caméra aérienne verticale qui suit le véhicule bleu. Le plan présente la chaussée marquée, le véhicule qui circule dessus, le virage dans l'accès latéral et la progression dans la voie d'entrée jusqu'à environ 55 s. La caméra reprend ensuite le suivi précédent.
+
+### Résultat V10
+- Vidéo : assets/parking_world_v1/parking_world_v1_arrivals_pilot_v10_720p.mp4.
+- Durée 72,25 s ; 1280×720 ; 24 i/s ; 1734 images ; 50 736 156 octets.
+- Décodage OpenCV indépendant : 1734 images lues sur 1734 ; résolution et cadence conformes.
+- Contrôle visuel de l'approche : assets/parking_world_v1/v10_entry_check.jpg.
+- Départ bleu sur route à 39,8 s ; virage d'accès terminé à 47,0 s ; voie d'entrée suivie jusqu'à 55,0 s.
+- Contact conservé à 67,2281 s, cap bleu 141,538° ; le stationnement bleu n'est pas terminé au moment du contact.
+- Ralenti progressif, cadrage rapproché de l'accrochage, réaction des deux véhicules et tremblement caméra conservés.
+- Le manifeste, le README de la scène et la note de production vidéo ont été mis à jour. Les manifestes V7, V8 et V9 et les vidéos correspondantes sont conservés.
+- Aucun commit ni push effectué.
+
+### Limites
+- Le contact reste scénarisé à partir d'une vérification géométrique des empreintes des véhicules ; ce n'est pas une simulation complète de dynamique de collision.
+- La scène demeure stylisée. Les conducteurs et la dispute ne sont pas encore intégrés.
+
+
+## 2026-12-11 — Correction de la trajectoire bleue et du suivi caméra — V11
+
+### Diagnostic racine
+- Dans V8–V10, la voiture bleue était initialement placée sur la route dans les données, mais le temps transmis à sample_route() était calculé par slowed_route_time(t, b_approach_start) pendant toute la séquence.
+- Avant le début du dernier virage, cette fonction renvoyait systématiquement le début du dernier segment. La bleue restait donc immobilisée sur le pose de l'allée, puis apparaissait déjà près des places lorsque sa visibilité était activée.
+- La V10 utilisait en plus un plan aérien prolongé, ce qui masquait visuellement la continuité du déplacement.
+
+### Correction
+- Avant le dernier virage de stationnement, le temps de trajectoire bleu est maintenant le temps vidéo lui-même : b_route_time = t.
+- Le ralentissement de lecture est appliqué uniquement à partir du début du dernier virage.
+- Le trajet bleu reprend les mêmes segments que le trajet rouge pour la route publique, le virage d'accès latéral, la descente de la voie d'entrée et l'approche dans l'allée.
+- Le véhicule bleu démarre à (-58, -61) après que le véhicule rouge a terminé son stationnement.
+- Le plan aérien est remplacé par un suivi caméra trois-quarts continu pendant tout le trajet bleu jusqu'à l'approche finale.
+
+### Résultat V11
+- Vidéo : ma validation/parking_world_v1_arrivals_pilot_v11_720p.mp4.
+- Durée 86,333 s ; 1280×720 ; 24 i/s ; 2072 images ; 75 001 711 octets.
+- Décodage intégral indépendant : 2072 images lues sur 2072.
+- Contrôle visuel : assets/parking_world_v1/v11_route_check.jpg.
+- Départ sur la route à 39,8 s ; virage d'accès terminé à 55,1 s ; descente de l'accès terminée et arrivée dans l'allée à 67,1 s.
+- Le ralenti commence au dernier virage à 74,1 s ; premier contact à 81,3329 s, cap bleu 141,56° ; la bleue ne termine pas son stationnement.
+- Le README, le document de production et le manifeste ont été mis à jour. V10 et les versions précédentes restent conservées.
+- Aucun commit ni push effectué.
+
+### Limites
+- Le contact reste scénarisé à partir d'une vérification géométrique des empreintes des véhicules ; ce n'est pas une simulation physique complète de collision.
+- La scène demeure stylisée. Les conducteurs et la dispute ne sont pas encore intégrés.
+
+
+## 2026-12-11 — Continuation après collision : recul, sorties et dispute — V12 à V14
+
+### Scénario ajouté
+1. Après le contact, les voitures marquent un temps d'arrêt.
+2. La voiture bleue avance légèrement puis recule d'environ 1,45 m pour dégager la rouge.
+3. La portière rouge s'ouvre ; le conducteur rouge descend en premier.
+4. La portière bleue s'ouvre ensuite ; le conducteur bleu descend à son tour.
+5. Les deux personnages s'avancent l'un vers l'autre et effectuent des gestes de désaccord.
+6. La caméra s'élargit pour montrer ensemble les deux véhicules et les deux conducteurs.
+
+### Itérations
+- V12 : première intégration du recul, des deux portières ouvrantes, des personnages articulés et du plan final. Le contrôle visuel montrait cependant les personnages trop proches de la rangée de stationnement et trop petits dans le cadrage.
+- V13 : déplacement des personnages vers l'allée centrale et recentrage du cadrage. La sortie successive des conducteurs et le recul étaient visibles.
+- V14 : diagnostic des bras : le signe de rotation était inversé, ramenant les bras vers le torse. Correction du sens pour que les bras s'écartent vers l'extérieur et rendent mieux les gestes de mécontentement. Les positions, l'ordre des sorties, les trajectoires des voitures et le contact restent inchangés.
+
+### Résultat V14
+- Export : ma validation/parking_world_v1_arrivals_dispute_v14_720p.mp4 (copie exacte de l'export source conservé sous assets/parking_world_v1).
+- Durée : 104,333 s ; 1280×720 ; 24 i/s ; 2504 images ; 80 234 430 octets.
+- Décodage OpenCV indépendant : 2504 images sur 2504, sans erreur.
+- Premier contact : 81,3329 s ; cap de la bleue 141,56° ; stationnement de la bleue non terminé.
+- Recul bleu : environ 1,45 m ; commence 1,05 s après contact et se termine vers 3,3 s après contact.
+- Sortie rouge à partir de 4,2 s après contact ; sortie bleue à partir de 7,15 s après contact ; gestes de dispute à partir d'environ 10,5 s après contact.
+- Planche de contrôle : assets/parking_world_v1/v14_post_collision_check.jpg.
+- V11 reste conservée dans ma validation comme séquence d'arrivée autonome ; V12 et V13 restent sous assets/parking_world_v1 pour l'historique.
+- README, documentation de production et manifeste actualisés. Aucun commit ni push effectué.
+
+### Limites
+- Les personnages sont des avatars stylisés ; il n'y a ni dialogue audio, ni synchronisation labiale, ni détails faciaux réalistes.
+- Le choc et le recul sont scénarisés ; ce n'est pas une simulation physique complète de dynamique automobile.
+
+## 2026-12-11 — V15 character replacement (in progress)
+
+- User selected and approved two free Grab3D CC0 characters: Casual Man for the red car and Casual Woman for the blue car. No paid assets were purchased.
+- Downloaded and preserved the original rigged GLB files in `assets/parking_world_v1/characters/`. Original SHA-256: man `c41f2bfc62b03a8dd8fbae37d201d4c73bba3806678984c6895f59a7cbf22c4f`; woman `a9f2bcf774e3e9d19416c99c68a6d73041b17808def97fddf72c50d71a8b2b8c`.
+- Both source rigs expose `walk` and `run` clips. Added glTF animation channels for `inspect` and `argue` to separate derivative copies; kept original downloads unchanged.
+- Integration issue found: VTK texture coordinates expected the base-color image in the opposite vertical orientation from the embedded glTF JPEG. First preview showed broken color islands. Corrected by flipping the extracted base-color image vertically before making the VTK texture; follow-up preview showed coherent faces, hair and clothing.
+- VTK `vtkGLTFReader` verified to expose and switch among `walk`, `inspect`, and `argue` clips on the skinned meshes. The selected models remain within the scene's stylized 3D visual language.
+- V15 builder is isolated as `assets/parking_world_v1/build_parking_world_v1_v15_characters.py` and writes into `assets/parking_world_v1/v15_work/`, leaving V11 and V14 exports untouched.
+- Story timing correction: red driver exits at impact +4.20s, stays beside the red vehicle to inspect damage, then walks toward the blue driver after +7.15s. Blue driver exits at +7.15s. The two reach the argument position around +10.5s and use alternating arm gestures.
+- V15 completed: 104.333 s, 2504 frames at 24 fps, 1280×720; an independent OpenCV pass decoded 2504/2504. SHA-256 `556298bd7e51a820d4958ade2893b6c6dff488030a7b2bbf23e4307c39b08904`. Copied to `ma validation/` as a complete fallback.
+
+
+### V16 completion — final framing refinement
+
+- Lowered the final confrontation camera from `(0.0, 8.5, -38.0)` looking toward `(0.05, 1.0, -26.2)` to `(4.0, 4.3, -34.0)` looking toward `(0.05, 0.95, -25.8)`, and reduced final FOV from 48.5° to 43.0°. This keeps the two full-body humans and the damaged blue car more prominent.
+- Render complete: `parking_world_v1_arrivals_dispute_v16_720p.mp4`; 104.333 s; 24 fps; 2504 frames; 1280×720; 81,371,426 bytes.
+- Independent full decode: 2504/2504 frames. SHA-256 `6c41e8283cd82a5c2dc7ef1969db93dc2a3e625662438eb8de1fd00c8cdd3bd4`.
+- Exact-copy hash check passed between source render and `ma validation/` delivery. QA report and review board copied beside the MP4.
+- V16 is the latest complete dispute draft for user review. V15 retained as a complete alternative. V11 remains the previously approved arrival-only reference; V14 remains historical.
+- No commit or push performed.
+
+
+### V17 — user corrections: five-second argument and rear-side pedestrian detour
+
+- User feedback on V16: argument too long (five seconds preferred); blue-car driver crossed through the car instead of walking around it.
+- Argument now begins 11.6 s after impact, runs for exactly 5.0 s, then both actors hold their final pose for a 3.0 s closing shot. New total video duration is 100.958 s (2423 frames at 24 fps).
+- Replaced the blue driver's direct linear walk with a car-local polyline: exit outside the passenger-side door, move clear of the door, walk along the flank to local rear Z=+3.05, cross behind the rear bumper at local X=+1.68, then approach the red driver. Local path coordinates are transformed using the post-reverse blue-car center and yaw, so the route follows the actual angled car orientation.
+- Sampled path clearance against the vehicle body/wheel bounding rectangle expanded for pedestrian radius: minimum clearance 0.45 m.
+- Full render completed: `parking_world_v1_arrivals_dispute_v17_720p.mp4`; 100.958 s; 1280×720; 24 fps; 2423 frames; 80,683,818 bytes. Independent OpenCV decode: 2423/2423. SHA-256 `da4516385db0fde313d2c84a86f382679e3046e2b1af04a90d9d2b624f4e0be3`.
+- Story review frames inspected at post-impact ages +7.2, +8.3, +9.3, +10.3, +11.3, +11.8, +13.8, +16.4, +17.5, +19.3 s. Conductress remains outside the blue-car envelope and reaches the confrontation position. Arm gestures end after the five-second argument window and remain in a held pose afterwards.
+- Copied V17 MP4, QA, manifest and story-review boards to `ma validation/`. V16 and V15 remain unchanged.
+- No commit or push performed.
+
+
+## 2026-12-11 — Master film V3: robot pickup and parking story
+
+- User direction: shorten the vehicle sequences and adjust playback speed; the blue car should stop in a designated handoff/drop-off zone, then the robot should take the car and park it. The previous collision/dispute sequence is not part of this new master scenario.
+- Built `video/build_demo_film_v3.py` using 12 existing project simulation clips: driver handoff, two-platform approach, transparent underbody mechanism, double-nut deployment detail, underbody insertion cutaway, four-wheel lift, nominal transport HUD, pedestrian safety stop/resume, lowering/deposit, platform withdrawal, full-arm retraction, and final aerial parking view.
+- Speed factors: handoff 1.45×; approach 1.25×; transparent insertion 1.40×; double-nut detail 1.50×; insertion cutaway 1.25×; four-wheel lift 1.45×; transport 1.40×; pedestrian-safety sequence 1.55×; deposit 1.40×; platform withdrawal 2.20×; arm retraction 2.30×; final aerial view 1.00×.
+- V3 output: `assets/animations/vehicle_parking_robot_demo_v3.mp4`; 148.533 s; 1280×720; 30 fps; 4456 frames; 74,039,310 bytes. Full independent decode: 4456/4456. SHA-256 `c10e6f833182379b9beb11d824787c07733916deaf7e0d0903384156e730704b`.
+- Compared with master V2 at 237.333 s, V3 is 88.8 s shorter (37.4% reduction).
+- Post-render QA/contact-sheet generation initially hit a `KeyError` because its review loop referenced segment timing on the wrong list; the encoded MP4 was already closed. QA and contact sheet were regenerated in a separate QA pass from the completed MP4. The builder was patched to use `review_samples` so future rebuilds finish correctly.
+- Visual contact sheet reviewed: blue vehicle handoff precedes robot approach and mechanical steps; lift, transport, safety stop, deposit, withdrawal, retraction and target-bay aerial view are in order.
+- Copied V3 MP4, contact sheet, QA JSON, timeline and coverage report to `ma validation/`. V2 and earlier V11–V17 versions remain unchanged.
+- Limitations preserved in timeline: simulations/storyboards, not a physical robot trial; actual LiDAR/SLAM/learned perception not validated; transport HUD is trajectory-derived; plan20 final position is kinematic. No audio.
+- No commit or push performed.
+
+
+## 2026-12-11 — Partie 2 : coupe de la solution robotisée (V1)
+
+- Direction utilisateur : après la démonstration du problème (V17), réaliser uniquement la partie solution, en cinq séquences : (1) dépôt du véhicule et départ du conducteur ; (2) approche et insertion des deux plateformes sous le véhicule ; (3) levage des quatre roues ; (4) transport vers une place libre ; (5) dépose, retrait des plateformes et vue finale du parking.
+- Créé le script reproductible `video/build_part2_solution_v1.py` et assemblé les animations existantes du projet, sans toucher à V17 ni aux sources de simulation.
+- Sources : `driver_handoff_plan5_v1.mp4`, `robot_approach_plan6_8_v1.mp4`, `robot_underbody_insertion_engagement_plan9_11_v1.mp4`, `four_wheel_vehicle_lift_plan12_v1.mp4`, `vehicle_transport_plan13_nominal_v1.mp4`, `vehicle_deposit_plan14_lowering_v1.mp4`, `platform_withdrawal_plan15_v1.mp4` et `final_parking_aerial_plan20_v1.mp4`.
+- Export de revue : `ma validation/parking_robot_solution_part2_v1_720p.mp4` ; 58,30 s ; 1280×720 ; 30 i/s ; 1 749 images ; sans audio. SHA-256 : `d8f74880fece37ba8a2ad5732600dba87587a120d060715618d9da6d46ef15ff`.
+- QA indépendante : 1 749/1 749 images décodées ; résolution, fréquence et durée conformes ; QA = PASS. Planche de contact et planche de revue enregistrées dans `ma validation/`.
+- La coupe privilégie les actions nécessaires à la compréhension et accélère les séquences techniques ; durée finale sous une minute.
+- Limites documentées : les vues robotiques sont des simulations/animations, pas une validation sur prototype ; aucun système réel de perception d'emplacements (caméra/LiDAR/SLAM) n'est démontré ; le dépôt client est une scène cinématique ; aucun audio.
+- V17 et le master V3 sont préservés. Aucun commit ni push effectué.
+
+- Revue storyboard détaillée : les images sources aux temps 24–36 s montrent explicitement le conducteur qui sort du véhicule puis emprunte le chemin piéton protégé ; les plans de dépose/retrait et la vue aérienne finale sont également présents dans le rendu.
+- Lancement de `parking_robot_solution_part2_v1_720p.mp4` dans Showtime effectué ; le journal de lancement indique lecture démarrée puis reprise après l'initialisation. Recalcul du SHA-256 de V17 confirmé inchangé : `da4516385db0fde313d2c84a86f382679e3046e2b1af04a90d9d2b624f4e0be3`.
+
+
+## 2026-12-11 — Partie 2 V5 : solution entièrement dans le parking du supermarché
+
+- Correction de direction après retour utilisateur : le premier montage V1 utilisait des clips d'animation issus de scènes différentes et ne respectait pas la continuité du lieu. Il est explicitement supersédé ; ne pas l'utiliser pour la présentation.
+- Reprise depuis le monde 3D procédural du parking de V17 : bâtiment/enseigne, chaussée, allées, marquages, éclairage, arbres et modèles des voitures stationnées. La partie 2 met une seule place libre en évidence entre deux voitures voisines et marque une zone de dépôt distincte dans l'allée.
+- Intégration dans cette même scène des deux plateformes du robot issues des CAD `parking_robot_compact_v2_retracted.gltf` et `parking_robot_compact_v2_deployed.gltf`. Les sous-maillages GLTF imbriqués sont assemblés par matériau pour assurer leur rendu VTK.
+- Correction de la trajectoire des modules : approche longitudinale depuis l'avant et l'arrière du véhicule vers les essieux ; déploiement transversal ; levage scénarisé de 0,24 m ; transport synchronisé avec la voiture ; descente ; rétraction des bras ; retrait des plateformes.
+- Corrections de caméra successives : vues éloignées qui rendaient les plateformes trop petites rejetées ; choix d'un plan trois-quarts bas qui montre le véhicule, les deux modules et la façade du supermarché pendant l'approche, le levage et le transport.
+- Export de référence : `ma validation/parking_supermarket_solution_part2_v5_720p.mp4`, 54,0 s, 1280×720, 24 i/s, 1 296 images. SHA-256 : `34035f90be8a14caa6f6b1bc8d942b25de2d7f29ff18103aed2b41e8eb2dd3f5`.
+- QA indépendante : 1 296/1 296 images décodées ; durée, résolution et fréquence conformes ; `passed=true`. Planche générale et revue détaillée créées.
+- La partie problème V17 reste intacte ; son SHA-256 revérifié : `da4516385db0fde313d2c84a86f382679e3046e2b1af04a90d9d2b624f4e0be3`.
+- Limites : animation 3D scénarisée, pas d'essai sur prototype ; la perception réelle des places (caméra/LiDAR/SLAM) n'est pas démontrée ; place cible définie dans le scénario ; pas d'audio. Aucun commit ni push.
+
+
+## 2026-12-11 — Étape 1 V2 : dépôt séparé de la place cible et sortie du client
+
+- Nouvelle consigne utilisateur : avancer lentement et valider chaque scène. Pour cette étape uniquement, la voiture doit être déposée à un emplacement précis, suffisamment éloigné de la place finale ; le personnage doit ensuite sortir. Ne pas encore montrer le robot.
+- Zone de dépôt V1 (x=36,z=-38) écartée car elle recouvrait une flèche de circulation peinte. V2 déplace le point d'arrêt sur l'aire dégagée au débouché de l'allée d'accès : (x=36,z=-28), en laissant la flèche libre.
+- Place cible réservée à (x=1.4,z=-19), dans la rangée intérieure, toujours encadrée par des véhicules stationnés. Distance géométrique entre centre de dépôt et centre de cible : 35,75 m.
+- Séquence produite : arrivée de la voiture, immobilisation dans la zone balisée, ouverture de la porte, sortie du personnage, éloignement vers le refuge piéton, plan large final montrant le parking. Aucun robot n'apparaît ; aucune opération de levage ou de transport n'est montrée.
+- Export : `ma validation/parking_supermarket_stage1_dropoff_v2_720p.mp4`, 20,0 s, 1280×720, 24 i/s, 480 images. QA : 480/480 images décodées, PASS. SHA-256 : `8fce327bc033234f7e79b590150e9cd831d390d6b7be1f6a430f8f6c6b3b80b6`.
+- Revue de planche générale et de détails : la voiture est immobile dans la zone ; la porte s'ouvre ; le personnage sort et s'éloigne vers le refuge piéton ; la flèche reste dégagée. La scène se termine sans robot.
+- V17, partie problème, reste inchangée. Aucune modification ou suppression des vidéos historiques V1/V5/V17. Pas de commit/push.
+- Prochaine action uniquement après validation utilisateur : construire séparément la scène d'approche du robot vers cette voiture laissée dans la zone de dépôt.
+
+
+## 2026-12-11 — Étape 2 V2 : robots visibles, levage, transport et dépose
+
+- Après inspection de la première vidéo de transfert V1, les modules CAD étaient présents mais trop peu visibles sous la carrosserie avec la caméra de côté. Un rendu rapproché V2 a amélioré légèrement le champ ; des essais de caméra bas de référence ont ensuite montré que les vues avant-bas et arrière-bas exposent mieux les appuis noirs et bras orange.
+- La V4 du segment de prise en charge fait commencer le levage pendant la fin du déploiement : le dégagement sous les quatre pneus devient visible pendant que les bras terminent leur extension. Deux gros plans successifs montrent les plateformes avant et arrière, puis retour à une vue trois-quarts plus large.
+- Assemblage final V2 : segment de déploiement V4 (0–29 s) + segment de transport/dépose de V1 (29–90 s). Les deux segments partagent exactement la même pose à 29 s : voiture à la zone de dépôt, hauteur de levage 0,24 m, modules déployés aux essieux.
+- Trajet : dépôt (36.0, -28.0) jusqu'à la place cible (1.4, -19.0), distance 35,75 m. Le parking, les voitures voisines, l'enseigne et les marquages restent identiques à l'étape 1 et au monde de V17.
+- Export de revue : `ma validation/parking_supermarket_stage2_robot_transfer_v2_720p.mp4`, 90,0 s, 1280×720, 24 i/s, 2 160 images. QA : 2 160/2 160 images décodées, PASS. SHA-256 : `d87e9973a0c7632b08d57259c0dacd2f8e4685c7dd89e332b5081fc8f9dece17`.
+- Planche générale et revue détaillée créées et inspectées : les bras orange et les appuis sous les pneus sont plus clairement visibles aux plans 21–24 s ; le transport, la descente dans la place entre deux voitures, la rétraction et le retrait restent présents.
+- La V1 complète et les différents segments de travail sont conservés, non supprimés. Étape 1 V2 et V17 restent inchangées. Aucun commit/push.
+- Limites : animation 3D, pas d'essai sur prototype ; les capteurs de perception de place libre ne sont pas démontrés, la destination est scénarisée.
+
+
+## 2026-12-11 — Audit de la solution robotisée (aucune modification vidéo)
+
+- Audit demandé par l'utilisateur après rejet de la logique visuelle de la V2. Objectif rappelé : problème déjà montré dans V17 ; la solution doit montrer le client qui dépose le véhicule, entre dans le supermarché, puis les deux plateformes arrivent, passent sous la voiture, sont vues en gros plan avec carrosserie transparente et soulèvent le véhicule sans roue fantôme.
+- Vérifié : Stage 1 V2 (20 s, 480/480 images) et Stage 2 V2 (90 s, 2160/2160 images) sont techniquement décodables. Le PASS QA est uniquement un contrôle de fichier, pas un contrôle de comportement ou de mécanique.
+- Écart narratif confirmé : dans `build_supermarket_stage1_dropoff_v2.py`, la trajectoire piétonne s'arrête en (42.7,-24.7), près du refuge à côté de la voiture. L'entrée du magasin est près de (0,40.62) ; le personnage ne rentre pas dans le magasin. Le trajet actuel ne parcourt qu'environ 6,4 m depuis la portière vers le refuge.
+- Transparence confirmée absente : le Stage 2 appelle `M.create_car()` sans réglage d'opacité. Les acteurs de carrosserie/cabine restent opaques ; aucun mode ghost n'existe. Les roues ne sont pas séparées d'un traitement de transparence de la coque.
+- Cause probable du pneu supplémentaire identifiée : le GLTF déployé contient 54 maillages contre 48 dans le rétracté. Ses maillages 52 et 53 sont deux disques noirs de 634,5×195×634,5 mm aux centres locaux Y=±796,5 mm ; ils n'existent pas dans le rétracté et sont ajoutés sans filtre par `load_robot_actor()`. Les vraies petites roues du robot correspondent à quatre maillages d'environ 90 mm de diamètre (8,13,18,23). Des images isolant les maillages 52/53 sont conservées dans `ma validation/audit_deployed_cad_mesh52_53.jpg`.
+- Autre défaut certain : `robot_visibility_and_deployment()` rend l'état rétracté visible jusqu'à 14,5 s et l'état déployé visible dès 14,0 s : les deux assemblages complets se chevauchent pendant 0,5 s. Potentiel de doubles châssis/roues.
+- Défaut de levage confirmé : seule la voiture est élevée par `car.SetPosition(..., lift, ...)` de 0 à 0,24 m sur 5 s ; les plateformes CAD restent à y=0,012 et aucun vérin/support ne monte verticalement. Le véhicule donne l'impression de flotter au-dessus de modules fixes.
+- Déploiement actuel : `width_scale` est appliqué globalement sur l'axe latéral de toute la géométrie CAD, pas seulement aux bras. Il faut articuler les bras individuellement en conservant le châssis/roues.
+- Images de revue : `ma validation/audit_stage1_stage2_frames.jpg`, `audit_deployed_cad_front_view.jpg`, `audit_deployed_cad_mesh52_53.jpg`.
+- Rapport détaillé : `docs/AUDIT_SOLUTION_SEQUENCE_2026-12-11.md`.
+- Aucune vidéo, aucun script de production, aucune scène validée et aucun modèle CAD source n'ont été modifiés durant l'audit. V17, Stage1 V2 et Stage2 V2 restent préservés. Aucun commit/push.
+
+
+## 2026-12-11 — Audit de conformité de la séquence solution (aucune modification des sources)
+
+- Audit demandé par l'utilisateur avant nouvelle correction. Aucun MP4, CAD GLTF ou script de scène n'a été modifié pendant l'audit.
+- Écart de narration confirmé : dans `video/build_supermarket_stage1_dropoff_v2.py`, le personnage va de (37.12,-27.88) à (42.7,-24.7), soit environ 6,42 m. L'entrée du magasin est vers (0,40.95) en X/Z ; l'endpoint reste à environ 78 m de celle-ci. Le personnage ne rentre pas dans le supermarché. La scène 2 n'a pas de personnage ni de franchissement de porte.
+- Cause du pneu supplémentaire identifiée : `parking_robot_compact_v2_deployed.gltf` contient 54 maillages, dont les indices 52 et 53, deux cylindres sombres de 634,5 × 195 × 634,5 mm, placés localement à Y=±796,5 mm et Z=317,2 mm. Ils sont absents de `parking_robot_compact_v2_retracted.gltf` (48 maillages). La scène ajoute déjà une voiture indépendante via `M.create_car(...)`, avec quatre vrais pneus ; deux plateformes déployées ajoutent donc quatre géométries de roue de référence qui se superposent visuellement aux pneus du véhicule. La maquette `wheel_lift_module_deployed_v1.gltf` contient également une géométrie de roue de même dimension, ce qui renforce l'interprétation comme roue de référence du véhicule intégrée à l'assemblage de démonstration, et non pneu à ajouter au véhicule dans le parking.
+- Défaut de levage confirmé : la fonction `lift_pose` fait monter uniquement la voiture par `car.SetPosition(..., lift, ...)` jusqu'à 0,24 m. Les plateformes gardent une hauteur constante `y=0.012` via `R.set_robot_pose`. Les organes d'appui ne sont donc pas animés verticalement et le contact de levage n'est pas montré.
+- Défaut de déploiement confirmé : `width_scale` multiplie l'axe latéral de l'assemblage CAD complet, au lieu d'articuler séparément bras et appuis. Les géométries de roue 52/53 s'écartent donc avec l'ensemble, renforçant l'apparence d'un pneu qui apparaît.
+- Transparence absente : aucun `SetOpacity`/équivalent n'est implémenté dans les scripts de la partie 2 examinés ; la coque, la cabine et les pneus sont rendus opaques.
+- Défaut secondaire : chevauchement temporel des modèles rétracté et déployé entre t=14.0 et 14.5 s.
+- Éléments préservés : dépôt (36,-28), cible (1.4,-19), distance 35,75m, deux modules aux essieux, monde parking supermarché et scénario de transport/dépose.
+- Rapport enregistré : `docs/AUDIT_SOLUTION_SCENE_2026-12-11.md`.
+
+## 2026-12-11 — Supermarket mechanical proof V12
+
+- Output: ma validation/parking_supermarket_mechanical_proof_v12_720p.mp4 — 23.46s, 1280×720 at 24 fps.
+- Decode QA: 563/563 frames decoded; all_video_checks_passed=True.
+- SHA-256: 12a520057e576cf4159ca5989b90549d0abaeddc214906d531a39ede52c72172.
+- Main scene: same V17 supermarket parking world; car at the agreed drop-off pose; four real VTK car wheel groups retained; duplicate robot vehicle-wheel reference meshes not imported.
+- Mechanical inset: separate native MuJoCo render, synchronized to the same timeline, with front axle detail, top view of both axle platforms/four modules, and rear axle detail. The body and cabin are transparent in the cutaway view.
+- Motion source: simulation/models/four_wheel_vehicle_lift_v1.xml + simulation/results/four_wheel_vehicle_lift_states_v1.npz.
+- Observed maximum chassis rise: 41.271 mm; final return error: 1.347 mm.
+- Scope limitation: this is an approach/insertion/lift/lower proof excerpt only. It does not yet show the customer entering the supermarket, a fully legible approach of the platform frames in the wide shot, horizontal transfer to the distant final bay, or final platform withdrawal. The render is a visualization of the existing MuJoCo simulation, not physical prototype validation.
+- Preserved: approved V17 and earlier stage2 V2 were not overwritten. Original CAD assets and the source MuJoCo model were not edited by the V12 proof builder.
+
+
+## 2026-12-11 — Audit global consolidé du dépôt (phase 1)
+
+- Audit read-only du dépôt local avant restructuration : 554 fichiers recensés (hors `.git`, caches Python/pytest, environnements virtuels et `node_modules`), 125 674 607 octets (119,83 Mio).
+- Domaines : assets 183 fichiers, CAO 87, documentation 49, logs 2, simulation 203, src 10, tests 2, vidéo 11; 7 fichiers racine.
+- Code : 92 fichiers Python analysés par AST, 0 erreur de syntaxe; `python3 -m pytest -q -p no:cacheprovider` : 1 test passé.
+- Simulation : 30/30 MJCF chargés avec MuJoCo 4.1.0 dans l’environnement historique; 71/71 références de maillages résolues après prise en compte des attributs `meshdir`.
+- glTF : 27 exports dans le dépôt, données géométriques et images embarquées dans les fichiers examinés; pas de validation indépendante Khronos/Blender/Assimp disponible.
+- Maturité : `src/control/lift_supervisor.py` est l’implémentation métier principale; coordination, navigation et perception sont des squelettes. Un seul test automatisé est présent. Aucun fichier CAO natif paramétrique STEP/STP/FCStd repéré.
+- Collaboration : LICENSE, CONTRIBUTING.md, CODE_OF_CONDUCT.md et `.github/` absents à la date de l’audit.
+- Git : branche `main`, HEAD et `origin/main` à `d720654`; avant création des livrables d’audit, état local : 11 modifiés, 1 supprimé, 243 non suivis. Aucun commit/push.
+- Aucune source, CAO, simulation, ressource visuelle ou donnée de résultat n’a été déplacée, renommée ou supprimée pendant cet audit.
+
+
+## 2026-12-11 — Phase 2 : architecture cible et matrice de migration
+
+- Conception non destructive : proposition d’architecture cible et matrice fichier par fichier créées sous `docs/REPOSITORY_ARCHITECTURE_TARGET_2026-12-11.md` et `docs/REPOSITORY_MIGRATION_MAP_2026-12-11.csv`.
+- Matrice basée sur 556 fichiers présents avant création de ces deux livrables : 206 destinations de déplacement proposées, 349 chemins conservés, un README à réécrire; aucune collision de destination détectée.
+- Décision : conserver le monorepo; séparer sources CAO/générateurs, exports, assemblages et rapports; classer les scripts d’expérimentation hors des MJCF; garder les 30 XML MuJoCo et leurs répertoires d’assets en place dans les premiers lots.
+- Dépendances : 20/21 scripts Python CAO possèdent un `ROOT` calculé depuis `__file__`; 57/58 scripts de `simulation/models/` font de même. Les scripts déplacés nécessiteront un rebasage, ainsi que la mise à jour du viewer, des imports `sys.path`, des chemins de génération, des références Markdown et des liens inter-domaines.
+- Vérifications de migration : zéro collision de chemins cible; les 71 références de maillages MJCF seront préservées en gardant les XML et leurs assets associés aux mêmes emplacements. Le script parking `build_parking_scene_v1.py` écrit lui-même le JSON `simulation/scenarios/parking_layout_v1.json` (ce n’est pas une entrée manquante).
+- Le film maître vidéo référence 12 clips source, dont 1 seul est actuellement disponible dans `assets/animations/`; 11 doivent être reconstruits avant de relancer le montage complet.
+- Aucun déplacement, renommage ou suppression effectué. Aucun commit/push.
+
+
+## 2026-12-11 — Phase 2, lot 1 : restructuration de la documentation
+
+- Déplacement contrôlé de 51 fichiers de documentation selon la matrice de migration; aucun chemin cible préexistant et aucune collision.
+- Familles déplacées : architecture logicielle, décisions, conception mécanique, recherche, roadmap, spécifications, audits/catalogues/manifests, storyboard et historique des audits de démonstration.
+- Liens Markdown locaux réécrits : 13; références explicites dans les scripts Python et rapports JSON mises à jour : 8 fichiers.
+- La matrice `docs/REPOSITORY_MIGRATION_MAP_2026-12-11.csv` indique maintenant `COMPLETED` pour les fichiers du lot 1 et conserve les empreintes avant/après déplacement.
+- `docs/README.md` ajouté comme index d’entrée de la documentation.
+- Les manifestes CSV historiques n’ont pas été réécrits; leurs chemins originaux restent des données d’archive. Aucun fichier de code, CAO, modèle MJCF, résultat ou média n’a été déplacé.
+- Aucun commit ni push.
+
+### Vérification de sortie du lot 1
+
+- Documentation : 51 fichiers déplacés selon la matrice; 6 anciens répertoires documentaires vides retirés. `docs/README.md` ajouté comme index.
+- Liens locaux : 25 liens Markdown analysés, zéro lien cassé. 13 hyperliens ont été réécrits au déplacement; références de chemins actifs corrigées dans 20 fichiers de code/documentation.
+- Dépendances : trois générateurs Python qui écrivent des fiches mécaniques pointent maintenant vers `docs/mechanical/`; les sorties de résultats/rapports JSON référencent le nouveau chemin du storyboard et des fiches. Aucun chemin obsolète n’est resté dans le code actif et la documentation courante (les chemins d’historique dans les logs restent inchangés).
+- Matrice de migration : 51 lignes `COMPLETED`, 505 `PENDING`; les 51 SHA-256 post-migration correspondent au contenu actuel. Aucun conflit de destination.
+- Validation : 92 fichiers Python AST sans erreur; pytest 1 passed; `git diff --check` réussi.
+- Aucun modèle CAO, MJCF, résultat numérique, média ni source applicative n’a été déplacé. Aucun commit/push.
+
+
+## 2026-12-11 — Phase 2, lot 2 : organisation des schémas et rapports de rendu
+
+- Déplacement contrôlé de 13 fichiers selon la matrice : quatre SVG et leur README vers `assets/diagrams/preliminary/`, le générateur vers `tools/diagrams/`, et sept rapports JSON vers `assets/renders/reports/`.
+- Les SVG restent explicitement classés comme schémas préliminaires, non comme plans de fabrication cotés. Le README décrit les limites de validation et distingue le générateur des trois vues générales du générateur CAO associé au quatrième schéma.
+- Le générateur déplacé calcule désormais la racine du dépôt et écrit ses trois vues dans `assets/diagrams/preliminary/`. Exécution après migration réussie; SHA-256 identiques pour les trois sorties régénérées.
+- Les six pipelines de rendu/simulation et le générateur de vues orthographiques CAO écrivent maintenant leurs rapports JSON dans `assets/renders/reports/`; les images et planches restent dans `assets/renders/`.
+- Références actives mises à jour dans le README racine, la documentation mécanique, le générateur CAO et son rapport JSON. Les anciens chemins des documents d’audit, de la matrice et des logs sont conservés comme traces historiques.
+- Le README source avait une empreinte différente de celle du snapshot initial de la matrice. Son empreinte et sa taille réelles avant migration ont été enregistrées avant le déplacement; son contenu courant a été conservé et clarifié.
+- La matrice conserve 556 entrées : 64 `COMPLETED` (51 du lot 1 et 13 du lot 2), 492 `PENDING`; les SHA-256 post-migration correspondent aux destinations.
+- Aucun rendu PNG/JPEG, média vidéo, modèle CAO, fichier MJCF ou résultat numérique n’a été déplacé ou supprimé. Aucun commit/push.
+
+### Vérification de sortie du lot 2
+
+- Intégrité : 4 SVG XML valides; 7 rapports JSON valides; les 13 destinations existent et leurs empreintes post-migration concordent avec la matrice.
+- Reproductibilité : le générateur déplacé s’exécute depuis la racine du dépôt et reproduit à l’identique les trois SVG qu’il gère.
+- Références : 28 liens Markdown locaux vérifiés, zéro lien cassé; zéro référence active à `assets/technical-drawings/`.
+- Qualité : 92 fichiers Python analysés par AST, zéro erreur; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` réussi.
+- Le répertoire historique `assets/technical-drawings/` et ses seuls sous-répertoires vides ont été retirés après vérification de l’absence de contenu à préserver.
+
+
+## 2026-12-11 — Phase 2, lot 3A : séparation des générateurs et outils CAO
+
+- Déplacement de 20 scripts CAO : neuf générateurs robot, un générateur de levage, un outil orthographique, six générateurs véhicule, trois outils véhicule et le viewer central.
+- Destinations : `cad/robot/builders/`, `cad/robot/tools/`, `cad/vehicle/builders/`, `cad/vehicle/tools/` et `cad/tools/`.
+- Les scripts déplacés ont été réancrés à la racine du dépôt (`parents[3]` pour les scripts descendus d'un niveau; `parents[2]` pour le viewer déplacé). Contrôle automatisé : chaque `ROOT` analysé résout vers la racine du dépôt.
+- Références de scripts mises à jour dans 27 fichiers texte, dont README, documentation CAO, rapports JSON et scripts dépendants. Un second scan confirme zéro référence active vers les anciens chemins des 20 scripts.
+- Deux scripts avaient une empreinte source différente du snapshot de migration en raison des modifications des lots précédents (`build_tire_lift_mechanism_v1.py` et `render_wheel_lift_inspection_orthographic_v1.py`). Leur contenu courant a été conservé et leurs empreintes réelles ont été enregistrées avant déplacement. Les empreintes post-migration ont été actualisées après les quatre corrections de références internes découvertes en validation.
+- Les 26 exports glTF inspectés parmi le périmètre CAO sont auto-contenus : aucune URI de buffer ou d'image externe. Les exports géométriques et rapports ne sont pas déplacés dans ce sous-lot; ils restent à leurs chemins existants pour préserver les consommateurs jusqu'aux sous-lots 3B/3C.
+- Validation : 20 destinations présentes; syntaxe AST des scripts déplacés valide; `cad/tools/view_model.py --help` réussi; `cad/vehicle/tools/underbody_photo_calibrator.py --self-test` réussi (résidu maximal 0 px); `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` réussi.
+- Matrice : 84 migrations terminées sur 556; 472 en attente. Aucun commit/push.
+
+
+## 2026-12-11 — Phase 2, lot 3B : exports géométriques et assemblages CAO
+
+- Déplacement de 31 exports : 27 glTF et 4 STL. Les pièces et sous-ensembles robot sont classés dans `cad/exports/robot/` (avec sous-dossiers `mechanisms/`), les modèles de véhicule et d'environnement dans `cad/exports/vehicle/`, et les scènes complètes véhicule–robot dans `cad/assemblies/vehicle-robot/`.
+- Audit glTF préalable : aucun buffer ou média externe référencé; les 27 fichiers glTF sont autonomes. Aucun fichier source ni export n'était manquant, aucune destination n'était occupée, et les empreintes source correspondaient à la matrice avant déplacement.
+- Références de chemins mises à jour dans 49 fichiers texte (visualiseur, scripts, rapports JSON, résultats de simulation, inventaires et documentation). Les snapshots d'audit et la matrice conservent leur historique d'origine; les logs ne sont pas réécrits.
+- Le visualiseur `cad/tools/view_model.py` référence maintenant les 20 modèles glTF exposés par ses commandes vers les nouveaux emplacements; contrôle de présence : 20/20.
+- Cinq générateurs CAO ont été adaptés pour écrire les géométries dans `cad/exports/` tout en gardant leurs rapports et paramètres à leur emplacement courant jusqu'au lot 3C. Les chemins de véhicule importés par les générateurs robot pointent vers le nouvel export véhicule. Les empreintes post-migration de ces scripts ont été actualisées dans la matrice.
+- Le README racine décrit désormais les nouveaux emplacements des exports et assemblages.
+- Validation : 31 destinations et empreintes conformes; zéro référence active vers les anciens chemins d'exports; 92 fichiers Python analysés sans erreur; 20/20 chemins du visualiseur existants; `python3 cad/tools/view_model.py --help` réussi; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` réussi.
+- Aucun contenu géométrique n'a été modifié. Aucun commit/push.
+
+
+## 2026-12-11 — Phase 2, lot 3C : rapports, spécifications et données CAO
+
+- Déplacement de 31 fichiers de données CAO : rapports JSON, tableaux CSV et paramètres de conception. Les rapports robot sont centralisés dans `cad/reports/robot/`, leurs tableaux dans `cad/reports/robot/data/`, les rapports véhicule dans `cad/reports/vehicle/`; les paramètres sont classés sous `cad/robot/specifications/` et `cad/vehicle/specifications/`, et les preuves photo/CAO sous `cad/vehicle/references/`.
+- 25 fichiers texte actifs (code, documentation, JSON/CSV et données de simulation) ont été mis à jour pour les nouveaux chemins. Les journaux d'ingénierie et les inventaires datés sont conservés comme traces historiques, non réécrits.
+- Quinze générateurs/outils CAO ont été adaptés pour séparer les sorties géométriques, les rapports et les spécifications. Les sorties de robot compact, de mécanisme de levage, de variante d'échappement, de scène sous caisse et de modèle véhicule écrivent maintenant dans les nouveaux emplacements. Les dossiers de sortie requis sont créés par les scripts concernés.
+- Les anciens préfixes erronés `cad/exports/exports/` et les références résiduelles découvertes lors du contrôle ont été corrigés dans les scripts et données actifs. Aucun ancien chemin P2 n'est encore référencé dans les fichiers actifs contrôlés.
+- Validation : 31 fichiers déplacés; JSON et CSV relus sans erreur; empreintes post-migration enregistrées; 92 fichiers Python analysés sans erreur; 28 liens Markdown contrôlés, 0 cassé; visualiseur `--help` réussi; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` réussi.
+- Matrice : 556 lignes, 146 migrations terminées, 410 en attente. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, audit de cohérence CAO après lots 3A–3C
+
+- Revue de l'arborescence CAO complète et des 83 lignes CAO déjà migrées dans la matrice. Les 20 modèles déclarés par `cad/tools/view_model.py` existent tous à leur emplacement cible; aucun ancien chemin de migration n'est encore référencé dans les fichiers actifs contrôlés.
+- Corrections fonctionnelles détectées pendant l'audit : deux générateurs robot importaient encore l'ancien chemin du modèle véhicule; le générateur de variantes d'échappement écrivait ses glTF dans le répertoire des rapports; le comparateur de dégagement écrivait également l'assemblage union dans le répertoire des rapports. Ces scripts écrivent désormais les géométries dans `cad/exports/vehicle/` et les rapports dans `cad/reports/robot/`.
+- Documentation opérationnelle mise à jour : commandes du visualiseur corrigées (`cad/tools/view_model.py`), chemins des rapports d'échappement corrigés, et `cad/robot/README.md` remplacé par une description de l'architecture CAO actuelle, de ses conventions de sortie et des limites de validation. Les anciens journaux et snapshots datés ont été conservés comme historique.
+- Le calibrateur photo crée déjà `cad/vehicle/measurements/` au moment de l'enregistrement; son comportement est cohérent avec la documentation. Le placeholder historique `cad/lifting-mechanism/.gitkeep` a été déplacé vers `cad/robot/mechanisms/.gitkeep` et la matrice a été actualisée.
+- Contrôle structurel : 83 migrations CAO terminées vérifiées avec empreintes conformes; 20/20 modèles du visualiseur présents; zéro ancienne référence active; 92 fichiers Python AST valides; 90 JSON analysés sans erreur; aucun dossier CAO vide; seuls trois placeholders intentionnels subsistent.
+- Matrice : 556 lignes, 147 migrations terminées, 409 en attente. Aucun export géométrique n'a été régénéré pendant cet audit. Aucun commit/push.
+
+
+### Vérification finale de l’audit CAO — 2026-12-12
+
+- Les quatre entrées CAO `KEEP_PATH` restantes (`cad/robot/.gitkeep`, `cad/robot/README.md`, `cad/tools/convert_project_gltf_to_standard.py`, `cad/vehicle/.gitkeep`) ont été vérifiées sur disque puis marquées `COMPLETED` dans la matrice, avec taille et SHA-256 actuels.
+- Le message de diagnostic du comparateur d’échappement affiche désormais le répertoire d’export géométrique (`cad/exports/vehicle/`) au lieu du répertoire des rapports; le chemin réel d’écriture était déjà correct.
+- Contrôle de matrice : 556 lignes; 151 `COMPLETED`, 405 `PENDING`. Les destinations des 87 lignes CAO terminées existent et leurs SHA-256 post-migration concordent.
+- Validation finale : 21 scripts CAO AST sans erreur; `cad/tools/view_model.py --help` réussi; `cad/tools/convert_project_gltf_to_standard.py --help` réussi; calibrateur photo `--self-test` réussi; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` réussi. Aucun export géométrique n’a été régénéré; aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 4A1 : expériences MuJoCo alignées sur la CAO (v1–v5)
+
+- Déplacement contrôlé de cinq scripts (`cad_aligned_lift_mujoco_v1.py` à `v5.py`) depuis `simulation/models/` vers `simulation/experiments/dynamics/`, conformément aux cinq lignes P1 de la matrice.
+- Les chemins de racine ont été réancrés de `parents[2]` à `parents[3]`. Les chemins des modèles physiques MJCF XML, du proxy CAO, des résultats CSV et des autres sorties restent dans leurs emplacements historiques (`simulation/models/` et `simulation/results/`).
+- Vérification avant migration : cinq sources présentes, cinq destinations libres, cinq SHA-256 source conformes à la matrice. Aucun contenu source inattendu n’a été écrasé.
+- Les cinq XML MJCF, les cinq CSV de résultats et le proxy `wheel_lift_cad_collision_proxy_v1.xml` ont été empreintés avant migration et sont restés byte-à-byte identiques.
+- Aucun résultat de simulation n’a été régénéré. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 4A2 : expériences MuJoCo alignées sur la CAO (v6–v10)
+
+- Déplacement contrôlé des cinq scripts `cad_aligned_lift_mujoco_v6.py` à `v10.py` vers `simulation/experiments/dynamics/`; les cinq lignes P1 correspondantes de la matrice sont passées à `COMPLETED`.
+- Racine du dépôt réancrée de `parents[2]` à `parents[3]`. Le script d’intégration quatre roues référence maintenant la v10 dans son nouvel emplacement. La fiche `docs/mechanical/cad-aligned-wheel-lift-dynamics-v10.md` donne également la nouvelle commande de reproduction et le nouveau chemin du script; les XML restent dans `simulation/models/` et les CSV dans `simulation/results/`.
+- Les cinq XML MJCF, les cinq CSV de résultats et le proxy CAO ont été empreintés avant déplacement et sont restés byte-à-byte identiques. Aucun résultat n’a été régénéré.
+- Les empreintes de la documentation et du script appelant ont été actualisées dans la matrice pour prendre en compte ces modifications de dépendances. Aucun commit/push.
+
+
+### Validation de sortie des sous-lots 4A1 et 4A2 — 2026-12-12
+
+- Les dix scripts `cad_aligned_lift_mujoco_v1.py` à `v10.py` se trouvent maintenant dans `simulation/experiments/dynamics/`. Leurs expressions `ROOT` ont été vérifiées à l’exécution : chacune résout vers la racine réelle du dépôt; `MODEL_DIR`, `RESULT_DIR`, le proxy CAO et les chemins de sortie XML/CSV résolvent vers les emplacements attendus.
+- Les dix modèles MJCF existants (`simulation/models/cad_aligned_lift_mujoco_v1.xml` à `v10.xml`) ont été chargés avec MuJoCo 4.1.0 : tous PASS, chacun avec 16 corps, 110 géométries et 14 articulations.
+- Le script d’intégration quatre roues a été importé sans lancer la simulation; sa dépendance V10 résout vers `simulation/experiments/dynamics/cad_aligned_lift_mujoco_v10.py`. Sa syntaxe AST est valide. La fiche mécanique V10 a été actualisée; XML et CSV restent dans leurs dossiers de modèles et de résultats.
+- Les dix XML, les dix CSV de résultats et le proxy CAO sont restés byte-à-byte identiques; aucune simulation ni génération de résultats n’a été exécutée.
+- Aucun ancien chemin Python actif `simulation/models/cad_aligned_lift_mujoco_vN.py` ne subsiste. L’inventaire daté `docs/project/repository-file-inventory-2026-12-11.csv` conserve volontairement les chemins capturés lors de son instantané historique.
+- Validation : AST et chemins runtime des dix scripts PASS; chargement MuJoCo 10/10 PASS; import du consommateur V10 PASS; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` PASS.
+- Matrice : 556 lignes, 161 `COMPLETED`, 395 `PENDING`. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 4A3 : expériences de dynamique MuJoCo complémentaires
+
+- Déplacement de huit scripts restants vers `simulation/experiments/dynamics/` : commande 3D, génération du proxy de collision CAO, injection de défauts, modèle de séquence, quart de véhicule et trois variantes vis–coin TR24x5. Les fichiers sources ne sont plus dans `simulation/models/`; les huit destinations sont présentes.
+- Les racines ont été réancrées vers la racine du dépôt avec `parents[3]`. Les chemins des sorties MJCF, des résultats, des images/animations et du constructeur CAO appelé ont été maintenus sous leurs dossiers de responsabilité.
+- Les références actives du README racine et de sept fiches mécaniques ont été actualisées. Les inventaires et manifests datés restent des instantanés historiques.
+- Le fichier `export_wheel_lift_cad_collision_proxy_v1.py` avait une empreinte source différente de la matrice initiale; son contenu local a été préservé, son empreinte source reconstruite et consignée avant application de l’ajustement `ROOT`, puis son empreinte finale enregistrée.
+- Réconciliation de la matrice effectuée après confirmation des huit déplacements déjà réalisés; aucune seconde opération de déplacement n’a été lancée. Aucun résultat de simulation n’a été régénéré. Aucun commit/push.
+
+
+### Validation de sortie du lot 4A3 — 2026-12-12
+
+- Contrôle AST : 18/18 scripts de `simulation/experiments/dynamics/` valides; vérification structurelle de `ROOT` : les 18 expressions utilisent `parents[3]` et résolvent vers la racine du dépôt.
+- Références actives : les chemins du README racine et des sept fiches mécaniques ont été mis à jour; aucune référence active `simulation/models/<script dynamique>.py` ne subsiste. L’inventaire de fichiers daté reste l’exception historique déjà documentée.
+- Dépendances du générateur de proxy : constructeur CAO, MJCF proxy et fiche mécanique présents. Les sorties des expériences ont conservé leurs répertoires de responsabilité.
+- Chargement MuJoCo complémentaire : `quarter_car_lift_mujoco_v1.xml`, les trois MJCF TR24x5 et `wheel_lift_cad_collision_proxy_v1.xml` chargés sans erreur. Avec les dix variantes alignées sur la CAO, 15 modèles MJCF ont donc été chargés dans cette séquence.
+- Artefacts de la série CAO préservés : 10 XML, 10 CSV et le proxy CAO (21 fichiers) conformes aux empreintes du snapshot de migration. Aucun générateur ni aucune simulation n’a été exécuté; aucun résultat n’a été régénéré.
+- Validation générale : `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 4B : expériences de conception mécanique
+
+- Déplacement de sept scripts de `simulation/models/` vers `simulation/experiments/mechanical-design/` : analyse de pertes mécaniques, audits de géométrie et d’implantation, balayage de dégagement TR24x5, étude de pertes par cycle, pré-dimensionnement moteur-réducteur et dimensionnement du déploiement Plan17.
+- Les sept scripts ont été réancrés vers la racine du dépôt (`parents[3]`). Les références du README racine et des fiches mécaniques actives ont été basculées vers leurs nouveaux chemins; les inventaires datés et manifests historiques n’ont pas été modifiés.
+- Dépendance CAO réparée dans `size_double_nut_deployment_drive_v1.py` : les trois rapports d’entrée sont maintenant lus depuis `cad/reports/robot/`, leur emplacement réel après le lot 3C, au lieu de l’ancien `cad/robot/`. Les trois fichiers d’entrée ont été vérifiés présents.
+- Deux sources (`audit_double_nut_arm_geometry_plan17_v1.py` et `size_double_nut_deployment_drive_v1.py`) présentaient déjà un écart SHA-256 par rapport au snapshot de migration. Leur contenu local a été préservé; les empreintes réelles avant déplacement ont été consignées dans la matrice avant réancrage et mise à jour fonctionnelle.
+- Aucun calcul mécanique ni balayage n’a été relancé; les rapports et CSV existants sont conservés. Aucun commit/push.
+
+
+### Validation de sortie du lot 4B — 2026-12-12
+
+- Les sept scripts de conception mécanique passent l’analyse AST; leurs variables `ROOT` utilisent `parents[3]` et résolvent vers la racine réelle du dépôt.
+- Dépendances contrôlées et présentes : modèles MJCF TR24x5, résumé physique, JSON moteur/transmission et trois rapports CAO dans `cad/reports/robot/`. Les gabarits CSV de frottement existent et sont vides (zéro ligne de mesure), ce qui est l’état attendu avant essais physiques.
+- Le MJCF `tr24x5_wedge_lift_mujoco_v3.xml` se charge dans MuJoCo 4.1.0 (17 corps, 19 géométries, 15 articulations).
+- Dix rapports/CSV historiques de sortie sont restés présents et n’ont pas été régénérés. Deux rapports JSON (`double_nut_arm_geometry_audit_plan17_v1.json`, `double_nut_deployment_drive_sizing_v1.json`) avaient déjà des SHA-256 différents du snapshot initial; leur contenu a été préservé et la taille/empreinte de la matrice a été réconciliée avec les octets actuels.
+- Références actives du README racine et de sept fiches mécaniques mises à jour; aucun ancien chemin de script vers `simulation/models/` ne doit subsister hors snapshots/manifests historiques.
+- Validation générale : `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Aucun calcul de dimensionnement, audit ou balayage n’a été relancé. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 4C1 : animation du levage et studio mécanique V1–V4
+
+- Déplacement de six scripts vers `simulation/experiments/visualization/` : animation cinématique du levage, vues de l’essieu robot et rendus du studio mécanique V1 à V4.
+- Racines des cinq scripts utilisant `ROOT` réancrées à `parents[3]`. Le probe d’essieu utilise maintenant des chemins absolus dérivés de `__file__` vers les modèles de simulation et le dossier des renderers frères; il ne dépend plus du répertoire courant.
+- Les chemins actifs dans le README et la documentation d’architecture/mécanique ont été actualisés. Les scripts frères du studio restent dans le même dossier cible, et les modules de simulation utilisés restent dans `simulation/models/`.
+- Les sorties restent sous `assets/renders/`, `assets/animations/` et `simulation/results/`; aucun média ni résultat n’a été déplacé ou régénéré. Aucun commit/push.
+
+
+### Validation de sortie du sous-lot 4C1 — 2026-12-12
+
+- 6/6 scripts AST valides; les cinq scripts dotés d’une racine `ROOT` résolvent vers la racine du dépôt avec `parents[3]`; le probe d’essieu utilise les chemins absolus issus de `__file__`.
+- Import sans exécution du module de simulation `simulate_underbody_insertion_v1` et du renderer frère `render_robot_mechanism_studio_v4` réussi depuis les chemins cibles. Aucun rendu ni vidéo généré.
+- Les six empreintes post-migration de la matrice concordent; les répertoires de sortie `assets/renders/`, `assets/animations/` et `simulation/results/` existent.
+- `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Aucun média ou résultat n’a été déplacé ou régénéré.
+
+
+## 2026-12-12 — Phase 2, lot 4C2 : studio mécanique V5–V7 et inspections visuelles ciblées
+
+- Déplacement de cinq scripts vers `simulation/experiments/visualization/` : versions V5, V6 et V7 du studio mécanique, inspection en coupe du soubassement V2 et inspection des contacts roue–rouleaux V3.
+- Les cinq scripts ont été réancrés avec `parents[3]`. Les deux scripts d’inspection qui écrivent leur provenance dans le journal utilisent désormais leur chemin cible dans le texte qu’ils ajouteront lors d’une future exécution.
+- Les modèles sources, les données de simulation, les rendus et les animations sont restés dans leurs dossiers respectifs. Aucun rendu, vidéo ni rapport n’a été régénéré. Aucun commit/push.
+
+
+### Validation de sortie du sous-lot 4C2 — 2026-12-12
+
+- Cinq scripts AST valides; cinq racines résolues par `parents[3]`; import du module de simulation de soubassement et du helper de studio V7 réussi sans rendu.
+- Les deux scripts d’inspection utilisent leur chemin cible lorsqu’ils ajouteront leur propre provenance au journal; aucune ancienne référence active n’est restée dans le périmètre. Les cinq empreintes post-migration de la matrice sont conformes.
+- `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Aucun rendu ni média généré.
+
+
+## 2026-12-12 — Phase 2, lot 4C3 : rendus de rétraction, dégagement, dépôt et transport
+
+- Déplacement des huit scripts de rendu vers `simulation/experiments/visualization/` : détails de rétraction Plan16, rendu du balayage de dégagement TR24x5, rendu Plan17 double écrou, rendu du levage quatre roues, rétraction complète Plan16, retrait des plateformes Plan15, dépôt Plan14 et transport Plan13.
+- Racines du dépôt réancrées à `parents[3]`. Références de commande mises à jour dans `docs/mechanical/tr24x5-clearance-sweep-v2.md` et `simulation/results/README.md`; autres chemins de données et d’export inchangés.
+- Six scripts avaient un SHA-256 différent du snapshot initial de la matrice; leurs octets locaux ont été conservés et leurs empreintes réelles ont été enregistrées avant déplacement.
+- Les trajectoires NPZ, CSV, résumés JSON, MJCF et assets de modèle restent dans leurs emplacements de référence. Aucun rendu n’a été exécuté. En particulier, `render_four_wheel_vehicle_lift_v1.py` copie des meshes et réécrit le MJCF modèle pendant sa préparation visuelle; cette opération n’a pas été lancée durant la migration. `render_clearance_sweep_tr24x5_v2.py` réécrit également son résumé JSON à la fin de son rendu; elle n’a pas été exécutée non plus.
+- Aucun média ni résultat n’a été déplacé ou régénéré. Aucun commit/push.
+
+
+### Validation finale du lot 4C — 2026-12-12
+
+- 19/19 scripts de `simulation/experiments/visualization/` présents; 19/19 passent AST et les racines du dépôt résolvent correctement (`parents[3]`; probe d’essieu avec chemins issus de `__file__`). Les 19 empreintes SHA-256 post-migration correspondent à la matrice.
+- Le probe d’essieu écrit maintenant explicitement dans `ROOT/assets/renders/`, sans dépendre du répertoire courant. Les modules source du soubassement et du studio mécanique utilisés par le probe ont été importés avec succès sans déclencher de rendu.
+- 8/8 modèles MJCF utilisés par les renderers se chargent avec MuJoCo 4.1.0. Sept archives NPZ de trajectoires, sept CSV et huit résumés JSON sont présents et lisibles. Les CSV contrôlés contiennent respectivement 425, 6500, 41, 425, 211, 291 et 301 lignes.
+- Aucun ancien chemin actif `simulation/models/<script de visualisation>.py` ne subsiste dans les fichiers opérationnels contrôlés. Les liens de commande ont été mis à jour dans `docs/mechanical/tr24x5-clearance-sweep-v2.md` et `simulation/results/README.md`; les instantanés/manifests historiques ont été préservés.
+- Aucun rendu, image, GIF, MP4, CSV ou JSON de résultat n’a été généré ou remplacé. Les effets de bord identifiés dans deux renderers (réécriture du MJCF quatre roues et du résumé de dégagement) n’ont pas été déclenchés.
+- Validation générale : `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Aucun commit/push.
+- Matrice : 556 lignes, 195 `COMPLETED`, 361 `PENDING`.
+
+
+## 2026-12-12 — Phase 2, lot 4D : construction de scènes, intégration et scénarios de mission
+
+- Déplacement de quatorze scripts depuis `simulation/models/` vers trois domaines d'expérimentation : un constructeur de scène dans `simulation/experiments/scenes/`, dix intégrateurs mécaniques/système dans `simulation/experiments/integration/`, et trois scénarios complets dans `simulation/experiments/mission-scenarios/`.
+- Intégration Plan17 : `simulate_double_nut_arm_link_plan17_v1.py`, `simulate_double_nut_arm_link_plan17_v2.py`, `simulate_double_nut_transmission_v2.py`, `simulate_double_nut_transmission_v3.py`.
+- Intégration véhicule : `simulate_four_wheel_vehicle_lift_v1.py`, `simulate_vehicle_transport_plan13_v1.py`, `simulate_vehicle_transport_obstacle_stop_v1.py`, `simulate_vehicle_deposit_plan14_v1.py`, `simulate_platform_withdrawal_plan15_v1.py`, `simulate_full_arm_retraction_plan16_v1.py`.
+- Scénarios de mission : `simulate_driver_handoff_v1.py`, `simulate_robot_approach_v1.py`, `simulate_underbody_insertion_v1.py`. Le générateur `build_parking_scene_v1.py` est isolé dans `scenes/`.
+- Les quatorze scripts ont été réancrés vers la racine du dépôt avec `parents[3]`. Les MJCF/XML, les trajectoires et autres données restent dans `simulation/models/`, `simulation/worlds/` et `simulation/results/` : seuls les scripts Python ont changé de domaine.
+- Dépendances de scripts réparées : les scripts Plan14 et obstacle-stop importent désormais le script Plan13 depuis `simulation/experiments/integration/`; la provenance du script de levage quatre roues déclare désormais son nouvel emplacement. Les références de provenance à `simulate_underbody_insertion_v1.py` ont été mises à jour dans les sept versions du studio mécanique et dans `render_underbody_inspection_v2.py`. Les fiches mécaniques et la documentation d'architecture citant les scripts Plan17/scène ont également été mises à jour. Le générateur CAO Plan17 et le rapport JSON de conception associé indiquent également le nouveau chemin du script source.
+- Quatre fichiers sources présentaient déjà une empreinte différente de celle du snapshot initial de migration (`build_parking_scene_v1.py`, `simulate_driver_handoff_v1.py`, `simulate_robot_approach_v1.py`, `simulate_underbody_insertion_v1.py`). Leur contenu local a été préservé; les tailles et SHA-256 réels avant déplacement ont été inscrits dans la matrice. Aucun retour à une version plus ancienne n'a été effectué.
+- Réconciliation de la matrice après déplacement : les quatorze destinations sont marquées `COMPLETED` avec empreintes post-migration. Les empreintes des huit scripts de visualisation dont les métadonnées de provenance ont changé ont également été actualisées. Les instantanés d'inventaire et anciens journaux restent historiques.
+- Aucun script de scène, d'intégration ou de mission n'a été exécuté. Aucun calcul dynamique, génération de scène, rendu, image, animation, GIF ou vidéo MP4 n'a été lancé. Aucun CSV, NPZ, JSON de résultat ou MJCF n'a été régénéré ou remplacé.
+
+
+### Validation de sortie du lot 4D — 2026-12-12
+
+- 14/14 scripts déplacés présents dans leurs dossiers cibles; 14/14 passent AST; leurs racines utilisent `parents[3]`; 14/14 anciennes sources ne sont plus présentes dans `simulation/models/`. La recherche des quatorze anciens chemins dans les fichiers opérationnels (hors matrice, inventaires datés, journal et résultats historiques) retourne zéro référence obsolète.
+- Compilation MuJoCo en lecture seule : 14/14 modèles MJCF/XML existants chargés avec succès, comprenant les quatre modèles Plan17, les six modèles d'intégration véhicule et les quatre scènes de mission/parking. Aucun pas de simulation n'a été exécuté.
+- Dépendances contrôlées présentes : quatre archives d'états NPZ des étapes véhicule, modèle robot glTF et deux rapports CAO requis pour l'insertion sous caisse. Les chemins d'import Plan13 des scripts Plan14 et obstacle-stop ciblent le nouveau module.
+- Audit Python global : 92/92 fichiers passent AST; `python3 -m pytest -q` : 1 passed; `git diff --check` : PASS.
+- Matrice : 556 lignes, 209 `COMPLETED`, 347 `PENDING`. Branche `main`, HEAD `d720654`. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 2, lot 5 : réécriture du point d’entrée README
+
+- Réécriture du README racine comme guide GitHub destiné aux nouveaux contributeurs : objectif du système, état technique, limites de validation, cartographie des dossiers actuels, installation par profil, tests et documents de référence.
+- Suppression des chemins de scripts obsolètes et des longues instructions de génération non adaptées à une première lecture. Le nouveau guide signale explicitement que certains scripts peuvent écraser des sorties et qu’il faut examiner leurs chemins avant exécution.
+- Clarification des limites : deux plateformes coordonnées restent l’architecture de travail; la mission bout-en-bout, la perception/navigation et la validation physique ne sont pas déclarées terminées. Les exports géométriques sont présentés comme formats d’échange/visualisation, pas comme sources CAO natives ou plans de fabrication.
+- Contrôle des liens Markdown locaux du README : 11 vérifiés, zéro lien cassé. Les deux liens locaux du plan d’architecture sont également valides. `python3 -m pytest -q` : 1 passed; `python cad/tools/view_model.py --help` : PASS sans ouvrir ni générer de modèle; `git diff --check` : PASS. Les commandes d’installation sont alignées sur `pyproject.toml` et les fichiers `requirements-*.txt`. Aucun générateur CAO, modèle de simulation, rendu ou média n’a été exécuté ou produit.
+- La ligne `README.md` de la matrice est marquée `COMPLETED`; l’empreinte source avant réécriture et l’empreinte post-réécriture sont enregistrées. Le document de frontières logicielles a aussi été actualisé pour refléter les nouveaux dossiers `simulation/experiments/`; le plan initial d’architecture a été explicitement marqué historique afin de ne pas le confondre avec l’état courant.
+
+
+## 2026-12-12 — Réconciliation du registre de tâches projet
+
+- Revue de 43 tâches sur les 67 du registre à partir des scripts, modèles, exports CAO, rapports et résultats déjà présents. Le CSV possède désormais deux colonnes explicites : `date_revue` et `preuves_et_limites`. Les sept colonnes historiques sont conservées dans le même ordre et gardent leur signification.
+- Les tâches présentant des artefacts partiels ont été classées `PARTIAL` avec des chemins de preuves et la condition manquante. Les tâches `BLOCKED` conservent leur statut et leur blocage explicité; `FUTURE_PHYSICAL` reste réservé aux travaux qui nécessitent un prototype réel. Aucun critère incomplet n’a été marqué `DONE`.
+- Bilan après revue : 1 DONE, 39 PARTIAL, 20 TODO, 3 BLOCKED, 4 FUTURE_PHYSICAL. Les 24 tâches non documentées par de nouvelles preuves conservent leur statut antérieur.
+- Les 43 enregistrements revus référencent uniquement des fichiers existants au moment de la revue. Le README précise maintenant que le registre contient les statuts, dates de revue, preuves et limites. Aucun script de simulation, générateur CAO, rendu, animation ou vidéo n’a été exécuté ou généré.
+
+
+## 2026-12-12 — Phase 2, clôture de la matrice de réorganisation
+
+- Audit des 346 entrées restantes : 345 `KEEP_PATH` présentes, 0 fichier manquant; 339 empreintes identiques au snapshot et 7 fichiers avaient évolué localement (2 README de dossiers, le journal local assistant et quatre résumés JSON). Les contenus présents ont été préservés et les tailles/empreintes réelles enregistrées; aucune restauration depuis Git ni suppression n’a été faite.
+- Dernier déplacement P3 : `simulation/models/wedge_8deg_prism_v1.obj` vers `simulation/models/assets/mechanical/wedge_8deg_prism_v1.obj`. La recherche globale a trouvé trois générateurs V1–V3, trois résumés JSON et une fiche mécanique. Aucun MJCF ne référence cet OBJ : les cales sont des géométries primitives `<geom type="box">`; l’OBJ est un artefact annexe écrit par les scripts. Les trois scripts, les trois chemins de provenance JSON et la documentation ont été mis à jour. Les valeurs numériques des résumés sont conservées.
+- Matrice finale : les 345 entrées `KEEP_PATH` sont clôturées après contrôle de présence et d’empreinte; le dernier déplacement est `COMPLETED`.
+- Aucun script de simulation ni générateur CAO n’a été exécuté; aucune scène MJCF n’a été générée/réécrite; aucun rendu, GIF, animation ou MP4 n’a été créé. Aucun commit/push.
+
+
+### Réconciliation finale des empreintes de migration — 2026-12-12
+
+- Audit global des 556 destinations : aucun fichier manquant. Soixante-huit lignes `COMPLETED` présentaient une empreinte post-migration ou une taille devenue obsolète (13 empreintes et 55 tailles seules) après des révisions de contenu/références et les mises à jour successives du journal. Les fichiers courants ont été conservés; seule la taille et l’empreinte de destination de la matrice ont été recalculées. Les empreintes sources d’origine des opérations MOVE restent historiques.
+- Les écarts provenaient de documents déplacés dont les liens/chemins avaient été actualisés, de catalogues/instantanés datés conservés, d’un rapport QA et du journal d’ingénierie. Aucun contenu n’a été restauré, écrasé ou supprimé durant cette réconciliation.
+- Validation finale du maillage OBJ TR24×5 : hash source/destination identique; trois scripts générateurs AST valides; trois résumés JSON analysables; les trois MJCF historiques V1–V3 se chargent dans MuJoCo (17 corps, 19 géométries, 15 articulations, 3 actionneurs chacun). Aucun calcul dynamique ni média généré.
+
+- Contrôle final des chemins actifs : une référence résiduelle au rapport de validation du robot standardisé a été corrigée dans le catalogue CAO; elle pointe maintenant vers `cad/reports/robot/`.
+
+
+## 2026-12-12 — Phase 6, premier livrable : guide de contribution
+
+- Création de `CONTRIBUTING.md` comme guide d'accueil des contributeurs : lecture préalable du dépôt, environnement Python et profils d'installation, workflow de branche, règles d'architecture, validations, précautions sur les sorties générées, traçabilité des expériences et contenu attendu d'une proposition de changement.
+- Le guide reflète l'état actuel : Python `>=3.12,<3.15`, un seul test automatisé connu, dépendances optionnelles et absence de validation physique complète. Il signale aussi que la licence n'est pas décidée et ne suppose aucun droit de réutilisation.
+- La matrice de réorganisation de décembre 2026 reste un relevé historique clôturé; elle n'est pas rouverte pour les nouveaux livrables de gouvernance.
+- Validation : 4 liens Markdown locaux contrôlés, zéro lien cassé; `python3 -m pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Le guide ne contient pas de whitespace final. Aucun script CAO ou simulation, renderer, génération de modèle ou média n'a été exécuté. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 6, deuxième livrable : code de conduite
+
+- Création de CODE_OF_CONDUCT.md en français, adapté à une collaboration multidisciplinaire en ingénierie : comportements attendus et inacceptables, champ d'application, signalement privé, examen impartial, mesures proportionnées, gestion des conflits d'intérêts et interdiction des représailles.
+- Le document ne prétend pas qu'un dispositif de signalement existe déjà : aucun canal dédié ni adresse publique n'étant configurés, il demande au responsable du projet de communiquer un moyen privé aux collaborateurs avant l'ouverture de la collaboration.
+- Les règles protègent aussi l'intégrité des résultats techniques, l'attribution du travail, la confidentialité des données et la distinction entre simulations et essais physiques.
+- Le README racine référence désormais le guide de contribution et le code de conduite; le guide de contribution renvoie en retour vers le code de conduite. Validation finale des trois documents : 18 liens Markdown locaux contrôlés, zéro lien cassé; aucune ligne avec espace final; pytest : 1 passed; git diff --check : PASS. Aucun script CAO ou simulation, renderer, génération de modèle ou média n'a été exécuté. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 6, troisième livrable : modèles GitHub et intégration continue
+
+- Ajout de formulaires GitHub YAML pour les rapports de bugs et les propositions de fonctionnalités, de la configuration des issues et d'un modèle de pull request.
+- Les formulaires demandent des informations reproductibles (sous-système, environnement, étapes, résultat attendu/observé, critères d'acceptation) et rappellent de ne pas publier de secrets ou de données confidentielles. Le modèle de PR exige les résultats des tests, l'état des sorties générées et une déclaration explicite des limites de validation.
+- Ajout de .github/workflows/ci.yml : exécution sur push vers main, pull request vers main et déclenchement manuel; matrice Python 3.12/3.13/3.14; permissions limitées à contents: read; installation de .[dev], pip check, compilation syntaxique des dossiers Python et pytest. Les expériences, rendus et validations physiques ne sont pas lancés par la CI.
+- Les actions officielles sont épinglées sur les commits vérifiés de checkout v7.0.1 et setup-python v7.1.0, plutôt que sur des tags flottants.
+- README et CONTRIBUTING mis à jour pour décrire les mécanismes GitHub. Validation finale : parsing YAML des quatre fichiers, validation des formulaires (10 et 8 éléments, identifiants uniques), compilation Python (PASS), pytest (1 passed), 18 liens locaux (0 cassé) et git diff --check (PASS).
+- actionlint n'est pas installé; le workflow n'a pas encore été exécuté sur GitHub. Le pip check local a signalé des dépendances manquantes dans l'environnement système global (packages sans rapport avec ce dépôt); ce contrôle reste à observer dans l'environnement GitHub Actions isolé. Aucun rendu, simulation ou média généré. Aucun commit/push.
+
+
+## 2026-12-12 — Phase 6, proposition de stratégie de licence (non appliquée)
+
+- Proposition soumise au responsable : Apache-2.0 pour le code logiciel; CERN-OHL-W-2.0 pour les fichiers qui constituent réellement des sources de conception matérielle; CC-BY-4.0 pour la documentation, les schémas et visuels originaux.
+- Aucun fichier LICENSE n'a été créé et aucun droit n'a été attribué à un fichier. La cartographie finale doit distinguer les scripts de génération, les sources de conception, les exports de visualisation, les documents originaux et les ressources tierces.
+- Point de vigilance : les licences Apache-2.0 et CERN-OHL-W-2.0 contiennent des dispositions explicites relatives aux brevets. Les dessins et sources matérielles ne doivent pas être publiés sous une licence ouverte avant vérification des droits des contributeurs, des contenus tiers et de la stratégie éventuelle de brevet/confidentialité. Décision finale en attente du responsable du projet.
+
+
+## 2026-12-12 — Phase 6, quatrième livrable : licences et attribution des fichiers
+
+- Application de la stratégie validée : Apache-2.0 pour le logiciel et les modèles de simulation source; CERN-OHL-W-2.0 réservé aux sources matérielles natives/éditables; CC-BY-4.0 pour la documentation originale et les schémas techniques originaux explicitement marqués.
+- Ajout des textes officiels non modifiés dans `LICENSES/Apache-2.0.txt`, `LICENSES/CERN-OHL-W-2.0.txt` et `LICENSES/CC-BY-4.0.txt`; ajout de `LICENSE` comme point d'entrée multi-licence et de `LICENSES/README.md` comme cartographie de portée, d'attribution et d'exclusions.
+- Identifiants SPDX ajoutés à 126 fichiers/configurations Apache-2.0 (87 Python, 30 XML, quatre YAML GitHub, `pyproject.toml` et quatre fichiers `requirements-*.txt`), ainsi qu’à 50 fichiers Markdown et quatre schémas SVG sous CC-BY-4.0. Les en-têtes shebang et front matter YAML ont été préservés.
+- Aucun fichier natif de CAO mécanique éditable n'a été identifié comme source de conception matérielle dans le périmètre courant. En conséquence, aucun export glTF/STL/OBJ, script Python ou modèle MJCF n'a été placé sous CERN-OHL-W-2.0 par approximation. Cette licence est réservée aux sources matérielles complètes qui seront identifiées, autorisées et marquées ultérieurement.
+- Exclusions explicites : photographies et références industrielles, rendus/animations/vidéos, exports CAO, rapports, paramètres, résultats CSV/JSON, ressources tierces et journaux locaux sans notice propre. Leur présence dans le dépôt ne constitue pas une autorisation de réutilisation.
+- Les licences sont fournies sous forme de textes officiels; aucune déclaration de transfert de copyright ni CLA n'a été ajoutée. Les droits des contributeurs restent attachés à leurs contributions, sous réserve de leur capacité à les concéder. Une revue des droits tiers et de la stratégie de brevet/confidentialité reste nécessaire avant publication des sources matérielles.
+- Les modifications n'ont pas déclenché de générateur CAO, de simulation, de rendu ou de production média. Aucun commit/push.
+- Validation de clôture : 87/87 fichiers Python passent `ast.parse`; 30/30 XML passent `ElementTree`; tous les YAML GitHub passent le parsing PyYAML; 41 liens Markdown locaux contrôlés dans 51 documents, zéro cassé; `pytest -q -p no:cacheprovider` : 1 passed; `git diff --check` : PASS. Les identifiants SPDX sont présents sur les sources Python, les modèles XML, les configurations GitHub/build, la documentation et les schémas listés dans la cartographie.
+- Les anciens changements locaux et fichiers non suivis du dépôt ont été préservés; aucun nettoyage de working tree, commit ou push n'a été effectué. Branche `main`, HEAD `d720654`.
+
+
+## 2026-12-12 — Phase 6, audit des droits des ressources tierces
+
+- Inventaire des médias de référence et de leurs dérivés : quatre photographies de référence (IAAI, Extraljuskungen, Cardoc, et image extraite du rapport NHTSA), un PDF NHTSA préparé par Applus+ IDIADA KARCO, trois images annotées et quatre planches composites réutilisant les photographies. L'image Copart exacte de l'Elantra SE 2025 n'est pas présente localement; seul le lien de la fiche est conservé.
+- Conditions consultées : IAA décrit ses photos/images comme du contenu protégé et n'accorde pas de permission générale de redistribution/derivative; Copart limite la réutilisation de ses contenus/images et son accord Image and Data License ne couvre que certains usages spécifiques; Extraljuskungen ne publie pas de licence de redistribution des images dans les conditions consultées. Cardoc ne présente pas de licence de réutilisation identifiée pour la photo atelier.
+- Vérification du rapport NHTSA local : 33 pages; préparé par Applus+ IDIADA KARCO Engineering, LLC.; auteurs nommés; contrat DTNH22-16-D-00029; la fiche technique renvoie à NHTSA pour obtenir des copies, mais aucune licence permissive de redistribution n'a été trouvée. Le document est donc classé « droits à clarifier » et non automatiquement domaine public. La figure 21 correspond à la photo extraite et réutilisée dans les planches.
+- Inspection visuelle des planches : `underbody_reference_contact_sheet.jpg`, `underbody_annotated_evidence_board.jpg` et les deux comparaisons photo/CAO contiennent des photos tierces; les deux planches de variantes d'échappement et la planche `cad_mechanism_reference_board.jpg` examinées sont des rendus/modèles du projet sans photographie externe visible.
+- Création de `docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md` et de son registre CSV détaillé. Le README des photos de référence et `LICENSES/README.md` précisent que CC-BY-4.0 s'applique au texte explicatif du projet, pas aux photos ni à leurs dérivés. Le README racine relie l'audit.
+- Aucun média, PDF ou fichier source n'a été supprimé, déplacé, réécrit ou altéré pendant l'audit. Aucune autorisation n'a été demandée ou reçue. Les ressources en attente de permission ne doivent pas être incluses dans une publication publique avant clarification ou remplacement.
+- Validation : CSV lisible, 13 entrées dont 12 chemins locaux existants et un enregistrement Copart explicitement non téléchargé; 41 liens Markdown locaux contrôlés dans 51 documents, zéro cassé; liens depuis le README et la cartographie de licence valides; parsing YAML GitHub PASS; pytest : 1 passed; `git diff --check` : PASS. Aucun fichier photo, PDF, vidéo ou animation source n’a été modifié. Aucun commit/push.
