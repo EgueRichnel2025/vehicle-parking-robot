@@ -1,0 +1,40 @@
+{
+  "output": "assets/animations/vehicle_transport_pedestrian_safety_plan14_v1.mp4",
+  "frames": 575,
+  "fps": 30.0,
+  "resolution": [
+    1280,
+    720
+  ],
+  "duration_s": 19.166666666666668,
+  "qa_passed": true,
+  "pedestrian": {
+    "type": "mocap 3D avatar",
+    "entry_window_s": [
+      2.5,
+      4.0
+    ],
+    "zone_occupied_s": [
+      4.0,
+      9.4
+    ],
+    "clear_at_s": 11.2
+  },
+  "stop_event": {
+    "source": "vehicle_transport_obstacle_stop_v1",
+    "trigger_time_s": 6.4430000000000005,
+    "time_to_rest_s": 0.5329999999999995,
+    "final_gap_m": 0.7540609560453575
+  },
+  "resume": {
+    "source": "vehicle_transport_plan13_nominal_v1",
+    "source_start_s": 7.25,
+    "resume_duration_s": 4.0,
+    "stop_to_nominal_position_error_mm": 0.21869006241659328
+  },
+  "limitations": [
+    "The pedestrian is a mocap visual actor; not included in the contact/obstacle sensing dynamics.",
+    "The stop phase replays the already simulated threshold-stop states; the resume phase splices to the nominal trajectory at a position-matched state.",
+    "No LiDAR/camera pedestrian detector or communications delay is simulated."
+  ]
+}
