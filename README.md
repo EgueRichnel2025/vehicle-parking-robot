@@ -182,7 +182,7 @@ Les scripts de construction et les expériences peuvent écrire ou remplacer des
 | Avancement détaillé | [Registre des tâches et preuves](docs/project/project-task-register-v1.csv) |
 | Véhicule de référence | [Étude des véhicules candidats](docs/project/research/reference-vehicle-study.md) |
 | Mécanismes de levage | [Conception du mécanisme de levage](docs/mechanical/wheel-lift-mechanism-design.md) |
-| Retenue télescopique I1 | [Clôture d’étude V7/V8 et dépistage FEM](docs/mechanical/front-arm-v8-phase-closeout-v1.md) |
+| Retenue télescopique I1 | [Clôture d’étude V7/V8](docs/mechanical/front-arm-v8-phase-closeout-v1.md) · [Extension de convergence FEM à quatre maillages](docs/mechanical/front-arm-v8-mesh-convergence-update-v2.md) |
 | Dégagement sous caisse | [Étude du soubassement](docs/mechanical/underbody-clearance-study.md) |
 | Catalogue CAO | [Catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md) |
 | Architecture logicielle | [Frontières et environnements logiciels](docs/software/architecture/STACKS_AND_BOUNDARIES.md) |

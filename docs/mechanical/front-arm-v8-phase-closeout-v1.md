@@ -74,4 +74,15 @@ Les empreintes SHA-256 vérifiées à la clôture sont :
 - V7 : `d0c5ac27f05767d2f99df888893e04394558d1182ee342ad8080817c7a7bd0a2`
 - V8 : `8736548a89440ff4219f0ea1f3c999b57606b1d33c34808f42b0ec6aaa39f50f`
 
-Les deux scènes n’ont pas été modifiées pendant l’audit final. Les rapports et rendus existants sont conservés. Aucun fichier non suivi n’a été supprimé. Aucun commit ni push n’a été effectué ; le travail demeure présent dans le répertoire de travail Git et doit être relu avant tout enregistrement dans l’historique distant.
+Les deux scènes n’ont pas été modifiées pendant l’audit final et leurs empreintes SHA-256 restent les références de contrôle. Les rapports et rendus existants sont conservés. Cette note décrit la clôture initiale, publiée sur `main` dans le commit `afc0ee1`. L’extension de convergence décrite à la section 7 est enregistrée dans des commits atomiques séparés ; son état de publication est suivi dans le journal d’ingénierie.
+
+
+## 7. Extension de convergence FEM — quatre maillages
+
+Après la clôture initiale, le modèle élastique parfait a été recalculé sur deux maillages supplémentaires, 1,50 mm et 1,40 mm, en plus des niveaux 2,25 mm et 1,75 mm. Le maillage 1,40 mm comprend quatre éléments au travers de la paroi RHS nominale de4,5mm. Les deux résolutions de ce maillage convergent avec résidus CG inférieurs à1×10⁻⁸ après extension du budget maximal d'itérations à12 000 (4 555 et3 325 itérations réellement utilisées).
+
+Le rapport multi-niveaux conclut : **déplacement global stable, contraintes locales non convergées**. Sur les deux derniers raffinements, le déplacement varie au maximum de0,90 %, mais les métriques locales P95/P99/pics changent encore jusqu'à27,71 %. Au cas historique haut asymétrique2,1755kN, le maillage1,40mm donne un pic de170,31MPa dans la selle et92,86MPa dans le RHS. Ces valeurs restent des résultats d'un modèle parfaitement lié, sans cordon, sans filetage/contact M5 et avec un effort actionneur non certifié. Elles ne constituent aucun pass structurel.
+
+Le détail des quatre maillages, des comparaisons successives, des contrôles numériques et des limites physiques est dans [l'extension de convergence FEM V2](front-arm-v8-mesh-convergence-update-v2.md). Le script, les rapports JSON/CSV et les tests associés sont répertoriés dans cette note et dans `logs/engineering-log.md`.
+
+La décision ne change pas : la V8 reste non qualifiée pour fabrication ; aucun déplacement télescopique sous charge véhicule et aucun levage ne sont autorisés.
