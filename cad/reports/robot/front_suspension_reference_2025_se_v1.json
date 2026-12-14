@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-13",
+  "vehicle": "2025 Hyundai Elantra SE, US market, 2.0L naturally aspirated, FWD",
+  "rear_suspension_variant": "torsion axle / non-multi-link, variant-filtered parts catalogue evidence",
+  "front_lower_arms": [
+    {
+      "side": "LH / driver",
+      "part_number": "54500-AA100",
+      "catalog_fitment": "2025 Elantra Gas; RR suspension type torsion axle; production from 08/2023",
+      "source": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html",
+      "product_page": "https://www.hyundaipartsdeal.com/genuine/hyundai-arm-complete-fr-lwr-lh~54500-aa100.html"
+    },
+    {
+      "side": "RH / passenger",
+      "part_number": "54501-AA100",
+      "catalog_fitment": "2025 Elantra Gas; RR suspension type torsion axle; production from 08/2023",
+      "source": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html",
+      "product_page": "https://www.hyundaipartsdeal.com/genuine/hyundai-arm-complete-fr-lwr-rh~54501-aa100.html"
+    }
+  ],
+  "alternative_catalog_variant": {
+    "LH": "54500-AAAA0",
+    "RH": "54501-AAAA0",
+    "fitment": "rear suspension type multi-link and trailing arm; not the selected SE torsion-axle configuration"
+  },
+  "service_manual_reference": {
+    "url": "https://www.helantra7.com/hyundai_elantra_cn7_front_lower_arm-3480.html",
+    "diagram_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+    "supports": "lower arm, subframe, front axle/knuckle, stabilizer and steering gear as separate front suspension components; removal of lower arm requires removing wheel and engine-room under cover first"
+  },
+  "geometry_status": {
+    "component_identity": "part numbers and torsion-axle catalogue variant supported by 2025 parts catalogue",
+    "topology": "supported by CN7 service manual and catalog diagram",
+    "positions": "assumed from the current underbody proxy centerlines",
+    "cross_sections": "assumed envelope radii, not OEM dimensions",
+    "photo_calibration": "not performed; reference diagrams/photos do not carry a scale or installed XYZ coordinates"
+  },
+  "robot_proximity": {
+    "phase": "front pad raise at full deployed reach",
+    "minimum_aabb_gap_mm": 31,
+    "nearest_component": "front lower arm outer proxy (both sides)",
+    "result": "zero AABB intersection in sampled path; 31 mm is a proxy-model result only"
+  },
+  "new_blender_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_front_suspension_robot_clearance_v1.blend",
+  "renders": [
+    "assets/renders/elantra_se_2025_front_suspension_robot_clearance_v1/front_suspension_robot_top_v1.png",
+    "assets/renders/elantra_se_2025_front_suspension_robot_clearance_v1/front_suspension_robot_detail_v1.png"
+  ],
+  "limitations": [
+    "The two branches and joint markers are topology/position illustrations, not manufacturer CAD.",
+    "The reported 31 mm clearance is measured only between the robot pad proxy and the assumed lower-arm envelope.",
+    "No exact OEM control-arm dimensions, installed height survey, or 3D geometry was obtained.",
+    "Do not use the scene to release production or manufacturing drawings."
+  ]
+}

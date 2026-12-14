@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "status": "validated",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v4.blend",
+  "controls": {
+    "lift": "Front_Left_Lift_Control_V4",
+    "yaw": "Front_Left_Yaw_Control_V4",
+    "stages": [
+      "Front_Left_Telescopic_Base_Control_V4",
+      "Front_Left_Telescopic_Stage_1_Control_V4",
+      "Front_Left_Telescopic_Stage_2_Control_V4",
+      "Front_Left_Telescopic_Stage_3_Control_V4"
+    ],
+    "tip_stow_slide": "Front_Left_Tip_Stow_Slide_Control_V4",
+    "tip_fold_hinge": "Front_Left_Tip_Fold_Hinge_Control_V4",
+    "stow_slide_rail_offset_z_mm": 5,
+    "tip_vertical_alignment": {
+      "stroke_mm": 13,
+      "extra_stow_compaction_drop_mm": 5,
+      "stowed_z_offset_mm": -4.1,
+      "deployed_z_offset_mm": 8.9
+    },
+    "drop": "Tip_Drop_V3_Moving_Carriage",
+    "radial_clearance": "Tip_Drop_V3_Radial_Clearance_Slide"
+  },
+  "boom": {
+    "section_center_offset_z_mm": 8,
+    "stage_count": 4,
+    "segment_length_mm": 150,
+    "stowed_start_offsets_mm": [
+      0,
+      -15,
+      -30,
+      -45
+    ],
+    "deployed_start_offsets_mm": [
+      0,
+      -138,
+      -276,
+      -413.897
+    ],
+    "deployed_reach_mm": 563.897,
+    "retracted_package_length_mm": 195,
+    "section_widths_mm": [
+      54,
+      46,
+      38,
+      30
+    ],
+    "section_heights_mm": [
+      16,
+      12,
+      9,
+      6
+    ],
+    "overlap_when_deployed_mm": [
+      12,
+      12,
+      12
+    ]
+  },
+  "sequence": [
+    {
+      "frame": 1,
+      "state": "stowed",
+      "lift_mm": 0,
+      "yaw_deg": 0,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70,
+      "tip_vertical_alignment_mm": 0,
+      "extra_stow_compaction_drop_mm": 5
+    },
+    {
+      "frame": 16,
+      "state": "raised",
+      "lift_mm": 36,
+      "yaw_deg": 0,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70
+    },
+    {
+      "frame": 34,
+      "state": "yawed_retracted",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70
+    },
+    {
+      "frame": 40,
+      "state": "tip_stow_slide_retracted",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 0
+    },
+    {
+      "frame": 70,
+      "state": "telescoped_full",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 0,
+      "tip_vertical_alignment_mm": 0
+    },
+    {
+      "frame": 72,
+      "state": "tip_vertical_alignment",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 0,
+      "tip_vertical_alignment_mm": 13
+    },
+    {
+      "frame": 76,
+      "state": "tip_unfolded",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": 0,
+      "tip_slide_mm": 0,
+      "tip_vertical_alignment_mm": 13
+    },
+    {
+      "frame": 158,
+      "state": "shoe_contact_position",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": 0,
+      "tip_drop_mm": 36,
+      "radial_clearance_slide_mm": 0
+    }
+  ],
+  "drop_path": [
+    {
+      "frame": 76,
+      "drop_mm": 0,
+      "radial_slide_mm": 10
+    },
+    {
+      "frame": 86,
+      "drop_mm": 4.5,
+      "radial_slide_mm": 8
+    },
+    {
+      "frame": 96,
+      "drop_mm": 9,
+      "radial_slide_mm": 8
+    },
+    {
+      "frame": 106,
+      "drop_mm": 13.5,
+      "radial_slide_mm": 6
+    },
+    {
+      "frame": 116,
+      "drop_mm": 18,
+      "radial_slide_mm": 6
+    },
+    {
+      "frame": 126,
+      "drop_mm": 22.5,
+      "radial_slide_mm": 4
+    },
+    {
+      "frame": 136,
+      "drop_mm": 27,
+      "radial_slide_mm": 4
+    },
+    {
+      "frame": 146,
+      "drop_mm": 31.5,
+      "radial_slide_mm": 2
+    },
+    {
+      "frame": 158,
+      "drop_mm": 36,
+      "radial_slide_mm": 0
+    }
+  ],
+  "opposing_arm": "actual stowed V3 front-left arm/telescope and shoe",
+  "stored_shoe": "Actual stowed V3 conformal rubber/backing shifted 135 mm inboard and lowered 5 mm in a dedicated parking pocket. At frame 76 it is hidden and the deployed V6 shoe is shown at the tip; the physical shuttle/pickup/locking transfer is not modelled.",
+  "limits": [
+    "Four nested 150 mm U-channel stages are a geometric concept; inter-stage sliding pads/clearances, tube-wall strength, end stops, locks and actuator are not designed.",
+    "The 70 mm lateral tip slide, 13 mm total vertical storage-to-deployment movement and 90 degree fold are animation controls; detailed hinge/shuttle supports, positive retention and the shoe transfer mechanism are not modelled.",
+    "The discrete triangle screen checks each moving member against static scene obstacles. It does not test moving-member-to-moving-member collisions, intended telescopic overlap clearances or continuous motion between sampled states.",
+    "The existing Front_Compact_v2_deployed_35 pivot support is excluded as the intentional bolted/mating interface.",
+    "No load, structural strength, buckling, fatigue, deflection, screw torque, tire deformation, suspension movement or vehicle-lifting safety is validated."
+  ],
+  "renders": [
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v4/front_left_v4_stowed.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v4/front_left_v4_yawed_retracted.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v4/front_left_v4_telescoped.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v4/front_left_v4_contact.png"
+  ],
+  "collision_validation": {
+    "lift": {
+      "states": 37,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "yaw": {
+      "states": 91,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "stow_slide": {
+      "states": 15,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "telescope_extension": {
+      "states": 150,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "tip_vertical_alignment": {
+      "states": 14,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "tip_unfold": {
+      "states": 91,
+      "moving_meshes": 46,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "tip_drop": {
+      "states": 37,
+      "moving_meshes": 35,
+      "obstacle_meshes": 197,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_states": []
+    },
+    "stored_envelope_mm": {
+      "x": [
+        -1356.01,
+        -1152.17
+      ],
+      "y": [
+        -147.0,
+        45.56
+      ],
+      "z": [
+        33.5,
+        85.0
+      ]
+    },
+    "within_nominal_compact_envelope": true,
+    "allowed_mount_interfaces": {
+      "Front_Compact_v2_deployed_35": "Existing front-left pivot support; the base boom is mounted to this block."
+    },
+    "nominal_compact_envelope_mm": {
+      "x": [
+        -1670,
+        -1050
+      ],
+      "y": [
+        -192,
+        192
+      ],
+      "z": [
+        0,
+        90
+      ]
+    },
+    "scope": "Exact triangle SAT/BVH screening of the four-stage boom, V3 tip stage, stored shoe and V6 deployed payload. Checks lift at 1 mm, yaw at 1 degree, the 70 mm tip stow slide at 5 mm, telescope strokes at 5 mm, 8 mm tip vertical alignment at 1 mm, tip unfolding at 1 degree, and the 37-state tip-drop path. The existing pivot block Front_Compact_v2_deployed_35 is excluded as the single intentional bolted/mating base interface. Nested boom-to-boom interfaces are intentional and are not tested against each other. The V6 pad handover is still a visibility-only representation; continuous collision between discrete samples, sliding fits, strength, load, deflection and lifting safety are not established.",
+    "decisions": {
+      "boom_stowed_length_mm": 195,
+      "boom_deployed_reach_mm": 563.897,
+      "boom_stage_overlap_mm": [
+        12,
+        12,
+        12
+      ],
+      "tip_stow_slide_mm": 70,
+      "stored_shoe_inboard_offset_mm": 135,
+      "tip_fold_deg": -90,
+      "tip_vertical_alignment_mm": 13,
+      "extra_stow_compaction_drop_mm": 5,
+      "active_shoe_handover": "stored shoe hidden / deployed V6 shoe shown; pickup coupling not modelled"
+    }
+  },
+  "validation_summary": {
+    "status": "passed_discrete_static_obstacle_screen",
+    "states_tested": 435,
+    "exact_triangle_intersections": 0,
+    "within_nominal_compact_envelope": true,
+    "stored_vertical_headroom_mm": 5.0,
+    "pivot_mount_interface_excluded": "Front_Compact_v2_deployed_35",
+    "moving_member_pairs_tested": false
+  },
+  "contact_sheet": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v4/front_left_v4_sequence_contact_sheet.png"
+}

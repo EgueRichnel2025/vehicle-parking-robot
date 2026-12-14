@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_rigid_keeper_service_detail",
+  "status": "generated_concept_pending_independent_validation",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_rigid_keeper_service_detail.blend",
+  "source_basis": {
+    "interface": "I1",
+    "host_section_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "child_section_mm": [
+      60.0,
+      72.0,
+      4.0
+    ],
+    "liner_mm": [
+      50.0,
+      56.0,
+      2.0
+    ],
+    "backer_mm": [
+      62.0,
+      56.0,
+      1.0
+    ],
+    "nominal_running_clearance_mm": 0.5,
+    "load_case": "V2 unloaded-motion drag screen, mu=0.30, factor 2",
+    "design_axial_load_N": 1228.831542077611,
+    "source_caveat": "V2 actuator reaction sensitivity was not recalibrated for V4 moving mass."
+  },
+  "keeper": {
+    "type": "removable_rigid_end_stop_bar_with_two_external_side_straps",
+    "fasteners": "2 x M3 class 8.8 proxy",
+    "cheek_thickness_mm": 4.0,
+    "cheek_count": 2,
+    "slot_overall_length_mm": 3.5,
+    "slot_width_mm": 3.2,
+    "geometric_outward_float_mm": 0.25,
+    "bolt_shear_utilization_V2_I1": 0.6581371373470443,
+    "cheek_bearing_utilization_V2_I1": 0.2884581084689228,
+    "values_are_preliminary_comparators_not_design_approval": true
+  },
+  "thermal": {
+    "temperature_rise_C": 40.0,
+    "differential_growth_over_50mm_mm": 0.156,
+    "available_outward_float_mm": 0.25,
+    "remaining_geometric_margin_mm": 0.094,
+    "material_status": "iglide G candidate only; flat-pad performance not qualified"
+  },
+  "service": {
+    "fastener_access": "side access along +/-Y with straight 10 mm diameter tool envelope",
+    "liner_removal_direction": "+X after withdrawing Stage 1 and removing the rigid cap",
+    "extraction_corridor_length_mm": 60.0,
+    "extraction_corridor_width_mm": 56.0,
+    "service_tool_access_envelopes": 2,
+    "requires_stage_withdrawn": true,
+    "requires_cap_removed": true
+  },
+  "important_limits": [
+    "Host roof is omitted in the cutaway scene for visibility; no roof cutout or production host modification is defined.",
+    "Cheek-to-host weld geometry, size, code, distortion and fatigue are not designed.",
+    "M3 thread engagement, proof, prying, edge tear-out, fatigue and locking are not checked.",
+    "Ordinary M3 clamping can prevent axial float; a shoulder screw/spacer or controlled sliding retainer must be designed and tested.",
+    "Slots are geometric placeholders; slot-end bearing, wear and cap impact are not qualified.",
+    "The cap/cheek CAD does not prove the V2 bolt/cheek calculations; those remain first-pass screens.",
+    "Stage 1 must be withdrawn before extracting the flat liner insert; service corridor is a maintenance-state envelope.",
+    "No structural FEA, WPS/PQR, prototype, vibration, contamination, wear or physical service-cycle test was performed.",
+    "No vehicle lifting or loaded telescope movement is authorized."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_front_arm_v5_rigid_keeper_service_detail.py",
+    "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_rigid_keeper_service_detail.blend",
+    "report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v5_rigid_keeper_service_detail.json",
+    "renders": [
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v5_rigid_keeper_service_detail/isometric_keeper_detail.png",
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v5_rigid_keeper_service_detail/external_cheeks_and_fasteners.png"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "vehicle": "Hyundai Elantra SE 2025 reference model",
+  "robot": "compact_split_frame_v2",
+  "status": "contact_not_validated",
+  "source_scenes": {
+    "retracted": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_retracted_assembly_v1.blend",
+    "deployed": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_deployed_assembly_v1.blend"
+  },
+  "axle_alignment": {
+    "front_robot_station_x_m": -1.36,
+    "rear_robot_station_x_m": 1.36,
+    "front_wheel_center_x_m": -1.36017,
+    "rear_wheel_center_x_m": 1.36017,
+    "absolute_axle_alignment_error_mm": 0.17,
+    "result": "pass_preliminary"
+  },
+  "vehicle_tires": {
+    "nominal_size": "195/65 R15",
+    "mesh_dimensions_mm": [634.5, 195.0, 634.5],
+    "front_wheel_centers_m": {
+      "x": -1.36017,
+      "y_left": -0.79629,
+      "y_right": 0.79629,
+      "z": 0.31725
+    },
+    "rear_wheel_centers_m": {
+      "x": 1.36017,
+      "y_left": -0.80137,
+      "y_right": 0.80137,
+      "z": 0.31725
+    },
+    "front_inner_sidewall_aabb_y_abs_m": 0.69879,
+    "rear_inner_sidewall_aabb_y_abs_m": 0.70387
+  },
+  "robot_envelopes": {
+    "retracted_per_axle_mm": [620, 384, 90],
+    "deployed_per_axle_mm": [620, 1406, 115],
+    "deployed_pads_total": 8,
+    "pads_per_tire": 2,
+    "pad_dimensions_mm": [90, 16, 70],
+    "pad_center_z_mm": 80,
+    "pad_z_range_mm": [45, 115],
+    "pad_center_offsets_from_axle_x_mm": [-208, 208],
+    "pad_outer_face_abs_y_mm": 699
+  },
+  "contact_surface_mesh_audit": {
+    "method": [
+      "Blender world-space mesh vertices and polygon faces",
+      "BVH triangle-surface overlap query",
+      "31 by 25 sample grid on each pad outer face, nearest-point query against its corresponding tire mesh"
+    ],
+    "mesh_intersection_pairs": 0,
+    "per_wheel": {
+      "front_left": {
+        "two_pad_min_distances_mm": [1.245, 1.193],
+        "pad_center_point_distances_mm": [30.65, 30.471],
+        "median_face_distances_mm": [32.117, 31.922],
+        "samples_within_2mm": [3, 3],
+        "samples_within_5mm": [34, 36],
+        "samples_total_per_pad": 775
+      },
+      "front_right": {
+        "two_pad_min_distances_mm": [1.245, 1.193],
+        "pad_center_point_distances_mm": [30.65, 30.471],
+        "median_face_distances_mm": [32.117, 31.922],
+        "samples_within_2mm": [3, 3],
+        "samples_within_5mm": [34, 36],
+        "samples_total_per_pad": 775
+      },
+      "rear_left": {
+        "two_pad_min_distances_mm": [6.129, 6.180],
+        "pad_center_point_distances_mm": [33.784, 33.945],
+        "median_face_distances_mm": [35.098, 35.276],
+        "samples_within_2mm": [0, 0],
+        "samples_within_5mm": [0, 0],
+        "samples_total_per_pad": 775
+      },
+      "rear_right": {
+        "two_pad_min_distances_mm": [6.129, 6.180],
+        "pad_center_point_distances_mm": [33.784, 33.945],
+        "median_face_distances_mm": [35.098, 35.276],
+        "samples_within_2mm": [0, 0],
+        "samples_within_5mm": [0, 0],
+        "samples_total_per_pad": 775
+      }
+    },
+    "interpretation": [
+      "No pad/tire triangle intersection is detected.",
+      "The nearest front pad-to-tire distance is about 1.2 mm, but only 34 to 36 of 775 outer-face grid samples are within 5 mm; the face centre remains about 30.5 mm away.",
+      "The nearest rear pad-to-tire distance is about 6.1 mm; no outer-face grid sample is within 5 mm and the face centre remains about 33.8 to 33.9 mm away.",
+      "The current rectangular flat pad faces therefore do not establish a broad conformal contact patch on the tire proxy.",
+      "The rear pad outer face is also about 4.87 mm short of the rear tire inner-sidewall AABB coordinate, because the same 699 mm lateral reach was used for both axles although the rear inner-sidewall coordinate is about 703.87 mm."
+    ],
+    "result": "fail_contact_geometry_requires_redesign"
+  },
+  "body_clearance": {
+    "body_mesh": "SE2025_Lower_Body_With_Wheel_Arches",
+    "mesh_bounds_z_mm": [317.25, 795.0],
+    "assessment": "not_valid_for_underbody_clearance",
+    "reason": "This stylized body shell mesh does not represent the actual lowest underbody components or the local underbody corridor; its lower bound cannot be used as the car's ground-clearance measurement."
+  },
+  "existing_underbody_proxy_screening": {
+    "retracted_installed_front_min_gap_mm": 65,
+    "retracted_installed_rear_min_gap_mm": 75,
+    "retracted_entry_front_min_gap_mm": 58,
+    "retracted_entry_rear_min_gap_mm": 58,
+    "arm_sweep_phase_min_gap_mm": {
+      "swing_out": 61,
+      "telescope_out": 59,
+      "pad_raise": 31,
+      "pad_lower": 33,
+      "retract": 59,
+      "fold": 61
+    },
+    "sampled_arm_states": 207,
+    "aabb_3d_intersections_detected": 0,
+    "qualification": "All these gaps are assumption-based AABB screening against proxy component envelopes, not measurements of an actual Elantra underbody. The 31 mm minimum at front pad_raise is a priority measurement location."
+  },
+  "decision": {
+    "axle_alignment": "keep",
+    "retracted_envelope": "keep_as_candidate",
+    "deployed_flat_pad_contact": "do_not_freeze",
+    "next_engineering_step": "redesign the tire-contact shoes using a controlled contact patch and axle-specific reach, then rerun the mesh and underbody checks"
+  },
+  "limitations": [
+    "The tires are idealized 195/65 R15 meshes, not measured tire scans.",
+    "The flat-face sampling measures geometric proximity, not contact pressure or load capacity.",
+    "The body is a stylized visual proxy, not OEM CAD.",
+    "Underbody positions and cross-sections remain partly assumed.",
+    "No structural strength, tire sidewall pressure, deformation, stability, synchronization, braking or physical lift validation has been performed."
+  ],
+  "detailed_reports": [
+    "cad/reports/robot/wheel_platform_fitment_geometry_audit_v1.json",
+    "cad/reports/robot/wheel_platform_contact_bvh_audit_v1.json",
+    "cad/reports/robot/wheel_platform_contact_face_grid_audit_v1.json",
+    "cad/reports/robot/wheel_platform_contact_area_audit_v1.json",
+    "cad/reports/robot/wheel_platform_body_clearance_aabb_audit_v1.json"
+  ]
+}

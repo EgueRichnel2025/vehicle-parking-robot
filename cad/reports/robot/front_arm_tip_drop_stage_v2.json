@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "status": "tip_drop_stage_v2_integrated_with_deployed_v6_arm_and_shoe",
+  "source_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_contact_shoes_prototype_v6.blend",
+  "output_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_tip_drop_stage_v2.blend",
+  "arm_reference": {
+    "outer_arm_object": "Front_Compact_v2_deployed_36",
+    "telescope_object": "Front_Compact_v2_deployed_37",
+    "outer_arm_length_mm": 563.92,
+    "telescope_length_mm": 503.92,
+    "telescope_distal_face_world_mm": [
+      -1152.17,
+      -653.897,
+      72.0
+    ]
+  },
+  "stage": {
+    "stroke_mm": 32,
+    "axis": "world/local Z",
+    "guide_rods": 2,
+    "guide_rod_diameter_mm": 6,
+    "guide_spacing_mm": 28,
+    "guide_length_mm": 64,
+    "lead_screw": "M5 concept",
+    "moving_frame": "open perimeter carriage with annular bushings",
+    "transverse_offset_link_existing_v6_mm": 108
+  },
+  "payload_objects": [
+    "Front_Left_sx+1_Offset_Link",
+    "Front_Left_sx+1_Lift_Stem",
+    "Front_Left_sx+1_Spherical_Seat",
+    "Front_Left_sx+1_Contact_Rubber",
+    "Front_Left_sx+1_Contact_Backing"
+  ],
+  "sequence": [
+    {
+      "frame": 34,
+      "state": "arm_extended_and_raised_32mm_yaw90_drop_retracted",
+      "drop_mm": 0
+    },
+    {
+      "frame": 40,
+      "state": "same_arm_pose_contact_shoe_lowered_to_v6_contact_pose",
+      "drop_mm": 32
+    }
+  ],
+  "payload_world_locations_mm": {
+    "34": {
+      "Front_Left_sx+1_Offset_Link": [
+        -1206.17,
+        -683.897,
+        96.0
+      ],
+      "Front_Left_sx+1_Lift_Stem": [
+        -1260.17,
+        -677.897,
+        105.0
+      ],
+      "Front_Left_sx+1_Spherical_Seat": [
+        -1260.17,
+        -677.898,
+        116.931
+      ],
+      "Front_Left_sx+1_Contact_Rubber": [
+        -1260.156,
+        -696.98,
+        116.928
+      ],
+      "Front_Left_sx+1_Contact_Backing": [
+        -1260.106,
+        -689.502,
+        116.939
+      ]
+    },
+    "40": {
+      "Front_Left_sx+1_Offset_Link": [
+        -1206.17,
+        -683.897,
+        64.0
+      ],
+      "Front_Left_sx+1_Lift_Stem": [
+        -1260.17,
+        -677.897,
+        73.0
+      ],
+      "Front_Left_sx+1_Spherical_Seat": [
+        -1260.17,
+        -677.898,
+        84.931
+      ],
+      "Front_Left_sx+1_Contact_Rubber": [
+        -1260.156,
+        -696.98,
+        84.928
+      ],
+      "Front_Left_sx+1_Contact_Backing": [
+        -1260.106,
+        -689.502,
+        84.939
+      ]
+    }
+  },
+  "v6_contact_reference": {
+    "pad": "Front_Left_sx+1",
+    "contact_patch_mm": [
+      70,
+      50
+    ],
+    "tyre_surface_gap_mm": {
+      "min": 2.0,
+      "p95": 5.74,
+      "max": 6.0
+    },
+    "outer_arm_length_mm": 563.92,
+    "telescope_length_mm": 503.92,
+    "offset_link_length_mm": 108.0
+  },
+  "validation_scope": "The deployed V6 front-left arm, telescope, offset link and conformal shoe are assembled with a 32 mm vertical end-effector drop. Frame 40 returns the shoe/link/stem/seat to their prior V6 world positions while the arm and telescope remain 32 mm raised. No new collision sweep, structural, load, screw torque, guide tolerance, lock strength, actuator or vehicle-lifting safety validation is included in this builder.",
+  "renders": [
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_tip_drop_v2/tip_drop_v2_lifted_retracted.png",
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_tip_drop_v2/tip_drop_v2_deployed_contact.png"
+  ]
+}
