@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "study": "twin_rail_lightweight_tradeoff_v1",
+  "baseline": {
+    "wall_thicknesses_mm": [
+      5.0,
+      4.5,
+      4.5,
+      5.0
+    ],
+    "profile_mass_kg_per_arm": 16.546041600000002,
+    "max_bending_utilization": 0.8530491679420651
+  },
+  "search": {
+    "screened_combinations": 625,
+    "feasible_by_primary_screen": 36,
+    "internal_utilization_cap": 0.9,
+    "cap_is_not_standard": true,
+    "feasible_under_utilization_cap": 8
+  },
+  "lightest_primary_screen_candidate": {
+    "configuration_id": "4p5_3p5_4p0_4p0",
+    "wall_thicknesses_mm": [
+      4.5,
+      3.5,
+      4.0,
+      4.0
+    ],
+    "mass_kg_per_arm": 14.2332432,
+    "saving_percent": 13.977955911823658,
+    "max_bending_utilization": 0.9587598094695068,
+    "decision": "not_selected_for_CAD_due_to_low_remaining_screen_margin"
+  },
+  "balanced_candidate": {
+    "configuration_id": "4p5_4p0_4p5_4p5",
+    "wall_thicknesses_mm": [
+      4.5,
+      4.0,
+      4.5,
+      4.5
+    ],
+    "mass_kg_per_arm": 15.2984568,
+    "mass_kg_eight_arms_profiles_only": 122.3876544,
+    "saving_kg_per_arm": 1.247584800000002,
+    "saving_percent": 7.540080160320652,
+    "max_bending_utilization": 0.8740875202800186,
+    "max_deflection_utilization": 0.7791763943093841,
+    "sections": [
+      {
+        "section": "Base",
+        "wall_mm": 4.5,
+        "bending_stress_MPa": 115.30285893561302,
+        "bending_utilization_vs_177_5MPa": 0.6495935714682424,
+        "deflection_mm": 1.4194341111834388,
+        "deflection_limit_mm": 2.2555880000000004,
+        "flange_elastic_buckling_stress_MPa_ideal": 4131.63312430611,
+        "web_elastic_buckling_stress_MPa_ideal": 2884.932793308883
+      },
+      {
+        "section": "Stage_1",
+        "wall_mm": 4.0,
+        "bending_stress_MPa": 152.45556252823843,
+        "bending_utilization_vs_177_5MPa": 0.8589045776238785,
+        "deflection_mm": 1.3647960221555855,
+        "deflection_limit_mm": 1.751588,
+        "flange_elastic_buckling_stress_MPa_ideal": 5272.224573231494,
+        "web_elastic_buckling_stress_MPa_ideal": 3374.2237268681565
+      },
+      {
+        "section": "Stage_2",
+        "wall_mm": 4.5,
+        "bending_stress_MPa": 151.41622730971656,
+        "bending_utilization_vs_177_5MPa": 0.8530491679420651,
+        "deflection_mm": 0.8203693129406935,
+        "deflection_limit_mm": 1.247588,
+        "flange_elastic_buckling_stress_MPa_ideal": 11862.505289770863,
+        "web_elastic_buckling_stress_MPa_ideal": 6672.659225496111
+      },
+      {
+        "section": "Stage_3",
+        "wall_mm": 4.5,
+        "bending_stress_MPa": 155.1505348497033,
+        "bending_utilization_vs_177_5MPa": 0.8740875202800186,
+        "deflection_mm": 0.3700237958425851,
+        "deflection_limit_mm": 0.7435879999999999,
+        "flange_elastic_buckling_stress_MPa_ideal": 24598.09096886886,
+        "web_elastic_buckling_stress_MPa_ideal": 11229.953875487976
+      }
+    ],
+    "liner_interfaces": [
+      {
+        "interface": "I1",
+        "host": "Base",
+        "child": "Stage_1",
+        "liner_thickness_mm": 2.0,
+        "target_clearance_each_face_mm": 0.5
+      },
+      {
+        "interface": "I2",
+        "host": "Stage_1",
+        "child": "Stage_2",
+        "liner_thickness_mm": 1.2,
+        "target_clearance_each_face_mm": 0.3
+      },
+      {
+        "interface": "I3",
+        "host": "Stage_2",
+        "child": "Stage_3",
+        "liner_thickness_mm": 0.7,
+        "target_clearance_each_face_mm": 0.3
+      }
+    ],
+    "decision": "preferred_candidate_for_a_separate_CAD_revision_only"
+  },
+  "caveats": [
+    "The 90% utilisation cap is an internal screening preference only, not a design code limit.",
+    "S355 remains a comparison assumption, not an assigned or procured material.",
+    "The stress and deflection calculations treat each rail as an isolated cantilever and apply the full shoe load to one rail.",
+    "Local buckling results are ideal simply-supported plate estimates, not a code-compliant classification.",
+    "No torsion, shear interaction, cumulative multi-stage stiffness, joint flexibility, welds, holes, fatigue or actual contact are qualified.",
+    "Liner thicknesses are geometrically inferred to preserve target clearances; material and contact pressure remain unvalidated.",
+    "No use for fabrication or vehicle lifting is authorised by this study."
+  ]
+}

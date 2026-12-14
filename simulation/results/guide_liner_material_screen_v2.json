@@ -1,0 +1,991 @@
+{
+  "schema_version": "1.0",
+  "study": "guide_liner_material_screen_v2",
+  "inputs": {
+    "v4_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_twin_rail_captured_guide_study_v4.json",
+    "actuator_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/twin_rail_v2_actuator_force_screen_v1.json",
+    "actuator_sensitivity_source_note": "carried-forward V2 actuator motion sensitivity; dynamic reactions are not yet recalibrated for the heavier V4 cassette assembly",
+    "service_wheel_corner_load_basis": "provisional 420 kg/corner \u00d7 1.5 \u00d7 g; full shoe load applied to the screen",
+    "service_motion_rule": "telescope moves only unloaded; the lock holds service load",
+    "internal_screen_factor": 2.0
+  },
+  "manufacturer_data": {
+    "iglide_G": {
+      "manufacturer": "igus",
+      "grade": "iglide G (previously G300)",
+      "type": "tribological polymer bushing compound",
+      "density_g_cm3": 1.45,
+      "dynamic_friction_dry_steel": [
+        0.08,
+        0.15
+      ],
+      "static_surface_pressure_MPa_20C": 79.9791845988,
+      "static_surface_pressure_MPa_130C": 39.9895922994,
+      "pv_limit_MPa_m_s_68F": 0.42030440458128004,
+      "compressive_strength_MPa": 77.97970498383,
+      "elastic_modulus_MPa": 7797.970498383,
+      "long_term_temperature_C": 130.0,
+      "short_term_temperature_C": 220.0,
+      "water_absorption_50RH_pct": 0.7,
+      "water_absorption_max_pct": 4.0,
+      "cte_per_K": 9e-05,
+      "data_kind": "manufacturer permissible static pressure and dry bushing PV; comparison only for flat slider pads",
+      "source": "https://www.igus.com/plastic-bearings/resources/iglide-material-g300"
+    },
+    "iglide_J": {
+      "manufacturer": "igus",
+      "grade": "iglide J",
+      "type": "tribological polymer bushing compound",
+      "density_g_cm3": 1.49,
+      "dynamic_friction_dry_steel": [
+        0.06,
+        0.18
+      ],
+      "static_surface_pressure_MPa_20C": 34.997788019268,
+      "static_surface_pressure_MPa_130C": null,
+      "pv_limit_MPa_m_s_68F": 0.339746060369868,
+      "compressive_strength_MPa": 59.998177963686,
+      "elastic_modulus_MPa": 2400.0650136933,
+      "long_term_temperature_C": 90.0,
+      "short_term_temperature_C": 120.0,
+      "water_absorption_50RH_pct": 0.3,
+      "water_absorption_max_pct": 1.3,
+      "cte_per_K": 0.0001,
+      "data_kind": "manufacturer permissible static pressure and dry bushing PV; comparison only for flat slider pads",
+      "source": "https://www.igus.com/plastic-bearings/resources/iglide-material-j"
+    },
+    "POM_C_Tecaform_AH": {
+      "manufacturer": "Ensinger",
+      "grade": "TECAFORM AH natural (POM-C unfilled)",
+      "type": "engineering acetal copolymer",
+      "density_g_cm3": 1.41,
+      "dynamic_friction_dry_steel": [
+        0.21,
+        0.21
+      ],
+      "static_surface_pressure_MPa_20C": null,
+      "static_surface_pressure_MPa_130C": null,
+      "pv_limit_MPa_m_s_68F": null,
+      "compressive_stress_at_strain_MPa": {
+        "1pct": 20.0,
+        "2pct": 35.0,
+        "5pct": 68.0
+      },
+      "compressive_strength_MPa": 68.0,
+      "elastic_modulus_MPa": 2800.0,
+      "long_term_temperature_C": 100.0,
+      "short_term_temperature_C": 140.0,
+      "water_absorption_24_96h_pct": [
+        0.05,
+        0.1
+      ],
+      "water_absorption_max_pct": null,
+      "cte_per_K": 0.00013,
+      "data_kind": "compression stress at stated strain, not a permissible bearing pressure; friction from ASTM D3702 listing",
+      "source": "https://www.ensingerplastics.com/en/shapes/acetal-tecaform-ah-natural",
+      "source_us": "https://www.ensingerplastics.com/en-us/shapes/acetal-tecaform-ah-natural"
+    },
+    "TIVAR_1000_UHMWPE": {
+      "manufacturer": "Mitsubishi Chemical Advanced Materials",
+      "grade": "TIVAR 1000 natural",
+      "type": "virgin UHMW-PE",
+      "density_g_cm3": 0.93,
+      "dynamic_friction_dry_steel": [
+        0.12,
+        0.3
+      ],
+      "static_surface_pressure_MPa_20C": null,
+      "static_surface_pressure_MPa_130C": null,
+      "pv_limit_MPa_m_s_at_0_1m_s": 0.08,
+      "pv_limit_MPa_m_s_at_1m_s": 0.05,
+      "compressive_stress_at_strain_MPa": {
+        "1pct": 6.5,
+        "2pct": 10.5,
+        "5pct": 17.0
+      },
+      "compressive_strength_MPa": 20.7,
+      "elastic_modulus_MPa": 750.0,
+      "long_term_temperature_C": 80.0,
+      "short_term_temperature_C": null,
+      "water_absorption_24h_pct": 0.1,
+      "water_absorption_saturation_pct": 0.1,
+      "cte_per_K": 0.0002,
+      "data_kind": "indicative compression strain and cylindrical-bearing PV values; not a flat-pad design allowable",
+      "source": "https://www.piedmontcmg.com/wp-content/uploads/2022/02/MCAM_03000_PE_TIVAR-1000-UHMW-PE-natural_PDS_en-US.pdf"
+    }
+  },
+  "static_service_contact": [
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 5600.0,
+      "mean_pressure_MPa": 6.22118307943125
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 4200.0,
+      "mean_pressure_MPa": 8.294910772575
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 2800.0,
+      "mean_pressure_MPa": 12.4423661588625
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 1400.0,
+      "mean_pressure_MPa": 24.884732317725
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 2800.0,
+      "mean_pressure_MPa": 12.4423661588625
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 2100.0,
+      "mean_pressure_MPa": 16.58982154515
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 1400.0,
+      "mean_pressure_MPa": 24.884732317725
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 34838.625244815,
+      "effective_area_mm2": 700.0,
+      "mean_pressure_MPa": 49.76946463545
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 4300.0,
+      "mean_pressure_MPa": 6.291652668561627
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 3225.0,
+      "mean_pressure_MPa": 8.388870224748837
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 2150.0,
+      "mean_pressure_MPa": 12.583305337123255
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 1075.0,
+      "mean_pressure_MPa": 25.16661067424651
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 2150.0,
+      "mean_pressure_MPa": 12.583305337123255
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 1612.5,
+      "mean_pressure_MPa": 16.777740449497674
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 1075.0,
+      "mean_pressure_MPa": 25.16661067424651
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 27054.106474815,
+      "effective_area_mm2": 537.5,
+      "mean_pressure_MPa": 50.33322134849302
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 3000.0,
+      "mean_pressure_MPa": 6.423195901605
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 2250.0,
+      "mean_pressure_MPa": 8.564261202139999
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 1500.0,
+      "mean_pressure_MPa": 12.84639180321
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 750.0,
+      "mean_pressure_MPa": 25.69278360642
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 1500.0,
+      "mean_pressure_MPa": 12.84639180321
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 1125.0,
+      "mean_pressure_MPa": 17.128522404279998
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 750.0,
+      "mean_pressure_MPa": 25.69278360642
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "station_reaction_N": 19269.587704815,
+      "effective_area_mm2": 375.0,
+      "mean_pressure_MPa": 51.38556721284
+    }
+  ],
+  "unloaded_motion_contact": [
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 5600.0,
+      "mean_pressure_MPa": 0.36572367323738425,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.03038900860711381
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 4200.0,
+      "mean_pressure_MPa": 0.48763156431651233,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.04051867814281841
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 2800.0,
+      "mean_pressure_MPa": 0.7314473464747685,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06077801721422762
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 1400.0,
+      "mean_pressure_MPa": 1.462894692949537,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12155603442845524
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 2800.0,
+      "mean_pressure_MPa": 0.7314473464747685,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06077801721422762
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 2100.0,
+      "mean_pressure_MPa": 0.9752631286330247,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.08103735628563682
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 1400.0,
+      "mean_pressure_MPa": 1.462894692949537,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12155603442845524
+    },
+    {
+      "interface": "I1",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 2048.052570129352,
+      "effective_area_mm2": 700.0,
+      "mean_pressure_MPa": 2.925789385899074,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.24311206885691047
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 4300.0,
+      "mean_pressure_MPa": 0.3680915184914095,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.030585759528835466
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 3225.0,
+      "mean_pressure_MPa": 0.4907886913218793,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.04078101270511396
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 2150.0,
+      "mean_pressure_MPa": 0.736183036982819,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06117151905767093
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 1075.0,
+      "mean_pressure_MPa": 1.472366073965638,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12234303811534186
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 2150.0,
+      "mean_pressure_MPa": 0.736183036982819,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06117151905767093
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 1612.5,
+      "mean_pressure_MPa": 0.9815773826437586,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.08156202541022792
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 1075.0,
+      "mean_pressure_MPa": 1.472366073965638,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12234303811534186
+    },
+    {
+      "interface": "I2",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 1582.7935295130608,
+      "effective_area_mm2": 537.5,
+      "mean_pressure_MPa": 2.944732147931276,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.24468607623068372
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 3000.0,
+      "mean_pressure_MPa": 0.3740079584723387,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.03107737316683814
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 2250.0,
+      "mean_pressure_MPa": 0.4986772779631183,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.041436497555784185
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 1500.0,
+      "mean_pressure_MPa": 0.7480159169446774,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06215474633367628
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "two_rails_equal",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 750.0,
+      "mean_pressure_MPa": 1.4960318338893548,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12430949266735256
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 1.0,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 1500.0,
+      "mean_pressure_MPa": 0.7480159169446774,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.06215474633367628
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.75,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 1125.0,
+      "mean_pressure_MPa": 0.9973545559262366,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.08287299511156837
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.5,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 750.0,
+      "mean_pressure_MPa": 1.4960318338893548,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.12430949266735256
+    },
+    {
+      "interface": "I3",
+      "rail_load_case": "one_rail_carries_station",
+      "effective_contact_fraction": 0.25,
+      "max_station_resultant_N": 1122.0238754170161,
+      "effective_area_mm2": 375.0,
+      "mean_pressure_MPa": 2.9920636677787096,
+      "peak_slide_speed_m_s": 0.08309281249996875,
+      "pv_MPa_m_s": 0.2486189853347051
+    }
+  ],
+  "material_capacity_comparison": [
+    {
+      "interface": "I1",
+      "material": "iglide_G",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 24.884732317725,
+      "manufacturer_static_pressure_comparator_MPa": 79.9791845988,
+      "internal_factor_2_comparison_pressure_MPa": 39.9895922994,
+      "static_utilization_against_comparison": 0.6222802205987573,
+      "static_screen_result": "passes_comparison_only",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12155603442845524,
+      "manufacturer_pv_comparator_MPa_m_s": 0.42030440458128004,
+      "pv_utilization": 0.28920951839549014,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I1",
+      "material": "iglide_J",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 24.884732317725,
+      "manufacturer_static_pressure_comparator_MPa": 34.997788019268,
+      "internal_factor_2_comparison_pressure_MPa": 17.498894009634,
+      "static_utilization_against_comparison": 1.4220745782004698,
+      "static_screen_result": "exceeds_comparison",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12155603442845524,
+      "manufacturer_pv_comparator_MPa_m_s": 0.339746060369868,
+      "pv_utilization": 0.3577849712109157,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I1",
+      "material": "POM_C_Tecaform_AH",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 24.884732317725,
+      "manufacturer_static_pressure_comparator_MPa": 20.0,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 1.24423661588625,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12155603442845524,
+      "manufacturer_pv_comparator_MPa_m_s": null,
+      "pv_utilization": null,
+      "pv_screen_result": "no_pv_data_found"
+    },
+    {
+      "interface": "I1",
+      "material": "TIVAR_1000_UHMWPE",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 24.884732317725,
+      "manufacturer_static_pressure_comparator_MPa": 6.5,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 3.8284203565730768,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12155603442845524,
+      "manufacturer_pv_comparator_MPa_m_s": 0.08,
+      "pv_utilization": 1.5194504303556904,
+      "pv_screen_result": "exceeds_pv_indicator"
+    },
+    {
+      "interface": "I2",
+      "material": "iglide_G",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.16661067424651,
+      "manufacturer_static_pressure_comparator_MPa": 79.9791845988,
+      "internal_factor_2_comparison_pressure_MPa": 39.9895922994,
+      "static_utilization_against_comparison": 0.6293290135549621,
+      "static_screen_result": "passes_comparison_only",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12234303811534186,
+      "manufacturer_pv_comparator_MPa_m_s": 0.42030440458128004,
+      "pv_utilization": 0.29108197958863574,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I2",
+      "material": "iglide_J",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.16661067424651,
+      "manufacturer_static_pressure_comparator_MPa": 34.997788019268,
+      "internal_factor_2_comparison_pressure_MPa": 17.498894009634,
+      "static_utilization_against_comparison": 1.4381829308978644,
+      "static_screen_result": "exceeds_comparison",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12234303811534186,
+      "manufacturer_pv_comparator_MPa_m_s": 0.339746060369868,
+      "pv_utilization": 0.3601014180477969,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I2",
+      "material": "POM_C_Tecaform_AH",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.16661067424651,
+      "manufacturer_static_pressure_comparator_MPa": 20.0,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 1.2583305337123254,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12234303811534186,
+      "manufacturer_pv_comparator_MPa_m_s": null,
+      "pv_utilization": null,
+      "pv_screen_result": "no_pv_data_found"
+    },
+    {
+      "interface": "I2",
+      "material": "TIVAR_1000_UHMWPE",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.16661067424651,
+      "manufacturer_static_pressure_comparator_MPa": 6.5,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 3.871786257576386,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12234303811534186,
+      "manufacturer_pv_comparator_MPa_m_s": 0.08,
+      "pv_utilization": 1.5292879764417733,
+      "pv_screen_result": "exceeds_pv_indicator"
+    },
+    {
+      "interface": "I3",
+      "material": "iglide_G",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.69278360642,
+      "manufacturer_static_pressure_comparator_MPa": 79.9791845988,
+      "internal_factor_2_comparison_pressure_MPa": 39.9895922994,
+      "static_utilization_against_comparison": 0.6424867604065444,
+      "static_screen_result": "passes_comparison_only",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12430949266735256,
+      "manufacturer_pv_comparator_MPa_m_s": 0.42030440458128004,
+      "pv_utilization": 0.2957606232825312,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I3",
+      "material": "iglide_J",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.69278360642,
+      "manufacturer_static_pressure_comparator_MPa": 34.997788019268,
+      "internal_factor_2_comparison_pressure_MPa": 17.498894009634,
+      "static_utilization_against_comparison": 1.4682518559330013,
+      "static_screen_result": "exceeds_comparison",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12430949266735256,
+      "manufacturer_pv_comparator_MPa_m_s": 0.339746060369868,
+      "pv_utilization": 0.36588943086498715,
+      "pv_screen_result": "passes_pv_comparison_only"
+    },
+    {
+      "interface": "I3",
+      "material": "POM_C_Tecaform_AH",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.69278360642,
+      "manufacturer_static_pressure_comparator_MPa": 20.0,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 1.284639180321,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12430949266735256,
+      "manufacturer_pv_comparator_MPa_m_s": null,
+      "pv_utilization": null,
+      "pv_screen_result": "no_pv_data_found"
+    },
+    {
+      "interface": "I3",
+      "material": "TIVAR_1000_UHMWPE",
+      "capacity_screen_effective_contact_fraction": 0.5,
+      "worst_static_single_rail_pressure_MPa": 25.69278360642,
+      "manufacturer_static_pressure_comparator_MPa": 6.5,
+      "internal_factor_2_comparison_pressure_MPa": null,
+      "static_utilization_against_comparison": 3.952735939449231,
+      "static_screen_result": "above_1pct_strain_reference",
+      "worst_dynamic_single_rail_pv_MPa_m_s": 0.12430949266735256,
+      "manufacturer_pv_comparator_MPa_m_s": 0.08,
+      "pv_utilization": 1.553868658341907,
+      "pv_screen_result": "exceeds_pv_indicator"
+    }
+  ],
+  "iglide_G_contact_area_sensitivity": [
+    {
+      "interface": "I1",
+      "effective_contact_fraction_of_one_rail": 1.0,
+      "reaction_N": 34838.625244815,
+      "effective_area_mm2": 2800.0,
+      "pressure_MPa": 12.4423661588625,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.15557005514968933,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.31114011029937866,
+      "utilization_vs_factor2_screen_at_20C": 0.31114011029937866,
+      "utilization_vs_factor2_screen_at_130C": 0.6222802205987573
+    },
+    {
+      "interface": "I1",
+      "effective_contact_fraction_of_one_rail": 0.75,
+      "reaction_N": 34838.625244815,
+      "effective_area_mm2": 2100.0,
+      "pressure_MPa": 16.58982154515,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.20742674019958576,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.4148534803991715,
+      "utilization_vs_factor2_screen_at_20C": 0.4148534803991715,
+      "utilization_vs_factor2_screen_at_130C": 0.829706960798343
+    },
+    {
+      "interface": "I1",
+      "effective_contact_fraction_of_one_rail": 0.5,
+      "reaction_N": 34838.625244815,
+      "effective_area_mm2": 1400.0,
+      "pressure_MPa": 24.884732317725,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.31114011029937866,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.6222802205987573,
+      "utilization_vs_factor2_screen_at_20C": 0.6222802205987573,
+      "utilization_vs_factor2_screen_at_130C": 1.2445604411975146
+    },
+    {
+      "interface": "I1",
+      "effective_contact_fraction_of_one_rail": 0.25,
+      "reaction_N": 34838.625244815,
+      "effective_area_mm2": 700.0,
+      "pressure_MPa": 49.76946463545,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.6222802205987573,
+      "utilization_vs_iglide_G_40MPa_at_130C": 1.2445604411975146,
+      "utilization_vs_factor2_screen_at_20C": 1.2445604411975146,
+      "utilization_vs_factor2_screen_at_130C": 2.4891208823950293
+    },
+    {
+      "interface": "I2",
+      "effective_contact_fraction_of_one_rail": 1.0,
+      "reaction_N": 27054.106474815,
+      "effective_area_mm2": 2150.0,
+      "pressure_MPa": 12.583305337123255,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.15733225338874052,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.31466450677748103,
+      "utilization_vs_factor2_screen_at_20C": 0.31466450677748103,
+      "utilization_vs_factor2_screen_at_130C": 0.6293290135549621
+    },
+    {
+      "interface": "I2",
+      "effective_contact_fraction_of_one_rail": 0.75,
+      "reaction_N": 27054.106474815,
+      "effective_area_mm2": 1612.5,
+      "pressure_MPa": 16.777740449497674,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.20977633785165403,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.41955267570330806,
+      "utilization_vs_factor2_screen_at_20C": 0.41955267570330806,
+      "utilization_vs_factor2_screen_at_130C": 0.8391053514066161
+    },
+    {
+      "interface": "I2",
+      "effective_contact_fraction_of_one_rail": 0.5,
+      "reaction_N": 27054.106474815,
+      "effective_area_mm2": 1075.0,
+      "pressure_MPa": 25.16661067424651,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.31466450677748103,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.6293290135549621,
+      "utilization_vs_factor2_screen_at_20C": 0.6293290135549621,
+      "utilization_vs_factor2_screen_at_130C": 1.2586580271099241
+    },
+    {
+      "interface": "I2",
+      "effective_contact_fraction_of_one_rail": 0.25,
+      "reaction_N": 27054.106474815,
+      "effective_area_mm2": 537.5,
+      "pressure_MPa": 50.33322134849302,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.6293290135549621,
+      "utilization_vs_iglide_G_40MPa_at_130C": 1.2586580271099241,
+      "utilization_vs_factor2_screen_at_20C": 1.2586580271099241,
+      "utilization_vs_factor2_screen_at_130C": 2.5173160542198483
+    },
+    {
+      "interface": "I3",
+      "effective_contact_fraction_of_one_rail": 1.0,
+      "reaction_N": 19269.587704815,
+      "effective_area_mm2": 1500.0,
+      "pressure_MPa": 12.84639180321,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.1606216901016361,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.3212433802032722,
+      "utilization_vs_factor2_screen_at_20C": 0.3212433802032722,
+      "utilization_vs_factor2_screen_at_130C": 0.6424867604065444
+    },
+    {
+      "interface": "I3",
+      "effective_contact_fraction_of_one_rail": 0.75,
+      "reaction_N": 19269.587704815,
+      "effective_area_mm2": 1125.0,
+      "pressure_MPa": 17.128522404279998,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.2141622534688481,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.4283245069376962,
+      "utilization_vs_factor2_screen_at_20C": 0.4283245069376962,
+      "utilization_vs_factor2_screen_at_130C": 0.8566490138753924
+    },
+    {
+      "interface": "I3",
+      "effective_contact_fraction_of_one_rail": 0.5,
+      "reaction_N": 19269.587704815,
+      "effective_area_mm2": 750.0,
+      "pressure_MPa": 25.69278360642,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.3212433802032722,
+      "utilization_vs_iglide_G_40MPa_at_130C": 0.6424867604065444,
+      "utilization_vs_factor2_screen_at_20C": 0.6424867604065444,
+      "utilization_vs_factor2_screen_at_130C": 1.2849735208130888
+    },
+    {
+      "interface": "I3",
+      "effective_contact_fraction_of_one_rail": 0.25,
+      "reaction_N": 19269.587704815,
+      "effective_area_mm2": 375.0,
+      "pressure_MPa": 51.38556721284,
+      "utilization_vs_iglide_G_80MPa_at_20C": 0.6424867604065444,
+      "utilization_vs_iglide_G_40MPa_at_130C": 1.2849735208130888,
+      "utilization_vs_factor2_screen_at_20C": 1.2849735208130888,
+      "utilization_vs_factor2_screen_at_130C": 2.5699470416261776
+    }
+  ],
+  "thermal_expansion_envelope_sensitivity": [
+    {
+      "material": "iglide_G",
+      "dimension_mm": 30.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 9e-05,
+      "differential_growth_mm": 0.0936,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "iglide_G",
+      "dimension_mm": 50.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 9e-05,
+      "differential_growth_mm": 0.156,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "iglide_G",
+      "dimension_mm": 70.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 9e-05,
+      "differential_growth_mm": 0.21839999999999998,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "iglide_J",
+      "dimension_mm": 30.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0001,
+      "differential_growth_mm": 0.1056,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "iglide_J",
+      "dimension_mm": 50.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0001,
+      "differential_growth_mm": 0.17600000000000002,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "iglide_J",
+      "dimension_mm": 70.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0001,
+      "differential_growth_mm": 0.24639999999999998,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "POM_C_Tecaform_AH",
+      "dimension_mm": 30.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.00013,
+      "differential_growth_mm": 0.1416,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "POM_C_Tecaform_AH",
+      "dimension_mm": 50.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.00013,
+      "differential_growth_mm": 0.236,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "POM_C_Tecaform_AH",
+      "dimension_mm": 70.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.00013,
+      "differential_growth_mm": 0.3304,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "TIVAR_1000_UHMWPE",
+      "dimension_mm": 30.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0002,
+      "differential_growth_mm": 0.22560000000000002,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "TIVAR_1000_UHMWPE",
+      "dimension_mm": 50.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0002,
+      "differential_growth_mm": 0.376,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    },
+    {
+      "material": "TIVAR_1000_UHMWPE",
+      "dimension_mm": 70.0,
+      "temperature_rise_K": 40.0,
+      "steel_cte_assumed_per_K": 1.2e-05,
+      "polymer_cte_per_K": 0.0002,
+      "differential_growth_mm": 0.5264000000000001,
+      "interpretation": "free differential growth of a polymer feature of this span relative to steel; do not subtract directly from one-side guide clearance without detailed mounting geometry"
+    }
+  ],
+  "decision": {
+    "lead_candidate": "iglide G (previously G300), as replaceable captured guide pads, conditional on supplier confirmation for the actual flat-pad geometry and steel counterface",
+    "secondary_candidate": "iglide J, if low stick-slip/moisture stability outweighs its lower static-pressure margin",
+    "not_lead_candidates": [
+      "TECAFORM AH POM-C: stiffness and dimensional stability are attractive, but the 1%-strain compression marker is only 20 MPa versus the 13.4 MPa one-rail full-contact screen; reduced contact area removes the preliminary reserve, and no product-specific PV allowable was identified.",
+      "TIVAR 1000 UHMW-PE: low friction and water absorption are attractive, but 1%-strain compressive stress is only 6.5 MPa and 5%-strain stress is 17 MPa; it is too compliant for the current pad area without redesign and long-duration creep validation."
+    ],
+    "geometry_change": "V4 uses a 1.00 mm cassette backing sheet and retains the 2.0/1.2/0.7 mm candidate inserts with 0.5/0.3/0.3 mm nominal running clearances. Do not change these dimensions until flat-pad validation and the tolerance stack are closed; the iglide G material tag remains an unapproved candidate.",
+    "next_required_checks": [
+      "Obtain an iglide G design approval or flat-slide test result from igus for the actual steel counterface and projected pad area; catalogue bushing pressure/PV data is not a direct flat pad qualification.",
+      "Specify a hardened, wear-resistant and corrosion-protected steel counterface; igus notes that shaft hardness should increase with load and that soft shafts wear more.",
+      "Measure or bound temperature at the guide interface and humidity/moisture exposure; include thermal growth and water uptake in the installed tolerance stack.",
+      "Validate one-rail loading, 50% effective contact area, edge contact, manufacturing flatness and misalignment by a loaded fixture test.",
+      "Measure breakaway and running friction on the finished steel/pad pair in dry, wet, dusty and contaminated conditions.",
+      "Calculate pad retention fasteners, local RHS wall bearing, creep, wear life and inspection interval."
+    ],
+    "caveats": [
+      "Manufacturer bushing pressure and PV values are comparative data from specific bushing geometries and test conditions. They cannot be treated as allowables for the V2 flat slider blocks without manufacturer review or representative testing.",
+      "The static service pressure calculation uses the V4 guide station reaction proxy and ideal nominal projected area; actual contact pressure can be higher due to edge loading, distortion, tolerances and local contact.",
+      "The unloaded sliding pressure/PV calculation is an idealized two-station reaction model and assumes the 500 N side-load sensitivity and 2 s motion case. The actuator motion sensitivity is carried forward from the V2 sizing screen and has not been recalibrated for V4 cassette mass.",
+      "Compression stress at 1/2/5% strain is not a long-term allowable stress or a creep limit.",
+      "Thermal expansion sensitivity treats a free polymer span relative to steel; it is not a direct correction to the current nominal guide clearance."
+    ]
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v7_keeper_strength_screen_v1",
+  "status": "preliminary_screen_only",
+  "overall_result": "V7_CONCEPT_IMPROVES_PRIMARY_BEAM_SCREEN_BUT_REMAINS_UNQUALIFIED",
+  "source_v7_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v7_structural_keeper_concept.json",
+  "source_actuator_force_screen": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/twin_rail_v2_actuator_force_screen_v1.json",
+  "load_scenarios": [
+    {
+      "id": "V6_reported_load_1p229kN",
+      "axial_design_load_N": 1228.831542077611,
+      "basis": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass."
+    },
+    {
+      "id": "prior_actuator_high_sensitivity_2p176kN",
+      "axial_design_load_N": 2175.5319994032784,
+      "basis": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit."
+    }
+  ],
+  "material_comparators": {
+    "keeper_cheek_and_strap_steel_proxy": "S355",
+    "S355_minimum_yield_MPa": 355.0,
+    "normal_allowable_Fy_over_FOS2_MPa": 177.5,
+    "shear_allowable_Fy_over_sqrt3_over_FOS2_MPa": 102.47967278115858,
+    "shoulder_fastener_standard": "ISO 7379 DS6.5 / M5 x 0.8, property class 12.9 proxy",
+    "shoulder_fastener_Rp0p2_min_MPa": 1100.0,
+    "shoulder_fastener_bending_allowable_Rp0p2_over_FOS2_MPa": 550.0,
+    "shoulder_fastener_shear_comparator_0p58Rp0p2_over_FOS2_MPa": 319.0,
+    "M5_stress_area_mm2": 14.2,
+    "M5_class12p9_proof_load_N": 13800.0
+  },
+  "v7_geometry": {
+    "contact_toe_X_length_Z_height_mm": [
+      6.5,
+      1.8
+    ],
+    "contact_toe_contact_area_mm2": 100.8,
+    "deep_web_X_thickness_Z_height_mm": [
+      12.0,
+      16.0
+    ],
+    "deep_web_clear_span_mm": 68.0,
+    "deep_web_I_mm4": 2304.0,
+    "deep_web_W_mm3": 384.0,
+    "shoulder_screw": "ISO7379 DS6.5 / M5x0.8 / 10 mm shoulder / 9.5 mm thread / class 12.9 proxy",
+    "shoulder_diameter_min_mm": 6.451,
+    "shoulder_area_mm2": 32.684659514448335,
+    "shoulder_section_modulus_mm3": 26.35609231596327,
+    "shoulder_shear_plane_is_smooth_shoulder": true,
+    "cap_strap_X_length_Z_height_Y_thickness_mm": [
+      40.0,
+      16.0,
+      9.8
+    ],
+    "slot_L_by_W_mm": [
+      7.2,
+      6.8
+    ],
+    "nominal_radial_clearance_each_side_mm": 0.1745000000000001,
+    "nominal_axial_head_clearance_mm": 0.1999999999999993,
+    "nominal_geometric_travel_each_direction_mm": 0.3745000000000003,
+    "declared_operating_outward_float_mm": 0.25,
+    "minimum_head_overlap_each_side_at_nominal_mm": 1.6,
+    "minimum_head_end_overlap_at_operating_limit_mm": 1.15,
+    "cheek_X_length_Z_height_Y_thickness_mm": [
+      22.0,
+      24.0,
+      12.0
+    ],
+    "cheek_load_eccentricity_to_RHS_weld_plane_mm": 16.75,
+    "assumed_weld_throat_sensitivity_mm_not_selected": 2.0
+  },
+  "thread_screen": {
+    "thread": "M5x0.8 internal ISO metric basic profile approximation",
+    "nominal_engagement_mm": 9.5,
+    "internal_thread_shear_area_mm2": 130.5724140213383,
+    "internal_thread_shear_capacity_at_S355_comparator_N": 13381.018263152711,
+    "preload_fraction_of_M5_12p9_proof": 0.5,
+    "preload_sensitivity_N": 6900.0
+  },
+  "head_retention_geometry": {
+    "ISO7379_head_diameter_nominal_mm": 10.0,
+    "slot_width_nominal_mm": 6.8,
+    "slot_length_nominal_mm": 7.2,
+    "operating_outward_float_mm": 0.25,
+    "head_overlap_each_side_mm": 1.6,
+    "head_overlap_at_slot_end_each_mm": 1.15
+  },
+  "row_summary": {
+    "total_checks": 37,
+    "passed_checks": 35,
+    "failed_checks": 0,
+    "checks_without_allowable": 2,
+    "overall_pass": true
+  },
+  "rows": [
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_deep_web_12x16",
+      "check": "midspan_point_load_bending",
+      "load_N": 1228.831542,
+      "stress_MPa": 54.401396,
+      "allowable_MPa": 177.5,
+      "utilization": 0.306487,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Simply supported over 68 mm between gusset support regions; elastic deflection=0.0166 mm. Local buckling, welds and load distribution are not modelled."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_contact_toe_6p5x1p8",
+      "check": "liner_face_contact_pressure",
+      "load_N": 1228.831542,
+      "stress_MPa": 12.190789,
+      "allowable_MPa": null,
+      "utilization": null,
+      "screen_pass": null,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Assumes the entire 56 x 1.8 mm liner end face is in contact. No allowable is assigned: the flat-pad polymer contact is not qualified."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_contact_toe_6p5x1p8",
+      "check": "steel_toe_axial_compression",
+      "load_N": 1228.831542,
+      "stress_MPa": 12.190789,
+      "allowable_MPa": 177.5,
+      "utilization": 0.068681,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Same gross contact area used as a simple steel-toe compression proxy; toe root/transition stress and local buckling excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 18.798292,
+      "allowable_MPa": 319.0,
+      "utilization": 0.058929,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Smooth 6.451 mm shoulder section assumed at shear plane; 12.9 Rp0.2 comparator, FOS2."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_cantilever_bending_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 114.229274,
+      "allowable_MPa": 550.0,
+      "utilization": 0.20769,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Shoulder overhang idealized as cantilever with 4.90 mm lever to centre of 9.8 mm cap strap; root support by tapped thread not resolved."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_bending_von_mises_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 118.779014,
+      "allowable_MPa": 550.0,
+      "utilization": 0.215962,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Simplified von Mises interaction of shoulder bending and transverse shear; actual fillet/root geometry and fatigue excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_shoulder_bearing_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 9.718724,
+      "allowable_MPa": 177.5,
+      "utilization": 0.054753,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Projected bearing area=strap thickness x minimum shoulder diameter; material S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_end_two_plane_tearout_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 1.911448,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.018652,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Two-plane shear-out using end distance (40-7.2)/2 mm; radius stress concentration and edge finish excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 37.596584,
+      "allowable_MPa": 319.0,
+      "utilization": 0.117858,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Smooth 6.451 mm shoulder section assumed at shear plane; 12.9 Rp0.2 comparator, FOS2."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_cantilever_bending_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 228.458547,
+      "allowable_MPa": 550.0,
+      "utilization": 0.415379,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Shoulder overhang idealized as cantilever with 4.90 mm lever to centre of 9.8 mm cap strap; root support by tapped thread not resolved."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_bending_von_mises_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 237.558029,
+      "allowable_MPa": 550.0,
+      "utilization": 0.431924,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Simplified von Mises interaction of shoulder bending and transverse shear; actual fillet/root geometry and fatigue excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_shoulder_bearing_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 19.437447,
+      "allowable_MPa": 177.5,
+      "utilization": 0.109507,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Projected bearing area=strap thickness x minimum shoulder diameter; material S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_end_two_plane_tearout_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 3.822896,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.037304,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Two-plane shear-out using end distance (40-7.2)/2 mm; radius stress concentration and edge finish excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_external_cheek_22x24x12",
+      "check": "direct_plus_eccentric_bending_one_cheek",
+      "load_N": 1228.831542,
+      "stress_MPa": 40.001027,
+      "allowable_MPa": 177.5,
+      "utilization": 0.225358,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. One cheek takes all force; 16.75 mm line-of-action eccentricity to RHS wall weld plane. Local wall plate bending, bolt hole stress concentration and cheek prying excluded."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cheek_to_RHS_weld_group",
+      "check": "perimeter_weld_group_elastic_line_stress",
+      "load_N": 1228.831542,
+      "stress_MPa": 16.355248,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.159595,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. 22 x 24 mm perimeter and assumed 2.0 mm effective throat used only for sensitivity. Not a selected weld detail; local 4.5 mm RHS wall, distortion, code, WPS/PQR and fatigue not qualified."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_side_gusset_interfaces",
+      "check": "deep_web_to_gusset_average_shear_one_side",
+      "load_N": 1228.831542,
+      "stress_MPa": 6.400164,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.062453,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. 12 x 16 mm nominal web-to-gusset transfer area; this is a bonded-section proxy, not a weld assessment."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_side_gusset_interfaces",
+      "check": "gusset_to_strap_average_shear_one_side",
+      "load_N": 1228.831542,
+      "stress_MPa": 6.144158,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.059955,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. 12.5 x 16 mm nominal overlap area; local weld/one-piece detail and fatigue not modelled."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_external_cheek_22x24x12",
+      "check": "net_section_around_M5_tap_one_cheek",
+      "load_N": 1228.831542,
+      "stress_MPa": 6.023684,
+      "allowable_MPa": 177.5,
+      "utilization": 0.033936,
+      "screen_pass": true,
+      "notes": "V6 V2 drag-screen basis: mu=0.30 with factor 2; old actuator sensitivity not recalibrated for final V4/V7 mass. Simplified net section=(12 mm cheek thickness)*(22-5 mm width); no local thread stress concentration or prying."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_deep_web_12x16",
+      "check": "midspan_point_load_bending",
+      "load_N": 2175.531999,
+      "stress_MPa": 96.312615,
+      "allowable_MPa": 177.5,
+      "utilization": 0.542606,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Simply supported over 68 mm between gusset support regions; elastic deflection=0.0295 mm. Local buckling, welds and load distribution are not modelled."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_contact_toe_6p5x1p8",
+      "check": "liner_face_contact_pressure",
+      "load_N": 2175.531999,
+      "stress_MPa": 21.582659,
+      "allowable_MPa": null,
+      "utilization": null,
+      "screen_pass": null,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Assumes the entire 56 x 1.8 mm liner end face is in contact. No allowable is assigned: the flat-pad polymer contact is not qualified."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_contact_toe_6p5x1p8",
+      "check": "steel_toe_axial_compression",
+      "load_N": 2175.531999,
+      "stress_MPa": 21.582659,
+      "allowable_MPa": 177.5,
+      "utilization": 0.121592,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Same gross contact area used as a simple steel-toe compression proxy; toe root/transition stress and local buckling excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 33.280628,
+      "allowable_MPa": 319.0,
+      "utilization": 0.104328,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Smooth 6.451 mm shoulder section assumed at shear plane; 12.9 Rp0.2 comparator, FOS2."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_cantilever_bending_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 202.232309,
+      "allowable_MPa": 550.0,
+      "utilization": 0.367695,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Shoulder overhang idealized as cantilever with 4.90 mm lever to centre of 9.8 mm cap strap; root support by tapped thread not resolved."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_bending_von_mises_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 210.287202,
+      "allowable_MPa": 550.0,
+      "utilization": 0.38234,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Simplified von Mises interaction of shoulder bending and transverse shear; actual fillet/root geometry and fatigue excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_shoulder_bearing_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 17.206097,
+      "allowable_MPa": 177.5,
+      "utilization": 0.096936,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Projected bearing area=strap thickness x minimum shoulder diameter; material S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_end_two_plane_tearout_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 3.384041,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.033022,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Two-plane shear-out using end distance (40-7.2)/2 mm; radius stress concentration and edge finish excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 66.561256,
+      "allowable_MPa": 319.0,
+      "utilization": 0.208656,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Smooth 6.451 mm shoulder section assumed at shear plane; 12.9 Rp0.2 comparator, FOS2."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_cantilever_bending_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 404.464617,
+      "allowable_MPa": 550.0,
+      "utilization": 0.73539,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Shoulder overhang idealized as cantilever with 4.90 mm lever to centre of 9.8 mm cap strap; root support by tapped thread not resolved."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "ISO7379_M5_DS6p5_class12p9",
+      "check": "shoulder_shear_bending_von_mises_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 420.574404,
+      "allowable_MPa": 550.0,
+      "utilization": 0.764681,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Simplified von Mises interaction of shoulder bending and transverse shear; actual fillet/root geometry and fatigue excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_shoulder_bearing_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 34.412194,
+      "allowable_MPa": 177.5,
+      "utilization": 0.193872,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Projected bearing area=strap thickness x minimum shoulder diameter; material S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cap_side_strap_40x16x9p8",
+      "check": "slot_end_two_plane_tearout_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 6.768081,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.066043,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Two-plane shear-out using end distance (40-7.2)/2 mm; radius stress concentration and edge finish excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_external_cheek_22x24x12",
+      "check": "direct_plus_eccentric_bending_one_cheek",
+      "load_N": 2175.531999,
+      "stress_MPa": 70.818099,
+      "allowable_MPa": 177.5,
+      "utilization": 0.398975,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. One cheek takes all force; 16.75 mm line-of-action eccentricity to RHS wall weld plane. Local wall plate bending, bolt hole stress concentration and cheek prying excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cheek_to_RHS_weld_group",
+      "check": "perimeter_weld_group_elastic_line_stress",
+      "load_N": 2175.531999,
+      "stress_MPa": 28.955445,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.282548,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. 22 x 24 mm perimeter and assumed 2.0 mm effective throat used only for sensitivity. Not a selected weld detail; local 4.5 mm RHS wall, distortion, code, WPS/PQR and fatigue not qualified."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_side_gusset_interfaces",
+      "check": "deep_web_to_gusset_average_shear_one_side",
+      "load_N": 2175.531999,
+      "stress_MPa": 11.330896,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.110567,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. 12 x 16 mm nominal web-to-gusset transfer area; this is a bonded-section proxy, not a weld assessment."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_side_gusset_interfaces",
+      "check": "gusset_to_strap_average_shear_one_side",
+      "load_N": 2175.531999,
+      "stress_MPa": 10.87766,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.106145,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. 12.5 x 16 mm nominal overlap area; local weld/one-piece detail and fatigue not modelled."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_external_cheek_22x24x12",
+      "check": "net_section_around_M5_tap_one_cheek",
+      "load_N": 2175.531999,
+      "stress_MPa": 10.664373,
+      "allowable_MPa": 177.5,
+      "utilization": 0.060081,
+      "screen_pass": true,
+      "notes": "Prior I1 actuator sensitivity: mu=0.30, 5 deg tilt, 500 N tip lateral-load sensitivity, 2 s movement and factor 2; not a selected rating or stall limit. Simplified net section=(12 mm cheek thickness)*(22-5 mm width); no local thread stress concentration or prying."
+    },
+    {
+      "scenario": "preload_sensitivity_50pct_M5_proof",
+      "component": "M5x0p8_internal_thread_in_S355_cheek",
+      "check": "basic_profile_internal_thread_stripping",
+      "load_N": 6900.0,
+      "stress_MPa": 52.84424,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.515656,
+      "screen_pass": true,
+      "notes": "ISO 898-1:2013 M5 class12.9 proof load=13800 N; assumed preload=50% only for sensitivity, not a torque recommendation. Internal thread shear area=130.57 mm2; capacity comparator=13381 N. Tap runout, tolerance and bolt preload method excluded."
+    }
+  ],
+  "decision": [
+    "V7 replaces the extremely thin 1.5 x 1.8 mm V6 stop bar with a short 6.5 x 1.8 mm contact toe and a 12 x 16 mm deep transverse web. The central point-load beam screen is materially improved.",
+    "V7 uses two ISO 7379 DS6.5/M5 shoulder-screw proxies; the smooth shoulder carries the slot bearing/shear, while the M5 thread is confined to a 12 mm external cheek. The shoulder length exceeds strap thickness, preserving nominal axial float.",
+    "The 2.176 kN case is still an old actuator sensitivity, not a measured or verified stall force. Actual maximum actuator thrust and stop impact must be determined before final design.",
+    "The polymer liner contact pressure has no qualified allowable because the iglide G flat-pad application remains unapproved; pressure is reported without a pass/fail.",
+    "The cheek perimeter weld is only a 2 mm throat sensitivity; it is not a weld design and no WPS/PQR or local RHS wall check is included.",
+    "All V7 analytical rows are simplified first-order checks. Passing rows do not qualify the assembly, its fatigue life, head retention, thread engagement or the vehicle-lifting function."
+  ],
+  "references": {
+    "ISO_898_1_2013_current_status": "https://www.iso.org/standard/60610.html",
+    "ISO_898_1_2013_M5_proof_loads": "https://www.iteh.fr/catalog/standards/iso/3f0eaf9a-816b-4af7-8947-0bf298edf1ec/iso-898-1-2013",
+    "ISO_898_1_2013_class12p9_strength_table": "https://www.iteh.us/catalog/standards/cen/24cb4085-b59b-4927-877a-23b00bd73724/en-iso-898-1-2013",
+    "ISO_7379_DS6p5_M5_supplier_dimensions": "https://www.jiangxinfastener.com/product/shoulder-bolts/m5-hex-socket-shoulder-screws-iso-7379-high-tensile-steel-12-9.html",
+    "ISO_7379_manufacturer_tightening_torque_note": "https://www.elesa-ganter.com/siteassets/PDF/EN/ISO%207379.pdf#page=1",
+    "ISO_898_1_M5_class12p9_proof_load": "https://www.iteh.us/catalog/standards/cen/24cb4085-b59b-4927-877a-23b00bd73724/en-iso-898-1-2013",
+    "ISO_7379_M5_head_and_shoulder_dimensions": "https://taurusfix.com/standards/iso-7379"
+  },
+  "limitations": [
+    "S355 and ISO7379 class 12.9 are proxy grades until actual material/fastener certificates and supplier dimensional tolerances are confirmed.",
+    "The ISO7379 10 mm shoulder and 9.5 mm thread lengths shown are catalogue series dimensions; exact part availability, shoulder tolerance, length tolerance and finish must be checked with the selected supplier.",
+    "The 2.176 kN actuator scenario is not a verified actuator stall force or approved service envelope.",
+    "The web beam assumes simply supported conditions and one central point load; local buckling, web-to-gusset welds, contact nonuniformity and residual stress are excluded.",
+    "The shoulder screw bending model assumes a 4.75 mm lever to the strap load resultant and does not solve thread support, shoulder-root fillet stress concentration or fatigue.",
+    "Weld throat 2.0 mm is a sensitivity assumption only; weld code, joint preparation, RHS wall local capacity, distortion and fatigue remain open.",
+    "No FEA, fatigue, vibration, impact, proof load, physical prototype or vehicle test has been performed."
+  ]
+}

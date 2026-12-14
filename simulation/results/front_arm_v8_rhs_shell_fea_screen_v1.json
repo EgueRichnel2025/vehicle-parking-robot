@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_rhs_shell_fea_screen_v1",
+  "status": "linear_elastic_solution_converged_mesh_convergence_pending",
+  "method": "3D structured 8-node hexahedral continuum FEM; SciPy sparse conjugate gradient; 2x2x2 Gauss integration",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "displacement": "mm"
+  },
+  "geometry": {
+    "RHS_outer_W_H_wall_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "saddle_profile": "12 mm U-profile; 22 mm X length; side legs from Z=18 to44; crown Z=44 to56",
+    "saddle_X_range_mm": [
+      3.0,
+      25.0
+    ],
+    "interface": "Perfect bonded/tied continuity with shared nodes along both side-wall contacts and the top roof contact. No weld beads or contact slip are modeled."
+  },
+  "mesh": {
+    "max_element_edge_mm": 2.25,
+    "minimum_RHS_wall_through_thickness_elements": 2,
+    "element_type": "8-node trilinear hexahedron (fully integrated 2x2x2)",
+    "grid_cells_xyz": [
+      47,
+      46,
+      48
+    ],
+    "active_elements": 20016,
+    "nodes": 27804,
+    "degrees_of_freedom": 83412,
+    "host_elements": 14758,
+    "saddle_elements": 5258,
+    "stiffness_matrix_nnz": 5486076,
+    "side_wall_thickness_element_count": 2,
+    "roof_wall_thickness_element_count": 2
+  },
+  "material": {
+    "host_and_saddle": "same homogeneous isotropic steel proxy (grade not certified)",
+    "E_MPa": 210000.0,
+    "poisson_ratio": 0.3,
+    "density_kg_m3_assumed_for_mass_elsewhere": 7850,
+    "yield_strength_proxy_MPa": 355.0,
+    "comparison_allowable_Fy_over_FOS": 177.5,
+    "factor_of_safety_comparator": 2.0,
+    "weld_metal": "not modeled; perfect bond is an intentionally optimistic stiffness idealization"
+  },
+  "boundary_conditions": {
+    "proximal_end_X_mm": -40.0,
+    "condition": "all translations fixed at the complete X=-40 mm RHS end section",
+    "distal_end_X_mm": 60.0,
+    "condition_distal": "free",
+    "physical_basis": "Idealized local cantilever; actual chassis attachment stiffness and restraint are unknown."
+  },
+  "loads": {
+    "base_N": 1228.831542077611,
+    "high_sensitivity_N": 2175.5319994032784,
+    "high_basis": "Legacy I1 sensitivity: mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s movement and factor 2; not measured actuator stall/limit thrust.",
+    "application": "Distributed X-direction traction on 4 x4 mm patches centered X=18 mm, Z=44.5 mm on external U-saddle leg faces; no explicit M5 threads/fastener/contact are modeled.",
+    "distributions": [
+      "one_side_full",
+      "symmetric_half_each"
+    ],
+    "base_results": "Scaled from the same converged high-load linear elastic solutions."
+  },
+  "load_case_results": [
+    {
+      "distribution": "one_side_full",
+      "load_N": 2175.5319994032784,
+      "patches": [
+        {
+          "side": "positive",
+          "cell_count": 6,
+          "area_mm2": 16.0,
+          "force_N": 2175.5319994032784
+        }
+      ],
+      "root_fixed_nodes": 455,
+      "cg_iterations": 2532,
+      "relative_residual": 9.890969601604756e-09,
+      "applied_force_sum_N": 2175.5319994032784,
+      "root_reaction_X_N": -2175.532012225237,
+      "force_balance_error_percent": 5.893711762654471e-07,
+      "maximum_displacement_mm": 0.011250009477876037,
+      "maximum_displacement_node_xyz_mm": [
+        18.0,
+        50.0,
+        45.25
+      ],
+      "solve_seconds": 15.470272302627563,
+      "stress_summary": [
+        {
+          "part": "RHS_host",
+          "region": "all",
+          "element_count": 14758,
+          "von_mises_p95_MPa": 10.525873080229815,
+          "von_mises_p99_MPa": 15.7793147630919,
+          "von_mises_max_gauss_MPa": 66.89877073820291,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.059300693409745434,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.08889754796108112,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.3768944830321291
+        },
+        {
+          "part": "RHS_host",
+          "region": "joint_region_X3_to25",
+          "element_count": 3454,
+          "von_mises_p95_MPa": 8.708214630549266,
+          "von_mises_p99_MPa": 11.577529739809238,
+          "von_mises_max_gauss_MPa": 23.907921865984026,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.04906036411577051,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.06522551966089711,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.13469251755483957
+        },
+        {
+          "part": "V8_saddle",
+          "region": "all",
+          "element_count": 5258,
+          "von_mises_p95_MPa": 14.228916945066059,
+          "von_mises_p99_MPa": 30.367330177787554,
+          "von_mises_max_gauss_MPa": 136.0498786808522,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.08016291236656935,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.17108355029739467,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.76647818975128
+        },
+        {
+          "part": "V8_saddle",
+          "region": "joint_region_X3_to25",
+          "element_count": 5258,
+          "von_mises_p95_MPa": 14.228916945066059,
+          "von_mises_p99_MPa": 30.367330177787554,
+          "von_mises_max_gauss_MPa": 136.0498786808522,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.08016291236656935,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.17108355029739467,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.76647818975128
+        }
+      ]
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "load_N": 2175.5319994032784,
+      "patches": [
+        {
+          "side": "positive",
+          "cell_count": 6,
+          "area_mm2": 16.0,
+          "force_N": 1087.7659997016392
+        },
+        {
+          "side": "negative",
+          "cell_count": 6,
+          "area_mm2": 16.0,
+          "force_N": 1087.7659997016392
+        }
+      ],
+      "root_fixed_nodes": 455,
+      "cg_iterations": 1841,
+      "relative_residual": 9.720409928125713e-09,
+      "applied_force_sum_N": 2175.5319994032784,
+      "root_reaction_X_N": -2175.5319981862644,
+      "force_balance_error_percent": 5.594098179961979e-08,
+      "maximum_displacement_mm": 0.004347798347368029,
+      "maximum_displacement_node_xyz_mm": [
+        18.0,
+        -50.0,
+        45.25
+      ],
+      "solve_seconds": 11.143933773040771,
+      "stress_summary": [
+        {
+          "part": "RHS_host",
+          "region": "all",
+          "element_count": 14758,
+          "von_mises_p95_MPa": 5.487059369260124,
+          "von_mises_p99_MPa": 8.456128485455046,
+          "von_mises_max_gauss_MPa": 30.528493019720806,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.030913010531042954,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.047640160481436884,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.17199150997025806
+        },
+        {
+          "part": "RHS_host",
+          "region": "joint_region_X3_to25",
+          "element_count": 3454,
+          "von_mises_p95_MPa": 4.8334070614530145,
+          "von_mises_p99_MPa": 6.57318376669531,
+          "von_mises_max_gauss_MPa": 10.964077001175523,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.027230462318045153,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.037032021220818646,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.06176944789394661
+        },
+        {
+          "part": "V8_saddle",
+          "region": "all",
+          "element_count": 5258,
+          "von_mises_p95_MPa": 9.604430350217125,
+          "von_mises_p99_MPa": 19.554114515303446,
+          "von_mises_max_gauss_MPa": 68.06712928378242,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.05410946676178662,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.11016402543832927,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.38347678469736574
+        },
+        {
+          "part": "V8_saddle",
+          "region": "joint_region_X3_to25",
+          "element_count": 5258,
+          "von_mises_p95_MPa": 9.604430350217125,
+          "von_mises_p99_MPa": 19.554114515303446,
+          "von_mises_max_gauss_MPa": 68.06712928378242,
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.05410946676178662,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.11016402543832927,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.38347678469736574
+        }
+      ]
+    }
+  ],
+  "stress_results": [
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 14758,
+      "von_mises_p95_MPa": 5.945453733817658,
+      "von_mises_p99_MPa": 8.912817507890807,
+      "von_mises_max_gauss_MPa": 37.78722612761885,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.033495513993338916,
+      "utilization_p99": 0.05021305638248342,
+      "utilization_max": 0.2128857810006696,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 3454,
+      "von_mises_p95_MPa": 4.9187641533821616,
+      "von_mises_p99_MPa": 6.539473438001111,
+      "von_mises_max_gauss_MPa": 13.50419506700266,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.027711347342998096,
+      "utilization_p99": 0.0368421038760626,
+      "utilization_max": 0.07607997220846568,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 8.037087919872326,
+      "von_mises_p99_MPa": 17.15273927544438,
+      "von_mises_max_gauss_MPa": 76.84666659222644,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.04527936856266099,
+      "utilization_p99": 0.09663515084757397,
+      "utilization_max": 0.4329389667167687,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 8.037087919872326,
+      "von_mises_p99_MPa": 17.15273927544438,
+      "von_mises_max_gauss_MPa": 76.84666659222644,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.04527936856266099,
+      "utilization_p99": 0.09663515084757397,
+      "utilization_max": 0.4329389667167687,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 14758,
+      "von_mises_p95_MPa": 10.525873080229815,
+      "von_mises_p99_MPa": 15.7793147630919,
+      "von_mises_max_gauss_MPa": 66.89877073820291,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.059300693409745434,
+      "utilization_p99": 0.08889754796108112,
+      "utilization_max": 0.3768944830321291,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 3454,
+      "von_mises_p95_MPa": 8.708214630549266,
+      "von_mises_p99_MPa": 11.577529739809238,
+      "von_mises_max_gauss_MPa": 23.907921865984026,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.04906036411577051,
+      "utilization_p99": 0.06522551966089711,
+      "utilization_max": 0.13469251755483957,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 14.228916945066059,
+      "von_mises_p99_MPa": 30.367330177787554,
+      "von_mises_max_gauss_MPa": 136.0498786808522,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.08016291236656935,
+      "utilization_p99": 0.17108355029739467,
+      "utilization_max": 0.76647818975128,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 14.228916945066059,
+      "von_mises_p99_MPa": 30.367330177787554,
+      "von_mises_max_gauss_MPa": 136.0498786808522,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.08016291236656935,
+      "utilization_p99": 0.17108355029739467,
+      "utilization_max": 0.76647818975128,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 14758,
+      "von_mises_p95_MPa": 3.099320822699346,
+      "von_mises_p99_MPa": 4.776375346185809,
+      "von_mises_max_gauss_MPa": 17.243770794922266,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.017460962381404765,
+      "utilization_p99": 0.02690915687992005,
+      "utilization_max": 0.09714800447843532,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 3454,
+      "von_mises_p95_MPa": 2.7301106370502652,
+      "von_mises_p99_MPa": 3.7128093480597992,
+      "von_mises_max_gauss_MPa": 6.192969651794442,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.015380904997466286,
+      "utilization_p99": 0.02091723576371718,
+      "utilization_max": 0.03488996986926446,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 5.424984307871144,
+      "von_mises_p99_MPa": 11.044982422870962,
+      "von_mises_max_gauss_MPa": 38.447163942212164,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.030563291875330387,
+      "utilization_p99": 0.062225253086596974,
+      "utilization_max": 0.21660374051950515,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 5.424984307871144,
+      "von_mises_p99_MPa": 11.044982422870962,
+      "von_mises_max_gauss_MPa": 38.447163942212164,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.030563291875330387,
+      "utilization_p99": 0.062225253086596974,
+      "utilization_max": 0.21660374051950515,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 14758,
+      "von_mises_p95_MPa": 5.487059369260124,
+      "von_mises_p99_MPa": 8.456128485455046,
+      "von_mises_max_gauss_MPa": 30.528493019720806,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.030913010531042954,
+      "utilization_p99": 0.047640160481436884,
+      "utilization_max": 0.17199150997025806,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 3454,
+      "von_mises_p95_MPa": 4.8334070614530145,
+      "von_mises_p99_MPa": 6.57318376669531,
+      "von_mises_max_gauss_MPa": 10.964077001175523,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.027230462318045153,
+      "utilization_p99": 0.037032021220818646,
+      "utilization_max": 0.06176944789394661,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 9.604430350217125,
+      "von_mises_p99_MPa": 19.554114515303446,
+      "von_mises_max_gauss_MPa": 68.06712928378242,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.05410946676178662,
+      "utilization_p99": 0.11016402543832927,
+      "utilization_max": 0.38347678469736574,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 5258,
+      "von_mises_p95_MPa": 9.604430350217125,
+      "von_mises_p99_MPa": 19.554114515303446,
+      "von_mises_max_gauss_MPa": 68.06712928378242,
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.05410946676178662,
+      "utilization_p99": 0.11016402543832927,
+      "utilization_max": 0.38347678469736574,
+      "interpretation": "Elastic S355 proxy utilization only; perfect bond and idealized support/load patch."
+    }
+  ],
+  "limitations": [
+    "Perfect shared-node bonding of the saddle to the RHS is stiffer than a real perimeter/fillet weld or a partial weld; weld metal, throat, root, toe and HAZ are absent.",
+    "The load patch is a traction surrogate for the M5 tapped region; bolt preload, thread contact, local bearing, screw bending, hole stress concentration and prying are not modeled.",
+    "The mesh has only two elements through the 4.5 mm RHS wall. Local peaks are mesh-sensitive; a refinement/convergence study and second-order shell/solid comparison are still needed.",
+    "Fully fixed proximal section and free distal end are idealized; actual RHS support and chassis stiffness are unknown.",
+    "Linear elasticity excludes plasticity, local buckling, crippling, contact separation, residual stress, weld distortion, fatigue, vibration and impact.",
+    "S355 is only a comparator proxy; no material certificate or actual profile dimensions/corner radii/seam position were available.",
+    "The 2.176 kN action force is a historical sensitivity, not verified actuator rated, stall or stop-impact force.",
+    "This is a numerical screening implementation, not a validated commercial solver or independent code-qualified FEA. No vehicle lifting or loaded telescope operation is authorized."
+  ],
+  "decision": "Use the result to identify load-path hot spots only. Do not release the saddle/RHS joint for fabrication or vehicle lifting."
+}

@@ -1,0 +1,1743 @@
+{
+  "schema_version": "1.0",
+  "study": "twin_rail_v2_actuator_force_screen_v1",
+  "source_v2_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_twin_rail_captured_guide_study_v2.json",
+  "operating_principle": {
+    "telescope_deploys_and_retracts_unloaded": true,
+    "vehicle_service_load_allowed_during_motion": false,
+    "positive_mechanical_locks_carry_service_load": true,
+    "actuator_is_not_a_vehicle_support_or_holding_lock": true,
+    "three_independent_linear_actuator_channels_screened": true,
+    "stage_motion_is_assumed_sequential_not_simultaneous": true
+  },
+  "geometry": {
+    "stroke_per_interface_mm": 88.6323333333,
+    "nominal_tip_reach_mm": 563.897,
+    "full_extension_overlap_mm": 172.3676666667
+  },
+  "model": {
+    "mass_basis": "recomputed steel-proxy components from V2 geometry; liners/actuators/fasteners/cables/weld metal omitted",
+    "friction_coefficients_screened": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "tilt_angles_deg": [
+      0.0,
+      5.0
+    ],
+    "external_tip_side_load_sensitivity_N": [
+      0.0,
+      100.0,
+      250.0,
+      500.0
+    ],
+    "travel_times_s": [
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0
+    ],
+    "drive_efficiencies_for_input_power": [
+      0.7,
+      0.8,
+      0.85
+    ],
+    "service_factor_for_rated_output_thrust": 2.0,
+    "quintic_profile_peak_speed_factor": 1.875,
+    "quintic_profile_peak_acceleration_factor": 5.7735026919,
+    "support_station_spacing_mm": 100.0,
+    "support_station_host_local_X_mm": [
+      -231.3161666667,
+      -131.3161666667
+    ],
+    "limitations": [
+      "Self-weight is represented by point masses at estimated component centroids in a two-support static beam model.",
+      "The support reactions are used only to estimate sliding friction; guide contact compliance and actual pad load distribution are unknown.",
+      "Friction coefficients are unverified sensitivity inputs, not material-pair specifications.",
+      "The 0-500 N side load is an arbitrary sensitivity sweep, not a measured or approved operational side load.",
+      "Tilting the extension axis by 5 degrees is a sensitivity assumption, not confirmed installed geometry.",
+      "Force demand excludes seals, cable drag, screw/chain drag, misalignment preload, dirt, corrosion and breakaway friction.",
+      "Rated thrust is a first-pass output-force target with a factor of 2; actuator stall force must be limited below the end-stop/lock structural limit.",
+      "Power upper bound multiplies peak force by peak speed; these maxima may not occur simultaneously in the actual quintic time history.",
+      "No actuator, transmission, mounting, buckling, pin or end-stop structural design is qualified."
+    ]
+  },
+  "moving_mass_model": {
+    "steel_proxy_mass_kg_by_stage_local": {
+      "Stage_1": 4.320446164598395,
+      "Stage_2": 3.943269364598395,
+      "Stage_3": 3.0711159013984077
+    },
+    "subtree_summary": {
+      "I1": {
+        "moving_stages": [
+          "Stage_1",
+          "Stage_2",
+          "Stage_3"
+        ],
+        "moving_mass_kg": 11.334831430595198,
+        "nominal_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            204.40970823932247,
+            -93.2529835904761
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            204.40970823932247,
+            93.2529835904761
+          ],
+          "maximum_station_resultant_N": 204.40970823932247,
+          "normal_reaction_sum_N": 297.6626918297986,
+          "guide_friction_N": 44.64940377446978,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.16111802155183666,
+          "working_thrust_estimate_N": 44.81052179602162,
+          "candidate_rated_thrust_with_service_factor_2_N": 89.62104359204324,
+          "mechanical_power_upper_bound_W": 1.241144095207529,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 1.773062993153613,
+            "0.8": 1.551430119009411,
+            "0.85": 1.4601695237735635
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 3.546125986307226,
+            "0.8": 3.102860238018822,
+            "0.85": 2.920339047547127
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.004347799205353444,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            203.63186758649368,
+            -92.89812783406886
+          ],
+          "support_reactions_side_N": [
+            407.5808333332999,
+            -307.5808333332999
+          ],
+          "resultant_reaction_per_station_N": [
+            455.6183415946185,
+            321.3036432863502
+          ],
+          "maximum_station_resultant_N": 455.6183415946185,
+          "normal_reaction_sum_N": 776.9219848809687,
+          "guide_friction_N": 116.5382977321453,
+          "gravity_axial_N": 9.68794689816713,
+          "inertial_force_N": 0.16111802155183666,
+          "working_thrust_estimate_N": 126.38736265186427,
+          "candidate_rated_thrust_with_service_factor_2_N": 252.77472530372853,
+          "mechanical_power_upper_bound_W": 3.50062714239897,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 5.000895917712815,
+            "0.8": 4.375783927998713,
+            "0.85": 4.1183848734105535
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 10.00179183542563,
+            "0.8": 8.751567855997425,
+            "0.85": 8.236769746821107
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.004347799205353444,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            203.63186758649368,
+            -92.89812783406886
+          ],
+          "support_reactions_side_N": [
+            2037.9041666664996,
+            -1537.9041666664996
+          ],
+          "resultant_reaction_per_station_N": [
+            2048.052570129352,
+            1540.7073985690001
+          ],
+          "maximum_station_resultant_N": 2048.052570129352,
+          "normal_reaction_sum_N": 3588.759968698352,
+          "guide_friction_N": 1076.6279906095056,
+          "gravity_axial_N": 9.68794689816713,
+          "inertial_force_N": 1.45006219396653,
+          "working_thrust_estimate_N": 1087.7659997016392,
+          "candidate_rated_thrust_with_service_factor_2_N": 2175.5319994032784,
+          "mechanical_power_upper_bound_W": 90.38553625704937,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 129.12219465292767,
+            "0.8": 112.9819203213117,
+            "0.85": 106.33592500829337
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 258.24438930585535,
+            "0.8": 225.9638406426234,
+            "0.85": 212.67185001658675
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.039130192848181,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            204.40970823932247,
+            -93.2529835904761
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            204.40970823932247,
+            93.2529835904761
+          ],
+          "maximum_station_resultant_N": 204.40970823932247,
+          "normal_reaction_sum_N": 297.6626918297986,
+          "guide_friction_N": 14.88313459148993,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.058002487758661195,
+          "working_thrust_estimate_N": 14.941137079248591,
+          "candidate_rated_thrust_with_service_factor_2_N": 29.882274158497182,
+          "mechanical_power_upper_bound_W": 0.2483002203724668,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.35471460053209547,
+            "0.8": 0.31037527546558347,
+            "0.85": 0.2921179063205492
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.7094292010641909,
+            "0.8": 0.6207505509311669,
+            "0.85": 0.5842358126410984
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0015652077139272401,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      },
+      "I2": {
+        "moving_stages": [
+          "Stage_2",
+          "Stage_3"
+        ],
+        "moving_mass_kg": 7.014385265996803,
+        "nominal_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            98.60449638052927,
+            -29.81687511174173
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            98.60449638052927,
+            29.81687511174173
+          ],
+          "maximum_station_resultant_N": 98.60449638052927,
+          "normal_reaction_sum_N": 128.421371492271,
+          "guide_friction_N": 19.26320572384065,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.09970539777144387,
+          "working_thrust_estimate_N": 19.362911121612093,
+          "candidate_rated_thrust_with_service_factor_2_N": 38.72582224322419,
+          "mechanical_power_upper_bound_W": 0.5363062477605577,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.7661517825150824,
+            "0.8": 0.6703828097006971,
+            "0.85": 0.6309485267771268
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 1.5323035650301648,
+            "0.8": 1.3407656194013942,
+            "0.85": 1.2618970535542535
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0026905683487471487,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            98.22927650228996,
+            -29.703412899980837
+          ],
+          "support_reactions_side_N": [
+            315.94849999999997,
+            -215.94849999999994
+          ],
+          "resultant_reaction_per_station_N": [
+            330.866204702767,
+            217.98175930604083
+          ],
+          "maximum_station_resultant_N": 330.866204702767,
+          "normal_reaction_sum_N": 548.8479640088078,
+          "guide_friction_N": 82.32719460132117,
+          "gravity_axial_N": 5.995236223525787,
+          "inertial_force_N": 0.09970539777144387,
+          "working_thrust_estimate_N": 88.42213622261839,
+          "candidate_rated_thrust_with_service_factor_2_N": 176.84427244523678,
+          "mechanical_power_upper_bound_W": 2.4490813286642417,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 3.498687612377488,
+            "0.8": 3.0613516608303017,
+            "0.85": 2.881272151369696
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 6.997375224754976,
+            "0.8": 6.1227033216606035,
+            "0.85": 5.762544302739392
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0026905683487471487,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            98.22927650228996,
+            -29.703412899980837
+          ],
+          "support_reactions_side_N": [
+            1579.7424999999996,
+            -1079.7424999999996
+          ],
+          "resultant_reaction_per_station_N": [
+            1582.7935295130608,
+            1080.1509890029986
+          ],
+          "maximum_station_resultant_N": 1582.7935295130608,
+          "normal_reaction_sum_N": 2662.9445185160594,
+          "guide_friction_N": 798.8833555548177,
+          "gravity_axial_N": 5.995236223525787,
+          "inertial_force_N": 0.8973485799429948,
+          "working_thrust_estimate_N": 805.7759403582866,
+          "candidate_rated_thrust_with_service_factor_2_N": 1611.5518807165731,
+          "mechanical_power_upper_bound_W": 66.95418912917711,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 95.64884161311016,
+            "0.8": 83.69273641147139,
+            "0.85": 78.76963426962013
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 191.29768322622033,
+            "0.8": 167.38547282294277,
+            "0.85": 157.53926853924025
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.02421511513872434,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            98.60449638052927,
+            -29.81687511174173
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            98.60449638052927,
+            29.81687511174173
+          ],
+          "maximum_station_resultant_N": 98.60449638052927,
+          "normal_reaction_sum_N": 128.421371492271,
+          "guide_friction_N": 6.42106857461355,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.03589394319771979,
+          "working_thrust_estimate_N": 6.456962517811269,
+          "candidate_rated_thrust_with_service_factor_2_N": 12.913925035622539,
+          "mechanical_power_upper_bound_W": 0.1073054351623636,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.15329347880337657,
+            "0.8": 0.1341317939529545,
+            "0.85": 0.12624168842631012
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.30658695760675314,
+            "0.8": 0.268263587905909,
+            "0.85": 0.25248337685262023
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0009686046055489738,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      },
+      "I3": {
+        "moving_stages": [
+          "Stage_3"
+        ],
+        "moving_mass_kg": 3.0711159013984077,
+        "nominal_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            31.648376467998734,
+            -1.5310177135500425
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            31.648376467998734,
+            1.5310177135500425
+          ],
+          "maximum_station_resultant_N": 31.648376467998734,
+          "normal_reaction_sum_N": 33.17939418154877,
+          "guide_friction_N": 4.976909127232315,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.04365412234134249,
+          "working_thrust_estimate_N": 5.020563249573658,
+          "candidate_rated_thrust_with_service_factor_2_N": 10.041126499147316,
+          "mechanical_power_upper_bound_W": 0.1390575735803526,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.19865367654336086,
+            "0.8": 0.17382196697544072,
+            "0.85": 0.1635971453886501
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.3973073530867217,
+            "0.8": 0.34764393395088145,
+            "0.85": 0.3271942907773002
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0011780144554780706,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            31.527944840631907,
+            -1.5251917289230996
+          ],
+          "support_reactions_side_N": [
+            224.3161666665999,
+            -124.31616666659991
+          ],
+          "resultant_reaction_per_station_N": [
+            226.5209790149066,
+            124.32552233748235
+          ],
+          "maximum_station_resultant_N": 226.5209790149066,
+          "normal_reaction_sum_N": 350.84650135238894,
+          "guide_friction_N": 52.62697520285834,
+          "gravity_axial_N": 2.624900771841661,
+          "inertial_force_N": 0.04365412234134249,
+          "working_thrust_estimate_N": 55.29553009704134,
+          "candidate_rated_thrust_with_service_factor_2_N": 110.59106019408269,
+          "mechanical_power_upper_bound_W": 1.5315537048132783,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 2.1879338640189694,
+            "0.8": 1.9144421310165978,
+            "0.85": 1.8018278880156215
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 4.375867728037939,
+            "0.8": 3.8288842620331955,
+            "0.85": 3.603655776031243
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0011780144554780706,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            31.527944840631907,
+            -1.5251917289230996
+          ],
+          "support_reactions_side_N": [
+            1121.5808333329996,
+            -621.5808333329995
+          ],
+          "resultant_reaction_per_station_N": [
+            1122.0238754170161,
+            621.5827045347676
+          ],
+          "maximum_station_resultant_N": 1122.0238754170161,
+          "normal_reaction_sum_N": 1743.6065799517837,
+          "guide_friction_N": 523.0819739855351,
+          "gravity_axial_N": 2.624900771841661,
+          "inertial_force_N": 0.3928871010720824,
+          "working_thrust_estimate_N": 526.0997618584489,
+          "candidate_rated_thrust_with_service_factor_2_N": 1052.1995237168978,
+          "mechanical_power_upper_bound_W": 43.71510886838231,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 62.450155526260446,
+            "0.8": 54.64388608547788,
+            "0.85": 51.42953984515566
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 124.90031105252089,
+            "0.8": 109.28777217095576,
+            "0.85": 102.85907969031132
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.010602130099302635,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            31.648376467998734,
+            -1.5310177135500425
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            31.648376467998734,
+            1.5310177135500425
+          ],
+          "maximum_station_resultant_N": 31.648376467998734,
+          "normal_reaction_sum_N": 33.17939418154877,
+          "guide_friction_N": 1.6589697090774387,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.015715484042883296,
+          "working_thrust_estimate_N": 1.674685193120322,
+          "candidate_rated_thrust_with_service_factor_2_N": 3.349370386240644,
+          "mechanical_power_upper_bound_W": 0.027830860549684176,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.03975837221383454,
+            "0.8": 0.034788575687105215,
+            "0.85": 0.03274218888198138
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.07951674442766908,
+            "0.8": 0.06957715137421043,
+            "0.85": 0.06548437776396276
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0004240852039721055,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "grid_case_count": 720,
+    "rows_in_csv": 720,
+    "interface_summary": {
+      "I1": {
+        "moving_stages": [
+          "Stage_1",
+          "Stage_2",
+          "Stage_3"
+        ],
+        "moving_mass_kg": 11.334831430595198,
+        "nominal_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            204.40970823932247,
+            -93.2529835904761
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            204.40970823932247,
+            93.2529835904761
+          ],
+          "maximum_station_resultant_N": 204.40970823932247,
+          "normal_reaction_sum_N": 297.6626918297986,
+          "guide_friction_N": 44.64940377446978,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.16111802155183666,
+          "working_thrust_estimate_N": 44.81052179602162,
+          "candidate_rated_thrust_with_service_factor_2_N": 89.62104359204324,
+          "mechanical_power_upper_bound_W": 1.241144095207529,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 1.773062993153613,
+            "0.8": 1.551430119009411,
+            "0.85": 1.4601695237735635
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 3.546125986307226,
+            "0.8": 3.102860238018822,
+            "0.85": 2.920339047547127
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.004347799205353444,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            203.63186758649368,
+            -92.89812783406886
+          ],
+          "support_reactions_side_N": [
+            407.5808333332999,
+            -307.5808333332999
+          ],
+          "resultant_reaction_per_station_N": [
+            455.6183415946185,
+            321.3036432863502
+          ],
+          "maximum_station_resultant_N": 455.6183415946185,
+          "normal_reaction_sum_N": 776.9219848809687,
+          "guide_friction_N": 116.5382977321453,
+          "gravity_axial_N": 9.68794689816713,
+          "inertial_force_N": 0.16111802155183666,
+          "working_thrust_estimate_N": 126.38736265186427,
+          "candidate_rated_thrust_with_service_factor_2_N": 252.77472530372853,
+          "mechanical_power_upper_bound_W": 3.50062714239897,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 5.000895917712815,
+            "0.8": 4.375783927998713,
+            "0.85": 4.1183848734105535
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 10.00179183542563,
+            "0.8": 8.751567855997425,
+            "0.85": 8.236769746821107
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.004347799205353444,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            203.63186758649368,
+            -92.89812783406886
+          ],
+          "support_reactions_side_N": [
+            2037.9041666664996,
+            -1537.9041666664996
+          ],
+          "resultant_reaction_per_station_N": [
+            2048.052570129352,
+            1540.7073985690001
+          ],
+          "maximum_station_resultant_N": 2048.052570129352,
+          "normal_reaction_sum_N": 3588.759968698352,
+          "guide_friction_N": 1076.6279906095056,
+          "gravity_axial_N": 9.68794689816713,
+          "inertial_force_N": 1.45006219396653,
+          "working_thrust_estimate_N": 1087.7659997016392,
+          "candidate_rated_thrust_with_service_factor_2_N": 2175.5319994032784,
+          "mechanical_power_upper_bound_W": 90.38553625704937,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 129.12219465292767,
+            "0.8": 112.9819203213117,
+            "0.85": 106.33592500829337
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 258.24438930585535,
+            "0.8": 225.9638406426234,
+            "0.85": 212.67185001658675
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.039130192848181,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I1",
+          "host": "Base",
+          "child": "Stage_1",
+          "moving_stages": [
+            "Stage_1",
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 11.334831430595198,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            204.40970823932247,
+            -93.2529835904761
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            204.40970823932247,
+            93.2529835904761
+          ],
+          "maximum_station_resultant_N": 204.40970823932247,
+          "normal_reaction_sum_N": 297.6626918297986,
+          "guide_friction_N": 14.88313459148993,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.058002487758661195,
+          "working_thrust_estimate_N": 14.941137079248591,
+          "candidate_rated_thrust_with_service_factor_2_N": 29.882274158497182,
+          "mechanical_power_upper_bound_W": 0.2483002203724668,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.35471460053209547,
+            "0.8": 0.31037527546558347,
+            "0.85": 0.2921179063205492
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.7094292010641909,
+            "0.8": 0.6207505509311669,
+            "0.85": 0.5842358126410984
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0015652077139272401,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      },
+      "I2": {
+        "moving_stages": [
+          "Stage_2",
+          "Stage_3"
+        ],
+        "moving_mass_kg": 7.014385265996803,
+        "nominal_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            98.60449638052927,
+            -29.81687511174173
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            98.60449638052927,
+            29.81687511174173
+          ],
+          "maximum_station_resultant_N": 98.60449638052927,
+          "normal_reaction_sum_N": 128.421371492271,
+          "guide_friction_N": 19.26320572384065,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.09970539777144387,
+          "working_thrust_estimate_N": 19.362911121612093,
+          "candidate_rated_thrust_with_service_factor_2_N": 38.72582224322419,
+          "mechanical_power_upper_bound_W": 0.5363062477605577,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.7661517825150824,
+            "0.8": 0.6703828097006971,
+            "0.85": 0.6309485267771268
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 1.5323035650301648,
+            "0.8": 1.3407656194013942,
+            "0.85": 1.2618970535542535
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0026905683487471487,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            98.22927650228996,
+            -29.703412899980837
+          ],
+          "support_reactions_side_N": [
+            315.94849999999997,
+            -215.94849999999994
+          ],
+          "resultant_reaction_per_station_N": [
+            330.866204702767,
+            217.98175930604083
+          ],
+          "maximum_station_resultant_N": 330.866204702767,
+          "normal_reaction_sum_N": 548.8479640088078,
+          "guide_friction_N": 82.32719460132117,
+          "gravity_axial_N": 5.995236223525787,
+          "inertial_force_N": 0.09970539777144387,
+          "working_thrust_estimate_N": 88.42213622261839,
+          "candidate_rated_thrust_with_service_factor_2_N": 176.84427244523678,
+          "mechanical_power_upper_bound_W": 2.4490813286642417,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 3.498687612377488,
+            "0.8": 3.0613516608303017,
+            "0.85": 2.881272151369696
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 6.997375224754976,
+            "0.8": 6.1227033216606035,
+            "0.85": 5.762544302739392
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0026905683487471487,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            98.22927650228996,
+            -29.703412899980837
+          ],
+          "support_reactions_side_N": [
+            1579.7424999999996,
+            -1079.7424999999996
+          ],
+          "resultant_reaction_per_station_N": [
+            1582.7935295130608,
+            1080.1509890029986
+          ],
+          "maximum_station_resultant_N": 1582.7935295130608,
+          "normal_reaction_sum_N": 2662.9445185160594,
+          "guide_friction_N": 798.8833555548177,
+          "gravity_axial_N": 5.995236223525787,
+          "inertial_force_N": 0.8973485799429948,
+          "working_thrust_estimate_N": 805.7759403582866,
+          "candidate_rated_thrust_with_service_factor_2_N": 1611.5518807165731,
+          "mechanical_power_upper_bound_W": 66.95418912917711,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 95.64884161311016,
+            "0.8": 83.69273641147139,
+            "0.85": 78.76963426962013
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 191.29768322622033,
+            "0.8": 167.38547282294277,
+            "0.85": 157.53926853924025
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.02421511513872434,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I2",
+          "host": "Stage_1",
+          "child": "Stage_2",
+          "moving_stages": [
+            "Stage_2",
+            "Stage_3"
+          ],
+          "moving_mass_kg": 7.014385265996803,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            98.60449638052927,
+            -29.81687511174173
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            98.60449638052927,
+            29.81687511174173
+          ],
+          "maximum_station_resultant_N": 98.60449638052927,
+          "normal_reaction_sum_N": 128.421371492271,
+          "guide_friction_N": 6.42106857461355,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.03589394319771979,
+          "working_thrust_estimate_N": 6.456962517811269,
+          "candidate_rated_thrust_with_service_factor_2_N": 12.913925035622539,
+          "mechanical_power_upper_bound_W": 0.1073054351623636,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.15329347880337657,
+            "0.8": 0.1341317939529545,
+            "0.85": 0.12624168842631012
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.30658695760675314,
+            "0.8": 0.268263587905909,
+            "0.85": 0.25248337685262023
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0009686046055489738,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      },
+      "I3": {
+        "moving_stages": [
+          "Stage_3"
+        ],
+        "moving_mass_kg": 3.0711159013984077,
+        "nominal_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.15,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            31.648376467998734,
+            -1.5310177135500425
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            31.648376467998734,
+            1.5310177135500425
+          ],
+          "maximum_station_resultant_N": 31.648376467998734,
+          "normal_reaction_sum_N": 33.17939418154877,
+          "guide_friction_N": 4.976909127232315,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.04365412234134249,
+          "working_thrust_estimate_N": 5.020563249573658,
+          "candidate_rated_thrust_with_service_factor_2_N": 10.041126499147316,
+          "mechanical_power_upper_bound_W": 0.1390575735803526,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.19865367654336086,
+            "0.8": 0.17382196697544072,
+            "0.85": 0.1635971453886501
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.3973073530867217,
+            "0.8": 0.34764393395088145,
+            "0.85": 0.3271942907773002
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0011780144554780706,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "alignment_tolerance_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.15,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 100.0,
+          "travel_time_s": 6.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 27.697604166656248,
+          "peak_acceleration_mm_s2": 14.21441708581071,
+          "support_reactions_vertical_N": [
+            31.527944840631907,
+            -1.5251917289230996
+          ],
+          "support_reactions_side_N": [
+            224.3161666665999,
+            -124.31616666659991
+          ],
+          "resultant_reaction_per_station_N": [
+            226.5209790149066,
+            124.32552233748235
+          ],
+          "maximum_station_resultant_N": 226.5209790149066,
+          "normal_reaction_sum_N": 350.84650135238894,
+          "guide_friction_N": 52.62697520285834,
+          "gravity_axial_N": 2.624900771841661,
+          "inertial_force_N": 0.04365412234134249,
+          "working_thrust_estimate_N": 55.29553009704134,
+          "candidate_rated_thrust_with_service_factor_2_N": 110.59106019408269,
+          "mechanical_power_upper_bound_W": 1.5315537048132783,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 2.1879338640189694,
+            "0.8": 1.9144421310165978,
+            "0.85": 1.8018278880156215
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 4.375867728037939,
+            "0.8": 3.8288842620331955,
+            "0.85": 3.603655776031243
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0011780144554780706,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "conservative_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.3,
+          "tilt_deg": 5.0,
+          "tip_side_load_sensitivity_N": 500.0,
+          "travel_time_s": 2.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 83.09281249996874,
+          "peak_acceleration_mm_s2": 127.9297537722964,
+          "support_reactions_vertical_N": [
+            31.527944840631907,
+            -1.5251917289230996
+          ],
+          "support_reactions_side_N": [
+            1121.5808333329996,
+            -621.5808333329995
+          ],
+          "resultant_reaction_per_station_N": [
+            1122.0238754170161,
+            621.5827045347676
+          ],
+          "maximum_station_resultant_N": 1122.0238754170161,
+          "normal_reaction_sum_N": 1743.6065799517837,
+          "guide_friction_N": 523.0819739855351,
+          "gravity_axial_N": 2.624900771841661,
+          "inertial_force_N": 0.3928871010720824,
+          "working_thrust_estimate_N": 526.0997618584489,
+          "candidate_rated_thrust_with_service_factor_2_N": 1052.1995237168978,
+          "mechanical_power_upper_bound_W": 43.71510886838231,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 62.450155526260446,
+            "0.8": 54.64388608547788,
+            "0.85": 51.42953984515566
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 124.90031105252089,
+            "0.8": 109.28777217095576,
+            "0.85": 102.85907969031132
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.010602130099302635,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        },
+        "low_friction_screen": {
+          "interface": "I3",
+          "host": "Stage_2",
+          "child": "Stage_3",
+          "moving_stages": [
+            "Stage_3"
+          ],
+          "moving_mass_kg": 3.0711159013984077,
+          "mu_assumed": 0.05,
+          "tilt_deg": 0.0,
+          "tip_side_load_sensitivity_N": 0.0,
+          "travel_time_s": 10.0,
+          "stroke_mm": 88.6323333333,
+          "peak_speed_mm_s": 16.61856249999375,
+          "peak_acceleration_mm_s2": 5.117190150891856,
+          "support_reactions_vertical_N": [
+            31.648376467998734,
+            -1.5310177135500425
+          ],
+          "support_reactions_side_N": [
+            0.0,
+            0.0
+          ],
+          "resultant_reaction_per_station_N": [
+            31.648376467998734,
+            1.5310177135500425
+          ],
+          "maximum_station_resultant_N": 31.648376467998734,
+          "normal_reaction_sum_N": 33.17939418154877,
+          "guide_friction_N": 1.6589697090774387,
+          "gravity_axial_N": 0.0,
+          "inertial_force_N": 0.015715484042883296,
+          "working_thrust_estimate_N": 1.674685193120322,
+          "candidate_rated_thrust_with_service_factor_2_N": 3.349370386240644,
+          "mechanical_power_upper_bound_W": 0.027830860549684176,
+          "electrical_input_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.03975837221383454,
+            "0.8": 0.034788575687105215,
+            "0.85": 0.03274218888198138
+          },
+          "rated_thrust_electrical_power_upper_bound_W_by_efficiency": {
+            "0.7": 0.07951674442766908,
+            "0.8": 0.06957715137421043,
+            "0.85": 0.06548437776396276
+          },
+          "moving_assembly_kinetic_energy_at_peak_speed_J": 0.0004240852039721055,
+          "calculation_basis": "unloaded deployment only; vehicle load prohibited by interlock"
+        }
+      }
+    }
+  },
+  "loaded_motion_prohibited_case": {
+    "wheel_corner_load_assumption_N": 6178.1895,
+    "principle": "illustrative sliding-friction demand if the arm were incorrectly moved while carrying the service wheel load; not an actuator sizing case",
+    "assumed_two_station_normal_sum_is_twice_reported_station_reaction": true,
+    "friction_by_interface": {
+      "mu_0_15": {
+        "I1": 10451.587573444498,
+        "I2": 8116.2319424444995,
+        "I3": 5780.8763114445
+      },
+      "mu_0_30": {
+        "I1": 20903.175146888996,
+        "I2": 16232.463884888999,
+        "I3": 11561.752622889
+      }
+    },
+    "movement_during_vehicle_service_load": "prohibited; software and hardware interlock required"
+  },
+  "end_stop_kinetic_energy_sensitivity": [
+    {
+      "interface": "I1",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.039130192848181,
+      "average_deceleration_force_N": 39.130192848181
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.039130192848181,
+      "average_deceleration_force_N": 19.5650964240905
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.039130192848181,
+      "average_deceleration_force_N": 7.8260385696362
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.00978254821204525,
+      "average_deceleration_force_N": 9.78254821204525
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.00978254821204525,
+      "average_deceleration_force_N": 4.891274106022625
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.00978254821204525,
+      "average_deceleration_force_N": 1.95650964240905
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.004347799205353444,
+      "average_deceleration_force_N": 4.347799205353444
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.004347799205353444,
+      "average_deceleration_force_N": 2.173899602676722
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.004347799205353444,
+      "average_deceleration_force_N": 0.8695598410706887
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0024456370530113124,
+      "average_deceleration_force_N": 2.4456370530113123
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0024456370530113124,
+      "average_deceleration_force_N": 1.2228185265056561
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0024456370530113124,
+      "average_deceleration_force_N": 0.4891274106022625
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0015652077139272401,
+      "average_deceleration_force_N": 1.56520771392724
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0015652077139272401,
+      "average_deceleration_force_N": 0.78260385696362
+    },
+    {
+      "interface": "I1",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 11.334831430595198,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0015652077139272401,
+      "average_deceleration_force_N": 0.31304154278544805
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.02421511513872434,
+      "average_deceleration_force_N": 24.21511513872434
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.02421511513872434,
+      "average_deceleration_force_N": 12.10755756936217
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.02421511513872434,
+      "average_deceleration_force_N": 4.843023027744868
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.006053778784681085,
+      "average_deceleration_force_N": 6.053778784681085
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.006053778784681085,
+      "average_deceleration_force_N": 3.0268893923405424
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.006053778784681085,
+      "average_deceleration_force_N": 1.210755756936217
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0026905683487471487,
+      "average_deceleration_force_N": 2.690568348747149
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0026905683487471487,
+      "average_deceleration_force_N": 1.3452841743735744
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0026905683487471487,
+      "average_deceleration_force_N": 0.5381136697494298
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0015134446961702712,
+      "average_deceleration_force_N": 1.5134446961702712
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0015134446961702712,
+      "average_deceleration_force_N": 0.7567223480851356
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0015134446961702712,
+      "average_deceleration_force_N": 0.30268893923405427
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0009686046055489738,
+      "average_deceleration_force_N": 0.9686046055489738
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0009686046055489738,
+      "average_deceleration_force_N": 0.4843023027744869
+    },
+    {
+      "interface": "I2",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 7.014385265996803,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0009686046055489738,
+      "average_deceleration_force_N": 0.19372092110979475
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.010602130099302635,
+      "average_deceleration_force_N": 10.602130099302634
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.010602130099302635,
+      "average_deceleration_force_N": 5.301065049651317
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 2.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 83.09281249996874,
+      "kinetic_energy_J": 0.010602130099302635,
+      "average_deceleration_force_N": 2.120426019860527
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.0026505325248256588,
+      "average_deceleration_force_N": 2.6505325248256586
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.0026505325248256588,
+      "average_deceleration_force_N": 1.3252662624128293
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 4.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 41.54640624998437,
+      "kinetic_energy_J": 0.0026505325248256588,
+      "average_deceleration_force_N": 0.5301065049651318
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0011780144554780706,
+      "average_deceleration_force_N": 1.1780144554780707
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0011780144554780706,
+      "average_deceleration_force_N": 0.5890072277390354
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 6.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 27.697604166656248,
+      "kinetic_energy_J": 0.0011780144554780706,
+      "average_deceleration_force_N": 0.23560289109561414
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0006626331312064147,
+      "average_deceleration_force_N": 0.6626331312064146
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0006626331312064147,
+      "average_deceleration_force_N": 0.3313165656032073
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 8.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 20.773203124992186,
+      "kinetic_energy_J": 0.0006626331312064147,
+      "average_deceleration_force_N": 0.13252662624128295
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 1.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0004240852039721055,
+      "average_deceleration_force_N": 0.42408520397210553
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 2.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0004240852039721055,
+      "average_deceleration_force_N": 0.21204260198605276
+    },
+    {
+      "interface": "I3",
+      "travel_time_s": 10.0,
+      "buffer_distance_mm": 5.0,
+      "moving_mass_kg": 3.0711159013984077,
+      "peak_speed_mm_s": 16.61856249999375,
+      "kinetic_energy_J": 0.0004240852039721055,
+      "average_deceleration_force_N": 0.08481704079442111
+    }
+  ],
+  "decision": {
+    "no_commercial_actuator_selected": true,
+    "provisional_architecture": "one independently controlled linear actuator per telescopic interface, sequential operation, with independent positive mechanical locking",
+    "minimum_nominal_stroke_target_mm": 100.0,
+    "stroke_margin_note": "88.632 mm motion plus provisional end-of-stroke allowance; mounting geometry still to be designed",
+    "force_specification_rule": "select rated rod thrust above the chosen operational scenario with service factor 2, while hardware/controller stall limit remains below verified stop/lock capacity",
+    "next_required_inputs": [
+      "Confirm that extension/retraction occurs only with zero vehicle support load on the telescope.",
+      "Select/measure real liner material pair and sliding/breakaway friction under contamination and temperature.",
+      "Define maximum allowed side load and installed telescope-axis slope.",
+      "Choose target travel time and verify the actual stage deployment sequence.",
+      "Obtain candidate actuator force-speed-duty-cycle/stall curve and mounting/buckling data.",
+      "Design independent mechanical locks and stop absorbers before setting actuator stall current/force limit."
+    ]
+  }
+}
