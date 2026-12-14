@@ -16,6 +16,7 @@ CAD=ROOT/'cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept.json'
 VALIDATION=ROOT/'cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept_validation.json'
 ACT=ROOT/'simulation/results/twin_rail_v2_actuator_force_screen_v1.json'
 MAX_SIZE=float(os.environ.get('V8_FEA_MAX_SIZE_MM','2.25'))
+RHS_WALL_MAX_SIZE=float(os.environ.get('V8_FEA_RHS_WALL_MAX_SIZE_MM',str(MAX_SIZE)))
 CG_MAXITER=int(os.environ.get('V8_FEA_CG_MAXITER','4000'))
 CG_RTOL=float(os.environ.get('V8_FEA_CG_RTOL','1e-8'))
 CG_ATOL=float(os.environ.get('V8_FEA_CG_ATOL','1e-9'))
@@ -60,8 +61,10 @@ PATCH_Y=50.0
 
 def make_axis(breaks, max_size):
     out=[]
+    wall_intervals={(-38.0,-33.5),(33.5,38.0),(-44.0,-39.5),(39.5,44.0)}
     for a,b in zip(breaks[:-1],breaks[1:]):
-        n=max(1,int(math.ceil((b-a)/max_size)))
+        interval_size=min(max_size,RHS_WALL_MAX_SIZE) if (round(float(a),8),round(float(b),8)) in wall_intervals else max_size
+        n=max(1,int(math.ceil((b-a)/interval_size)))
         seg=np.linspace(a,b,n+1)
         out.extend(seg[:-1].tolist())
     out.append(float(breaks[-1]))
@@ -344,7 +347,7 @@ def main():
       'schema_version':'1.0','study':'front_arm_v8_rhs_shell_fea_screen_v1',
       'status':'linear_elastic_solution_converged_mesh_convergence_pending',
       'method':'3D structured 8-node hexahedral continuum FEM; SciPy sparse conjugate gradient; 2x2x2 Gauss integration',
-      'solver_controls':{'preconditioner':'diagonal Jacobi','cg_max_iterations':CG_MAXITER,'cg_relative_tolerance':CG_RTOL,'cg_absolute_tolerance':CG_ATOL},
+      'solver_controls':{'preconditioner':'diagonal Jacobi','cg_max_iterations':CG_MAXITER,'cg_relative_tolerance':CG_RTOL,'cg_absolute_tolerance':CG_ATOL,'RHS_wall_max_element_edge_mm':min(MAX_SIZE,RHS_WALL_MAX_SIZE)},
       'units':{'length':'mm','force':'N','stress':'MPa','displacement':'mm'},
       'geometry':{
        'RHS_outer_W_H_wall_mm':[76.0,88.0,4.5],
@@ -354,7 +357,8 @@ def main():
       },
       'mesh':{
        'max_element_edge_mm':MAX_SIZE,
-       'minimum_RHS_wall_through_thickness_elements':int(math.ceil(4.5/MAX_SIZE)),
+       'minimum_RHS_wall_through_thickness_elements':int(math.ceil(4.5/min(MAX_SIZE,RHS_WALL_MAX_SIZE))),
+       'RHS_wall_max_element_edge_mm':min(MAX_SIZE,RHS_WALL_MAX_SIZE),
        'element_type':'8-node trilinear hexahedron (fully integrated 2x2x2)',
        'grid_cells_xyz':mesh['grid_shape'],
        'active_elements':int(len(mesh['conn'])),'nodes':int(len(mesh['node_xyz'])),'degrees_of_freedom':int(3*len(mesh['node_xyz'])),
