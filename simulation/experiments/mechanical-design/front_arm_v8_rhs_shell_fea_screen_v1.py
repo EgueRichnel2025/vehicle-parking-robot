@@ -16,6 +16,9 @@ CAD=ROOT/'cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept.json'
 VALIDATION=ROOT/'cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept_validation.json'
 ACT=ROOT/'simulation/results/twin_rail_v2_actuator_force_screen_v1.json'
 MAX_SIZE=float(os.environ.get('V8_FEA_MAX_SIZE_MM','2.25'))
+CG_MAXITER=int(os.environ.get('V8_FEA_CG_MAXITER','4000'))
+CG_RTOL=float(os.environ.get('V8_FEA_CG_RTOL','1e-8'))
+CG_ATOL=float(os.environ.get('V8_FEA_CG_ATOL','1e-9'))
 OUTPUT_TAG=os.environ.get('V8_FEA_OUTPUT_TAG','')
 BASE_NAME='front_arm_v8_rhs_shell_fea_screen_v1'+(('_'+OUTPUT_TAG) if OUTPUT_TAG else '')
 OUT=ROOT/f'simulation/results/{BASE_NAME}.json'
@@ -233,7 +236,7 @@ def solve_case(mesh,K,load_N,distribution):
     M=LinearOperator(Kff.shape,matvec=lambda v:v/diag,dtype=np.float64)
     it=[0]
     def callback(_): it[0]+=1
-    uf,info=cg(Kff,rhs,M=M,rtol=1e-8,atol=1e-9,maxiter=4000,callback=callback)
+    uf,info=cg(Kff,rhs,M=M,rtol=CG_RTOL,atol=CG_ATOL,maxiter=CG_MAXITER,callback=callback)
     residual=float(np.linalg.norm(Kff@uf-rhs)/max(np.linalg.norm(rhs),1e-30))
     if info!=0 or residual>2e-7:
         raise RuntimeError(f'CG did not converge: info={info}, residual={residual}, iterations={it[0]}')
@@ -245,7 +248,7 @@ def solve_case(mesh,K,load_N,distribution):
     return u,{
       'distribution':distribution,'load_N':load_N,
       'patches':patch,'root_fixed_nodes':int(len(root_nodes)),
-      'cg_iterations':it[0],'relative_residual':residual,
+      'cg_iterations':it[0],'cg_iteration_limit':CG_MAXITER,'cg_rtol':CG_RTOL,'cg_atol':CG_ATOL,'relative_residual':residual,
       'applied_force_sum_N':force_sum,'root_reaction_X_N':reaction_sum,
       'force_balance_error_percent':100*abs(force_sum+reaction_sum)/max(abs(force_sum),1e-30),
       'maximum_displacement_mm':float(disp.max()),
@@ -341,6 +344,7 @@ def main():
       'schema_version':'1.0','study':'front_arm_v8_rhs_shell_fea_screen_v1',
       'status':'linear_elastic_solution_converged_mesh_convergence_pending',
       'method':'3D structured 8-node hexahedral continuum FEM; SciPy sparse conjugate gradient; 2x2x2 Gauss integration',
+      'solver_controls':{'preconditioner':'diagonal Jacobi','cg_max_iterations':CG_MAXITER,'cg_relative_tolerance':CG_RTOL,'cg_absolute_tolerance':CG_ATOL},
       'units':{'length':'mm','force':'N','stress':'MPa','displacement':'mm'},
       'geometry':{
        'RHS_outer_W_H_wall_mm':[76.0,88.0,4.5],
