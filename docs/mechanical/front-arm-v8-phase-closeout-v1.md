@@ -86,3 +86,12 @@ Le rapport multi-niveaux conclut : **déplacement global stable, contraintes loc
 Le détail des quatre maillages, des comparaisons successives, des contrôles numériques et des limites physiques est dans [l'extension de convergence FEM V2](front-arm-v8-mesh-convergence-update-v2.md). Le script, les rapports JSON/CSV et les tests associés sont répertoriés dans cette note et dans `logs/engineering-log.md`.
 
 La décision ne change pas : la V8 reste non qualifiée pour fabrication ; aucun déplacement télescopique sous charge véhicule et aucun levage ne sont autorisés.
+
+
+## 8. Raffinement ciblé des parois RHS
+
+Un cinquième modèle conserve le pas global maximal à1,40mm et réduit le pas des quatre intervalles de paroi RHS à0,90mm. Il atteint cinq éléments au travers de l'épaisseur nominale4,5mm, avec104 956 éléments,125 091 nœuds et375 273 DDL. Les deux solutions CG convergent avec des résidus proches de1×10⁻⁸. Dans le cas haut asymétrique, le déplacement maximal est0,011522mm ; les pics sont170,31MPa dans la selle et95,98MPa dans le RHS.
+
+Par rapport au maillage uniforme1,40mm, le raffinement ciblé change les métriques P95/P99/pic locaux d'au plus3,36 %. Le rapport global V3 demeure cependant `GLOBAL_DISPLACEMENT_STABLE_LOCAL_STRESS_NOT_CONVERGED`, car le raffinement uniforme précédent (1,50→1,40mm) montrait encore jusqu'à27,71 % de variation locale. La note [Raffinement ciblé de l'épaisseur de paroi RHS](front-arm-v8-rhs-wall-refinement-v3.md) détaille ce résultat et ses limites.
+
+La décision reste inchangée : pas de qualification, pas de libération fabrication, pas de déplacement télescopique sous charge véhicule et pas de levage.

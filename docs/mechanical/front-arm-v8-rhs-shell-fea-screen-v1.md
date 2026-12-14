@@ -106,4 +106,5 @@ Aucun déplacement télescopique sous charge véhicule ni levage d'un véhicule 
 - Rapport maillage1,75mm : `simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p75.json`
 - Convergence initiale à deux maillages : `simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v1.json` et CSV associé.
 - Extension à quatre maillages (2,25 / 1,75 / 1,50 / 1,40 mm) : `docs/mechanical/front-arm-v8-mesh-convergence-update-v2.md`, script `simulation/experiments/mechanical-design/front_arm_v8_rhs_shell_fea_mesh_convergence_v2.py` et rapports JSON/CSV `simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v2.*`.
-- Résultats supplémentaires : `simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p5.*` et `_mesh1p4.*`.
+- Résultats supplémentaires : `simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p5.*`, `_mesh1p4.*` et `_mesh1p4_wall0p9.*`.
+- Extension avec raffinement ciblé de paroi : `docs/mechanical/front-arm-v8-rhs-wall-refinement-v3.md`, script `simulation/experiments/mechanical-design/front_arm_v8_rhs_shell_fea_mesh_convergence_v3.py` et rapports JSON/CSV `simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v3.*`.
