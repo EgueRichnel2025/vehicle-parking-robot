@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_explicit_weld_vs_perfect_bond_comparison_v1",
+  "status": "matched_load_compliance_and_stress_distribution_comparison_no_structural_pass",
+  "perfect_bond_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p4_wall0p9.json",
+  "explicit_weld_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_explicit_weld_fea_screen_v1_leg3.json",
+  "comparison_basis": {
+    "global_max_element_edge_mm": 1.4,
+    "RHS_wall_max_element_edge_mm": 0.9,
+    "same_historical_loads_and_distributions": true,
+    "same_proximal_fixed_section_and_free_distal_end": true,
+    "same_M5_4x4mm_surface_traction_surrogate": true,
+    "connection_change": "Perfect shared-node tie replaced by six explicit triangular C-weld solids; direct host/saddle tie and roof bearing/contact are removed."
+  },
+  "weld_assumptions": {
+    "layout": "two independent three-sided C-shaped weld groups, one per side leg",
+    "segments_per_side_mm": {
+      "lower_toe_X": 22.0,
+      "front_return_Z": 21.5,
+      "rear_return_Z": 21.5
+    },
+    "total_continuous_weld_length_mm": 130.0,
+    "equal_leg_size_mm_assumed_not_selected": 3.0,
+    "geometric_effective_throat_mm": 2.1213203435596424,
+    "roof_or_upper_edge_weld": "excluded; no weld access or RHS corner radius verified; no roof weld credit",
+    "mesh_leg_resolution_elements_approx": 3.0
+  },
+  "compliance_summary": [
+    {
+      "distribution": "one_side_full",
+      "load_N": 2175.5319994032784,
+      "perfect_bond_max_displacement_mm": 0.01152219510983592,
+      "explicit_C_weld_max_displacement_mm": 0.015173580424815342,
+      "compliance_ratio_explicit_over_perfect": 1.316900146211065,
+      "compliance_increase_percent": 31.6900146211065
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "load_N": 2175.5319994032784,
+      "perfect_bond_max_displacement_mm": 0.00446504310580322,
+      "explicit_C_weld_max_displacement_mm": 0.006100105583350527,
+      "compliance_ratio_explicit_over_perfect": 1.3661918684328525,
+      "compliance_increase_percent": 36.61918684328525
+    }
+  ],
+  "stress_comparison": [
+    {
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": 10.086209457954855,
+      "explicit_C_weld_value_MPa": 11.885035311806924,
+      "change_percent": 17.834508209953537,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": 15.687601139868189,
+      "explicit_C_weld_value_MPa": 18.536686558149686,
+      "change_percent": 18.161383584905664,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": 95.97484418810977,
+      "explicit_C_weld_value_MPa": 132.32173143209593,
+      "change_percent": 37.87126465425317,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": 13.416211574224754,
+      "explicit_C_weld_value_MPa": 16.781836807650443,
+      "change_percent": 25.086256390676876,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": 26.057310775608464,
+      "explicit_C_weld_value_MPa": 32.668100630312644,
+      "change_percent": 25.3701923104527,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": 170.3001936872052,
+      "explicit_C_weld_value_MPa": 216.60061309310197,
+      "change_percent": 27.187531853861515,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 58.46967305201346,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 109.05618446652853,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 157.59219717850698,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": 5.228105904078272,
+      "explicit_C_weld_value_MPa": 6.108174298019153,
+      "change_percent": 16.83340793181656,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": 8.294267032444377,
+      "explicit_C_weld_value_MPa": 10.422513633248437,
+      "change_percent": 25.659248641008013,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": 43.81348998581169,
+      "explicit_C_weld_value_MPa": 65.03141059756523,
+      "change_percent": 48.427825810326055,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": 8.960104536618482,
+      "explicit_C_weld_value_MPa": 10.602841810703161,
+      "change_percent": 18.333907460243125,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": 20.083849112459806,
+      "explicit_C_weld_value_MPa": 23.15133110332139,
+      "change_percent": 15.273376999026311,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": 85.19963918933792,
+      "explicit_C_weld_value_MPa": 104.62237719517505,
+      "change_percent": 22.79673739307071,
+      "explicit_weld_hotspot_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 40.381411125140275,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        -38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 60.606044975963606,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        -38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "perfect_bond_value_MPa": null,
+      "explicit_C_weld_value_MPa": 75.98146254437582,
+      "change_percent": null,
+      "explicit_weld_hotspot_xyz_mm": [
+        2.5,
+        -38.5,
+        39.01136363636364
+      ],
+      "note": "Weld-solid stress has no allowable assigned; base-metal proxy comparisons are screening indicators only."
+    }
+  ],
+  "interpretation": [
+    "The explicit-weld model isolates the influence of the assumed three-sided C-weld path under the same nominal load and support conditions as the perfect-bond baseline.",
+    "The explicit weld metal uses the parent steel elastic E and nu only; no certified weld-metal strength, HAZ or residual stress is represented.",
+    "The highest weld-solid von Mises value is a local linear-elastic screen near a bead toe/termination and requires targeted mesh convergence; it is not a weld-code demand/capacity check.",
+    "The perfect-bond model is an ideal stiffness upper bound. The explicit C-weld model is still idealized because the bead-parent fusion is perfect and contact is omitted."
+  ],
+  "decision": "Use for joint-stiffness and hotspot comparison only. No weld-size pass/fail, fabrication release, vehicle lifting or loaded telescopic operation."
+}
