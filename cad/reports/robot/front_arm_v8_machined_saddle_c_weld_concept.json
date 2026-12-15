@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_machined_saddle_c_weld_concept",
+  "status": "fabrication_concept_not_released",
+  "source_v8_scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v8_rhs_wraparound_saddle_concept.blend",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v8_machined_saddle_c_weld_concept.blend",
+  "manufacturing_route": {
+    "saddle": "One-piece CNC-machined U pocket from a nominal 100 x 38 x 22 mm steel billet; avoid a fabricated saddle-to-saddle seam.",
+    "billet_dimensions_mm": [
+      100.0,
+      38.0,
+      22.0
+    ],
+    "nominal_open_pocket_mm": [
+      76.0,
+      26.0,
+      22.0
+    ],
+    "nominal_remaining_crown_and_leg_thickness_mm": 12.0,
+    "billet_volume_mm3": 83600.0,
+    "pocket_removed_volume_mm3": 43472.0,
+    "finished_volume_before_tap_drills_mm3": 40128.0,
+    "inside_corner_radius": "Must be matched to a measured RHS external radius plus assembly clearance; no value assumed in the CAD solid.",
+    "RHS_grade_and_saddle_grade": "Not selected or certified."
+  },
+  "RHS_attachment_candidate": {
+    "layout": "Two independent three-sided C-shaped fillet-weld groups, one per side leg.",
+    "segments_per_side": [
+      {
+        "segment": "lower toe",
+        "length_mm": 22.0,
+        "path": "X=3..25 mm at Z=18 mm"
+      },
+      {
+        "segment": "front return",
+        "length_mm": 21.5,
+        "path": "X=3 mm, Z=18..39.5 mm"
+      },
+      {
+        "segment": "rear return",
+        "length_mm": 21.5,
+        "path": "X=25 mm, Z=18..39.5 mm"
+      }
+    ],
+    "flat_side_wall_contact_height_mm_assumed_sharp_RHS": 21.5,
+    "weld_length_per_side_mm": 65.0,
+    "weld_total_length_mm": 130.0,
+    "weld_leg_size_mm_assumed_not_selected": 3.0,
+    "effective_throat_mm_geometric_equal_leg": 2.1213203435596424,
+    "weld_bead_volume_mm3_ideal_triangles": 585.0,
+    "top_edge_weld": "Excluded. The wraparound corner/radius and torch access are not established; no structural credit is taken for roof/crown contact.",
+    "access": "End-return access remains to be checked against the actual RHS end closures and robot chassis."
+  },
+  "weld_objects": [
+    "WELD_LEFT_LOWER_LONGITUDINAL_22MM",
+    "WELD_LEFT_FRONT_RETURN_21P5MM",
+    "WELD_LEFT_REAR_RETURN_21P5MM",
+    "WELD_RIGHT_LOWER_LONGITUDINAL_22MM",
+    "WELD_RIGHT_FRONT_RETURN_21P5MM",
+    "WELD_RIGHT_REAR_RETURN_21P5MM"
+  ],
+  "limitations": [
+    "The 3 mm equal-leg bead is a geometry/FEA sensitivity input only, not a selected weld size or code-compliant design.",
+    "No weld process, filler classification, joint preparation, welding sequence, distortion control, WPS/PQR, inspection criteria or welder qualification is specified.",
+    "A full flat side patch is not assumed: the sharp-corner RHS proxy provides a flat wall only to Z=39.5 mm; actual RHS corner radius may reduce or alter the contact/weldable region.",
+    "No roof weld is included or credited; roof contact is not treated as a bond.",
+    "No HAZ, residual stress, defects, fatigue, local RHS wall flexibility or material mismatch is represented by this CAD geometry.",
+    "The saddle still has unmeasured internal corner radius/clearance. The nominal 76 x 26 mm open pocket is not a final machining drawing."
+  ],
+  "render": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v8_machined_saddle_c_weld_concept/v8_c_weld_layout_isometric.png",
+  "decision": "Use as a manufacturability/layout candidate for explicit-weld FEM sensitivity only; do not release for fabrication or vehicle lifting."
+}
