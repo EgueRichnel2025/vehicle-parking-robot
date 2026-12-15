@@ -8,7 +8,7 @@ from __future__ import annotations
 import csv, json, math, time, os
 from pathlib import Path
 import numpy as np
-from scipy.sparse import coo_matrix
+from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.linalg import cg, LinearOperator
 
 ROOT=Path('/media/richnel/Richnel_disque/Projet/vehicle-parking-robot')
@@ -24,6 +24,7 @@ WELD_THROAT=WELD_LEG/math.sqrt(2.0)
 CG_MAXITER=int(os.environ.get('V8_FEA_CG_MAXITER','4000'))
 CG_RTOL=float(os.environ.get('V8_FEA_CG_RTOL','1e-8'))
 CG_ATOL=float(os.environ.get('V8_FEA_CG_ATOL','1e-9'))
+ASSEMBLY_CHUNK_ELEMENTS=int(os.environ.get('V8_FEA_ASSEMBLY_CHUNK_ELEMENTS','16384'))
 OUTPUT_TAG=os.environ.get('V8_FEA_OUTPUT_TAG','')
 BASE_NAME='front_arm_v8_rhs_explicit_weld_fea_screen_v1'+(('_'+OUTPUT_TAG) if OUTPUT_TAG else '')
 OUT=ROOT/f'simulation/results/{BASE_NAME}.json'
@@ -73,7 +74,7 @@ PATCH_Y=50.0
 def make_axis(breaks, max_size):
     out=[]
     wall_intervals={(-38.0,-33.5),(33.5,38.0),(-44.0,-39.5),(39.5,44.0)}
-    weld_intervals={(-41.0,-38.0),(38.0,41.0),(15.0,18.0),(18.0,39.5),(0.0,3.0),(25.0,28.0)}
+    weld_intervals={(-41.0,-38.0),(38.0,41.0),(15.0,18.0),(18.0,39.5),(0.0,3.0),(3.0,16.0),(16.0,18.0),(18.0,20.0),(20.0,25.0),(25.0,28.0)}
     for a,b in zip(breaks[:-1],breaks[1:]):
         interval_size=max_size
         if (round(float(a),8),round(float(b),8)) in wall_intervals:
@@ -288,18 +289,29 @@ def build_mesh():
 
 
 def assemble(mesh):
+    """Assemble the sparse stiffness matrix in bounded element batches.
+
+    Chunking avoids holding the full global COO triplet arrays and their
+    concatenated copies simultaneously on memory-constrained workstations.
+    The mathematical element contributions are unchanged.
+    """
     conn=mesh['conn']; nnode=len(mesh['node_xyz']); ndof=3*nnode
-    rows=[]; cols=[]; vals=[]
+    K=csr_matrix((ndof,ndof),dtype=np.float64)
     arange=np.arange(3,dtype=np.int32)
     for gid,(hx,hy,hz) in enumerate(mesh['unique_sizes']):
         ids=np.flatnonzero(mesh['size_group']==gid)
-        edofs=(conn[ids,:,None]*3+arange[None,None,:]).reshape(-1,24)
+        if not len(ids): continue
         ke=element_stiffness(float(hx),float(hy),float(hz))
-        rows.append(np.repeat(edofs,24,axis=1).ravel())
-        cols.append(np.tile(edofs,(1,24)).ravel())
-        vals.append((mesh['element_fractions'][ids,None]*ke.ravel()[None,:]).ravel())
-    rr=np.concatenate(rows); cc=np.concatenate(cols); vv=np.concatenate(vals)
-    K=coo_matrix((vv,(rr,cc)),shape=(ndof,ndof)).tocsr()
+        for start in range(0,len(ids),ASSEMBLY_CHUNK_ELEMENTS):
+            chunk_ids=ids[start:start+ASSEMBLY_CHUNK_ELEMENTS]
+            edofs=(conn[chunk_ids,:,None]*3+arange[None,None,:]).reshape(-1,24)
+            rows=np.repeat(edofs,24,axis=1).ravel()
+            cols=np.tile(edofs,(1,24)).ravel()
+            vals=(mesh['element_fractions'][chunk_ids,None]*ke.ravel()[None,:]).ravel()
+            K_chunk=coo_matrix((vals,(rows,cols)),shape=(ndof,ndof)).tocsr()
+            K_chunk.sum_duplicates()
+            K=K+K_chunk
+            del chunk_ids,edofs,rows,cols,vals,K_chunk
     K.sum_duplicates()
     return K
 
@@ -472,7 +484,7 @@ def main():
       'schema_version':'1.0','study':'front_arm_v8_rhs_explicit_weld_fea_screen_v1',
       'status':'linear_elastic_explicit_weld_solid_screen_converged_mesh_convergence_pending',
       'method':'3D structured 8-node hexahedral continuum FEM; SciPy sparse conjugate gradient; 2x2x2 Gauss integration; triangular weld hypotenuse cells use exact cut-area fractions as a uniform-strain stiffness weighting.',
-      'solver_controls':{'preconditioner':'diagonal Jacobi','cg_max_iterations':CG_MAXITER,'cg_relative_tolerance':CG_RTOL,'cg_absolute_tolerance':CG_ATOL,'RHS_wall_max_element_edge_mm':min(MAX_SIZE,RHS_WALL_MAX_SIZE),'weld_max_element_edge_mm':WELD_MAX_SIZE,'weld_leg_size_mm_assumed_not_selected':WELD_LEG},
+      'solver_controls':{'preconditioner':'diagonal Jacobi','assembly_chunk_elements':ASSEMBLY_CHUNK_ELEMENTS,'cg_max_iterations':CG_MAXITER,'cg_relative_tolerance':CG_RTOL,'cg_absolute_tolerance':CG_ATOL,'RHS_wall_max_element_edge_mm':min(MAX_SIZE,RHS_WALL_MAX_SIZE),'weld_max_element_edge_mm':WELD_MAX_SIZE,'weld_leg_size_mm_assumed_not_selected':WELD_LEG},
       'units':{'length':'mm','force':'N','stress':'MPa','displacement':'mm'},
       'geometry':{
        'RHS_outer_W_H_wall_mm':[76.0,88.0,4.5],
@@ -483,6 +495,8 @@ def main():
       'mesh':{
        'max_element_edge_mm':MAX_SIZE,
        'weld_max_element_edge_mm':WELD_MAX_SIZE,
+       'weld_refinement_axes_max_element_edge_mm':{'X':WELD_MAX_SIZE,'Y':WELD_MAX_SIZE,'Z':WELD_MAX_SIZE},
+       'weld_refinement_scope':'All six C-weld segments and their adjacent sub-intervals are refined in X, Y and Z, including the four X sub-intervals spanning the lower toe.',
        'explicit_weld_volume_mesh_mm3':mesh['weld_volume_mm3'],
        'fractional_weld_boundary_elements':mesh['fractional_weld_elements'],
        'split_interface_policy':mesh['split_interface_policy'],
