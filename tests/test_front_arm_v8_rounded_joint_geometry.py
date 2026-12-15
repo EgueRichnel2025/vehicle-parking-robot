@@ -102,3 +102,15 @@ def test_all_generated_variants_retain_non_authorization_flags():
     for radius in module.DEFAULT_RADIUS_SCENARIOS_MM:
         flags = module.build_variant(outer_radius_mm=radius)["scope"]
         assert all(value is False for key, value in flags.items() if key != "status")
+
+
+def test_square_outer_saddle_preserves_the_legacy_m5_mounting_patch():
+    module = _module()
+    for radius in module.DEFAULT_RADIUS_SCENARIOS_MM:
+        result = module.build_variant(outer_radius_mm=radius)
+        metrics = result["geometry_metrics"]
+        assert metrics["M5_patch_within_flat_outer_sidewall"] is True
+        assert metrics["saddle_outer_sidewall_top_z_mm"] == 56.0
+        assert metrics["legacy_M5_mounting_center_z_mm"] == 44.5
+        assert len(result["profiles_yz_mm"]["saddle_outer_u"]) == 4
+        assert "section thickness therefore grows" in " ".join(result["limitations"])

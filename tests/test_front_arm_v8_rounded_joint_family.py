@@ -24,6 +24,8 @@ def test_every_variant_has_a_matched_rounded_saddle_and_six_weld_segments():
     for scenario in report["scenarios"]:
         assert scenario["bead_count"] == 6
         assert scenario["geometry"]["geometry_metrics"]["saddle_boundary_match_max_error_mm"] == 0.0
+        assert scenario["geometry"]["geometry_metrics"]["M5_patch_within_flat_outer_sidewall"] is True
+        assert scenario["geometry"]["geometry_metrics"]["saddle_outer_sidewall_top_z_mm"] == 56.0
         assert scenario["geometry"]["parameters"]["saddle_interface_gap_scenario_mm"] == 0.0
         assert scenario["geometry"]["scope"]["fit_acceptance"] is False
         assert len(scenario["mesh_statistics"]) == 8

@@ -89,6 +89,21 @@ def upper_u_path(width_mm: float, height_mm: float, radius_mm: float, z_cut_mm: 
     return pts
 
 
+def square_outer_u_path(width_mm: float, height_mm: float, z_cut_mm: float) -> list[tuple[float, float]]:
+    """Flat external side-wall and crown envelope for preserving the M5 land.
+
+    The RHS-facing inner U profile remains rounded. The external U envelope is
+    intentionally square, so the side-wall mounting land reaches the legacy
+    M5 center height; material thickness consequently grows around the crown.
+    """
+    width = _positive(width_mm, "outer saddle width")
+    height = _positive(height_mm, "outer saddle height")
+    if not _finite(z_cut_mm) or z_cut_mm <= -height / 2 or z_cut_mm >= height / 2:
+        raise ValueError("outer saddle Z cut must lie inside the external profile")
+    return [(-width / 2, float(z_cut_mm)), (-width / 2, height / 2),
+            (width / 2, height / 2), (width / 2, float(z_cut_mm))]
+
+
 def polygon_area(points: list[tuple[float, float]]) -> float:
     if len(points) < 3:
         raise ValueError("polygon needs at least three points")
@@ -156,7 +171,10 @@ def build_variant(
     # A zero gap is a nominal geometric coincidence, not a fit tolerance.
     pocket_width, pocket_height, pocket_radius = w + 2 * gap, h + 2 * gap, r + gap
     saddle_inner = upper_u_path(pocket_width, pocket_height, pocket_radius, zcut, segments_per_corner)
-    saddle_outer = upper_u_path(pocket_width + 2 * plate, pocket_height + 2 * plate, pocket_radius + plate, zcut, segments_per_corner)
+    # Preserve the legacy vertical M5 mounting land at Z=44.5 mm. The RHS-facing
+    # pocket remains rounded, while the saddle exterior stays square and flat;
+    # this intentionally increases section thickness around the upper corners.
+    saddle_outer = square_outer_u_path(pocket_width + 2 * plate, pocket_height + 2 * plate, zcut)
     saddle_polygon = saddle_outer + list(reversed(saddle_inner))
 
     rhs_area = rounded_rectangle_area(w, h, r) - rounded_rectangle_area(inner_width, inner_height, inner_radius)
@@ -229,6 +247,11 @@ def build_variant(
             "saddle_boundary_match_max_error_mm": mismatch,
             "nominal_interface_gap_mm": gap,
             "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap" if gap == 0 else "uniform_offset_profile_scenario",
+            "saddle_outer_sidewall_top_z_mm": (h + 2 * plate + 2 * gap) / 2,
+            "legacy_M5_mounting_center_z_mm": 44.5,
+            "legacy_M5_patch_z_interval_mm": [42.5, 46.5],
+            "M5_patch_within_flat_outer_sidewall": (42.5 >= zcut and 46.5 <= (h + 2 * plate + 2 * gap) / 2),
+            "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners",
         },
         "scope": {
             "status": "rounded_geometry_scenario_only",
@@ -242,6 +265,7 @@ def build_variant(
             "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
             "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
             "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+            "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
             "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
             "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
             "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied.",

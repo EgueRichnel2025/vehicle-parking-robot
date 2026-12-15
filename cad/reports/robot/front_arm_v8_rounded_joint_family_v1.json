@@ -140,107 +140,11 @@
             ],
             [
               -50.0,
-              44.0
-            ],
-            [
-              -49.897338336485724,
-              45.56631430664062
-            ],
-            [
-              -49.59110991546882,
-              47.10582854123025
-            ],
-            [
-              -49.08655439013544,
-              48.59220118838108
-            ],
-            [
-              -48.392304845413264,
-              50.0
-            ],
-            [
-              -47.52024008349482,
-              51.30513714810465
-            ],
-            [
-              -46.48528137423857,
-              52.48528137423857
-            ],
-            [
-              -45.30513714810465,
-              53.520240083494826
-            ],
-            [
-              -44.0,
-              54.392304845413264
-            ],
-            [
-              -42.592201188381075,
-              55.08655439013544
-            ],
-            [
-              -41.10582854123025,
-              55.59110991546882
-            ],
-            [
-              -39.56631430664062,
-              55.897338336485724
-            ],
-            [
-              -38.0,
               56.0
-            ],
-            [
-              38.0,
-              56.0
-            ],
-            [
-              39.56631430664062,
-              55.897338336485724
-            ],
-            [
-              41.10582854123025,
-              55.59110991546882
-            ],
-            [
-              42.592201188381075,
-              55.08655439013544
-            ],
-            [
-              44.0,
-              54.392304845413264
-            ],
-            [
-              45.30513714810465,
-              53.520240083494826
-            ],
-            [
-              46.48528137423857,
-              52.48528137423857
-            ],
-            [
-              47.520240083494826,
-              51.30513714810465
-            ],
-            [
-              48.392304845413264,
-              50.0
-            ],
-            [
-              49.08655439013544,
-              48.592201188381075
-            ],
-            [
-              49.59110991546882,
-              47.10582854123025
-            ],
-            [
-              49.897338336485724,
-              45.56631430664062
             ],
             [
               50.0,
-              44.0
+              56.0
             ],
             [
               50.0,
@@ -254,107 +158,11 @@
             ],
             [
               -50.0,
-              44.0
-            ],
-            [
-              -49.897338336485724,
-              45.56631430664062
-            ],
-            [
-              -49.59110991546882,
-              47.10582854123025
-            ],
-            [
-              -49.08655439013544,
-              48.59220118838108
-            ],
-            [
-              -48.392304845413264,
-              50.0
-            ],
-            [
-              -47.52024008349482,
-              51.30513714810465
-            ],
-            [
-              -46.48528137423857,
-              52.48528137423857
-            ],
-            [
-              -45.30513714810465,
-              53.520240083494826
-            ],
-            [
-              -44.0,
-              54.392304845413264
-            ],
-            [
-              -42.592201188381075,
-              55.08655439013544
-            ],
-            [
-              -41.10582854123025,
-              55.59110991546882
-            ],
-            [
-              -39.56631430664062,
-              55.897338336485724
-            ],
-            [
-              -38.0,
               56.0
-            ],
-            [
-              38.0,
-              56.0
-            ],
-            [
-              39.56631430664062,
-              55.897338336485724
-            ],
-            [
-              41.10582854123025,
-              55.59110991546882
-            ],
-            [
-              42.592201188381075,
-              55.08655439013544
-            ],
-            [
-              44.0,
-              54.392304845413264
-            ],
-            [
-              45.30513714810465,
-              53.520240083494826
-            ],
-            [
-              46.48528137423857,
-              52.48528137423857
-            ],
-            [
-              47.520240083494826,
-              51.30513714810465
-            ],
-            [
-              48.392304845413264,
-              50.0
-            ],
-            [
-              49.08655439013544,
-              48.592201188381075
-            ],
-            [
-              49.59110991546882,
-              47.10582854123025
-            ],
-            [
-              49.897338336485724,
-              45.56631430664062
             ],
             [
               50.0,
-              44.0
+              56.0
             ],
             [
               50.0,
@@ -452,13 +260,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1395.0,
           "rhs_volume_mm3_over_100mm_display_length": 139500.0,
-          "saddle_cross_section_area_mm2": 1761.54926015625,
-          "saddle_volume_mm3": 38754.0837234375,
+          "saddle_cross_section_area_mm2": 1824.0,
+          "saddle_volume_mm3": 40128.0,
           "rhs_outer_profile_point_count": 4,
           "rhs_inner_profile_point_count": 4,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -472,6 +288,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -489,9 +306,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R0MM",
-          "vertices": 64,
-          "edges": 96,
-          "faces": 34,
+          "vertices": 16,
+          "edges": 24,
+          "faces": 10,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -938,107 +755,11 @@
             ],
             [
               -50.0,
-              41.75
-            ],
-            [
-              -49.878089274576794,
-              43.609998239135734
-            ],
-            [
-              -49.514443024619226,
-              45.43817139271093
-            ],
-            [
-              -48.91528333828583,
-              47.20323891120253
-            ],
-            [
-              -48.09086200392825,
-              48.875
-            ],
-            [
-              -47.0552850991501,
-              50.424850363374276
-            ],
-            [
-              -45.8262716319083,
-              51.826271631908305
-            ],
-            [
-              -44.42485036337427,
-              53.0552850991501
-            ],
-            [
-              -42.875,
-              54.09086200392825
-            ],
-            [
-              -41.203238911202526,
-              54.91528333828583
-            ],
-            [
-              -39.43817139271092,
-              55.514443024619226
-            ],
-            [
-              -37.609998239135734,
-              55.878089274576794
-            ],
-            [
-              -35.75,
               56.0
-            ],
-            [
-              35.75,
-              56.0
-            ],
-            [
-              37.609998239135734,
-              55.878089274576794
-            ],
-            [
-              39.43817139271092,
-              55.514443024619226
-            ],
-            [
-              41.20323891120253,
-              54.91528333828583
-            ],
-            [
-              42.875,
-              54.09086200392825
-            ],
-            [
-              44.42485036337427,
-              53.0552850991501
-            ],
-            [
-              45.826271631908305,
-              51.8262716319083
-            ],
-            [
-              47.0552850991501,
-              50.42485036337427
-            ],
-            [
-              48.09086200392825,
-              48.875
-            ],
-            [
-              48.91528333828583,
-              47.20323891120253
-            ],
-            [
-              49.514443024619226,
-              45.43817139271092
-            ],
-            [
-              49.878089274576794,
-              43.609998239135734
             ],
             [
               50.0,
-              41.75
+              56.0
             ],
             [
               50.0,
@@ -1052,107 +773,11 @@
             ],
             [
               -50.0,
-              41.75
-            ],
-            [
-              -49.878089274576794,
-              43.609998239135734
-            ],
-            [
-              -49.514443024619226,
-              45.43817139271093
-            ],
-            [
-              -48.91528333828583,
-              47.20323891120253
-            ],
-            [
-              -48.09086200392825,
-              48.875
-            ],
-            [
-              -47.0552850991501,
-              50.424850363374276
-            ],
-            [
-              -45.8262716319083,
-              51.826271631908305
-            ],
-            [
-              -44.42485036337427,
-              53.0552850991501
-            ],
-            [
-              -42.875,
-              54.09086200392825
-            ],
-            [
-              -41.203238911202526,
-              54.91528333828583
-            ],
-            [
-              -39.43817139271092,
-              55.514443024619226
-            ],
-            [
-              -37.609998239135734,
-              55.878089274576794
-            ],
-            [
-              -35.75,
               56.0
-            ],
-            [
-              35.75,
-              56.0
-            ],
-            [
-              37.609998239135734,
-              55.878089274576794
-            ],
-            [
-              39.43817139271092,
-              55.514443024619226
-            ],
-            [
-              41.20323891120253,
-              54.91528333828583
-            ],
-            [
-              42.875,
-              54.09086200392825
-            ],
-            [
-              44.42485036337427,
-              53.0552850991501
-            ],
-            [
-              45.826271631908305,
-              51.8262716319083
-            ],
-            [
-              47.0552850991501,
-              50.42485036337427
-            ],
-            [
-              48.09086200392825,
-              48.875
-            ],
-            [
-              48.91528333828583,
-              47.20323891120253
-            ],
-            [
-              49.514443024619226,
-              45.43817139271092
-            ],
-            [
-              49.878089274576794,
-              43.609998239135734
             ],
             [
               50.0,
-              41.75
+              56.0
             ],
             [
               50.0,
@@ -1346,13 +971,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1390.6543128087987,
           "rhs_volume_mm3_over_100mm_display_length": 139065.4312808799,
-          "saddle_cross_section_area_mm2": 1738.1302327148428,
-          "saddle_volume_mm3": 38238.86511972654,
+          "saddle_cross_section_area_mm2": 1826.195533822632,
+          "saddle_volume_mm3": 40176.3017440979,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 4,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -1366,6 +999,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -1383,9 +1017,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R2.25MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -1832,107 +1466,11 @@
             ],
             [
               -50.0,
-              39.5
-            ],
-            [
-              -49.85884021266787,
-              41.65368217163085
-            ],
-            [
-              -49.437776133769624,
-              43.770514244191595
-            ],
-            [
-              -48.74401228643623,
-              45.81427663402398
-            ],
-            [
-              -47.78941916244324,
-              47.75
-            ],
-            [
-              -46.59033011480538,
-              49.544563578643896
-            ],
-            [
-              -45.16726188957803,
-              51.167261889578036
-            ],
-            [
-              -43.54456357864389,
-              52.59033011480538
-            ],
-            [
-              -41.75,
-              53.78941916244324
-            ],
-            [
-              -39.81427663402398,
-              54.74401228643623
-            ],
-            [
-              -37.770514244191595,
-              55.43777613376963
-            ],
-            [
-              -35.65368217163085,
-              55.85884021266787
-            ],
-            [
-              -33.5,
               56.0
-            ],
-            [
-              33.5,
-              56.0
-            ],
-            [
-              35.653682171630855,
-              55.85884021266787
-            ],
-            [
-              37.77051424419159,
-              55.43777613376963
-            ],
-            [
-              39.81427663402398,
-              54.74401228643623
-            ],
-            [
-              41.75,
-              53.78941916244324
-            ],
-            [
-              43.54456357864389,
-              52.59033011480538
-            ],
-            [
-              45.167261889578036,
-              51.16726188957803
-            ],
-            [
-              46.59033011480538,
-              49.54456357864389
-            ],
-            [
-              47.78941916244324,
-              47.75
-            ],
-            [
-              48.74401228643623,
-              45.81427663402398
-            ],
-            [
-              49.43777613376963,
-              43.77051424419159
-            ],
-            [
-              49.85884021266787,
-              41.65368217163085
             ],
             [
               50.0,
-              39.5
+              56.0
             ],
             [
               50.0,
@@ -1946,107 +1484,11 @@
             ],
             [
               -50.0,
-              39.5
-            ],
-            [
-              -49.85884021266787,
-              41.65368217163085
-            ],
-            [
-              -49.437776133769624,
-              43.770514244191595
-            ],
-            [
-              -48.74401228643623,
-              45.81427663402398
-            ],
-            [
-              -47.78941916244324,
-              47.75
-            ],
-            [
-              -46.59033011480538,
-              49.544563578643896
-            ],
-            [
-              -45.16726188957803,
-              51.167261889578036
-            ],
-            [
-              -43.54456357864389,
-              52.59033011480538
-            ],
-            [
-              -41.75,
-              53.78941916244324
-            ],
-            [
-              -39.81427663402398,
-              54.74401228643623
-            ],
-            [
-              -37.770514244191595,
-              55.43777613376963
-            ],
-            [
-              -35.65368217163085,
-              55.85884021266787
-            ],
-            [
-              -33.5,
               56.0
-            ],
-            [
-              33.5,
-              56.0
-            ],
-            [
-              35.653682171630855,
-              55.85884021266787
-            ],
-            [
-              37.77051424419159,
-              55.43777613376963
-            ],
-            [
-              39.81427663402398,
-              54.74401228643623
-            ],
-            [
-              41.75,
-              53.78941916244324
-            ],
-            [
-              43.54456357864389,
-              52.59033011480538
-            ],
-            [
-              45.167261889578036,
-              51.16726188957803
-            ],
-            [
-              46.59033011480538,
-              49.54456357864389
-            ],
-            [
-              47.78941916244324,
-              47.75
-            ],
-            [
-              48.74401228643623,
-              45.81427663402398
-            ],
-            [
-              49.43777613376963,
-              43.77051424419159
-            ],
-            [
-              49.85884021266787,
-              41.65368217163085
             ],
             [
               50.0,
-              39.5
+              56.0
             ],
             [
               50.0,
@@ -2240,13 +1682,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1377.6172512351932,
           "rhs_volume_mm3_over_100mm_display_length": 137761.7251235193,
-          "saddle_cross_section_area_mm2": 1714.7112052734356,
-          "saddle_volume_mm3": 37723.64651601558,
+          "saddle_cross_section_area_mm2": 1832.7821352905275,
+          "saddle_volume_mm3": 40321.20697639161,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 4,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -2260,6 +1710,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -2277,9 +1728,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R4.5MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -2918,107 +2369,11 @@
             ],
             [
               -50.0,
-              37.25
-            ],
-            [
-              -49.83959115075895,
-              39.69736610412597
-            ],
-            [
-              -49.36110924292003,
-              42.10285709567227
-            ],
-            [
-              -48.57274123458663,
-              44.42531435684543
-            ],
-            [
-              -47.487976320958225,
-              46.625
-            ],
-            [
-              -46.125375130460654,
-              48.664276793913515
-            ],
-            [
-              -44.50825214724777,
-              50.50825214724777
-            ],
-            [
-              -42.664276793913515,
-              52.12537513046066
-            ],
-            [
-              -40.625,
-              53.487976320958225
-            ],
-            [
-              -38.42531435684543,
-              54.57274123458663
-            ],
-            [
-              -36.10285709567226,
-              55.36110924292003
-            ],
-            [
-              -33.69736610412597,
-              55.83959115075895
-            ],
-            [
-              -31.25,
               56.0
-            ],
-            [
-              31.25,
-              56.0
-            ],
-            [
-              33.69736610412597,
-              55.83959115075895
-            ],
-            [
-              36.10285709567226,
-              55.36110924292003
-            ],
-            [
-              38.42531435684543,
-              54.57274123458663
-            ],
-            [
-              40.625,
-              53.487976320958225
-            ],
-            [
-              42.664276793913515,
-              52.12537513046066
-            ],
-            [
-              44.50825214724777,
-              50.50825214724777
-            ],
-            [
-              46.12537513046066,
-              48.664276793913515
-            ],
-            [
-              47.487976320958225,
-              46.625
-            ],
-            [
-              48.57274123458663,
-              44.42531435684543
-            ],
-            [
-              49.36110924292003,
-              42.10285709567226
-            ],
-            [
-              49.83959115075895,
-              39.69736610412597
             ],
             [
               50.0,
-              37.25
+              56.0
             ],
             [
               50.0,
@@ -3032,107 +2387,11 @@
             ],
             [
               -50.0,
-              37.25
-            ],
-            [
-              -49.83959115075895,
-              39.69736610412597
-            ],
-            [
-              -49.36110924292003,
-              42.10285709567227
-            ],
-            [
-              -48.57274123458663,
-              44.42531435684543
-            ],
-            [
-              -47.487976320958225,
-              46.625
-            ],
-            [
-              -46.125375130460654,
-              48.664276793913515
-            ],
-            [
-              -44.50825214724777,
-              50.50825214724777
-            ],
-            [
-              -42.664276793913515,
-              52.12537513046066
-            ],
-            [
-              -40.625,
-              53.487976320958225
-            ],
-            [
-              -38.42531435684543,
-              54.57274123458663
-            ],
-            [
-              -36.10285709567226,
-              55.36110924292003
-            ],
-            [
-              -33.69736610412597,
-              55.83959115075895
-            ],
-            [
-              -31.25,
               56.0
-            ],
-            [
-              31.25,
-              56.0
-            ],
-            [
-              33.69736610412597,
-              55.83959115075895
-            ],
-            [
-              36.10285709567226,
-              55.36110924292003
-            ],
-            [
-              38.42531435684543,
-              54.57274123458663
-            ],
-            [
-              40.625,
-              53.487976320958225
-            ],
-            [
-              42.664276793913515,
-              52.12537513046066
-            ],
-            [
-              44.50825214724777,
-              50.50825214724777
-            ],
-            [
-              46.12537513046066,
-              48.664276793913515
-            ],
-            [
-              47.487976320958225,
-              46.625
-            ],
-            [
-              48.57274123458663,
-              44.42531435684543
-            ],
-            [
-              49.36110924292003,
-              42.10285709567226
-            ],
-            [
-              49.83959115075895,
-              39.69736610412597
             ],
             [
               50.0,
-              37.25
+              56.0
             ],
             [
               50.0,
@@ -3326,13 +2585,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1360.2345024703864,
           "rhs_volume_mm3_over_100mm_display_length": 136023.45024703862,
-          "saddle_cross_section_area_mm2": 1691.2921778320292,
-          "saddle_volume_mm3": 37208.42791230464,
+          "saddle_cross_section_area_mm2": 1843.7598044036865,
+          "saddle_volume_mm3": 40562.7156968811,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 52,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -3346,6 +2613,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -3363,9 +2631,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R6.75MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -4004,107 +3272,11 @@
             ],
             [
               -50.0,
-              35.0
-            ],
-            [
-              -49.82034208885002,
-              37.74105003662108
-            ],
-            [
-              -49.28444235207043,
-              40.43519994715294
-            ],
-            [
-              -48.40147018273702,
-              43.036352079666884
-            ],
-            [
-              -47.18653347947321,
-              45.5
-            ],
-            [
-              -45.66042014611594,
-              47.78399000918314
-            ],
-            [
-              -43.8492424049175,
-              49.8492424049175
-            ],
-            [
-              -41.783990009183135,
-              51.66042014611594
-            ],
-            [
-              -39.49999999999999,
-              53.18653347947321
-            ],
-            [
-              -37.036352079666884,
-              54.40147018273702
-            ],
-            [
-              -34.43519994715294,
-              55.284442352070435
-            ],
-            [
-              -31.741050036621083,
-              55.82034208885002
-            ],
-            [
-              -29.0,
               56.0
-            ],
-            [
-              29.0,
-              56.0
-            ],
-            [
-              31.741050036621086,
-              55.82034208885002
-            ],
-            [
-              34.43519994715294,
-              55.284442352070435
-            ],
-            [
-              37.036352079666884,
-              54.40147018273702
-            ],
-            [
-              39.5,
-              53.18653347947321
-            ],
-            [
-              41.783990009183135,
-              51.66042014611594
-            ],
-            [
-              43.8492424049175,
-              49.8492424049175
-            ],
-            [
-              45.66042014611594,
-              47.783990009183135
-            ],
-            [
-              47.18653347947321,
-              45.5
-            ],
-            [
-              48.40147018273702,
-              43.036352079666884
-            ],
-            [
-              49.284442352070435,
-              40.43519994715294
-            ],
-            [
-              49.82034208885002,
-              37.74105003662108
             ],
             [
               50.0,
-              35.0
+              56.0
             ],
             [
               50.0,
@@ -4118,107 +3290,11 @@
             ],
             [
               -50.0,
-              35.0
-            ],
-            [
-              -49.82034208885002,
-              37.74105003662108
-            ],
-            [
-              -49.28444235207043,
-              40.43519994715294
-            ],
-            [
-              -48.40147018273702,
-              43.036352079666884
-            ],
-            [
-              -47.18653347947321,
-              45.5
-            ],
-            [
-              -45.66042014611594,
-              47.78399000918314
-            ],
-            [
-              -43.8492424049175,
-              49.8492424049175
-            ],
-            [
-              -41.783990009183135,
-              51.66042014611594
-            ],
-            [
-              -39.49999999999999,
-              53.18653347947321
-            ],
-            [
-              -37.036352079666884,
-              54.40147018273702
-            ],
-            [
-              -34.43519994715294,
-              55.284442352070435
-            ],
-            [
-              -31.741050036621083,
-              55.82034208885002
-            ],
-            [
-              -29.0,
               56.0
-            ],
-            [
-              29.0,
-              56.0
-            ],
-            [
-              31.741050036621086,
-              55.82034208885002
-            ],
-            [
-              34.43519994715294,
-              55.284442352070435
-            ],
-            [
-              37.036352079666884,
-              54.40147018273702
-            ],
-            [
-              39.5,
-              53.18653347947321
-            ],
-            [
-              41.783990009183135,
-              51.66042014611594
-            ],
-            [
-              43.8492424049175,
-              49.8492424049175
-            ],
-            [
-              45.66042014611594,
-              47.783990009183135
-            ],
-            [
-              47.18653347947321,
-              45.5
-            ],
-            [
-              48.40147018273702,
-              43.036352079666884
-            ],
-            [
-              49.284442352070435,
-              40.43519994715294
-            ],
-            [
-              49.82034208885002,
-              37.74105003662108
             ],
             [
               50.0,
-              35.0
+              56.0
             ],
             [
               50.0,
@@ -4412,13 +3488,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1342.8517537055804,
           "rhs_volume_mm3_over_100mm_display_length": 134285.17537055805,
-          "saddle_cross_section_area_mm2": 1667.873150390623,
-          "saddle_volume_mm3": 36693.20930859371,
+          "saddle_cross_section_area_mm2": 1859.1285411621095,
+          "saddle_volume_mm3": 40900.82790556641,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 52,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -4432,6 +3516,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -4449,9 +3534,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R9MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -5090,107 +4175,11 @@
             ],
             [
               -50.0,
-              30.5
-            ],
-            [
-              -49.78184396503217,
-              33.82841790161132
-            ],
-            [
-              -49.13110857037124,
-              37.09988565011429
-            ],
-            [
-              -48.05892807903781,
-              40.25842752530979
-            ],
-            [
-              -46.583647796503186,
-              43.25
-            ],
-            [
-              -44.730510177426495,
-              46.02341643972238
-            ],
-            [
-              -42.531222920256965,
-              48.531222920256965
-            ],
-            [
-              -40.023416439722375,
-              50.730510177426495
-            ],
-            [
-              -37.24999999999999,
-              52.583647796503186
-            ],
-            [
-              -34.258427525309784,
-              54.05892807903781
-            ],
-            [
-              -31.09988565011428,
-              55.13110857037124
-            ],
-            [
-              -27.828417901611317,
-              55.78184396503217
-            ],
-            [
-              -24.5,
               56.0
-            ],
-            [
-              24.5,
-              56.0
-            ],
-            [
-              27.828417901611317,
-              55.78184396503217
-            ],
-            [
-              31.09988565011428,
-              55.13110857037124
-            ],
-            [
-              34.25842752530979,
-              54.05892807903781
-            ],
-            [
-              37.25,
-              52.583647796503186
-            ],
-            [
-              40.023416439722375,
-              50.730510177426495
-            ],
-            [
-              42.531222920256965,
-              48.531222920256965
-            ],
-            [
-              44.730510177426495,
-              46.023416439722375
-            ],
-            [
-              46.583647796503186,
-              43.25
-            ],
-            [
-              48.05892807903781,
-              40.25842752530979
-            ],
-            [
-              49.13110857037124,
-              37.09988565011428
-            ],
-            [
-              49.78184396503217,
-              33.82841790161132
             ],
             [
               50.0,
-              30.5
+              56.0
             ],
             [
               50.0,
@@ -5204,107 +4193,11 @@
             ],
             [
               -50.0,
-              30.5
-            ],
-            [
-              -49.78184396503217,
-              33.82841790161132
-            ],
-            [
-              -49.13110857037124,
-              37.09988565011429
-            ],
-            [
-              -48.05892807903781,
-              40.25842752530979
-            ],
-            [
-              -46.583647796503186,
-              43.25
-            ],
-            [
-              -44.730510177426495,
-              46.02341643972238
-            ],
-            [
-              -42.531222920256965,
-              48.531222920256965
-            ],
-            [
-              -40.023416439722375,
-              50.730510177426495
-            ],
-            [
-              -37.24999999999999,
-              52.583647796503186
-            ],
-            [
-              -34.258427525309784,
-              54.05892807903781
-            ],
-            [
-              -31.09988565011428,
-              55.13110857037124
-            ],
-            [
-              -27.828417901611317,
-              55.78184396503217
-            ],
-            [
-              -24.5,
               56.0
-            ],
-            [
-              24.5,
-              56.0
-            ],
-            [
-              27.828417901611317,
-              55.78184396503217
-            ],
-            [
-              31.09988565011428,
-              55.13110857037124
-            ],
-            [
-              34.25842752530979,
-              54.05892807903781
-            ],
-            [
-              37.25,
-              52.583647796503186
-            ],
-            [
-              40.023416439722375,
-              50.730510177426495
-            ],
-            [
-              42.531222920256965,
-              48.531222920256965
-            ],
-            [
-              44.730510177426495,
-              46.023416439722375
-            ],
-            [
-              46.583647796503186,
-              43.25
-            ],
-            [
-              48.05892807903781,
-              40.25842752530979
-            ],
-            [
-              49.13110857037124,
-              37.09988565011428
-            ],
-            [
-              49.78184396503217,
-              33.82841790161132
             ],
             [
               50.0,
-              30.5
+              56.0
             ],
             [
               50.0,
@@ -5498,13 +4391,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1308.086256175966,
           "rhs_volume_mm3_over_100mm_display_length": 130808.62561759658,
-          "saddle_cross_section_area_mm2": 1621.0350955078102,
-          "saddle_volume_mm3": 35662.772101171824,
+          "saddle_cross_section_area_mm2": 1903.039217614747,
+          "saddle_volume_mm3": 41866.862787524435,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 52,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -5518,6 +4419,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -5535,9 +4437,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R13.5MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -6176,107 +5078,11 @@
             ],
             [
               -50.0,
-              26.0
-            ],
-            [
-              -49.74334584121431,
-              29.915785766601548
-            ],
-            [
-              -48.97777478867205,
-              33.76457135307563
-            ],
-            [
-              -47.7163859753386,
-              37.4805029709527
-            ],
-            [
-              -45.98076211353316,
-              41.0
-            ],
-            [
-              -43.80060020873705,
-              44.26284287026162
-            ],
-            [
-              -41.21320343559643,
-              47.21320343559643
-            ],
-            [
-              -38.26284287026162,
-              49.80060020873705
-            ],
-            [
-              -34.99999999999999,
-              51.98076211353316
-            ],
-            [
-              -31.480502970952692,
-              53.7163859753386
-            ],
-            [
-              -27.764571353075624,
-              54.97777478867205
-            ],
-            [
-              -23.915785766601548,
-              55.74334584121431
-            ],
-            [
-              -19.999999999999996,
               56.0
-            ],
-            [
-              20.0,
-              56.0
-            ],
-            [
-              23.91578576660155,
-              55.74334584121431
-            ],
-            [
-              27.764571353075624,
-              54.97777478867205
-            ],
-            [
-              31.480502970952696,
-              53.7163859753386
-            ],
-            [
-              35.0,
-              51.98076211353316
-            ],
-            [
-              38.26284287026162,
-              49.80060020873705
-            ],
-            [
-              41.21320343559643,
-              47.21320343559643
-            ],
-            [
-              43.80060020873705,
-              44.26284287026162
-            ],
-            [
-              45.98076211353316,
-              41.0
-            ],
-            [
-              47.7163859753386,
-              37.48050297095269
-            ],
-            [
-              48.97777478867205,
-              33.764571353075624
-            ],
-            [
-              49.74334584121431,
-              29.915785766601548
             ],
             [
               50.0,
-              26.0
+              56.0
             ],
             [
               50.0,
@@ -6290,107 +5096,11 @@
             ],
             [
               -50.0,
-              26.0
-            ],
-            [
-              -49.74334584121431,
-              29.915785766601548
-            ],
-            [
-              -48.97777478867205,
-              33.76457135307563
-            ],
-            [
-              -47.7163859753386,
-              37.4805029709527
-            ],
-            [
-              -45.98076211353316,
-              41.0
-            ],
-            [
-              -43.80060020873705,
-              44.26284287026162
-            ],
-            [
-              -41.21320343559643,
-              47.21320343559643
-            ],
-            [
-              -38.26284287026162,
-              49.80060020873705
-            ],
-            [
-              -34.99999999999999,
-              51.98076211353316
-            ],
-            [
-              -31.480502970952692,
-              53.7163859753386
-            ],
-            [
-              -27.764571353075624,
-              54.97777478867205
-            ],
-            [
-              -23.915785766601548,
-              55.74334584121431
-            ],
-            [
-              -19.999999999999996,
               56.0
-            ],
-            [
-              20.0,
-              56.0
-            ],
-            [
-              23.91578576660155,
-              55.74334584121431
-            ],
-            [
-              27.764571353075624,
-              54.97777478867205
-            ],
-            [
-              31.480502970952696,
-              53.7163859753386
-            ],
-            [
-              35.0,
-              51.98076211353316
-            ],
-            [
-              38.26284287026162,
-              49.80060020873705
-            ],
-            [
-              41.21320343559643,
-              47.21320343559643
-            ],
-            [
-              43.80060020873705,
-              44.26284287026162
-            ],
-            [
-              45.98076211353316,
-              41.0
-            ],
-            [
-              47.7163859753386,
-              37.48050297095269
-            ],
-            [
-              48.97777478867205,
-              33.764571353075624
-            ],
-            [
-              49.74334584121431,
-              29.915785766601548
             ],
             [
               50.0,
-              26.0
+              56.0
             ],
             [
               50.0,
@@ -6584,13 +5294,21 @@
         "geometry_metrics": {
           "rhs_cross_section_metal_area_mm2": 1273.3207586463532,
           "rhs_volume_mm3_over_100mm_display_length": 127332.07586463532,
-          "saddle_cross_section_area_mm2": 1574.197040624997,
-          "saddle_volume_mm3": 34632.33489374993,
+          "saddle_cross_section_area_mm2": 1964.5141646484399,
+          "saddle_volume_mm3": 43219.311622265675,
           "rhs_outer_profile_point_count": 52,
           "rhs_inner_profile_point_count": 52,
           "saddle_boundary_match_max_error_mm": 0.0,
           "nominal_interface_gap_mm": 0.0,
-          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap"
+          "expected_rhs_saddle_interface_relation": "coincident_profiles_at_zero_gap",
+          "saddle_outer_sidewall_top_z_mm": 56.0,
+          "legacy_M5_mounting_center_z_mm": 44.5,
+          "legacy_M5_patch_z_interval_mm": [
+            42.5,
+            46.5
+          ],
+          "M5_patch_within_flat_outer_sidewall": true,
+          "saddle_section_strategy": "rounded_inner_pocket_with_square_external_sidewall_and_crown_to_preserve_M5_mounting_land; section thickness grows near upper corners"
         },
         "scope": {
           "status": "rounded_geometry_scenario_only",
@@ -6604,6 +5322,7 @@
           "All RHS dimensions are inherited nominal scenario inputs, not measurements or certified specifications.",
           "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
           "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+          "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
           "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
           "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
           "No structural calculation, contact/friction, stress, fatigue, pass/fail, manufacturing, lifting or loaded telescopic-operation conclusion is implied."
@@ -6621,9 +5340,9 @@
         },
         {
           "object": "SADDLE_U_MATCHED_R18MM",
-          "vertices": 112,
-          "edges": 168,
-          "faces": 58,
+          "vertices": 64,
+          "edges": 96,
+          "faces": 34,
           "non_manifold_edges": 0,
           "boundary_edges": 0,
           "wire_edges": 0
@@ -6818,9 +5537,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R0MM",
-      "vertices": 64,
-      "edges": 96,
-      "faces": 34,
+      "vertices": 16,
+      "edges": 24,
+      "faces": 10,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -6890,9 +5609,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R2.25MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -6962,9 +5681,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R4.5MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -7034,9 +5753,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R6.75MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -7106,9 +5825,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R9MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -7178,9 +5897,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R13.5MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -7250,9 +5969,9 @@
     },
     {
       "object": "SADDLE_U_MATCHED_R18MM",
-      "vertices": 112,
-      "edges": 168,
-      "faces": 58,
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
       "non_manifold_edges": 0,
       "boundary_edges": 0,
       "wire_edges": 0
@@ -7335,6 +6054,7 @@
     "The RHS inner corner radius is approximated as max(outer radius minus wall thickness, zero); this is not a certified hollow-section corner-thickness construction.",
     "The curved toe/root transition between segments is not a qualified continuous weld path; segment overlap and blending require detailed joint design.",
     "The saddle inner U boundary follows the RHS outer profile with the declared scenario gap; zero gap denotes coincident geometry, not an accepted fit or tolerance.",
+    "The saddle outer side walls and crown remain square/flat to preserve the legacy M5 mounting patch at Z=44.5 mm; section thickness therefore grows around the rounded RHS upper corners and is not a uniform 12 mm offset.",
     "Weld beads are ideal triangular fillet proxies with analytically tapered longitudinal run-outs; no welding process, code, WPS/PQR, HAZ, defects, shrinkage or fatigue is represented.",
     "The RHS inner corner is an approximate offset proxy; it is not a certified hollow-section corner model.",
     "The weld beads are ideal triangular solids with tapered end run-outs. The segment junctions are not fillet-blended or code-qualified.",

@@ -24,14 +24,18 @@ Les paramètres dimensionnels de départ proviennent des rapports du concept V8,
 
 Le jeu nul impose une coïncidence mathématique des surfaces RHS/selle pour la comparaison de forme. Il ne signifie ni ajustement accepté, ni tolérance zéro réaliste, ni absence de contrainte d'assemblage. Le script accepte aussi un jeu de scénario `--interface-gap-mm` différent de zéro.
 
+La face extérieure de la selle reste volontairement carrée : ses jambes latérales continuent jusqu'à `Z=56 mm` et son flanc vertical garde la zone du patch M5 historique (`Z=42,5..46,5 mm`, centre `Z=44,5 mm`). Le profil intérieur est arrondi, mais l'enveloppe extérieure n'est donc pas un simple décalage uniforme de 12 mm. La section s'épaissit autour du coin supérieur. Cette solution préserve la géométrie du plan de fixation historique en CAO ; les dégagements des vis, le filet réel, la tenue locale et le montage doivent encore être revérifiés.
+
 ## Géométrie produite
 
 Chaque variante comprend :
 
 1. un RHS creux de longueur de visualisation 100 mm, à quatre coins extérieurs arrondis ;
-2. une selle monobloc en U dont le profil intérieur suit le profil extérieur arrondi du RHS avec le jeu de scénario déclaré et dont l'enveloppe extérieure est décalée de l'épaisseur nominale de 12 mm ;
+2. une selle monobloc en U dont le profil intérieur suit le profil extérieur arrondi du RHS avec le jeu de scénario déclaré, tout en conservant des faces extérieures latérales et une couronne planes ;
 3. six segments de cordon triangulaire idéalisés, trois de chaque côté : un talon inférieur longitudinal et deux retours en bout ;
 4. des run-outs effilés selon une loi semi-ellipsoïdale simplifiée sur la section triangulaire.
+
+Le patch de fixation M5 historique est conservé sur le flanc externe vertical de la selle. Ce choix épaissit le matériau de selle au niveau du coin arrondi ; il faudra vérifier masse, usinabilité, dégagement des outils et concentration de contraintes.
 
 Le rayon intérieur du RHS est approximé par `max(R_ext − t, 0)`. Pour les petits rayons où `R_ext < t`, cette règle produit un coin intérieur vif ; elle ne décrit pas avec précision l'épaisseur réelle dans le coin d'un profil creux industriel. Elle est explicitement un proxy géométrique.
 
