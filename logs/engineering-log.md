@@ -2120,3 +2120,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Suite complète après ajout du test de convergence et de l'équivalence d'assemblage :25 tests passés en4,02s. `py_compile` et `git diff --check` sont propres au dernier contrôle.
 - Aucun commit/push pour cette extension au moment de l'entrée ; à faire après tests et contrôles de cohérence.
 
+
+
+## 2026-12-15 — Contrat métrologique du joint V8
+
+- Suite au non-aboutissement de la convergence locale sur les arêtes idéalisées, préparation d'une étape préalable de métrologie plutôt que d'un raffinement supplémentaire sans géométrie physique.
+- Création du formulaire versionné `cad/reports/robot/front_arm_v8_joint_metrology_input_v1.json` avec 27 caractéristiques attendues : dimensions et épaisseurs RHS, quatre rayons extérieurs, position de la couture, dimensions et rayons de poche, jeux à blanc, et profil/terminaisons du cordon. Le formulaire est volontairement vide : aucune dimension nominale du modèle précédent n'est copiée comme mesure.
+- Création du validateur `front_arm_v8_joint_metrology_v1.py`. Il exige au moins trois stations par caractéristique et la traçabilité méthode/instrument/résolution/incertitude ; il rapporte min/max/moyenne/étendue et rejette les valeurs non physiques, observations invalides et stations répétées. Le rapport initial est `incomplete_measurements`, 0/27 caractéristique complète, sans erreur de structure.
+- Le rapport garde explicitement `design_acceptance`, `fit_acceptance` à null et `fea_restart_authorized` / `manufacturing_release_authorized` à false même lorsque le formulaire serait rempli. La complétude métrologique déclenche une revue d'ingénierie, pas une approbation automatique.
+- Ajout du protocole de relevé `docs/mechanical/front-arm-v8-joint-metrology-input-v1.md` : repère local X/Y/Z, stations de mesure, méthodes indicatives, précautions sur l'épaisseur RHS, assemblage à blanc sans forçage et profil de cordon sur coupon représentatif. Lien ajouté au README.
+- Tests dédiés :4 passés ; cas template vide, entrée complète uniquement « pending engineering review », valeurs dimensionnelles invalides/doublons de station, et couverture insuffisante de deux lectures. Les essais synthétiques servent au test du validateur, pas à décrire une pièce réelle.
+- Aucun nouveau calcul FEM, aucune géométrie CAD finie, aucune cote de rayon/jeu présumée. Les mesures physiques, l'identification matière, le procédé/coupon soudé et la vérification indépendante restent à obtenir. Aucun dimensionnement, pass/fail, libération fabrication, mouvement télescopique sous charge véhicule ou levage autorisé.
