@@ -1,15 +1,24 @@
-import bpy, json, math
+import bpy, json, math, os
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT=Path('/media/richnel/Richnel_disque/Projet/vehicle-parking-robot')
 SCENE=ROOT/'cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v5.blend'
-OUT=ROOT/'cad/reports/robot/front_arm_deployment_sequence_v5_collision_validation.json'
+DEFAULT_OUT=ROOT/'cad/reports/robot/front_arm_deployment_sequence_v5_collision_validation.json'
+ROOT_OFFSET_Z_MM=float(os.environ.get('FRONT_ARM_ROOT_OFFSET_Z_MM','0'))
+OUT=Path(os.environ.get('FRONT_ARM_VALIDATION_OUT',str(DEFAULT_OUT)))
 bpy.ops.wm.open_mainfile(filepath=str(SCENE)); scene=bpy.context.scene
 
 lift=bpy.data.objects['Front_Left_Lift_Control_V5']
 yaw=bpy.data.objects['Front_Left_Yaw_Control_V5']
+if abs(ROOT_OFFSET_Z_MM)>1e-9:
+    offset_root=bpy.data.objects.new('Conditional_Front_Arm_Root_Offset_Z',None)
+    scene.collection.objects.link(offset_root)
+    offset_root.location=(0.0,0.0,ROOT_OFFSET_Z_MM/1000.0)
+    offset_root.empty_display_type='PLAIN_AXES'
+    lift.parent=offset_root
+    lift.matrix_parent_inverse=Matrix.Identity(4)
 stage1=bpy.data.objects['Front_Left_Telescopic_Stage_1_Control_V5']
 stage2=bpy.data.objects['Front_Left_Telescopic_Stage_2_Control_V5']
 stage3=bpy.data.objects['Front_Left_Telescopic_Stage_3_Control_V5']
@@ -244,6 +253,7 @@ def summarize(items):
          'obstacle_meshes':items[0]['obstacle_meshes'] if items else 0,
          'total_exact_intersections':sum(x['exact_triangle_intersections'] for x in items),
          'collision_free_all_samples':all(x['collision_free'] for x in items),
+         'colliding_state_count':sum(1 for x in items if not x['collision_free']),
          'colliding_states':[x['label'] for x in items if not x['collision_free']][:30]}
 summary={k:summarize(v) for k,v in results.items()}
 
@@ -333,6 +343,28 @@ interstage_summary={
  'scope':'Exact triangle checks of each child-stage assembly (channel, wear pads for next interface, pad retainers, retention stud/washer and lock bosses) against the host-stage assembly (channel, pads, pad retainers and slotted floor) throughout all sampled extension states. Lock-pin shafts/heads are excluded from these moving clearance pairs because they are intentionally inserted through the matching host/child bores at the stowed and deployed lock positions; their diameter-to-bore clearance is checked analytically.'
 }
 
+def box_bounds_mm(obj):
+    b=bounds(obj)
+    return [[round(float(v)*1000,3) for v in axis] for axis in b]
+
+def dimensions_mm(obj):
+    b=box_bounds_mm(obj)
+    return [round(axis[1]-axis[0],3) for axis in b]
+
+reference_names=[
+    'Front_Compact_v2_deployed_35',
+    'Front_Left_Telescopic_Base_Bottom',
+    'Front_Left_Telescopic_Base_Side_L',
+    'Front_Left_Telescopic_Base_Side_R',
+]
+reference_objects={name:bpy.data.objects.get(name) for name in reference_names}
+summary['front_arm_mount_geometry_reference']={
+    name:{'world_bounds_mm':box_bounds_mm(obj),'world_aabb_dimensions_mm':dimensions_mm(obj)}
+    for name,obj in reference_objects.items() if obj is not None
+}
+summary['front_arm_root_control_world_position_mm']=[round(float(v)*1000,3) for v in lift.matrix_world.translation]
+summary['scenario']='baseline_v5' if abs(ROOT_OFFSET_Z_MM)<=1e-9 else 'conditional_rigid_front_arm_root_offset'
+summary['assumed_root_offset_z_mm']=ROOT_OFFSET_Z_MM
 summary['stored_envelope_mm']={'x':envelope[0],'y':envelope[1],'z':envelope[2]}
 summary['within_nominal_compact_envelope']=within
 summary['interstage_clearance_validation']=interstage_summary
@@ -347,10 +379,12 @@ summary['decisions']={
  'active_shoe_handover':'stored shoe hidden / deployed V6 shoe shown; pickup coupling not modelled'
 }
 OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-# Update main sequence report with actual validator results.
-main=ROOT/'cad/reports/robot/front_arm_deployment_sequence_v5.json'
-d=json.loads(main.read_text(encoding='utf-8')); d['collision_validation']=summary
-d['status']='validated' if all(x['collision_free_all_samples'] for x in summary.values() if isinstance(x,dict) and 'collision_free_all_samples' in x) and within and interstage_summary['collision_free_all_samples'] and lock_pin_fit_summary['all_shaft_bore_paths_clear'] else 'validation_has_issues'
-main.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+# Only a zero-offset run is allowed to refresh the canonical baseline report.
+if abs(ROOT_OFFSET_Z_MM)<=1e-9 and OUT.resolve()==DEFAULT_OUT.resolve():
+ main=ROOT/'cad/reports/robot/front_arm_deployment_sequence_v5.json'
+ d=json.loads(main.read_text(encoding='utf-8')); d['collision_validation']=summary
+ d['status']='validated' if all(x['collision_free_all_samples'] for x in summary.values() if isinstance(x,dict) and 'collision_free_all_samples' in x) and within and interstage_summary['collision_free_all_samples'] and lock_pin_fit_summary['all_shaft_bore_paths_clear'] else 'validation_has_issues'
+ main.write_text(json.dumps(d,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print('ROOT_OFFSET_Z_MM',ROOT_OFFSET_Z_MM)
 print('SUMMARY',json.dumps(summary,indent=2,ensure_ascii=False))
 print('REPORT',OUT)

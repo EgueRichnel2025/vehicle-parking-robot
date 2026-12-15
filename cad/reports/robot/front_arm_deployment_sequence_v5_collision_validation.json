@@ -5,6 +5,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "yaw": {
@@ -13,6 +14,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "stow_slide": {
@@ -21,6 +23,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "telescope_extension": {
@@ -29,6 +32,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "tip_vertical_alignment": {
@@ -37,6 +41,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "tip_unfold": {
@@ -45,6 +50,7 @@
     "obstacle_meshes": 199,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
   "tip_drop": {
@@ -53,8 +59,102 @@
     "obstacle_meshes": 197,
     "total_exact_intersections": 0,
     "collision_free_all_samples": true,
+    "colliding_state_count": 0,
     "colliding_states": []
   },
+  "front_arm_mount_geometry_reference": {
+    "Front_Compact_v2_deployed_35": {
+      "world_bounds_mm": [
+        [
+          -1169.0,
+          -1135.0
+        ],
+        [
+          -137.0,
+          -103.0
+        ],
+        [
+          56.0,
+          68.0
+        ]
+      ],
+      "world_aabb_dimensions_mm": [
+        34.0,
+        34.0,
+        12.0
+      ]
+    },
+    "Front_Left_Telescopic_Base_Bottom": {
+      "world_bounds_mm": [
+        [
+          -1179.17,
+          -1125.17
+        ],
+        [
+          -306.0,
+          -120.0
+        ],
+        [
+          98.0,
+          100.0
+        ]
+      ],
+      "world_aabb_dimensions_mm": [
+        54.0,
+        186.0,
+        2.0
+      ]
+    },
+    "Front_Left_Telescopic_Base_Side_L": {
+      "world_bounds_mm": [
+        [
+          -1127.17,
+          -1125.17
+        ],
+        [
+          -306.0,
+          -120.0
+        ],
+        [
+          100.0,
+          114.0
+        ]
+      ],
+      "world_aabb_dimensions_mm": [
+        2.0,
+        186.0,
+        14.0
+      ]
+    },
+    "Front_Left_Telescopic_Base_Side_R": {
+      "world_bounds_mm": [
+        [
+          -1179.17,
+          -1177.17
+        ],
+        [
+          -306.0,
+          -120.0
+        ],
+        [
+          100.0,
+          114.0
+        ]
+      ],
+      "world_aabb_dimensions_mm": [
+        2.0,
+        186.0,
+        14.0
+      ]
+    }
+  },
+  "front_arm_root_control_world_position_mm": [
+    -1152.17,
+    -120.0,
+    98.0
+  ],
+  "scenario": "baseline_v5",
+  "assumed_root_offset_z_mm": 0.0,
   "stored_envelope_mm": {
     "x": [
       -1356.01,
@@ -5058,7 +5158,7 @@
     "nominal_pin_diameter_mm": 3.0,
     "nominal_bore_diameter_mm": 3.5,
     "pin_heads": "flush with host cheek outer faces; heads are not part of the running-clearance interface",
-    "method": "Analytical coaxiality, radial-clearance and axial-coverage checks for each Ø3 mm pin through the Ø3.5 mm host, child and lock-boss bores in the stowed and deployed states. Maximum measured X/Z alignment error is 0.000098 mm and nominal radial clearance is 0.25 mm. This is geometric fit evidence, not pin strength or fatigue validation.",
+    "method": "Analytical coaxiality, radial-clearance and axial coverage checks for the shaft through host wall, child wall and reinforcement bosses. The bores are boolean-cut in those components. The 0.25 mm radial gap is the nominal diametral fit; structural strength and wear are not implied.",
     "results": [
       {
         "interface": "I1",
@@ -5571,7 +5671,7 @@
       90
     ]
   },
-  "scope": "Exact triangle SAT/BVH screening against static vehicle obstacles over 412 sampled motion states; exact triangle interstage checks of three nested interfaces over 127 telescopic states (381 interface comparisons); and 12 endpoint lock-pin dimensional-fit checks. The intentional mounting support Front_Compact_v2_deployed_35 is excluded from static obstacle tests. Discrete sampling does not prove continuous collision-free motion. Structural/load/vehicle-lifting safety is not established.",
+  "scope": "Exact triangle SAT/BVH screening of the four-stage boom and V3/V6 tip assembly against static vehicle obstacles over seven phase sweeps, plus 127 telescope-extension states with exact child-assembly versus host-assembly checks at all three nested interfaces, and 12 lock-pin shaft states with analytical alignment and clearance checks through host, child and lock-boss bores. The existing pivot block Front_Compact_v2_deployed_35 is excluded as the intentional bolted/mating base interface. Continuous motion between discrete samples, polymer running-in/wear, strength, load, deflection and lifting safety remain unvalidated.",
   "decisions": {
     "boom_stowed_length_mm": 195,
     "boom_deployed_reach_mm": 563.897,
@@ -5587,8 +5687,5 @@
     "tip_vertical_alignment_mm": 13,
     "extra_stow_compaction_drop_mm": 5,
     "active_shoe_handover": "stored shoe hidden / deployed V6 shoe shown; pickup coupling not modelled"
-  },
-  "total_static_obstacle_phase_states": 412,
-  "total_static_obstacle_exact_triangle_intersections": 0,
-  "static_obstacle_screen_scope": "Every moving mesh checked against static vehicle scene obstacles. The only static exclusion is the intentional bolted pivot support Front_Compact_v2_deployed_35."
+  }
 }
