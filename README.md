@@ -25,7 +25,7 @@
   <em>Vue d’ensemble CAO du concept à deux robots et quatre modules de levage sous les pneus.</em>
 </p>
 
-> **État au 14 décembre 2026 — prototype numérique en développement.** Le dépôt regroupe plusieurs sous-systèmes conçus et étudiés séparément. L’intégration complète des deux plateformes, de leur mobilité, de la perception et de la navigation reste à réaliser. Aucun prototype physique n’est présenté comme construit ou qualifié.
+> **État au 15 décembre 2026 — prototype numérique en développement.** Le dépôt regroupe plusieurs sous-systèmes conçus et étudiés séparément. L’intégration complète des deux plateformes, de leur mobilité, de la perception et de la navigation reste à réaliser. Aucun prototype physique n’est présenté comme construit ou qualifié.
 
 ## Le concept
 
@@ -182,7 +182,7 @@ Les scripts de construction et les expériences peuvent écrire ou remplacer des
 | Avancement détaillé | [Registre des tâches et preuves](docs/project/project-task-register-v1.csv) |
 | Véhicule de référence | [Étude des véhicules candidats](docs/project/research/reference-vehicle-study.md) |
 | Mécanismes de levage | [Conception du mécanisme de levage](docs/mechanical/wheel-lift-mechanism-design.md) |
-| Retenue télescopique I1 | [Clôture d’étude V7/V8](docs/mechanical/front-arm-v8-phase-closeout-v1.md) · [Convergence FEM à quatre maillages](docs/mechanical/front-arm-v8-mesh-convergence-update-v2.md) · [Raffinement ciblé de la paroi RHS](docs/mechanical/front-arm-v8-rhs-wall-refinement-v3.md) |
+| Retenue télescopique I1 | [Clôture d’étude V7/V8](docs/mechanical/front-arm-v8-phase-closeout-v1.md) · [Selle usinée et cordons en C — FEA explicite](docs/mechanical/front-arm-v8-machined-saddle-c-weld-study-v1.md) · [Convergence FEM à quatre maillages](docs/mechanical/front-arm-v8-mesh-convergence-update-v2.md) · [Raffinement ciblé de la paroi RHS](docs/mechanical/front-arm-v8-rhs-wall-refinement-v3.md) |
 | Dégagement sous caisse | [Étude du soubassement](docs/mechanical/underbody-clearance-study.md) |
 | Catalogue CAO | [Catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md) |
 | Architecture logicielle | [Frontières et environnements logiciels](docs/software/architecture/STACKS_AND_BOUNDARIES.md) |
