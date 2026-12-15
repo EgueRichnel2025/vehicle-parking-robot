@@ -106,3 +106,9 @@ Par rapport au modèle apparié à liaison parfaite, le déplacement maximal aug
 
 Les livrables, hypothèses, tableaux P95/P99/pics et comparaisons détaillées figurent dans [l'étude de la selle usinée et des cordons en C](front-arm-v8-machined-saddle-c-weld-study-v1.md). La décision ne change pas : pas de libération fabrication, pas de mouvement télescopique sous charge véhicule et pas de levage. Les étapes obligatoires restent l'identification du RHS réel, la qualification de la procédure de soudage, l'effort réel d'actionneur, le raffinement local et la validation indépendante/physique.
 
+## 10. Sensibilité de maillage du joint explicite — 15 décembre 2026
+
+Trois niveaux de taille locale de cordon1,00/0,75/0,50mm ont été résolus avec pas global1,40mm et paroi RHS0,90mm. Les déplacements globaux sont stables à moins de0,51% entre les deux niveaux les plus fins. Les pics de cordon et de selle ne convergent toutefois pas : entre0,75 et0,50mm, le pic du cordon évolue encore de36,4% et celui de la selle de21,8% au maximum. La géométrie présente des terminaisons et angles idéalisés ; les rayons de pied et le profil réel de fabrication sont inconnus. Un niveau encore plus fin est donc suspendu jusqu'à définition des rayons/terminaisons réels et reconstruction d'un maillage local conforme.
+
+Le rapport complet [sensibilité de maillage locale du joint à cordons explicites](front-arm-v8-explicit-weld-local-mesh-convergence-v1.md) consigne les tailles, éléments, résidus, équilibres, valeurs P95/P99/max et limites de la méthode cut-cell. La V8 reste non qualifiée et non libérée pour fabrication ; aucun déplacement télescopique sous charge véhicule ni levage ne sont autorisés.
+

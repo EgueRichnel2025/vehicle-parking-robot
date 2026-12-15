@@ -115,3 +115,7 @@ Le modèle décrit dans cette note reste l'ancien cas à liaison parfaite ; ses 
 
 Cette extension améliore la représentation du chemin de charge mais ne qualifie pas le joint : fusion parfaite aux pièces, métal d'apport/HAZ/résistance non définis, contact non traité, approximation de cellules coupées aux hypoténuses, convergence locale des cordons non réalisée. Le pic de cordon157,59MPa n'a aucun admissible attribué. Aucun pass structurel ni libération fabrication n'est permis.
 
+## 10. Référence au raffinement local des cordons explicites
+
+Cette note historique décrit la liaison parfaite ; elle ne doit pas être confondue avec le calcul à cordons explicites. La nouvelle étude de trois niveaux est documentée dans [Sensibilité de maillage locale du joint explicite](front-arm-v8-explicit-weld-local-mesh-convergence-v1.md). Les déplacements globaux sont stables, mais les maxima locaux de cordon et de selle restent non convergés en raison des terminaisons et angles vifs idéalisés. Aucun admissible soudure ni verdict structurel n'est établi.
+
