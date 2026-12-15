@@ -2382,3 +2382,15 @@ Répertoire : `assets/references/underbody_photos/`.
 - Référence candidate de pivot RB20035H reprise du Plan17 : 200/295/35mm, logement indicatif21mm minimum, bride de17,5 à42mm et au moins16 boulons M5–M12 pour D200–500 selon guide THK. Le candidat n'est pas compatible avec le bossage D34 et exige une refonte annulaire du moyeu/logement et du châssis ; le détail exact de montage reste à confirmer.
 - Script d'évaluation, rapport JSON, note mécanique, sept tests, lien README et journal ajoutés. Rapport régénéré : `front_arm_v5_load_path_and_actuation_gate_v1.json`.
 - Limites : la masse, les charges et le moment proviennent d'hypothèses historiques ; la section réelle du longeron et les zones d'attache ne sont pas définies ; aucune valeur de capacité fournisseur n'est attribuée aux rails ; aucun filet, roulement ou verrou n'est sélectionné. Aucun FEA, validation structurelle, fabrication, mouvement chargé ou levage autorisé.
+
+
+## 2026-12-15 — Audit d'interface châssis et protocole métrologique du longeron V5
+
+- Réouverture indépendante de la scène Blender `front_arm_v5_vertical_lift_carriage_v1.blend` et extraction des meshes du longeron03, du capot04, de la traverse06 et de la platine d'ancrage basse.
+- Confirmation par le constructeur `build_robot_compact_v2.py` : les longerons sont créés par `vtkCubeSource` en blocs nominalement560×40×42mm. Aucun tube, épaisseur de paroi, rayon de coin, matière ou zone d'attache n'est défini.
+- Empreinte platine/longeron : recouvrement projeté indépendant902,0044mm² (41×22mm), fraction projetée93,18%, dépassement de l'extrémité du longeron2,9998mm, marges latérales9mm nominales. Plans bas platine/haut longeron coplanaires àZ54mm dans la scène.
+- Le capot04 se termine109mm avant le début de la platine ; il ne la soutient pas. La traverse06 culmine àZ48mm, soit6mm sous le bas de la platine ; son recouvrement projeté n'est pas crédité comme appui. Aucun motif de fixation châssis n'est présent dans la platine.
+- Création de `audit_front_arm_v5_chassis_interface_geometry_v1.py` et de son rapport JSON. Le contrôle conserve explicitement le statut de proxy CAO et ne déduit aucun contact ou capacité mécanique.
+- Préparation d'un formulaire métrologique V5 vierge :17 caractéristiques dimensionnelles, trois stations distinctes, méthodes/instruments/résolution/incertitude, classification barre pleine/tube fermé/profilé ouvert, épaisseurs conditionnelles, matière, permissions de perçage/soudage et photos. Validateur avec mode strict ; aucun chiffre physique prérempli.
+- Ajout d'une planche SVG, d'une note mécanique, de sept tests, du lien README et du journal. Tests ciblés :7/7 réussis.
+- Décision : ne pas créer de bride en U ni de motif de perçage/soudure tant que la section physique et les zones autorisées ne sont pas connues. Aucun dimensionnement de joint, FEA, fabrication, mouvement chargé ou levage autorisé.
