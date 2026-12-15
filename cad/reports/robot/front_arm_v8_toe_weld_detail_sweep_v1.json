@@ -1,0 +1,1551 @@
+{
+  "study": "front_arm_v8_toe_weld_detail_sweep_v1",
+  "status": "geometry_and_proxy_access_screen_pending_review",
+  "assumptions": {
+    "rhs_mm": [
+      76,
+      88,
+      4.5
+    ],
+    "rhs_radius_mm": 4.5,
+    "inner_corner_radius_mesh_regularization_mm": 0.05,
+    "saddle_thickness_mm_nominal": 12,
+    "legacy_toe_z_mm": 18,
+    "toe_positions_mm": [
+      28.0,
+      30.0,
+      32.0
+    ],
+    "weld_lengths_per_side_mm": [
+      12.0,
+      16.0,
+      22.0
+    ],
+    "weld_leg_mm_assumed_not_selected": 3.0,
+    "runout_mm_each_end": 3.0,
+    "legacy_C_total_path_mm_scenario": 130.0,
+    "legacy_tangent_z_mm_scenario": 39.5,
+    "m5_pilot_diameter_mm_visual_scenario": 4.2,
+    "m5_pilot_depth_mm_scenario": 9.5,
+    "m5_center_z_mm_scenario": 44.5,
+    "physical_measurement": false
+  },
+  "tool_envelope_assumptions": {
+    "nozzle_radius_mm": 4.0,
+    "nozzle_axial_interval_from_arc_mm": [
+      8.0,
+      22.0
+    ],
+    "body_radius_mm": 8.0,
+    "body_axial_interval_from_arc_mm": [
+      22.0,
+      52.0
+    ],
+    "arc_to_nozzle_standoff_mm": 8.0,
+    "required_clearance_mm_screen": 2.0,
+    "approach_angles_deg_upward": [
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "method": "Blender BVH triangle-surface overlap and minimum sampled tool-vertex to obstacle-surface distance",
+    "tool_is_generic_proxy_not_a_real_torch": true
+  },
+  "cases": [
+    {
+      "id": "Z28_L12",
+      "toe_z_mm": 28.0,
+      "weld_path_length_per_side_mm": 12.0,
+      "weld_path_total_mm": 24.0,
+      "x_start_mm": 8.0,
+      "x_end_mm": 20.0,
+      "end_setback_each_mm": 5.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 6.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 40.5,
+      "ideal_deposited_volume_both_sides_mm3": 81.0,
+      "saddle_section_area_mm2": 1592.7240662302227,
+      "saddle_volume_mm3": 35039.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 11.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.39206115925,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 35039.94190006061,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.183675567648116,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.18357431424736,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z28_L12",
+        "GUIDE_RIGHT_Z28_L12"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 46.51,
+      "saddle_section_area_reduction_pct_vs_legacy": 13.1,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 14.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 81.54
+    },
+    {
+      "id": "Z28_L16",
+      "toe_z_mm": 28.0,
+      "weld_path_length_per_side_mm": 16.0,
+      "weld_path_total_mm": 32.0,
+      "x_start_mm": 6.0,
+      "x_end_mm": 22.0,
+      "end_setback_each_mm": 3.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 10.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 58.5,
+      "ideal_deposited_volume_both_sides_mm3": 117.0,
+      "saddle_section_area_mm2": 1592.7240662302227,
+      "saddle_volume_mm3": 35039.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 11.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.4023248851,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 35039.93077501124,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.183730604930176,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.183584648017025,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z28_L16",
+        "GUIDE_RIGHT_Z28_L16"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 46.51,
+      "saddle_section_area_reduction_pct_vs_legacy": 13.1,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 14.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 75.38
+    },
+    {
+      "id": "Z28_L22",
+      "toe_z_mm": 28.0,
+      "weld_path_length_per_side_mm": 22.0,
+      "weld_path_total_mm": 44.0,
+      "x_start_mm": 3.0,
+      "x_end_mm": 25.0,
+      "end_setback_each_mm": 0.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 16.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 85.5,
+      "ideal_deposited_volume_both_sides_mm3": 171.0,
+      "saddle_section_area_mm2": 1592.7240662302227,
+      "saddle_volume_mm3": 35039.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 11.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.39206115913,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 35039.930033341254,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.18379827878285,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.18358526659077,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z28_L22",
+        "GUIDE_RIGHT_Z28_L22"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 46.51,
+      "saddle_section_area_reduction_pct_vs_legacy": 13.1,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 14.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 66.15
+    },
+    {
+      "id": "Z30_L12",
+      "toe_z_mm": 30.0,
+      "weld_path_length_per_side_mm": 12.0,
+      "weld_path_total_mm": 24.0,
+      "x_start_mm": 8.0,
+      "x_end_mm": 20.0,
+      "end_setback_each_mm": 5.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 6.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 40.5,
+      "ideal_deposited_volume_both_sides_mm3": 81.0,
+      "saddle_section_area_mm2": 1544.7240662302227,
+      "saddle_volume_mm3": 33983.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 9.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.33185257722,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 33983.94665865157,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.18359381613046,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.183593816130994,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z30_L12",
+        "GUIDE_RIGHT_Z30_L12"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 55.81,
+      "saddle_section_area_reduction_pct_vs_legacy": 15.71,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 12.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 81.54
+    },
+    {
+      "id": "Z30_L16",
+      "toe_z_mm": 30.0,
+      "weld_path_length_per_side_mm": 16.0,
+      "weld_path_total_mm": 32.0,
+      "x_start_mm": 6.0,
+      "x_end_mm": 22.0,
+      "end_setback_each_mm": 3.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 10.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 58.5,
+      "ideal_deposited_volume_both_sides_mm3": 117.0,
+      "saddle_section_area_mm2": 1544.7240662302227,
+      "saddle_volume_mm3": 33983.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 9.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.34211629885,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 33983.935868876804,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.18361532576929,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.18361532576939,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z30_L16",
+        "GUIDE_RIGHT_Z30_L16"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 55.81,
+      "saddle_section_area_reduction_pct_vs_legacy": 15.71,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 12.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 75.38
+    },
+    {
+      "id": "Z30_L22",
+      "toe_z_mm": 30.0,
+      "weld_path_length_per_side_mm": 22.0,
+      "weld_path_total_mm": 44.0,
+      "x_start_mm": 3.0,
+      "x_end_mm": 25.0,
+      "end_setback_each_mm": 0.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 16.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 85.5,
+      "ideal_deposited_volume_both_sides_mm3": 171.0,
+      "saddle_section_area_mm2": 1544.7240662302227,
+      "saddle_volume_mm3": 33983.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 9.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.33185257725,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 33983.93514955843,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.18363270815355,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.1836327081516,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z30_L22",
+        "GUIDE_RIGHT_Z30_L22"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 55.81,
+      "saddle_section_area_reduction_pct_vs_legacy": 15.71,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 12.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 66.15
+    },
+    {
+      "id": "Z32_L12",
+      "toe_z_mm": 32.0,
+      "weld_path_length_per_side_mm": 12.0,
+      "weld_path_total_mm": 24.0,
+      "x_start_mm": 8.0,
+      "x_end_mm": 20.0,
+      "end_setback_each_mm": 5.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 6.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 40.5,
+      "ideal_deposited_volume_both_sides_mm3": 81.0,
+      "saddle_section_area_mm2": 1496.7240662302227,
+      "saddle_volume_mm3": 32927.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 7.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.39206115925,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 32927.941159532485,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.18359962756261,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 36.18370088105013,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z32_L12",
+        "GUIDE_RIGHT_Z32_L12"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 65.12,
+      "saddle_section_area_reduction_pct_vs_legacy": 18.33,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 10.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 81.54
+    },
+    {
+      "id": "Z32_L16",
+      "toe_z_mm": 32.0,
+      "weld_path_length_per_side_mm": 16.0,
+      "weld_path_total_mm": 32.0,
+      "x_start_mm": 6.0,
+      "x_end_mm": 22.0,
+      "end_setback_each_mm": 3.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 10.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 58.5,
+      "ideal_deposited_volume_both_sides_mm3": 117.0,
+      "saddle_section_area_mm2": 1496.7240662302227,
+      "saddle_volume_mm3": 32927.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 7.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.40232488528,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 32927.93070503545,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.18362113721775,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 54.183767094241496,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z32_L16",
+        "GUIDE_RIGHT_Z32_L16"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 65.12,
+      "saddle_section_area_reduction_pct_vs_legacy": 18.33,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 10.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 75.38
+    },
+    {
+      "id": "Z32_L22",
+      "toe_z_mm": 32.0,
+      "weld_path_length_per_side_mm": 22.0,
+      "weld_path_total_mm": 44.0,
+      "x_start_mm": 3.0,
+      "x_end_mm": 25.0,
+      "end_setback_each_mm": 0.0,
+      "runout_mm_each_end": 3.0,
+      "full_section_length_mm": 16.0,
+      "triangular_area_mm2": 4.5,
+      "ideal_deposited_volume_per_side_mm3": 85.5,
+      "ideal_deposited_volume_both_sides_mm3": 171.0,
+      "saddle_section_area_mm2": 1496.7240662302227,
+      "saddle_volume_mm3": 32927.9294570649,
+      "straight_sidewall_engagement_to_tangent_mm": 7.5,
+      "section_overlap_screens": {
+        "saddle_rhs": {
+          "step_mm": 0.1,
+          "positive_area_overlap_samples": 0,
+          "no_positive_area_overlap_detected": true
+        },
+        "weld_rhs": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ],
+        "weld_saddle": [
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          },
+          {
+            "step_mm": 0.05,
+            "positive_area_overlap_samples": 0,
+            "no_positive_area_overlap_detected": true
+          }
+        ]
+      },
+      "topology": {
+        "rhs": {
+          "vertices": 400,
+          "edges": 800,
+          "faces": 400,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 0,
+          "volume_mm3": 137757.39206115907,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "saddle": {
+          "vertices": 96,
+          "edges": 144,
+          "faces": 50,
+          "boundary_edges": 0,
+          "non_manifold_edges": 0,
+          "loose_edges": 0,
+          "components": 1,
+          "euler": 2,
+          "volume_mm3": 32927.93000806902,
+          "closed_manifold": true,
+          "positive_volume": true
+        },
+        "welds": [
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.18363851958618,
+            "closed_manifold": true,
+            "positive_volume": true
+          },
+          {
+            "vertices": 12,
+            "edges": 21,
+            "faces": 11,
+            "boundary_edges": 0,
+            "non_manifold_edges": 0,
+            "loose_edges": 0,
+            "components": 1,
+            "euler": 2,
+            "volume_mm3": 81.18385153192804,
+            "closed_manifold": true,
+            "positive_volume": true
+          }
+        ]
+      },
+      "visual_weld_path_guides": [
+        "GUIDE_LEFT_Z32_L22",
+        "GUIDE_RIGHT_Z32_L22"
+      ],
+      "sidewall_engagement_reduction_pct_vs_legacy": 65.12,
+      "saddle_section_area_reduction_pct_vs_legacy": 18.33,
+      "pilot_bore_residual_wall_mm_nominal": 2.5,
+      "pilot_bore_lower_edge_distance_mm_nominal": 10.399999999999999,
+      "weld_path_reduction_pct_vs_legacy_130mm": 66.15
+    }
+  ],
+  "tool_access": {
+    "representative_case": "toe Z=30 mm, weld path 22 mm per side",
+    "sample_count": 12,
+    "angle_summary": {
+      "15": {
+        "cases": 2,
+        "collision_free": 0,
+        "clearance_ge_2mm": 0,
+        "minimum_sampled_gap_mm": 0.000955536961555481
+      },
+      "20": {
+        "cases": 2,
+        "collision_free": 2,
+        "clearance_ge_2mm": 0,
+        "minimum_sampled_gap_mm": 0.4773903638124466
+      },
+      "25": {
+        "cases": 2,
+        "collision_free": 2,
+        "clearance_ge_2mm": 0,
+        "minimum_sampled_gap_mm": 1.2557152658700943
+      },
+      "30": {
+        "cases": 2,
+        "collision_free": 2,
+        "clearance_ge_2mm": 2,
+        "minimum_sampled_gap_mm": 2.0358972251415253
+      },
+      "35": {
+        "cases": 2,
+        "collision_free": 2,
+        "clearance_ge_2mm": 2,
+        "minimum_sampled_gap_mm": 2.812003716826439
+      },
+      "40": {
+        "cases": 2,
+        "collision_free": 2,
+        "clearance_ge_2mm": 2,
+        "minimum_sampled_gap_mm": 3.578122705221176
+      }
+    },
+    "screen_samples": [
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 15,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_15",
+            "colliding_obstacles": [
+              "SADDLE"
+            ],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 8.192133158445358,
+              "SADDLE": 0.000955536961555481,
+              "WELD_LEFT": 6.941250059753656,
+              "WELD_RIGHT": 84.30881798267365
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_15",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 29.23925593495369,
+              "SADDLE": 17.239253968000412,
+              "WELD_LEFT": 26.530997827649117,
+              "WELD_RIGHT": 105.31237721443176
+            }
+          }
+        ],
+        "collision": true,
+        "min_sampled_vertex_surface_distance_mm": 0.000955536961555481,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 15,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_15",
+            "colliding_obstacles": [
+              "SADDLE"
+            ],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 8.192133158445358,
+              "SADDLE": 0.000955536961555481,
+              "WELD_LEFT": 84.30881798267365,
+              "WELD_RIGHT": 6.941250059753656
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_15",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 29.23925593495369,
+              "SADDLE": 17.239253968000412,
+              "WELD_LEFT": 105.31237721443176,
+              "WELD_RIGHT": 26.530997827649117
+            }
+          }
+        ],
+        "collision": true,
+        "min_sampled_vertex_surface_distance_mm": 0.000955536961555481,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 20,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_20",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 7.649462670087814,
+              "SADDLE": 0.4773903638124466,
+              "WELD_LEFT": 7.103912997990847,
+              "WELD_RIGHT": 83.79845321178436
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_20",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 28.26862409710884,
+              "SADDLE": 16.268622130155563,
+              "WELD_LEFT": 25.282753631472588,
+              "WELD_RIGHT": 104.27205264568329
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 0.4773903638124466,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 20,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_20",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 7.649462670087814,
+              "SADDLE": 0.4773903638124466,
+              "WELD_LEFT": 83.79845321178436,
+              "WELD_RIGHT": 7.103912997990847
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_20",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 28.26862409710884,
+              "SADDLE": 16.268622130155563,
+              "WELD_LEFT": 104.27205264568329,
+              "WELD_RIGHT": 25.282753631472588
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 0.4773903638124466,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 25,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_25",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 7.059991359710693,
+              "SADDLE": 1.2557152658700943,
+              "WELD_LEFT": 7.274467032402754,
+              "WELD_RIGHT": 83.24229717254639
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_25",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 27.033384889364243,
+              "SADDLE": 15.184493735432625,
+              "WELD_LEFT": 24.12819303572178,
+              "WELD_RIGHT": 103.03337872028351
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 1.2557152658700943,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 25,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_25",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 7.059991359710693,
+              "SADDLE": 1.2557152658700943,
+              "WELD_LEFT": 83.24229717254639,
+              "WELD_RIGHT": 7.274467032402754
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_25",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 27.033384889364243,
+              "SADDLE": 15.184493735432625,
+              "WELD_LEFT": 103.03337872028351,
+              "WELD_RIGHT": 24.12819303572178
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 1.2557152658700943,
+        "meets_2mm_proxy_clearance": false
+      },
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 30,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_30",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 6.428200751543045,
+              "SADDLE": 2.0358972251415253,
+              "WELD_LEFT": 7.451120764017105,
+              "WELD_RIGHT": 82.64368772506714
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_30",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 25.542940944433212,
+              "SADDLE": 14.436453580856323,
+              "WELD_LEFT": 23.090779781341553,
+              "WELD_RIGHT": 101.56262665987015
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 2.0358972251415253,
+        "meets_2mm_proxy_clearance": true
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 30,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_30",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 6.428200751543045,
+              "SADDLE": 2.0358972251415253,
+              "WELD_LEFT": 82.64368772506714,
+              "WELD_RIGHT": 7.451120764017105
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_30",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 25.542940944433212,
+              "SADDLE": 14.436453580856323,
+              "WELD_LEFT": 101.56262665987015,
+              "WELD_RIGHT": 23.090779781341553
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 2.0358972251415253,
+        "meets_2mm_proxy_clearance": true
+      },
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 35,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_35",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 5.758907645940781,
+              "SADDLE": 2.812003716826439,
+              "WELD_LEFT": 7.632154040038586,
+              "WELD_RIGHT": 82.0063054561615
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_35",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 23.80862459540367,
+              "SADDLE": 14.109496958553791,
+              "WELD_LEFT": 22.19533920288086,
+              "WELD_RIGHT": 99.92027282714844
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 2.812003716826439,
+        "meets_2mm_proxy_clearance": true
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 35,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_35",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 5.758907645940781,
+              "SADDLE": 2.812003716826439,
+              "WELD_LEFT": 82.0063054561615,
+              "WELD_RIGHT": 7.632154040038586
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_35",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 23.80862459540367,
+              "SADDLE": 14.109496958553791,
+              "WELD_LEFT": 99.92027282714844,
+              "WELD_RIGHT": 22.19533920288086
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 2.812003716826439,
+        "meets_2mm_proxy_clearance": true
+      },
+      {
+        "side": "LEFT",
+        "angle_deg_upward": 40,
+        "target_mm": {
+          "x": 159.0,
+          "y": -39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_LEFT_40",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 5.057204514741898,
+              "SADDLE": 3.578122705221176,
+              "WELD_LEFT": 7.815932855010033,
+              "WELD_RIGHT": 81.3341736793518
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_LEFT_40",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 21.843645721673965,
+              "SADDLE": 14.23517893999815,
+              "WELD_LEFT": 21.466854959726334,
+              "WELD_RIGHT": 98.11434149742126
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 3.578122705221176,
+        "meets_2mm_proxy_clearance": true
+      },
+      {
+        "side": "RIGHT",
+        "angle_deg_upward": 40,
+        "target_mm": {
+          "x": 159.0,
+          "y": 39.5,
+          "z": 28.5
+        },
+        "parts": [
+          {
+            "tool_component": "TMP_NOZZLE_RIGHT_40",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 5.057204514741898,
+              "SADDLE": 3.578122705221176,
+              "WELD_LEFT": 81.3341736793518,
+              "WELD_RIGHT": 7.815932855010033
+            }
+          },
+          {
+            "tool_component": "TMP_TORCH_BODY_RIGHT_40",
+            "colliding_obstacles": [],
+            "min_sampled_vertex_surface_distance_mm": {
+              "RHS": 21.843645721673965,
+              "SADDLE": 14.23517893999815,
+              "WELD_LEFT": 98.11434149742126,
+              "WELD_RIGHT": 21.466854959726334
+            }
+          }
+        ],
+        "collision": false,
+        "min_sampled_vertex_surface_distance_mm": 3.578122705221176,
+        "meets_2mm_proxy_clearance": true
+      }
+    ],
+    "clearance_pass_count": 6,
+    "interpretation": "A pass only means this generic cylindrical proxy does not intersect the modeled RHS/saddle/weld solids and sampled vertex gaps meet 2 mm. It is not an approved torch orientation, nozzle/hand/robot/fixture clearance, weld procedure or production access proof."
+  },
+  "decision": "Toe Z and path length strongly affect remaining sidewall engagement, nominal bead path and clearance. Do not select by access alone. Compare short paths only after the load transfer and sidewall engagement are evaluated using a real measured section and a qualified weld definition. The Z=30/L=22 case remains an access-study candidate, not a design recommendation.",
+  "not_performed": [
+    "No real torch model, nozzle manufacturer's envelope, hand/robot/fixture or cable routing",
+    "No continuous swept-volume along the complete bead including all travel/lead/work angles",
+    "No bead toe/root/runout code profile, WPS/PQR, weld-size selection or inspection",
+    "No measured RHS/saddle profile, fit/tolerance, M5 hole cut/thread/fastener/preload/contact",
+    "No stress analysis, FEA, fatigue, distortion, proof test or lifting validation"
+  ],
+  "authorization": {
+    "fit_accepted": false,
+    "weld_size_selected": false,
+    "weld_code_checked": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  }
+}
