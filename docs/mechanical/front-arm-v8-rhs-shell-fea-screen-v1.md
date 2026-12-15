@@ -108,3 +108,10 @@ Aucun déplacement télescopique sous charge véhicule ni levage d'un véhicule 
 - Extension à quatre maillages (2,25 / 1,75 / 1,50 / 1,40 mm) : `docs/mechanical/front-arm-v8-mesh-convergence-update-v2.md`, script `simulation/experiments/mechanical-design/front_arm_v8_rhs_shell_fea_mesh_convergence_v2.py` et rapports JSON/CSV `simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v2.*`.
 - Résultats supplémentaires : `simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p5.*`, `_mesh1p4.*` et `_mesh1p4_wall0p9.*`.
 - Extension avec raffinement ciblé de paroi : `docs/mechanical/front-arm-v8-rhs-wall-refinement-v3.md`, script `simulation/experiments/mechanical-design/front_arm_v8_rhs_shell_fea_mesh_convergence_v3.py` et rapports JSON/CSV `simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v3.*`.
+
+## 9. Addendum du 15 décembre 2026 — modèle à cordons explicites
+
+Le modèle décrit dans cette note reste l'ancien cas à liaison parfaite ; ses résultats historiques ne doivent pas être confondus avec le modèle à cordons. Une seconde étude remplace cette continuité parfaite par six volumes de soudure en C, un groupe par flanc. Le calcul convergé et la comparaison appariée sont documentés dans [V8 — selle usinée et attache RHS par cordons en C](front-arm-v8-machined-saddle-c-weld-study-v1.md). Le modèle explicite augmente le déplacement maximal de31,69% (côté plein) à36,62% (partage50/50) par rapport à cette liaison idéale.
+
+Cette extension améliore la représentation du chemin de charge mais ne qualifie pas le joint : fusion parfaite aux pièces, métal d'apport/HAZ/résistance non définis, contact non traité, approximation de cellules coupées aux hypoténuses, convergence locale des cordons non réalisée. Le pic de cordon157,59MPa n'a aucun admissible attribué. Aucun pass structurel ni libération fabrication n'est permis.
+

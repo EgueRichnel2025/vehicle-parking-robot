@@ -95,3 +95,14 @@ Un cinquième modèle conserve le pas global maximal à1,40mm et réduit le pas 
 Par rapport au maillage uniforme1,40mm, le raffinement ciblé change les métriques P95/P99/pic locaux d'au plus3,36 %. Le rapport global V3 demeure cependant `GLOBAL_DISPLACEMENT_STABLE_LOCAL_STRESS_NOT_CONVERGED`, car le raffinement uniforme précédent (1,50→1,40mm) montrait encore jusqu'à27,71 % de variation locale. La note [Raffinement ciblé de l'épaisseur de paroi RHS](front-arm-v8-rhs-wall-refinement-v3.md) détaille ce résultat et ses limites.
 
 La décision reste inchangée : pas de qualification, pas de libération fabrication, pas de déplacement télescopique sous charge véhicule et pas de levage.
+
+## 9. Extension de fabrication et FEA avec cordons explicites — 15 décembre 2026
+
+La variante de fabrication documentée utilise une selle monobloc usinée à partir d'un brut nominal100×38×22mm et deux groupes de cordons en C, un par flanc. Chaque côté comprend un talon de22mm et deux retours de21,5mm, soit65mm par côté et130mm au total. Six solides triangulaires CAO sont contrôlés ; la patte égale de3mm et la gorge géométrique2,121mm restent des paramètres de sensibilité, pas des prescriptions.
+
+Le FEA explicite a remplacé la liaison parfaite par les volumes des six cordons, avec nœuds non liés aux zones de contact non soudées et liaison des seuls cordons aux pièces parentes. Maillage :1,4mm global,0,9mm RHS,1,0mm cordon ;116 580 éléments,140 602 nœuds,421 806 DDL et585mm³ de volume effectif de cordon. Les deux cas CG convergent (résidus9,864e-9 et9,963e-9 ; équilibre des forces1,528e-6% et2,461e-7%). L'hypoténuse triangulaire utilise des cellules coupées pondérées par fraction exacte sous hypothèse de déformation uniforme ; il ne s'agit pas d'un maillage tétraédrique conforme.
+
+Par rapport au modèle apparié à liaison parfaite, le déplacement maximal augmente de31,69% dans le cas unilatéral et36,62% dans le cas symétrique. Le pic von Mises du métal de cordon atteint157,59MPa au voisinage du retour avant, mais aucun admissible de soudure ni taux d'utilisation n'est défini. Ce pic est un indicateur local préliminaire, sans convergence de pied/terminaison. Le métal d'apport/HAZ, les contraintes résiduelles, défauts, qualité de fusion, accès, contact et géométrie réelle ne sont pas certifiés.
+
+Les livrables, hypothèses, tableaux P95/P99/pics et comparaisons détaillées figurent dans [l'étude de la selle usinée et des cordons en C](front-arm-v8-machined-saddle-c-weld-study-v1.md). La décision ne change pas : pas de libération fabrication, pas de mouvement télescopique sous charge véhicule et pas de levage. Les étapes obligatoires restent l'identification du RHS réel, la qualification de la procédure de soudage, l'effort réel d'actionneur, le raffinement local et la validation indépendante/physique.
+
