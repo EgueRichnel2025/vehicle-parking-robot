@@ -30,11 +30,13 @@ Les neuf cas combinent trois pieds et trois longueurs par côté. Les deux cordo
 
 Le profil triangulaire de 3 mm est mis à l'échelle le long de 3 mm à chaque extrémité. Le modèle garde 2 % de section à la station terminale pour fermer le solide numérique ; ce traitement n'est pas un profil de run-out prescrit.
 
+**Correction du 15 décembre 2026 :** les deux sommets mobiles du triangle sont mis à l'échelle linéairement ; son aire décroît donc comme le carré du facteur d'échelle. L'ancienne approximation `aire × (L − run-out)` surestimait le volume de5,32 à11,93%. Le nouveau rapport intègre les deux rampes et correspond au volume des solides Blender à moins de0,00015mm³ par côté. Le calcul de groupe de lignes et les dimensions CAO ne sont pas modifiés par cette correction volumique. Voir aussi [le dépistage du transfert d'efforts](front-arm-v8-toe-weld-transfer-screen-v1.md).
+
 | Longueur par côté | Longueur totale deux côtés | Partie à section pleine par côté | Volume triangulaire idéal deux côtés avec run-outs |
 |---:|---:|---:|---:|
-| 12 mm | 24 mm | 6 mm | 81 mm³ |
-| 16 mm | 32 mm | 10 mm | 117 mm³ |
-| 22 mm | 44 mm | 16 mm | 171 mm³ |
+| 12 mm | 24 mm | 6 mm | 72,3672 mm³ |
+| 16 mm | 32 mm | 10 mm | 108,3672 mm³ |
+| 22 mm | 44 mm | 16 mm | 162,3672 mm³ |
 
 Par rapport au chemin historique C de 130 mm au total, ces chemins représentent respectivement des réductions de 81,54 %, 75,38 % et 66,15 %. Ces volumes et longueurs ne renseignent pas, à eux seuls, sur la capacité portante.
 
