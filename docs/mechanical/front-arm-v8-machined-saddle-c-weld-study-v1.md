@@ -119,3 +119,11 @@ Le statut reste `linear_elastic_explicit_weld_solid_screen_converged_mesh_conver
 - Comparaison JSON/CSV : `simulation/results/front_arm_v8_explicit_weld_vs_perfect_bond_comparison_v1.json` et `.csv`
 - Tests : `tests/test_front_arm_v8_machined_saddle_c_weld_concept.py` et `tests/test_front_arm_v8_rhs_explicit_weld_fea_screen.py`
 
+## 9. Addendum du 15 décembre 2026 — raffinement local en trois niveaux
+
+La sensibilité de maillage locale a été étendue à1,00/0,75/0,50mm dans tous les segments C et les sous-intervalles adjacents, en conservant1,40mm global et0,90mm au travers du RHS. Les maillages comptent126 516,166 498 et252 396 éléments ; les trois intègrent585mm³ de cordons. Les six résolutions CG convergent avec résidus relatifs entre9,73e-9 et1,00e-8 et équilibre des forces inférieur à2,1e-6%.
+
+Les déplacements maximaux changent de moins de0,51% entre les deux derniers niveaux. En revanche, de0,75 à0,50mm, le pic du cordon augmente encore de36,05% (cas unilatéral) et36,41% (symétrique), et le pic de la selle de21,71/21,82%. Au cas unilatéral, le maximum du cordon atteint269,16MPa et celui de la selle324,09MPa près de la terminaison haute du retour avant/angle supérieur du RHS. Les pics locaux ne sont donc pas convergés ; aucun admissible ne doit leur être appliqué.
+
+Le niveau0,35mm n'a pas été lancé : sans rayons réels de pied/terminaison, rayon RHS et détails de fabrication, raffiner davantage les arêtes vives risque d'affiner une concentration géométrique artificielle plutôt qu'une contrainte de conception. La suite exige une définition géométrique finie du cordon et des coins, puis un maillage local conforme et une nouvelle étude de convergence. Le détail complet est dans [l'étude de sensibilité de maillage locale](front-arm-v8-explicit-weld-local-mesh-convergence-v1.md).
+
