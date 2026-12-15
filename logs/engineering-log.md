@@ -2205,3 +2205,14 @@ Répertoire : `assets/references/underbody_photos/`.
 
 - Le pré-vol M1.4 est conservé comme `front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh14_preflight.json` avec statut explicite `rounded_voxel_mesh_preflight_only_no_solve`, listes de cas/contraintes vides ; il n'est pas présenté comme une FEA terminée. Les pré-vols M0/M1/M2 redondants ont été supprimés, car les mêmes erreurs de volume figurent dans leurs rapports finaux.
 - Vérification finale du dépôt :95 tests passés, `py_compile` et `git diff --check` réussis. Les scènes V7, V8 RHS, V8 selle/cordons historiques et le formulaire métrologique original conservent leurs SHA-256 initiaux.
+
+## 2026-12-15 — Trajectoire continue des cordons en C V8
+
+- Reprise de la géométrie de soudure après la sensibilité FEM non résolue aux extrémités/retours. Le modèle précédent avait six solides indépendants, chacun avec ses propres run-outs ; les jonctions basses n'étaient pas définies par un chemin central unique.
+- Ajout du module géométrique pur `front_arm_v8_c_weld_centerline_v1.py`. Il construit une trajectoire C continue dans le plan X/Z : retour avant, quart de cercle tangent, talon, second quart de cercle tangent, retour arrière. Deux jonctions arrondies sont intégrées et seules les deux extrémités hautes restent libres.
+- Balayage numérique des rayons de trajectoire 1/2/3/4/5mm, avec dimensions héritées X=3..25mm et Z=18..39,5mm. Ce sont des scénarios paramétriques, pas des rayons de pied/racine, mesures ou prescriptions de soudage.
+- Vérification longueur : longueur analytique exacte `2*(Zhaut-Ztoe)+(Xfin-Xdébut)-(4-π)*R`; le rapport conserve aussi la longueur de la polyligne à 12 segments par quart de cercle. L'écart inférieur est dû à l'approximation des arcs par cordes.
+- Ajout du rapport `front_arm_v8_c_weld_centerline_v1.json`, de la note technique et du lien README. Six tests dédiés couvrent continuité, deux jonctions, deux extrémités libres, longueur, sensibilité et entrées invalides.
+- Aucun solide de cordon, balayage de section, scène Blender, maillage ou FEA n'a été produit à cette étape. Le rayon du centreline n'est pas un rayon de pied/racine. Les accès, collisions, section, profil de dépôt, inspectabilité, procédé et qualification restent inconnus.
+- Étape suivante : construire un balayage de section exploratoire sur cette trajectoire continue, avec repère local contrôlé et contrôle topologique (fermeture/manifold, auto-intersections, volume, continuité aux deux raccords). Ne relancer le FEM qu'après vérification géométrique et maillage conforme.
+- Aucune sélection de soudure, aucun dimensionnement, pass/fail, fabrication, mouvement télescopique sous charge véhicule ou levage autorisé.
