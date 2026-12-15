@@ -24,14 +24,18 @@ def test_nine_toe_and_weld_length_combinations_are_present():
     assert {x["toe_z_mm"] for x in data["cases"]} == {28.0, 30.0, 32.0}
     assert {x["weld_path_length_per_side_mm"] for x in data["cases"]} == {12.0, 16.0, 22.0}
     assert data["assumptions"]["physical_measurement"] is False
+    assert data["assumptions"]["taper_area_scaling"].startswith("scale_squared")
 
 
 def test_tapered_runouts_reduce_full_section_length_and_volume_as_recorded():
-    for length, full_length, two_side_volume in ((12.0, 6.0, 81.0), (16.0, 10.0, 117.0), (22.0, 16.0, 171.0)):
+    for length, full_length, two_side_volume in ((12.0, 6.0, 72.3672), (16.0, 10.0, 108.3672), (22.0, 16.0, 162.3672)):
         item = case(30.0, length)
         assert item["runout_mm_each_end"] == 3.0
         assert item["full_section_length_mm"] == full_length
-        assert item["ideal_deposited_volume_both_sides_mm3"] == two_side_volume
+        assert abs(item["ideal_deposited_volume_both_sides_mm3"] - two_side_volume) < 1e-4
+        assert item["taper_area_scaling"] == "scale_squared"
+        assert item["mesh_vs_ideal_volume_abs_error_mm3"] < 1e-3
+        assert abs(item["mesh_deposited_volume_per_side_mm3"] - item["ideal_deposited_volume_per_side_mm3"]) < 1e-3
         assert len(item["visual_weld_path_guides"]) == 2
 
 
@@ -93,4 +97,6 @@ def test_all_solid_meshes_are_closed_and_authorizations_remain_false():
     assert data["all_component_meshes_closed_manifold"]
     assert data["all_component_meshes_positive_volume"]
     assert data["all_component_meshes_single_component"]
+    assert data["tapered_bead_volumes_match_analytic_integral"]
+    assert data["max_bead_volume_error_mm3"] < 1e-3
     assert all(value is False for value in report()["authorization"].values())

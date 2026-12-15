@@ -79,6 +79,10 @@ def main():
         for ob in objects:
             check=mesh_topology(ob);mesh_checks[ob.name]=check
             assert check["closed_manifold"] and check["positive_volume"] and check["components"]==1,(ob.name,check)
+        mesh_bead_volume_per_side=(mesh_checks[expected[2]]["volume_mm3"]+mesh_checks[expected[3]]["volume_mm3"])/2.0
+        assert abs(case["mesh_deposited_volume_per_side_mm3"]-mesh_bead_volume_per_side)<1e-6,(label,case["mesh_deposited_volume_per_side_mm3"],mesh_bead_volume_per_side)
+        assert abs(case["ideal_deposited_volume_per_side_mm3"]-mesh_bead_volume_per_side)<1e-3,(label,case["ideal_deposited_volume_per_side_mm3"],mesh_bead_volume_per_side)
+        assert case["mesh_vs_ideal_volume_abs_error_mm3"]<1e-3
         assert mesh_checks[expected[0]]["euler"]==0
         assert all(mesh_checks[n]["euler"]==2 for n in expected[1:])
         m5_markers+=sum(1 for side in ("LEFT","RIGHT") if bpy.data.objects.get(f"M5_PILOT_MARKER_{side}_{label}"))
@@ -115,7 +119,7 @@ def main():
     assert all(summary[a]["clearance_ge_2mm"]==2 for a in ("30","35","40"))
     assert all(value is False for value in report["authorization"].values())
 
-    result={"status":"passed_independent_scene_topology_section_and_proxy_tool_recheck","case_count":len(cases),"solid_component_mesh_count":len(mesh_checks),"all_component_meshes_closed_manifold":all(x["closed_manifold"] for x in mesh_checks.values()),"all_component_meshes_positive_volume":all(x["positive_volume"] for x in mesh_checks.values()),"all_component_meshes_single_component":all(x["components"]==1 for x in mesh_checks.values()),"m5_visual_markers":m5_markers,"visual_weld_path_guides":visual_guide_count,"section_overlap_screens_verified":True,"tool_access_samples_recomputed":len(tool_samples),"tool_angle_summary_recomputed":summary,"tool_summary_matches_generation_report":True,"all_authorizations_false":True,"limitations":["Generic cylindrical torch proxy only; no real torch/nozzle data","Cross-section pose check at weld centre; no full travel or 6-DOF swept volume","Minimum clearance is sampled tool-vertex to obstacle-surface distance, not continuous minimum-distance certification","M5 markers are not cut holes, threads or a fastener design","No structural, fatigue, FEA, weld-process or manufacturing qualification"]}
+    result={"status":"passed_independent_scene_topology_section_and_proxy_tool_recheck","case_count":len(cases),"solid_component_mesh_count":len(mesh_checks),"all_component_meshes_closed_manifold":all(x["closed_manifold"] for x in mesh_checks.values()),"all_component_meshes_positive_volume":all(x["positive_volume"] for x in mesh_checks.values()),"all_component_meshes_single_component":all(x["components"]==1 for x in mesh_checks.values()),"tapered_bead_volumes_match_analytic_integral":True,"max_bead_volume_error_mm3":max(abs(c["mesh_vs_ideal_volume_abs_error_mm3"]) for c in cases),"m5_visual_markers":m5_markers,"visual_weld_path_guides":visual_guide_count,"section_overlap_screens_verified":True,"tool_access_samples_recomputed":len(tool_samples),"tool_angle_summary_recomputed":summary,"tool_summary_matches_generation_report":True,"all_authorizations_false":True,"limitations":["Generic cylindrical torch proxy only; no real torch/nozzle data","Cross-section pose check at weld centre; no full travel or 6-DOF swept volume","Minimum clearance is sampled tool-vertex to obstacle-surface distance, not continuous minimum-distance certification","M5 markers are not cut holes, threads or a fastener design","No structural, fatigue, FEA, weld-process or manufacturing qualification"]}
     OUT.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print("INDEPENDENT_VALIDATION",json.dumps(result,sort_keys=True));print("OUT",OUT)
 
