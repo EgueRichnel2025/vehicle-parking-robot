@@ -78,6 +78,8 @@ Les rendus ci-dessous donnent deux niveaux de lecture : la géométrie d’une p
 
 Les modèles CAO et leurs rapports associés sont répertoriés dans le [catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md). Les études de mécanismes, de transmission et de dégagement sont documentées séparément dans les dossiers cad, docs/mechanical et simulation.
 
+Le dernier dépistage du chariot vertical V5 est documenté dans [l’audit du chemin de charge et de la transmission](docs/mechanical/front-arm-v5-load-path-and-actuation-gate-v1.md) ; il écarte la paire de tiges Ø8 à entraxe 30 mm comme reprise du moment de service et définit les interfaces encore bloquantes.
+
 ## Commande et simulation
 
 Le dépôt contient notamment :
