@@ -2394,3 +2394,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Préparation d'un formulaire métrologique V5 vierge :17 caractéristiques dimensionnelles, trois stations distinctes, méthodes/instruments/résolution/incertitude, classification barre pleine/tube fermé/profilé ouvert, épaisseurs conditionnelles, matière, permissions de perçage/soudage et photos. Validateur avec mode strict ; aucun chiffre physique prérempli.
 - Ajout d'une planche SVG, d'une note mécanique, de sept tests, du lien README et du journal. Tests ciblés :7/7 réussis.
 - Décision : ne pas créer de bride en U ni de motif de perçage/soudure tant que la section physique et les zones autorisées ne sont pas connues. Aucun dimensionnement de joint, FEA, fabrication, mouvement chargé ou levage autorisé.
+
+## 2026-12-15 — Gate global de préparation mécanique du chariot V5
+
+- Relecture effective des deux rapports de référence : validation métrologique du longeron (0/17 mesures, échantillon physique absent) et dépistage du chemin de charge (masse 1 600kg toujours hypothétique, tiges Ø8/entraxe30mm rejetées, pivot D34 ouvert, châssis et verrous non conçus). Le dépôt était propre et synchronisé à `4c30ade` avant les modifications.
+- Ajout d'un agrégateur de six portes : interface physique, charges vérifiées, guidage, pivot/retenue axiale, fixation châssis et verrous positifs indépendants. Les données manquantes sont traitées comme bloquantes ; aucun statut absent n'est interprété comme accepté.
+- Le statut `INPUTS_PRESENT_ENGINEERING_REVIEW_REQUIRED` signifie uniquement que les champs de preuve requis sont présents. Même dans ce cas synthétique de test, le programme force les autorisations FEA, fabrication, mouvement chargé et levage à `False`.
+- Rapport local actuel : `BLOCKED_PREREQUISITES_MISSING`, 0/6 porte ouverte. Commande `--require-inputs` prévue pour un contrôle CI/local avec code2 si les preuves restent incomplètes.
+- Six tests dédiés couvrent l'état actuel, le scénario de champs complets synthétiques, la priorité des erreurs métrologiques, le rejet des charges historiques, l'impossibilité d'auto-autoriser le levage/fabrication et l'absence de preuve de verrouillage.
+- Aucun modèle CAO d'interface n'est généré : sans relevé physique du longeron, ce serait inventer la section et risquer de figer un raccord inadapté. Aucun dimensionnement, FEA, fabrication, mouvement sous charge ou levage autorisé.
