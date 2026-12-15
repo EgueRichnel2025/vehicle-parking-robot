@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_explicit_weld_local_mesh_convergence_v1",
+  "status": "local_weld_and_saddle_peak_stresses_not_converged",
+  "refinement_levels_count": 3,
+  "final_refinement_threshold_percent": 5.0,
+  "final_refinement_max_absolute_stress_change_percent": 36.406381506077665,
+  "final_refinement_stress_metrics_within_5_percent": false,
+  "final_refinement_peak_changes": [
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 140.1075106125778,
+      "fine_value_MPa": 142.51846182717426,
+      "change_percent": 1.7207865617305584,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 266.2807633425363,
+      "fine_value_MPa": 324.089375679711,
+      "change_percent": 21.70964646920861,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 197.84901421390705,
+      "fine_value_MPa": 269.16462571811445,
+      "change_percent": 36.04547224435679,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 68.77888791297086,
+      "fine_value_MPa": 69.88193874152181,
+      "change_percent": 1.6037636868259542,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 128.62868674263697,
+      "fine_value_MPa": 156.69189210117707,
+      "change_percent": 21.817221390660357,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        -38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 95.65340426347792,
+      "fine_value_MPa": 130.47734754319046,
+      "change_percent": 36.406381506077665,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        -38.25,
+        39.25
+      ]
+    }
+  ],
+  "input_reports": [
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_explicit_weld_fea_screen_v1_leg3_weld1p0_fullrefine.json",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_explicit_weld_fea_screen_v1_leg3_weld0p75_fullrefine.json",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_explicit_weld_fea_screen_v1_leg3_weld0p5_fullrefine.json"
+  ],
+  "basis": {
+    "global_max_element_edge_mm": 1.4,
+    "RHS_wall_max_element_edge_mm": 0.9,
+    "same_geometry_loads_and_supports": true,
+    "refinement_axis_intervals": "X=0..3, 3..25, 25..28; Y=\u00b138..\u00b141; Z=15..18 and 18..39.5 mm",
+    "cut_cell_method": "Cut hexahedra at each triangular hypotenuse are weighted by the exact local cross-section area fraction; this matches the bead volume but is a sub-cell uniform-strain approximation, not a conforming tetrahedral weld mesh."
+  },
+  "mesh_levels": [
+    {
+      "weld_max_element_edge_mm": 1.0,
+      "active_elements": 126516,
+      "nodes": 152082,
+      "degrees_of_freedom": 456246,
+      "weld_elements": 792,
+      "weld_volume_mm3": 585.0
+    },
+    {
+      "weld_max_element_edge_mm": 0.75,
+      "active_elements": 166498,
+      "nodes": 198316,
+      "degrees_of_freedom": 594948,
+      "weld_elements": 1780,
+      "weld_volume_mm3": 585.0
+    },
+    {
+      "weld_max_element_edge_mm": 0.5,
+      "active_elements": 252396,
+      "nodes": 296330,
+      "degrees_of_freedom": 888990,
+      "weld_elements": 5460,
+      "weld_volume_mm3": 585.0
+    }
+  ],
+  "maximum_absolute_stress_change_percent_between_adjacent_levels": 36.406381506077665,
+  "displacement_comparison": [
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "coarse_max_displacement_mm": 0.01520790973168821,
+      "fine_max_displacement_mm": 0.015285738306129431,
+      "change_percent": 0.5117637848615741
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "coarse_max_displacement_mm": 0.006114841730012888,
+      "fine_max_displacement_mm": 0.006143298451242399,
+      "change_percent": 0.4653713454240149
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "coarse_max_displacement_mm": 0.015285738306129431,
+      "fine_max_displacement_mm": 0.015355137291354697,
+      "change_percent": 0.4540113394289724
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "coarse_max_displacement_mm": 0.006143298451242399,
+      "fine_max_displacement_mm": 0.006174292791979258,
+      "change_percent": 0.5045227898799354
+    }
+  ],
+  "stress_comparison": [
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 11.755328753320704,
+      "fine_value_MPa": 12.108175839810496,
+      "change_percent": 3.001592672515585,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 18.405648248124304,
+      "fine_value_MPa": 19.1690437424964,
+      "change_percent": 4.147615362854129,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 136.24203904491347,
+      "fine_value_MPa": 140.1075106125778,
+      "change_percent": 2.837209127786222,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 16.799560545578345,
+      "fine_value_MPa": 17.137326384180003,
+      "change_percent": 2.0105635363810714,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 32.75068035791783,
+      "fine_value_MPa": 33.04825749993884,
+      "change_percent": 0.9086136189200511,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 230.17087377591614,
+      "fine_value_MPa": 266.2807633425363,
+      "change_percent": 15.688296687692604,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 56.51588246726917,
+      "fine_value_MPa": 55.42300413933276,
+      "change_percent": -1.9337543363484477,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 109.76848948700692,
+      "fine_value_MPa": 108.42951327404256,
+      "change_percent": -1.2198183825084419,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 158.90299705309252,
+      "fine_value_MPa": 197.84901421390705,
+      "change_percent": 24.509303086210465,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 6.1080160057560295,
+      "fine_value_MPa": 6.4326003623730355,
+      "change_percent": 5.314071808441989,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 10.392925837610212,
+      "fine_value_MPa": 11.114466098734034,
+      "change_percent": 6.942609544202583,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 66.93797262436918,
+      "fine_value_MPa": 68.77888791297086,
+      "change_percent": 2.7501808262586636,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 10.562633516268018,
+      "fine_value_MPa": 10.764969045947222,
+      "change_percent": 1.9155784338023008,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 22.90582511512789,
+      "fine_value_MPa": 22.981416457128145,
+      "change_percent": 0.330009251447283,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 111.11983187362905,
+      "fine_value_MPa": 128.62868674263697,
+      "change_percent": 15.756732685592834,
+      "fine_hotspot_xyz_mm": [
+        3.361111111111111,
+        -38.375,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 39.2704465268378,
+      "fine_value_MPa": 38.66912124115184,
+      "change_percent": -1.5312412739565073,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        -38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 59.333638062815155,
+      "fine_value_MPa": 60.21602453216409,
+      "change_percent": 1.4871605688745682,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        -38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 1.0,
+      "fine_weld_edge_mm": 0.75,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 76.63760061280021,
+      "fine_value_MPa": 95.65340426347792,
+      "change_percent": 24.812629177617595,
+      "fine_hotspot_xyz_mm": [
+        2.625,
+        -38.375,
+        39.12931034482759
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 12.108175839810496,
+      "fine_value_MPa": 12.69314075625996,
+      "change_percent": 4.831156436679396,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 19.1690437424964,
+      "fine_value_MPa": 20.35397358032047,
+      "change_percent": 6.1814759971420274,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 140.1075106125778,
+      "fine_value_MPa": 142.51846182717426,
+      "change_percent": 1.7207865617305584,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 17.137326384180003,
+      "fine_value_MPa": 17.80625721048566,
+      "change_percent": 3.903355817061227,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 33.04825749993884,
+      "fine_value_MPa": 34.53932183909392,
+      "change_percent": 4.511778992153648,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 266.2807633425363,
+      "fine_value_MPa": 324.089375679711,
+      "change_percent": 21.70964646920861,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 55.42300413933276,
+      "fine_value_MPa": 55.29616118532255,
+      "change_percent": -0.2288633681626573,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 108.42951327404256,
+      "fine_value_MPa": 104.06623115605274,
+      "change_percent": -4.024072400806733,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 197.84901421390705,
+      "fine_value_MPa": 269.16462571811445,
+      "change_percent": 36.04547224435679,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 6.4326003623730355,
+      "fine_value_MPa": 6.93729147006972,
+      "change_percent": 7.845833399643998,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 11.114466098734034,
+      "fine_value_MPa": 12.236293205381655,
+      "change_percent": 10.093396270068244,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 68.77888791297086,
+      "fine_value_MPa": 69.88193874152181,
+      "change_percent": 1.6037636868259542,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        37.55,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 10.764969045947222,
+      "fine_value_MPa": 11.292794984319068,
+      "change_percent": 4.903181199304618,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        -38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 22.981416457128145,
+      "fine_value_MPa": 22.826669881186817,
+      "change_percent": -0.6733552574098578,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        -38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 128.62868674263697,
+      "fine_value_MPa": 156.69189210117707,
+      "change_percent": 21.817221390660357,
+      "fine_hotspot_xyz_mm": [
+        3.25,
+        -38.25,
+        40.0
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p95_MPa",
+      "coarse_value_MPa": 38.66912124115184,
+      "fine_value_MPa": 38.49116768795816,
+      "change_percent": -0.4601954931530816,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        -38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_p99_MPa",
+      "coarse_value_MPa": 60.21602453216409,
+      "fine_value_MPa": 61.72855877757242,
+      "change_percent": 2.5118467337550854,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        -38.25,
+        39.25
+      ]
+    },
+    {
+      "coarse_weld_edge_mm": 0.75,
+      "fine_weld_edge_mm": 0.5,
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "metric": "von_mises_max_gauss_MPa",
+      "coarse_value_MPa": 95.65340426347792,
+      "fine_value_MPa": 130.47734754319046,
+      "change_percent": 36.406381506077665,
+      "fine_hotspot_xyz_mm": [
+        2.75,
+        -38.25,
+        39.25
+      ]
+    }
+  ],
+  "limitations": [
+    "The weld hypotenuse is represented by fraction-weighted cut hexahedra with a uniform-strain sub-cell approximation, not a conforming tetrahedral weld mesh.",
+    "P95/P99 and element maximum summaries are element-sampled, not volume-weighted percentiles; partially filled cut cells still contribute one element sample.",
+    "Linear-elastic peak stresses near sharp toes and terminations are mesh-sensitive indicators, not code design stresses.",
+    "Weld metal strength, HAZ, residual stress, defects, incomplete fusion, process distortion and fatigue are not represented.",
+    "No weld allowable or pass/fail result is assigned."
+  ],
+  "decision": "Mesh sensitivity only; no structural qualification or fabrication release."
+}
