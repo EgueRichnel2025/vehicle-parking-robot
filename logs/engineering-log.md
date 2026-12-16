@@ -2414,3 +2414,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Rapport recalculé avec les données présentes : `BLOCKED_INCOMPLETE_PHYSICAL_METROLOGY`, 0/17, aucune enveloppe dérivée, type de section `unknown`.
 - Tests ajoutés : dossier vierge bloqué, propagation des incertitudes, calcul des bornes, section ouverte non reconstruite et entrée invalide bloquée. La première exécution a révélé une assertion sensible à l'arrondi flottant dans un test ; assertion corrigée avec une tolérance numérique.
 - Fichiers : script, rapport JSON de sortie, cinq tests, note mécanique, README et journal. Aucun modèle `.blend` ni support mécanique n'est généré tant que les relevés physiques et revues ne sont pas disponibles.
+
+
+## 2026-12-16 — Séparation verrou de service / protection anti-chute du chariot V5
+
+- Revue des artefacts V5/V6/V7 : le keeper V7 documenté est un arrêt axial d'un étage télescopique I1 et ne peut pas être réutilisé comme verrou du chariot vertical. Le chariot V5 conserve une course CAO de36mm, deux tiges Ø8 à entraxe30mm (paire déjà rejetée pour la reprise du moment de service) et une vis Ø6 proxy sans filet.
+- Création d'un dépistage fonctionnel distinguant : (1) verrou positif statique de service qui transfère l'effort du chariot au bâti fixe hors vis de levage ; (2) protection anti-chute indépendante qui doit rester disponible pendant toute la course ; (3) frein moteur normalement appliqué comme couche secondaire uniquement.
+- Comparaison de cinq familles : broches transversales captives, chiens d'appui, crémaillère/cliquets, frein de rail à ressort et transmission vis/frein seule. La dernière est rejetée comme unique verrou ; le frein de rail est reconnu comme dépendant du frottement ; aucun des autres candidats n'est sélectionné.
+- Formalisation d'une séquence conceptuelle : montée, stabilisation, engagement indépendant des deux côtés, transfert de charge vers les verrous, service verrouillé, transfert de charge inverse vers l'actionneur, libération confirmée, descente avec protection anti-chute active, défaut sans libération automatique d'un verrou portant potentiellement la charge.
+- Huit portes restent bloquées : base de charge vérifiée, bâti/rails rated à grand entraxe, chemin de charge au châssis, matériel/capacité des verrous de service, protection sur toute la course, détection indépendante, seuil/méthode de transfert et revue de panne unique/asymétrique. Le rapport actuel affiche0/8 portes ouvertes.
+- Script, rapport JSON, documentation, six tests, README et journal ajoutés. Tests ciblés6/6 réussis ; aucune géométrie CAO ou capacité de verrouillage n'est inventée. Toutes les autorisations FEA, fabrication, mouvement chargé et levage restentFalse.
