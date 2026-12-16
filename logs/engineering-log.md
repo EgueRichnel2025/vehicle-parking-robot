@@ -2403,3 +2403,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Rapport local actuel : `BLOCKED_PREREQUISITES_MISSING`, 0/6 porte ouverte. Commande `--require-inputs` prévue pour un contrôle CI/local avec code2 si les preuves restent incomplètes.
 - Six tests dédiés couvrent l'état actuel, le scénario de champs complets synthétiques, la priorité des erreurs métrologiques, le rejet des charges historiques, l'impossibilité d'auto-autoriser le levage/fabrication et l'absence de preuve de verrouillage.
 - Aucun modèle CAO d'interface n'est généré : sans relevé physique du longeron, ce serait inventer la section et risquer de figer un raccord inadapté. Aucun dimensionnement, FEA, fabrication, mouvement sous charge ou levage autorisé.
+
+
+## 2026-12-16 — Extraction conservatrice de l'enveloppe métrologique V5
+
+- Ajout de `derive_front_arm_v5_measured_interface_envelope_v1.py` : le script recalcule lui-même la validation depuis le JSON physique brut et refuse de dériver des paramètres si le relevé est incomplet ou invalide.
+- Pour un relevé complet, les bornes dimensionnelles utilisent min/max observés majorés par l'incertitude élargie ; les zones utiles et dégagements sont fournis en bornes basses. Résolution et incertitude restent distinctes ; aucune moyenne n'est utilisée pour réduire l'enveloppe.
+- La sortie est uniquement une enveloppe de mesures, pas un contour CAO, une selle, un berceau, un choix de jeu ou un chemin de charge. Tous les champs de génération de support, acceptation d'ajustement, FEA, fabrication, mouvement chargé et levage restent `False`.
+- Pour `open_channel` et `other`, le rapport avertit explicitement que la topologie de section n'est pas reconstructible avec le formulaire actuel ; un contour de profil / plan ou scan coté et une revue sont encore nécessaires.
+- Rapport recalculé avec les données présentes : `BLOCKED_INCOMPLETE_PHYSICAL_METROLOGY`, 0/17, aucune enveloppe dérivée, type de section `unknown`.
+- Tests ajoutés : dossier vierge bloqué, propagation des incertitudes, calcul des bornes, section ouverte non reconstruite et entrée invalide bloquée. La première exécution a révélé une assertion sensible à l'arrondi flottant dans un test ; assertion corrigée avec une tolérance numérique.
+- Fichiers : script, rapport JSON de sortie, cinq tests, note mécanique, README et journal. Aucun modèle `.blend` ni support mécanique n'est généré tant que les relevés physiques et revues ne sont pas disponibles.
