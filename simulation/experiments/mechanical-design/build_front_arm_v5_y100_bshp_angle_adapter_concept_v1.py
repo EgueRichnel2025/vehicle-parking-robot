@@ -22,10 +22,10 @@ A=44.0; B=75.0; B_MAX=75.5; H=30.0; H1=25.35
 RAIL_A2=20.0; RAIL_H2=20.55; RAIL_LEN=116.0; T=60.0; T1S=28.0
 MOUNT_PITCH_Y=32.0; MOUNT_PITCH_Z=36.0
 MOUNT_HOLE_DIA=5.5; RAIL_X=-1099.0
-Y_CENTRES=[-162.0,-62.0]  # shifted +8 mm from the old Y100 centres to retain side-envelope margin
+Y_CENTRES=[-170.0,-70.0]  # original 100 mm guide pitch
 BLOCK_Z0=74.0; STROKE=36.0
-WEB_THICK=6.0; WEB_WIDTH=56.0; WEB_HEIGHT=66.0
-FLANGE_THICK=6.0; FLANGE_LENGTH=36.0
+WEB_THICK=6.0; WEB_WIDTH=43.0; WEB_HEIGHT=66.0
+FLANGE_THICK=6.0; FLANGE_LENGTH=50.0
 YOKE_THICK=8.0; Y_ENVELOPE=(-192.0,192.0)
 
 
@@ -54,30 +54,35 @@ def add_box(name, centre, size, mat, collection):
 
 def add_l_angle(name, y_centre, face_x, block_z, mat, collection):
     web_outer=face_x-WEB_THICK
-    outer_x=web_outer-FLANGE_LENGTH
+    # Flange extends INBOARD (+X), away from the outboard wheel/tyre envelope.
+    outer_x=web_outer+FLANGE_LENGTH
     z_lo=block_z-WEB_HEIGHT/2; z_hi=block_z+WEB_HEIGHT/2
     flange_top=block_z+8.0; flange_bottom=flange_top-FLANGE_THICK
-    # Continuous L-shaped section in X-Z, extruded across Y.
-    poly=[(outer_x,flange_bottom),(web_outer,flange_bottom),(web_outer,z_lo),
-          (face_x,z_lo),(face_x,z_hi),(web_outer,z_hi),(web_outer,flange_top),(outer_x,flange_top)]
-    y0=y_centre-WEB_WIDTH/2; y1=y_centre+WEB_WIDTH/2
-    verts=[(x*MM,y*MM,z*MM) for y in (y0,y1) for x,z in poly]
-    n=len(poly)
-    faces=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
-    for i in range(n):
-        j=(i+1)%n; faces.append((i,j,n+j,n+i))
-    me=bpy.data.meshes.new(name+'_Mesh'); me.from_pydata(verts,[],faces); me.update()
-    bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free(); me.update()
-    ob=bpy.data.objects.new(name,me); collection.objects.link(ob); ob.data.materials.append(mat)
-    ob['web_thickness_mm']=WEB_THICK; ob['web_outer_dimensions_mm']=[WEB_WIDTH,WEB_HEIGHT,WEB_THICK]
-    ob['horizontal_flange_dimensions_mm']=[FLANGE_LENGTH,WEB_WIDTH,FLANGE_THICK]
-    ob['m5_clearance_hole_diameter_mm']=MOUNT_HOLE_DIA
-    ob['m5_hole_pitch_mm']=[MOUNT_PITCH_Y,MOUNT_PITCH_Z]
-    ob['m6_yoke_clearance_diameter_mm']=6.6
-    ob['material_and_structural_thickness_sized']=False
-    ob['fillet_or_weld_detail_defined']=False
-    ob['joint_status']='continuous_concept_mesh_only_no_manufacturing_process_defined'
-    return ob, {'face_x':face_x,'web_outer_x':web_outer,'outer_x':outer_x,'z_lo':z_lo,'z_hi':z_hi,'flange_bottom':flange_bottom,'flange_top':flange_top}
+
+    # Build the L as the exact Boolean union of two convex prisms instead of a
+    # concave ngon. This avoids ambiguous ngon triangulation across the open quadrant.
+    web=add_box(name+'_WEB_TEMP',((web_outer+face_x)/2,y_centre,block_z),
+                (WEB_THICK,WEB_WIDTH,WEB_HEIGHT),mat,collection)
+    flange=add_box(name,((web_outer+outer_x)/2,y_centre,(flange_bottom+flange_top)/2),
+                   (FLANGE_LENGTH,WEB_WIDTH,FLANGE_THICK),mat,collection)
+    bpy.ops.object.select_all(action='DESELECT'); flange.select_set(True); bpy.context.view_layer.objects.active=flange
+    union=flange.modifiers.new('WEB_FLANGE_EXACT_UNION','BOOLEAN'); union.operation='UNION'; union.solver='EXACT'; union.object=web
+    bpy.ops.object.modifier_apply(modifier=union.name)
+    web_mesh=web.data
+    bpy.data.objects.remove(web,do_unlink=True)
+    if web_mesh.users==0: bpy.data.meshes.remove(web_mesh)
+    flange.name=name; flange.data.name=name+'_Mesh'
+    flange['nominal_dimensions_mm']=[FLANGE_LENGTH,WEB_WIDTH,FLANGE_THICK]
+    flange['geometry_status']='packaging_envelope_only_not_supplier_solid'
+    flange['web_thickness_mm']=WEB_THICK; flange['web_outer_dimensions_mm']=[WEB_WIDTH,WEB_HEIGHT,WEB_THICK]
+    flange['horizontal_flange_dimensions_mm']=[FLANGE_LENGTH,WEB_WIDTH,FLANGE_THICK]
+    flange['m5_clearance_hole_diameter_mm']=MOUNT_HOLE_DIA
+    flange['m5_hole_pitch_mm']=[MOUNT_PITCH_Y,MOUNT_PITCH_Z]
+    flange['m5_yoke_clearance_diameter_mm']=5.5
+    flange['material_and_structural_thickness_sized']=False
+    flange['fillet_or_weld_detail_defined']=False
+    flange['joint_status']='rectangular_prism_union_concept_only_no_manufacturing_process_defined'
+    return flange, {'face_x':face_x,'web_outer_x':web_outer,'outer_x':outer_x,'z_lo':z_lo,'z_hi':z_hi,'flange_bottom':flange_bottom,'flange_top':flange_top}
 
 
 def cut_cylinder(target, centre, diameter, length, axis, label, collection):
@@ -87,6 +92,14 @@ def cut_cylinder(target, centre, diameter, length, axis, label, collection):
     cutter=bpy.context.object; cutter.name='_CUT_'+label
     for c in list(cutter.users_collection): c.objects.unlink(cutter)
     collection.objects.link(cutter)
+    bpy.ops.object.select_all(action='DESELECT'); target.select_set(True); bpy.context.view_layer.objects.active=target
+    mod=target.modifiers.new(label+'_BOOLEAN','BOOLEAN'); mod.operation='DIFFERENCE'; mod.solver='EXACT'; mod.object=cutter
+    bpy.ops.object.modifier_apply(modifier=mod.name); target.select_set(False)
+    bpy.data.objects.remove(cutter,do_unlink=True)
+
+
+def cut_box(target,centre,size,label,collection):
+    cutter=add_box('_CUT_'+label,centre,size,None,collection)
     bpy.ops.object.select_all(action='DESELECT'); target.select_set(True); bpy.context.view_layer.objects.active=target
     mod=target.modifiers.new(label+'_BOOLEAN','BOOLEAN'); mod.operation='DIFFERENCE'; mod.solver='EXACT'; mod.object=cutter
     bpy.ops.object.modifier_apply(modifier=mod.name); target.select_set(False)
@@ -165,10 +178,14 @@ def main():
                 cut_cylinder(angle,(face_x-WEB_THICK/2,yc+dy,BLOCK_Z0+dz),MOUNT_HOLE_DIA,WEB_THICK+2,'X',
                              f'{label}_M5_CLEARANCE_{dy:+g}_{dz:+g}',moving)
         # Two M6 clearance positions in the horizontal foot, matched by the yoke.
-        foot_hole_x=(par['outer_x']+par['web_outer_x'])/2
+        foot_hole_x=RAIL_X
+        flange_mid=(par['flange_bottom']+par['flange_top'])/2
+        # Two M5-clearance fasteners sit outside the 21.5 mm vertical-rail passage.
         for dy in (-MOUNT_PITCH_Y/2,MOUNT_PITCH_Y/2):
-            cut_cylinder(angle,(foot_hole_x,yc+dy,(par['flange_bottom']+par['flange_top'])/2),6.6,
-                         FLANGE_THICK+2,'Z',f'{label}_YOKE_M6_CLEARANCE_{dy:+g}',moving)
+            cut_cylinder(angle,(foot_hole_x,yc+dy,flange_mid),5.5,
+                         FLANGE_THICK+2,'Z',f'{label}_YOKE_M5_CLEARANCE_{dy:+g}',moving)
+        cut_box(angle,(RAIL_X,yc,flange_mid),(21.5,21.5,FLANGE_THICK+2),
+                f'{label}_RAIL_PASSAGE_WINDOW',moving)
         angle['mount_face_world_x_mm']=face_x
         angle['m5_axes_world_mm']=[[round(face_x,5),round(yc+dy,5),round(BLOCK_Z0+dz,5)]
             for dy in (-16,16) for dz in (-18,18)]
@@ -190,8 +207,10 @@ def main():
     yoke['m6_through_holes']='four Ø6.6 mm aligned with adapter flange datums; no bolts/nuts/thread selected'
     for idx,yc in enumerate(Y_CENTRES):
         for dy in (-16,16):
-            cut_cylinder(yoke,((outer_x+web_outer)/2,yc+dy,z_centre),6.6,YOKE_THICK+2,'Z',
-                         f'YOKE_M6_{idx}_{dy:+g}',moving)
+            cut_cylinder(yoke,(RAIL_X,yc+dy,z_centre),5.5,YOKE_THICK+2,'Z',
+                         f'YOKE_M5_{idx}_{dy:+g}',moving)
+        cut_box(yoke,(RAIL_X,yc,z_centre),(21.5,21.5,YOKE_THICK+2),
+                f'YOKE_RAIL_PASSAGE_{idx}',moving)
 
     # Preserve the source motion hierarchy. Rails remain fixed; blocks/adapters/yoke follow lift.
     for obj in block_objects+adapters+[yoke]: parent_preserve_world(obj,lift)
@@ -213,7 +232,7 @@ def main():
     rail_x=[RAIL_X-RAIL_H2/2,RAIL_X+RAIL_H2/2]
     block_z=[BLOCK_Z0-B_MAX/2,BLOCK_Z0+B_MAX/2]
     raised_z=[BLOCK_Z0+STROKE-B_MAX/2,BLOCK_Z0+STROKE+B_MAX/2]
-    flange_bounds=[round(outer_x,5),round(web_outer,5)]
+    flange_bounds=[round(min(outer_x,web_outer),5),round(max(outer_x,web_outer),5)]
     report={
       'schema_version':1,'study':'front_arm_v5_y100_bshp_angle_adapter_concept_v1',
       'status':'PARAMETRIC_90_DEGREE_ADAPTER_PACKAGING_CONCEPT_BUILT_NOT_STRUCTURALLY_SIZED',
@@ -245,23 +264,26 @@ def main():
         'block_body_z_bounds_at_full_lift_mm':[round(x,5) for x in raised_z]
       },
       'adapter_geometry':{
-        'type':'two separate 90-degree L-angle adapter concepts, one per runner block',
+        'type':'two separate 90-degree L-angle adapter concepts; flanges extend inboard (+X), one per runner block',
         'vertical_web_dimensions_mm':[WEB_THICK,WEB_WIDTH,WEB_HEIGHT],
         'vertical_web_hole_diameter_mm':MOUNT_HOLE_DIA,
         'M5_clearance_hole_pitch_mm':[MOUNT_PITCH_Y,MOUNT_PITCH_Z],
         'horizontal_flange_dimensions_mm':[FLANGE_LENGTH,WEB_WIDTH,FLANGE_THICK],
         'horizontal_flange_world_x_bounds_mm':flange_bounds,
+        'flange_rail_passage_window_mm':[21.5,21.5],
         'flange_yoke_contact_plane_z_mm':z_bottom,
-        'yoke_dimensions_mm':[round(web_outer-outer_x,5),round(y_max-y_min,5),YOKE_THICK],
+        'yoke_dimensions_mm':[round(outer_x-web_outer,5),round(y_max-y_min,5),YOKE_THICK],
         'yoke_world_bounds_mm':{'X':[round(outer_x,5),round(web_outer,5)],'Y':[round(y_min,5),round(y_max,5)],'Z':[round(z_bottom,5),round(z_bottom+YOKE_THICK,5)]},
-        'yoke_M6_clearance_holes':'4 × Ø6.6 mm; axes aligned to two holes per adapter foot; no fasteners selected',
+        'yoke_M5_clearance_holes':'4 × Ø5.5 mm; axes aligned to two holes per adapter foot; no fasteners selected',
         'adapter_face_edge_margins_mm':{
           'Y':round((WEB_WIDTH-MOUNT_PITCH_Y)/2-MOUNT_HOLE_DIA/2,5),
           'Z':round((WEB_HEIGHT-MOUNT_PITCH_Z)/2-MOUNT_HOLE_DIA/2,5)
         },
         'rail_pair_spacing_mm':100.0,'rail_centres_world_y_mm':Y_CENTRES,
         'yoke_outer_y_envelope_within_nominal_bounds':y_min>=Y_ENVELOPE[0] and y_max<=Y_ENVELOPE[1],
-        'Y_envelope_reserve_mm':round(y_min-Y_ENVELOPE[0],5)
+        'Y_envelope_reserve_mm':round(y_min-Y_ENVELOPE[0],5),
+        'adapter_to_crossmember_nominal_gap_mm':round((-148.0)-(Y_CENTRES[0]+WEB_WIDTH/2),5),
+        'crossmember_relief_dimensions_mm':None
       },
       'motion_and_collision':{
         'block_adapter_and_yoke_follow_existing_lift_controller':True,

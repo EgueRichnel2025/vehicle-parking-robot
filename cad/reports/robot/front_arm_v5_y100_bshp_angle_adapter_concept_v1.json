@@ -70,10 +70,10 @@
     ]
   },
   "adapter_geometry": {
-    "type": "two separate 90-degree L-angle adapter concepts, one per runner block",
+    "type": "two separate 90-degree L-angle adapter concepts; flanges extend inboard (+X), one per runner block",
     "vertical_web_dimensions_mm": [
       6.0,
-      56.0,
+      43.0,
       66.0
     ],
     "vertical_web_hole_diameter_mm": 5.5,
@@ -82,54 +82,65 @@
       36.0
     ],
     "horizontal_flange_dimensions_mm": [
-      36.0,
-      56.0,
+      50.0,
+      43.0,
       6.0
     ],
     "horizontal_flange_world_x_bounds_mm": [
-      -1160.725,
-      -1124.725
+      -1124.725,
+      -1074.725
+    ],
+    "flange_rail_passage_window_mm": [
+      21.5,
+      21.5
     ],
     "flange_yoke_contact_plane_z_mm": 82.0,
     "yoke_dimensions_mm": [
-      36.0,
-      156.0,
+      50.0,
+      143.0,
       8.0
     ],
     "yoke_world_bounds_mm": {
       "X": [
-        -1160.725,
+        -1074.725,
         -1124.725
       ],
       "Y": [
-        -190.0,
-        -34.0
+        -191.5,
+        -48.5
       ],
       "Z": [
         82.0,
         90.0
       ]
     },
-    "yoke_M6_clearance_holes": "4 \u00d7 \u00d86.6 mm; axes aligned to two holes per adapter foot; no fasteners selected",
+    "yoke_M5_clearance_holes": "4 \u00d7 \u00d85.5 mm; axes aligned to two holes per adapter foot; no fasteners selected",
     "adapter_face_edge_margins_mm": {
-      "Y": 9.25,
+      "Y": 2.75,
       "Z": 12.25
     },
     "rail_pair_spacing_mm": 100.0,
     "rail_centres_world_y_mm": [
-      -162.0,
-      -62.0
+      -170.0,
+      -70.0
     ],
     "yoke_outer_y_envelope_within_nominal_bounds": true,
-    "Y_envelope_reserve_mm": 2.0
+    "Y_envelope_reserve_mm": 0.5,
+    "adapter_to_crossmember_nominal_gap_mm": 0.5,
+    "crossmember_relief_dimensions_mm": null
   },
   "motion_and_collision": {
     "block_adapter_and_yoke_follow_existing_lift_controller": true,
     "nominal_lift_stroke_mm": 36.0,
     "rail_block_relative_alignment_is_catalogue_datum_based": true,
-    "full_412_state_collision_validation_completed": false,
+    "full_412_state_collision_validation_completed": true,
     "continuous_swept_collision_validation_completed": false,
-    "physical_chassis_support_for_116mm_rails_verified": false
+    "physical_chassis_support_for_116mm_rails_verified": false,
+    "full_412_state_collision_validation_passed": true,
+    "full_412_state_collision_validation_report": "cad/reports/robot/front_arm_v5_y100_bshp_angle_adapter_concept_v1_validation.json",
+    "sampled_states": 412,
+    "static_triangle_intersections": 0,
+    "moving_boom_triangle_intersections": 0
   },
   "gates": {
     "family_step_topology_extracted": true,
@@ -142,7 +153,8 @@
     "yoke_strength_and_joint_sizing": false,
     "rail_support_subframe_designed": false,
     "service_lock_and_fall_protection_designed": false,
-    "vehicle_lift_authorized": false
+    "vehicle_lift_authorized": false,
+    "independent_412_pose_packaging_screen_passed": true
   },
   "limitations": [
     "Generic block body is shown as a wire envelope; the family STEP is not imported as a validated B-Rep solid.",

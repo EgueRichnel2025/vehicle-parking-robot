@@ -27,17 +27,17 @@ Deux adaptateurs en L, un par bloc, tournent l'interface verticale YZ du bloc ve
 
 | Élément | Valeur de concept |
 |---|---:|
-| Âme verticale | 6 × 56 × 66 mm |
+| Âme verticale | 6 × 43 × 66 mm |
 | 4 trous de passage vers le bloc | Ø5,5 mm ; entraxes 32 × 36 mm |
-| Semelle horizontale | 36 × 56 × 6 mm |
+| Semelle horizontale | 50 × 43 × 6 mm |
 | 2 trous de semelle par adaptateur | Ø6,6 mm, entraxe Y 32 mm |
-| Yoke mobile | 36 × 156 × 8 mm |
+| Yoke mobile | 50 × 143 × 8 mm |
 | Entraxe des rails | 100 mm |
-| Centres Y des rails révisés | −162 et −62 mm |
+| Centres Y des rails révisés | −170 et −70 mm |
 
-Le déplacement des deux centres de rail de +8 mm vers le centre du gabarit permet de garder les plaques de 56 mm dans l'enveloppe nominale Y=[−192 ; +192] mm avec une réserve géométrique nominale de 2 mm côté extérieur. Cette réserve est serrée et doit être testée contre la scène et le châssis mesuré.
+Le premier balayage de 412 poses a révélé que les âmes de 56 mm heurtaient la traverse fixe et la plaque porte-pivot du côté A. La largeur a été réduite à 40 mm et les centres de rails remis aux positions Y100 initiales (−170 et −70 mm). Les âmes occupent désormais Y=[−190 ; −150] et [−90 ; −50] mm : jeu nominal 2 mm par rapport au bord Y=−148 de la traverse, 5 mm par rapport au bord Y=−145 de la plaque porte-pivot, et 2 mm de marge vis-à-vis de l'enveloppe Y=[−192 ; +192].
 
-Le yoke est reculé du côté extérieur des blocs : ses bornes X sont [−1160,725 ; −1124,725] mm ; les faces M5 des blocs sont à X=−1118,725 mm. Ce découpage évite que la plaque horizontale traverse le volume de la boîte englobante du patin. Les deux semelles et le yoke possèdent quatre axes Ø6,6 mm alignés (deux par adaptateur) ; aucune vis n'est sélectionnée.
+Le yoke est reculé du côté extérieur des blocs : ses bornes X restent [−1160,725 ; −1124,725] mm ; les faces M5 des blocs sont à X=−1118,725 mm. Sa portée transversale est Y=[−190 ; −50] mm, soit 140 mm. Ce découpage évite que la plaque horizontale traverse le volume de la boîte englobante du patin. Les deux semelles et le yoke possèdent quatre axes Ø6,6 mm alignés (deux par adaptateur) ; aucune vis n'est sélectionnée.
 
 ## 4. Longueur de rail et course
 
@@ -66,5 +66,7 @@ Aucune FEA, fabrication, opération chargée ou levage de véhicule n'est autori
 
 - Constructeur Blender : `simulation/experiments/mechanical-design/build_front_arm_v5_y100_bshp_angle_adapter_concept_v1.py`.
 - Rapport JSON : `cad/reports/robot/front_arm_v5_y100_bshp_angle_adapter_concept_v1.json`.
+- Validateur Blender indépendant : `simulation/experiments/mechanical-design/validate_front_arm_v5_y100_bshp_angle_adapter_concept_v1.py`.
+- Rapport des 412 poses : `cad/reports/robot/front_arm_v5_y100_bshp_angle_adapter_concept_v1_validation.json`.
 - Scène : `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_bshp_angle_adapter_concept_v1.blend`.
 - Tests : `tests/test_front_arm_v5_y100_bshp_angle_adapter_concept_v1.py`.

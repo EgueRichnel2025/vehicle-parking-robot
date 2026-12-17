@@ -2510,3 +2510,20 @@ Répertoire : `assets/references/underbody_photos/`.
 - Premier adaptateur à 90° paramétrique en scène Blender dérivée : deux âmes56×66×6mm avec quatre dégagements Ø5,5 et entraxes32×36 ; semelles36×56×6mm avec deux axes Ø6,6 par bloc ; yoke36×156×8mm. Ces épaisseurs sont des valeurs de packaging, pas des valeurs calculées en résistance.
 - Les centres des rails sont déplacés de+8mm en Y (−162/−62) pour garder le gabarit latéral nominal avec2mm de réserve théorique. Le yoke est reculé vers l'extérieur des blocs afin de ne pas traverser leurs enveloppes. Le support longitudinal de rail, le matériel exact, les joints, les fasteners, la validation des collisions globales et les verrous restent non résolus.
 - Aucun STEP du rail exact ni référence commerciale complète de bloc/rail sélectionnée ; aucune validation B-Rep, FEA, fabrication ou autorisation de levage.
+
+
+## 2026-12-17 — Correction d'interférences du premier adaptateur d'angle Y100
+
+- Le validateur Blender indépendant a contrôlé 412 états de mouvement de la nouvelle équerre/yoke. V1 en âme 56mm : 1 980 intersections triangle/triangle avec la scène fixe sur13 états et1 830 intersections avec le bras/plaque mobile sur19 états ; toutes étaient concentrées sur l'adaptateur A dans la zone de la traverse fixe (`Front_Compact_v2_deployed_03`) et de la plaque porte-pivot (`Front_Compact_v2_deployed_34`). Statut VALIDATION_NOT_PASSED.
+- Les bornes monde expliquent l'interférence : la traverse fixe occupe Y[−148;−108], Z[12;54] ; la plaque porte-pivot Y[−145;−95], Z[52;60]. L'équerre A de largeur56mm à Y=−162 mordait ces deux volumes.
+- Correction du constructeur : centres rails ramenés à Y=−170/−70mm et largeur d'âme/semelle réduite à40mm, avec trous E1/E2 inchangés (32×36). L'équerre A occupe Y[−190;−150], ce qui rétablit un jeu nominal2mm à la traverse et5mm à la plaque porte-pivot ; réserve d'enveloppe extérieure2mm. La marge latérale calculée du trou Ø5,5 sur l'âme40mm n'est que1,25mm ; c'est un faible bord et un point de dimensionnement à résoudre, pas une approbation de résistance.
+- Yoke révisé à36×140×8mm ; géométrie reconstruite dans une scène dérivée, origine source V1 conservée. Relancer le balayage 412 états avant d'en tirer une conclusion.
+
+
+## 2026-12-17 — Clôture du dépistage d'interférences de l'adaptateur BSHP20 Y100
+
+- Les essais successifs ont identifié trois défauts de géométrie avant stabilisation : première âme de56mm heurtant le longeron et la plaque pivot ; deuxième essai de40mm laissant une collision avec l'enveloppe de roue `Front_Compact_v2_deployed_13` ; tentative d'évidement Boolean de coin produisant une arête non-manifold et une triangulation de face ambiguë. Ces versions intermédiaires ne sont pas conservées comme résultat final.
+- Architecture finale de packaging : centres de rails Y=−170/−70mm (entraxe100), âme43×66×6mm, semelle inboard50×43×6mm, yoke50×143×8mm. Les semelles et le yoke sont tournés vers +X pour éloigner les supports de l'enveloppe latérale externe. Deux fenêtres carrées21,5×21,5mm par trajet de rail sont ajoutées dans semelles et yoke ; quatre fixations M5 de principe (Ø5,5) relient semelles et yoke. Les trous M5 du patin restent sur entraxes32×36mm.
+- L'équerre est construite comme union booléenne exacte de deux prismes convexes (âme verticale et semelle horizontale) plutôt que comme une grande face concave. Réouverture indépendante du .blend : les deux équerres et le yoke sont fermés, connexes et manifold (3/3).
+- Le balayage indépendant rouvre la scène et teste412 poses (37 levage,91 lacet,15 rangement,127 extension,14 alignement,91 déploiement,37 descente) : zéro intersection triangle/triangle avec la scène fixe et zéro avec le bras mobile ; aucun état collisionnant. Statut `INDEPENDENT_REOPEN_AND_412_STATE_SCREEN_PASSED`.
+- Limites inchangées : échantillonnage discret uniquement ; pas de validation continue entre poses, d'acceptation des jeux/tolérances, de déformation, de charge, de matériau, de résistance, de soudure/visserie définitive, de support fixe de rail, de verrou positif ou d'anti-chute. Aucune fabrication ou opération de levage autorisée.
