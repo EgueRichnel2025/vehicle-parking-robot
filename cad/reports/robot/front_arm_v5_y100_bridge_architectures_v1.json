@@ -1,0 +1,3069 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_y100_bridge_architectures_v1",
+  "status": "BOTH_OPTIONS_BLOCKED_BY_MOVING_ADAPTER_COLLISION",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_bshp_angle_adapter_concept_v1.blend",
+  "source_scene_sha256": "ea18a084b7ec322506d9d004c57e9cce2d0570f73445ea22710a9f1fd613c8ae",
+  "comparison_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_bridge_architectures_v1.blend",
+  "rail_reference": {
+    "family": "Bosch BSHP R1605 size20 family only; exact variant not selected",
+    "nominal_elevation_shift_mm": 20.0,
+    "nominal_rail_z_bounds_mm": [
+      54.0,
+      170.0
+    ],
+    "shifted_rail_objects": [
+      "V5_BSHP20_R1605_Rail_Envelope_A",
+      "V5_BSHP20_R1605_Rail_Envelope_B"
+    ],
+    "mounting_hole_z_mm": [
+      82.0,
+      142.0
+    ],
+    "mounting_hole_pitch_mm": 60.0
+  },
+  "support_envelope": {
+    "x_bounds_mm": [
+      -1117.275,
+      -1109.275
+    ],
+    "rail_face_x_mm": -1109.275,
+    "beam_z_bounds_mm": [
+      54.0,
+      66.0
+    ],
+    "stanchion_z_bounds_mm": [
+      66.0,
+      170.0
+    ],
+    "stanchion_width_y_mm": 20.0,
+    "note": "Envelope thicknesses and widths are provisional packaging values, not sized sections."
+  },
+  "motion_sweep": {
+    "expected_states": 412,
+    "states_by_phase": {
+      "lift": 37,
+      "yaw": 91,
+      "stow_slide": 15,
+      "telescope_extension": 127,
+      "tip_vertical_alignment": 14,
+      "tip_unfold": 91,
+      "tip_drop": 37
+    }
+  },
+  "variants": {
+    "A_FULL_SPAN": {
+      "description": "Pont transversal supérieur reposant nominalement sur les deux longerons.",
+      "geometry": {
+        "bridge_span_y_mm": 340.0,
+        "bridge_bounds_mm": [
+          [
+            -1117.275,
+            -1109.275
+          ],
+          [
+            -192.0,
+            148.0
+          ],
+          [
+            54.0,
+            66.0
+          ]
+        ],
+        "post_width_y_mm": 20.0,
+        "post_height_mm": 104.0,
+        "rail_mount_face_x_mm": -1109.275,
+        "rail_mount_face_gap_mm": 0.0,
+        "rail_A_holes_z_mm": [
+          82.0,
+          142.0
+        ],
+        "rail_B_holes_z_mm": [
+          82.0,
+          142.0
+        ],
+        "rail_holes_geometrically_within_stanchions": true,
+        "left_longeron_top_contact_nominal_area_mm2": 320.001,
+        "right_longeron_top_contact_nominal_area_mm2": 320.0,
+        "host_longerons_contacted": [
+          "Front_Compact_v2_deployed_03",
+          "Front_Compact_v2_deployed_00"
+        ],
+        "contact_is_face_to_face_proxy_only": true
+      },
+      "static_screen": {
+        "aabb_pairs": 0,
+        "bvh_candidate_pairs": 0,
+        "exact_triangle_intersections": 0,
+        "examples": []
+      },
+      "motion_screen": {
+        "static_robot_triangle_intersections": 0,
+        "static_robot_intersection_examples": [],
+        "mobile_adapter_triangle_intersections": 34608,
+        "moving_boom_triangle_intersections": 0,
+        "mobile_colliding_states": 412,
+        "mobile_collision_pairs": [
+          [
+            "V5_BSHP20_L_Angle_Adapter_A",
+            "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion"
+          ],
+          [
+            "V5_BSHP20_L_Angle_Adapter_B",
+            "V5_Y100_A_FULL_SPAN_Rail_B_Stanchion"
+          ],
+          [
+            "V5_BSHP20_Moving_Transverse_Yoke_V2",
+            "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion"
+          ],
+          [
+            "V5_BSHP20_Moving_Transverse_Yoke_V2",
+            "V5_Y100_A_FULL_SPAN_Rail_B_Stanchion"
+          ]
+        ],
+        "boom_colliding_states": 0,
+        "states_checked": 412,
+        "motion_states_complete": true,
+        "packaging_screen_clear": false,
+        "examples": [
+          {
+            "phase": "lift",
+            "state": "lift_00mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_01mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_02mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_03mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_04mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_05mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_06mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_07mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_08mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_09mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_10mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_11mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_12mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_13mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_14mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_15mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_16mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_17mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_18mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_19mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_A_FULL_SPAN_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          }
+        ]
+      }
+    },
+    "B_LOCAL_CANTILEVER": {
+      "description": "Pont local repris uniquement sur le longeron gauche (Y négatif).",
+      "geometry": {
+        "bridge_span_y_mm": 144.0,
+        "bridge_bounds_mm": [
+          [
+            -1117.275,
+            -1109.275
+          ],
+          [
+            -192.0,
+            -48.0
+          ],
+          [
+            54.0,
+            66.0
+          ]
+        ],
+        "post_width_y_mm": 20.0,
+        "post_height_mm": 104.0,
+        "rail_mount_face_x_mm": -1109.275,
+        "rail_mount_face_gap_mm": 0.0,
+        "rail_A_holes_z_mm": [
+          82.0,
+          142.0
+        ],
+        "rail_B_holes_z_mm": [
+          82.0,
+          142.0
+        ],
+        "rail_holes_geometrically_within_stanchions": true,
+        "left_longeron_top_contact_nominal_area_mm2": 320.001,
+        "right_longeron_top_contact_nominal_area_mm2": 0.0,
+        "host_longerons_contacted": [
+          "Front_Compact_v2_deployed_03"
+        ],
+        "contact_is_face_to_face_proxy_only": true
+      },
+      "static_screen": {
+        "aabb_pairs": 0,
+        "bvh_candidate_pairs": 0,
+        "exact_triangle_intersections": 0,
+        "examples": []
+      },
+      "motion_screen": {
+        "static_robot_triangle_intersections": 0,
+        "static_robot_intersection_examples": [],
+        "mobile_adapter_triangle_intersections": 34608,
+        "moving_boom_triangle_intersections": 0,
+        "mobile_colliding_states": 412,
+        "mobile_collision_pairs": [
+          [
+            "V5_BSHP20_L_Angle_Adapter_A",
+            "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion"
+          ],
+          [
+            "V5_BSHP20_L_Angle_Adapter_B",
+            "V5_Y100_B_LOCAL_CANTILEVER_Rail_B_Stanchion"
+          ],
+          [
+            "V5_BSHP20_Moving_Transverse_Yoke_V2",
+            "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion"
+          ],
+          [
+            "V5_BSHP20_Moving_Transverse_Yoke_V2",
+            "V5_Y100_B_LOCAL_CANTILEVER_Rail_B_Stanchion"
+          ]
+        ],
+        "boom_colliding_states": 0,
+        "states_checked": 412,
+        "motion_states_complete": true,
+        "packaging_screen_clear": false,
+        "examples": [
+          {
+            "phase": "lift",
+            "state": "lift_00mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_01mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_02mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_03mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_04mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_05mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_06mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_07mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_08mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_09mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_10mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_11mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_12mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_13mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_14mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_15mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_16mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_17mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_18mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          },
+          {
+            "phase": "lift",
+            "state": "lift_19mm",
+            "mobile_adapter": [
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  10
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  11
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  5
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  60,
+                  8
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  9
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  4
+                ]
+              },
+              {
+                "moving": "V5_BSHP20_L_Angle_Adapter_A",
+                "obstacle": "V5_Y100_B_LOCAL_CANTILEVER_Rail_A_Stanchion",
+                "triangles": [
+                  57,
+                  5
+                ]
+              }
+            ],
+            "moving_boom": []
+          }
+        ]
+      }
+    }
+  },
+  "engineering_decision": {
+    "preferred_variant": null,
+    "reason": "Both alternatives are rejected in their current form: the fixed stanchions intersect both moving L-angle adapters and the transverse yoke in all 412 sampled poses. The crossbeam span difference does not remove this local conflict.",
+    "structural_sizing_completed": false,
+    "material_selected": false,
+    "fasteners_selected": false,
+    "welds_or_bolts_sized": false,
+    "fea_completed": false,
+    "physical_chassis_verified": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "limitations": [
+    "Longeron, wheel, gearbox and crossmember meshes are presentation proxies.",
+    "Support beams and stanchions are rectangular packaging envelopes only.",
+    "Nominal zero-gap face contact is not a verified mechanical joint.",
+    "The rail family is not an exact order-code selection and the rail B-Rep is not imported.",
+    "412 states are sampled kinematic poses, not a continuous collision proof.",
+    "No load path, deflection, buckling, fastener, weld, fatigue, FEA or lifting safety is validated."
+  ]
+}
