@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_y100_supplier_interface_and_fall_protection_v1",
+  "catalogue": {
+    "manufacturer": "Bosch Rexroth AG",
+    "document": "R999000485",
+    "edition": "2025-11",
+    "source_kind": "catalogue text and product data; pages/screens were not visually inspected because web screenshot rendering failed",
+    "references": {
+      "interchangeability_and_intended_use": [6, 8],
+      "R1622_SNS": [56, 57],
+      "R1607_below_mount": [120],
+      "mounting_instructions": [204, 212]
+    }
+  },
+  "candidate_pair": {
+    "rail": {
+      "type": "R1607 .0 SNS for bolting from below",
+      "size": 20,
+      "candidate_material_number": "R1607 803 31",
+      "candidate_order_length_mm": 116,
+      "accuracy_class": "H",
+      "rail_is_one_piece": true,
+      "base_fastening_thread": "M6",
+      "hole_pitch_mm": 60,
+      "preferred_end_offset_mm": 28,
+      "A2_width_mm": 20,
+      "H2_without_cover_mm": 20.55,
+      "mass_kg_per_m": 2.4,
+      "two_hole_length_formula": "L = nB*T - 4 mm",
+      "two_hole_calculated_length_mm": 116
+    },
+    "runner_block": {
+      "type": "R1622 SNS standard-height steel block",
+      "size": 20,
+      "candidate_material_number": "R1622 813 20",
+      "preload_class": "C1",
+      "accuracy_class": "H",
+      "seal": "SS",
+      "ball_chain": false,
+      "A2_width_mm": 20,
+      "H1_mm": 25.35,
+      "H2_with_cover_mm": 20.75,
+      "H2_without_cover_mm": 20.55,
+      "attachment_thread_S2": "M5",
+      "mounting_pattern_pitch_mm": [32, 36],
+      "catalogue_says_usable_on_all_SNS_SNO_rails": true
+    },
+    "compatibility": {
+      "same_size": true,
+      "same_accuracy_class": true,
+      "rail_family_SNS": true,
+      "block_family_SNS": true,
+      "catalogue_family_pairing_compatible": true,
+      "exact_order_codes_confirmed_by_eShop_or_supplier": false,
+      "material_number_construction_verified_against_ordering_tables": true,
+      "reverse_180_degree_block_orientation_approved": false,
+      "type_specific_above_below_attachment_face_verified_for_R1622_813_20": false,
+      "supplier_native_STEP_for_exact_pair_received": false
+    }
+  },
+  "vertical_safety": {
+    "vertical_or_overhead_block_release_warning_present_in_current_2025_11_catalogue_copy": true,
+    "manufacturer_instruction": "Secure the runner block from falling; protection against falling loads is recommended.",
+    "ball_rail_system_intended_use": "Guiding and positioning tasks",
+    "safety_critical_use_expressly_authorized_for_vehicle_lifting": false,
+    "local_block_keeper_designed": false,
+    "independent_load_catcher_designed": false,
+    "maintenance_prop_designed": false,
+    "vehicle_lifting_authorized": false
+  },
+  "fall_protection_architecture": {
+    "status": "FUNCTIONAL_REQUIREMENTS_ONLY_NOT_DIMENSIONED",
+    "layer_A_local_runner_block_keeper": {
+      "purpose": "Prevent a runner block from freely separating from the rail if rolling elements are lost or damaged.",
+      "must_be_approved_by_manufacturer": true,
+      "must_not_contact_rail_or_block_in_normal_operation": true,
+      "must_follow_full_motion_envelope": true,
+      "shares_primary_rail_support_load_path": true,
+      "sufficient_as_only_fall_protection": false
+    },
+    "layer_B_independent_load_catcher": {
+      "purpose": "Arrest the complete moving carriage if the primary rail, runner block, support, attachment or drive path fails.",
+      "concept": "Normally disengaged, spring-engaged mechanical catch on a separate safety rack or guide.",
+      "must_be_independent_of_primary_rail_support_and_fasteners": true,
+      "must_not_depend_on_control_software_or_electrical_power_to_engage": true,
+      "dynamic_energy_and_anchor_forces_calculated": false,
+      "designed_or_sized": false
+    },
+    "supplementary": [
+      "Positive mechanical end stops at both rail ends; not a substitute for mid-stroke fall protection.",
+      "Captured maintenance support pin or prop; not a substitute for automatic fall protection."
+    ]
+  },
+  "mandatory_inputs_before_sizing": [
+    "Measured maximum moving mass including all attachments and load interface.",
+    "Maximum intended vehicle load, center of gravity and dynamic envelope.",
+    "Vertical speed, acceleration, deceleration and total travel.",
+    "Free travel before secondary catch engagement and permitted stopping displacement.",
+    "Physical chassis member sections, materials, thicknesses and verified independent anchor points.",
+    "Exact Bosch material numbers and type-specific mounting instructions.",
+    "Risk assessment and applicable safety performance requirements."
+  ],
+  "release_gates": {
+    "catalogue_family_compatibility_checked": true,
+    "exact_order_codes_supplier_confirmed": false,
+    "reverse_block_orientation_supplier_approved": false,
+    "supplier_step_and_mounting_manual_received": false,
+    "fall_protection_architecture_selected": false,
+    "dynamic_arrest_calculation_completed": false,
+    "independent_anchor_structure_verified": false,
+    "formal_risk_assessment_completed": false,
+    "prototype_proof_test_completed": false,
+    "vehicle_lifting_authorized": false
+  },
+  "decision": "The R1607/R1622 pair is compatible at catalogue family, size and accuracy-class level. The reverse-face block orientation remains unapproved. Develop a two-layer safety architecture consisting of a local block keeper plus a mechanically independent load catcher, but do not dimension or fabricate either until the required load, dynamic, chassis and supplier data are available."
+}
