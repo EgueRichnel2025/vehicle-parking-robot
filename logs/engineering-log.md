@@ -2536,3 +2536,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - L'option face extérieure du crossmember à X≈−1110 déplace le rail à l'extérieur, mais produit des intersections d'enveloppe des blocs avec les longerons13/15 (≈5mm et2,5mm) et aucun des deux trous du rail à Z62/122 n'est repris par la plage Z12–48 du crossmember.
 - L'option faces extérieures des longerons13/15 (X≈−1225/−1222,5) laisse un jeu d'enveloppe de4,65mm entre bloc et longeron, mais la plage Z support n'accueille que1/2 trous côté A et0/2 côté B. Le pont vers le yoke actuel croise le longeron côté A ; un contournement au-dessus et un ancrage supérieur réel manquent.
 - Décision : ne pas construire de support fixe sur la seule CAO proxy. Ajouter un audit Blender/JSON, un schéma, cinq tests. Les besoins à lever sont la métrologie réelle des longerons et du crossmember, les autorisations d'attache et une zone d'ancrage au-dessus de Z90. Aucune fabrication, FEA ou autorisation de levage.
+
+
+## 2026-12-17 — Complément de relevé des ancrages fixes Y100 BSHP20
+
+- Relecture des formulaires existants : le CSV traverse compte59 caractéristiques réparties sur RAIL_A_SUPPORT, MID_BETWEEN_SUPPORTS et RAIL_B_SUPPORT ; le formulaire de longeron V5 couvre17 définitions mais reste0/17. Aucun doublon de ces formulaires n'est créé.
+- La cartographie locale de la scène ne révèle pas de membre fixe additionnel au-dessus de Z90 dans la zone utile. Les volumes13 et15 restent des appuis latéraux proxy dont l'identité physique n'est pas vérifiée. Les niveaux de trous rail z62 et z122 restent des coordonnées CAO seulement.
+- Création d'un complément de capture avec sept zones : trois stations de traverse, deux appuis latéraux candidats et deux secteurs de recherche d'ancrage supérieur. Le formulaire capture sections, épaisseurs conditionnelles, matériaux, plans de montage, dégagements six directions, trous existants, support des deux niveaux de trous, chemin de charge, accès outil et permissions écrites (perçage/soudage/bride/trous existants).
+- Ajout d'un CSV vide de terrain, d'un JSON structuré vierge, d'un protocole et d'un schéma Z. Toutes les coordonnées nominales sont explicitement qualifiées CAD_ONLY ; aucun champ ne reprend les valeurs CAO comme observation physique. Les permissions et toutes les portes techniques restent inconnues/fermées.
