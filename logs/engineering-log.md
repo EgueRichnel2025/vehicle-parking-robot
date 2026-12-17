@@ -2544,3 +2544,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - La cartographie locale de la scène ne révèle pas de membre fixe additionnel au-dessus de Z90 dans la zone utile. Les volumes13 et15 restent des appuis latéraux proxy dont l'identité physique n'est pas vérifiée. Les niveaux de trous rail z62 et z122 restent des coordonnées CAO seulement.
 - Création d'un complément de capture avec sept zones : trois stations de traverse, deux appuis latéraux candidats et deux secteurs de recherche d'ancrage supérieur. Le formulaire capture sections, épaisseurs conditionnelles, matériaux, plans de montage, dégagements six directions, trous existants, support des deux niveaux de trous, chemin de charge, accès outil et permissions écrites (perçage/soudage/bride/trous existants).
 - Ajout d'un CSV vide de terrain, d'un JSON structuré vierge, d'un protocole et d'un schéma Z. Toutes les coordonnées nominales sont explicitement qualifiées CAD_ONLY ; aucun champ ne reprend les valeurs CAO comme observation physique. Les permissions et toutes les portes techniques restent inconnues/fermées.
+
+
+## 2026-12-17 — Correction de la correspondance des composants Y100
+
+- Audit de source du constructeur `cad/robot/builders/build_robot_compact_v2.py` : l'ordre de création des acteurs identifie `00`/`03` comme longerons, `06`/`07` comme traverses d'extrémité, `13` comme roue motrice et `15` comme motoréducteur.
+- Réouverture Blender et mesure des dimensions : `03` = 560×40×42 mm ; `06` = 60×370×36 mm ; `13` = 90×90×44 mm ; `15` = 85×38×42 mm (axes dans le repère de la scène). Cette preuve confirme que les objets13/15 ne sont pas des longerons.
+- Correction de l'audit de support fixe : l'option extérieure à la traverse crée des intersections de blocs avec la roue (5 mm) et le motoréducteur (2,5 mm). Les deux longerons réels `00`/`03` culminent à Z54, sous les deux trous rail Z62/Z122 ; la traverse `06` culmine à Z48. Aucun de ces hôtes proxy ne démontre une reprise complète.
+- Retrait des conclusions précédentes de faces latérales `13`/`15` et de leurs comptes 1/2, 0/2. Les rapports, essais, protocole et diagramme de relevé sont corrigés. Le formulaire distingue désormais les longerons structurels candidats des obstacles roue/motoréducteur.
+- Aucune section fabriquée, fixation, capacité, FEA, fabrication, mouvement chargé ou levage n'est validé.

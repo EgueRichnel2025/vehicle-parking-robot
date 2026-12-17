@@ -3,7 +3,7 @@
   "study": "front_arm_v5_y100_bshp_rail_anchorage_survey_template_v1",
   "units": "mm",
   "status": "NOT_STARTED_NO_PHYSICAL_ROBOT_CHASSIS",
-  "important_notice": "Toutes les coordonnées ci-dessous sont des repères de recherche issus de proxies CAO. Elles ne sont ni des mesures physiques, ni des datums approuvés, ni des emplacements d’attache autorisés. Les objets 13 et 15 sont appelés appuis latéraux proxy, pas longerons certifiés.",
+  "important_notice": "Toutes les coordonnées restent des repères CAO uniquement. Les objets 00 et 03 sont les longerons longitudinaux du châssis robot ; objet06 est la traverse avant ; objet13 est une roue motrice et objet15 un motoréducteur (obstacles, jamais des supports). Aucun de ces proxies ne caractérise une section fabriquée.",
   "catalogue_context": {
     "rail_family": "Bosch Rexroth BSHP R1605 SNS taille 20 — famille seulement, variante complète non sélectionnée",
     "rail_length_mm": 116.0,
@@ -1436,16 +1436,14 @@
       "material_evidence_reference": null
     },
     {
-      "id": "SIDE_SUPPORT_A",
-      "role": "appui latéral proxy A — identification physique à confirmer",
-      "cad_object": "Front_Compact_v2_deployed_13",
-      "nominal_cad_world_y_mm": -170.0,
+      "id": "ROBOT_SIDE_RAIL_L",
+      "role": "longeron longitudinal gauche du châssis robot — proxy structurel à mesurer",
+      "cad_object": "Front_Compact_v2_deployed_03",
+      "nominal_cad_world_y_mm": -128.0,
       "nominal_cad_world_z_range_mm": [
-        0.0,
-        90.0
+        12.0,
+        54.0
       ],
-      "physical_member_identity": null,
-      "physical_station_description": null,
       "measurements": {
         "section_type": {
           "unit": "text",
@@ -1899,16 +1897,936 @@
       "material_evidence_reference": null
     },
     {
-      "id": "SIDE_SUPPORT_B",
-      "role": "appui latéral proxy B — identification physique à confirmer",
+      "id": "ROBOT_SIDE_RAIL_R",
+      "role": "longeron longitudinal droit du châssis robot — proxy structurel à mesurer",
+      "cad_object": "Front_Compact_v2_deployed_00",
+      "nominal_cad_world_y_mm": 128.0,
+      "nominal_cad_world_z_range_mm": [
+        12.0,
+        54.0
+      ],
+      "measurements": {
+        "section_type": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_width_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_depth_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_height_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_x_negative_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_x_positive_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_y_negative_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_y_positive_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_z_lower_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_z_upper_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "corner_radius_min_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "corner_radius_max_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "usable_mount_length_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "usable_mount_width_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_flatness_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_slope_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_slope_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_above_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_below_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_inboard_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_outboard_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_forward_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_rearward_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "distance_to_nearest_weld_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "distance_to_nearest_free_edge_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_count": {
+          "unit": "count",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_diameter_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "tool_access_envelope_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "continuous_support_span_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "rail_hole_z_62_supported": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "rail_hole_z_122_supported": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "load_path_to_main_frame_described": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "material_grade": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "material_evidence_reference": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_drilling": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_welding": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_clamping": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_existing_holes_only": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        }
+      },
+      "attachment_permissions": {
+        "drilling": "unknown",
+        "welding": "unknown",
+        "clamping": "unknown",
+        "existing_holes_only": "unknown"
+      },
+      "attachment_permission_document_reference": null,
+      "material_grade": null,
+      "material_evidence_reference": null
+    },
+    {
+      "id": "CLEARANCE_DRIVE_WHEEL_A",
+      "role": "obstacle de dégagement : roue motrice, pas un support",
+      "cad_object": "Front_Compact_v2_deployed_13",
+      "nominal_cad_world_y_mm": -170.0,
+      "nominal_cad_world_z_range_mm": [
+        0.0,
+        90.0
+      ],
+      "measurements": {
+        "section_type": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_width_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_depth_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "outer_height_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_x_negative_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_x_positive_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_y_negative_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_y_positive_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_z_lower_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "wall_thickness_z_upper_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "corner_radius_min_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "corner_radius_max_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_plane_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "usable_mount_length_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "usable_mount_width_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_flatness_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_slope_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "mount_face_slope_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_above_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_below_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_inboard_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_outboard_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_forward_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "clearance_rearward_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "distance_to_nearest_weld_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "distance_to_nearest_free_edge_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_count": {
+          "unit": "count",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_diameter_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_x_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_y_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "existing_hole_center_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "tool_access_envelope_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "continuous_support_span_z_mm": {
+          "unit": "mm",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "rail_hole_z_62_supported": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "rail_hole_z_122_supported": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "load_path_to_main_frame_described": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "material_grade": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "material_evidence_reference": {
+          "unit": "text",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_drilling": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_welding": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_clamping": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        },
+        "attachment_permission_existing_holes_only": {
+          "unit": "yes_no_unknown",
+          "observations": [],
+          "method": null,
+          "instrument_id": null,
+          "instrument_resolution_mm": null,
+          "expanded_uncertainty_mm": null,
+          "photo_reference": null,
+          "notes": ""
+        }
+      },
+      "attachment_permissions": {
+        "drilling": "unknown",
+        "welding": "unknown",
+        "clamping": "unknown",
+        "existing_holes_only": "unknown"
+      },
+      "attachment_permission_document_reference": null,
+      "material_grade": null,
+      "material_evidence_reference": null
+    },
+    {
+      "id": "CLEARANCE_MOTOR_GEARBOX_B",
+      "role": "obstacle de dégagement : motoréducteur, pas un support",
       "cad_object": "Front_Compact_v2_deployed_15",
-      "nominal_cad_world_y_mm": -70.0,
+      "nominal_cad_world_y_mm": -82.0,
       "nominal_cad_world_z_range_mm": [
         15.0,
         53.0
       ],
-      "physical_member_identity": null,
-      "physical_station_description": null,
       "measurements": {
         "section_type": {
           "unit": "text",
@@ -3350,5 +4268,12 @@
     "Existing hole diameters and coordinates, with measurement provenance.",
     "Written permission status for drilling, welding, clamping or use of existing holes only.",
     "Evidence that each rail has two mounting holes supported and a continuous load path to the main chassis."
-  ]
+  ],
+  "robot_base_component_mapping": {
+    "Front_Compact_v2_deployed_00": "side_rail_R — longeron longitudinal robot",
+    "Front_Compact_v2_deployed_03": "side_rail_L — longeron longitudinal robot",
+    "Front_Compact_v2_deployed_06": "end_cross_tie_-1 — traverse avant robot",
+    "Front_Compact_v2_deployed_13": "drive_wheel_-1_+1 — obstacle de dégagement",
+    "Front_Compact_v2_deployed_15": "motor_gearbox_-1_+1 — obstacle de dégagement"
+  }
 }

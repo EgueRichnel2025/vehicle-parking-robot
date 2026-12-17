@@ -1,12 +1,197 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "study": "front_arm_v5_y100_bshp_rail_support_feasibility_v1",
-  "status": "FIXED_RAIL_SUPPORT_INTERFACE_UNRESOLVED_STATIC_GEOMETRIC_CONFLICT",
+  "status": "FIXED_RAIL_SUPPORT_INTERFACE_UNRESOLVED_COMPONENT_MAPPING_CORRECTED",
+  "correction_notice": "The previous report incorrectly treated objects 13 and 15 as side members. Source-builder actor order and scene dimensions prove object 13 is a drive wheel and object 15 is a motor gearbox. The old longitudinal-side-member-face candidate and its hole-support conclusions are invalid and removed.",
   "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_bshp_angle_adapter_concept_v1.blend",
   "source_scene_sha256": "ea18a084b7ec322506d9d004c57e9cce2d0570f73445ea22710a9f1fd613c8ae",
-  "source_geometry_status": "presentation/assembly proxy geometry; not chassis metrology",
+  "source_builder": "cad/robot/builders/build_robot_compact_v2.py",
+  "source_builder_sha256": "88e3e0e7bc84081fbf7cf799b53ab9505156647e9385e0c2609e29f46a0bfca0",
+  "mapping_basis": "add_robot() creates six base actors in sy loop, two end-cross-tie actors in sx loop, then five traction actors per (sx,sy) pair. Object bounds and dimensions were reopened independently in Blender.",
+  "robot_base_component_mapping": {
+    "Front_Compact_v2_deployed_00": {
+      "source_part": "side_rail_R",
+      "role": "longitudinal robot base rail",
+      "bounds": [
+        [
+          -1640.0001049041748,
+          -1079.9999237060547
+        ],
+        [
+          107.99999535083771,
+          148.0000615119934
+        ],
+        [
+          12.000016868114471,
+          54.00002747774124
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_01": {
+      "source_part": "rail_top_cover_R",
+      "role": "cover on longitudinal robot base rail",
+      "bounds": [
+        [
+          -1490.0000095367432,
+          -1230.0000190734863
+        ],
+        [
+          111.00000888109207,
+          145.00004053115845
+        ],
+        [
+          54.00002375245094,
+          60.00002846121788
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_02": {
+      "source_part": "power_module_R",
+      "role": "power module",
+      "bounds": [
+        [
+          -1465.000033378601,
+          -1254.9999952316284
+        ],
+        [
+          113.00001293420792,
+          143.0000364780426
+        ],
+        [
+          20.000018179416656,
+          46.000026166439056
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_03": {
+      "source_part": "side_rail_L",
+      "role": "longitudinal robot base rail",
+      "bounds": [
+        [
+          -1640.0001049041748,
+          -1079.9999237060547
+        ],
+        [
+          -148.0000615119934,
+          -107.99998790025711
+        ],
+        [
+          11.99998240917921,
+          53.999993950128555
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_04": {
+      "source_part": "rail_top_cover_L",
+      "role": "cover on longitudinal robot base rail",
+      "bounds": [
+        [
+          -1490.0000095367432,
+          -1230.0000190734863
+        ],
+        [
+          -145.00002562999725,
+          -110.99999397993088
+        ],
+        [
+          53.99999022483826,
+          59.999994933605194
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_05": {
+      "source_part": "power_module_L",
+      "role": "power module",
+      "bounds": [
+        [
+          -1465.000033378601,
+          -1254.9999952316284
+        ],
+        [
+          -143.0000215768814,
+          -113.00000548362732
+        ],
+        [
+          19.99998465180397,
+          45.99999263882637
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_06": {
+      "source_part": "end_cross_tie_-1",
+      "role": "front end cross tie of robot base",
+      "bounds": [
+        [
+          -1110.0000143051147,
+          -1049.9999523162842
+        ],
+        [
+          -185.00006198883057,
+          185.00001728534698
+        ],
+        [
+          11.999976821243763,
+          48.0000339448452
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_07": {
+      "source_part": "end_cross_tie_+1",
+      "role": "opposite end cross tie of robot base",
+      "bounds": [
+        [
+          -1670.0000762939453,
+          -1610.0000143051147
+        ],
+        [
+          -185.0000023841858,
+          185.00006198883057
+        ],
+        [
+          11.999976821243763,
+          48.0000339448452
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_13": {
+      "source_part": "drive_wheel_-1_+1",
+      "role": "drive wheel clearance obstacle on negative-Y side",
+      "bounds": [
+        [
+          -1225.000023841858,
+          -1134.9999904632568
+        ],
+        [
+          -192.00004637241364,
+          -148.00003170967102
+        ],
+        [
+          -2.579690061565998e-05,
+          89.99999612569809
+        ]
+      ]
+    },
+    "Front_Compact_v2_deployed_15": {
+      "source_part": "motor_gearbox_-1_+1",
+      "role": "motor gearbox clearance obstacle on negative-Y side",
+      "bounds": [
+        [
+          -1222.499966621399,
+          -1137.4999284744263
+        ],
+        [
+          -103.00002992153168,
+          -61.00001558661461
+        ],
+        [
+          14.999988488852978,
+          53.00000309944153
+        ]
+      ]
+    }
+  },
   "catalogue_size20_R1605_data": {
-    "rail_family": "R1605 SNS size 20, R1605 .3 cover strip + strip clamps (family only, not full order code)",
+    "rail_family": "R1605 SNS size20 family; exact order code/variant not selected",
     "A2_mm": 20.0,
     "D_mm": 9.4,
     "S5_mm": 6.0,
@@ -26,146 +211,12 @@
       62.0,
       122.0
     ],
-    "rail_end_z_mm": [
+    "current_rail_z_bounds_mm": [
       34.0,
       150.0
     ],
     "mass_kg_per_m": 2.4,
-    "H2_note": "20.75 mm with the specified cover strip; the 20.55 mm model currently represents the bare rail cross-section. Exact variant not selected."
-  },
-  "current_scene_bounds_mm": {
-    "crossmember_06": [
-      [
-        -1110.00001,
-        -1049.99995
-      ],
-      [
-        -185.00006,
-        185.00002
-      ],
-      [
-        11.99998,
-        48.00003
-      ]
-    ],
-    "rail_envelopes": {
-      "V5_BSHP20_R1605_Rail_Envelope_A": [
-        [
-          -1109.2751,
-          -1088.72509
-        ],
-        [
-          -180.00001,
-          -160.0
-        ],
-        [
-          34.00001,
-          150.00001
-        ]
-      ],
-      "V5_BSHP20_R1605_Rail_Envelope_B": [
-        [
-          -1109.2751,
-          -1088.72509
-        ],
-        [
-          -80.0,
-          -60.0
-        ],
-        [
-          34.00001,
-          150.00001
-        ]
-      ]
-    },
-    "block_envelopes": {
-      "V5_BSHP20_R1622_Block_Envelope_A": [
-        [
-          -1118.72518,
-          -1093.37509
-        ],
-        [
-          -192.0,
-          -148.0
-        ],
-        [
-          36.5,
-          111.5
-        ]
-      ],
-      "V5_BSHP20_R1622_Block_Envelope_B": [
-        [
-          -1118.72518,
-          -1093.37509
-        ],
-        [
-          -92.0,
-          -48.0
-        ],
-        [
-          36.5,
-          111.5
-        ]
-      ]
-    },
-    "nearby_side_members": {
-      "Front_Compact_v2_deployed_13": [
-        [
-          -1225.00002,
-          -1134.99999
-        ],
-        [
-          -192.00005,
-          -148.00003
-        ],
-        [
-          -3e-05,
-          90.0
-        ]
-      ],
-      "Front_Compact_v2_deployed_15": [
-        [
-          -1222.49997,
-          -1137.49993
-        ],
-        [
-          -103.00003,
-          -61.00002
-        ],
-        [
-          14.99999,
-          53.0
-        ]
-      ],
-      "Front_Compact_v2_deployed_16": [
-        [
-          -1215.00003,
-          -1144.99998
-        ],
-        [
-          -99.00003,
-          -65.00002
-        ],
-        [
-          53.99999,
-          60.0
-        ]
-      ],
-      "Front_Compact_v2_deployed_17": [
-        [
-          -1190.99998,
-          -1168.99991
-        ],
-        [
-          -149.00003,
-          -103.00002
-        ],
-        [
-          33.99999,
-          55.99999
-        ]
-      ]
-    }
+    "note": "Catalog family reference only; do not treat an exact rail order variant as selected."
   },
   "current_rail_interference_with_crossmember": {
     "rail_A": {
@@ -211,242 +262,232 @@
         ]
       ],
       "intersection_volume_mm3": 5754.01506
-    },
-    "result": "Both 20.55 \u00d7 20 mm rail envelopes penetrate the crossmember proxy over Z=34\u201348 mm (14 mm axial overlap). This is a true box-envelope intersection in the current scene."
-  },
-  "current_block_envelope_intersection_with_crossmember": {
-    "V5_BSHP20_R1622_Block_Envelope_A": {
-      "overlap_mm": [
-        16.62493,
-        37.00006,
-        11.50003
-      ],
-      "intersection_bounds_mm": [
-        [
-          -1110.00001,
-          -1093.37509
-        ],
-        [
-          -185.00006,
-          -148.0
-        ],
-        [
-          36.5,
-          48.00003
-        ]
-      ],
-      "intersection_volume_mm3": 7073.93936
-    },
-    "V5_BSHP20_R1622_Block_Envelope_B": {
-      "overlap_mm": [
-        16.62493,
-        44.0,
-        11.50003
-      ],
-      "intersection_bounds_mm": [
-        [
-          -1110.00001,
-          -1093.37509
-        ],
-        [
-          -92.0,
-          -48.0
-        ],
-        [
-          36.5,
-          48.00003
-        ]
-      ],
-      "intersection_volume_mm3": 8412.2385
     }
   },
-  "candidate_mounting_surfaces": {
-    "crossmember_outboard_x_face": {
-      "face_x_mm": -1110.00001,
-      "candidates": [
-        {
-          "side": "A",
-          "mounting_face_x_mm": -1110.00001,
-          "rail_envelope_mm": [
+  "current_rail_crossmember_interference_summary": "Both rail envelopes lie within the X/Y projection of end tie object 06 and overlap its Z range by14mm. This is a box-envelope intersection, not exact supplier-rail B-Rep contact analysis.",
+  "outboard_end_tie_face_candidate": {
+    "face_x_mm": -1110.0000143051147,
+    "candidates": [
+      {
+        "side": "A",
+        "obstacle_object": "Front_Compact_v2_deployed_13",
+        "obstacle_source_part": "drive_wheel_-1_+1",
+        "rail_envelope_mm": [
+          [
+            -1130.550014305115,
+            -1110.0000143051147
+          ],
+          [
+            -180.0,
+            -160.0
+          ],
+          [
+            34.0,
+            150.0
+          ]
+        ],
+        "block_envelope_mm": [
+          [
+            -1140.0000143051147,
+            -1114.6500143051148
+          ],
+          [
+            -192.0,
+            -148.0
+          ],
+          [
+            36.5,
+            111.5
+          ]
+        ],
+        "block_obstacle_intersection": {
+          "overlap_mm": [
+            5.00002,
+            43.99997,
+            53.5
+          ],
+          "intersection_bounds_mm": [
             [
-              -1130.55001,
-              -1110.00001
+              -1140.00001,
+              -1134.99999
             ],
             [
-              -180.0,
-              -160.0
+              -192.0,
+              -148.00003
             ],
             [
-              34.0,
-              150.0
+              36.5,
+              90.0
             ]
           ],
-          "block_mount_face_x_mm": -1140.00001,
-          "block_envelope_intersection_with_nearby_side_member": {
-            "overlap_mm": [
-              5.00002,
-              43.99997,
-              53.5
-            ],
-            "intersection_bounds_mm": [
-              [
-                -1140.00001,
-                -1134.99999
-              ],
-              [
-                -192.0,
-                -148.00003
-              ],
-              [
-                36.5,
-                90.0
-              ]
-            ],
-            "intersection_volume_mm3": 11770.04679
-          },
-          "rail_hole_z_mm": [
-            62.0,
-            122.0
-          ],
-          "hole_centres_supported_by_crossmember_z_range": 0,
-          "support_host": "Front_Compact_v2_deployed_13",
-          "support_host_z_range_mm": [
-            -3e-05,
-            90.0
-          ]
+          "intersection_volume_mm3": 11770.04679
         },
-        {
-          "side": "B",
-          "mounting_face_x_mm": -1110.00001,
-          "rail_envelope_mm": [
+        "mount_face_x_mm": -1110.00001,
+        "rail_hole_z_mm": [
+          62.0,
+          122.0
+        ],
+        "holes_within_end_tie_vertical_range": 0
+      },
+      {
+        "side": "B",
+        "obstacle_object": "Front_Compact_v2_deployed_15",
+        "obstacle_source_part": "motor_gearbox_-1_+1",
+        "rail_envelope_mm": [
+          [
+            -1130.550014305115,
+            -1110.0000143051147
+          ],
+          [
+            -80.0,
+            -60.0
+          ],
+          [
+            34.0,
+            150.0
+          ]
+        ],
+        "block_envelope_mm": [
+          [
+            -1140.0000143051147,
+            -1114.6500143051148
+          ],
+          [
+            -92.0,
+            -48.0
+          ],
+          [
+            36.5,
+            111.5
+          ]
+        ],
+        "block_obstacle_intersection": {
+          "overlap_mm": [
+            2.50009,
+            30.99998,
+            16.5
+          ],
+          "intersection_bounds_mm": [
             [
-              -1130.55001,
-              -1110.00001
+              -1140.00001,
+              -1137.49993
             ],
             [
-              -80.0,
-              -60.0
+              -92.0,
+              -61.00002
             ],
             [
-              34.0,
-              150.0
+              36.5,
+              53.0
             ]
           ],
-          "block_mount_face_x_mm": -1140.00001,
-          "block_envelope_intersection_with_nearby_side_member": {
-            "overlap_mm": [
-              2.50009,
-              30.99998,
-              16.5
-            ],
-            "intersection_bounds_mm": [
-              [
-                -1140.00001,
-                -1137.49993
-              ],
-              [
-                -92.0,
-                -61.00002
-              ],
-              [
-                36.5,
-                53.0
-              ]
-            ],
-            "intersection_volume_mm3": 1278.7935
-          },
-          "rail_hole_z_mm": [
-            62.0,
-            122.0
-          ],
-          "hole_centres_supported_by_crossmember_z_range": 0,
-          "support_host": "Front_Compact_v2_deployed_15",
-          "support_host_z_range_mm": [
-            14.99999,
-            53.0
-          ]
-        }
-      ],
-      "result": "Not acceptable as a complete rail support: the block envelopes overlap the nearby longitudinal members, and the crossmember only spans Z=12\u201348 mm while rail holes lie at Z=62 and 122 mm."
-    },
-    "longitudinal_side_member_outboard_faces": {
-      "candidates": [
-        {
-          "side": "A",
-          "host": "Front_Compact_v2_deployed_13",
-          "mounting_face_x_mm": -1225.00002,
-          "rail_centre_x_mm": -1235.27502,
-          "rail_envelope_x_mm": [
-            -1245.55002,
-            -1225.00002
-          ],
-          "block_mount_face_x_mm": -1255.00002,
-          "block_envelope_x_mm": [
-            -1255.00002,
-            -1229.65002
-          ],
-          "block_to_host_gap_mm": 4.65,
-          "rail_hole_z_mm": [
-            62.0,
-            122.0
-          ],
-          "rail_holes_inside_host_z_range_mm": [
-            62.0
-          ],
-          "supported_hole_count": 1,
-          "host_z_range_mm": [
-            -3e-05,
-            90.0
-          ],
-          "adapter_bridge_to_current_yoke_crosses_host": true,
-          "bridge_reason": "Current adapter/yoke spans Z=41\u2013107 / Z=82\u201390 and passes through this member zone; it must be routed above the host or redesigned."
+          "intersection_volume_mm3": 1278.7935
         },
-        {
-          "side": "B",
-          "host": "Front_Compact_v2_deployed_15",
-          "mounting_face_x_mm": -1222.49997,
-          "rail_centre_x_mm": -1232.77497,
-          "rail_envelope_x_mm": [
-            -1243.04997,
-            -1222.49997
-          ],
-          "block_mount_face_x_mm": -1252.49997,
-          "block_envelope_x_mm": [
-            -1252.49997,
-            -1227.14997
-          ],
-          "block_to_host_gap_mm": 4.65,
-          "rail_hole_z_mm": [
-            62.0,
-            122.0
-          ],
-          "rail_holes_inside_host_z_range_mm": [],
-          "supported_hole_count": 0,
-          "host_z_range_mm": [
-            14.99999,
-            53.0
-          ],
-          "adapter_bridge_to_current_yoke_crosses_host": true,
-          "bridge_reason": "Current adapter/yoke spans Z=41\u2013107 / Z=82\u201390 and passes through this member zone; it must be routed above the host or redesigned."
-        }
-      ],
-      "result": "The rail/block package can be placed outside the side-member envelopes, but the existing adapter bridge crosses the member zone and the 116 mm rail has at most one of its two mounting holes within the A member height and zero for B. No complete support path exists in the current model."
-    }
+        "mount_face_x_mm": -1110.00001,
+        "rail_hole_z_mm": [
+          62.0,
+          122.0
+        ],
+        "holes_within_end_tie_vertical_range": 0
+      }
+    ],
+    "result": "The outboard-face concept puts block A into the drive-wheel envelope (5mm X overlap) and block B into the motor-gearbox envelope (2.5mm X overlap). The end tie itself spans Z12–48mm, below the rail hole locations Z62 and Z122mm. A vertical support plate could be explored only as a separate packaging concept; no host capacity or attachment is known."
   },
+  "actual_robot_base_side_rail_screen": {
+    "negative_y_side_rail": "Front_Compact_v2_deployed_03",
+    "negative_y_side_rail_bounds_mm": [
+      [
+        -1640.0001049041748,
+        -1079.9999237060547
+      ],
+      [
+        -148.0000615119934,
+        -107.99998790025711
+      ],
+      [
+        11.99998240917921,
+        53.999993950128555
+      ]
+    ],
+    "positive_y_side_rail": "Front_Compact_v2_deployed_00",
+    "positive_y_side_rail_bounds_mm": [
+      [
+        -1640.0001049041748,
+        -1079.9999237060547
+      ],
+      [
+        107.99999535083771,
+        148.0000615119934
+      ],
+      [
+        12.000016868114471,
+        54.00002747774124
+      ]
+    ],
+    "negative_y_side_rail_y_range_mm": [
+      -148.0000615119934,
+      -107.99998790025711
+    ],
+    "guide_rail_y_ranges_mm": [
+      [
+        -180,
+        -160
+      ],
+      [
+        -80,
+        -60
+      ]
+    ],
+    "nominal_clearances_from_negative_y_side_rail_mm": [
+      11.99994,
+      27.99999
+    ],
+    "direct_two_hole_support_screen": {
+      "side_rail_L_object_03": {
+        "z_range_mm": [
+          11.99998240917921,
+          53.999993950128555
+        ],
+        "holes_in_z_range_mm": [],
+        "hole_count": 0
+      },
+      "side_rail_R_object_00": {
+        "z_range_mm": [
+          12.000016868114471,
+          54.00002747774124
+        ],
+        "holes_in_z_range_mm": [],
+        "hole_count": 0
+      },
+      "front_end_tie_object_06": {
+        "z_range_mm": [
+          11.999976821243763,
+          48.0000339448452
+        ],
+        "holes_in_z_range_mm": [],
+        "hole_count": 0
+      }
+    },
+    "result": "Objects00 and03 are the actual longitudinal base-rail proxies. The current Y100 rail pair flanks object03 in Y and neither mounting-hole height (Z62, Z122) lies within either side rail proxy height (Z12–54). A bridge/cross-frame interface would be required; the old object13/object15 side-face analysis is invalid."
+  },
+  "removed_invalid_candidate": "longitudinal_side_member_outboard_faces on objects13/15",
   "engineering_decision": {
     "create_fixed_support_geometry_now": false,
-    "reason": "No existing proxy surface supports the full 116 mm rail and both mounting holes without conflicts. A new frame needs a defined bypass above the side members or new measured chassis mounting points.",
-    "required_next_inputs": [
-      "Physical measurements and material/section identification for crossmember 06 and side members 13/15/16/17.",
-      "Confirmation that mounting holes may be drilled/tapped or that clamps/brackets may be used on those chassis members.",
-      "A continuous upper attachment location above Z=90 mm for both rails, or a redesigned mounting frame around the chassis members.",
-      "Exact rail material number and mounting instruction confirming the selected rail hole and fastener arrangement."
+    "reason": "The current guide rails penetrate the end-tie proxy; the outboard face alternative conflicts with the drive wheel and gearbox; the actual base side rails end at Z54 and do not directly support either rail fixing-hole height. No validated two-hole attachment path is present.",
+    "next_candidate_to_study": "A separate inboard/outboard cross-tie bridge concept with a physical support plate, checking its connection back to the negative-Y side rail and the moving carriage interface. Do not treat this as approved support.",
+    "required_inputs": [
+      "Physical robot-base member sections/materials and actual as-built dimensions.",
+      "Existing hole locations and written permission for any drilling, clamping or welding.",
+      "Exact rail order code and mounting instructions.",
+      "A continuous rigid support path for both holes at each rail, plus a separate structural verification."
     ]
   },
   "validation_gates": {
+    "component_mapping_reconciled_with_source_builder": true,
     "catalogue_R1605_hole_pitch_and_length_checked": true,
-    "static_rail_to_crossmember_overlap_identified": true,
-    "physical_chassis_section_verified": false,
+    "static_rail_to_end_tie_overlap_identified": true,
+    "outboard_block_clearance_to_wheel_and_gearbox_checked": true,
+    "physical_robot_base_section_verified": false,
     "full_rail_support_created": false,
     "both_rail_mount_holes_supported_per_rail": false,
     "fastener_and_joint_sizing": false,
@@ -454,9 +495,10 @@
     "vehicle_lift_authorized": false
   },
   "limitations": [
-    "All named chassis solids are unverified presentation proxies, not metrology of the physical vehicle.",
-    "The rail and block are rectangular envelopes for packaging; the block is not a supplier B-Rep solid.",
-    "AABB intersection volumes are screening quantities and are not force, stress or material-removal calculations.",
-    "No rail support, adapter bridge, fastener, weld, material, FEA or safety device is dimensioned or approved."
+    "The robot base members are VTK cube presentation proxies, not a fabricated frame section.",
+    "Objects13 and15 are drive hardware, not structural rails.",
+    "Rail and block are packaging envelopes; exact supplier B-Rep geometry is not validated here.",
+    "AABB intersections are screening quantities, not stress, load path or material-removal calculations.",
+    "No support plate, fastener, weld, material, FEA or safety device is dimensioned or approved."
   ]
 }

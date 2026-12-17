@@ -21,7 +21,10 @@ def test_survey_captures_both_rail_hole_levels_and_all_candidate_zones():
     assert r['catalogue_context']['nominal_scene_rail_hole_z_mm']==[62.0,122.0]
     assert [z['id'] for z in r['zones']]==[
         'CROSSMEMBER_RAIL_A','CROSSMEMBER_MID','CROSSMEMBER_RAIL_B',
-        'SIDE_SUPPORT_A','SIDE_SUPPORT_B','UPPER_ANCHOR_A','UPPER_ANCHOR_B']
+        'ROBOT_SIDE_RAIL_L','ROBOT_SIDE_RAIL_R','CLEARANCE_DRIVE_WHEEL_A',
+        'CLEARANCE_MOTOR_GEARBOX_B','UPPER_ANCHOR_A','UPPER_ANCHOR_B']
+    assert r['robot_base_component_mapping']['Front_Compact_v2_deployed_13'].startswith('drive_wheel')
+    assert r['robot_base_component_mapping']['Front_Compact_v2_deployed_15'].startswith('motor_gearbox')
     assert r['review']['two_rail_mounting_holes_supported_each_rail'] is False
     assert r['review']['continuous_load_path_verified'] is False
 
@@ -42,7 +45,8 @@ def test_csv_contains_three_readings_for_each_numeric_zone_feature():
     assert len(rows)>700
     assert {r['zone_id'] for r in rows}=={
         'CROSSMEMBER_RAIL_A','CROSSMEMBER_MID','CROSSMEMBER_RAIL_B',
-        'SIDE_SUPPORT_A','SIDE_SUPPORT_B','UPPER_ANCHOR_A','UPPER_ANCHOR_B'}
+        'ROBOT_SIDE_RAIL_L','ROBOT_SIDE_RAIL_R','CLEARANCE_DRIVE_WHEEL_A',
+        'CLEARANCE_MOTOR_GEARBOX_B','UPPER_ANCHOR_A','UPPER_ANCHOR_B'}
     assert all(r['reading_or_decision']=='' for r in rows)
     for row in rows:
         if row['unit']=='mm': assert row['observation_index'] in {'1','2','3'}

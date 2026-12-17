@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Audit candidate fixed mounting faces for the Y100 BSHP20 vertical rail pair.
+"""Corrected audit of Y100 BSHP20 mounting support and neighboring robot parts.
 
-Run inside Blender against the derived adapter scene. Uses bounding boxes from
-presentation proxies and must not be treated as physical metrology or a strength check.
+All host components are presentation proxies from the compact-v2 robot builder.
+The numeric Blender object suffixes are mapped by source actor creation order and
+checked against their bounds. This is packaging analysis, not physical metrology.
 """
 from __future__ import annotations
 import hashlib, json
@@ -11,9 +12,8 @@ import bpy
 from mathutils import Vector
 
 ROOT=Path('/media/richnel/Richnel_disque/Projet/vehicle-parking-robot')
-SCENE=ROOT/'cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v1_front_arm_v5_y100_bshp_angle_adapter_concept_v1.blend'
-# The canonical filename is kept explicit below; guard typo/stale path safely.
 SCENE=ROOT/'cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_bshp_angle_adapter_concept_v1.blend'
+BUILDER=ROOT/'cad/robot/builders/build_robot_compact_v2.py'
 OUT=ROOT/'cad/reports/robot/front_arm_v5_y100_bshp_rail_support_feasibility_v1.json'
 
 
@@ -23,172 +23,136 @@ def bounds(obj):
 
 
 def intersection(a,b):
-    axes=[]; volume=1.0
+    ov=[]; vol=1.0; ib=[]
     for i in range(3):
-        lo=max(a[i][0],b[i][0]); hi=min(a[i][1],b[i][1]); extent=max(0.0,hi-lo)
-        axes.append([round(lo,5),round(hi,5)] if extent>0 else None)
-        volume*=extent
-    return {'overlap_mm': [round(max(0.0,min(a[i][1],b[i][1])-max(a[i][0],b[i][0])),5) for i in range(3)],
-            'intersection_bounds_mm': axes if volume>0 else None,
-            'intersection_volume_mm3':round(volume,5)}
-
-
-def box(center_x,center_y,z0,z1,dx,dy):
-    return [[center_x-dx/2,center_x+dx/2],[center_y-dy/2,center_y+dy/2],[z0,z1]]
+        lo=max(a[i][0],b[i][0]); hi=min(a[i][1],b[i][1]); d=max(0.0,hi-lo)
+        ov.append(round(d,5)); ib.append([round(lo,5),round(hi,5)] if d>0 else None); vol*=d
+    return {'overlap_mm':ov,'intersection_bounds_mm':ib if vol>0 else None,'intersection_volume_mm3':round(vol,5)}
 
 
 def main():
-    if not SCENE.exists(): raise FileNotFoundError(SCENE)
-    source_sha=hashlib.sha256(SCENE.read_bytes()).hexdigest()
+    if not SCENE.exists() or not BUILDER.exists(): raise FileNotFoundError('Scene or compact-v2 source builder missing')
+    scene_sha=hashlib.sha256(SCENE.read_bytes()).hexdigest()
+    builder_sha=hashlib.sha256(BUILDER.read_bytes()).hexdigest()
+    src=BUILDER.read_text(encoding='utf-8')
+    if 'add_box(renderer,f"{prefix}_side_rail_' not in src or 'add_cylinder_y(renderer,f"{prefix}_drive_wheel_' not in src:
+        raise RuntimeError('Expected component creation order not found in source builder')
     bpy.ops.wm.open_mainfile(filepath=str(SCENE))
-    names=['Front_Compact_v2_deployed_03','Front_Compact_v2_deployed_06',
-           'Front_Compact_v2_deployed_13','Front_Compact_v2_deployed_15',
-           'Front_Compact_v2_deployed_16','Front_Compact_v2_deployed_17']
-    hosts={n:bounds(bpy.data.objects[n]) for n in names}
-    rail_names=['V5_BSHP20_R1605_Rail_Envelope_A','V5_BSHP20_R1605_Rail_Envelope_B']
-    block_names=['V5_BSHP20_R1622_Block_Envelope_A','V5_BSHP20_R1622_Block_Envelope_B']
-    rails={n:bounds(bpy.data.objects[n]) for n in rail_names}
-    blocks={n:bounds(bpy.data.objects[n]) for n in block_names}
-    cross=hosts['Front_Compact_v2_deployed_06']
-    current_rail_cross={n:intersection(b,cross) for n,b in rails.items()}
-    current_block_cross={n:intersection(b,cross) for n,b in blocks.items()}
+    names=[f'Front_Compact_v2_deployed_{i:02d}' for i in (0,1,2,3,4,5,6,7,13,15)]
+    parts={n:bounds(bpy.data.objects[n]) for n in names}
+    # Source actor order in add_robot(): six base parts, two end ties, then
+    # five traction-part actors per drive module. Indices 13 and 15 are not rails.
+    mapping={
+      'Front_Compact_v2_deployed_00':{'source_part':'side_rail_R','role':'longitudinal robot base rail','bounds':parts['Front_Compact_v2_deployed_00']},
+      'Front_Compact_v2_deployed_01':{'source_part':'rail_top_cover_R','role':'cover on longitudinal robot base rail','bounds':parts['Front_Compact_v2_deployed_01']},
+      'Front_Compact_v2_deployed_02':{'source_part':'power_module_R','role':'power module','bounds':parts['Front_Compact_v2_deployed_02']},
+      'Front_Compact_v2_deployed_03':{'source_part':'side_rail_L','role':'longitudinal robot base rail','bounds':parts['Front_Compact_v2_deployed_03']},
+      'Front_Compact_v2_deployed_04':{'source_part':'rail_top_cover_L','role':'cover on longitudinal robot base rail','bounds':parts['Front_Compact_v2_deployed_04']},
+      'Front_Compact_v2_deployed_05':{'source_part':'power_module_L','role':'power module','bounds':parts['Front_Compact_v2_deployed_05']},
+      'Front_Compact_v2_deployed_06':{'source_part':'end_cross_tie_-1','role':'front end cross tie of robot base','bounds':parts['Front_Compact_v2_deployed_06']},
+      'Front_Compact_v2_deployed_07':{'source_part':'end_cross_tie_+1','role':'opposite end cross tie of robot base','bounds':parts['Front_Compact_v2_deployed_07']},
+      'Front_Compact_v2_deployed_13':{'source_part':'drive_wheel_-1_+1','role':'drive wheel clearance obstacle on negative-Y side','bounds':parts['Front_Compact_v2_deployed_13']},
+      'Front_Compact_v2_deployed_15':{'source_part':'motor_gearbox_-1_+1','role':'motor gearbox clearance obstacle on negative-Y side','bounds':parts['Front_Compact_v2_deployed_15']},
+    }
+    # Sanity-check the geometry against the expected primitive dimensions.
+    assert [round(v,2) for v in bpy.data.objects['Front_Compact_v2_deployed_03'].dimensions*1000] == [560.0,42.0,40.0]
+    assert [round(v,2) for v in bpy.data.objects['Front_Compact_v2_deployed_06'].dimensions*1000] == [60.0,36.0,370.0]
+    assert [round(v,2) for v in bpy.data.objects['Front_Compact_v2_deployed_13'].dimensions*1000] == [90.0,90.0,44.0]
+    assert [round(v,2) for v in bpy.data.objects['Front_Compact_v2_deployed_15'].dimensions*1000] == [85.0,38.0,42.0]
 
-    # Catalogue data for size 20, R1605 .3 family (cover strip + strip clamps).
-    L=116.0; T=60.0; T1S=28.0; H=30.0
-    H2_cover=20.75; H2_bare=20.55; A2=20.0
-    Z0=34.0; hole_z=[Z0+T1S,Z0+T1S+T]
+    rail_a=bounds(bpy.data.objects['V5_BSHP20_R1605_Rail_Envelope_A'])
+    rail_b=bounds(bpy.data.objects['V5_BSHP20_R1605_Rail_Envelope_B'])
+    block_a=bounds(bpy.data.objects['V5_BSHP20_R1622_Block_Envelope_A'])
+    block_b=bounds(bpy.data.objects['V5_BSHP20_R1622_Block_Envelope_B'])
+    tie=parts['Front_Compact_v2_deployed_06']
+    current_intersections={'rail_A':intersection(rail_a,tie),'rail_B':intersection(rail_b,tie)}
 
-    # Candidate A: use the crossmember's outboard X face as the rail base plane.
-    # Rail projects outboard (-X); block mounting face sits H further outboard.
-    cross_face_x=cross[0][0]
-    cross_candidates=[]
-    for label,y in [('A',-170.0),('B',-70.0)]:
-        rail_center_x=cross_face_x-H2_bare/2
-        rail_box=box(rail_center_x,y,Z0,Z0+L,H2_bare,A2)
-        block_face_x=cross_face_x-H
-        block_box=[[block_face_x,block_face_x+25.35],[y-22,y+22],[36.5,111.5]]
-        host_name='Front_Compact_v2_deployed_13' if label=='A' else 'Front_Compact_v2_deployed_15'
-        cross_candidates.append({
-          'side':label,'mounting_face_x_mm':round(cross_face_x,5),
-          'rail_envelope_mm':[[round(v,5) for v in a] for a in rail_box],
-          'block_mount_face_x_mm':round(block_face_x,5),
-          'block_envelope_intersection_with_nearby_side_member':intersection(block_box,hosts[host_name]),
-          'rail_hole_z_mm':[round(z,5) for z in hole_z],
-          'hole_centres_supported_by_crossmember_z_range':sum(cross[2][0]<=z<=cross[2][1] for z in hole_z),
-          'support_host':host_name,
-          'support_host_z_range_mm':[round(x,5) for x in hosts[host_name][2]],
+    # Existing candidate on the outboard face of the end tie. The complete block
+    # envelopes are compared to the correctly identified wheel and gearbox.
+    H=30.0; H2=20.55; H1=25.35; A=44.0
+    L=116.0; T=60.0; T1S=28.0; rail_z0=34.0
+    hole_z=[rail_z0+T1S,rail_z0+T1S+T]
+    face_x=tie[0][0]
+    candidates=[]
+    for label,y,obs_name in [('A',-170.0,'Front_Compact_v2_deployed_13'),('B',-70.0,'Front_Compact_v2_deployed_15')]:
+        rail_cx=face_x-H2/2
+        rail_box=[[rail_cx-H2/2,rail_cx+H2/2],[y-10,y+10],[rail_z0,rail_z0+L]]
+        block_face=face_x-H
+        block_box=[[block_face,block_face+H1],[y-22,y+22],[36.5,111.5]]
+        obs=parts[obs_name]
+        candidates.append({
+          'side':label,'obstacle_object':obs_name,
+          'obstacle_source_part':mapping[obs_name]['source_part'],
+          'rail_envelope_mm':rail_box,'block_envelope_mm':block_box,
+          'block_obstacle_intersection':intersection(block_box,obs),
+          'mount_face_x_mm':round(face_x,5),
+          'rail_hole_z_mm':hole_z,
+          'holes_within_end_tie_vertical_range':sum(tie[2][0]<=z<=tie[2][1] for z in hole_z),
         })
 
-    # Candidate B: use the outer faces of the two longitudinal side-member proxies.
-    # Each rail is placed outside its member; record the gap to the block body and
-    # whether the 2-hole 60 mm pattern is actually supported by that member's Z span.
-    side_specs=[
-      ('A','Front_Compact_v2_deployed_13',-192.0,-170.0),
-      ('B','Front_Compact_v2_deployed_15',-103.0,-70.0),
-    ]
-    side_candidates=[]
-    for label,host,ymin,yc in side_specs:
-        hb=hosts[host]; mount_x=hb[0][0]
-        rail_center_x=mount_x-H2_bare/2
-        block_face=mount_x-H
-        block_box=[[block_face,block_face+25.35],[yc-22,yc+22],[36.5,111.5]]
-        gap=hb[0][0]-block_box[0][1]
-        supported=[z for z in hole_z if hb[2][0]<=z<=hb[2][1]]
-        side_candidates.append({
-          'side':label,'host':host,'mounting_face_x_mm':round(mount_x,5),
-          'rail_centre_x_mm':round(rail_center_x,5),
-          'rail_envelope_x_mm':[round(rail_center_x-H2_bare/2,5),round(rail_center_x+H2_bare/2,5)],
-          'block_mount_face_x_mm':round(block_face,5),
-          'block_envelope_x_mm':[round(block_box[0][0],5),round(block_box[0][1],5)],
-          'block_to_host_gap_mm':round(gap,5),
-          'rail_hole_z_mm':[round(z,5) for z in hole_z],
-          'rail_holes_inside_host_z_range_mm':[round(z,5) for z in supported],
-          'supported_hole_count':len(supported),
-          'host_z_range_mm':[round(x,5) for x in hb[2]],
-          'adapter_bridge_to_current_yoke_crosses_host':True,
-          'bridge_reason':'Current adapter/yoke spans Z=41–107 / Z=82–90 and passes through this member zone; it must be routed above the host or redesigned.'
-        })
-
+    side_l=parts['Front_Compact_v2_deployed_03']; side_r=parts['Front_Compact_v2_deployed_00']
+    side_holes={
+      'side_rail_L_object_03':{'z_range_mm':[side_l[2][0],side_l[2][1]],'holes_in_z_range_mm':[z for z in hole_z if side_l[2][0]<=z<=side_l[2][1]],'hole_count':sum(side_l[2][0]<=z<=side_l[2][1] for z in hole_z)},
+      'side_rail_R_object_00':{'z_range_mm':[side_r[2][0],side_r[2][1]],'holes_in_z_range_mm':[z for z in hole_z if side_r[2][0]<=z<=side_r[2][1]],'hole_count':sum(side_r[2][0]<=z<=side_r[2][1] for z in hole_z)},
+      'front_end_tie_object_06':{'z_range_mm':[tie[2][0],tie[2][1]],'holes_in_z_range_mm':[z for z in hole_z if tie[2][0]<=z<=tie[2][1]],'hole_count':sum(tie[2][0]<=z<=tie[2][1] for z in hole_z)},
+    }
+    # Rail centers flank the negative-Y side rail; there is no direct face contact.
+    rail_y=[[-180,-160],[-80,-60]]
+    side_y=side_l[1]
+    flank_gaps=[round(side_y[0]-rail_y[0][1],5),round(rail_y[1][0]-side_y[1],5)]
     report={
-      'schema_version':1,
-      'study':'front_arm_v5_y100_bshp_rail_support_feasibility_v1',
-      'status':'FIXED_RAIL_SUPPORT_INTERFACE_UNRESOLVED_STATIC_GEOMETRIC_CONFLICT',
-      'source_scene':str(SCENE.relative_to(ROOT)),
-      'source_scene_sha256':source_sha,
-      'source_geometry_status':'presentation/assembly proxy geometry; not chassis metrology',
+      'schema_version':2,'study':'front_arm_v5_y100_bshp_rail_support_feasibility_v1',
+      'status':'FIXED_RAIL_SUPPORT_INTERFACE_UNRESOLVED_COMPONENT_MAPPING_CORRECTED',
+      'correction_notice':'The previous report incorrectly treated objects 13 and 15 as side members. Source-builder actor order and scene dimensions prove object 13 is a drive wheel and object 15 is a motor gearbox. The old longitudinal-side-member-face candidate and its hole-support conclusions are invalid and removed.',
+      'source_scene':str(SCENE.relative_to(ROOT)),'source_scene_sha256':scene_sha,
+      'source_builder':'cad/robot/builders/build_robot_compact_v2.py','source_builder_sha256':builder_sha,
+      'mapping_basis':'add_robot() creates six base actors in sy loop, two end-cross-tie actors in sx loop, then five traction actors per (sx,sy) pair. Object bounds and dimensions were reopened independently in Blender.',
+      'robot_base_component_mapping':mapping,
       'catalogue_size20_R1605_data':{
-        'rail_family':'R1605 SNS size 20, R1605 .3 cover strip + strip clamps (family only, not full order code)',
-        'A2_mm':A2,'D_mm':9.4,'S5_mm':6.0,'H2_with_cover_mm':H2_cover,
-        'H2_bare_rail_mm':H2_bare,'T_mm':T,'T1S_preferred_mm':T1S,
-        'T1_min_mm':13.0,'T1_max_mm':50.0,'recommended_length_mm':L,
-        'number_of_holes':2,'hole_positions_from_rail_start_mm':[T1S,T1S+T],
-        'nominal_world_hole_z_mm':[round(z,5) for z in hole_z],
-        'rail_end_z_mm':[Z0,Z0+L],
-        'mass_kg_per_m':2.4,
-        'H2_note':'20.75 mm with the specified cover strip; the 20.55 mm model currently represents the bare rail cross-section. Exact variant not selected.'
+        'rail_family':'R1605 SNS size20 family; exact order code/variant not selected',
+        'A2_mm':20.0,'D_mm':9.4,'S5_mm':6.0,'H2_with_cover_mm':20.75,'H2_bare_rail_mm':H2,
+        'T_mm':T,'T1S_preferred_mm':T1S,'T1_min_mm':13.0,'T1_max_mm':50.0,
+        'recommended_length_mm':L,'number_of_holes':2,'hole_positions_from_rail_start_mm':[T1S,T1S+T],
+        'nominal_world_hole_z_mm':hole_z,'current_rail_z_bounds_mm':[rail_z0,rail_z0+L],
+        'mass_kg_per_m':2.4,'note':'Catalog family reference only; do not treat an exact rail order variant as selected.'
       },
-      'current_scene_bounds_mm':{
-        'crossmember_06':[[round(v,5) for v in a] for a in cross],
-        'rail_envelopes':{n:[[round(v,5) for v in a] for a in b] for n,b in rails.items()},
-        'block_envelopes':{n:[[round(v,5) for v in a] for a in b] for n,b in blocks.items()},
-        'nearby_side_members':{n:[[round(v,5) for v in a] for a in hosts[n]] for n in ('Front_Compact_v2_deployed_13','Front_Compact_v2_deployed_15','Front_Compact_v2_deployed_16','Front_Compact_v2_deployed_17')}
+      'current_rail_interference_with_crossmember':current_intersections,
+      'current_rail_crossmember_interference_summary':'Both rail envelopes lie within the X/Y projection of end tie object 06 and overlap its Z range by14mm. This is a box-envelope intersection, not exact supplier-rail B-Rep contact analysis.',
+      'outboard_end_tie_face_candidate':{
+        'face_x_mm':face_x,'candidates':candidates,
+        'result':'The outboard-face concept puts block A into the drive-wheel envelope (5mm X overlap) and block B into the motor-gearbox envelope (2.5mm X overlap). The end tie itself spans Z12–48mm, below the rail hole locations Z62 and Z122mm. A vertical support plate could be explored only as a separate packaging concept; no host capacity or attachment is known.'
       },
-      'current_rail_interference_with_crossmember':{
-        'rail_A':current_rail_cross[rail_names[0]],
-        'rail_B':current_rail_cross[rail_names[1]],
-        'result':'Both 20.55 × 20 mm rail envelopes penetrate the crossmember proxy over Z=34–48 mm (14 mm axial overlap). This is a true box-envelope intersection in the current scene.'
+      'actual_robot_base_side_rail_screen':{
+        'negative_y_side_rail':'Front_Compact_v2_deployed_03',
+        'negative_y_side_rail_bounds_mm':side_l,
+        'positive_y_side_rail':'Front_Compact_v2_deployed_00',
+        'positive_y_side_rail_bounds_mm':side_r,
+        'negative_y_side_rail_y_range_mm':side_y[0:2],
+        'guide_rail_y_ranges_mm':rail_y,
+        'nominal_clearances_from_negative_y_side_rail_mm':flank_gaps,
+        'direct_two_hole_support_screen':side_holes,
+        'result':'Objects00 and03 are the actual longitudinal base-rail proxies. The current Y100 rail pair flanks object03 in Y and neither mounting-hole height (Z62, Z122) lies within either side rail proxy height (Z12–54). A bridge/cross-frame interface would be required; the old object13/object15 side-face analysis is invalid.'
       },
-      'current_block_envelope_intersection_with_crossmember':{
-        n:current_block_cross[n] for n in block_names
-      },
-      'candidate_mounting_surfaces':{
-        'crossmember_outboard_x_face':{
-          'face_x_mm':round(cross_face_x,5),
-          'candidates':cross_candidates,
-          'result':'Not acceptable as a complete rail support: the block envelopes overlap the nearby longitudinal members, and the crossmember only spans Z=12–48 mm while rail holes lie at Z=62 and 122 mm.'
-        },
-        'longitudinal_side_member_outboard_faces':{
-          'candidates':side_candidates,
-          'result':'The rail/block package can be placed outside the side-member envelopes, but the existing adapter bridge crosses the member zone and the 116 mm rail has at most one of its two mounting holes within the A member height and zero for B. No complete support path exists in the current model.'
-        }
-      },
+      'removed_invalid_candidate':'longitudinal_side_member_outboard_faces on objects13/15',
       'engineering_decision':{
         'create_fixed_support_geometry_now':False,
-        'reason':'No existing proxy surface supports the full 116 mm rail and both mounting holes without conflicts. A new frame needs a defined bypass above the side members or new measured chassis mounting points.',
-        'required_next_inputs':[
-          'Physical measurements and material/section identification for crossmember 06 and side members 13/15/16/17.',
-          'Confirmation that mounting holes may be drilled/tapped or that clamps/brackets may be used on those chassis members.',
-          'A continuous upper attachment location above Z=90 mm for both rails, or a redesigned mounting frame around the chassis members.',
-          'Exact rail material number and mounting instruction confirming the selected rail hole and fastener arrangement.'
-        ]
+        'reason':'The current guide rails penetrate the end-tie proxy; the outboard face alternative conflicts with the drive wheel and gearbox; the actual base side rails end at Z54 and do not directly support either rail fixing-hole height. No validated two-hole attachment path is present.',
+        'next_candidate_to_study':'A separate inboard/outboard cross-tie bridge concept with a physical support plate, checking its connection back to the negative-Y side rail and the moving carriage interface. Do not treat this as approved support.',
+        'required_inputs':['Physical robot-base member sections/materials and actual as-built dimensions.','Existing hole locations and written permission for any drilling, clamping or welding.','Exact rail order code and mounting instructions.','A continuous rigid support path for both holes at each rail, plus a separate structural verification.']
       },
       'validation_gates':{
+        'component_mapping_reconciled_with_source_builder':True,
         'catalogue_R1605_hole_pitch_and_length_checked':True,
-        'static_rail_to_crossmember_overlap_identified':True,
-        'physical_chassis_section_verified':False,
+        'static_rail_to_end_tie_overlap_identified':True,
+        'outboard_block_clearance_to_wheel_and_gearbox_checked':True,
+        'physical_robot_base_section_verified':False,
         'full_rail_support_created':False,
         'both_rail_mount_holes_supported_per_rail':False,
-        'fastener_and_joint_sizing':False,
-        'FEA':False,
-        'vehicle_lift_authorized':False
+        'fastener_and_joint_sizing':False,'FEA':False,'vehicle_lift_authorized':False
       },
-      'limitations':[
-        'All named chassis solids are unverified presentation proxies, not metrology of the physical vehicle.',
-        'The rail and block are rectangular envelopes for packaging; the block is not a supplier B-Rep solid.',
-        'AABB intersection volumes are screening quantities and are not force, stress or material-removal calculations.',
-        'No rail support, adapter bridge, fastener, weld, material, FEA or safety device is dimensioned or approved.'
-      ]
+      'limitations':['The robot base members are VTK cube presentation proxies, not a fabricated frame section.','Objects13 and15 are drive hardware, not structural rails.','Rail and block are packaging envelopes; exact supplier B-Rep geometry is not validated here.','AABB intersections are screening quantities, not stress, load path or material-removal calculations.','No support plate, fastener, weld, material, FEA or safety device is dimensioned or approved.']
     }
-    OUT.parent.mkdir(parents=True,exist_ok=True)
-    OUT.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({
-      'status':report['status'],
-      'rail_A_crossmember_overlap':current_rail_cross[rail_names[0]],
-      'rail_B_crossmember_overlap':current_rail_cross[rail_names[1]],
-      'candidate_crossmember_face':cross_candidates,
-      'candidate_side_faces':side_candidates,
-      'output':str(OUT)
-    },indent=2))
-
+    OUT.parent.mkdir(parents=True,exist_ok=True); OUT.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    print(json.dumps({'status':report['status'],'object_13':mapping['Front_Compact_v2_deployed_13']['source_part'],'object_15':mapping['Front_Compact_v2_deployed_15']['source_part'],'outboard_candidates':candidates,'side_rail_holes':side_holes,'output':str(OUT)},indent=2))
 
 if __name__=='__main__': main()
