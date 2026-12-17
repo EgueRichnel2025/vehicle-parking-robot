@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "status": "FAMILY_STEP_TOPOLOGY_EXTRACTED_NOT_KERNEL_VALIDATED",
+  "source": {
+    "file_name": "R1622_size20.stp",
+    "file_bytes": 262174,
+    "sha256": "a6873ebb7c57633ba944ea45e6bab0622d2370743557a72363db9622bdad6197",
+    "product_definition": "1622-8XX-2X",
+    "is_complete_order_code": false,
+    "is_variant_specific": false,
+    "units": "mm (STEP SI_UNIT .MILLI. .METRE.)",
+    "source_file_committed_to_repository": false
+  },
+  "entity_counts": {
+    "entities": 5210,
+    "topological_vertices": 242,
+    "advanced_faces": 146,
+    "planes": 62,
+    "cylindrical_surfaces": 56,
+    "circles": 112,
+    "manifold_solid_brep": 1
+  },
+  "native_step_frame": {
+    "bounding_box_mm": {
+      "X": [
+        -22.0,
+        22.0
+      ],
+      "Y": [
+        -25.35,
+        0.0
+      ],
+      "Z": [
+        -37.5,
+        37.5
+      ]
+    },
+    "bounding_dimensions_mm": {
+      "X": 44.0,
+      "Y": 25.35,
+      "Z": 75.0
+    },
+    "axis_interpretation": {
+      "X": "block transverse width, 44 mm",
+      "Y": "block height direction; mounting plane at Y=0",
+      "Z": "block longitudinal/rail axis, 75 mm"
+    }
+  },
+  "catalog_cross_check": {
+    "catalog_A_width_mm": 44.0,
+    "step_X_width_mm": 44.0,
+    "catalog_B_plus_05_axial_mm": 75.0,
+    "step_Z_length_mm": 75.0,
+    "catalog_H_mm": 30.0,
+    "step_body_Y_extent_mm": 25.35,
+    "H_datum_reconciliation": "Not resolved from the block-only family STEP; do not equate the raw Y body extent with catalogue H without the catalogue datum/rail reference."
+  },
+  "mounting_face": {
+    "advanced_face_entity": 3143,
+    "plane_entity": 3111,
+    "plane_origin_native_mm": [
+      22.0,
+      0.0,
+      -24.8
+    ],
+    "normal_native": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "outer_boundary_extents_native_mm": {
+      "X": [
+        -21.2,
+        21.2
+      ],
+      "Y": [
+        0.0,
+        0.0
+      ],
+      "Z": [
+        -24.8,
+        24.8
+      ]
+    },
+    "hole_boundaries": [
+      {
+        "center_native_mm": [
+          -16.0,
+          0.0,
+          -18.0
+        ],
+        "boundary_radius_mm": 2.0
+      },
+      {
+        "center_native_mm": [
+          -16.0,
+          0.0,
+          18.0
+        ],
+        "boundary_radius_mm": 2.0
+      },
+      {
+        "center_native_mm": [
+          16.0,
+          0.0,
+          -18.0
+        ],
+        "boundary_radius_mm": 2.0
+      },
+      {
+        "center_native_mm": [
+          16.0,
+          0.0,
+          18.0
+        ],
+        "boundary_radius_mm": 2.0
+      }
+    ],
+    "outer_boundary_dimensions_native_mm": {
+      "X": 42.4,
+      "Z": 49.6
+    },
+    "hole_pitch_native_mm": {
+      "X": 32.0,
+      "Z": 36.0
+    },
+    "catalog_thread_designation": "S2 M5 (catalogue); STEP face boundaries are circular, no helical thread surface is asserted."
+  },
+  "robot_coordinate_mapping_proposal": {
+    "native_X_to_robot": "+Y",
+    "native_Y_to_robot": "-X",
+    "native_Z_to_robot": "+Z",
+    "transform_equation": "(X_robot,Y_robot,Z_robot)=(-Y_native,X_native,Z_native)",
+    "mount_face_normal_robot": "-X",
+    "mount_face_plane_robot": "YZ",
+    "current_yoke_plane_robot": "XY (normal Z)",
+    "relative_plane_angle_deg": 90.0,
+    "direct_face_to_yoke_contact_verified": false,
+    "adapter_architecture_required": "Per-block angled/L interface concept; geometry and clearances still to be designed."
+  },
+  "validation_gates": {
+    "generic_family_geometry_parsed": true,
+    "BRep_kernel_validity_check": false,
+    "exact_order_code_selected": false,
+    "exact_variant_CAD_obtained": false,
+    "mounting_thread_engagement_verified": false,
+    "adapter_geometry_created": false,
+    "adapter_structural_capacity_verified": false,
+    "vehicle_lift_authorized": false
+  },
+  "limitations": [
+    "Entity and face-boundary parsing is not an OpenCascade/FreeCAD B-Rep validity check.",
+    "The STEP product is the generic family placeholder 1622-8XX-2X, not a configured material number.",
+    "No helical thread, fastener engagement length, material, preload, load rating, or mounting torque is inferred.",
+    "No yoke, rail support, adapter, safety lock, or anti-fall mechanism is designed or authorized by this report."
+  ]
+}

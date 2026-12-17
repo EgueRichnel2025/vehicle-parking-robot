@@ -177,6 +177,7 @@ Les scripts de construction et les expériences peuvent écrire ou remplacer des
 
 ## Documentation technique
 - Écran corrigé de la référence Bosch Rexroth BSHP SNS taille 20 (axes A/B, longueur de course et interface de montage) : `docs/mechanical/front-arm-v5-y100-bshp-size20-reference-screen-v2.md`. Le dossier V1 est marqué obsolète.
+- Extraction topologique du STEP de famille BSHP SNS taille 20 (face Y=0, motif M5 32 × 36 mm, transformation native→Y100) : `docs/mechanical/front-arm-v5-y100-bshp-size20-step-topology-v1.md`. Le STEP générique n’est pas une variante commandable et n’a pas été validé par un noyau B-Rep.
 - Contrôle géométrique d’engagement des blocs de guidage Y100 sur les 36 mm de course : `docs/mechanical/front-arm-v5-y100-guide-engagement-screen-v1.md`.
 - Plan de relevé de la traverse porte-rails Y100 (capture différée, car aucun châssis physique n’est encore disponible) : `docs/mechanical/front-arm-v5-y100-crossmember-survey-plan-v1.md`.
 
