@@ -2459,3 +2459,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Ajout d'un template JSON structuré et d'un CSV de capture avec trois stations nominales (S1/S2/S3), trois répétitions par caractéristique et champs de méthode/instrument/résolution/incertitude/photos. Toutes les observations sont vierges ; aucun nominal CAO n'est copié dans les champs de mesures.
 - Ajout d'un schéma SVG distinguant les localisations nominales des zones réellement à mesurer. La note rappelle que le dossier ne génère aucun support et n'autorise ni calcul structurel, FEA, fabrication, mouvement chargé ou levage.
 - Tests ciblés vérifient le blocage sans châssis physique, la séparation CAO/mesure, les stations et champs vierges, les deux plages de support et les interdictions de conception.
+
+
+## 2026-12-17 — Contrôle d'engagement géométrique des guidages Y100
+
+- Réouverture indépendante de la scène Blender Y100 enregistrée ; vérification du parentage des deux blocs au contrôleur `Front_Left_Lift_Control_V5` et du caractère fixe des deux rails.
+- Balayage du contrôleur de 0 à 36mm par pas de 1mm, soit37 états. La scène n'est pas réenregistrée ; SHA-256 avant/après identique.
+- Chaque rail proxy mesure84mm axialement (Z56..140) et chaque bloc proxy16mm (Z66..82 au repos, Z102..118 en fin de course). Les deux blocs restent contenus dans leur rail aux37 positions. Le recouvrement géométrique reste16mm ; marges minimales aux extrémités :10mm bas et22mm haut. Longueur de rail résiduelle hors course+bloc :32mm.
+- Jeu latéral nominal issu de la fenêtre21×21 autour du rail20×20 :0,5mm par côté. Il n'est pas traité comme tolérance. Le résultat ne renseigne ni rating, ni précharge, ni contact roulant, ni capacité de moment ; blocs et rails restent génériques.
+- Ajout du script Blender d'audit, du rapport JSON position par position, du schéma SVG, de la note mécanique, de sept tests, README et journal. Le statut est `PASS_ENVELOPE_CONTAINMENT_ONLY`, pas une validation de composant ou de mécanisme.
+- Autorisations de choix fournisseur, rating, résistance au moment, tolérances, fabrication, mouvement chargé et levage maintenues à `False`.
