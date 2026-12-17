@@ -49,6 +49,7 @@ BOSCH = {
 
 
 def main():
+    raise SystemExit('SUPERSEDED: V1 transposed catalog A/B dimensions. Use screen_front_arm_v5_y100_bshp_size20_reference_v2.py instead.')
     source = json.loads(INPUT.read_text(encoding='utf-8'))
     layout = source['layout']
     pitch = float(layout['rail_center_spacing_mm'])

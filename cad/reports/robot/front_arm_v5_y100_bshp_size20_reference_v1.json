@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "study": "front_arm_v5_y100_bshp_size20_reference_v1",
-  "status": "REFERENCE_ENVELOPE_MISMATCH_REQUIRES_YOKE_AND_RAIL_LENGTH_REDESIGN",
+  "status": "SUPERSEDED_DIMENSION_AXIS_MAPPING_ERROR",
   "source_scene_report": "cad/reports/robot/front_arm_v5_y100_transverse_carriage_concept_v1.json",
   "manufacturer_reference": {
     "manufacturer": "Bosch Rexroth",
@@ -162,5 +162,18 @@
       57,
       113
     ]
+  },
+  "superseded_by": "front_arm_v5_y100_bshp_size20_reference_v2.json",
+  "critical_erratum": {
+    "dimension_axis_error": "The original V1 screen transposed catalog A and B. A=44 mm is transverse width; B+0.5=75 mm is axial block length.",
+    "invalid_v1_results": [
+      "supplier pair span 175 mm",
+      "80 mm block-plus-stroke sweep",
+      "4 mm current rail reserve",
+      "36 mm two-hole rail reserve",
+      "+6 mm vertical reposition conclusion"
+    ],
+    "replacement_report": "cad/reports/robot/front_arm_v5_y100_bshp_size20_reference_v2.json",
+    "do_not_use_v1_comparisons_for_design": true
   }
 }

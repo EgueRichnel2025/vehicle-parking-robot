@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # V5 Y100 — confrontation à une référence de guidage industriel BSHP taille 20 V1
 
+> **ERRATUM — DOCUMENT OBSOLÈTE.** Le dépistage V1 a inversé les axes A et B du dessin fabricant. Pour le bloc SNS taille 20, A=44mm est la largeur transversale et B+0,5=75mm est la longueur axiale. Les calculs V1 de débord, de course balayée et de réserve de rail sont invalides. Consulter exclusivement `front-arm-v5-y100-bshp-size20-reference-screen-v2.md` et le rapport V2.
+
 **Statut : incompatibilité d'enveloppe détectée. La référence Bosch Rexroth SNS taille 20 est un comparateur documentaire uniquement ; elle n'est ni commandée, ni sélectionnée, ni approuvée pour un appareil de levage de véhicule.**
 
 ## 1. Objet et source examinée
