@@ -176,6 +176,7 @@ Pour consulter les options du visualiseur CAO :
 Les scripts de construction et les expériences peuvent écrire ou remplacer des fichiers dans cad/, simulation/, assets/ ou leurs sous-dossiers. Avant d’en lancer un, lire ses chemins d’entrée et de sortie et vérifier les fichiers existants.
 
 ## Documentation technique
+- Confrontation du chariot Y100 à une référence de guidage industriel BSHP taille 20 : `docs/mechanical/front-arm-v5-y100-bshp-size20-reference-screen-v1.md`.
 - Contrôle géométrique d’engagement des blocs de guidage Y100 sur les 36 mm de course : `docs/mechanical/front-arm-v5-y100-guide-engagement-screen-v1.md`.
 - Plan de relevé de la traverse porte-rails Y100 (capture différée, car aucun châssis physique n’est encore disponible) : `docs/mechanical/front-arm-v5-y100-crossmember-survey-plan-v1.md`.
 

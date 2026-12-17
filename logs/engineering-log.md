@@ -2469,3 +2469,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Jeu latéral nominal issu de la fenêtre21×21 autour du rail20×20 :0,5mm par côté. Il n'est pas traité comme tolérance. Le résultat ne renseigne ni rating, ni précharge, ni contact roulant, ni capacité de moment ; blocs et rails restent génériques.
 - Ajout du script Blender d'audit, du rapport JSON position par position, du schéma SVG, de la note mécanique, de sept tests, README et journal. Le statut est `PASS_ENVELOPE_CONTAINMENT_ONLY`, pas une validation de composant ou de mécanisme.
 - Autorisations de choix fournisseur, rating, résistance au moment, tolérances, fabrication, mouvement chargé et levage maintenues à `False`.
+
+
+## 2026-12-17 — Confrontation Y100 à une enveloppe de guidage fabricant taille 20
+
+- Transcription d'une référence documentaire Bosch Rexroth BSHP SNS taille 20 (famille R1622) depuis le catalogue R999000485/2025-11 : enveloppe A44mm axial × B+0,5 75mm transversal × H30mm, masse0,35kg ; ratings publiés par bloc C23,4kN, C0 29,8kN, Mt300/380Nm dynamique/statique et ML200/260Nm ; base de vie dynamique100000m. Aucun rating n'est utilisé comme charge projet.
+- Rail SNS/SNO taille20 R1605 : pas T60mm, fixation de rail M6, longueur catalogue L=nB×T−4mm ; deux trous donnent116mm. Le rail proxy Y100 actuel de84mm ne correspond pas à cette longueur calculée ; la formule n'autorise pas à elle seule un perçage ni une sélection.
+- Comparaison transversale : deux blocs de75mm à entraxe100mm enveloppent175mm ; le yoke actuel fait128mm, déficit47mm et dépassement nominal23,5mm par côté si la paire est centrée. Les motifs de trous fournisseur n'ont pas été importés.
+- Comparaison axiale à la position de bloc actuelle, centre Z74mm : un bloc44mm irait de Z52 à96 au repos, avec dépassement inférieur de4mm sous le rail proxy Z56..140 ; en position haute, Z88..132 et marge haute8mm. Course+longueur bloc =80mm ; rail84mm ne laisse que4mm de réserve totale. Un rail116mm issu de la formule à deux trous laisse36mm de réserve géométrique, sans préjuger des butées/marges de montage.
+- La sensibilité arithmétique corrige le recentrage vertical à +6mm (et non +2mm) pour obtenir des marges minimales de2mm/2mm sur le rail84mm ; ce déplacement n'est pas approuvé et exige un nouveau balayage global de cinématique et de dégagements.
+- Les options de précharge, précision, joints, lubrification et protection environnementale sont documentées sans sélection. Les portes de charges, distribution par bloc, durée de vie, facteur statique, moments, rigidité, attaches, CAO fournisseur exacte, métrologie physique, verrous indépendants et anti-chute restent fermées.
+- Ajout du script de comparaison, rapport JSON, note mécanique, SVG, huit tests, README et journal. Statut `REFERENCE_ENVELOPE_MISMATCH_REQUIRES_YOKE_AND_RAIL_LENGTH_REDESIGN`. Aucune sélection de produit, FEA, fabrication, mouvement chargé ou levage autorisés.
