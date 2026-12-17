@@ -22,7 +22,10 @@ def test_step_native_envelope_recovers_catalog_width_and_axial_length():
     assert dims == {"X": 44.0, "Y": 25.35, "Z": 75.0}
     assert report["catalog_cross_check"]["catalog_A_width_mm"] == dims["X"]
     assert report["catalog_cross_check"]["catalog_B_plus_05_axial_mm"] == dims["Z"]
-    assert "Not resolved" in report["catalog_cross_check"]["H_datum_reconciliation"]
+    assert "Resolved" in report["catalog_cross_check"]["H_datum_reconciliation"]
+    assert report["catalog_cross_check"]["catalog_H1_mm"] == dims["Y"]
+    assert report["catalog_cross_check"]["catalog_H_mm"] == 30.0
+    assert report["catalog_cross_check"]["catalog_rail_H2_without_cover_mm"] == 20.55
 
 
 def test_mount_face_has_four_circular_holes_and_32_by_36_pitch():

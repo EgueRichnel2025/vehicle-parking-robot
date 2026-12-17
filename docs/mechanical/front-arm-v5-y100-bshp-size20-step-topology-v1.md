@@ -21,7 +21,7 @@ Les 242 sommets topologiques donnent l'enveloppe native suivante :
 | Y | −25,35 à 0,00 | 25,35 | direction de hauteur du corps ; face de montage à Y=0 |
 | Z | −37,50 à +37,50 | 75,00 | longueur axiale du bloc B |
 
-Les dimensions X=44 mm et Z=75 mm recoupent A=44 mm et B+0,5=75 mm du catalogue BSHP taille 20. L'étendue brute du corps suivant Y (25,35 mm) n'est pas égale à H=30 mm au catalogue. Le datum du H catalogue n'a pas été réconcilié avec le solide du bloc seul et son interface de rail ; il ne faut pas remplacer H par 25,35 mm ni supposer que les deux mesures partagent le même datum.
+Les dimensions X=44 mm et Z=75 mm recoupent A=44 mm et B+0,5=75 mm du catalogue BSHP taille 20. L'étendue brute du corps suivant Y (25,35 mm) correspond exactement à H1=25,35 mm dans le tableau catalogue ; elle ne correspond pas à H=30 mm. H est la hauteur globale bloc + rail. Pour le rail size20, H2 vaut 20,55 mm sans bande de protection (20,75 mm avec bande), et le catalogue reprend ces valeurs dans la table d'ensemble bloc/rail. Le datum H/H1/H2 est donc réconcilié : ne pas étiqueter l'étendue STEP comme H.
 
 ## 3. Face de montage et perçages
 

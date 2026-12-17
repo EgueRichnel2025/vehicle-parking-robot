@@ -2501,3 +2501,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Identification d'une face de montage native Y=0 (ADVANCED_FACE #3143 / PLANE #3111), normale +Y, contour extérieur X=42,4 × Z=49,6 mm et quatre boucles circulaires de rayon 2,0 mm. Centres natifs (X,Z) = (±16, ±18) mm, donc entraxes32 ×36 mm. Le catalogue indique S2 M5 ; le STEP ne fournit pas de filet hélicoïdal validé.
 - Transformation de travail droitière proposée : (Xrobot,Yrobot,Zrobot)=(-YSTEP,XSTEP,ZSTEP). La face fournisseur devient YZ normale −X ; la plaque mobile actuelle XY normale Z reste orthogonale. Un adaptateur à 90° est nécessaire, sans géométrie ni capacité choisie à ce stade.
 - Ajout d'un extracteur STEP autonome, d'un rapport JSON traçable, d'une note mécanique, d'un SVG et de cinq tests. Le STEP reste dans /tmp et n'est pas versionné. Aucune validation OpenCascade/FreeCAD, variante complète, dimensionnement structurel, fabrication ou autorisation de levage.
+
+
+## 2026-12-17 — Réconciliation H/H1/H2 et premier adaptateur d'angle BSHP20
+
+- Relecture du catalogue R999000485/2025-11 : le STEP de bloc a une étendue corps de25,35mm, égale à H1=25,35mm ; H=30mm est la hauteur globale bloc+rail. Le rail size20 donne H2=20,55mm sans bande de protection ou20,75mm avec bande. L'incohérence apparente est résolue.
+- Le catalogue donne aussi A=44mm, B=75mm (+0,5mm tolérance), B1=49,6mm, E1=32mm, E2=36mm, rail A2=20mm, T=60mm, T1S préféré28mm. Pour l'interface sans bande, le centre rail est à H−H2/2=19,725mm de la face de montage du bloc.
+- Premier adaptateur à 90° paramétrique en scène Blender dérivée : deux âmes56×66×6mm avec quatre dégagements Ø5,5 et entraxes32×36 ; semelles36×56×6mm avec deux axes Ø6,6 par bloc ; yoke36×156×8mm. Ces épaisseurs sont des valeurs de packaging, pas des valeurs calculées en résistance.
+- Les centres des rails sont déplacés de+8mm en Y (−162/−62) pour garder le gabarit latéral nominal avec2mm de réserve théorique. Le yoke est reculé vers l'extérieur des blocs afin de ne pas traverser leurs enveloppes. Le support longitudinal de rail, le matériel exact, les joints, les fasteners, la validation des collisions globales et les verrous restent non résolus.
+- Aucun STEP du rail exact ni référence commerciale complète de bloc/rail sélectionnée ; aucune validation B-Rep, FEA, fabrication ou autorisation de levage.

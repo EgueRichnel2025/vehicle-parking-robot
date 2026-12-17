@@ -120,3 +120,8 @@ Aucun produit n'est sélectionné, aucun rating n'est déclaré admissible, et a
 - Schéma : `assets/diagrams/mechanical/front-arm-v5-y100-bshp-size20-reference-screen-v2.svg`.
 - Tests : `tests/test_front_arm_v5_y100_bshp_size20_reference_v2.py`.
 - Rapport V1 obsolète conservé avec marqueur d'erratum : `cad/reports/robot/front_arm_v5_y100_bshp_size20_reference_v1.json`.
+
+
+## Erratum complémentaire — datum H1 et hauteur rail H2
+
+La lecture topologique du STEP a donné une étendue verticale du corps de 25,35 mm. La table dimensionnelle du catalogue R999000485/2025-11 distingue H=30 mm, H1=25,35 mm et H2=20,75 mm avec bande / 20,55 mm sans bande. L'étendue STEP égale donc exactement H1 ; elle ne contredit pas H. La hauteur globale H se rapporte au système bloc + rail. Pour un placement du bloc par rapport au rail sans bande, la distance entre la face M5 du bloc et le centre du rail vaut `H − H2/2 = 19,725 mm`. Cette relation est désormais la base du nouveau concept d'adaptateur Y100.
