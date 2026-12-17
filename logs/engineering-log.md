@@ -2449,3 +2449,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Validation indépendante : réouverture du .blend sauvegardé, contrôle présence des objets et topologie de sept maillages mobiles (7/7 fermés, connexes et manifold), puis balayage AABB/BVH/SAT indépendant des412 poses ; zéro intersection contre la scène fixe et le bras mobile, à l'exception du contact nominal avec la plaque porte-pivot exclu explicitement de la paire obstacle.
 - Fichiers : constructeur Blender, validateur indépendant, deux rapports JSON, scène .blend autonome, rendu, schéma SVG, huit tests, note mécanique, README et journal.
 - Décision : Y100 reste un comparateur de packaging. Aucun rail/bloc fournisseur, pied de sous-châssis réel, attache, vis, verrou, protection anti-chute ou capacité n'est sélectionné. Aucune résistance, rigidité, flambement, fatigue, FEA, fabrication, mouvement sous charge ou levage autorisé.
+
+
+## 2026-12-17 — Plan de relevé différé de la traverse porte-rails Y100
+
+- Vérification du protocole existant : le formulaire métrologique V5 couvre le longeron/host member mais pas la traverse transversale qui porte les deux pieds du concept Y100. Le rapport métrologique du longeron reste à 0/17 ; il n'a pas été modifié.
+- La traverse `Front_Compact_v2_deployed_06` est toujours un bloc proxy nominal (X−1110..−1050, Y−185..185, Z12..48mm). Les centres des futurs appuis restent uniquement les coordonnées CAO (X−1099, Y−170/−70mm) ; l'entraxe 100mm n'est pas une mesure physique.
+- Le projet ne disposant pas encore du châssis robot physique, aucun relevé ne peut être réalisé à cette étape. Ajout d'un dossier différé qui attend l'identification de la pièce fabriquée, la confirmation du repère CAO/physique, la section réelle, les surfaces d'appui, les dégagements, la matière traçable et les permissions explicites d'attache.
+- Ajout d'un template JSON structuré et d'un CSV de capture avec trois stations nominales (S1/S2/S3), trois répétitions par caractéristique et champs de méthode/instrument/résolution/incertitude/photos. Toutes les observations sont vierges ; aucun nominal CAO n'est copié dans les champs de mesures.
+- Ajout d'un schéma SVG distinguant les localisations nominales des zones réellement à mesurer. La note rappelle que le dossier ne génère aucun support et n'autorise ni calcul structurel, FEA, fabrication, mouvement chargé ou levage.
+- Tests ciblés vérifient le blocage sans châssis physique, la séparation CAO/mesure, les stations et champs vierges, les deux plages de support et les interdictions de conception.

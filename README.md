@@ -176,6 +176,7 @@ Pour consulter les options du visualiseur CAO :
 Les scripts de construction et les expériences peuvent écrire ou remplacer des fichiers dans cad/, simulation/, assets/ ou leurs sous-dossiers. Avant d’en lancer un, lire ses chemins d’entrée et de sortie et vérifier les fichiers existants.
 
 ## Documentation technique
+- Plan de relevé de la traverse porte-rails Y100 (capture différée, car aucun châssis physique n’est encore disponible) : `docs/mechanical/front-arm-v5-y100-crossmember-survey-plan-v1.md`.
 
 | Sujet | Document |
 |---|---|
