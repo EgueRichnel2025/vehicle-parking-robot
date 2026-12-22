@@ -1,0 +1,72 @@
+{
+  "case": "tr24x5_bench_rigid_offset_atlas_v2",
+  "status": "KINEMATIC_RIGID_OFFSET_SCHEMATIC_NOT_PHYSICAL_JOINT",
+  "units": "mm",
+  "scope": "Schematic view of five exact rigid-arm offset families used in the V2 beam model.",
+  "offset_families": [
+    {
+      "name": "base_x_floor",
+      "r_mm": [
+        30.0,
+        0.0,
+        30.0
+      ]
+    },
+    {
+      "name": "base_y_floor_front",
+      "r_mm": [
+        0.0,
+        -25.0,
+        30.0
+      ]
+    },
+    {
+      "name": "base_y_floor_rear",
+      "r_mm": [
+        0.0,
+        25.0,
+        30.0
+      ]
+    },
+    {
+      "name": "base_to_column_contact",
+      "r_mm": [
+        0.0,
+        0.0,
+        -25.0
+      ]
+    },
+    {
+      "name": "column_top",
+      "r_mm": [
+        0.0,
+        0.0,
+        40.0
+      ]
+    },
+    {
+      "name": "crosshead_overhang",
+      "r_mm": [
+        30.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "not_included": [
+    "fabricated connector plates or brackets",
+    "gussets, stiffeners and diaphragms",
+    "welds, bolts, anchors or holes",
+    "material thickness, grade or capacity",
+    "local shell/solid finite-element model"
+  ],
+  "references": {
+    "space_frame_solver": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+    "space_frame_report": "simulation/results/tr24x5_bench_space_frame_v2/tr24x5_bench_space_frame_v2.json"
+  },
+  "exports": {
+    "blend": "cad/assemblies/test-benches/tr24x5_bench_rigid_offset_atlas_v2/tr24x5_bench_rigid_offset_atlas_v2.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_bench_rigid_offset_atlas_v2/tr24x5_bench_rigid_offset_atlas_v2.glb",
+    "render": "cad/assemblies/test-benches/tr24x5_bench_rigid_offset_atlas_v2/renders/tr24x5_bench_rigid_offset_atlas_v2_front.png"
+  }
+}
