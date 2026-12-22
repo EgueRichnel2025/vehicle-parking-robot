@@ -6,13 +6,13 @@
 
 ## État actuel
 
-Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'interfaces, l'atlas de topologies, le précontrôle de préparation FEA et l'export des torseurs cohérents par cas sont réalisés. L'étude CAO d'ajustage du raccord supérieur traverse–montant est également produite en 15 variantes non sélectionnées. Elle ne constitue pas une liaison dimensionnée.
+Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'interfaces, l'atlas de topologies, le précontrôle de préparation FEA et l'export des torseurs cohérents par cas sont réalisés. Les trois interfaces du portique disposent maintenant d'une pré-étude géométrique : raccord supérieur (15 configurations), raccord montant–base (9 paires) et pied–sol (3 profils). Ces études ne constituent pas des liaisons dimensionnées.
 
 ## Étapes restantes
 
 | Nº | Étape | Résultat attendu | Dépendance / statut |
 |---:|---|---|---|
-| 1 | Ajustage géométrique des raccords | Raccord haut étudié ; raccord montant–base et pieds/appuis restent à étudier | Raccord haut réalisé ; bas/appuis à faire |
+| 1 | Ajustage géométrique des raccords | Pré-études géométriques du raccord haut, du raccord montant–base et du pied–sol | Pré-études réalisées ; choix et détails de liaison restent à faire |
 | 2 | Sélection des profilés et matériaux réels | Références fournisseur, rayons, tolérances, nuances et orientation confirmés | Fiches fournisseurs et contraintes d'atelier |
 | 3 | Choix des architectures de liaison | Topologie et procédé soudé/boulonné/mixte choisis pour chaque interface | Accès, maintenance, inspection et atelier connus |
 | 4 | Dimensionnement détaillé des liaisons | Géométrie de platines/goussets/diaphragmes, soudures, boulons et ancrages documentée | Charges réglementaires et matériaux définis |
@@ -23,6 +23,6 @@ Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'in
 | 9 | Prototype instrumenté et essais | Montage physique, essais progressifs, mesures et corrélation modèle/essai | Banc fabriqué et protocole approuvé |
 | 10 | Revue finale et libération | Revue indépendante, écarts fermés et décision contrôlée de fabrication/utilisation | Tous les contrôles précédents achevés |
 
-**Décompte : 10 étapes de travail dans ce périmètre**, dont l'étape 1 est partiellement réalisée : la jonction supérieure est étudiée, mais les raccords bas et les appuis restent à produire. Les 9 étapes suivantes ne peuvent pas toutes être menées immédiatement : plusieurs attendent des données réelles de fournisseurs, d'atelier, de dalle et de normes.
+**Décompte : 9 grandes étapes de travail restent après la pré-étude géométrique (étape 1 terminée à ce niveau uniquement).** Cela ne signifie pas que les liaisons sont dimensionnées : leur choix et leurs vérifications relèvent des étapes 2 à 7. Plusieurs tâches attendent des données réelles de fournisseurs, d'atelier, de dalle et de normes.
 
 Ce décompte ne signifie pas que le projet complet du robot est à 90 % ou qu'une mise en service serait proche. Les essais physiques, la revue indépendante et la libération technique restent incontournables. Le rapport de préparation FEA indique actuellement des entrées d'ingénierie manquantes et interdit l'exécution d'une analyse locale tant que celles-ci ne sont pas fournies.
