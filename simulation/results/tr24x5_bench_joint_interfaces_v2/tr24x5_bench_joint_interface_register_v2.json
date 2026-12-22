@@ -1,0 +1,1700 @@
+{
+  "status": "INTERFACE_GEOMETRY_AND_DEMAND_REGISTER_WITH_RIGID_OFFSETS_NO_CONNECTION_SIZING",
+  "units": "mm",
+  "space_frame_result": "simulation/results/tr24x5_bench_space_frame_v2/tr24x5_bench_space_frame_v2.json",
+  "rigid_offsets_applied": [
+    {
+      "interface": "floor_support_to_base_x_end",
+      "offsets_mm": [
+        [
+          -30.0,
+          0.0,
+          30.0
+        ],
+        [
+          30.0,
+          0.0,
+          30.0
+        ]
+      ],
+      "meaning": "member-axis endpoints to floor reference nodes"
+    },
+    {
+      "interface": "floor_support_to_base_y_end",
+      "offsets_mm": [
+        [
+          0.0,
+          -25.0,
+          30.0
+        ],
+        [
+          0.0,
+          25.0,
+          30.0
+        ]
+      ],
+      "meaning": "member-axis endpoints to floor reference nodes"
+    },
+    {
+      "interface": "base_member_to_column_base",
+      "offsets_mm": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "meaning": "base member centroid line to column contact reference node"
+    },
+    {
+      "interface": "column_top",
+      "offsets_mm": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "meaning": "column physical end to crosshead-centreline reference node"
+    },
+    {
+      "interface": "crosshead_ends",
+      "offsets_mm": [
+        [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "meaning": "physical crosshead endpoints to portal-axis reference nodes"
+    }
+  ],
+  "geometry_sources": {
+    "cad_builder": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+    "space_frame_model": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py"
+  },
+  "key_discrepancies": [
+    {
+      "id": "ANCHOR_MARKER_Y",
+      "description": "Visual anchor markers are at Y=\u00b1275 mm while the floor reference nodes are at Y=\u00b1270 mm; marker locations remain illustrative and are not a designed anchor pattern.",
+      "fem_y_mm": [
+        -270.0,
+        270.0
+      ],
+      "marker_y_mm": [
+        -275.0,
+        275.0
+      ],
+      "offset_mm": 5.0,
+      "resolution": "redesign the anchor layout with a dimensioned plate and floor/anchor design; do not drill from the current visual markers"
+    },
+    {
+      "id": "ANCHOR_MARKER_INSIDE_BASE_MEMBER",
+      "description": "All four visual anchor markers are fully contained in the transverse base-member envelope; they are not holes and are obstructed by the member volume.",
+      "marker_diameter_mm": 20.0,
+      "marker_depth_mm": 5.0,
+      "base_member_envelope_mm": [
+        50.0,
+        590.0,
+        50.0
+      ],
+      "marker_fully_inside_member": true,
+      "resolution": "redesign and dimension the anchor pattern after defining foot plate, member clearance, anchor group and floor; do not drill at these marker coordinates"
+    },
+    {
+      "id": "CROSSHEAD_CANDIDATE_SECTION_ENVELOPE",
+      "description": "Not every analytical crosshead section candidate fits inside the existing 80x60 mm visual section envelope.",
+      "cad_visual_envelope_mm": [
+        80.0,
+        60.0
+      ],
+      "candidate_sections": [
+        "RHS_80x60x4",
+        "RHS_80x80x4",
+        "RHS_100x80x5"
+      ],
+      "resolution": "keep sections as unselected sensitivities; update the CAD proxy if a larger profile is later selected"
+    },
+    {
+      "id": "COLUMN_CANDIDATE_SECTION_ENVELOPE",
+      "description": "Some analytical column section candidates exceed the existing 60x60 mm visual envelope.",
+      "cad_visual_envelope_mm": [
+        60.0,
+        60.0
+      ],
+      "candidate_sections": [
+        "SHS_60x60x4",
+        "SHS_80x80x5",
+        "SHS_100x100x6"
+      ],
+      "resolution": "keep sections as unselected sensitivities; update CAD geometry after profile selection"
+    },
+    {
+      "id": "BASE_CANDIDATE_SECTION_ENVELOPE",
+      "description": "Some analytical base section candidates exceed the existing 50x50 mm visual envelope.",
+      "cad_visual_envelope_mm": [
+        50.0,
+        50.0
+      ],
+      "candidate_sections": [
+        "SHS_50x50x4",
+        "SHS_60x60x4",
+        "SHS_80x80x5"
+      ],
+      "resolution": "keep sections as unselected sensitivities; update CAD geometry after profile selection"
+    }
+  ],
+  "interfaces": [
+    {
+      "interface_id": "TOP_LEFT",
+      "interface_type": "crosshead_to_column_rigid_node",
+      "fem_node_xyz_mm": [
+        -470.0,
+        0.0,
+        1100.0
+      ],
+      "connected_fem_member_roles": [
+        "crosshead",
+        "column"
+      ],
+      "cad_overlap_envelope": {
+        "min_mm": [
+          -500.0,
+          -30.0,
+          1060.0
+        ],
+        "max_mm": [
+          -440.0,
+          30.0,
+          1140.0
+        ],
+        "overlap_dimensions_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "overlap_volume_mm3": 288000.0
+      },
+      "cad_fem_mismatch": {
+        "crosshead_centreline_matches_fem_node": true,
+        "column_physical_top_z_mm": 1140.0,
+        "fem_node_z_mm": 1100.0,
+        "column_end_extension_above_fem_node_mm": 40.0,
+        "crosshead_physical_end_x_mm": -500.0,
+        "crosshead_end_extension_beyond_column_axis_mm": 30.0
+      },
+      "connection_definition": {
+        "topology": "UNSELECTED",
+        "plate_thickness_mm": null,
+        "gusset_dimensions_mm": null,
+        "stiffener_dimensions_mm": null,
+        "weld_type_size_length": null,
+        "bolt_diameter_grade_pattern": null
+      },
+      "design_inputs_missing": [
+        "actual member orientation and cut/fit-up detail",
+        "end-plate/side-plate/gusset topology",
+        "local wall reinforcement or diaphragm concept",
+        "weld access, weld procedure and inspection class",
+        "bolt layout and edge distances if bolted",
+        "fabrication and erection tolerances"
+      ]
+    },
+    {
+      "interface_id": "BASE_COLUMN_LEFT",
+      "interface_type": "column_to_transverse_base_member",
+      "fem_node_xyz_mm": [
+        -470.0,
+        0.0,
+        60.0
+      ],
+      "physical_contact_plane_z_mm": 60.0,
+      "fem_to_physical_contact_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_to_reference_mm": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "connected_fem_member_roles": [
+        "column",
+        "base_y_front_half",
+        "base_y_rear_half"
+      ],
+      "cad_contact_envelope": {
+        "min_mm": [
+          -495.0,
+          -30.0,
+          60.0
+        ],
+        "max_mm": [
+          -445.0,
+          30.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          60.0,
+          0.0
+        ],
+        "overlap_volume_mm3": 0.0
+      },
+      "connection_definition": {
+        "topology": "UNSELECTED",
+        "base_plate_thickness_mm": null,
+        "gusset_dimensions_mm": null,
+        "weld_type_size_length": null,
+        "bolt_diameter_grade_pattern": null
+      },
+      "design_inputs_missing": [
+        "column end preparation and bearing/contact detail",
+        "base crossmember wall reinforcement",
+        "base plate or direct weld topology",
+        "weld/bolt specification and inspection",
+        "local load introduction and wall crippling check"
+      ]
+    },
+    {
+      "interface_id": "TOP_RIGHT",
+      "interface_type": "crosshead_to_column_rigid_node",
+      "fem_node_xyz_mm": [
+        470.0,
+        0.0,
+        1100.0
+      ],
+      "connected_fem_member_roles": [
+        "crosshead",
+        "column"
+      ],
+      "cad_overlap_envelope": {
+        "min_mm": [
+          440.0,
+          -30.0,
+          1060.0
+        ],
+        "max_mm": [
+          500.0,
+          30.0,
+          1140.0
+        ],
+        "overlap_dimensions_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "overlap_volume_mm3": 288000.0
+      },
+      "cad_fem_mismatch": {
+        "crosshead_centreline_matches_fem_node": true,
+        "column_physical_top_z_mm": 1140.0,
+        "fem_node_z_mm": 1100.0,
+        "column_end_extension_above_fem_node_mm": 40.0,
+        "crosshead_physical_end_x_mm": 500.0,
+        "crosshead_end_extension_beyond_column_axis_mm": 30.0
+      },
+      "connection_definition": {
+        "topology": "UNSELECTED",
+        "plate_thickness_mm": null,
+        "gusset_dimensions_mm": null,
+        "stiffener_dimensions_mm": null,
+        "weld_type_size_length": null,
+        "bolt_diameter_grade_pattern": null
+      },
+      "design_inputs_missing": [
+        "actual member orientation and cut/fit-up detail",
+        "end-plate/side-plate/gusset topology",
+        "local wall reinforcement or diaphragm concept",
+        "weld access, weld procedure and inspection class",
+        "bolt layout and edge distances if bolted",
+        "fabrication and erection tolerances"
+      ]
+    },
+    {
+      "interface_id": "BASE_COLUMN_RIGHT",
+      "interface_type": "column_to_transverse_base_member",
+      "fem_node_xyz_mm": [
+        470.0,
+        0.0,
+        60.0
+      ],
+      "physical_contact_plane_z_mm": 60.0,
+      "fem_to_physical_contact_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_to_reference_mm": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "connected_fem_member_roles": [
+        "column",
+        "base_y_front_half",
+        "base_y_rear_half"
+      ],
+      "cad_contact_envelope": {
+        "min_mm": [
+          445.0,
+          -30.0,
+          60.0
+        ],
+        "max_mm": [
+          495.0,
+          30.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          60.0,
+          0.0
+        ],
+        "overlap_volume_mm3": 0.0
+      },
+      "connection_definition": {
+        "topology": "UNSELECTED",
+        "base_plate_thickness_mm": null,
+        "gusset_dimensions_mm": null,
+        "weld_type_size_length": null,
+        "bolt_diameter_grade_pattern": null
+      },
+      "design_inputs_missing": [
+        "column end preparation and bearing/contact detail",
+        "base crossmember wall reinforcement",
+        "base plate or direct weld topology",
+        "weld/bolt specification and inspection",
+        "local load introduction and wall crippling check"
+      ]
+    },
+    {
+      "interface_id": "FOOT_FRONT_LEFT",
+      "interface_type": "base_grillage_to_floor_anchor_zone",
+      "fem_support_node_xyz_mm": [
+        -470.0,
+        -270.0,
+        5.0
+      ],
+      "physical_foot_plate_bottom_z_mm": 5.0,
+      "fem_support_to_floor_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_from_floor_reference_mm": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "visual_anchor_marker_xyz_mm": [
+        -470.0,
+        -275.0,
+        27.0
+      ],
+      "fem_support_to_visual_marker_offset_mm": [
+        0.0,
+        -5.0,
+        22.0
+      ],
+      "visual_anchor_marker_envelope": {
+        "min_mm": [
+          -480.0,
+          -285.0,
+          24.5
+        ],
+        "max_mm": [
+          -460.0,
+          -265.0,
+          29.5
+        ]
+      },
+      "visual_anchor_marker_overlap_with_base_member": {
+        "min_mm": [
+          -480.0,
+          -285.0,
+          24.5
+        ],
+        "max_mm": [
+          -460.0,
+          -265.0,
+          29.5
+        ],
+        "overlap_dimensions_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
+        "overlap_volume_mm3": 2000.0
+      },
+      "visual_anchor_marker_fully_inside_base_member_envelope": true,
+      "foot_plate_dimensions_envelope_mm": [
+        160.0,
+        650.0,
+        20.0
+      ],
+      "base_member_overlap_envelope": {
+        "min_mm": [
+          -495.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          -445.0,
+          295.0,
+          25.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          590.0,
+          15.0
+        ],
+        "overlap_volume_mm3": 442500.0
+      },
+      "base_corner_overlap_envelope": {
+        "min_mm": [
+          -495.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          -445.0,
+          -245.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "overlap_volume_mm3": 125000.0
+      },
+      "connection_definition": {
+        "anchor_count": null,
+        "anchor_diameter_grade_embedment": null,
+        "hole_diameter_edge_distance_pattern": null,
+        "plate_thickness_mm": null,
+        "weld_type_size_length": null,
+        "grout_and_concrete_specification": null
+      },
+      "design_inputs_missing": [
+        "actual floor/slab material and thickness",
+        "anchor type, embedment, spacing and edge distance",
+        "base plate contact and grout definition",
+        "tension/shear load path and prying action",
+        "concrete breakout, pull-out, pry-out and bearing checks",
+        "floor flatness and four-point contact/tolerance"
+      ]
+    },
+    {
+      "interface_id": "FOOT_REAR_LEFT",
+      "interface_type": "base_grillage_to_floor_anchor_zone",
+      "fem_support_node_xyz_mm": [
+        -470.0,
+        270.0,
+        5.0
+      ],
+      "physical_foot_plate_bottom_z_mm": 5.0,
+      "fem_support_to_floor_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_from_floor_reference_mm": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "visual_anchor_marker_xyz_mm": [
+        -470.0,
+        275.0,
+        27.0
+      ],
+      "fem_support_to_visual_marker_offset_mm": [
+        0.0,
+        5.0,
+        22.0
+      ],
+      "visual_anchor_marker_envelope": {
+        "min_mm": [
+          -480.0,
+          265.0,
+          24.5
+        ],
+        "max_mm": [
+          -460.0,
+          285.0,
+          29.5
+        ]
+      },
+      "visual_anchor_marker_overlap_with_base_member": {
+        "min_mm": [
+          -480.0,
+          265.0,
+          24.5
+        ],
+        "max_mm": [
+          -460.0,
+          285.0,
+          29.5
+        ],
+        "overlap_dimensions_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
+        "overlap_volume_mm3": 2000.0
+      },
+      "visual_anchor_marker_fully_inside_base_member_envelope": true,
+      "foot_plate_dimensions_envelope_mm": [
+        160.0,
+        650.0,
+        20.0
+      ],
+      "base_member_overlap_envelope": {
+        "min_mm": [
+          -495.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          -445.0,
+          295.0,
+          25.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          590.0,
+          15.0
+        ],
+        "overlap_volume_mm3": 442500.0
+      },
+      "base_corner_overlap_envelope": {
+        "min_mm": [
+          -495.0,
+          245.0,
+          10.0
+        ],
+        "max_mm": [
+          -445.0,
+          295.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "overlap_volume_mm3": 125000.0
+      },
+      "connection_definition": {
+        "anchor_count": null,
+        "anchor_diameter_grade_embedment": null,
+        "hole_diameter_edge_distance_pattern": null,
+        "plate_thickness_mm": null,
+        "weld_type_size_length": null,
+        "grout_and_concrete_specification": null
+      },
+      "design_inputs_missing": [
+        "actual floor/slab material and thickness",
+        "anchor type, embedment, spacing and edge distance",
+        "base plate contact and grout definition",
+        "tension/shear load path and prying action",
+        "concrete breakout, pull-out, pry-out and bearing checks",
+        "floor flatness and four-point contact/tolerance"
+      ]
+    },
+    {
+      "interface_id": "FOOT_FRONT_RIGHT",
+      "interface_type": "base_grillage_to_floor_anchor_zone",
+      "fem_support_node_xyz_mm": [
+        470.0,
+        -270.0,
+        5.0
+      ],
+      "physical_foot_plate_bottom_z_mm": 5.0,
+      "fem_support_to_floor_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_from_floor_reference_mm": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "visual_anchor_marker_xyz_mm": [
+        470.0,
+        -275.0,
+        27.0
+      ],
+      "fem_support_to_visual_marker_offset_mm": [
+        0.0,
+        -5.0,
+        22.0
+      ],
+      "visual_anchor_marker_envelope": {
+        "min_mm": [
+          460.0,
+          -285.0,
+          24.5
+        ],
+        "max_mm": [
+          480.0,
+          -265.0,
+          29.5
+        ]
+      },
+      "visual_anchor_marker_overlap_with_base_member": {
+        "min_mm": [
+          460.0,
+          -285.0,
+          24.5
+        ],
+        "max_mm": [
+          480.0,
+          -265.0,
+          29.5
+        ],
+        "overlap_dimensions_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
+        "overlap_volume_mm3": 2000.0
+      },
+      "visual_anchor_marker_fully_inside_base_member_envelope": true,
+      "foot_plate_dimensions_envelope_mm": [
+        160.0,
+        650.0,
+        20.0
+      ],
+      "base_member_overlap_envelope": {
+        "min_mm": [
+          445.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          495.0,
+          295.0,
+          25.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          590.0,
+          15.0
+        ],
+        "overlap_volume_mm3": 442500.0
+      },
+      "base_corner_overlap_envelope": {
+        "min_mm": [
+          445.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          495.0,
+          -245.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "overlap_volume_mm3": 125000.0
+      },
+      "connection_definition": {
+        "anchor_count": null,
+        "anchor_diameter_grade_embedment": null,
+        "hole_diameter_edge_distance_pattern": null,
+        "plate_thickness_mm": null,
+        "weld_type_size_length": null,
+        "grout_and_concrete_specification": null
+      },
+      "design_inputs_missing": [
+        "actual floor/slab material and thickness",
+        "anchor type, embedment, spacing and edge distance",
+        "base plate contact and grout definition",
+        "tension/shear load path and prying action",
+        "concrete breakout, pull-out, pry-out and bearing checks",
+        "floor flatness and four-point contact/tolerance"
+      ]
+    },
+    {
+      "interface_id": "FOOT_REAR_RIGHT",
+      "interface_type": "base_grillage_to_floor_anchor_zone",
+      "fem_support_node_xyz_mm": [
+        470.0,
+        270.0,
+        5.0
+      ],
+      "physical_foot_plate_bottom_z_mm": 5.0,
+      "fem_support_to_floor_vertical_offset_mm": 0.0,
+      "base_member_physical_centreline_z_mm": 35.0,
+      "base_member_endpoint_rigid_offset_from_floor_reference_mm": [
+        0.0,
+        0.0,
+        30.0
+      ],
+      "visual_anchor_marker_xyz_mm": [
+        470.0,
+        275.0,
+        27.0
+      ],
+      "fem_support_to_visual_marker_offset_mm": [
+        0.0,
+        5.0,
+        22.0
+      ],
+      "visual_anchor_marker_envelope": {
+        "min_mm": [
+          460.0,
+          265.0,
+          24.5
+        ],
+        "max_mm": [
+          480.0,
+          285.0,
+          29.5
+        ]
+      },
+      "visual_anchor_marker_overlap_with_base_member": {
+        "min_mm": [
+          460.0,
+          265.0,
+          24.5
+        ],
+        "max_mm": [
+          480.0,
+          285.0,
+          29.5
+        ],
+        "overlap_dimensions_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
+        "overlap_volume_mm3": 2000.0
+      },
+      "visual_anchor_marker_fully_inside_base_member_envelope": true,
+      "foot_plate_dimensions_envelope_mm": [
+        160.0,
+        650.0,
+        20.0
+      ],
+      "base_member_overlap_envelope": {
+        "min_mm": [
+          445.0,
+          -295.0,
+          10.0
+        ],
+        "max_mm": [
+          495.0,
+          295.0,
+          25.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          590.0,
+          15.0
+        ],
+        "overlap_volume_mm3": 442500.0
+      },
+      "base_corner_overlap_envelope": {
+        "min_mm": [
+          445.0,
+          245.0,
+          10.0
+        ],
+        "max_mm": [
+          495.0,
+          295.0,
+          60.0
+        ],
+        "overlap_dimensions_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "overlap_volume_mm3": 125000.0
+      },
+      "connection_definition": {
+        "anchor_count": null,
+        "anchor_diameter_grade_embedment": null,
+        "hole_diameter_edge_distance_pattern": null,
+        "plate_thickness_mm": null,
+        "weld_type_size_length": null,
+        "grout_and_concrete_specification": null
+      },
+      "design_inputs_missing": [
+        "actual floor/slab material and thickness",
+        "anchor type, embedment, spacing and edge distance",
+        "base plate contact and grout definition",
+        "tension/shear load path and prying action",
+        "concrete breakout, pull-out, pry-out and bearing checks",
+        "floor flatness and four-point contact/tolerance"
+      ]
+    }
+  ],
+  "not_defined": [
+    "plate thicknesses or plan dimensions for load transfer",
+    "gusset/stiffener sizes and placement",
+    "weld type, throat, length, electrode or inspection requirements",
+    "bolt/anchor diameters, grades, patterns, embedment or hole sizes",
+    "steel grade certificates, concrete/floor specification or grout",
+    "connection stiffness, slip, contact pressure or local failure capacities"
+  ],
+  "decision": "DO_NOT_RELEASE_FOR_FABRICATION_OR_LOADING",
+  "joint_demands": {
+    "case_count": 1458,
+    "case_definition": {
+      "crosshead_candidates": [
+        "RHS_80x60x4",
+        "RHS_80x80x4",
+        "RHS_100x80x5"
+      ],
+      "column_candidates": [
+        "SHS_60x60x4",
+        "SHS_80x80x5",
+        "SHS_100x100x6"
+      ],
+      "base_candidates": [
+        "SHS_50x50x4",
+        "SHS_60x60x4",
+        "SHS_80x80x5"
+      ],
+      "base_conditions": [
+        "fixed",
+        "pinned"
+      ],
+      "eccentricity_x_mm": [
+        -120.0,
+        0.0,
+        120.0
+      ],
+      "eccentricity_y_sensitivity_mm": [
+        -50.0,
+        0.0,
+        50.0
+      ],
+      "load_multipliers": [
+        1.0,
+        1.5,
+        2.0
+      ],
+      "base_force_N": 7063.200000000001
+    },
+    "internal_joint_demand_envelopes": {
+      "TOP_LEFT": {
+        "max_resultant_force_N": 9229.304970846608,
+        "max_resultant_moment_Nm": 1464.3323837715013,
+        "max_abs_component": {
+          "Fx_N": 1526.108179028486,
+          "Fy_N": 46.6176390972812,
+          "Fz_N": 9118.343116040573,
+          "Mx_Nm": 423.8236245841277,
+          "My_Nm": 1401.5159052514614,
+          "Mz_Nm": 21.91029037572067
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          1426.2174618557328,
+          -42.34164081846211,
+          9118.343116040573,
+          -423.82362458412763,
+          -1401.5159052514614,
+          -19.90057118467749
+        ],
+        "critical_moment_vector_global": [
+          -1426.2174618557056,
+          42.34164081845867,
+          -9118.34311604057,
+          423.8236245841277,
+          1401.5159052514614,
+          19.90057118467649
+        ]
+      },
+      "TOP_RIGHT": {
+        "max_resultant_force_N": 9229.304970846619,
+        "max_resultant_moment_Nm": 1464.3323837715025,
+        "max_abs_component": {
+          "Fx_N": 1526.108179028486,
+          "Fy_N": 46.61763909727961,
+          "Fz_N": 9118.343116040587,
+          "Mx_Nm": 423.8236245841278,
+          "My_Nm": 1401.5159052514625,
+          "Mz_Nm": 21.91029037572119
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          1426.2174618557078,
+          42.341640818463276,
+          -9118.343116040587,
+          423.8236245841277,
+          -1401.5159052514625,
+          -19.900571184676654
+        ],
+        "critical_moment_vector_global": [
+          1426.2174618557078,
+          42.341640818463276,
+          -9118.343116040587,
+          423.8236245841277,
+          -1401.5159052514625,
+          -19.900571184676654
+        ]
+      },
+      "BASE_COLUMN_LEFT": {
+        "max_resultant_force_N": 13842.624212458806,
+        "max_resultant_moment_Nm": 927.0070805251331,
+        "max_abs_component": {
+          "Fx_N": 1526.108179028486,
+          "Fy_N": 12877.979328064479,
+          "Fz_N": 9118.34311604057,
+          "Mx_Nm": 916.3252825977714,
+          "My_Nm": 375.94177976274085,
+          "Mz_Nm": 163.97761754866428
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          -562.0331391385658,
+          -12831.361688967156,
+          -5163.189038255985,
+          677.757033808881,
+          16.092742487537603,
+          -124.36264437835322
+        ],
+        "critical_moment_vector_global": [
+          -634.523835938216,
+          8749.760978270659,
+          -5246.655861473287,
+          -916.3252825977714,
+          -12.896909269954682,
+          139.72749746248027
+        ]
+      },
+      "BASE_COLUMN_RIGHT": {
+        "max_resultant_force_N": 13842.624212458735,
+        "max_resultant_moment_Nm": 927.007080525135,
+        "max_abs_component": {
+          "Fx_N": 1526.108179028486,
+          "Fy_N": 12877.97932806433,
+          "Fz_N": 9118.343116040587,
+          "Mx_Nm": 916.3252825977727,
+          "My_Nm": 375.9417797627353,
+          "Mz_Nm": 163.97761754865988
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_100x100x6",
+          "base": "SHS_80x80x5",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          562.033139138545,
+          12831.361688967092,
+          -5163.189038255956,
+          -677.7570338088778,
+          -16.092742487541884,
+          -124.36264437834924
+        ],
+        "critical_moment_vector_global": [
+          634.5238359382397,
+          -8749.760978270757,
+          -5246.655861473311,
+          916.3252825977727,
+          12.896909269951212,
+          139.7274974624856
+        ]
+      }
+    },
+    "floor_support_demand_envelopes": {
+      "front_left": {
+        "max_resultant_force_N": 13852.866051616165,
+        "max_resultant_moment_Nm": 645.2558968254001,
+        "max_abs_component": {
+          "Fx_N": 2314.193319349152,
+          "Fy_N": 12883.431088393816,
+          "Fz_N": 5522.043872713007,
+          "Mx_Nm": 629.7442768805604,
+          "My_Nm": 226.95503365308562,
+          "Mz_Nm": 93.47412596549452
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_60x60x4",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_80x80x5",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_60x60x4",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          -1525.2455511330422,
+          12787.583111751837,
+          5104.237652461695,
+          0.0,
+          3.637978807091713e-15,
+          1.4551915228366852e-14
+        ],
+        "critical_moment_vector_global": [
+          639.3324141864227,
+          -18.809411639258315,
+          5459.646449788534,
+          622.9046205850138,
+          147.8519349075891,
+          -80.5283266054461
+        ]
+      },
+      "front_right": {
+        "max_resultant_force_N": 13852.866051616102,
+        "max_resultant_moment_Nm": 645.2558968253976,
+        "max_abs_component": {
+          "Fx_N": 2314.1933193491755,
+          "Fy_N": 12883.431088393663,
+          "Fz_N": 5522.043872713008,
+          "Mx_Nm": 629.7442768805599,
+          "My_Nm": 226.95503365308295,
+          "Mz_Nm": 93.47412596549425
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_60x60x4",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_80x80x5",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": -50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_60x60x4",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          1525.2455511330572,
+          12787.58311175178,
+          5104.237652461665,
+          0.0,
+          1.0913936421275139e-14,
+          -2.9103830456733704e-14
+        ],
+        "critical_moment_vector_global": [
+          -639.3324141864318,
+          -18.80941163919306,
+          5459.646449788529,
+          622.9046205850117,
+          -147.8519349075866,
+          80.52832660544729
+        ]
+      },
+      "rear_right": {
+        "max_resultant_force_N": 13852.866051616098,
+        "max_resultant_moment_Nm": 645.2558968253976,
+        "max_abs_component": {
+          "Fx_N": 2314.193319349175,
+          "Fy_N": 12883.431088393658,
+          "Fz_N": 5522.043872713008,
+          "Mx_Nm": 629.7442768805599,
+          "My_Nm": 226.95503365308295,
+          "Mz_Nm": 93.47412596549425
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_60x60x4",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_80x80x5",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": 120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_60x60x4",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          1525.2455511330577,
+          -12787.583111751777,
+          5104.237652461663,
+          1.1641532182693482e-13,
+          0.0,
+          1.4551915228366852e-14
+        ],
+        "critical_moment_vector_global": [
+          -639.3324141864318,
+          18.80941163919306,
+          5459.646449788529,
+          -622.9046205850117,
+          -147.8519349075866,
+          -80.52832660544729
+        ]
+      },
+      "rear_left": {
+        "max_resultant_force_N": 13852.866051616178,
+        "max_resultant_moment_Nm": 645.2558968254001,
+        "max_abs_component": {
+          "Fx_N": 2314.1933193491523,
+          "Fy_N": 12883.431088393778,
+          "Fz_N": 5522.043872713007,
+          "Mx_Nm": 629.7442768805604,
+          "My_Nm": 226.95503365308562,
+          "Mz_Nm": 93.47412596549452
+        },
+        "critical_force_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_60x60x4",
+          "base": "SHS_50x50x4",
+          "base_condition": "pinned",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_moment_case": {
+          "crosshead": "RHS_80x60x4",
+          "column": "SHS_80x80x5",
+          "base": "SHS_80x80x5",
+          "base_condition": "fixed",
+          "eccentricity_x_mm": -120.0,
+          "eccentricity_y_sensitivity_mm": 50.0,
+          "load_multiplier": 2.0
+        },
+        "critical_component_case": {
+          "Fx_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_60x60x4",
+            "base": "SHS_80x80x5",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fy_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_50x50x4",
+            "base_condition": "pinned",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": -50.0,
+            "load_multiplier": 2.0
+          },
+          "Fz_N": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Mx_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": -120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "My_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_80x80x5",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 120.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          },
+          "Mz_Nm": {
+            "crosshead": "RHS_80x60x4",
+            "column": "SHS_100x100x6",
+            "base": "SHS_80x80x5",
+            "base_condition": "fixed",
+            "eccentricity_x_mm": 0.0,
+            "eccentricity_y_sensitivity_mm": 50.0,
+            "load_multiplier": 2.0
+          }
+        },
+        "critical_force_vector_global": [
+          -1525.2455511330427,
+          -12787.583111751852,
+          5104.237652461697,
+          0.0,
+          -7.275957614183426e-15,
+          0.0
+        ],
+        "critical_moment_vector_global": [
+          639.3324141864227,
+          18.809411639258315,
+          5459.646449788534,
+          -622.9046205850138,
+          147.8519349075891,
+          80.5283266054461
+        ]
+      }
+    },
+    "detail_csv": "simulation/results/tr24x5_bench_joint_interfaces_v2/joint_demand_envelope_v2.csv"
+  },
+  "geometry_gap_csv": "simulation/results/tr24x5_bench_joint_interfaces_v2/cad_fem_interface_gap_audit_v2.csv",
+  "geometry_gap_count": 5
+}
