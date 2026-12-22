@@ -80,7 +80,13 @@ Pour chaque ligne de devis, demander : désignation exacte, fabricant, norme et 
 
 Ne pas accepter un simple libellé « tube carré acier », « acier doux » ou « qualité construction » comme preuve de S355J2H ou d'une conformité EN 10219. Ne pas transférer le grade S235JR d'une fiche de tôle vers des tubes sans certificat produit distinct.
 
-## 7. Résultat de l'audit automatisé
+## 7. Dossier de consultation fournisseurs préparé
+
+Le dossier prêt à transmettre se trouve dans `docs/mechanical/tr24x5-supplier-rfq-pack-v1.md`. Il contient le message commun de demande de prix, quatre messages personnalisés pour SIAB, JLO, KODAMA et Découpe Laser, les références nettes du modèle et les exigences de réponse.
+
+Le registre de suivi correspondant est généré dans `simulation/results/tr24x5_supplier_rfq_pack_v1/tr24x5_supplier_rfq_tracking_v1.csv` avec 28 lignes (4 fournisseurs × 7 sections). Son statut initial reste `NOT_SENT` : aucun fournisseur n'a été contacté et aucun prix, stock, certificat ou délai n'est enregistré. Le générateur est `simulation/experiments/mechanical-design/build_tr24x5_supplier_rfq_pack_v1.py`.
+
+## 8. Résultat de l'audit automatisé
 
 Le script simulation/experiments/mechanical-design/audit_tr24x5_profile_supplier_register_v1.py valide le contenu du registre et produit simulation/results/tr24x5_profile_supplier_register_v1/tr24x5_profile_supplier_register_v1.json.
 
