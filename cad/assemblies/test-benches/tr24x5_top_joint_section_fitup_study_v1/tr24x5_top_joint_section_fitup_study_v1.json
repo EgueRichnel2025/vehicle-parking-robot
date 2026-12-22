@@ -1,0 +1,1176 @@
+{
+  "case": "tr24x5_top_joint_section_fitup_study_v1",
+  "status": "UNTRIMMED_SECTION_FITUP_STUDY_NO_CONNECTOR_DESIGN",
+  "date": "2026-12-22",
+  "units": "mm",
+  "source_model": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+  "reference_convention": {
+    "FEM_top_joint_node_local_xyz_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "column_top_physical_end_local_xyz_mm": [
+      0.0,
+      0.0,
+      40.0
+    ],
+    "crosshead_physical_end_local_xyz_mm": [
+      -30.0,
+      0.0,
+      0.0
+    ],
+    "crosshead_axis": "GLOBAL_X",
+    "column_axis": "GLOBAL_Z"
+  },
+  "candidate_catalogues": {
+    "crosshead": [
+      {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      }
+    ],
+    "column": [
+      {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0
+      }
+    ]
+  },
+  "crosshead_orientation_variants": [
+    {
+      "name": "RHS_80x60x4",
+      "breadth_mm": 80.0,
+      "depth_mm": 60.0,
+      "wall_mm": 4.0,
+      "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+      "global_y_width_mm": 80.0,
+      "global_z_depth_mm": 60.0
+    },
+    {
+      "name": "RHS_80x60x4",
+      "breadth_mm": 80.0,
+      "depth_mm": 60.0,
+      "wall_mm": 4.0,
+      "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+      "global_y_width_mm": 60.0,
+      "global_z_depth_mm": 80.0
+    },
+    {
+      "name": "RHS_80x80x4",
+      "breadth_mm": 80.0,
+      "depth_mm": 80.0,
+      "wall_mm": 4.0,
+      "orientation_code": "SQUARE_NO_ROTATION_DIFFERENCE",
+      "global_y_width_mm": 80.0,
+      "global_z_depth_mm": 80.0
+    },
+    {
+      "name": "RHS_100x80x5",
+      "breadth_mm": 100.0,
+      "depth_mm": 80.0,
+      "wall_mm": 5.0,
+      "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+      "global_y_width_mm": 100.0,
+      "global_z_depth_mm": 80.0
+    },
+    {
+      "name": "RHS_100x80x5",
+      "breadth_mm": 100.0,
+      "depth_mm": 80.0,
+      "wall_mm": 5.0,
+      "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+      "global_y_width_mm": 80.0,
+      "global_z_depth_mm": 100.0
+    }
+  ],
+  "configuration_count": 15,
+  "configurations": [
+    {
+      "configuration_id": "TOP-01",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          60.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "external_global_XY_mm": [
+          60.0,
+          60.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 216000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": 0.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 0.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 10.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-02",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          60.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "external_global_XY_mm": [
+          60.0,
+          60.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 288000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": 0.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 0.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-03",
+      "crosshead": {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0,
+        "orientation_code": "SQUARE_NO_ROTATION_DIFFERENCE",
+        "external_global_YZ_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "external_global_XY_mm": [
+          60.0,
+          60.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 288000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": 0.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 0.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-04",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          100.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "external_global_XY_mm": [
+          60.0,
+          60.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 288000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": 0.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 0.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-05",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          100.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "external_global_XY_mm": [
+          60.0,
+          60.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          60.0,
+          60.0,
+          90.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 324000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": 0.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 0.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 10.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-06",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          60.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "external_global_XY_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          70.0,
+          80.0,
+          60.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 336000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -10.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 10.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 10.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-07",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          60.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "external_global_XY_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          70.0,
+          60.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 336000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -10.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 10.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-08",
+      "crosshead": {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0,
+        "orientation_code": "SQUARE_NO_ROTATION_DIFFERENCE",
+        "external_global_YZ_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "external_global_XY_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          70.0,
+          80.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 448000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -10.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 10.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-09",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          100.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "external_global_XY_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          70.0,
+          80.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 448000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -10.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 10.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-10",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          100.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "external_global_XY_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          70.0,
+          80.0,
+          90.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 504000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -10.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 10.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 10.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-11",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          60.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0,
+        "external_global_XY_mm": [
+          100.0,
+          100.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          80.0,
+          80.0,
+          60.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 384000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -20.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 20.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 10.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-12",
+      "crosshead": {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          60.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0,
+        "external_global_XY_mm": [
+          100.0,
+          100.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          80.0,
+          60.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 384000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -20.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 20.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-13",
+      "crosshead": {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0,
+        "orientation_code": "SQUARE_NO_ROTATION_DIFFERENCE",
+        "external_global_YZ_mm": [
+          80.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0,
+        "external_global_XY_mm": [
+          100.0,
+          100.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          80.0,
+          80.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 512000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -20.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 20.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-14",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "BREADTH_ALONG_GLOBAL_Y_DEPTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          100.0,
+          80.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0,
+        "external_global_XY_mm": [
+          100.0,
+          100.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          80.0,
+          100.0,
+          80.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 640000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -20.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 20.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 0.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    },
+    {
+      "configuration_id": "TOP-15",
+      "crosshead": {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "orientation_code": "ROTATED_90_DEG_BREADTH_ALONG_GLOBAL_Z",
+        "external_global_YZ_mm": [
+          80.0,
+          100.0
+        ],
+        "physical_end_local_X_mm": -30.0,
+        "centreline_axis": "GLOBAL_X"
+      },
+      "column": {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0,
+        "external_global_XY_mm": [
+          100.0,
+          100.0
+        ],
+        "physical_top_end_local_Z_mm": 40.0,
+        "centreline_axis": "GLOBAL_Z"
+      },
+      "reference_geometry": {
+        "FEM_node_local_xyz_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "crosshead_physical_end_offset_xyz_mm": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "column_physical_top_end_offset_xyz_mm": [
+          0.0,
+          0.0,
+          40.0
+        ],
+        "crosshead_display_span_local_X_mm": [
+          -30.0,
+          330.0
+        ],
+        "column_display_span_local_Z_mm": [
+          -280.0,
+          40.0
+        ]
+      },
+      "fitup_screen": {
+        "gross_envelope_overlap_box_global_XYZ_mm": [
+          80.0,
+          80.0,
+          90.0
+        ],
+        "gross_envelope_overlap_volume_mm3": 576000.0,
+        "crosshead_end_plane_vs_column_outboard_face_signed_gap_mm": -20.0,
+        "crosshead_end_intrusion_inside_column_outer_X_envelope_mm": 20.0,
+        "outboard_gap_to_column_outer_X_face_mm": 0.0,
+        "column_end_protrusion_above_crosshead_top_face_mm": 0.0,
+        "column_end_recess_below_crosshead_top_face_mm": 10.0,
+        "interpretation": "GROSS_ALIGNED_ENVELOPE_INTERSECTION_ONLY_TRIM_AND_CONNECTION_UNRESOLVED"
+      },
+      "selection_status": "UNSELECTED_CANDIDATE",
+      "connection_parts_included": false
+    }
+  ],
+  "screening_method": "Aligned axis-aligned outer-envelope intersection only. Sharp corners, no radii, no Boolean trimming, no contact, no local wall deformation, no loads, no material strength and no connection capacity.",
+  "not_included": [
+    "selected section or section orientation",
+    "cutting, cope, notch, cope radius or fish-mouth fit-up",
+    "connection plates, caps, diaphragms or gussets",
+    "welds, weld sizes, bolts, holes or fastener patterns",
+    "material grade, manufacturing tolerances or corrosion allowance",
+    "shell/solid FEA, contact or local stress analysis"
+  ],
+  "required_next_inputs": [
+    "actual supplier section data including corner radii and tolerances",
+    "selected crosshead and column sections/orientation",
+    "physical assembly and cut/fit-up preference",
+    "joining process and shop accessibility/capability",
+    "approved load combinations and material grades"
+  ],
+  "decision": "DO_NOT_FABRICATE_OR_LOAD_FROM_THIS_FITUP_STUDY",
+  "exports": {
+    "blend": "cad/assemblies/test-benches/tr24x5_top_joint_section_fitup_study_v1/tr24x5_top_joint_section_fitup_study_v1.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_top_joint_section_fitup_study_v1/tr24x5_top_joint_section_fitup_study_v1.glb",
+    "overview_png": "cad/assemblies/test-benches/tr24x5_top_joint_section_fitup_study_v1/renders/tr24x5_top_joint_section_fitup_study_v1_overview.png",
+    "manifest": "cad/assemblies/test-benches/tr24x5_top_joint_section_fitup_study_v1/tr24x5_top_joint_section_fitup_study_v1.json"
+  }
+}
