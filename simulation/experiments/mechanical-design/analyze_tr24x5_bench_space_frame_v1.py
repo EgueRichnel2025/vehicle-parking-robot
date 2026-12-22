@@ -321,12 +321,28 @@ def solve_space_frame(
     moment_sum += np.array([-force_n * eccentricity_y_mm / 1000.0, 0.0, 0.0])
     force_sum += load_force
 
+    # Preserve each element-end action in global axes for downstream
+    # connection-demand extraction. Forces are N; moments are converted N.mm -> N.m.
+    element_end_actions = []
     # Aggregate member actions and section stress envelopes by physical role.
     by_role: dict[str, dict] = {}
     for item in element_meta:
         d_global = displacement[item["dofs"]]
         d_local = item["transform"] @ d_global
         q = item["k_local"] @ d_local
+        q_global = item["transform"].T @ q
+        element_end_actions.append({
+            "role": item["role"],
+            "start_node_xyz_mm": [float(v) for v in nodes[item["start"]]],
+            "end_node_xyz_mm": [float(v) for v in nodes[item["end"]]],
+            "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+                float(v) for v in np.concatenate((q_global[:3], q_global[3:6] / 1000.0))
+            ],
+            "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+                float(v) for v in np.concatenate((q_global[6:9], q_global[9:12] / 1000.0))
+            ],
+            "local_end_action_N_Nmm": [float(v) for v in q],
+        })
         n_max = max(abs(float(q[0])), abs(float(q[6])))
         vy_max = max(abs(float(q[1])), abs(float(q[7])))
         vz_max = max(abs(float(q[2])), abs(float(q[8])))
@@ -396,6 +412,7 @@ def solve_space_frame(
         "column_candidate": column["name"],
         "base_candidate": base["name"],
         "support_reactions": support_result,
+        "element_end_actions_global": element_end_actions,
         "global_force_residual_N": [float(v) for v in force_sum],
         "global_moment_residual_Nm": [float(v) for v in moment_sum],
         "ram_displacement_xyz_mm": [float(v) for v in load_translation],
