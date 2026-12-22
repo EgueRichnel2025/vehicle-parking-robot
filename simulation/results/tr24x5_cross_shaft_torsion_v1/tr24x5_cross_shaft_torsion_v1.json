@@ -1,0 +1,493 @@
+{
+  "study": "tr24x5_cross_shaft_torsion_v1",
+  "status": "ANALYTICAL_PURE_TORSION_SCREEN_ONLY_NOT_A_SHAFT_OR_GEARBOX_RELEASE",
+  "inputs": {
+    "shear_modulus_GPa_assumed": 79.0,
+    "material_status": "generic isotropic steel modulus assumption; no grade or allowable selected",
+    "cross_shaft_total_span_mm": 496.0,
+    "cross_shaft_branch_length_mm": 220.0,
+    "cross_shaft_torque_path_total_mm": 440.0,
+    "cross_shaft_end_overhang_each_mm": 28.0,
+    "input_shaft_length_mm": 181.38521110463165,
+    "shaft_diameter_assumed_mm": 18.0,
+    "gear_ratio_assumed": 1.0,
+    "screw_lead_mm": 5.0,
+    "screw_mean_thread_diameter_mm_assumed": 21.0,
+    "thread_friction_coefficient_assumed": 0.12,
+    "wedge_friction_coefficient_assumed": 0.12,
+    "actuator_allowance": 1.25,
+    "bearing_allowance": 1.15,
+    "front_axle_design_load_N": 14126.400000000001,
+    "worst_arm_load_fraction": 0.6,
+    "worst_arm_vertical_load_N": 4237.92
+  },
+  "torque_reconciliation": {
+    "old_420kg_mujoco_v3": {
+      "corner_supported_mass_kg": 420.0,
+      "supported_mass_for_static_estimate_kg": 437.1,
+      "mean_thread_friction_corrected_screw_torque_Nm": 0.699,
+      "analytical_static_screw_torque_Nm": 0.639,
+      "scope": "420 kg corner, nominal equal two-wedge sharing, no 0.12 wedge sliding-friction term in the static ramp estimate, no 1.25 actuator or 1.15 bearing allowances"
+    },
+    "same_old_formula_scaled_to_720kg": {
+      "corner_design_mass_kg": 720.0,
+      "supported_mass_for_static_estimate_kg": 737.1,
+      "equal_share_screw_torque_Nm": 1.0775724090597119,
+      "scope": "old static equal-share estimate scaled by its full supported mass (including the same illustrative mechanism masses); not the current worst-case design"
+    },
+    "current_worst_arm_analytical": {
+      "design_corner_wheel_load_N": 7063.200000000001,
+      "worst_arm_load_fraction": 0.6,
+      "worst_arm_vertical_load_N": 4237.92,
+      "wedge_force_N_including_allowance": 1403.865061864931,
+      "screw_torque_Nm_including_thread_and_bearing_allowance": 3.422921808847863,
+      "pair_screw_torque_Nm": 6.845843617695726,
+      "scope": "60 percent of design wheel load on one arm; wedge friction, thread friction, 1.25 actuator allowance and 1.15 bearing allowance included"
+    },
+    "reconciliation_note": "The 0.699 N m mean result and 3.423 N m analytical result are not measurements of the same load case. Their payload, support sharing, wedge-friction treatment and allowances differ. The position controller effort in the newer synchronization CSV is not pure screw load torque and is not substituted here."
+  },
+  "transmission_loads": {
+    "one_screw_branch_design_torque_Nm": 3.422921808847863,
+    "pair_total_at_central_input_design_torque_Nm": 6.845843617695726,
+    "one_screw_branch_1p5x_screen_torque_Nm": 5.134382713271794,
+    "pair_total_at_central_input_1p5x_screen_torque_Nm": 10.268765426543588,
+    "one_side_150N_wedge_resistance_extra_screw_torque_Nm": 0.3180277607525431,
+    "cross_shaft_branch_length_mm": 220.0,
+    "cross_shaft_total_physical_length_mm": 496.0,
+    "cross_shaft_torque_path_total_mm": 440.0,
+    "cross_shaft_end_overhang_each_mm": 28.0,
+    "longitudinal_input_shaft_length_mm": 181.38521110463165,
+    "assumed_ratio_each_bevel_stage": 1.0
+  },
+  "assumed_18mm_shaft_results": {
+    "cross_shaft_one_branch": {
+      "diameter_mm": 18.0,
+      "torque_Nm": 3.422921808847863,
+      "length_mm": 220.0,
+      "polar_second_moment_mm4": 10305.994700101315,
+      "max_nominal_shear_MPa": 2.9891628296032335,
+      "twist_deg": 0.052993827244729376,
+      "twist_rad": 0.0009249167686536024,
+      "linear_screw_phase_mismatch_mm": 0.0007360253783990191
+    },
+    "cross_shaft_one_branch_1p5x": {
+      "diameter_mm": 18.0,
+      "torque_Nm": 5.134382713271794,
+      "length_mm": 220.0,
+      "polar_second_moment_mm4": 10305.994700101315,
+      "max_nominal_shear_MPa": 4.48374424440485,
+      "twist_deg": 0.07949074086709405,
+      "twist_rad": 0.0013873751529804035,
+      "linear_screw_phase_mismatch_mm": 0.0011040380675985287
+    },
+    "cross_shaft_full_one_side_design_imbalance": {
+      "differential_torque_Nm": 3.422921808847863,
+      "screw_wedge_mismatch_mm": 0.0007360253783990191
+    },
+    "cross_shaft_150N_disturbance": {
+      "differential_torque_Nm": 0.3180277607525431,
+      "screw_wedge_mismatch_mm": 6.838499855422409e-05
+    },
+    "longitudinal_input_shaft": {
+      "diameter_mm": 18.0,
+      "torque_Nm": 6.845843617695726,
+      "length_mm": 181.38521110463165,
+      "polar_second_moment_mm4": 10305.994700101315,
+      "max_nominal_shear_MPa": 5.978325659206467,
+      "twist_deg": 0.08738451401843289,
+      "twist_rad": 0.0015251474848767949,
+      "linear_screw_phase_mismatch_mm": 0.001213673805811568
+    },
+    "longitudinal_input_shaft_1p5x": {
+      "diameter_mm": 18.0,
+      "torque_Nm": 10.268765426543588,
+      "length_mm": 181.38521110463165,
+      "polar_second_moment_mm4": 10305.994700101315,
+      "max_nominal_shear_MPa": 8.9674884888097,
+      "twist_deg": 0.1310767710276493,
+      "twist_rad": 0.0022877212273151918,
+      "linear_screw_phase_mismatch_mm": 0.0018205107087173517
+    }
+  },
+  "diameter_sweep": [
+    {
+      "diameter_mm": 12,
+      "cross_branch_nominal": {
+        "diameter_mm": 12.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 2035.752039526186,
+        "max_nominal_shear_MPa": 10.088424549910908,
+        "twist_deg": 0.26828125042644235,
+        "twist_rad": 0.004682391141308861,
+        "linear_screw_phase_mismatch_mm": 0.0037261284781450327
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 12.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 2035.752039526186,
+        "max_nominal_shear_MPa": 15.132636824866363,
+        "twist_deg": 0.40242187563966353,
+        "twist_rad": 0.0070235867119632905,
+        "linear_screw_phase_mismatch_mm": 0.005589192717217549
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 12.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 2035.752039526186,
+        "max_nominal_shear_MPa": 20.176849099821816,
+        "twist_deg": 0.44238410221831637,
+        "twist_rad": 0.007721059142188771,
+        "linear_screw_phase_mismatch_mm": 0.006144223641921061
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 12.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 2035.752039526186,
+        "max_nominal_shear_MPa": 30.265273649732727,
+        "twist_deg": 0.6635761533274744,
+        "twist_rad": 0.011581588713283155,
+        "linear_screw_phase_mismatch_mm": 0.00921633546288159
+      },
+      "full_one_side_load_mismatch_mm": 0.0037261284781450327,
+      "150N_one_side_resistance_mismatch_mm": 0.0003461990551807593
+    },
+    {
+      "diameter_mm": 14,
+      "cross_branch_nominal": {
+        "diameter_mm": 14.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 3771.481980634547,
+        "max_nominal_shear_MPa": 6.353060357961389,
+        "twist_deg": 0.14481153708982478,
+        "twist_rad": 0.0025274381170913296,
+        "linear_screw_phase_mismatch_mm": 0.0020112713484697884
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 14.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 3771.481980634547,
+        "max_nominal_shear_MPa": 9.52959053694208,
+        "twist_deg": 0.21721730563473715,
+        "twist_rad": 0.0037911571756369944,
+        "linear_screw_phase_mismatch_mm": 0.003016907022704683
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 14.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 3771.481980634547,
+        "max_nominal_shear_MPa": 12.706120715922777,
+        "twist_deg": 0.23878792023112785,
+        "twist_rad": 0.00416763542202276,
+        "linear_screw_phase_mismatch_mm": 0.003316498892098998
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 14.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 3771.481980634547,
+        "max_nominal_shear_MPa": 19.05918107388416,
+        "twist_deg": 0.35818188034669174,
+        "twist_rad": 0.006251453133034139,
+        "linear_screw_phase_mismatch_mm": 0.004974748338148496
+      },
+      "full_one_side_load_mismatch_mm": 0.0020112713484697884,
+      "150N_one_side_resistance_mismatch_mm": 0.00018686962745283802
+    },
+    {
+      "diameter_mm": 16,
+      "cross_branch_nominal": {
+        "diameter_mm": 16.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 6433.981754551898,
+        "max_nominal_shear_MPa": 4.256054106993665,
+        "twist_deg": 0.08488586439274153,
+        "twist_rad": 0.0014815378220547565,
+        "linear_screw_phase_mismatch_mm": 0.0011789703387880767
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 16.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 6433.981754551898,
+        "max_nominal_shear_MPa": 6.3840811604904975,
+        "twist_deg": 0.12732879658911225,
+        "twist_rad": 0.0022223067330821343,
+        "linear_screw_phase_mismatch_mm": 0.0017684555081821146
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 16.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 6433.981754551898,
+        "max_nominal_shear_MPa": 8.51210821398733,
+        "twist_deg": 0.13997309484251413,
+        "twist_rad": 0.0024429913692081656,
+        "linear_screw_phase_mismatch_mm": 0.0019440707617015855
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 16.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 6433.981754551898,
+        "max_nominal_shear_MPa": 12.768162320980995,
+        "twist_deg": 0.20995964226377117,
+        "twist_rad": 0.0036644870538122478,
+        "linear_screw_phase_mismatch_mm": 0.002916106142552378
+      },
+      "full_one_side_load_mismatch_mm": 0.0011789703387880767,
+      "150N_one_side_resistance_mismatch_mm": 0.00010953954480328714
+    },
+    {
+      "diameter_mm": 18,
+      "cross_branch_nominal": {
+        "diameter_mm": 18.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 10305.994700101315,
+        "max_nominal_shear_MPa": 2.9891628296032335,
+        "twist_deg": 0.052993827244729376,
+        "twist_rad": 0.0009249167686536024,
+        "linear_screw_phase_mismatch_mm": 0.0007360253783990191
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 18.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 10305.994700101315,
+        "max_nominal_shear_MPa": 4.48374424440485,
+        "twist_deg": 0.07949074086709405,
+        "twist_rad": 0.0013873751529804035,
+        "linear_screw_phase_mismatch_mm": 0.0011040380675985287
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 18.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 10305.994700101315,
+        "max_nominal_shear_MPa": 5.978325659206467,
+        "twist_deg": 0.08738451401843289,
+        "twist_rad": 0.0015251474848767949,
+        "linear_screw_phase_mismatch_mm": 0.001213673805811568
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 18.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 10305.994700101315,
+        "max_nominal_shear_MPa": 8.9674884888097,
+        "twist_deg": 0.1310767710276493,
+        "twist_rad": 0.0022877212273151918,
+        "linear_screw_phase_mismatch_mm": 0.0018205107087173517
+      },
+      "full_one_side_load_mismatch_mm": 0.0007360253783990191,
+      "150N_one_side_resistance_mismatch_mm": 6.838499855422409e-05
+    },
+    {
+      "diameter_mm": 20,
+      "cross_branch_nominal": {
+        "diameter_mm": 20.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 15707.963267948966,
+        "max_nominal_shear_MPa": 2.179099702780756,
+        "twist_deg": 0.03476925005526693,
+        "twist_rad": 0.0006068378919136284,
+        "linear_screw_phase_mismatch_mm": 0.00048290625076759626
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 20.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 15707.963267948966,
+        "max_nominal_shear_MPa": 3.268649554171134,
+        "twist_deg": 0.0521538750829004,
+        "twist_rad": 0.0009102568378704425,
+        "linear_screw_phase_mismatch_mm": 0.0007243593761513944
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 20.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 15707.963267948966,
+        "max_nominal_shear_MPa": 4.358199405561512,
+        "twist_deg": 0.057332979647493815,
+        "twist_rad": 0.001000649264827665,
+        "linear_screw_phase_mismatch_mm": 0.0007962913839929697
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 20.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 15707.963267948966,
+        "max_nominal_shear_MPa": 6.537299108342268,
+        "twist_deg": 0.0859994694712407,
+        "twist_rad": 0.001500973897241497,
+        "linear_screw_phase_mismatch_mm": 0.0011944370759894541
+      },
+      "full_one_side_load_mismatch_mm": 0.00048290625076759626,
+      "150N_one_side_resistance_mismatch_mm": 4.4867397551426406e-05
+    },
+    {
+      "diameter_mm": 22,
+      "cross_branch_nominal": {
+        "diameter_mm": 22.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 22998.029020604074,
+        "max_nominal_shear_MPa": 1.6371898593394116,
+        "twist_deg": 0.02374786562070005,
+        "twist_rad": 0.0004144784454023827,
+        "linear_screw_phase_mismatch_mm": 0.0003298314669541674
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 22.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 22998.029020604074,
+        "max_nominal_shear_MPa": 2.455784789009117,
+        "twist_deg": 0.035621798431050074,
+        "twist_rad": 0.000621717668103574,
+        "linear_screw_phase_mismatch_mm": 0.000494747200431251
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 22.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 22998.029020604074,
+        "max_nominal_shear_MPa": 3.2743797186788233,
+        "twist_deg": 0.03915919653541003,
+        "twist_rad": 0.0006834569119784612,
+        "linear_screw_phase_mismatch_mm": 0.0005438777296584727
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 22.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 22998.029020604074,
+        "max_nominal_shear_MPa": 4.911569578018234,
+        "twist_deg": 0.05873879480311504,
+        "twist_rad": 0.0010251853679676918,
+        "linear_screw_phase_mismatch_mm": 0.0008158165944877089
+      },
+      "full_one_side_load_mismatch_mm": 0.0003298314669541674,
+      "150N_one_side_resistance_mismatch_mm": 3.0645036234838076e-05
+    },
+    {
+      "diameter_mm": 25,
+      "cross_branch_nominal": {
+        "diameter_mm": 25.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 38349.51969714103,
+        "max_nominal_shear_MPa": 1.1156990478237472,
+        "twist_deg": 0.014241484822637334,
+        "twist_rad": 0.00024856080052782214,
+        "linear_screw_phase_mismatch_mm": 0.00019779840031440744
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 25.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 38349.51969714103,
+        "max_nominal_shear_MPa": 1.6735485717356204,
+        "twist_deg": 0.021362227233955998,
+        "twist_rad": 0.0003728412007917332,
+        "linear_screw_phase_mismatch_mm": 0.0002966976004716111
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 25.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 38349.51969714103,
+        "max_nominal_shear_MPa": 2.2313980956474944,
+        "twist_deg": 0.02348358846361346,
+        "twist_rad": 0.00040986593887341145,
+        "linear_screw_phase_mismatch_mm": 0.0003261609508835203
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 25.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 38349.51969714103,
+        "max_nominal_shear_MPa": 3.347097143471241,
+        "twist_deg": 0.035225382695420186,
+        "twist_rad": 0.0006147989083101171,
+        "linear_screw_phase_mismatch_mm": 0.0004892414263252804
+      },
+      "full_one_side_load_mismatch_mm": 0.00019779840031440744,
+      "150N_one_side_resistance_mismatch_mm": 1.8377686037064255e-05
+    },
+    {
+      "diameter_mm": 30,
+      "cross_branch_nominal": {
+        "diameter_mm": 30.0,
+        "torque_Nm": 3.422921808847863,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 79521.56404399163,
+        "max_nominal_shear_MPa": 0.6456591711942983,
+        "twist_deg": 0.006868000010916925,
+        "twist_rad": 0.00011986921321750684,
+        "linear_screw_phase_mismatch_mm": 9.538888904051285e-05
+      },
+      "cross_branch_1p5x_screen": {
+        "diameter_mm": 30.0,
+        "torque_Nm": 5.134382713271794,
+        "length_mm": 220.0,
+        "polar_second_moment_mm4": 79521.56404399163,
+        "max_nominal_shear_MPa": 0.9684887567914474,
+        "twist_deg": 0.010302000016375388,
+        "twist_rad": 0.00017980381982626026,
+        "linear_screw_phase_mismatch_mm": 0.0001430833335607693
+      },
+      "longitudinal_input_nominal": {
+        "diameter_mm": 30.0,
+        "torque_Nm": 6.845843617695726,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 79521.56404399163,
+        "max_nominal_shear_MPa": 1.2913183423885966,
+        "twist_deg": 0.011325033016788902,
+        "twist_rad": 0.00019765911404003258,
+        "linear_screw_phase_mismatch_mm": 0.00015729212523317917
+      },
+      "longitudinal_input_1p5x_screen": {
+        "diameter_mm": 30.0,
+        "torque_Nm": 10.268765426543588,
+        "length_mm": 181.38521110463165,
+        "polar_second_moment_mm4": 79521.56404399163,
+        "max_nominal_shear_MPa": 1.9369775135828948,
+        "twist_deg": 0.01698754952518335,
+        "twist_rad": 0.0002964886710600488,
+        "linear_screw_phase_mismatch_mm": 0.00023593818784976872
+      },
+      "full_one_side_load_mismatch_mm": 9.538888904051285e-05,
+      "150N_one_side_resistance_mismatch_mm": 8.862695812627442e-06
+    }
+  ],
+  "interpretation": [
+    "The 18 mm diameter remains an illustrative CAD assumption; the calculation does not select or qualify it.",
+    "The physical cross-shaft span is read as 496 mm from the latest geometry audit; torque is carried over two 220 mm branches between the central and output bevel mesh stations, leaving 28 mm of physical shaft overhang beyond each output mesh station.",
+    "The longitudinal input segment carries the sum of both screw branch torques in this ideal 1:1 architecture.",
+    "Equal branch torques create common elastic twist but no first-order differential screw phase error in the symmetric model.",
+    "The differential mismatch is calculated from the difference between branch torques, not from their sum.",
+    "A 1.5 multiplier is an exploration scenario only, not a code-derived safety factor."
+  ],
+  "limitations": [
+    "Pure Saint-Venant torsion of a solid, uniform, circular shaft only.",
+    "No bending, combined stress, keyway/spline stress concentration, shoulders, press fits, welds or local contact.",
+    "No fatigue, buckling, critical speed, vibration, resonance, thermal effects, corrosion or manufacturing tolerance.",
+    "No real bevel gear tooth geometry, ratio selection, efficiency, backlash, contact stress, lubrication or bearing life.",
+    "No flexible shaft simulation or test; no validation of dynamic phase lag under impacts or seizure.",
+    "The input torque calculation assumes an ideal 1:1 gear ratio and equal torque split.",
+    "The generic shear modulus is not a material or allowable-stress selection.",
+    "The 3.423 N m per-screw load is an unverified analytical sizing scenario, not a measured value.",
+    "No motor or gearbox has been selected by this screen."
+  ]
+}

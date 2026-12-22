@@ -1,0 +1,67 @@
+{
+  "engine": "MuJoCo 4.1.0",
+  "model": "simulation/models/tr24x5_wedge_lift_mujoco_v3.xml",
+  "sweep": {
+    "lift_min_mm": 0,
+    "lift_max_mm": 40,
+    "step_mm": 1,
+    "samples": 41,
+    "wedge_angle_deg": 8.0,
+    "full_wedge_travel_mm": 284.61478889536835,
+    "screw_lead_mm_per_rev": 5.0,
+    "pin_retracted": true
+  },
+  "functional_interface_tolerance_mm": 0.1,
+  "unexpected_penetration_threshold_mm": 0.01,
+  "results": {
+    "worst_tyre_roller_abs_distance_mm": 0.048076215980395146,
+    "worst_follower_wedge_abs_distance_mm": 2.7476698621271457e-06,
+    "worst_adjacent_roller_abs_distance_mm": 1.3877787807814457e-14,
+    "unexpected_geometry_pairs_and_min_distance_mm": {},
+    "max_unexpected_geometry_penetrations_per_sample": 0,
+    "max_unexpected_contact_manifolds_per_sample": 0,
+    "observed_contact_pairs": [
+      "follower_geom_left <-> wedge_left_geom",
+      "follower_geom_right <-> wedge_right_geom",
+      "ground <-> tire_geom"
+    ],
+    "tyre_ground_clearance_at_40mm_lift": 39.99999999999998
+  },
+  "checks": {
+    "all_41_lift_positions_sampled": true,
+    "carriage_and_rigid_tyre_follow_same_lift": true,
+    "all_six_tyre_rollers_remain_at_designated_contact_band": true,
+    "both_wedge_followers_remain_at_designated_contact_band": true,
+    "adjacent_roller_sections_remain_end_to_end": true,
+    "tyre_ground_clearance_increases_with_lift": true,
+    "no_unexpected_geometry_penetration_over_0_01mm": true,
+    "no_unexpected_mujoco_contact_manifolds": true
+  },
+  "all_checks_passed": true,
+  "scope_and_limitations": [
+    "Static geometry-distance sweep with mj_geomDistance at 41 prescribed configurations; no dynamic time integration, motor transient, vibration, flexibility or stress.",
+    "The MuJoCo XML tests the rigid tyre, six tread rollers, two wedge slabs, two wedge followers, floor and simplified screw/carriage bodies. CAD telescopic arms, clevises, linear guide rods/bushings, bearings, gearbox housings, synchronizing shafts, motor, full chassis envelope and physical lock pin-hole are not collision-meshed in this model.",
+    "Designed interfaces are measured as distances: tyre-to-six-rollers, wedge-to-matching-follower, adjacent roller end faces and tyre-to-floor. Exact/near tangencies may not produce MuJoCo contact manifolds for cylinder-cylinder pairs; distance is the primary interface test.",
+    "No unexpected collision means no collision-enabled geom pair outside the whitelist penetrated more than 0.01 mm at sampled positions. Features narrower than the 1 mm sampling interval could be missed.",
+    "The two wedge positions are imposed from a common prescribed trajectory; the actual CAO bevel gears, common shaft and drive compliance are not simulated. Tyre is rigid and follows carriage position by prescription."
+  ],
+  "outputs": {
+    "csv": "simulation/results/tr24x5_clearance_sweep_v2.csv",
+    "summary": "simulation/results/tr24x5_clearance_sweep_summary_v2.json",
+    "clearance_plot": "assets/renders/tr24x5_clearance_sweep_interfaces_v2.png",
+    "kinematics_plot": "assets/renders/tr24x5_clearance_sweep_kinematics_v2.png",
+    "animation": "assets/animations/tr24x5_clearance_sweep_v2.gif",
+    "animation_frames": [
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_00_00mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_01_05mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_02_10mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_03_15mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_04_20mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_05_25mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_06_30mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_07_35mm.png",
+      "simulation/results/tr24x5_clearance_sweep_v2_frames/clearance_sweep_08_40mm.png"
+    ],
+    "summary_board": "assets/renders/tr24x5_clearance_sweep_board_v2.png"
+  }
+}

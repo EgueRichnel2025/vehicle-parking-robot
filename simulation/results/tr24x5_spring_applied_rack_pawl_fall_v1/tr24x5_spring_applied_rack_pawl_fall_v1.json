@@ -1,0 +1,284 @@
+{
+  "study": "tr24x5_spring_applied_rack_pawl_fall_v1",
+  "status": "DYNAMIC_CONTACT_PROTOTYPE_NOT_HARDWARE_QUALIFICATION",
+  "load_assumption": {
+    "moving_mass_kg": 720.0,
+    "gravity_m_s2": 9.81,
+    "weight_N": 7063.2,
+    "basis": "unverified 1600 kg vehicle, 60% front axle, 1.5 dynamic factor",
+    "verified": false
+  },
+  "model_parameters": {
+    "stroke_mm": 40.0,
+    "rack_pitch_mm": 3.0,
+    "shelf_thickness_mm": 1.0,
+    "pawl_pad_thickness_mm": 1.0,
+    "pawl_retraction_mm": 12.0,
+    "pawl_linear_spring_stiffness_N_m": 8000.0,
+    "integration_timestep_s": 2.5e-05,
+    "contact_is_explicit": true,
+    "ideal_lock_equalities": 0,
+    "power_loss": "lift servo and both pawl retract servos disabled; linear springs remain active",
+    "single_failure": "one pawl pad collision disabled; opposite pawl remains active"
+  },
+  "cases": [
+    {
+      "scenario": "two_catches_available",
+      "failed_side": "none",
+      "initial_height_mm": 21.75,
+      "height_at_power_cut_mm": 21.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 6.875,
+        "right": 6.875
+      },
+      "peak_contact_force_N": {
+        "left": 72341.19,
+        "right": 72341.19
+      },
+      "contact_impulse_Ns": {
+        "left": 565.25406,
+        "right": 565.25406
+      },
+      "downward_travel_before_minimum_mm": 0.31237,
+      "minimum_height_mm": 21.437481,
+      "final_height_mm": 21.468418,
+      "final_vertical_speed_mm_s": -0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 72341.19,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "left",
+      "initial_height_mm": 21.75,
+      "height_at_power_cut_mm": 21.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": null,
+        "right": 6.875
+      },
+      "peak_contact_force_N": {
+        "left": 0.0,
+        "right": 81300.712
+      },
+      "contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1130.50812
+      },
+      "downward_travel_before_minimum_mm": 0.31358,
+      "minimum_height_mm": 21.436276,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 81300.712,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "right",
+      "initial_height_mm": 21.75,
+      "height_at_power_cut_mm": 21.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 6.875,
+        "right": null
+      },
+      "peak_contact_force_N": {
+        "left": 81300.712,
+        "right": 0.0
+      },
+      "contact_impulse_Ns": {
+        "left": 1130.50812,
+        "right": 0.0
+      },
+      "downward_travel_before_minimum_mm": 0.31358,
+      "minimum_height_mm": 21.436276,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 81300.712,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "two_catches_available",
+      "failed_side": "none",
+      "initial_height_mm": 22.75,
+      "height_at_power_cut_mm": 22.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 3.975,
+        "right": 3.975
+      },
+      "peak_contact_force_N": {
+        "left": 41477.466,
+        "right": 41477.466
+      },
+      "contact_impulse_Ns": {
+        "left": 566.45805,
+        "right": 566.45805
+      },
+      "downward_travel_before_minimum_mm": 1.40143,
+      "minimum_height_mm": 21.348425,
+      "final_height_mm": 21.468418,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 41477.466,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "left",
+      "initial_height_mm": 22.75,
+      "height_at_power_cut_mm": 22.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": null,
+        "right": 3.975
+      },
+      "peak_contact_force_N": {
+        "left": 0.0,
+        "right": 76262.389
+      },
+      "contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1131.71563
+      },
+      "downward_travel_before_minimum_mm": 1.43271,
+      "minimum_height_mm": 21.317142,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 76262.389,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "right",
+      "initial_height_mm": 22.75,
+      "height_at_power_cut_mm": 22.749855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 3.975,
+        "right": null
+      },
+      "peak_contact_force_N": {
+        "left": 76262.389,
+        "right": 0.0
+      },
+      "contact_impulse_Ns": {
+        "left": 1131.71563,
+        "right": 0.0
+      },
+      "downward_travel_before_minimum_mm": 1.43271,
+      "minimum_height_mm": 21.317142,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 76262.389,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "two_catches_available",
+      "failed_side": "none",
+      "initial_height_mm": 23.4,
+      "height_at_power_cut_mm": 23.399855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 3.975,
+        "right": 3.975
+      },
+      "peak_contact_force_N": {
+        "left": 88258.876,
+        "right": 88244.749
+      },
+      "contact_impulse_Ns": {
+        "left": 629.47211,
+        "right": 629.46665
+      },
+      "downward_travel_before_minimum_mm": 2.07211,
+      "minimum_height_mm": 21.327741,
+      "final_height_mm": 21.468418,
+      "final_vertical_speed_mm_s": -0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 88258.876,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "left",
+      "initial_height_mm": 23.4,
+      "height_at_power_cut_mm": 23.399855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": null,
+        "right": 3.975
+      },
+      "peak_contact_force_N": {
+        "left": 0.0,
+        "right": 163091.099
+      },
+      "contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1250.8366
+      },
+      "downward_travel_before_minimum_mm": 2.09819,
+      "minimum_height_mm": 21.301661,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 163091.099,
+      "remained_inside_carriage_stroke": true
+    },
+    {
+      "scenario": "one_catch_disabled",
+      "failed_side": "right",
+      "initial_height_mm": 23.4,
+      "height_at_power_cut_mm": 23.399855,
+      "speed_at_power_cut_mm_s": -0.026976,
+      "first_contact_ms": {
+        "left": 3.975,
+        "right": null
+      },
+      "peak_contact_force_N": {
+        "left": 163091.099,
+        "right": 0.0
+      },
+      "contact_impulse_Ns": {
+        "left": 1250.8366,
+        "right": 0.0
+      },
+      "downward_travel_before_minimum_mm": 2.09819,
+      "minimum_height_mm": 21.301661,
+      "final_height_mm": 21.455544,
+      "final_vertical_speed_mm_s": 0.0,
+      "active_catch_contact_detected": true,
+      "peak_force_on_active_catch_N": 163091.099,
+      "remained_inside_carriage_stroke": true
+    }
+  ],
+  "time_step_sensitivity": {
+    "coarse_time_step_s": 2.5e-05,
+    "fine_time_step_s": 1.25e-05,
+    "coarse_peak_contact_force_N": 163091.099,
+    "fine_peak_contact_force_N": 165857.722,
+    "relative_peak_difference": 0.016680700582635648
+  },
+  "limitations": [
+    "The 720 kg mass is an unverified assumption, not a measured wheel load.",
+    "Rack shelves and pawl pads are simplified rectangular rigid bodies; no inclined ratchet face or manufactured tooth profile is represented.",
+    "Pawl springs are linearized joint springs; preload, fatigue, guides, pawl pivot and positive keeper are not designed.",
+    "Carriage is constrained to vertical translation; roll, yaw, rack misalignment and unequal frame flexibility are excluded.",
+    "Rack anchors are fixed to world; rail bending, fasteners, welds, frame failure and independent load-path strength are not assessed.",
+    "Contact peak force is sensitive to solver, timestep, contact softness and simplified geometry; it is not an allowable or rated load.",
+    "This run starts from a held intermediate height; complete powered lifting, upward ratcheting and controlled release are not validated.",
+    "No FEA, tolerance, fatigue, wear, physical impact test or component selection has been performed.",
+    "No vehicle lifting, fabrication or service authorization is granted."
+  ],
+  "outputs": {
+    "model": "simulation/models/sensitivity/tr24x5_spring_applied_rack_pawl_fall_v1/tr24x5_spring_applied_rack_pawl_fall_v1.xml",
+    "csv": "simulation/results/tr24x5_spring_applied_rack_pawl_fall_v1/tr24x5_spring_applied_rack_pawl_fall_v1.csv",
+    "json": "simulation/results/tr24x5_spring_applied_rack_pawl_fall_v1/tr24x5_spring_applied_rack_pawl_fall_v1.json",
+    "documentation": "docs/mechanical/tr24x5-spring-applied-rack-pawl-fall-v1.md"
+  }
+}

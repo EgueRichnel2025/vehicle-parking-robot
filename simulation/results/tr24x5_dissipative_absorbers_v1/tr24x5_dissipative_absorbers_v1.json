@@ -1,0 +1,157 @@
+{
+  "case_count": 160,
+  "load_N": 7063.2,
+  "load_verified": false,
+  "drop_mm": [
+    6.25,
+    8.25,
+    12.25,
+    20.5
+  ],
+  "stroke_mm": [
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "hydraulic_force_factors": [
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "crush_plateau_factors": [
+    0.7,
+    0.9,
+    1.0,
+    1.1
+  ],
+  "example_8_25mm_drop_20mm_stroke": [
+    {
+      "concept": "hydraulic_damper_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 1.0,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 9976.77,
+      "absorbed_energy_J": 199.5354,
+      "energy_margin_J": 0.0,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "hydraulic_damper_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 1.25,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 11085.3,
+      "absorbed_energy_J": 199.5354,
+      "energy_margin_J": 0.0,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "hydraulic_damper_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 1.5,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 11972.124,
+      "absorbed_energy_J": 199.5354,
+      "energy_margin_J": 0.0,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "hydraulic_damper_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 2.0,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 13302.36,
+      "absorbed_energy_J": 199.5354,
+      "energy_margin_J": 0.0,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "controlled_crush_element_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 0.7,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 8729.67375,
+      "absorbed_energy_J": 139.67478,
+      "energy_margin_J": -59.86062000000001,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "controlled_crush_element_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 0.9,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 11223.866250000001,
+      "absorbed_energy_J": 179.58186,
+      "energy_margin_J": -19.953540000000004,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "controlled_crush_element_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 1.0,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 12470.962500000001,
+      "absorbed_energy_J": 199.5354,
+      "energy_margin_J": 0.0,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    },
+    {
+      "concept": "controlled_crush_element_idealized",
+      "drop_mm": 8.25,
+      "stroke_mm": 20,
+      "force_curve_parameter": 1.1,
+      "energy_required_J": 199.5354,
+      "ideal_force_average_N": 9976.77,
+      "peak_force_N": 13718.058750000002,
+      "absorbed_energy_J": 219.48894000000004,
+      "energy_margin_J": 19.953540000000032,
+      "one_catch_load_N": 7063.2,
+      "verified_load": false,
+      "curve_is_real_component": false
+    }
+  ],
+  "method": [
+    "Required energy = load \u00d7 (initial drop + absorber stroke).",
+    "Hydraulic concept uses an ideal linear force ramp from peak to plateau; peak/plateau ratio is swept and the trapezoidal force-stroke area matches required energy. No pressure-flow dynamics.",
+    "Crush concept uses ideal plateau force; illustrative initiation peak = 1.25\u00d7 plateau, no buckling or progressive crush mechanics."
+  ],
+  "limitations": [
+    "All force curves are abstract idealizations, not selected or measured products.",
+    "No time-domain impact, fluid compressibility, valve response, temperature or velocity sensitivity.",
+    "Crush element has no geometry, material, fold sequence, instability or fragment analysis.",
+    "Load is hypothetical and not verified; one-catch path assumes entire load carried by that catch.",
+    "No structural design, FEA, fatigue, physical test, independent review or safety qualification.",
+    "No design is selected or authorized for vehicle lifting."
+  ]
+}

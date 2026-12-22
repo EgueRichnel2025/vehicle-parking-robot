@@ -1,0 +1,53 @@
+{
+  "case_count": 56,
+  "load_basis": {
+    "hypothetical_wheel_load_N": 7063.2,
+    "verified": false,
+    "prior_mujoco_peak_context_only_N": 34234.805,
+    "peak_is_not_a_rated_load": true
+  },
+  "method": {
+    "energy_J": "P*(initial_drop+absorber_stroke), using N and mm converted to SI",
+    "constant_force_average_N": "energy/absorber stroke",
+    "linear_spring_peak_N": "2*energy/stroke for ideal spring from zero deflection",
+    "spring_caveat": "spring stores energy; it does not dissipate it and may rebound; a damper or controlled dissipation path is required"
+  },
+  "ranges": {
+    "drop_mm": [
+      6.25,
+      8.25,
+      12.25,
+      20.5
+    ],
+    "stroke_mm": [
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "limitations": [
+    "Energy balance only; no dynamic transient or peak impact simulation.",
+    "Load basis unverified; prior MuJoCo peak is context only and must not be used as a rated force.",
+    "Absorber force curves, damping, temperature, fatigue, packaging and release mechanism are not selected.",
+    "No force sharing between catch sides assumed.",
+    "No material, structural allowable, FEA, physical test or safety qualification.",
+    "This is not a design standard and no component is authorized for lifting a vehicle."
+  ],
+  "example_8_25mm_drop_10mm_stroke_at_hypothetical_load": {
+    "load_basis": "hypothetical_wheel_load",
+    "load_N": 7063.2,
+    "initial_drop_mm": 8.25,
+    "absorber_stroke_mm": 10,
+    "energy_to_manage_J": 128.9034,
+    "constant_force_absorber_average_N": 12890.34,
+    "ideal_linear_spring_peak_N": 25780.68,
+    "ideal_linear_spring_rate_N_per_m": 2578068.0,
+    "peak_to_load_ratio": 3.6500000000000004,
+    "damper_required": true,
+    "verified_load": false
+  }
+}

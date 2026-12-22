@@ -1,0 +1,3818 @@
+{
+  "study": "tr24x5_nu202_monobloc_shaft_screen_v1",
+  "status": "MONOBLOC_GEOMETRY_CANDIDATE_STRESS_SENSITIVITY_ONLY_NOT_RELEASED",
+  "geometry": {
+    "one_piece_stock_assumption": "single turned blank with initial stock diameter at least 28 mm; integral bearing seats and abutments; no separate Ø20 journal sleeves",
+    "base_shaft_diameter_mm": 18.0,
+    "nu202_journal_diameter_mm": 15.0,
+    "nu202_journal_width_mm": 11.0,
+    "nu202_journal_centres_x_mm": [
+      -420.0,
+      -20.0
+    ],
+    "nu202_journal_intervals_x_mm": [
+      [
+        -425.5,
+        -414.5
+      ],
+      [
+        -25.5,
+        -14.5
+      ]
+    ],
+    "nu202_abutment_shoulder_diameter_mm": 22.0,
+    "nu202_abutment_shoulder_width_mm": 5.0,
+    "fixed_7204_journal_diameter_mm": 20.0,
+    "fixed_7204_bearing_width_mm": 14.0,
+    "fixed_7204_centres_x_mm": [
+      -250.0,
+      -236.0
+    ],
+    "fixed_7204_journal_intervals_x_mm": [
+      [
+        -257.0,
+        -243.0
+      ],
+      [
+        -243.0,
+        -229.0
+      ]
+    ],
+    "fixed_7204_pair_stack_interval_x_mm": [
+      -257.0,
+      -229.0
+    ],
+    "fixed_7204_abutment_shoulder_diameter_mm": 28.0,
+    "fixed_7204_abutment_shoulder_width_mm": 3.0,
+    "fixed_7204_abutment_collar_intervals_x_mm": [
+      [
+        -260.0,
+        -257.0
+      ],
+      [
+        -229.0,
+        -226.0
+      ]
+    ],
+    "nu202_abutment_checks": {
+      "journal_15mm_matches_bore": true,
+      "journal_11mm_matches_bearing_width": true,
+      "shoulder22_vs_db_min21_both_sides": "PASS_NOMINAL",
+      "two_integral_shoulders_flank_each_inner_ring": true,
+      "base_land18_vs_da_17_4_to18_4": "18_mm_within_diameter_envelope_but_spacer_function_not_modelled",
+      "housing_shoulder_Da_max31_3": "must be designed in a Ø35 bearing housing",
+      "bearing_s_max_mm": 1.0
+    },
+    "fixed_7204_abutment_checks": {
+      "journal20_matches_bore": true,
+      "two_14mm_bearing_seats_form_28mm_pair_stack": true,
+      "shoulder28_vs_shaft_abutment_min25_6": "PASS_NOMINAL",
+      "pair_inner_ring_stack_between_integral_outer_shoulders": true,
+      "fit_preload_and_axial_clamp": "not designed; bearing and shaft drawing confirmation required"
+    },
+    "fillet_radii_mm": {
+      "nu202_bearing_adjacent_steps": 0.3,
+      "nu202_collar_to_base18": 0.5,
+      "fixed_7204_bearing_adjacent_steps": 0.5,
+      "fixed_7204_collar_to_base18": 0.8
+    },
+    "fillet_clearance_note": "NU202 r=0.3 mm and 7204 r=0.5 mm are provisional catalogue-envelope checks only; verify the exact bearing drawing, chamfer mapping and shoulder face before release"
+  },
+  "feature_table": [
+    {
+      "side": "left",
+      "feature": "nu202_bearing_journal",
+      "x_min_mm": -425.5,
+      "x_max_mm": -414.5,
+      "diameter_mm": 15.0
+    },
+    {
+      "side": "left",
+      "feature": "nu202_inboard_abutment_collar",
+      "x_min_mm": -414.5,
+      "x_max_mm": -409.5,
+      "diameter_mm": 22.0
+    },
+    {
+      "side": "left",
+      "feature": "nu202_outboard_abutment_collar",
+      "x_min_mm": -430.5,
+      "x_max_mm": -425.5,
+      "diameter_mm": 22.0
+    },
+    {
+      "side": "left",
+      "feature": "filleted_step_root",
+      "x_mm": -430.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "r_mm": 0.5,
+      "role": "main18_to_left_outboard_shoulder22"
+    },
+    {
+      "side": "left",
+      "feature": "filleted_step_root",
+      "x_mm": -425.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "r_mm": 0.3,
+      "role": "left_outboard_shoulder22_to_nu202_journal15"
+    },
+    {
+      "side": "left",
+      "feature": "filleted_step_root",
+      "x_mm": -414.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "r_mm": 0.3,
+      "role": "nu202_journal15_to_left_inboard_shoulder22"
+    },
+    {
+      "side": "left",
+      "feature": "filleted_step_root",
+      "x_mm": -409.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "r_mm": 0.5,
+      "role": "left_inboard_shoulder22_to_main18"
+    },
+    {
+      "side": "right",
+      "feature": "nu202_bearing_journal",
+      "x_min_mm": -25.5,
+      "x_max_mm": -14.5,
+      "diameter_mm": 15.0
+    },
+    {
+      "side": "right",
+      "feature": "nu202_inboard_abutment_collar",
+      "x_min_mm": -30.5,
+      "x_max_mm": -25.5,
+      "diameter_mm": 22.0
+    },
+    {
+      "side": "right",
+      "feature": "nu202_outboard_abutment_collar",
+      "x_min_mm": -14.5,
+      "x_max_mm": -9.5,
+      "diameter_mm": 22.0
+    },
+    {
+      "side": "right",
+      "feature": "filleted_step_root",
+      "x_mm": -30.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "r_mm": 0.5,
+      "role": "main18_to_right_inboard_shoulder22"
+    },
+    {
+      "side": "right",
+      "feature": "filleted_step_root",
+      "x_mm": -25.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "r_mm": 0.3,
+      "role": "right_inboard_shoulder22_to_nu202_journal15"
+    },
+    {
+      "side": "right",
+      "feature": "filleted_step_root",
+      "x_mm": -14.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "r_mm": 0.3,
+      "role": "nu202_journal15_to_right_outboard_shoulder22"
+    },
+    {
+      "side": "right",
+      "feature": "filleted_step_root",
+      "x_mm": -9.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "r_mm": 0.5,
+      "role": "right_outboard_shoulder22_to_main18"
+    },
+    {
+      "side": "centre",
+      "feature": "fixed_7204_bearing_journal",
+      "bearing_centre_x_mm": -250.0,
+      "x_min_mm": -257.0,
+      "x_max_mm": -243.0,
+      "diameter_mm": 20.0
+    },
+    {
+      "side": "centre",
+      "feature": "fixed_7204_bearing_journal",
+      "bearing_centre_x_mm": -236.0,
+      "x_min_mm": -243.0,
+      "x_max_mm": -229.0,
+      "diameter_mm": 20.0
+    },
+    {
+      "side": "left",
+      "feature": "fixed_7204_abutment_collar",
+      "x_min_mm": -260.0,
+      "x_max_mm": -257.0,
+      "diameter_mm": 28.0
+    },
+    {
+      "side": "right",
+      "feature": "fixed_7204_abutment_collar",
+      "x_min_mm": -229.0,
+      "x_max_mm": -226.0,
+      "diameter_mm": 28.0
+    },
+    {
+      "side": "centre",
+      "feature": "filleted_step_root",
+      "x_mm": -260.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "r_mm": 0.8,
+      "role": "main18_to_left_7204_abutment28"
+    },
+    {
+      "side": "centre",
+      "feature": "filleted_step_root",
+      "x_mm": -257.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "r_mm": 0.5,
+      "role": "left_7204_abutment28_to_journal20"
+    },
+    {
+      "side": "centre",
+      "feature": "filleted_step_root",
+      "x_mm": -229.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "r_mm": 0.5,
+      "role": "right_7204_journal20_to_abutment28"
+    },
+    {
+      "side": "centre",
+      "feature": "filleted_step_root",
+      "x_mm": -226.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "r_mm": 0.8,
+      "role": "right_7204_abutment28_to_main18"
+    }
+  ],
+  "load_cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+      "shaft_branch_torque_Nm": 0.8910303166359909,
+      "maximum_nominal_reaction_N": 141.7682442233955,
+      "maximum_root_vm_MPa_at_Kts3": 12.053445232205577,
+      "maximum_stress_root_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "maximum_stress_root_x_mm": -25.5,
+      "support_reactions_N": {
+        "-420.0": 68.14739404520887,
+        "-250.0": 87.00208140589508,
+        "-236.0": 141.7682442233955,
+        "-20.0": 66.44244976903562
+      }
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+      "shaft_branch_torque_Nm": 1.2962056408830276,
+      "maximum_nominal_reaction_N": 206.13764958097832,
+      "maximum_root_vm_MPa_at_Kts3": 17.533073567165587,
+      "maximum_stress_root_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "maximum_stress_root_x_mm": -25.5,
+      "support_reactions_N": {
+        "-420.0": 99.09396281210454,
+        "-250.0": 126.55784609400507,
+        "-236.0": 206.13764958097832,
+        "-20.0": 96.6039873908023
+      }
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "case_name": "Analytique, 60 % sur chaque vis",
+      "shaft_branch_torque_Nm": 1.5798638192996373,
+      "maximum_nominal_reaction_N": 251.213843339796,
+      "maximum_root_vm_MPa_at_Kts3": 21.36946637892138,
+      "maximum_stress_root_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "maximum_stress_root_x_mm": -25.5,
+      "support_reactions_N": {
+        "-420.0": 120.76447166280516,
+        "-250.0": 154.25113930397325,
+        "-236.0": 251.213843339796,
+        "-20.0": 117.72611554977048
+      }
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+      "shaft_branch_torque_Nm": 2.53430161232059,
+      "maximum_nominal_reaction_N": 402.9092852117517,
+      "maximum_root_vm_MPa_at_Kts3": 34.27832374092736,
+      "maximum_stress_root_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "maximum_stress_root_x_mm": -25.5,
+      "support_reactions_N": {
+        "-420.0": 193.69130578816606,
+        "-250.0": 247.4337385419685,
+        "-236.0": 402.9092852117517,
+        "-20.0": 188.8103643830516
+      }
+    }
+  ],
+  "step_root_stresses": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "step_role": "main18_to_left_outboard_shoulder22",
+      "x_root_mm": -430.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.5491298526886343,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.9590862052644225,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.274461046286165,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 2.643779999344,
+          "fatigue_alternating_equivalent_MPa": 2.643779999344,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.9590862052644225,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.274461046286165,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 3.043036678591652,
+          "fatigue_alternating_equivalent_MPa": 3.043036678591652,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.9590862052644225,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.274461046286165,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 3.52686427106374,
+          "fatigue_alternating_equivalent_MPa": 3.52686427106374,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.9590862052644225,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.274461046286165,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 4.065177826699212,
+          "fatigue_alternating_equivalent_MPa": 4.065177826699212,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.9590862052644225,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.274461046286165,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 4.639048367477643,
+          "fatigue_alternating_equivalent_MPa": 4.639048367477643,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "step_role": "left_outboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -425.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 0.8379041874144684,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.5288361389399334,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316035,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 1.3445867077912144,
+          "von_mises_MPa": 7.7845131426068725,
+          "fatigue_alternating_equivalent_MPa": 7.7845131426068725,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.5288361389399334,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316035,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.0168800616868214,
+          "von_mises_MPa": 8.208429823833677,
+          "fatigue_alternating_equivalent_MPa": 8.208429823833677,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.5288361389399334,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316035,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.6891734155824287,
+          "von_mises_MPa": 8.767546156156719,
+          "fatigue_alternating_equivalent_MPa": 8.767546156156719,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.5288361389399334,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316035,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 3.361466769478036,
+          "von_mises_MPa": 9.437864226085686,
+          "fatigue_alternating_equivalent_MPa": 9.437864226085686,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.5288361389399334,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316035,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 4.033760123373643,
+          "von_mises_MPa": 10.197478454101812,
+          "fatigue_alternating_equivalent_MPa": 10.197478454101812,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "step_role": "nu202_journal15_to_left_inboard_shoulder22",
+      "x_root_mm": -414.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.0985467051468962,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.3154681048451495,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.73856484962601,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 1.3445867077912144,
+          "von_mises_MPa": 10.013160618639738,
+          "fatigue_alternating_equivalent_MPa": 10.013160618639738,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.3154681048451495,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.73856484962601,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.0168800616868214,
+          "von_mises_MPa": 10.346161649619669,
+          "fatigue_alternating_equivalent_MPa": 10.346161649619669,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.3154681048451495,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.73856484962601,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.6891734155824287,
+          "von_mises_MPa": 10.795119559671262,
+          "fatigue_alternating_equivalent_MPa": 10.795119559671262,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.3154681048451495,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.73856484962601,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 3.361466769478036,
+          "von_mises_MPa": 11.346277885601365,
+          "fatigue_alternating_equivalent_MPa": 11.346277885601365,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.3154681048451495,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.73856484962601,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 4.033760123373643,
+          "von_mises_MPa": 11.9855457751881,
+          "fatigue_alternating_equivalent_MPa": 11.9855457751881,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "step_role": "left_inboard_shoulder22_to_main18",
+      "x_root_mm": -409.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.0465753622635443,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.8279027953079199,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.334848819120724,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 4.539527940049553,
+          "fatigue_alternating_equivalent_MPa": 4.539527940049553,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.8279027953079199,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.334848819120724,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 4.78307573228914,
+          "fatigue_alternating_equivalent_MPa": 4.78307573228914,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.8279027953079199,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.334848819120724,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 5.104558043559221,
+          "fatigue_alternating_equivalent_MPa": 5.104558043559221,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.8279027953079199,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.334848819120724,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 5.490301630716304,
+          "fatigue_alternating_equivalent_MPa": 5.490301630716304,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.8279027953079199,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.334848819120724,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 5.927774539349161,
+          "fatigue_alternating_equivalent_MPa": 5.927774539349161,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "step_role": "main18_to_right_inboard_shoulder22",
+      "x_root_mm": -30.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.0647041360022553,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.8595657193431505,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.409937050954686,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 4.61128446609414,
+          "fatigue_alternating_equivalent_MPa": 4.61128446609414,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.8595657193431505,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.409937050954686,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 4.851231180799764,
+          "fatigue_alternating_equivalent_MPa": 4.851231180799764,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.8595657193431505,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.409937050954686,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 5.168475919341767,
+          "fatigue_alternating_equivalent_MPa": 5.168475919341767,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.8595657193431505,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.409937050954686,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 5.549778599637708,
+          "fatigue_alternating_equivalent_MPa": 5.549778599637708,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.8595657193431505,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.409937050954686,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 5.982904102365902,
+          "fatigue_alternating_equivalent_MPa": 5.982904102365902,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "step_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -25.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.1079596277673145,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.34387676928805,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.822009965736205,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 1.3445867077912144,
+          "von_mises_MPa": 10.094336036180279,
+          "fatigue_alternating_equivalent_MPa": 10.094336036180279,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.34387676928805,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.822009965736205,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.0168800616868214,
+          "von_mises_MPa": 10.424744376564389,
+          "fatigue_alternating_equivalent_MPa": 10.424744376564389,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.34387676928805,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.822009965736205,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.6891734155824287,
+          "von_mises_MPa": 10.870457246328101,
+          "fatigue_alternating_equivalent_MPa": 10.870457246328101,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.34387676928805,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.822009965736205,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 3.361466769478036,
+          "von_mises_MPa": 11.417979518896356,
+          "fatigue_alternating_equivalent_MPa": 11.417979518896356,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.34387676928805,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 9.822009965736205,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 4.033760123373643,
+          "von_mises_MPa": 12.053445232205577,
+          "fatigue_alternating_equivalent_MPa": 12.053445232205577,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "step_role": "nu202_journal15_to_right_outboard_shoulder22",
+      "x_root_mm": -14.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 0.8379041874145213,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.5288361389400933,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316505,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 1.3445867077912144,
+          "von_mises_MPa": 7.78451314260732,
+          "fatigue_alternating_equivalent_MPa": 7.78451314260732,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.5288361389400933,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316505,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.0168800616868214,
+          "von_mises_MPa": 8.208429823834104,
+          "fatigue_alternating_equivalent_MPa": 8.208429823834104,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.5288361389400933,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316505,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 2.6891734155824287,
+          "von_mises_MPa": 8.767546156157117,
+          "fatigue_alternating_equivalent_MPa": 8.767546156157117,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.5288361389400933,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316505,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 3.361466769478036,
+          "von_mises_MPa": 9.437864226086058,
+          "fatigue_alternating_equivalent_MPa": 9.437864226086058,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.5288361389400933,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 7.427981194316505,
+          "nominal_torsional_shear_MPa": 1.3445867077912144,
+          "peak_torsional_shear_MPa": 4.033760123373643,
+          "von_mises_MPa": 10.197478454102155,
+          "fatigue_alternating_equivalent_MPa": 10.197478454102155,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "step_role": "right_outboard_shoulder22_to_main18",
+      "x_root_mm": -9.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.5491298526886065,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.9590862052643738,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.27446104628605,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 2.643779999343901,
+          "fatigue_alternating_equivalent_MPa": 2.643779999343901,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.9590862052643738,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.27446104628605,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 3.0430366785915663,
+          "fatigue_alternating_equivalent_MPa": 3.0430366785915663,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.9590862052643738,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.27446104628605,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 3.526864271063666,
+          "fatigue_alternating_equivalent_MPa": 3.526864271063666,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.9590862052643738,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.27446104628605,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 4.065177826699147,
+          "fatigue_alternating_equivalent_MPa": 4.065177826699147,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.9590862052643738,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 2.27446104628605,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 4.639048367477586,
+          "fatigue_alternating_equivalent_MPa": 4.639048367477586,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "centre",
+      "step_role": "main18_to_left_7204_abutment28",
+      "x_root_mm": -260.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.4991100629766653,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.8717238262786666,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.98346572096517,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 2.3980275019486506,
+          "fatigue_alternating_equivalent_MPa": 2.3980275019486506,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.8717238262786666,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.98346572096517,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 2.832143259516516,
+          "fatigue_alternating_equivalent_MPa": 2.832143259516516,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.8717238262786666,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.98346572096517,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 3.3466004843238593,
+          "fatigue_alternating_equivalent_MPa": 3.3466004843238593,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.8717238262786666,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.98346572096517,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 3.909812524643304,
+          "fatigue_alternating_equivalent_MPa": 3.909812524643304,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.8717238262786666,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.98346572096517,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 4.503524505425468,
+          "fatigue_alternating_equivalent_MPa": 4.503524505425468,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "centre",
+      "step_role": "left_7204_abutment28_to_journal20",
+      "x_root_mm": -257.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.5313543536395333,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.6765413753210459,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 1.8065811946933987,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 0.5672475173494184,
+          "von_mises_MPa": 2.0564641623031177,
+          "fatigue_alternating_equivalent_MPa": 2.0564641623031177,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.6765413753210459,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 1.8065811946933987,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 0.8508712760241275,
+          "von_mises_MPa": 2.331454781484858,
+          "fatigue_alternating_equivalent_MPa": 2.331454781484858,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.6765413753210459,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 1.8065811946933987,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.1344950346988367,
+          "von_mises_MPa": 2.669264423823307,
+          "fatigue_alternating_equivalent_MPa": 2.669264423823307,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.6765413753210459,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 1.8065811946933987,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.418118793373546,
+          "von_mises_MPa": 3.049084838009194,
+          "fatigue_alternating_equivalent_MPa": 3.049084838009194,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.6765413753210459,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 1.8065811946933987,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.701742552048255,
+          "von_mises_MPa": 3.4570968678032368,
+          "fatigue_alternating_equivalent_MPa": 3.4570968678032368,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "centre",
+      "step_role": "right_7204_journal20_to_abutment28",
+      "x_root_mm": -229.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.08307797694719865,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.10577816554576953,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28246143052739286,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 0.5672475173494184,
+          "von_mises_MPa": 1.0222982429569256,
+          "fatigue_alternating_equivalent_MPa": 1.0222982429569256,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.10577816554576953,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28246143052739286,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 0.8508712760241275,
+          "von_mises_MPa": 1.5005766374378757,
+          "fatigue_alternating_equivalent_MPa": 1.5005766374378757,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.10577816554576953,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28246143052739286,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.1344950346988367,
+          "von_mises_MPa": 1.985200597170101,
+          "fatigue_alternating_equivalent_MPa": 1.985200597170101,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.10577816554576953,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28246143052739286,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.418118793373546,
+          "von_mises_MPa": 2.4724415455361743,
+          "fatigue_alternating_equivalent_MPa": 2.4724415455361743,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.10577816554576953,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28246143052739286,
+          "nominal_torsional_shear_MPa": 0.5672475173494184,
+          "peak_torsional_shear_MPa": 1.701742552048255,
+          "von_mises_MPa": 2.9610078689680486,
+          "fatigue_alternating_equivalent_MPa": 2.9610078689680486,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "centre",
+      "step_role": "right_7204_abutment28_to_main18",
+      "x_root_mm": -226.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.19380836494785522,
+      "branch_torque_Nm": 0.8910303166359909,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.33849722133343424,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 0.7701953473303358,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 0.7781173077495455,
+          "von_mises_MPa": 1.5522887962320346,
+          "fatigue_alternating_equivalent_MPa": 1.5522887962320346,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.33849722133343424,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 0.7701953473303358,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.1671759616243182,
+          "von_mises_MPa": 2.163353889041331,
+          "fatigue_alternating_equivalent_MPa": 2.163353889041331,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.33849722133343424,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 0.7701953473303358,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.556234615499091,
+          "von_mises_MPa": 2.8033550271919014,
+          "fatigue_alternating_equivalent_MPa": 2.8033550271919014,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.33849722133343424,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 0.7701953473303358,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 1.9452932693738636,
+          "von_mises_MPa": 3.45625499416103,
+          "fatigue_alternating_equivalent_MPa": 3.45625499416103,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.33849722133343424,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 0.7701953473303358,
+          "nominal_torsional_shear_MPa": 0.7781173077495455,
+          "peak_torsional_shear_MPa": 2.3343519232486365,
+          "von_mises_MPa": 4.115920015959144,
+          "fatigue_alternating_equivalent_MPa": 4.115920015959144,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "step_role": "main18_to_left_outboard_shoulder22",
+      "x_root_mm": -430.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.798488361799796,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.3946048810072682,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818476,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 3.8447463404427564,
+          "fatigue_alternating_equivalent_MPa": 3.8447463404427564,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.3946048810072682,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818476,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 4.425717287846867,
+          "fatigue_alternating_equivalent_MPa": 4.425717287846867,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.3946048810072682,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818476,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 5.1297009890816,
+          "fatigue_alternating_equivalent_MPa": 5.1297009890816,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.3946048810072682,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818476,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 5.912922339982348,
+          "fatigue_alternating_equivalent_MPa": 5.912922339982348,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.3946048810072682,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818476,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 6.747846219037551,
+          "fatigue_alternating_equivalent_MPa": 6.747846219037551,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "step_role": "left_outboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -425.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.2185794089712458,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.6777327215459388,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957078,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 1.9560062578738444,
+          "von_mises_MPa": 11.321444672524777,
+          "fatigue_alternating_equivalent_MPa": 11.321444672524777,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.6777327215459388,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957078,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 2.9340093868107666,
+          "von_mises_MPa": 11.938277148575326,
+          "fatigue_alternating_equivalent_MPa": 11.938277148575326,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.6777327215459388,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957078,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 3.912012515747689,
+          "von_mises_MPa": 12.751813745527121,
+          "fatigue_alternating_equivalent_MPa": 12.751813745527121,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.6777327215459388,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957078,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 4.8900156446846115,
+          "von_mises_MPa": 13.727125957253234,
+          "fatigue_alternating_equivalent_MPa": 13.727125957253234,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.6777327215459388,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957078,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 5.868018773621533,
+          "von_mises_MPa": 14.832334981830709,
+          "fatigue_alternating_equivalent_MPa": 14.832334981830709,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "step_role": "nu202_journal15_to_left_inboard_shoulder22",
+      "x_root_mm": -414.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.5978658545703286,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 4.822437909857155,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.165005614081236,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 1.9560062578738444,
+          "von_mises_MPa": 14.564520777886166,
+          "fatigue_alternating_equivalent_MPa": 14.564520777886166,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 4.822437909857155,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.165005614081236,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 2.9340093868107666,
+          "von_mises_MPa": 15.049007186277573,
+          "fatigue_alternating_equivalent_MPa": 15.049007186277573,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 4.822437909857155,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.165005614081236,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 3.912012515747689,
+          "von_mises_MPa": 15.702194426800752,
+          "fatigue_alternating_equivalent_MPa": 15.702194426800752,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 4.822437909857155,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.165005614081236,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 4.8900156446846115,
+          "von_mises_MPa": 16.504064440698652,
+          "fatigue_alternating_equivalent_MPa": 16.504064440698652,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 4.822437909857155,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.165005614081236,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 5.868018773621533,
+          "von_mises_MPa": 17.43411360034336,
+          "fatigue_alternating_equivalent_MPa": 17.43411360034336,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "step_role": "left_inboard_shoulder22_to_main18",
+      "x_root_mm": -409.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.522481152184951,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.6590990522302245,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.306020438326139,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 6.603772636930039,
+          "fatigue_alternating_equivalent_MPa": 6.603772636930039,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.6590990522302245,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.306020438326139,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 6.95806813202232,
+          "fatigue_alternating_equivalent_MPa": 6.95806813202232,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.6590990522302245,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.306020438326139,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 7.4257370580503785,
+          "fatigue_alternating_equivalent_MPa": 7.4257370580503785,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.6590990522302245,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.306020438326139,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 7.986888581705662,
+          "fatigue_alternating_equivalent_MPa": 7.986888581705662,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.6590990522302245,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.306020438326139,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 8.623292133152937,
+          "fatigue_alternating_equivalent_MPa": 8.623292133152937,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "step_role": "main18_to_right_inboard_shoulder22",
+      "x_root_mm": -30.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.5487818881572064,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.7050347684106284,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.41495641979694,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 6.707874860160475,
+          "fatigue_alternating_equivalent_MPa": 6.707874860160475,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.7050347684106284,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.41495641979694,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 7.056945814527101,
+          "fatigue_alternating_equivalent_MPa": 7.056945814527101,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.7050347684106284,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.41495641979694,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 7.518466795471646,
+          "fatigue_alternating_equivalent_MPa": 7.518466795471646,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.7050347684106284,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.41495641979694,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 8.07317541713837,
+          "fatigue_alternating_equivalent_MPa": 8.07317541713837,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.7050347684106284,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.41495641979694,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 8.703271759114747,
+          "fatigue_alternating_equivalent_MPa": 8.703271759114747,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "step_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -25.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.6115853013426902,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 4.863843876464467,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.286627864157321,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 1.9560062578738444,
+          "von_mises_MPa": 14.68283409875087,
+          "fatigue_alternating_equivalent_MPa": 14.68283409875087,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 4.863843876464467,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.286627864157321,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 2.9340093868107666,
+          "von_mises_MPa": 15.163540779600174,
+          "fatigue_alternating_equivalent_MPa": 15.163540779600174,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 4.863843876464467,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.286627864157321,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 3.912012515747689,
+          "von_mises_MPa": 15.811997391190529,
+          "fatigue_alternating_equivalent_MPa": 15.811997391190529,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 4.863843876464467,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.286627864157321,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 4.8900156446846115,
+          "von_mises_MPa": 16.60856690821629,
+          "fatigue_alternating_equivalent_MPa": 16.60856690821629,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 4.863843876464467,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 14.286627864157321,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 5.868018773621533,
+          "von_mises_MPa": 17.533073567165587,
+          "fatigue_alternating_equivalent_MPa": 17.533073567165587,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "step_role": "nu202_journal15_to_right_outboard_shoulder22",
+      "x_root_mm": -14.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.2185794089712698,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.677732721546011,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957291,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 1.9560062578738444,
+          "von_mises_MPa": 11.32144467252498,
+          "fatigue_alternating_equivalent_MPa": 11.32144467252498,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.677732721546011,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957291,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 2.9340093868107666,
+          "von_mises_MPa": 11.938277148575517,
+          "fatigue_alternating_equivalent_MPa": 11.938277148575517,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.677732721546011,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957291,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 3.912012515747689,
+          "von_mises_MPa": 12.7518137455273,
+          "fatigue_alternating_equivalent_MPa": 12.7518137455273,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.677732721546011,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957291,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 4.8900156446846115,
+          "von_mises_MPa": 13.727125957253401,
+          "fatigue_alternating_equivalent_MPa": 13.727125957253401,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.677732721546011,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 10.802649120957291,
+          "nominal_torsional_shear_MPa": 1.9560062578738444,
+          "peak_torsional_shear_MPa": 5.868018773621533,
+          "von_mises_MPa": 14.832334981830865,
+          "fatigue_alternating_equivalent_MPa": 14.832334981830865,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "step_role": "right_outboard_shoulder22_to_main18",
+      "x_root_mm": -9.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.7984883617997482,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.3946048810071847,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818278,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 3.844746340442586,
+          "fatigue_alternating_equivalent_MPa": 3.844746340442586,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.3946048810071847,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818278,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 4.425717287846719,
+          "fatigue_alternating_equivalent_MPa": 4.425717287846719,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.3946048810071847,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818278,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 5.129700989081472,
+          "fatigue_alternating_equivalent_MPa": 5.129700989081472,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.3946048810071847,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818278,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 5.912922339982237,
+          "fatigue_alternating_equivalent_MPa": 5.912922339982237,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.3946048810071847,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 3.307288186818278,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 6.747846219037454,
+          "fatigue_alternating_equivalent_MPa": 6.747846219037454,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "centre",
+      "step_role": "main18_to_left_7204_abutment28",
+      "x_root_mm": -260.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.7258445967501244,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.2677284553012433,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.8845098169638943,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 3.4877379712128613,
+          "fatigue_alternating_equivalent_MPa": 3.4877379712128613,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.2677284553012433,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.8845098169638943,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 4.119370734158151,
+          "fatigue_alternating_equivalent_MPa": 4.119370734158151,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.2677284553012433,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.8845098169638943,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 4.867861334392834,
+          "fatigue_alternating_equivalent_MPa": 4.867861334392834,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.2677284553012433,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.8845098169638943,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 5.687257013020807,
+          "fatigue_alternating_equivalent_MPa": 5.687257013020807,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.2677284553012433,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.8845098169638943,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 6.551005291500794,
+          "fatigue_alternating_equivalent_MPa": 6.551005291500794,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "centre",
+      "step_role": "left_7204_abutment28_to_journal20",
+      "x_root_mm": -257.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.7718058539343061,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.9826937340872492,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 2.624105612613274,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 0.8251901400405278,
+          "von_mises_MPa": 2.988100829592068,
+          "fatigue_alternating_equivalent_MPa": 2.988100829592068,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.9826937340872492,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 2.624105612613274,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 1.2377852100607918,
+          "von_mises_MPa": 3.3885493865198724,
+          "fatigue_alternating_equivalent_MPa": 3.3885493865198724,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.9826937340872492,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 2.624105612613274,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 1.6503802800810556,
+          "von_mises_MPa": 3.880360224617008,
+          "fatigue_alternating_equivalent_MPa": 3.880360224617008,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.9826937340872492,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 2.624105612613274,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 2.0629753501013197,
+          "von_mises_MPa": 4.433230441960521,
+          "fatigue_alternating_equivalent_MPa": 4.433230441960521,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.9826937340872492,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 2.624105612613274,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 2.4755704201215836,
+          "von_mises_MPa": 5.027054503493209,
+          "fatigue_alternating_equivalent_MPa": 5.027054503493209,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "centre",
+      "step_role": "right_7204_journal20_to_abutment28",
+      "x_root_mm": -229.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.08480209246324664,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.10797337760049332,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28832334668077864,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 0.8251901400405278,
+          "von_mises_MPa": 1.4580626371667036,
+          "fatigue_alternating_equivalent_MPa": 1.4580626371667036,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.10797337760049332,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28832334668077864,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 1.2377852100607918,
+          "von_mises_MPa": 2.1632075792620826,
+          "fatigue_alternating_equivalent_MPa": 2.1632075792620826,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.10797337760049332,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28832334668077864,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 1.6503802800810556,
+          "von_mises_MPa": 2.8730463899635303,
+          "fatigue_alternating_equivalent_MPa": 2.8730463899635303,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.10797337760049332,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28832334668077864,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 2.0629753501013197,
+          "von_mises_MPa": 3.5847917983640545,
+          "fatigue_alternating_equivalent_MPa": 3.5847917983640545,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.10797337760049332,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.28832334668077864,
+          "nominal_torsional_shear_MPa": 0.8251901400405278,
+          "peak_torsional_shear_MPa": 2.4755704201215836,
+          "von_mises_MPa": 4.297496604673943,
+          "fatigue_alternating_equivalent_MPa": 4.297496604673943,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "centre",
+      "step_role": "right_7204_abutment28_to_main18",
+      "x_root_mm": -226.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.27068211507699524,
+      "branch_torque_Nm": 1.2962056408830276,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.4727615541407194,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.0756919893211419,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.1319480658992156,
+          "von_mises_MPa": 2.2362988457647157,
+          "fatigue_alternating_equivalent_MPa": 2.2362988457647157,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.4727615541407194,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.0756919893211419,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 1.6979220988488235,
+          "von_mises_MPa": 3.1314424179868383,
+          "fatigue_alternating_equivalent_MPa": 3.1314424179868383,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.4727615541407194,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.0756919893211419,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.263896131798431,
+          "von_mises_MPa": 4.066053411184533,
+          "fatigue_alternating_equivalent_MPa": 4.066053411184533,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.4727615541407194,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.0756919893211419,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 2.829870164748039,
+          "von_mises_MPa": 5.0181280079211765,
+          "fatigue_alternating_equivalent_MPa": 5.0181280079211765,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.4727615541407194,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.0756919893211419,
+          "nominal_torsional_shear_MPa": 1.1319480658992156,
+          "peak_torsional_shear_MPa": 3.395844197697647,
+          "von_mises_MPa": 5.9793299541838305,
+          "fatigue_alternating_equivalent_MPa": 5.9793299541838305,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "step_role": "main18_to_left_outboard_shoulder22",
+      "x_root_mm": -430.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.9731040677371765,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.6995810427786253,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373763029,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 4.685680862477213,
+          "fatigue_alternating_equivalent_MPa": 4.685680862477213,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.6995810427786253,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373763029,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 5.3938476366386965,
+          "fatigue_alternating_equivalent_MPa": 5.3938476366386965,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.6995810427786253,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373763029,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 6.251941648997979,
+          "fatigue_alternating_equivalent_MPa": 6.251941648997979,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.6995810427786253,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373763029,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 7.206604700591905,
+          "fatigue_alternating_equivalent_MPa": 7.206604700591905,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.6995810427786253,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373763029,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 8.22427644912464,
+          "fatigue_alternating_equivalent_MPa": 8.22427644912464,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "step_role": "left_outboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -425.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.485127905802146,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 4.482189223483284,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.16558900307247,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 2.3840534400339273,
+          "von_mises_MPa": 13.797966017230058,
+          "fatigue_alternating_equivalent_MPa": 13.797966017230058,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 4.482189223483284,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.16558900307247,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 3.576080160050891,
+          "von_mises_MPa": 14.549837859273605,
+          "fatigue_alternating_equivalent_MPa": 14.549837859273605,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 4.482189223483284,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.16558900307247,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 4.7681068800678545,
+          "von_mises_MPa": 15.541469153753578,
+          "fatigue_alternating_equivalent_MPa": 15.541469153753578,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 4.482189223483284,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.16558900307247,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 5.960133600084818,
+          "von_mises_MPa": 16.730281270510748,
+          "fatigue_alternating_equivalent_MPa": 16.730281270510748,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 4.482189223483284,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.16558900307247,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 7.152160320101782,
+          "von_mises_MPa": 18.07741479114583,
+          "fatigue_alternating_equivalent_MPa": 18.07741479114583,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "step_role": "nu202_journal15_to_left_inboard_shoulder22",
+      "x_root_mm": -414.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.947460226753371,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 5.877530957040117,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.264143273516115,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 2.3840534400339273,
+          "von_mises_MPa": 17.751106314348537,
+          "fatigue_alternating_equivalent_MPa": 17.751106314348537,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 5.877530957040117,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.264143273516115,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 3.576080160050891,
+          "von_mises_MPa": 18.341638173887866,
+          "fatigue_alternating_equivalent_MPa": 18.341638173887866,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 5.877530957040117,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.264143273516115,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 4.7681068800678545,
+          "von_mises_MPa": 19.13779435117179,
+          "fatigue_alternating_equivalent_MPa": 19.13779435117179,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 5.877530957040117,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.264143273516115,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 5.960133600084818,
+          "von_mises_MPa": 20.115173888412492,
+          "fatigue_alternating_equivalent_MPa": 20.115173888412492,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 5.877530957040117,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.264143273516115,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 7.152160320101782,
+          "von_mises_MPa": 21.248784311150768,
+          "fatigue_alternating_equivalent_MPa": 21.248784311150768,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "step_role": "left_inboard_shoulder22_to_main18",
+      "x_root_mm": -409.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.8556568487447747,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.2410091649938058,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.686013056983244,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 8.048924552879535,
+          "fatigue_alternating_equivalent_MPa": 8.048924552879535,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.2410091649938058,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.686013056983244,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 8.480753129306068,
+          "fatigue_alternating_equivalent_MPa": 8.480753129306068,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.2410091649938058,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.686013056983244,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 9.050765475662121,
+          "fatigue_alternating_equivalent_MPa": 9.050765475662121,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.2410091649938058,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.686013056983244,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 9.734717901590944,
+          "fatigue_alternating_equivalent_MPa": 9.734717901590944,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.2410091649938058,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.686013056983244,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 10.510390307909026,
+          "fatigue_alternating_equivalent_MPa": 10.510390307909026,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "step_role": "main18_to_right_inboard_shoulder22",
+      "x_root_mm": -30.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.8876875854280148,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 3.2969526500309807,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.818682338234627,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 8.175706896168197,
+          "fatigue_alternating_equivalent_MPa": 8.175706896168197,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 3.2969526500309807,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.818682338234627,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 8.60117261972691,
+          "fatigue_alternating_equivalent_MPa": 8.60117261972691,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 3.2969526500309807,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.818682338234627,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 9.163697533721995,
+          "fatigue_alternating_equivalent_MPa": 9.163697533721995,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 3.2969526500309807,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.818682338234627,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 9.839803322102549,
+          "fatigue_alternating_equivalent_MPa": 9.839803322102549,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 3.2969526500309807,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 7.818682338234627,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 10.607794361633015,
+          "fatigue_alternating_equivalent_MPa": 10.607794361633015,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "step_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -25.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.964191358852052,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 5.928026338411918,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.412463972296855,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 2.3840534400339273,
+          "von_mises_MPa": 17.895391417941905,
+          "fatigue_alternating_equivalent_MPa": 17.895391417941905,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 5.928026338411918,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.412463972296855,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 3.576080160050891,
+          "von_mises_MPa": 18.48131352257909,
+          "fatigue_alternating_equivalent_MPa": 18.48131352257909,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 5.928026338411918,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.412463972296855,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 4.7681068800678545,
+          "von_mises_MPa": 19.271700268678607,
+          "fatigue_alternating_equivalent_MPa": 19.271700268678607,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 5.928026338411918,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.412463972296855,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 5.960133600084818,
+          "von_mises_MPa": 20.24261542338628,
+          "fatigue_alternating_equivalent_MPa": 20.24261542338628,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 5.928026338411918,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 17.412463972296855,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 7.152160320101782,
+          "von_mises_MPa": 21.36946637892138,
+          "fatigue_alternating_equivalent_MPa": 21.36946637892138,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "step_role": "nu202_journal15_to_right_outboard_shoulder22",
+      "x_root_mm": -14.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 1.4851279058021403,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 4.4821892234832665,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.165589003072416,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 2.3840534400339273,
+          "von_mises_MPa": 13.797966017230008,
+          "fatigue_alternating_equivalent_MPa": 13.797966017230008,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 4.4821892234832665,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.165589003072416,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 3.576080160050891,
+          "von_mises_MPa": 14.549837859273557,
+          "fatigue_alternating_equivalent_MPa": 14.549837859273557,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 4.4821892234832665,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.165589003072416,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 4.7681068800678545,
+          "von_mises_MPa": 15.541469153753534,
+          "fatigue_alternating_equivalent_MPa": 15.541469153753534,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 4.4821892234832665,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.165589003072416,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 5.960133600084818,
+          "von_mises_MPa": 16.73028127051071,
+          "fatigue_alternating_equivalent_MPa": 16.73028127051071,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 4.4821892234832665,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 13.165589003072416,
+          "nominal_torsional_shear_MPa": 2.3840534400339273,
+          "peak_torsional_shear_MPa": 7.152160320101782,
+          "von_mises_MPa": 18.077414791145788,
+          "fatigue_alternating_equivalent_MPa": 18.077414791145788,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "step_role": "right_outboard_shoulder22_to_main18",
+      "x_root_mm": -9.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.9731040677371651,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.6995810427786056,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373762982,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 4.685680862477173,
+          "fatigue_alternating_equivalent_MPa": 4.685680862477173,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.6995810427786056,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373762982,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 5.393847636638661,
+          "fatigue_alternating_equivalent_MPa": 5.393847636638661,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.6995810427786056,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373762982,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 6.251941648997948,
+          "fatigue_alternating_equivalent_MPa": 6.251941648997948,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.6995810427786056,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373762982,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 7.206604700591878,
+          "fatigue_alternating_equivalent_MPa": 7.206604700591878,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.6995810427786056,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 4.030535373762982,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 8.224276449124616,
+          "fatigue_alternating_equivalent_MPa": 8.224276449124616,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "centre",
+      "step_role": "main18_to_left_7204_abutment28",
+      "x_root_mm": -260.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.8846064677483391,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.545015001736181,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 3.5154302336816303,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 4.250722229658509,
+          "fatigue_alternating_equivalent_MPa": 4.250722229658509,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.545015001736181,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 3.5154302336816303,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 5.020620146555668,
+          "fatigue_alternating_equivalent_MPa": 5.020620146555668,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.545015001736181,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 3.5154302336816303,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 5.932942668794582,
+          "fatigue_alternating_equivalent_MPa": 5.932942668794582,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.545015001736181,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 3.5154302336816303,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 6.931679856955394,
+          "fatigue_alternating_equivalent_MPa": 6.931679856955394,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.545015001736181,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 3.5154302336816303,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 7.984469765761154,
+          "fatigue_alternating_equivalent_MPa": 7.984469765761154,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "centre",
+      "step_role": "left_7204_abutment28_to_journal20",
+      "x_root_mm": -257.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.9402879654643078,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.1972118210677274,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 3.1969373062796507,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 1.0057725450143127,
+          "von_mises_MPa": 3.6407613732839303,
+          "fatigue_alternating_equivalent_MPa": 3.6407613732839303,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.1972118210677274,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 3.1969373062796507,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 1.508658817521469,
+          "von_mises_MPa": 4.1289904847720855,
+          "fatigue_alternating_equivalent_MPa": 4.1289904847720855,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.1972118210677274,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 3.1969373062796507,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 2.0115450900286254,
+          "von_mises_MPa": 4.728567339896663,
+          "fatigue_alternating_equivalent_MPa": 4.728567339896663,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.1972118210677274,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 3.1969373062796507,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 2.514431362535782,
+          "von_mises_MPa": 5.402546008225495,
+          "fatigue_alternating_equivalent_MPa": 5.402546008225495,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.1972118210677274,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 3.1969373062796507,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 3.017317635042938,
+          "von_mises_MPa": 6.12642026574295,
+          "fatigue_alternating_equivalent_MPa": 6.12642026574295,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "centre",
+      "step_role": "right_7204_journal20_to_abutment28",
+      "x_root_mm": -229.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.08635883546584756,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.10995548435239456,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.29361620372468133,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 1.0057725450143127,
+          "von_mises_MPa": 1.7666198549782568,
+          "fatigue_alternating_equivalent_MPa": 1.7666198549782568,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.10995548435239456,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.29361620372468133,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 1.508658817521469,
+          "von_mises_MPa": 2.6295179706831298,
+          "fatigue_alternating_equivalent_MPa": 2.6295179706831298,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.10995548435239456,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.29361620372468133,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 2.0115450900286254,
+          "von_mises_MPa": 3.4964484012701385,
+          "fatigue_alternating_equivalent_MPa": 3.4964484012701385,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.10995548435239456,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.29361620372468133,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 2.514431362535782,
+          "von_mises_MPa": 4.36500924464088,
+          "fatigue_alternating_equivalent_MPa": 4.36500924464088,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.10995548435239456,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.29361620372468133,
+          "nominal_torsional_shear_MPa": 1.0057725450143127,
+          "peak_torsional_shear_MPa": 3.017317635042938,
+          "von_mises_MPa": 5.234388943068047,
+          "fatigue_alternating_equivalent_MPa": 5.234388943068047,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "centre",
+      "step_role": "right_7204_abutment28_to_main18",
+      "x_root_mm": -226.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.32579081913826713,
+      "branch_torque_Nm": 1.5798638192996373,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.5690120085576175,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.294694236601933,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 1.3796605555751895,
+          "von_mises_MPa": 2.7178342319060564,
+          "fatigue_alternating_equivalent_MPa": 2.7178342319060564,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.5690120085576175,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.294694236601933,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.069490833362784,
+          "von_mises_MPa": 3.8111166466546305,
+          "fatigue_alternating_equivalent_MPa": 3.8111166466546305,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.5690120085576175,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.294694236601933,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 2.759321111150379,
+          "von_mises_MPa": 4.9515444206440025,
+          "fatigue_alternating_equivalent_MPa": 4.9515444206440025,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.5690120085576175,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.294694236601933,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 3.449151388937974,
+          "von_mises_MPa": 6.112787341117677,
+          "fatigue_alternating_equivalent_MPa": 6.112787341117677,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.5690120085576175,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 1.294694236601933,
+          "nominal_torsional_shear_MPa": 1.3796605555751895,
+          "peak_torsional_shear_MPa": 4.138981666725568,
+          "von_mises_MPa": 7.284898137843888,
+          "fatigue_alternating_equivalent_MPa": 7.284898137843888,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "step_role": "main18_to_left_outboard_shoulder22",
+      "x_root_mm": -430.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.5607329590530168,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.7259079866088163,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.46445699799504,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 7.515537642902937,
+          "fatigue_alternating_equivalent_MPa": 7.515537642902937,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.7259079866088163,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.46445699799504,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 8.651643386698046,
+          "fatigue_alternating_equivalent_MPa": 8.651643386698046,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.7259079866088163,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.46445699799504,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 10.02824069370012,
+          "fatigue_alternating_equivalent_MPa": 10.02824069370012,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.7259079866088163,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.46445699799504,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 11.559729253855908,
+          "fatigue_alternating_equivalent_MPa": 11.559729253855908,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.7259079866088163,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.46445699799504,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 13.192275024634798,
+          "fatigue_alternating_equivalent_MPa": 13.192275024634798,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "step_role": "left_outboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -425.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 2.3820864428681294,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 7.189254300532672,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279765,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 3.8243235924061123,
+          "von_mises_MPa": 22.13159730165367,
+          "fatigue_alternating_equivalent_MPa": 22.13159730165367,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 7.189254300532672,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279765,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 5.736485388609168,
+          "von_mises_MPa": 23.337802813149345,
+          "fatigue_alternating_equivalent_MPa": 23.337802813149345,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 7.189254300532672,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279765,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 7.648647184812225,
+          "von_mises_MPa": 24.928631281670278,
+          "fatigue_alternating_equivalent_MPa": 24.928631281670278,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 7.189254300532672,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279765,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 9.560808981015281,
+          "von_mises_MPa": 26.83576813543166,
+          "fatigue_alternating_equivalent_MPa": 26.83576813543166,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 7.189254300532672,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279765,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 11.472970777218336,
+          "von_mises_MPa": 28.99686917011869,
+          "fatigue_alternating_equivalent_MPa": 28.99686917011869,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "step_role": "nu202_journal15_to_left_inboard_shoulder22",
+      "x_root_mm": -414.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 3.1238145968048645,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 9.427826429802389,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.6924694113252,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 3.8243235924061123,
+          "von_mises_MPa": 28.47365826365632,
+          "fatigue_alternating_equivalent_MPa": 28.47365826365632,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 9.427826429802389,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.6924694113252,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 5.736485388609168,
+          "von_mises_MPa": 29.42099005707254,
+          "fatigue_alternating_equivalent_MPa": 29.42099005707254,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 9.427826429802389,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.6924694113252,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 7.648647184812225,
+          "von_mises_MPa": 30.698180294121503,
+          "fatigue_alternating_equivalent_MPa": 30.698180294121503,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 9.427826429802389,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.6924694113252,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 9.560808981015281,
+          "von_mises_MPa": 32.26608230342769,
+          "fatigue_alternating_equivalent_MPa": 32.26608230342769,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 9.427826429802389,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.6924694113252,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 11.472970777218336,
+          "von_mises_MPa": 34.08460117797918,
+          "fatigue_alternating_equivalent_MPa": 34.08460117797918,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "step_role": "left_inboard_shoulder22_to_main18",
+      "x_root_mm": -409.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 2.9767085328441665,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 5.1989890496128695,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.329338080879445,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 12.91149407681342,
+          "fatigue_alternating_equivalent_MPa": 12.91149407681342,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 5.1989890496128695,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.329338080879445,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 13.604201796661686,
+          "fatigue_alternating_equivalent_MPa": 13.604201796661686,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 5.1989890496128695,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.329338080879445,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 14.518573781349188,
+          "fatigue_alternating_equivalent_MPa": 14.518573781349188,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 5.1989890496128695,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.329338080879445,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 15.61572008125623,
+          "fatigue_alternating_equivalent_MPa": 15.61572008125623,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 5.1989890496128695,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.329338080879445,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 16.859996843395315,
+          "fatigue_alternating_equivalent_MPa": 16.859996843395315,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "step_role": "main18_to_right_inboard_shoulder22",
+      "x_root_mm": -30.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 3.028038219308931,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 5.288639237028227,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.541942388969005,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 13.114664336961948,
+          "fatigue_alternating_equivalent_MPa": 13.114664336961948,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 5.288639237028227,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.541942388969005,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 13.797175359467117,
+          "fatigue_alternating_equivalent_MPa": 13.797175359467117,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 5.288639237028227,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.541942388969005,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 14.699548497150298,
+          "fatigue_alternating_equivalent_MPa": 14.699548497150298,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 5.288639237028227,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.541942388969005,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 15.78412034393246,
+          "fatigue_alternating_equivalent_MPa": 15.78412034393246,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 5.288639237028227,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 12.541942388969005,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 17.016087533122693,
+          "fatigue_alternating_equivalent_MPa": 17.016087533122693,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "step_role": "right_inboard_shoulder22_to_nu202_journal15",
+      "x_root_mm": -25.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 3.1506723545361863,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 9.508884466487272,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.930562169836588,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 3.8243235924061123,
+          "von_mises_MPa": 28.70527226732763,
+          "fatigue_alternating_equivalent_MPa": 28.70527226732763,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 9.508884466487272,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.930562169836588,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 5.736485388609168,
+          "von_mises_MPa": 29.645203608076066,
+          "fatigue_alternating_equivalent_MPa": 29.645203608076066,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 9.508884466487272,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.930562169836588,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 7.648647184812225,
+          "von_mises_MPa": 30.913131746821037,
+          "fatigue_alternating_equivalent_MPa": 30.913131746821037,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 9.508884466487272,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.930562169836588,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 9.560808981015281,
+          "von_mises_MPa": 32.47065611036361,
+          "fatigue_alternating_equivalent_MPa": 32.47065611036361,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 9.508884466487272,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 27.930562169836588,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 11.472970777218336,
+          "von_mises_MPa": 34.27832374092736,
+          "fatigue_alternating_equivalent_MPa": 34.27832374092736,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "step_role": "nu202_journal15_to_right_outboard_shoulder22",
+      "x_root_mm": -14.5,
+      "D_mm": 22.0,
+      "d_mm": 15.0,
+      "fillet_r_mm": 0.3,
+      "local_resultant_bending_moment_Nm": 2.382086442868082,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.937312180863479,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 7.189254300532528,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279342,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 3.8243235924061123,
+          "von_mises_MPa": 22.131597301653265,
+          "fatigue_alternating_equivalent_MPa": 22.131597301653265,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 7.189254300532528,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279342,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 5.736485388609168,
+          "von_mises_MPa": 23.33780281314896,
+          "fatigue_alternating_equivalent_MPa": 23.33780281314896,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 7.189254300532528,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279342,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 7.648647184812225,
+          "von_mises_MPa": 24.92863128166992,
+          "fatigue_alternating_equivalent_MPa": 24.92863128166992,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 7.189254300532528,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279342,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 9.560808981015281,
+          "von_mises_MPa": 26.83576813543133,
+          "fatigue_alternating_equivalent_MPa": 26.83576813543133,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 7.189254300532528,
+          "Ktb_bending": 2.937312180863479,
+          "peak_bending_MPa": 21.117084228279342,
+          "nominal_torsional_shear_MPa": 3.8243235924061123,
+          "peak_torsional_shear_MPa": 11.472970777218336,
+          "von_mises_MPa": 28.99686917011838,
+          "fatigue_alternating_equivalent_MPa": 28.99686917011838,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "step_role": "right_outboard_shoulder22_to_main18",
+      "x_root_mm": -9.5,
+      "D_mm": 22.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.560732959052944,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.371487603305785,
+      "Kts_torsion_closed_form": 1.8214567993989486,
+      "torsion_formula_range_status": "WITHIN_RANGE",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.7259079866086893,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.464456997994739,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 7.515537642902679,
+          "fatigue_alternating_equivalent_MPa": 7.515537642902679,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.7259079866086893,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.464456997994739,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 8.651643386697822,
+          "fatigue_alternating_equivalent_MPa": 8.651643386697822,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.7259079866086893,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.464456997994739,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 10.028240693699924,
+          "fatigue_alternating_equivalent_MPa": 10.028240693699924,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.7259079866086893,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.464456997994739,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 11.55972925385574,
+          "fatigue_alternating_equivalent_MPa": 11.55972925385574,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.7259079866086893,
+          "Ktb_bending": 2.371487603305785,
+          "peak_bending_MPa": 6.464456997994739,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 13.192275024634652,
+          "fatigue_alternating_equivalent_MPa": 13.192275024634652,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "centre",
+      "step_role": "main18_to_left_7204_abutment28",
+      "x_root_mm": -260.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 1.4188591442054397,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 2.478117381085675,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 5.638552864723628,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 6.8181654564293925,
+          "fatigue_alternating_equivalent_MPa": 6.8181654564293925,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 2.478117381085675,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 5.638552864723628,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 8.053260670061043,
+          "fatigue_alternating_equivalent_MPa": 8.053260670061043,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 2.478117381085675,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 5.638552864723628,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 9.51681068111261,
+          "fatigue_alternating_equivalent_MPa": 9.51681068111261,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 2.478117381085675,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 5.638552864723628,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 11.118966433612796,
+          "fatigue_alternating_equivalent_MPa": 11.118966433612796,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 2.478117381085675,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 5.638552864723628,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 12.807817708530951,
+          "fatigue_alternating_equivalent_MPa": 12.807817708530951,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "centre",
+      "step_role": "left_7204_abutment28_to_journal20",
+      "x_root_mm": -257.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 1.5074966310306122,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 1.919404324183208,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 5.125421568543506,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 1.613386515546328,
+          "von_mises_MPa": 5.837721678954139,
+          "fatigue_alternating_equivalent_MPa": 5.837721678954139,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 1.919404324183208,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 5.125421568543506,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 2.4200797733194923,
+          "von_mises_MPa": 6.621201143522325,
+          "fatigue_alternating_equivalent_MPa": 6.621201143522325,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 1.919404324183208,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 5.125421568543506,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 3.226773031092656,
+          "von_mises_MPa": 7.583280216229098,
+          "fatigue_alternating_equivalent_MPa": 7.583280216229098,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 1.919404324183208,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 5.125421568543506,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 4.03346628886582,
+          "von_mises_MPa": 8.664669478147566,
+          "fatigue_alternating_equivalent_MPa": 8.664669478147566,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 1.919404324183208,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 5.125421568543506,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 4.840159546638985,
+          "von_mises_MPa": 9.826056155246238,
+          "fatigue_alternating_equivalent_MPa": 9.826056155246238,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "centre",
+      "step_role": "right_7204_journal20_to_abutment28",
+      "x_root_mm": -229.0,
+      "D_mm": 28.0,
+      "d_mm": 20.0,
+      "fillet_r_mm": 0.5,
+      "local_resultant_bending_moment_Nm": 0.09348981310333222,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.6703188608916992,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.11903492707306215,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.3178612108680658,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 1.613386515546328,
+          "von_mises_MPa": 2.8124871368620834,
+          "fatigue_alternating_equivalent_MPa": 2.8124871368620834,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.11903492707306215,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.3178612108680658,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 2.4200797733194923,
+          "von_mises_MPa": 4.203735728737582,
+          "fatigue_alternating_equivalent_MPa": 4.203735728737582,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.11903492707306215,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.3178612108680658,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 3.226773031092656,
+          "von_mises_MPa": 5.597966446124447,
+          "fatigue_alternating_equivalent_MPa": 5.597966446124447,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.11903492707306215,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.3178612108680658,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 4.03346628886582,
+          "von_mises_MPa": 6.993395931850673,
+          "fatigue_alternating_equivalent_MPa": 6.993395931850673,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.11903492707306215,
+          "Ktb_bending": 2.6703188608916992,
+          "peak_bending_MPa": 0.3178612108680658,
+          "nominal_torsional_shear_MPa": 1.613386515546328,
+          "peak_torsional_shear_MPa": 4.840159546638985,
+          "von_mises_MPa": 8.38942602685881,
+          "fatigue_alternating_equivalent_MPa": 8.38942602685881,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "centre",
+      "step_role": "right_7204_abutment28_to_main18",
+      "x_root_mm": -226.0,
+      "D_mm": 28.0,
+      "d_mm": 18.0,
+      "fillet_r_mm": 0.8,
+      "local_resultant_bending_moment_Nm": 0.5141535986376811,
+      "branch_torque_Nm": 2.53430161232059,
+      "Kt_bending": 2.2753372813411086,
+      "Kts_torsion_closed_form": null,
+      "torsion_formula_range_status": "OUTSIDE_PUBLISHED_CORRELATION_RANGE_REQUIRE_FEA",
+      "stress_sensitivity": [
+        {
+          "Kts_sensitivity": 1.0,
+          "nominal_bending_MPa": 0.8979982083036856,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.0432488019308943,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 2.213150227086871,
+          "von_mises_MPa": 4.343842475223525,
+          "fatigue_alternating_equivalent_MPa": 4.343842475223525,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 1.5,
+          "nominal_bending_MPa": 0.8979982083036856,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.0432488019308943,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 3.319725340630306,
+          "von_mises_MPa": 6.102179502297605,
+          "fatigue_alternating_equivalent_MPa": 6.102179502297605,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.0,
+          "nominal_bending_MPa": 0.8979982083036856,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.0432488019308943,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 4.426300454173742,
+          "von_mises_MPa": 7.934183814258908,
+          "fatigue_alternating_equivalent_MPa": 7.934183814258908,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 2.5,
+          "nominal_bending_MPa": 0.8979982083036856,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.0432488019308943,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 5.532875567717177,
+          "von_mises_MPa": 9.79862244451316,
+          "fatigue_alternating_equivalent_MPa": 9.79862244451316,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        },
+        {
+          "Kts_sensitivity": 3.0,
+          "nominal_bending_MPa": 0.8979982083036856,
+          "Ktb_bending": 2.2753372813411086,
+          "peak_bending_MPa": 2.0432488019308943,
+          "nominal_torsional_shear_MPa": 2.213150227086871,
+          "peak_torsional_shear_MPa": 6.639450681260612,
+          "von_mises_MPa": 11.679973532216076,
+          "fatigue_alternating_equivalent_MPa": 11.679973532216076,
+          "fatigue_life_interpretation": "fully reversed rotating bending and fully reversed drive torque assumed; sensitivity only, no material endurance limit selected"
+        }
+      ]
+    }
+  ],
+  "fatigue_sensitivity": [
+    {
+      "assumed_corrected_endurance_limit_MPa": 100.0,
+      "worst_case_equivalent_alternating_stress_MPa": 34.27832374092736,
+      "endurance_limit_over_stress_ratio": 2.917295511758143,
+      "status": "sensitivity only; Se is not established for a selected material, surface, size, reliability, temperature or manufacturing process"
+    },
+    {
+      "assumed_corrected_endurance_limit_MPa": 150.0,
+      "worst_case_equivalent_alternating_stress_MPa": 34.27832374092736,
+      "endurance_limit_over_stress_ratio": 4.375943267637215,
+      "status": "sensitivity only; Se is not established for a selected material, surface, size, reliability, temperature or manufacturing process"
+    },
+    {
+      "assumed_corrected_endurance_limit_MPa": 200.0,
+      "worst_case_equivalent_alternating_stress_MPa": 34.27832374092736,
+      "endurance_limit_over_stress_ratio": 5.834591023516286,
+      "status": "sensitivity only; Se is not established for a selected material, surface, size, reliability, temperature or manufacturing process"
+    },
+    {
+      "assumed_corrected_endurance_limit_MPa": 250.0,
+      "worst_case_equivalent_alternating_stress_MPa": 34.27832374092736,
+      "endurance_limit_over_stress_ratio": 7.293238779395358,
+      "status": "sensitivity only; Se is not established for a selected material, surface, size, reliability, temperature or manufacturing process"
+    }
+  ],
+  "yield_sensitivity": [
+    {
+      "assumed_yield_strength_MPa": 250.0,
+      "worst_case_notch_vm_MPa": 34.27832374092736,
+      "yield_strength_over_peak_vm_ratio": 7.293238779395358,
+      "status": "sensitivity only; material condition and certified Re are not selected"
+    },
+    {
+      "assumed_yield_strength_MPa": 300.0,
+      "worst_case_notch_vm_MPa": 34.27832374092736,
+      "yield_strength_over_peak_vm_ratio": 8.75188653527443,
+      "status": "sensitivity only; material condition and certified Re are not selected"
+    },
+    {
+      "assumed_yield_strength_MPa": 340.0,
+      "worst_case_notch_vm_MPa": 34.27832374092736,
+      "yield_strength_over_peak_vm_ratio": 9.918804739977688,
+      "status": "sensitivity only; material condition and certified Re are not selected"
+    },
+    {
+      "assumed_yield_strength_MPa": 400.0,
+      "worst_case_notch_vm_MPa": 34.27832374092736,
+      "yield_strength_over_peak_vm_ratio": 11.669182047032573,
+      "status": "sensitivity only; material condition and certified Re are not selected"
+    }
+  ],
+  "material_reference": {
+    "designation": "C45E +N (illustrative only)",
+    "minimum_yield_for_>16_to_100mm_stock_MPa": 305.0,
+    "minimum_tensile_strength_for_>16_to_100mm_stock_MPa": 580.0,
+    "source": "Mipart C45E datasheet, September 2021; actual stock certificate required"
+  },
+  "method": {
+    "beam": "Euler-Bernoulli variable-section 1D FEM; diameters 15, 18, 20, 22 and 28 mm; both fixed 7204 seats and both NU202 journals included; gear loads and self-weight in orthogonal planes",
+    "notch_bending": "stepped-round-shaft shoulder-fillet Kt polynomial; D/d and h/r ranges checked",
+    "notch_torsion": "published Kts polynomial only available over h/r 0.25-4; Kts sensitivity 1-3 used when out of range; do not interpret a selected factor",
+    "fatigue": "rotating bending treated fully reversed; lifting/lowering torque treated fully reversed for conservative comparison; Goodman not evaluated because no mean stress/material Se",
+    "material": "C45E +N datasheet values are a reference case only, not a material selection; no certified stock"
+  },
+  "limitations": [
+    "No 3D elastic FEA of the 3D fillet, collar and bearing interface; torsion Kts at the bearing-adjacent steps is outside the cited correlation range.",
+    "Kt bending polynomial is a theoretical shoulder-fillet estimate; local geometry, tool runout and bearing chamfer contact require drawing verification.",
+    "No notch sensitivity q, corrected endurance limit Se, Goodman/ASME elliptic diagram, Miner damage or finite-life S-N calculation is completed.",
+    "C45E +N values are an illustrative supplier datasheet reference, not a purchased/certified material lot.",
+    "No axial stress from signed bevel thrust, fretting, hub fit, keyway/spline stress, gear tooth contact or bearing fit pressure is included.",
+    "Load reversals are simplified; actual bevel force vectors must be resolved in both drive directions.",
+    "No bearing life, lubrication, housing stiffness or physical test has been performed.",
+    "The central 7204 stack is represented by two Ø20 x 14 mm journals and integral Ø28 abutment collars; fit, preload and actual ring clamping remain unresolved.",
+    "The NU202 inner rings are conceptually flanked by Ø22 collars on both sides; final axial face contact, fit and tolerance stack remain unresolved.",
+    "No V3 CAD is changed."
+  ],
+  "sources": [
+    "SKF NU202 ECP technical data and abutment dimensions: https://documents.klium.com/0e214905-ddc2-4fd9-ab03-3467b97b941e/en/technical-data-sheet-skf-nu-202-ecp-nu-202-ecp-en.pdf",
+    "Shoulder-fillet Kt equations adapted from Pilkey, Formulas for Stress, Strain, and Structural Matrices, as transcribed by Amesweb: https://amesweb.info/stress-concentration-factor-calculator/shaft-shoulder-fillet.aspx",
+    "C45E material data sheet (minimum Re/Rm in normalized condition): https://mipmipprocms.blob.core.windows.net/mipart-cms/assets/cms/mipart_Material_data_sheet_Steel_1_1191_C45_E_September2021_51770782a6.pdf",
+    "SKF bearing rings axial location; internally floating cylindrical roller bearings can have both rings secured: https://www.skf.com/group/products/super-precision-bearings/principles/bearing-selection-process/bearing-interfaces/axial-location-of-bearing-rings"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v7_rhs_cheek_attachment_screen_v1",
+  "status": "geometry_and_first_order_load_path_screen_only",
+  "decision": "LEGACY_FULL_PERIMETER_WELD_ASSUMPTION_NOT_SUPPORTED_BY_FLAT_SIDEWALL_OVERLAP; LOCAL_RHS_WALL_AND_WELD_REMAIN_UNQUALIFIED",
+  "source_reports": {
+    "v7_cad": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v7_structural_keeper_concept.json",
+    "v7_strength": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v7_keeper_strength_screen_v1.json",
+    "actuator_sensitivity": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/twin_rail_v2_actuator_force_screen_v1.json"
+  },
+  "geometry": {
+    "host_RHS_outer_W_H_t_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "flat_side_wall_Z_range_mm": [
+      -39.5,
+      39.5
+    ],
+    "cheek_X_range_mm": [
+      3.0,
+      25.0
+    ],
+    "cheek_Z_range_mm": [
+      32.5,
+      56.5
+    ],
+    "cheek_X_by_Z_mm": [
+      22.0,
+      24.0
+    ],
+    "flat_side_wall_overlap_X_by_Z_mm": [
+      22.0,
+      7.0
+    ],
+    "flat_side_wall_overlap_area_mm2": 154.0,
+    "flat_side_wall_overlap_fraction_of_cheek_height": 0.2916666666666667,
+    "cheek_height_above_flat_side_wall_mm": 17.0,
+    "flat_overlap_patch_Z_centre_mm": 36.0,
+    "load_line_Z_mm": 44.5,
+    "in_plane_eccentricity_to_patch_centroid_mm": 8.5,
+    "out_of_plane_eccentricity_from_RHS_outer_wall_mm": 16.75,
+    "actual_flat_overlap_rectangular_perimeter_mm": 58.0,
+    "legacy_full_cheek_perimeter_mm": 92.0,
+    "effective_weld_throat_sensitivity_mm_not_selected": 2.0,
+    "flat_overlap_warning": "Only 7 mm of the 24 mm cheek height overlaps the flat side-wall panel in the current V7 geometry. The RHS roof is hidden in the cutaway; its edge/corner contribution is not modelled. A full 22 x 24 mm perimeter weld is therefore not justified by the flat-wall contact geometry."
+  },
+  "global_RHS_idealization": {
+    "one_flat_side_wall_area_mm2": 355.5,
+    "closed_cell_midline_dimensions_mm": [
+      71.5,
+      83.5
+    ],
+    "closed_cell_midline_area_mm2": 5970.25,
+    "assumption": "closed RHS with uniform 4.5 mm wall, load already spread into the full section"
+  },
+  "load_scenarios": [
+    {
+      "id": "V6_reported_load_1p229kN",
+      "axial_design_load_N": 1228.831542077611,
+      "basis": "Legacy V2 drag-screen basis, mu=0.30 and factor 2; not recalibrated for final V7 moving mass."
+    },
+    {
+      "id": "prior_actuator_high_sensitivity_2p176kN",
+      "axial_design_load_N": 2175.5319994032784,
+      "basis": "Legacy I1 sensitivity, mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s travel and factor 2; not a measured actuator stall or limit force."
+    }
+  ],
+  "rows": [
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cheek_to_RHS_actual_flat_overlap_surrogate",
+      "check": "rectangular_22x7_weld_group_indicator_not_code_check",
+      "load_N": 1228.831542,
+      "effective_throat_assumed_mm": 2.0,
+      "flat_overlap_perimeter_mm": 58.0,
+      "direct_line_shear_N_per_mm": 21.186751,
+      "in_plane_moment_Nmm": 10445.068108,
+      "max_torsional_line_shear_N_per_mm": 29.662117,
+      "out_of_plane_moment_Nmm": 20582.92833,
+      "max_normal_line_force_N_per_mm": 65.273557,
+      "weld_shear_indicator_MPa": 25.424434,
+      "weld_normal_indicator_MPa": 32.636779,
+      "weld_von_mises_indicator_MPa": 54.812086,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy V2 drag-screen basis, mu=0.30 and factor 2; not recalibrated for final V7 moving mass. Assumes a rectangular perimeter around the 22 x 7 mm flat-wall overlap, a 2 mm effective throat, elastic line-weld distribution and full force on one cheek. Not an AWS/EN weld-code check; roof-edge contact, local wall bending, weld access, base-metal failure and fatigue are unresolved."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "V7_cheek_to_RHS_legacy_full_face_assumption",
+      "check": "full_22x24_perimeter_optimistic_reference_only",
+      "load_N": 1228.831542,
+      "effective_throat_assumed_mm": 2.0,
+      "flat_overlap_perimeter_mm": 92.0,
+      "direct_line_shear_N_per_mm": 13.356865,
+      "in_plane_moment_Nmm": 0.0,
+      "max_torsional_line_shear_N_per_mm": 0.0,
+      "out_of_plane_moment_Nmm": 20582.92833,
+      "max_normal_line_force_N_per_mm": 29.85918,
+      "weld_shear_indicator_MPa": 6.678432,
+      "weld_normal_indicator_MPa": 14.92959,
+      "weld_von_mises_indicator_MPa": 18.886425,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy V2 drag-screen basis, mu=0.30 and factor 2; not recalibrated for final V7 moving mass. Retained only as the former full 22 x 24 mm weld-group assumption; it is not supported by flat side-wall overlap geometry and is not a design result."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "host_RHS_flat_side_wall_global_membrane",
+      "check": "one_side_wall_full_axial_force_uniform_distribution",
+      "load_N": 1228.831542,
+      "effective_throat_assumed_mm": null,
+      "flat_overlap_perimeter_mm": null,
+      "direct_line_shear_N_per_mm": null,
+      "in_plane_moment_Nmm": null,
+      "max_torsional_line_shear_N_per_mm": null,
+      "out_of_plane_moment_Nmm": null,
+      "max_normal_line_force_N_per_mm": null,
+      "weld_shear_indicator_MPa": null,
+      "weld_normal_indicator_MPa": null,
+      "weld_von_mises_indicator_MPa": 3.456629,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy V2 drag-screen basis, mu=0.30 and factor 2; not recalibrated for final V7 moving mass. Uniform longitudinal membrane stress F/[4.5 x 79.0 mm] after load spreads over the full flat side wall. Global idealization only; no local concentration or shell buckling."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "host_RHS_closed_section_global_torsion",
+      "check": "Bredt_thin_wall_torsion_after_full_section_load_spread",
+      "load_N": 1228.831542,
+      "effective_throat_assumed_mm": null,
+      "flat_overlap_perimeter_mm": null,
+      "direct_line_shear_N_per_mm": null,
+      "in_plane_moment_Nmm": null,
+      "max_torsional_line_shear_N_per_mm": 1.723791,
+      "out_of_plane_moment_Nmm": 20582.92833,
+      "max_normal_line_force_N_per_mm": null,
+      "weld_shear_indicator_MPa": null,
+      "weld_normal_indicator_MPa": null,
+      "weld_von_mises_indicator_MPa": 0.383065,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy V2 drag-screen basis, mu=0.30 and factor 2; not recalibrated for final V7 moving mass. Idealized closed, uniform-thickness RHS; midline enclosed area=5970.2 mm2. Applies only after torque is distributed around the closed cell; does not qualify the local 4.5 mm wall or cheek attachment."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cheek_to_RHS_actual_flat_overlap_surrogate",
+      "check": "rectangular_22x7_weld_group_indicator_not_code_check",
+      "load_N": 2175.531999,
+      "effective_throat_assumed_mm": 2.0,
+      "flat_overlap_perimeter_mm": 58.0,
+      "direct_line_shear_N_per_mm": 37.509172,
+      "in_plane_moment_Nmm": 18492.021995,
+      "max_torsional_line_shear_N_per_mm": 52.51402,
+      "out_of_plane_moment_Nmm": 36440.16099,
+      "max_normal_line_force_N_per_mm": 115.560764,
+      "weld_shear_indicator_MPa": 45.011596,
+      "weld_normal_indicator_MPa": 57.780382,
+      "weld_von_mises_indicator_MPa": 97.039703,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy I1 sensitivity, mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s travel and factor 2; not a measured actuator stall or limit force. Assumes a rectangular perimeter around the 22 x 7 mm flat-wall overlap, a 2 mm effective throat, elastic line-weld distribution and full force on one cheek. Not an AWS/EN weld-code check; roof-edge contact, local wall bending, weld access, base-metal failure and fatigue are unresolved."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "V7_cheek_to_RHS_legacy_full_face_assumption",
+      "check": "full_22x24_perimeter_optimistic_reference_only",
+      "load_N": 2175.531999,
+      "effective_throat_assumed_mm": 2.0,
+      "flat_overlap_perimeter_mm": 92.0,
+      "direct_line_shear_N_per_mm": 23.647087,
+      "in_plane_moment_Nmm": 0.0,
+      "max_torsional_line_shear_N_per_mm": 0.0,
+      "out_of_plane_moment_Nmm": 36440.16099,
+      "max_normal_line_force_N_per_mm": 52.862903,
+      "weld_shear_indicator_MPa": 11.823543,
+      "weld_normal_indicator_MPa": 26.431451,
+      "weld_von_mises_indicator_MPa": 33.436659,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy I1 sensitivity, mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s travel and factor 2; not a measured actuator stall or limit force. Retained only as the former full 22 x 24 mm weld-group assumption; it is not supported by flat side-wall overlap geometry and is not a design result."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "host_RHS_flat_side_wall_global_membrane",
+      "check": "one_side_wall_full_axial_force_uniform_distribution",
+      "load_N": 2175.531999,
+      "effective_throat_assumed_mm": null,
+      "flat_overlap_perimeter_mm": null,
+      "direct_line_shear_N_per_mm": null,
+      "in_plane_moment_Nmm": null,
+      "max_torsional_line_shear_N_per_mm": null,
+      "out_of_plane_moment_Nmm": null,
+      "max_normal_line_force_N_per_mm": null,
+      "weld_shear_indicator_MPa": null,
+      "weld_normal_indicator_MPa": null,
+      "weld_von_mises_indicator_MPa": 6.11964,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy I1 sensitivity, mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s travel and factor 2; not a measured actuator stall or limit force. Uniform longitudinal membrane stress F/[4.5 x 79.0 mm] after load spreads over the full flat side wall. Global idealization only; no local concentration or shell buckling."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "host_RHS_closed_section_global_torsion",
+      "check": "Bredt_thin_wall_torsion_after_full_section_load_spread",
+      "load_N": 2175.531999,
+      "effective_throat_assumed_mm": null,
+      "flat_overlap_perimeter_mm": null,
+      "direct_line_shear_N_per_mm": null,
+      "in_plane_moment_Nmm": null,
+      "max_torsional_line_shear_N_per_mm": 3.051812,
+      "out_of_plane_moment_Nmm": 36440.16099,
+      "max_normal_line_force_N_per_mm": null,
+      "weld_shear_indicator_MPa": null,
+      "weld_normal_indicator_MPa": null,
+      "weld_von_mises_indicator_MPa": 0.67818,
+      "allowable_MPa": null,
+      "screen_pass": null,
+      "notes": "Legacy I1 sensitivity, mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s travel and factor 2; not a measured actuator stall or limit force. Idealized closed, uniform-thickness RHS; midline enclosed area=5970.2 mm2. Applies only after torque is distributed around the closed cell; does not qualify the local 4.5 mm wall or cheek attachment."
+    }
+  ],
+  "limitations": [
+    "The 2.176 kN value is an old actuator sensitivity, not verified rated thrust, stall force or stop-impact force.",
+    "The 22 x 7 mm patch is the flat side-wall overlap only. Actual roof-edge and corner contact are not represented because the V7 cutaway omits the RHS roof.",
+    "A 2 mm effective weld throat is a sensitivity only; no process, electrode/filler, weld size, joint preparation, weld access, WPS/PQR, welder qualification or inspection level is selected.",
+    "The linear weld-group results are indicators, not AWS D1.1 or EN 1993-1-8 design resistances. No weld-metal strength or direction-specific code interaction has been established.",
+    "Global RHS membrane and Bredt torsion estimates assume the load has spread over the closed section. They do not resolve local wall bending, yielding, crippling, shear lag, corner effects, residual stress or fatigue around the cheek.",
+    "Actual RHS corner radii, seam location, material grade, thickness tolerance, corrosion allowance and manufacturer profile data are unknown.",
+    "No FEA, shell model, fatigue assessment, proof test, physical prototype or vehicle test has been performed."
+  ],
+  "next_design_action": "Develop an independent load-spreading saddle/doubler concept that engages both the side wall and top wall of the closed RHS, then validate exact fit, service/tool access, clearances, weld preparation and local shell stresses. Do not resize the existing cheek weld from this screen alone.",
+  "references": {
+    "AWS_D1_1_2025_scope": "https://www.aws.org/standards-and-publications/codes-and-standards/d1-1/",
+    "AWS_D1_1_2025_web_preview": "https://pubs.aws.org/Download_PDFS/D1.1-D1.1M-2025WebPV.pdf"
+  }
+}

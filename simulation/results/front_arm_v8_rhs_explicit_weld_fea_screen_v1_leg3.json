@@ -1,0 +1,855 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_rhs_explicit_weld_fea_screen_v1",
+  "status": "linear_elastic_explicit_weld_solid_screen_converged_mesh_convergence_pending",
+  "method": "3D structured 8-node hexahedral continuum FEM; SciPy sparse conjugate gradient; 2x2x2 Gauss integration; triangular weld hypotenuse cells use exact cut-area fractions as a uniform-strain stiffness weighting.",
+  "solver_controls": {
+    "preconditioner": "diagonal Jacobi",
+    "cg_max_iterations": 22000,
+    "cg_relative_tolerance": 1e-08,
+    "cg_absolute_tolerance": 1e-09,
+    "RHS_wall_max_element_edge_mm": 0.9,
+    "weld_max_element_edge_mm": 1.0,
+    "weld_leg_size_mm_assumed_not_selected": 3.0
+  },
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "stress": "MPa",
+    "displacement": "mm"
+  },
+  "geometry": {
+    "RHS_outer_W_H_wall_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "saddle_profile": "12 mm U-profile; 22 mm X length; side legs from Z=18 to44; crown Z=44 to56",
+    "saddle_X_range_mm": [
+      3.0,
+      25.0
+    ],
+    "interface": "Host and saddle are separate bodies; load transfers only through explicit triangular weld-solid volumes at the two three-sided C paths. No direct host/saddle tie, roof bond or bearing/friction contact is modeled."
+  },
+  "mesh": {
+    "max_element_edge_mm": 1.4,
+    "weld_max_element_edge_mm": 1.0,
+    "explicit_weld_volume_mesh_mm3": 585.0,
+    "fractional_weld_boundary_elements": 372,
+    "split_interface_policy": "Host and saddle direct-contact nodes are duplicated and are not fused; only weld-solid face nodes are fused to host/saddle parent nodes along the bead interfaces.",
+    "minimum_RHS_wall_through_thickness_elements": 5,
+    "RHS_wall_max_element_edge_mm": 0.9,
+    "element_type": "8-node trilinear hexahedron (fully integrated 2x2x2)",
+    "grid_cells_xyz": [
+      76,
+      78,
+      84
+    ],
+    "active_elements": 116580,
+    "nodes": 140602,
+    "degrees_of_freedom": 421806,
+    "host_elements": 93480,
+    "saddle_elements": 22356,
+    "weld_elements": 744,
+    "stiffness_matrix_nnz": 30259548,
+    "weld_boundary_representation": "Cut hexahedra at each triangular hypotenuse are weighted by the exact local cross-section area fraction; this matches the bead volume but is a sub-cell uniform-strain approximation, not a conforming tetrahedral weld mesh."
+  },
+  "material": {
+    "host_saddle_and_weld_elasticity": "same homogeneous isotropic steel proxy E and nu used for all three bodies; weld metal and HAZ properties are not certified or separately assigned.",
+    "host_and_saddle": "same homogeneous isotropic steel proxy (grade not certified)",
+    "E_MPa": 210000.0,
+    "poisson_ratio": 0.3,
+    "density_kg_m3_assumed_for_mass_elsewhere": 7850,
+    "yield_strength_proxy_MPa": 355.0,
+    "comparison_allowable_Fy_over_FOS": 177.5,
+    "factor_of_safety_comparator": 2.0,
+    "weld_metal": "explicit triangular solid geometry is modeled with parent-material elastic E/nu only; no actual filler strength, HAZ, residual stress, defects or fusion compliance is modeled"
+  },
+  "boundary_conditions": {
+    "proximal_end_X_mm": -40.0,
+    "condition": "all translations fixed at the complete X=-40 mm RHS end section",
+    "distal_end_X_mm": 60.0,
+    "condition_distal": "free",
+    "physical_basis": "Idealized local cantilever; actual chassis attachment stiffness and restraint are unknown."
+  },
+  "weld_geometry": {
+    "layout": "two independent three-sided C-shaped weld groups, one per side leg",
+    "segments_per_side_mm": {
+      "lower_toe_X": 22.0,
+      "front_return_Z": 21.5,
+      "rear_return_Z": 21.5
+    },
+    "total_continuous_weld_length_mm": 130.0,
+    "equal_leg_size_mm_assumed_not_selected": 3.0,
+    "geometric_effective_throat_mm": 2.1213203435596424,
+    "roof_or_upper_edge_weld": "excluded; no weld access or RHS corner radius verified; no roof weld credit",
+    "mesh_leg_resolution_elements_approx": 3.0
+  },
+  "loads": {
+    "base_N": 1228.831542077611,
+    "high_sensitivity_N": 2175.5319994032784,
+    "high_basis": "Legacy I1 sensitivity: mu=0.30, slope 5 deg, hypothetical 500 N lateral tip load, 2 s movement and factor 2; not measured actuator stall/limit thrust.",
+    "application": "Distributed X-direction traction on 4 x4 mm patches centered X=18 mm, Z=44.5 mm on external U-saddle leg faces; no explicit M5 threads/fastener/contact are modeled.",
+    "distributions": [
+      "one_side_full",
+      "symmetric_half_each"
+    ],
+    "base_results": "Scaled from the same converged high-load linear elastic solutions."
+  },
+  "load_case_results": [
+    {
+      "distribution": "one_side_full",
+      "load_N": 2175.5319994032784,
+      "patches": [
+        {
+          "side": "positive",
+          "cell_count": 16,
+          "area_mm2": 16.0,
+          "force_N": 2175.5319994032784
+        }
+      ],
+      "root_fixed_nodes": 1476,
+      "cg_iterations": 5839,
+      "cg_iteration_limit": 22000,
+      "cg_rtol": 1e-08,
+      "cg_atol": 1e-09,
+      "relative_residual": 9.864183967807466e-09,
+      "applied_force_sum_N": 2175.531999403279,
+      "root_reaction_X_N": -2175.5320326481274,
+      "force_balance_error_percent": 1.528125006607943e-06,
+      "maximum_displacement_mm": 0.015173580424815342,
+      "maximum_displacement_node_xyz_mm": [
+        25.0,
+        50.0,
+        56.0
+      ],
+      "solve_seconds": 206.08260011672974,
+      "stress_summary": [
+        {
+          "part": "RHS_host",
+          "region": "all",
+          "element_count": 93480,
+          "von_mises_p95_MPa": 11.885035311806924,
+          "von_mises_p99_MPa": 18.536686558149686,
+          "von_mises_max_gauss_MPa": 132.32173143209593,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            37.55,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.06695794541863055,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.10443203694732217,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.7454745432794136
+        },
+        {
+          "part": "RHS_host",
+          "region": "joint_region_X3_to25",
+          "element_count": 22140,
+          "von_mises_p95_MPa": 9.521495297539234,
+          "von_mises_p99_MPa": 16.494423060535805,
+          "von_mises_max_gauss_MPa": 132.32173143209593,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            37.55,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.05364222702839005,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.09292632710161017,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.7454745432794136
+        },
+        {
+          "part": "V8_saddle",
+          "region": "all",
+          "element_count": 22356,
+          "von_mises_p95_MPa": 16.781836807650443,
+          "von_mises_p99_MPa": 32.668100630312644,
+          "von_mises_max_gauss_MPa": 216.60061309310197,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            38.5,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.0945455594797208,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.18404563735387405,
+          "utilization_vs_S355_Fy_over_FOS2_max": 1.22028514418649
+        },
+        {
+          "part": "V8_saddle",
+          "region": "joint_region_X3_to25",
+          "element_count": 22356,
+          "von_mises_p95_MPa": 16.781836807650443,
+          "von_mises_p99_MPa": 32.668100630312644,
+          "von_mises_max_gauss_MPa": 216.60061309310197,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            38.5,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.0945455594797208,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.18404563735387405,
+          "utilization_vs_S355_Fy_over_FOS2_max": 1.22028514418649
+        },
+        {
+          "part": "fillet_weld_solid",
+          "region": "all",
+          "element_count": 744,
+          "von_mises_p95_MPa": 58.46967305201346,
+          "von_mises_p99_MPa": 109.05618446652853,
+          "von_mises_max_gauss_MPa": 157.59219717850698,
+          "von_mises_max_element_centroid_xyz_mm": [
+            2.5,
+            38.5,
+            39.01136363636364
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": null,
+          "utilization_vs_S355_Fy_over_FOS2_p99": null,
+          "utilization_vs_S355_Fy_over_FOS2_max": null
+        },
+        {
+          "part": "fillet_weld_solid",
+          "region": "lower_toe_X3_to25_only",
+          "element_count": 216,
+          "von_mises_p95_MPa": 18.377704271581507,
+          "von_mises_p99_MPa": 24.037751662427873,
+          "von_mises_max_gauss_MPa": 32.27198230588145,
+          "von_mises_max_element_centroid_xyz_mm": [
+            24.375,
+            38.5,
+            15.5
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": null,
+          "utilization_vs_S355_Fy_over_FOS2_p99": null,
+          "utilization_vs_S355_Fy_over_FOS2_max": null
+        }
+      ]
+    },
+    {
+      "distribution": "symmetric_half_each",
+      "load_N": 2175.5319994032784,
+      "patches": [
+        {
+          "side": "positive",
+          "cell_count": 16,
+          "area_mm2": 16.0,
+          "force_N": 1087.7659997016392
+        },
+        {
+          "side": "negative",
+          "cell_count": 16,
+          "area_mm2": 16.0,
+          "force_N": 1087.7659997016392
+        }
+      ],
+      "root_fixed_nodes": 1476,
+      "cg_iterations": 4242,
+      "cg_iteration_limit": 22000,
+      "cg_rtol": 1e-08,
+      "cg_atol": 1e-09,
+      "relative_residual": 9.963393168777945e-09,
+      "applied_force_sum_N": 2175.531999403279,
+      "root_reaction_X_N": -2175.5319940490754,
+      "force_balance_error_percent": 2.4611007773078656e-07,
+      "maximum_displacement_mm": 0.006100105583350527,
+      "maximum_displacement_node_xyz_mm": [
+        18.0,
+        -50.0,
+        45.25
+      ],
+      "solve_seconds": 148.7200436592102,
+      "stress_summary": [
+        {
+          "part": "RHS_host",
+          "region": "all",
+          "element_count": 93480,
+          "von_mises_p95_MPa": 6.108174298019153,
+          "von_mises_p99_MPa": 10.422513633248437,
+          "von_mises_max_gauss_MPa": 65.03141059756523,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            -37.55,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.03441224956630509,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.05871838666618838,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.36637414421163506
+        },
+        {
+          "part": "RHS_host",
+          "region": "joint_region_X3_to25",
+          "element_count": 22140,
+          "von_mises_p95_MPa": 6.012621470253956,
+          "von_mises_p99_MPa": 9.611537862820368,
+          "von_mises_max_gauss_MPa": 65.03141059756523,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            -37.55,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.033873923776078625,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.054149509086311935,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.36637414421163506
+        },
+        {
+          "part": "V8_saddle",
+          "region": "all",
+          "element_count": 22356,
+          "von_mises_p95_MPa": 10.602841810703161,
+          "von_mises_p99_MPa": 23.15133110332139,
+          "von_mises_max_gauss_MPa": 104.62237719517505,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            -38.5,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.0597343200602995,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.13043003438490924,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.5894218433530989
+        },
+        {
+          "part": "V8_saddle",
+          "region": "joint_region_X3_to25",
+          "element_count": 22356,
+          "von_mises_p95_MPa": 10.602841810703161,
+          "von_mises_p99_MPa": 23.15133110332139,
+          "von_mises_max_gauss_MPa": 104.62237719517505,
+          "von_mises_max_element_centroid_xyz_mm": [
+            3.65,
+            -38.5,
+            40.0
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": 0.0597343200602995,
+          "utilization_vs_S355_Fy_over_FOS2_p99": 0.13043003438490924,
+          "utilization_vs_S355_Fy_over_FOS2_max": 0.5894218433530989
+        },
+        {
+          "part": "fillet_weld_solid",
+          "region": "all",
+          "element_count": 744,
+          "von_mises_p95_MPa": 40.381411125140275,
+          "von_mises_p99_MPa": 60.606044975963606,
+          "von_mises_max_gauss_MPa": 75.98146254437582,
+          "von_mises_max_element_centroid_xyz_mm": [
+            2.5,
+            -38.5,
+            39.01136363636364
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": null,
+          "utilization_vs_S355_Fy_over_FOS2_p99": null,
+          "utilization_vs_S355_Fy_over_FOS2_max": null
+        },
+        {
+          "part": "fillet_weld_solid",
+          "region": "lower_toe_X3_to25_only",
+          "element_count": 216,
+          "von_mises_p95_MPa": 9.063835331106329,
+          "von_mises_p99_MPa": 11.170713544277586,
+          "von_mises_max_gauss_MPa": 12.420755201465296,
+          "von_mises_max_element_centroid_xyz_mm": [
+            24.375,
+            38.5,
+            15.5
+          ],
+          "utilization_vs_S355_Fy_over_FOS2_p95": null,
+          "utilization_vs_S355_Fy_over_FOS2_p99": null,
+          "utilization_vs_S355_Fy_over_FOS2_max": null
+        }
+      ]
+    }
+  ],
+  "stress_results": [
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 93480,
+      "von_mises_p95_MPa": 6.713165457396376,
+      "von_mises_p99_MPa": 10.470296522647452,
+      "von_mises_max_gauss_MPa": 74.74085296409403,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.037820650464204936,
+      "utilization_p99": 0.05898758604308423,
+      "utilization_max": 0.4210752279667269,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 22140,
+      "von_mises_p95_MPa": 5.378139118417523,
+      "von_mises_p99_MPa": 9.316740609064,
+      "von_mises_max_gauss_MPa": 74.74085296409403,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.030299375315028295,
+      "utilization_p99": 0.05248867948768451,
+      "utilization_max": 0.4210752279667269,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 9.479083924711878,
+      "von_mises_p99_MPa": 18.452310738387002,
+      "von_mises_max_gauss_MPa": 122.34509328070487,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.05340328971668663,
+      "utilization_p99": 0.10395668021626481,
+      "utilization_max": 0.6892681311589006,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 9.479083924711878,
+      "von_mises_p99_MPa": 18.452310738387002,
+      "von_mises_max_gauss_MPa": 122.34509328070487,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.05340328971668663,
+      "utilization_p99": 0.10395668021626481,
+      "utilization_max": 0.6892681311589006,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "region": "all",
+      "element_count": 744,
+      "von_mises_p95_MPa": 33.0261189083805,
+      "von_mises_p99_MPa": 61.59949813096862,
+      "von_mises_max_gauss_MPa": 89.01466985150329,
+      "von_mises_max_element_centroid_xyz_mm": [
+        2.5,
+        38.5,
+        39.01136363636364
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "region": "lower_toe_X3_to25_only",
+      "element_count": 216,
+      "von_mises_p95_MPa": 10.380496672118852,
+      "von_mises_p99_MPa": 13.577528370771795,
+      "von_mises_max_gauss_MPa": 18.228566527044908,
+      "von_mises_max_element_centroid_xyz_mm": [
+        24.375,
+        38.5,
+        15.5
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 93480,
+      "von_mises_p95_MPa": 11.885035311806924,
+      "von_mises_p99_MPa": 18.536686558149686,
+      "von_mises_max_gauss_MPa": 132.32173143209593,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.06695794541863055,
+      "utilization_p99": 0.10443203694732217,
+      "utilization_max": 0.7454745432794136,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 22140,
+      "von_mises_p95_MPa": 9.521495297539234,
+      "von_mises_p99_MPa": 16.494423060535805,
+      "von_mises_max_gauss_MPa": 132.32173143209593,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.05364222702839005,
+      "utilization_p99": 0.09292632710161017,
+      "utilization_max": 0.7454745432794136,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 16.781836807650443,
+      "von_mises_p99_MPa": 32.668100630312644,
+      "von_mises_max_gauss_MPa": 216.60061309310197,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.0945455594797208,
+      "utilization_p99": 0.18404563735387405,
+      "utilization_max": 1.22028514418649,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 16.781836807650443,
+      "von_mises_p99_MPa": 32.668100630312644,
+      "von_mises_max_gauss_MPa": 216.60061309310197,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.0945455594797208,
+      "utilization_p99": 0.18404563735387405,
+      "utilization_max": 1.22028514418649,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "region": "all",
+      "element_count": 744,
+      "von_mises_p95_MPa": 58.46967305201346,
+      "von_mises_p99_MPa": 109.05618446652853,
+      "von_mises_max_gauss_MPa": 157.59219717850698,
+      "von_mises_max_element_centroid_xyz_mm": [
+        2.5,
+        38.5,
+        39.01136363636364
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "one_side_full",
+      "part": "fillet_weld_solid",
+      "region": "lower_toe_X3_to25_only",
+      "element_count": 216,
+      "von_mises_p95_MPa": 18.377704271581507,
+      "von_mises_p99_MPa": 24.037751662427873,
+      "von_mises_max_gauss_MPa": 32.27198230588145,
+      "von_mises_max_element_centroid_xyz_mm": [
+        24.375,
+        38.5,
+        15.5
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 93480,
+      "von_mises_p95_MPa": 3.4501525346317528,
+      "von_mises_p99_MPa": 5.88707199148647,
+      "von_mises_max_gauss_MPa": 36.73246295159411,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.019437479068347904,
+      "utilization_p99": 0.03316660276893786,
+      "utilization_max": 0.20694345324841748,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 22140,
+      "von_mises_p95_MPa": 3.3961802976226942,
+      "von_mises_p99_MPa": 5.428998928513347,
+      "von_mises_max_gauss_MPa": 36.73246295159411,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.0191334101274518,
+      "utilization_p99": 0.030585909456413225,
+      "utilization_max": 0.20694345324841748,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 5.988928894737038,
+      "von_mises_p99_MPa": 13.076840932998005,
+      "von_mises_max_gauss_MPa": 59.09509818280575,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.033740444477391766,
+      "utilization_p99": 0.0736723432844958,
+      "utilization_max": 0.3329301306073564,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 5.988928894737038,
+      "von_mises_p99_MPa": 13.076840932998005,
+      "von_mises_max_gauss_MPa": 59.09509818280575,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.033740444477391766,
+      "utilization_p99": 0.0736723432844958,
+      "utilization_max": 0.3329301306073564,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "region": "all",
+      "element_count": 744,
+      "von_mises_p95_MPa": 22.809111388748505,
+      "von_mises_p99_MPa": 34.2328312005826,
+      "von_mises_max_gauss_MPa": 42.91751066558772,
+      "von_mises_max_element_centroid_xyz_mm": [
+        2.5,
+        -38.5,
+        39.01136363636364
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "base_1p229kN",
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "region": "lower_toe_X3_to25_only",
+      "element_count": 216,
+      "von_mises_p95_MPa": 5.119633611510159,
+      "von_mises_p99_MPa": 6.3096866212434515,
+      "von_mises_max_gauss_MPa": 7.01576247656737,
+      "von_mises_max_element_centroid_xyz_mm": [
+        24.375,
+        38.5,
+        15.5
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "all",
+      "element_count": 93480,
+      "von_mises_p95_MPa": 6.108174298019153,
+      "von_mises_p99_MPa": 10.422513633248437,
+      "von_mises_max_gauss_MPa": 65.03141059756523,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.03441224956630509,
+      "utilization_p99": 0.05871838666618838,
+      "utilization_max": 0.36637414421163506,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "RHS_host",
+      "region": "joint_region_X3_to25",
+      "element_count": 22140,
+      "von_mises_p95_MPa": 6.012621470253956,
+      "von_mises_p99_MPa": 9.611537862820368,
+      "von_mises_max_gauss_MPa": 65.03141059756523,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -37.55,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.033873923776078625,
+      "utilization_p99": 0.054149509086311935,
+      "utilization_max": 0.36637414421163506,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "all",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 10.602841810703161,
+      "von_mises_p99_MPa": 23.15133110332139,
+      "von_mises_max_gauss_MPa": 104.62237719517505,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.0597343200602995,
+      "utilization_p99": 0.13043003438490924,
+      "utilization_max": 0.5894218433530989,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "V8_saddle",
+      "region": "joint_region_X3_to25",
+      "element_count": 22356,
+      "von_mises_p95_MPa": 10.602841810703161,
+      "von_mises_p99_MPa": 23.15133110332139,
+      "von_mises_max_gauss_MPa": 104.62237719517505,
+      "von_mises_max_element_centroid_xyz_mm": [
+        3.65,
+        -38.5,
+        40.0
+      ],
+      "allowable_proxy_MPa": 177.5,
+      "utilization_p95": 0.0597343200602995,
+      "utilization_p99": 0.13043003438490924,
+      "utilization_max": 0.5894218433530989,
+      "interpretation": "Elastic S355 base-metal proxy utilization only; idealized fusion, support and load patch."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "region": "all",
+      "element_count": 744,
+      "von_mises_p95_MPa": 40.381411125140275,
+      "von_mises_p99_MPa": 60.606044975963606,
+      "von_mises_max_gauss_MPa": 75.98146254437582,
+      "von_mises_max_element_centroid_xyz_mm": [
+        2.5,
+        -38.5,
+        39.01136363636364
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    },
+    {
+      "load_case": "high_2p176kN",
+      "distribution": "symmetric_half_each",
+      "part": "fillet_weld_solid",
+      "region": "lower_toe_X3_to25_only",
+      "element_count": 216,
+      "von_mises_p95_MPa": 9.063835331106329,
+      "von_mises_p99_MPa": 11.170713544277586,
+      "von_mises_max_gauss_MPa": 12.420755201465296,
+      "von_mises_max_element_centroid_xyz_mm": [
+        24.375,
+        38.5,
+        15.5
+      ],
+      "allowable_proxy_MPa": null,
+      "utilization_p95": null,
+      "utilization_p99": null,
+      "utilization_max": null,
+      "interpretation": "Weld-solid elastic stress only; no weld-metal allowable or code check is assigned."
+    }
+  ],
+  "limitations": [
+    "The three-sided C weld path and 3 mm equal-leg size are candidate assumptions only; no code-selected size, filler, WPS/PQR, inspection or weld access confirmation exists.",
+    "Weld solids are fused perfectly to parent solids; HAZ, residual stresses, defects, incomplete fusion, porosity, weld-metal strength and process distortion are not modeled.",
+    "Direct saddle/RHS surface contact is disconnected in the model; roof bearing, friction and any top-edge weld are not credited. This may be conservative for compression but does not reproduce contact nonlinearity.",
+    "The load patch is a traction surrogate for the M5 tapped region; bolt preload, thread contact, local bearing, screw bending, hole stress concentration and prying are not modeled.",
+    "The targeted mesh uses 5 elements through the 4.5 mm RHS wall and approximately 3.00 elements across the assumed weld leg. Weld toes/returns and local shell peaks remain mesh-sensitive; explicit-weld convergence and a second-order shell/solid comparison are still required.",
+    "Fully fixed proximal section and free distal end are idealized; actual RHS support and chassis stiffness are unknown.",
+    "Linear elasticity excludes plasticity, local buckling, crippling, contact separation, residual stress, weld distortion, fatigue, vibration and impact.",
+    "S355 is only a comparator proxy; no material certificate or actual profile dimensions/corner radii/seam position were available.",
+    "The 2.176 kN action force is a historical sensitivity, not verified actuator rated, stall or stop-impact force.",
+    "The triangular weld hypotenuse is represented by stiffness-scaled cut hexahedra using exact cross-section area fractions and a uniform-strain assumption; this is not a conforming tetrahedral bead mesh, and local toe stresses remain approximate.",
+    "This is a numerical screening implementation, not a validated commercial solver or independent code-qualified FEA. No vehicle lifting or loaded telescope operation is authorized."
+  ],
+  "decision": "Explicit weld-solid sensitivity only. It does not qualify the joint or local RHS wall; do not release for fabrication or vehicle lifting."
+}

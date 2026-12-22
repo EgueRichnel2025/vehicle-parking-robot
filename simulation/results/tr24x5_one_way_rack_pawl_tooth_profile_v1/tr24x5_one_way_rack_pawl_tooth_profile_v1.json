@@ -1,0 +1,656 @@
+{
+  "study": "tr24x5_one_way_rack_pawl_tooth_profile_v1",
+  "status": "ONE_WAY_TOOTH_CONTACT_PROTOTYPE_NOT_HARDWARE_QUALIFICATION",
+  "load_assumption": {
+    "moving_mass_kg": 720.0,
+    "weight_N": 7063.2,
+    "basis": "unverified 1600 kg vehicle / 60% front axle / 1.5 dynamic factor",
+    "verified": false
+  },
+  "fault_injection": {
+    "trigger": "cut primary lift drive when max passive pawl retraction reaches the specified ramp-phase threshold",
+    "retraction_thresholds_mm": [
+      0.5,
+      1.5,
+      2.5
+    ],
+    "powered_ascent_start_mm": 21.75,
+    "powered_ascent_servo_target_mm": 35.0,
+    "powered_ascent_rate_mm_s": 5.0
+  },
+  "geometry": {
+    "rack_pitch_mm": 3.0,
+    "profile": "convex trapezoidal tooth prism; inclined lower approach flank, short vertical nose, horizontal retention shelf",
+    "pawl_tip": "rounded spherical contact tip on spring-loaded horizontal slide",
+    "pawl_tip_radius_mm": 0.75,
+    "pawl_engaged_x_mm": 58.0,
+    "pawl_retraction_mm": 8.0,
+    "spring_stiffness_N_per_m": 10000.0,
+    "ideal_lock_equalities": 0,
+    "contact_mesh": true
+  },
+  "fall_cases": [
+    {
+      "scenario": "both_pawls",
+      "failed_side": "none",
+      "cut_retraction_threshold_mm": 0.5,
+      "fault_trigger_time_ms": 1.95,
+      "height_at_power_cut_mm": 21.746588,
+      "speed_at_power_cut_mm_s": -2.91022,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -0.5052,
+        "right": -0.5052
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": 0.025,
+        "right": 0.025
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.0414,
+        "right": 1.0414
+      },
+      "peak_normal_contact_force_N": {
+        "left": 7918.826,
+        "right": 7918.826
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 7905.627,
+        "right": 7905.627
+      },
+      "peak_retention_face_force_N": {
+        "left": 7799.683,
+        "right": 7799.683
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 541.00744,
+        "right": 541.00744
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 518.81906,
+        "right": 518.81906
+      },
+      "upward_coast_mm": 0.0,
+      "post_cut_peak_to_trough_mm": 0.0861,
+      "net_drop_from_cut_mm": 0.0861,
+      "minimum_height_mm": 21.660486,
+      "final_height_mm": 21.682653,
+      "final_vertical_speed_mm_s": 0.0026,
+      "final_retention_face_force_N": {
+        "left": 3616.981,
+        "right": 3616.981
+      },
+      "final_active_support_force_N": 7233.962,
+      "final_load_support_ratio": 1.02418,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 7905.627,
+      "peak_active_retention_force_N": 7799.683,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "left",
+      "cut_retraction_threshold_mm": 0.5,
+      "fault_trigger_time_ms": 1.95,
+      "height_at_power_cut_mm": 21.746588,
+      "speed_at_power_cut_mm_s": -2.91022,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -0.5052,
+        "right": -0.5052
+      },
+      "first_rack_contact_ms": {
+        "left": null,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": null,
+        "right": 0.025
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.2301,
+        "right": 1.0198
+      },
+      "peak_normal_contact_force_N": {
+        "left": 0.0,
+        "right": 13671.809
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 0.0,
+        "right": 13671.809
+      },
+      "peak_retention_face_force_N": {
+        "left": 0.0,
+        "right": 13671.809
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1019.49992
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1005.66308
+      },
+      "upward_coast_mm": 0.0,
+      "post_cut_peak_to_trough_mm": 0.11749,
+      "net_drop_from_cut_mm": 0.11749,
+      "minimum_height_mm": 21.629095,
+      "final_height_mm": 21.669096,
+      "final_vertical_speed_mm_s": 0.00089,
+      "final_retention_face_force_N": {
+        "left": 0.0,
+        "right": 7129.245
+      },
+      "final_active_support_force_N": 7129.245,
+      "final_load_support_ratio": 1.00935,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 13671.809,
+      "peak_active_retention_force_N": 13671.809,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "right",
+      "cut_retraction_threshold_mm": 0.5,
+      "fault_trigger_time_ms": 1.95,
+      "height_at_power_cut_mm": 21.746588,
+      "speed_at_power_cut_mm_s": -2.91022,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -0.5052,
+        "right": -0.5052
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": null
+      },
+      "first_retention_face_contact_ms": {
+        "left": 0.025,
+        "right": null
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.0198,
+        "right": 1.2301
+      },
+      "peak_normal_contact_force_N": {
+        "left": 13671.809,
+        "right": 0.0
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 13671.809,
+        "right": 0.0
+      },
+      "peak_retention_face_force_N": {
+        "left": 13671.809,
+        "right": 0.0
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 1019.49992,
+        "right": 0.0
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 1005.66308,
+        "right": 0.0
+      },
+      "upward_coast_mm": 0.0,
+      "post_cut_peak_to_trough_mm": 0.11749,
+      "net_drop_from_cut_mm": 0.11749,
+      "minimum_height_mm": 21.629095,
+      "final_height_mm": 21.669096,
+      "final_vertical_speed_mm_s": 0.00089,
+      "final_retention_face_force_N": {
+        "left": 7129.245,
+        "right": 0.0
+      },
+      "final_active_support_force_N": 7129.245,
+      "final_load_support_ratio": 1.00935,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 13671.809,
+      "peak_active_retention_force_N": 13671.809,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "both_pawls",
+      "failed_side": "none",
+      "cut_retraction_threshold_mm": 1.5,
+      "fault_trigger_time_ms": 44.1,
+      "height_at_power_cut_mm": 21.90066,
+      "speed_at_power_cut_mm_s": 5.9752,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -1.5002,
+        "right": -1.5002
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": 6.0,
+        "right": 6.0
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.5033,
+        "right": 1.5033
+      },
+      "peak_normal_contact_force_N": {
+        "left": 13325.158,
+        "right": 13325.158
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 13325.158,
+        "right": 13325.158
+      },
+      "peak_retention_face_force_N": {
+        "left": 13325.158,
+        "right": 13325.158
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 492.61436,
+        "right": 492.61436
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 492.51977,
+        "right": 492.51977
+      },
+      "upward_coast_mm": 0.00174,
+      "post_cut_peak_to_trough_mm": 0.27569,
+      "net_drop_from_cut_mm": 0.27395,
+      "minimum_height_mm": 21.626709,
+      "final_height_mm": 21.683079,
+      "final_vertical_speed_mm_s": -0.0,
+      "final_retention_face_force_N": {
+        "left": 3532.777,
+        "right": 3532.777
+      },
+      "final_active_support_force_N": 7065.554,
+      "final_load_support_ratio": 1.00033,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 13325.158,
+      "peak_active_retention_force_N": 13325.158,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "left",
+      "cut_retraction_threshold_mm": 1.5,
+      "fault_trigger_time_ms": 44.1,
+      "height_at_power_cut_mm": 21.90066,
+      "speed_at_power_cut_mm_s": 5.9752,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -1.5002,
+        "right": -1.5002
+      },
+      "first_rack_contact_ms": {
+        "left": null,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": null,
+        "right": 6.025
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.5005,
+        "right": 1.5033
+      },
+      "peak_normal_contact_force_N": {
+        "left": 0.0,
+        "right": 20732.846
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 0.0,
+        "right": 20732.846
+      },
+      "peak_retention_face_force_N": {
+        "left": 0.0,
+        "right": 20732.846
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 985.05028
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 984.95628
+      },
+      "upward_coast_mm": 0.00174,
+      "post_cut_peak_to_trough_mm": 0.32403,
+      "net_drop_from_cut_mm": 0.32228,
+      "minimum_height_mm": 21.578375,
+      "final_height_mm": 21.669322,
+      "final_vertical_speed_mm_s": -0.0,
+      "final_retention_face_force_N": {
+        "left": 0.0,
+        "right": 7065.554
+      },
+      "final_active_support_force_N": 7065.554,
+      "final_load_support_ratio": 1.00033,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 20732.846,
+      "peak_active_retention_force_N": 20732.846,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "right",
+      "cut_retraction_threshold_mm": 1.5,
+      "fault_trigger_time_ms": 44.1,
+      "height_at_power_cut_mm": 21.90066,
+      "speed_at_power_cut_mm_s": 5.9752,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -1.5002,
+        "right": -1.5002
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": null
+      },
+      "first_retention_face_contact_ms": {
+        "left": 6.025,
+        "right": null
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 1.5033,
+        "right": 1.5005
+      },
+      "peak_normal_contact_force_N": {
+        "left": 20732.846,
+        "right": 0.0
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 20732.846,
+        "right": 0.0
+      },
+      "peak_retention_face_force_N": {
+        "left": 20732.846,
+        "right": 0.0
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 985.05028,
+        "right": 0.0
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 984.95628,
+        "right": 0.0
+      },
+      "upward_coast_mm": 0.00174,
+      "post_cut_peak_to_trough_mm": 0.32403,
+      "net_drop_from_cut_mm": 0.32228,
+      "minimum_height_mm": 21.578375,
+      "final_height_mm": 21.669322,
+      "final_vertical_speed_mm_s": -0.0,
+      "final_retention_face_force_N": {
+        "left": 7065.554,
+        "right": 0.0
+      },
+      "final_active_support_force_N": 7065.554,
+      "final_load_support_ratio": 1.00033,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 20732.846,
+      "peak_active_retention_force_N": 20732.846,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "both_pawls",
+      "failed_side": "none",
+      "cut_retraction_threshold_mm": 2.5,
+      "fault_trigger_time_ms": 150.2,
+      "height_at_power_cut_mm": 22.427949,
+      "speed_at_power_cut_mm_s": 5.95333,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -2.5,
+        "right": -2.5
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": 12.275,
+        "right": 12.275
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 2.5009,
+        "right": 2.5009
+      },
+      "peak_normal_contact_force_N": {
+        "left": 23799.118,
+        "right": 23799.118
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 23799.118,
+        "right": 23799.118
+      },
+      "peak_retention_face_force_N": {
+        "left": 23799.118,
+        "right": 23799.118
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 533.09232,
+        "right": 533.09232
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 513.1078,
+        "right": 513.1078
+      },
+      "upward_coast_mm": 0.00172,
+      "post_cut_peak_to_trough_mm": 0.87458,
+      "net_drop_from_cut_mm": 0.87286,
+      "minimum_height_mm": 21.555088,
+      "final_height_mm": 21.682572,
+      "final_vertical_speed_mm_s": 0.00331,
+      "final_retention_face_force_N": {
+        "left": 3633.071,
+        "right": 3633.071
+      },
+      "final_active_support_force_N": 7266.141,
+      "final_load_support_ratio": 1.02873,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 23799.118,
+      "peak_active_retention_force_N": 23799.118,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "left",
+      "cut_retraction_threshold_mm": 2.5,
+      "fault_trigger_time_ms": 150.2,
+      "height_at_power_cut_mm": 22.427949,
+      "speed_at_power_cut_mm_s": 5.95333,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -2.5,
+        "right": -2.5
+      },
+      "first_rack_contact_ms": {
+        "left": null,
+        "right": 0.025
+      },
+      "first_retention_face_contact_ms": {
+        "left": null,
+        "right": 12.3
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 2.5,
+        "right": 2.5009
+      },
+      "peak_normal_contact_force_N": {
+        "left": 0.0,
+        "right": 34234.805
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 0.0,
+        "right": 34234.805
+      },
+      "peak_retention_face_force_N": {
+        "left": 0.0,
+        "right": 34234.805
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1018.82472
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 0.0,
+        "right": 1002.0634
+      },
+      "upward_coast_mm": 0.00173,
+      "post_cut_peak_to_trough_mm": 0.94951,
+      "net_drop_from_cut_mm": 0.94778,
+      "minimum_height_mm": 21.48017,
+      "final_height_mm": 21.668948,
+      "final_vertical_speed_mm_s": 0.00157,
+      "final_retention_face_force_N": {
+        "left": 0.0,
+        "right": 7170.621
+      },
+      "final_active_support_force_N": 7170.621,
+      "final_load_support_ratio": 1.01521,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 34234.805,
+      "peak_active_retention_force_N": 34234.805,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    },
+    {
+      "scenario": "single_pawl_fault",
+      "failed_side": "right",
+      "cut_retraction_threshold_mm": 2.5,
+      "fault_trigger_time_ms": 150.2,
+      "height_at_power_cut_mm": 22.427949,
+      "speed_at_power_cut_mm_s": 5.95333,
+      "pawl_slide_at_power_cut_mm": {
+        "left": -2.5,
+        "right": -2.5
+      },
+      "first_rack_contact_ms": {
+        "left": 0.025,
+        "right": null
+      },
+      "first_retention_face_contact_ms": {
+        "left": 12.3,
+        "right": null
+      },
+      "max_pawl_retraction_after_cut_mm": {
+        "left": 2.5009,
+        "right": 2.5
+      },
+      "peak_normal_contact_force_N": {
+        "left": 34234.805,
+        "right": 0.0
+      },
+      "peak_vertical_contact_force_N": {
+        "left": 34234.805,
+        "right": 0.0
+      },
+      "peak_retention_face_force_N": {
+        "left": 34234.805,
+        "right": 0.0
+      },
+      "vertical_contact_impulse_Ns": {
+        "left": 1018.82472,
+        "right": 0.0
+      },
+      "retention_contact_impulse_Ns": {
+        "left": 1002.0634,
+        "right": 0.0
+      },
+      "upward_coast_mm": 0.00173,
+      "post_cut_peak_to_trough_mm": 0.94951,
+      "net_drop_from_cut_mm": 0.94778,
+      "minimum_height_mm": 21.48017,
+      "final_height_mm": 21.668948,
+      "final_vertical_speed_mm_s": 0.00157,
+      "final_retention_face_force_N": {
+        "left": 7170.621,
+        "right": 0.0
+      },
+      "final_active_support_force_N": 7170.621,
+      "final_load_support_ratio": 1.01521,
+      "active_pawl_contact_detected": true,
+      "peak_active_vertical_force_N": 34234.805,
+      "peak_active_retention_force_N": 34234.805,
+      "active_pawl_holds_load_at_end": true,
+      "stayed_in_stroke": true
+    }
+  ],
+  "upward_ratchet": {
+    "start_height_mm": 21.75,
+    "target_height_mm": 27.75,
+    "height_before_drive_loss_mm": 27.7556,
+    "speed_before_drive_loss_mm_s": -0.00018,
+    "pawl_slide_before_drive_loss_mm": {
+      "left": -1.20385,
+      "right": -1.20385
+    },
+    "height_after_drive_loss_mm": 27.68308,
+    "speed_after_drive_loss_mm_s": 0.0,
+    "drop_after_drive_loss_mm": 0.09485,
+    "peak_to_trough_after_drive_loss_mm": 0.09485,
+    "first_retention_contact_after_drive_loss_ms": {
+      "left": 0.025,
+      "right": 0.025
+    },
+    "peak_retention_force_after_drive_loss_N": {
+      "left": 7740.654,
+      "right": 7740.654
+    },
+    "final_retention_face_force_N": {
+      "left": 3532.777,
+      "right": 3532.777
+    },
+    "maximum_pawl_retraction_during_ascent_mm": {
+      "left": 2.76001,
+      "right": 2.76001
+    },
+    "final_pawl_slide_mm": {
+      "left": -1.19333,
+      "right": -1.19333
+    },
+    "peak_pawl_normal_contact_force_during_ascent_N": {
+      "left": 10017.498,
+      "right": 10017.498
+    },
+    "peak_pawl_vertical_contact_force_during_ascent_N": {
+      "left": 9445.359,
+      "right": 9445.359
+    },
+    "peak_pawl_retention_face_force_during_ascent_N": {
+      "left": 4598.128,
+      "right": 4598.128
+    },
+    "advanced_at_least_4mm": true,
+    "both_pawls_carry_after_drive_loss": true
+  },
+  "time_step_sensitivity": {
+    "coarse_dt_s": 2.5e-05,
+    "fine_dt_s": 1.25e-05,
+    "coarse_peak_N": 34234.805,
+    "fine_peak_N": 34206.762,
+    "relative_difference": 0.0008198086682392751
+  },
+  "limitations": [
+    "720 kg is an unverified equivalent mass; actual vehicle corner load is not confirmed.",
+    "The rack tooth profile is a simplified convex trapezoid; it is not a final involute, sawtooth or standards-based tooth form.",
+    "The pawl is a spring-loaded linear slider, not a pinned rotating pawl; pivot, keeper and positive retention details are absent.",
+    "The spring is a linearized joint spring; no physical spring, preload, fatigue, tolerance or temperature behavior is represented.",
+    "The carriage has only vertical translation; roll, yaw, guide clearances and asymmetry in the support frame are excluded.",
+    "Rack rails are rigidly fixed to world; tooth-root bending, rail bending, fasteners, welds, anchor failure and frame compliance are not assessed.",
+    "Peak contact loads depend on idealized stiffness, solver and contact mesh; they are not rated loads or allowable stresses.",
+    "The powered-upward pass is a limited kinematic ratchet check, not a complete lift/control or emergency-release validation.",
+    "No FEA, fatigue, wear, manufacturing tolerance analysis or physical impact testing has been performed.",
+    "No manufacture, vehicle lifting or service authorization is granted."
+  ],
+  "outputs": {
+    "script": "simulation/experiments/dynamics/run_tr24x5_one_way_rack_pawl_tooth_profile_v1.py",
+    "model": "simulation/models/sensitivity/tr24x5_one_way_rack_pawl_tooth_profile_v1/tr24x5_one_way_rack_pawl_tooth_profile_v1.xml",
+    "csv": "simulation/results/tr24x5_one_way_rack_pawl_tooth_profile_v1/tr24x5_one_way_rack_pawl_tooth_profile_v1.csv",
+    "json": "simulation/results/tr24x5_one_way_rack_pawl_tooth_profile_v1/tr24x5_one_way_rack_pawl_tooth_profile_v1.json"
+  }
+}

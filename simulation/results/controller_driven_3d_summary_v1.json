@@ -1,0 +1,108 @@
+{
+  "model": "closed-loop supervisory simulation with per-wheel 3D rendering",
+  "controller_module": "src/control/lift_supervisor.py",
+  "internal_dt_s": 0.1,
+  "render_sampling_s": 0.2,
+  "target_lift_mm": 40.0,
+  "cases": [
+    {
+      "name": "nominal",
+      "final_state": "READY",
+      "duration_s": 12.4,
+      "samples": 125,
+      "frames": 64,
+      "drive_permit": true,
+      "fault_reason": "",
+      "max_height_spread_mm": 0.0,
+      "all_axes_stopped": null,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "slow_FL",
+      "final_state": "FAULT",
+      "duration_s": 3.8,
+      "samples": 39,
+      "frames": 20,
+      "drive_permit": false,
+      "fault_reason": "désynchronisation en cours de levage: 1.20 mm",
+      "max_height_spread_mm": 1.2,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "blocked_FR",
+      "final_state": "FAULT",
+      "duration_s": 3.7,
+      "samples": 38,
+      "frames": 20,
+      "drive_permit": false,
+      "fault_reason": "désynchronisation en cours de levage: 1.50 mm",
+      "max_height_spread_mm": 1.5,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "blocked_FR_watchdog",
+      "final_state": "FAULT",
+      "duration_s": 4.0,
+      "samples": 41,
+      "frames": 21,
+      "drive_permit": false,
+      "fault_reason": "absence de progression / module bloqué: FR",
+      "max_height_spread_mm": 0.6,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "sensor_invalid_FR",
+      "final_state": "FAULT",
+      "duration_s": 3.5,
+      "samples": 36,
+      "frames": 19,
+      "drive_permit": false,
+      "fault_reason": "capteur de hauteur invalide sur FR",
+      "max_height_spread_mm": 0.0,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "sensor_spike_FR",
+      "final_state": "FAULT",
+      "duration_s": 3.5,
+      "samples": 36,
+      "frames": 19,
+      "drive_permit": false,
+      "fault_reason": "saut de mesure hauteur sur FR: 8.50 mm/0.10 s",
+      "max_height_spread_mm": 8.0,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    },
+    {
+      "name": "lock_signal_drop_RR",
+      "final_state": "FAULT",
+      "duration_s": 12.6,
+      "samples": 127,
+      "frames": 66,
+      "drive_permit": false,
+      "fault_reason": "perte de verrouillage ou désynchronisation en état READY",
+      "max_height_spread_mm": 0.0,
+      "all_axes_stopped": true,
+      "hold_brakes_on": true,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "integration": "LiftSupervisor.update() is called on each plant step; rendered per-wheel heights and locks are read from the same simulated Sensors object used by the controller.",
+  "limitations": [
+    "The plant is a deterministic kinematic actuator model, not hardware-in-the-loop or multibody dynamics.",
+    "No tyre deformation, vehicle suspension, physical contact forces, collision solver, floor irregularity or structural stress.",
+    "The vehicle body is a transparent simplified envelope; the detailed Elantra reference model remains separate.",
+    "This validates software/render coupling and supervisory logic only, not a real vehicle-lifting safety system."
+  ]
+}

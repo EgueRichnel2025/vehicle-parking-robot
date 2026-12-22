@@ -1,0 +1,364 @@
+{
+  "study": "tr24x5_floating_bearing_mount_v1",
+  "status": "NOMINAL_JOURNAL_ENVELOPE_FOUND_FIT_AND_RETENTION_OPEN",
+  "source_v3_metadata": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+  "source_scene_audit": "simulation/results/tr24x5_floating_bearing_mount_v1/v3_crossshaft_scene_geometry_v1.json",
+  "source_6204_comparison": "simulation/results/tr24x5_crossshaft_floating_bearings_v1/tr24x5_crossshaft_floating_bearings_v1.json",
+  "geometry": {
+    "shaft_main_bar_length_mm": 516.5000610351562,
+    "shaft_main_bar_core_diameter_mm": 18.0,
+    "end_journal_centres_x_mm": [
+      -420.0,
+      -20.0
+    ],
+    "all_journal_centres_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "end_journal_nominal_diameters_mm": [
+      20.0,
+      20.0
+    ],
+    "end_journal_widths_mm": [
+      14.0,
+      14.000003814697266
+    ],
+    "central_locating_pair_centres_x_mm": [
+      -250.0,
+      -236.0
+    ],
+    "central_locating_pair_midpoint_x_mm": -243.0,
+    "spans_from_locating_pair_mm": {
+      "left": 177.0,
+      "right": 223.0
+    },
+    "end_bearing_width_mm": 14.0,
+    "end_housing_envelope_widths_mm": [
+      22.0,
+      22.0
+    ],
+    "end_housing_envelope_radial_sizes_mm": [
+      68.0,
+      68.0
+    ],
+    "journal_meshes_are_separate_objects": true,
+    "axial_gaps_at_shoulders_and_spacers_mm": {
+      "left_shoulder_to_journal_gap_mm": 1.0,
+      "left_journal_to_spacer_gap_mm": 1.5,
+      "right_journal_to_shoulder_gap_mm": 0.9999980926513672,
+      "right_shoulder_to_spacer_gap_mm": 6.5
+    }
+  },
+  "6204_catalogue_interface": {
+    "bore_nominal_mm": 20.0,
+    "bore_min_mm": 19.992,
+    "bore_max_mm": 20.0,
+    "source_tolerance": "-0.008 / 0 mm from SKF 6204 product data",
+    "journal_nominal_mm": 20.0,
+    "journal_nominal_matches_bore": true,
+    "nominal_diametral_interference_if_journal_exactly_20mm_mm": [
+      0.0,
+      0.007999999999999119
+    ],
+    "journal_tolerance": "not specified; interference fit cannot be approved from nominal geometry",
+    "shaft_abutment_diameter_min_mm": 25.6,
+    "housing_abutment_diameter_max_mm": 41.4,
+    "maximum_shoulder_fillet_radius_mm": 1.0
+  },
+  "floating_mount_concept": {
+    "locating_support": "central pair of SKF 7204 DB/O bearings remains the axial locating set",
+    "non_locating_support": "one 6204 at each shaft end; inner ring fitted and axially secured on shaft; outer ring slides axially in stationary housing seat",
+    "outer_ring_fit": "clearance/sliding fit required for axial float; no ISO fit class selected",
+    "inner_ring_fit": "interference fit required for rotating inner ring; no ISO fit class selected",
+    "illustrative_float_budget_each_side_mm": 0.5,
+    "illustrative_total_float_range_mm": 1.0,
+    "illustrative_housing_seat_axial_width_min_mm": 15.0,
+    "thermal_sensitivity_max_magnitude_mm": 0.2676,
+    "remaining_one_sided_budget_after_thermal_sensitivity_mm": 0.2324,
+    "thermal_scenarios": [
+      {
+        "scenario": "equal_deltaT_20K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 20.0,
+        "housing_deltaT_K": 20.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_20K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 20.0,
+        "housing_deltaT_K": 20.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_20K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 20.0,
+        "housing_deltaT_K": 20.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": -0.038939999999999995,
+        "required_float_magnitude_mm": 0.038939999999999995
+      },
+      {
+        "scenario": "equal_deltaT_20K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 20.0,
+        "housing_deltaT_K": 20.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": -0.04906,
+        "required_float_magnitude_mm": 0.04906
+      },
+      {
+        "scenario": "equal_deltaT_50K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 50.0,
+        "housing_deltaT_K": 50.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_50K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 50.0,
+        "housing_deltaT_K": 50.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_50K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 50.0,
+        "housing_deltaT_K": 50.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": -0.09734999999999999,
+        "required_float_magnitude_mm": 0.09734999999999999
+      },
+      {
+        "scenario": "equal_deltaT_50K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 50.0,
+        "housing_deltaT_K": 50.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": -0.12265,
+        "required_float_magnitude_mm": 0.12265
+      },
+      {
+        "scenario": "equal_deltaT_80K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 80.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_80K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 80.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_80K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 80.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": -0.15575999999999998,
+        "required_float_magnitude_mm": 0.15575999999999998
+      },
+      {
+        "scenario": "equal_deltaT_80K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 80.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": -0.19624,
+        "required_float_magnitude_mm": 0.19624
+      },
+      {
+        "scenario": "equal_deltaT_100K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 100.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_100K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_housing",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 100.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.0,
+        "required_float_magnitude_mm": 0.0
+      },
+      {
+        "scenario": "equal_deltaT_100K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 100.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": -0.19469999999999998,
+        "required_float_magnitude_mm": 0.19469999999999998
+      },
+      {
+        "scenario": "equal_deltaT_100K",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_housing",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 100.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": -0.2453,
+        "required_float_magnitude_mm": 0.2453
+      },
+      {
+        "scenario": "shaft80_housing20",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_alpha23",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 20.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.0885,
+        "required_float_magnitude_mm": 0.0885
+      },
+      {
+        "scenario": "shaft80_housing20",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "aluminium_alpha23",
+        "shaft_deltaT_K": 80.0,
+        "housing_deltaT_K": 20.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.1115,
+        "required_float_magnitude_mm": 0.1115
+      },
+      {
+        "scenario": "shaft100_housing0",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_alpha12",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 0.0,
+        "side": "left",
+        "span_from_locating_pair_mm": 177.0,
+        "relative_growth_mm_signed": 0.21239999999999998,
+        "required_float_magnitude_mm": 0.21239999999999998
+      },
+      {
+        "scenario": "shaft100_housing0",
+        "shaft_material_assumption": "steel_alpha12",
+        "housing_material_assumption": "steel_alpha12",
+        "shaft_deltaT_K": 100.0,
+        "housing_deltaT_K": 0.0,
+        "side": "right",
+        "span_from_locating_pair_mm": 223.0,
+        "relative_growth_mm_signed": 0.2676,
+        "required_float_magnitude_mm": 0.2676
+      }
+    ]
+  },
+  "interface_audit": [
+    {
+      "interface": "Ø20 end journals",
+      "current_geometry": "separate mesh journals Ø20.000 × 14.0 mm at X=-420 and Ø20.000 × 14.0 mm at X=-20",
+      "required_or_reference": "6204 / NU204 nominal bore 20 mm, width 14 mm",
+      "status": "NOMINAL_ENVELOPE_MATCH",
+      "finding": "nominal sizes and stations match; actual shaft fit tolerance, cylindricity, roughness, material and physical continuity with the Ø18 core are not specified"
+    },
+    {
+      "interface": "journal-to-core continuity",
+      "current_geometry": "Ø20 journals are separate Blender mesh objects over a continuous Ø18 core bar",
+      "required_or_reference": "one-piece stepped shaft or engineered joined/sleeved construction with torque and fatigue validation",
+      "status": "OPEN",
+      "finding": "the assembly does not specify a monolithic transition, interference sleeve, weld, braze or other physical joint; overlapping meshes are not proof of a mechanical connection"
+    },
+    {
+      "interface": "inner-ring fit",
+      "current_geometry": "Ø20 nominal only; no ISO tolerance class specified",
+      "required_or_reference": "rotating inner ring; interference fit and positive axial location to be engineered",
+      "status": "OPEN",
+      "finding": "if a journal were exactly 20.000 mm, nominal diametral interference against the 6204 bore would range 0.000 to 0.008 mm; actual fit cannot be inferred without journal tolerance"
+    },
+    {
+      "interface": "shaft shoulders and ring retention",
+      "current_geometry": "Ø28 shoulders and OD25 spacer sleeves are separate mesh objects with positive axial gaps",
+      "required_or_reference": "SKF 6204 shaft abutment d_a >= 25.6 mm; ring secured axially without unintended preload",
+      "status": "OPEN",
+      "finding": "modelled gaps: left shoulder/journal 1.00 mm, left journal/spacer 1.50 mm, right journal/shoulder 1.00 mm; right-side OD25 spacer is a further 6.50 mm beyond the shoulder"
+    },
+    {
+      "interface": "outer-ring float seat",
+      "current_geometry": "split housing envelope width 22.0 mm left / 22.0 mm right; bearing width 14.0 mm",
+      "required_or_reference": "outer ring sliding axially; illustrative 15.0 mm clear seat window for ±0.50 mm travel",
+      "status": "OPEN",
+      "finding": "the housing is only an envelope; machined Ø47 sliding bore, ISO fit, surface finish, split-line clamping, end-cap gaps, lubrication and anti-creep treatment are not modelled"
+    },
+    {
+      "interface": "outer end tabs",
+      "current_geometry": "3 mm tabs near the extreme shaft ends",
+      "required_or_reference": "bearing ring retention at each journal station",
+      "status": "NOT_A_BEARING_RETAINER",
+      "finding": "the end tabs are about 48.25 mm beyond the bearing outer faces and do not provide retention at the bearing journals"
+    }
+  ],
+  "decision": [
+    "The V3 Blender scene contains nominal Ø20 x 14 mm journals at both end-bearing stations; the earlier JSON-only read incorrectly treated the Ø18 core bar as the complete shaft section.",
+    "The Ø20 journals are separate mesh objects over the Ø18 core; their physical continuity and torque transfer are not specified.",
+    "The journal nominal diameter matches the 20 mm bearing bore, but the fit tolerance, form, finish and material are still open.",
+    "The Ø28 shoulders and OD25 spacers have visible axial gaps; positive inner-ring retention and the intended gap function must be resolved.",
+    "The 6204 non-locating concept requires axial sliding at the outer-ring/housing interface; NU204 accommodates axial displacement internally and avoids that external sliding interface.",
+    "The 6204 remains a candidate only. Its lower catalogue C/C0 and loose outer-ring sliding-fit risks have not been resolved."
+  ],
+  "limitations": [
+    "Thermal expansion coefficients are illustrative assumptions: steel 12 µm/(m·K), aluminium 23 µm/(m·K); no material grade or component temperature is selected.",
+    "Thermal expansion assumes the central locating bearing pair is the common datum and neglects local gradients, distortion, mounting tolerances and fastener compliance.",
+    "The ±0.5 mm floating travel and 15 mm axial seat width are concept budgets, not released dimensions.",
+    "No ISO fit class is selected; shaft and housing materials, load direction, shock/reversal, internal clearance and precision requirements must be resolved first.",
+    "Loose outer-ring fit can suffer creep/fretting; no anti-creep feature is designed because it could obstruct axial float or damage the bearing ring.",
+    "No journal/core joint, shoulder stress, shaft fatigue, housing structural analysis, ISO 281 life or physical test is performed.",
+    "The V3 split housing is an envelope only; no released machined sliding seat, caps, seals or fasteners are defined."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "model": "full_arm_retraction_plan16_v1",
+  "description": "restore all eight wheel-support arms, telescope the arms and retract the roller carriages, then withdraw both mobile axle platforms",
+  "restored_arm_geometry": {
+    "static_geoms": 24,
+    "moving_geoms": 72,
+    "arm_joints": 8
+  },
+  "trajectory": {
+    "settle_s": 0.5,
+    "arm_retraction_m": 0.368,
+    "arm_target_speed_m_s": 0.0736,
+    "arm_commanded_speed_m_s": 0.07392711111111112,
+    "arm_servo_gain": 45.0,
+    "arm_joint_damping": 0.2,
+    "carriage_retraction_m": 0.4,
+    "carriage_retraction_speed_m_s": 0.08,
+    "retraction_s": 5.0,
+    "platform_travel_per_side_m": 1.5,
+    "platform_speed_m_s": 0.12,
+    "platform_acceleration_m_s2": 0.1,
+    "total_duration_s": 21.200000000000003,
+    "timestep_s": 0.001,
+    "fps": 30,
+    "frames_saved": 643
+  },
+  "results": {
+    "telescopic_arm_retraction_m": {
+      "fr_telescopic_arm_1_0": 0.3679994469026695,
+      "fr_telescopic_arm_1_1": 0.3679994469026695,
+      "fl_telescopic_arm_1_0": 0.3679994469026695,
+      "fl_telescopic_arm_1_1": 0.3679994469026695,
+      "rr_telescopic_arm_1_0": 0.3679994469026695,
+      "rr_telescopic_arm_1_1": 0.3679994469026695,
+      "rl_telescopic_arm_1_0": 0.3679994469026695,
+      "rl_telescopic_arm_1_1": 0.3679994469026695
+    },
+    "carriage_retraction_m": {
+      "fr": 0.3902449203136253,
+      "fl": 0.39024466978456274,
+      "rr": 0.39024491574923753,
+      "rl": 0.3902446691960911
+    },
+    "arm_tip_world_m": {
+      "fr_telescopic_arm_1_0": [
+        4.10875358784308,
+        0.42800055309733054,
+        0.02199769163648273
+      ],
+      "fr_telescopic_arm_1_1": [
+        4.54875358784308,
+        0.42800055309733054,
+        0.02199769163648273
+      ],
+      "fl_telescopic_arm_1_0": [
+        4.54875358784308,
+        -0.42800055309733054,
+        0.02199769163648273
+      ],
+      "fl_telescopic_arm_1_1": [
+        4.10875358784308,
+        -0.42800055309733054,
+        0.02199769163648273
+      ],
+      "rr_telescopic_arm_1_0": [
+        -1.579986759784782,
+        0.43300055309733054,
+        0.021997691636482665
+      ],
+      "rr_telescopic_arm_1_1": [
+        -1.1399867597847821,
+        0.43300055309733054,
+        0.021997691636482665
+      ],
+      "rl_telescopic_arm_1_0": [
+        -1.1399867597847821,
+        -0.43300055309733054,
+        0.021997691636482665
+      ],
+      "rl_telescopic_arm_1_1": [
+        -1.579986759784782,
+        -0.43300055309733054,
+        0.021997691636482665
+      ]
+    },
+    "arm_clevis_to_carriage_offset_m": {
+      "fr_telescopic_arm_1_0": 0.005745473410955826,
+      "fr_telescopic_arm_1_1": 0.005745473410955826,
+      "fl_telescopic_arm_1_0": 0.005745222881893275,
+      "fl_telescopic_arm_1_1": 0.005745222881893275,
+      "rr_telescopic_arm_1_0": 0.005745468846568069,
+      "rr_telescopic_arm_1_1": 0.005745468846568069,
+      "rl_telescopic_arm_1_0": 0.005745222293421615,
+      "rl_telescopic_arm_1_1": 0.005745222293421615
+    },
+    "front_platform_dx_m": 1.4843642638394252,
+    "rear_platform_dx_m": -1.4843642638383623,
+    "platform_separation_gain_m": 2.9687285276777873,
+    "max_vehicle_drift_mm": 4.6459486710797963e-07,
+    "final_tire_ground_contacts": {
+      "fr": 2,
+      "fl": 2,
+      "rr": 2,
+      "rl": 2
+    },
+    "min_tire_ground_contacts_after_retract": {
+      "fr": 2,
+      "fl": 2,
+      "rr": 2,
+      "rl": 2
+    },
+    "final_platform_wheel_ground_contacts": {
+      "front": 8,
+      "rear": 8
+    },
+    "final_roller_tire_contacts": {
+      "fr": 0,
+      "fl": 0,
+      "rr": 0,
+      "rl": 0
+    },
+    "wheel_rolling_error_m": {
+      "front_drive_-1_-1_hinge": 4.0250879054903876e-05,
+      "front_drive_-1_1_hinge": 4.025087905468183e-05,
+      "front_drive_1_-1_hinge": 4.0250879045133914e-05,
+      "front_drive_1_1_hinge": 4.0250879045133914e-05,
+      "rear_drive_-1_-1_hinge": 4.025087983561271e-05,
+      "rear_drive_-1_1_hinge": 4.025087983583475e-05,
+      "rear_drive_1_-1_hinge": 4.0250879836944975e-05,
+      "rear_drive_1_1_hinge": 4.0250879836500886e-05
+    },
+    "max_vehicle_roll_deg": 1.9597464538621763e-11,
+    "max_vehicle_pitch_deg": 1.5100619095891353e-07,
+    "max_unexpected_contacts": 0
+  },
+  "checks": {
+    "all_eight_arm_dofs_present": true,
+    "all_eight_telescopic_arms_retract_at_least_0_36m": true,
+    "all_eight_arm_tip_clevises_align_with_carriage_within_25mm": true,
+    "all_four_roller_carriages_retract_at_least_0_39m": true,
+    "roller_tire_contact_released_before_platform_motion": true,
+    "front_platform_withdraws_at_least_1_4m": true,
+    "rear_platform_withdraws_at_least_1_4m": true,
+    "vehicle_remains_stationary_within_10mm": true,
+    "wheel_rotation_matches_platform_travel_within_30mm": true,
+    "all_four_tires_remain_grounded_during_withdrawal": true,
+    "front_and_rear_platforms_separate_by_at_least_2_8m": true,
+    "all_platform_drive_wheels_contact_floor_at_end": true,
+    "all_rollers_clear_of_tires_at_end": true,
+    "vehicle_roll_pitch_below_1deg": true,
+    "no_unexpected_drive_or_tire_contacts": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "The eight telescopic arm slides are kinematic idealized actuators; no deployment screw, double nut, synchronization shaft, backlash, structural bending, guide friction or pin-lock engagement is dynamically modeled.",
+    "Arm and guide geometries remain non-colliding visual CAD proxies in this pass; only slide coordinates and carriage/tire contacts are dynamically represented.",
+    "Platform translation uses eight ideal wheel velocity servos; electrical motors, gearboxes, current limits and thermal effects are omitted.",
+    "Platforms are constrained to longitudinal travel and vertical heave; lateral/holonomic movement and pitch/roll are not represented.",
+    "Vehicle and tires are rigid; no suspension compliance or tire deformation. Underbody/CAD collision proxies are provisional. No physical prototype validation."
+  ],
+  "files": {
+    "mjcf": "simulation/models/full_arm_retraction_plan16_v1.xml",
+    "csv": "simulation/results/full_arm_retraction_plan16_v1.csv",
+    "summary": "simulation/results/full_arm_retraction_plan16_summary_v1.json",
+    "states": "simulation/results/full_arm_retraction_plan16_states_v1.npz"
+  }
+}

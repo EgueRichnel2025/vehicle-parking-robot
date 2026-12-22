@@ -1,0 +1,68 @@
+{
+  "model": "vehicle_transport_obstacle_stop_v1",
+  "scenario": "obstacle enters the transfer corridor; both axle platforms execute a coordinated controlled stop",
+  "obstacle": {
+    "near_face_x_m": 3.9,
+    "trigger_gap_m": 0.8,
+    "minimum_measured_gap_m": 0.754060955831394,
+    "final_gap_m": 0.7540609560453575
+  },
+  "braking": {
+    "brake_deceleration_command_m_s2": 0.3,
+    "trigger_time_s": 6.4430000000000005,
+    "trigger_speed_m_s": 0.15,
+    "time_to_rest_s": 0.5329999999999995,
+    "final_vehicle_speed_m_s": 6.111390898830426e-08,
+    "final_vehicle_dx_m": 0.807938983917002
+  },
+  "results": {
+    "max_front_rear_sync_error_mm": 3.69614722162126e-05,
+    "max_vehicle_platform_slip_mm": 0.00824040407099158,
+    "max_roll_deg": 0.0005287850727804157,
+    "max_pitch_deg": 4.34240443161386e-05,
+    "max_lock_drift_mm": {
+      "fr": 8.202265361356709e-05,
+      "fl": 7.994935008470705e-05,
+      "rr": 8.19812214225557e-05,
+      "rl": 7.97890820081193e-05
+    },
+    "minimum_roller_pairs": {
+      "fr": 6,
+      "fl": 6,
+      "rr": 6,
+      "rl": 6
+    },
+    "max_drive_wheel_ground_contacts": {
+      "front": 8,
+      "rear": 8
+    },
+    "unexpected_contacts": 0,
+    "frames_saved": 455
+  },
+  "checks": {
+    "obstacle_triggered_emergency_stop": true,
+    "platforms_stop_before_obstacle_margin": true,
+    "vehicle_speed_below_0_01m_s_after_stop": true,
+    "front_rear_platform_sync_within_20mm": true,
+    "vehicle_follows_platforms_within_20mm": true,
+    "vehicle_roll_pitch_below_1deg": true,
+    "lift_lock_drift_below_0_1mm": true,
+    "six_roller_contacts_per_tire_maintained": true,
+    "all_platform_drive_wheels_contact_ground": true,
+    "no_tire_returns_to_ground": true,
+    "no_unexpected_contacts": true
+  },
+  "all_checks_passed": true,
+  "files": {
+    "mjcf": "simulation/models/vehicle_transport_obstacle_stop_v1.xml",
+    "csv": "simulation/results/vehicle_transport_obstacle_stop_v1.csv",
+    "states": "simulation/results/vehicle_transport_obstacle_stop_states_v1.npz",
+    "summary": "simulation/results/vehicle_transport_obstacle_stop_summary_v1.json"
+  },
+  "limitations": [
+    "The obstacle stop is driven by a software distance threshold and idealized velocity servos; no real lidar/camera sensor model or communication delay.",
+    "Drive motors use ideal velocity actuators, not electrical/motor thermal models.",
+    "Vehicle is rigid with no suspension articulation; wheels and tires remain rigid.",
+    "Mechanical locks and screw transmissions retain idealized equality constraints."
+  ]
+}

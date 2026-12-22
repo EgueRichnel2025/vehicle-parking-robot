@@ -1,0 +1,171 @@
+{
+  "model": "wheel_lift_cad_collision_proxy_v1",
+  "cad_state": "raised",
+  "source": "cad/robot/builders/build_tire_lift_mechanism_v1.py::add_module_scene",
+  "unit_conversion": "CAD mm to MuJoCo m: factor 0.001",
+  "captured_geometry": {
+    "total_primitives": 108,
+    "boxes": 77,
+    "cylinders": 29,
+    "wedge_meshes": 2,
+    "mujoco_geoms_including_ground_and_tire": 110
+  },
+  "reference_tire": {
+    "center_m": [
+      0.0,
+      0.7965,
+      0.35725
+    ],
+    "radius_m": 0.31725,
+    "width_m": 0.195
+  },
+  "cad_bounds_m": {
+    "x": [
+      -0.31000000000000005,
+      0.31000000000000005
+    ],
+    "y": [
+      -0.192,
+      0.923
+    ],
+    "z": [
+      -0.002999999999999999,
+      0.18486530749218433
+    ]
+  },
+  "intended_contacts": {
+    "tire_to_rollers": [
+      {
+        "roller": "tread_support_roller_1_0_0",
+        "distance_mm": -0.04782378314790521
+      },
+      {
+        "roller": "tread_support_roller_1_0_1",
+        "distance_mm": 8.010748395097501e-07
+      },
+      {
+        "roller": "tread_support_roller_1_0_2",
+        "distance_mm": -0.04782378297230388
+      },
+      {
+        "roller": "tread_support_roller_1_1_0",
+        "distance_mm": -0.047823783147916715
+      },
+      {
+        "roller": "tread_support_roller_1_1_1",
+        "distance_mm": 8.010748395097501e-07
+      },
+      {
+        "roller": "tread_support_roller_1_1_2",
+        "distance_mm": -0.04782378297230485
+      }
+    ],
+    "wedge_to_follower_pads": [
+      {
+        "wedge": "lift_wedge_1_0",
+        "follower_pad": "wedge_follower_pad_1_0_-40",
+        "distance_mm": -5.884265297240177e-07
+      },
+      {
+        "wedge": "lift_wedge_1_0",
+        "follower_pad": "wedge_follower_pad_1_0_40",
+        "distance_mm": -5.884265297240177e-07
+      },
+      {
+        "wedge": "lift_wedge_1_1",
+        "follower_pad": "wedge_follower_pad_1_1_-40",
+        "distance_mm": -5.884265297240177e-07
+      },
+      {
+        "wedge": "lift_wedge_1_1",
+        "follower_pad": "wedge_follower_pad_1_1_40",
+        "distance_mm": -5.884265297240177e-07
+      }
+    ]
+  },
+  "tire_interferences_over_0_01mm": [],
+  "other_parts_within_5mm_of_tire": [
+    {
+      "part": "roller_bearing_bridge_1_0_0_689",
+      "distance_mm": 3.0000000000000027
+    },
+    {
+      "part": "roller_carriage_stanchion_1_0_0_689_40",
+      "distance_mm": 3.000000000000003
+    },
+    {
+      "part": "roller_bearing_ear_1_0_0_689",
+      "distance_mm": 4.000000000000004
+    },
+    {
+      "part": "roller_bearing_bridge_1_0_2_904",
+      "distance_mm": 3.0000000000000027
+    },
+    {
+      "part": "roller_carriage_stanchion_1_0_2_904_40",
+      "distance_mm": 3.000000000000003
+    },
+    {
+      "part": "roller_bearing_ear_1_0_2_904",
+      "distance_mm": 4.000000000000004
+    },
+    {
+      "part": "roller_bearing_bridge_1_1_0_689",
+      "distance_mm": 3.0000000000000027
+    },
+    {
+      "part": "roller_carriage_stanchion_1_1_0_689_-40",
+      "distance_mm": 3.000000000000003
+    },
+    {
+      "part": "roller_bearing_ear_1_1_0_689",
+      "distance_mm": 4.000000000000004
+    },
+    {
+      "part": "roller_bearing_bridge_1_1_2_904",
+      "distance_mm": 3.0000000000000027
+    },
+    {
+      "part": "roller_carriage_stanchion_1_1_2_904_-40",
+      "distance_mm": 3.000000000000003
+    },
+    {
+      "part": "roller_bearing_ear_1_1_2_904",
+      "distance_mm": 4.000000000000004
+    }
+  ],
+  "tolerances_mm": {
+    "tire_roller_abs_distance": 0.1,
+    "wedge_follower_pad_abs_distance": 0.5,
+    "unexpected_tire_penetration": 0.01
+  },
+  "checks": {
+    "captured_108_CAD_primitives": true,
+    "MuJoCo_model_compiles": true,
+    "six_tire_roller_pairs_within_0_10mm": true,
+    "four_wedge_follower_pad_pairs_within_0_50mm": true,
+    "no_unexpected_tire_penetration_over_0_01mm": true
+  },
+  "all_checks_passed": true,
+  "integration_readiness": {
+    "collision_proxy_exported": true,
+    "dynamic_integration_with_tr24x5_v3": false,
+    "reason": "CAD wedges are at x=+/-220 mm and translate along Y; V3 wedges are at y=+/-140 mm and translate along X. CAD wheel centre is 796.5 mm from chassis origin; V3 places the tyre at the chassis origin.",
+    "next_step": "Create a CAD-aligned dynamic model with two wedge sliders along Y, the two arm-end carriages, common transverse synchronizing shaft, and wheel centre at the CAD track offset."
+  },
+  "limitations": [
+    "Static collision proxy only; no time integration.",
+    "No masses, inertias, joints, actuators, bearings, or detailed physical thread contact.",
+    "Raised CAD configuration only.",
+    "Gearbox housings remain conceptual envelope geometry.",
+    "No structural stress, fatigue, deformation, or manufacturing tolerance validation.",
+    "CAD dimensions and vehicle track remain provisional assumptions."
+  ],
+  "files": {
+    "script": "simulation/models/export_wheel_lift_cad_collision_proxy_v1.py",
+    "mjcf": "simulation/models/wheel_lift_cad_collision_proxy_v1.xml",
+    "mesh_assets_dir": "simulation/models/assets/wheel_lift_cad_collision_proxy_v1",
+    "summary": "simulation/results/wheel_lift_cad_collision_proxy_summary_v1.json",
+    "documentation": "docs/mechanical/wheel-lift-cad-collision-proxy-v1.md"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "study": "tr24x5_rack_pawl_tooth_root_screen_v1",
+  "status": "ELEMENTARY_BEAM_STRESS_SENSITIVITY_ONLY_NO_TOOTH_SIZE_SELECTED",
+  "load_input": {
+    "single_pawl_model_peak_N": 34234.805,
+    "source": "tr24x5_one_way_rack_pawl_tooth_profile_v1, highest single-pawl-fault contact peak",
+    "load_is_measured_or_rated": false,
+    "moving_mass_assumption_kg": 720.0,
+    "moving_mass_assumption_verified": false
+  },
+  "method": {
+    "idealization": "rectangular cantilever tooth root, vertical point resultant at horizontal overhang e",
+    "bending_stress_formula": "sigma_b = 6 F e / (b h^2)",
+    "maximum_rectangular_beam_shear_formula": "tau_max = 1.5 F / (b h)",
+    "units": "N and mm give MPa (N/mm^2)",
+    "width_b": "effective tooth width across rack transverse direction",
+    "thickness_h": "effective root depth in the vertical bending plane",
+    "overhang_e": "horizontal distance from effective root section to the pawl resultant",
+    "material_properties_used": false,
+    "allowable_stress_or_factor_of_safety_used": false
+  },
+  "current_concept_geometry_screen": {
+    "load_N": 34234.805,
+    "rail_width_mm": 8.0,
+    "tooth_root_thickness_mm": 3.0,
+    "load_overhang_mm": 2.0,
+    "root_bending_moment_Nmm": 68469.61,
+    "nominal_root_bending_stress_MPa": 5705.801,
+    "nominal_max_rectangular_section_shear_MPa": 2139.675,
+    "elastic_or_yield_check_performed": false
+  },
+  "sensitivity_grid": {
+    "rail_widths_mm": [
+      8.0,
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      32.0
+    ],
+    "root_thicknesses_mm": [
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      8.0,
+      10.0
+    ],
+    "load_overhangs_mm": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "case_count": 108
+  },
+  "grid_extremes": {
+    "lowest_nominal_bending_stress_case": {
+      "load_N": 34234.805,
+      "rail_width_mm": 32.0,
+      "tooth_root_thickness_mm": 10.0,
+      "load_overhang_mm": 2.0,
+      "root_bending_moment_Nmm": 68469.61,
+      "nominal_root_bending_stress_MPa": 128.381,
+      "nominal_max_rectangular_section_shear_MPa": 160.476,
+      "elastic_or_yield_check_performed": false
+    },
+    "highest_nominal_bending_stress_case": {
+      "load_N": 34234.805,
+      "rail_width_mm": 8.0,
+      "tooth_root_thickness_mm": 3.0,
+      "load_overhang_mm": 6.0,
+      "root_bending_moment_Nmm": 205408.83,
+      "nominal_root_bending_stress_MPa": 17117.403,
+      "nominal_max_rectangular_section_shear_MPa": 2139.675,
+      "elastic_or_yield_check_performed": false
+    }
+  },
+  "limitations": [
+    "The 34.235 kN input is a numerical contact peak from a simplified model, not a measured load or rated design force.",
+    "A rectangular cantilever is only a screening idealization; the actual tooth-to-spine joint and three-dimensional stress field are not represented.",
+    "Local stress concentration at the tooth root, contact indentation, plasticity, fracture and fatigue are absent.",
+    "No material, heat treatment, allowable stress, weld class, fastener grade or factor of safety is selected.",
+    "The pawl pivot, spring, slider, rack anchor, rail bending and surrounding chassis load path are not analyzed.",
+    "No finite-element analysis, independent engineering review or physical test is included.",
+    "No manufacturing, vehicle lifting or service authorization is granted."
+  ],
+  "outputs": {
+    "csv": "simulation/results/tr24x5_rack_pawl_tooth_root_screen_v1/tr24x5_rack_pawl_tooth_root_screen_v1.csv",
+    "json": "simulation/results/tr24x5_rack_pawl_tooth_root_screen_v1/tr24x5_rack_pawl_tooth_root_screen_v1.json",
+    "documentation": "docs/mechanical/tr24x5-rack-pawl-tooth-root-screen-v1.md"
+  }
+}

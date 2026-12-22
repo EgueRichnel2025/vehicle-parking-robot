@@ -1,0 +1,137 @@
+{
+  "study": "tr24x5_safety_catch_architecture_comparison_v1",
+  "status": "COMPARATIVE_CONCEPT_SCREEN_ONLY_NO_ARCHITECTURE_OR_COMPONENT_SELECTED",
+  "load_basis": {
+    "vehicle_mass_assumption_kg": 1600.0,
+    "front_static_fraction_assumption": 0.6,
+    "dynamic_factor_assumption": 1.5,
+    "wheel_mass_scenario_kg": 720.0,
+    "wheel_load_N": 7063.2,
+    "verified": false,
+    "prior_simplified_mujoco_one_pawl_peak_N_context_only": 34234.805,
+    "prior_mujoco_peak_is_measured_or_rated": false
+  },
+  "model_assumptions": {
+    "capture_clearance_mm": 0.5,
+    "stopping_deflections_mm": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "arrest_force_method": "work-energy balance: average reaction times stopping deflection equals static wheel load times (free drop plus stopping deflection)",
+    "rack_pawl_free_drop": "tooth pitch plus engagement clearance",
+    "staggered_ladder_free_drop": "half pitch plus clearance only in ideal two-row geometric sequence; no load sharing credited",
+    "single_rail_fault_free_drop": "full pitch plus clearance",
+    "friction_clamp": "static holding preload only; no emergency dynamic arrest model",
+    "load_sharing": "each single active catch/clamp is screened for the full channel load; no equal sharing is credited"
+  },
+  "case_counts": {
+    "rack_pawl": 21,
+    "through_pin_ladder": 1368,
+    "spring_applied_clamp": 21
+  },
+  "reference_cases": {
+    "rack_pawl_3mm_pitch_0_5mm_clearance_1mm_deflection": {
+      "architecture": "rack_pawl",
+      "capture_mode": "single_pawl_fault_case",
+      "tooth_pitch_mm": 3.0,
+      "clearance_mm": 0.5,
+      "free_drop_mm": 3.5,
+      "stopping_deflection_mm": 1.0,
+      "potential_energy_J": 24.7212,
+      "average_arrest_force_N": 31784.4,
+      "single_catch_fault_force_N": 31784.4,
+      "equal_two_catch_sharing_assumed": false,
+      "force_N": 31784.4,
+      "visual_width_mm": 32.0,
+      "visual_root_height_mm": 2.2,
+      "visual_overhang_mm": 6.0,
+      "nominal_bending_MPa": 7387.903,
+      "nominal_max_rectangular_shear_MPa": 677.224
+    },
+    "ladder_20mm_pitch_12mm_pin_80x8_1mm_deflection_one_rail_fault": {
+      "architecture": "through_pin_perforated_ladder",
+      "capture_mode": "one_rail_failed_single_channel",
+      "rail_pitch_mm": 20.0,
+      "clearance_mm": 0.5,
+      "stopping_deflection_mm": 1.0,
+      "free_drop_mm": 20.5,
+      "potential_energy_J": 144.7956,
+      "single_channel_arrest_force_N": 151858.8,
+      "rail_width_mm": 80.0,
+      "rail_thickness_mm": 8.0,
+      "pin_diameter_mm": 12.0,
+      "assumed_end_distance_mm": 24.0,
+      "interhole_ligament_mm": 8.0,
+      "pin_double_shear_average_MPa": 671.363,
+      "rail_hole_bearing_average_MPa": 1581.862,
+      "rail_net_section_average_MPa": 279.152,
+      "rail_end_tearout_average_MPa": 527.287,
+      "pin_bending_checked": false,
+      "hole_stress_concentration_checked": false
+    },
+    "ladder_20mm_pitch_12mm_pin_80x8_1mm_deflection_two_row_stagger_best_case": {
+      "architecture": "through_pin_perforated_ladder",
+      "capture_mode": "two_rail_stagger_best_case",
+      "rail_pitch_mm": 20.0,
+      "clearance_mm": 0.5,
+      "stopping_deflection_mm": 1.0,
+      "free_drop_mm": 10.5,
+      "potential_energy_J": 74.1636,
+      "single_channel_arrest_force_N": 81226.8,
+      "rail_width_mm": 80.0,
+      "rail_thickness_mm": 8.0,
+      "pin_diameter_mm": 12.0,
+      "assumed_end_distance_mm": 24.0,
+      "interhole_ligament_mm": 8.0,
+      "pin_double_shear_average_MPa": 359.101,
+      "rail_hole_bearing_average_MPa": 846.113,
+      "rail_net_section_average_MPa": 149.314,
+      "rail_end_tearout_average_MPa": 282.038,
+      "pin_bending_checked": false,
+      "hole_stress_concentration_checked": false
+    },
+    "clamp_mu_0_12_static_sf_3": {
+      "architecture": "spring_applied_friction_rail_clamp",
+      "friction_coefficient_assumed": 0.12,
+      "static_hold_safety_factor": 3.0,
+      "assumed_design_wheel_load_N": 7063.2,
+      "required_normal_force_per_independent_clamp_N": 176580.0,
+      "friction_capacity_at_required_preload_N": 21189.6,
+      "two_clamps_share_load_assumed": false,
+      "dynamic_arrest_capacity_checked": false
+    }
+  },
+  "sensitivity_ranges": {
+    "rack_pawl_average_arrest_force_N": [
+      19423.8,
+      367286.4
+    ],
+    "ladder_single_rail_fault_pin_shear_MPa": [
+      126.856,
+      4356.055
+    ],
+    "clamp_required_normal_force_N": [
+      40361.14,
+      353160.0
+    ]
+  },
+  "limitations": [
+    "The wheel load is inherited from unverified 1600 kg, 60 percent front axle and 1.50 dynamic-factor assumptions; verify the actual vehicle and per-wheel load before design.",
+    "The 34.235 kN prior MuJoCo one-pawl peak is context only and is not substituted for the 7.063 kN wheel-load basis in this energy screen.",
+    "Arrest forces are average energy-balance forces, not peak impact forces; stiffness, damping, contact waveform and structural compliance are absent.",
+    "The staggered two-row ladder half-pitch capture interval is a geometric best case only; alignment, pin timing and load transfer need a kinematic model. Single-rail fault reverts to full pitch.",
+    "Pin stresses assume ideal double shear. Pin bending, clearance, fatigue, pin retention, local bearing distribution, hole stress concentration and wear are not calculated.",
+    "Rail net-section and end-tear-out values are elementary nominal averages, not code checks; edge distance, side margins and ligament values are only screening geometry.",
+    "The rack-pawl tooth screen uses the existing illustrative 32 x 2.2 mm root and 6 mm overhang; it is not a proposed tooth size.",
+    "Clamp preload uses assumed Coulomb friction coefficients and static hold only. Oil, water, dust, corrosion, wear, temperature and lining behavior can reduce friction; no dynamic brake timing or heat analysis is included.",
+    "No material, allowable stress, factor of safety for structural members, supplier brake, pin, rail or actuator is selected.",
+    "No FEA, fatigue, tolerance stack, proof test, destructive test or independent engineering review is performed.",
+    "No manufacturing, vehicle lifting, loaded movement or service authorization is granted."
+  ],
+  "outputs": {
+    "csv": "simulation/results/tr24x5_safety_catch_architecture_comparison_v1/tr24x5_safety_catch_architecture_comparison_v1.csv",
+    "summary": "simulation/results/tr24x5_safety_catch_architecture_comparison_v1/tr24x5_safety_catch_architecture_comparison_v1.json",
+    "documentation": "docs/mechanical/tr24x5_safety_catch_architecture_comparison_v1.md"
+  }
+}

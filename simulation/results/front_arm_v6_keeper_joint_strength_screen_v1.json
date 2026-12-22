@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v6_keeper_joint_strength_screen_v1",
+  "status": "preliminary_screen_only_not_passed",
+  "overall_result": "V6_existing_keeper_load_path_not_structurally_acceptable_under_screened_loads",
+  "source_v6_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v6_floating_keeper_spacer_detail.json",
+  "source_actuator_force_screen": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/twin_rail_v2_actuator_force_screen_v1.json",
+  "load_scenarios": [
+    {
+      "id": "V6_reported_load_1p229kN",
+      "axial_design_load_N": 1228.831542077611,
+      "basis": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating."
+    },
+    {
+      "id": "prior_actuator_high_sensitivity_2p176kN",
+      "axial_design_load_N": 2175.5319994032784,
+      "basis": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating."
+    }
+  ],
+  "material_comparators": {
+    "keeper_and_cheek_steel_proxy": "S355",
+    "S355_yield_MPa": 355.0,
+    "normal_allowable_Fy_over_FOS2_MPa": 177.5,
+    "shear_allowable_Fy_over_sqrt3_over_FOS2_MPa": 102.47967278115858,
+    "bolt_property_class": "8.8",
+    "bolt_minimum_yield_assumed_MPa": 640.0,
+    "bolt_proof_stress_MPa": 580.0,
+    "bolt_single_shear_comparator_0p58Fy_over_FOS2_MPa": 185.6
+  },
+  "v6_geometry": {
+    "crossbar_section_X_by_Z_mm": [
+      1.5,
+      1.8
+    ],
+    "crossbar_clear_span_between_connector_arms_mm": 52.0,
+    "crossbar_Iz_mm4": 0.50625,
+    "crossbar_Wz_mm3": 0.6749999999999999,
+    "bolt": "2 x M3x8 class 8.8 proxy",
+    "M3_tensile_stress_area_mm2": 5.03,
+    "M3_proof_load_N": 2920.0,
+    "spacer_OD_ID_length_mm": [
+      4.0,
+      3.2,
+      3.2
+    ],
+    "spacer_annular_area_mm2": 4.5238934211693005,
+    "spacer_I_mm4": 7.419185210717655,
+    "spacer_W_mm3": 3.7095926053588273,
+    "strap_X_length_Z_height_thickness_mm": [
+      16.0,
+      8.0,
+      3.0
+    ],
+    "slot_L_by_W_mm": [
+      4.7,
+      4.2
+    ],
+    "cheek_X_by_Z_by_Y_mm": [
+      14.0,
+      12.0,
+      4.0
+    ],
+    "cheek_load_eccentricity_mm": 5.6,
+    "assumed_weld_effective_throat_mm_not_selected": 0.7
+  },
+  "thread_screen": {
+    "M3x0p5_basic_profile_nominal_engagement_mm": 4.0,
+    "external_thread_shear_area_mm2": 23.173023730942845,
+    "internal_thread_shear_area_mm2": 32.986715121180204,
+    "internal_thread_shear_capacity_at_S355_comparator_N": 3380.467771743843,
+    "method_note": "Basic ISO metric thread profile approximation based on published thread stripping area equations; no ISO 965 tolerance dimensions, tap runout or actual thread inspection."
+  },
+  "row_summary": {
+    "total_checks": 24,
+    "passed_checks": 10,
+    "failed_checks": 14,
+    "overall_pass": false
+  },
+  "rows": [
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "cap_crossbar_1p5x1p8",
+      "check": "bending_uniform_load_over_clear_span",
+      "load_N": 1228.831542,
+      "stress_MPa": 11833.192627,
+      "allowable_MPa": 177.5,
+      "utilization": 66.665874,
+      "screen_pass": false,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Simply-supported beam idealization, 52 mm clear span, uniformly distributed load over that span; delta=21.162 mm."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "cap_crossbar_1p5x1p8",
+      "check": "bending_midspan_point_load_sensitivity",
+      "load_N": 1228.831542,
+      "stress_MPa": 23666.385255,
+      "allowable_MPa": 177.5,
+      "utilization": 133.331748,
+      "screen_pass": false,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Same 52 mm span, full load concentrated at midspan; delta=33.859 mm."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3x8_class8p8",
+      "check": "bolt_shear_equal_two_fastener_share",
+      "load_N": 614.415771,
+      "stress_MPa": 122.150253,
+      "allowable_MPa": 185.6,
+      "utilization": 0.658137,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Single-shear comparator; does not include simultaneous preload/bending interaction."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3x8_class8p8",
+      "check": "bolt_shear_single_fastener_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 244.300505,
+      "allowable_MPa": 185.6,
+      "utilization": 1.316274,
+      "screen_pass": false,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Single-shear comparator; does not include simultaneous preload/bending interaction."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_bending_equal_two_spacer_share",
+      "load_N": 614.415771,
+      "stress_MPa": 132.503126,
+      "allowable_MPa": 177.5,
+      "utilization": 0.746496,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Short-span simply-supported tube model with central transverse load; material assumed S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_slot_end_bearing_equal_two_spacer_share",
+      "load_N": 614.415771,
+      "stress_MPa": 51.201314,
+      "allowable_MPa": 177.5,
+      "utilization": 0.288458,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Projected slot bearing area = strap thickness x sleeve OD; cap strap material assumed S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_bending_single_spacer_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 265.006252,
+      "allowable_MPa": 177.5,
+      "utilization": 1.492993,
+      "screen_pass": false,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Short-span simply-supported tube model with central transverse load; material assumed S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_slot_end_bearing_single_spacer_takes_all",
+      "load_N": 1228.831542,
+      "stress_MPa": 102.402629,
+      "allowable_MPa": 177.5,
+      "utilization": 0.576916,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Projected slot bearing area = strap thickness x sleeve OD; cap strap material assumed S355 proxy."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "4mm_host_side_cheek",
+      "check": "combined_direct_plus_eccentric_bending_single_cheek",
+      "load_N": 1228.831542,
+      "stress_MPa": 240.646177,
+      "allowable_MPa": 177.5,
+      "utilization": 1.355753,
+      "screen_pass": false,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Conservative one-cheek load; e=5.6 mm from host-wall weld plane to spacer axis."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "cheek_to_RHS_perimeter_weld",
+      "check": "elastic_weld_group_line_stress",
+      "load_N": 1228.831542,
+      "stress_MPa": 53.988235,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.526819,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. 14x12 mm perimeter, assumed effective throat 0.70 mm only for sensitivity; no WPS/code selection."
+    },
+    {
+      "scenario": "V6_reported_load_1p229kN",
+      "component": "3mm_cap_side_strap",
+      "check": "slot_end_tearout_single_strap",
+      "load_N": 1228.831542,
+      "stress_MPa": 36.248718,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.353716,
+      "screen_pass": true,
+      "notes": "V6 V2 drag screen: mu=0.30 with factor 2; not actuator stall rating. Two-plane shear-out idealization; end distance=5.65 mm, slot-end radius/stress concentration excluded."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "cap_crossbar_1p5x1p8",
+      "check": "bending_uniform_load_over_clear_span",
+      "load_N": 2175.531999,
+      "stress_MPa": 20949.567402,
+      "allowable_MPa": 177.5,
+      "utilization": 118.025732,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Simply-supported beam idealization, 52 mm clear span, uniformly distributed load over that span; delta=37.465 mm."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "cap_crossbar_1p5x1p8",
+      "check": "bending_midspan_point_load_sensitivity",
+      "load_N": 2175.531999,
+      "stress_MPa": 41899.134803,
+      "allowable_MPa": 177.5,
+      "utilization": 236.051464,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Same 52 mm span, full load concentrated at midspan; delta=59.945 mm."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3x8_class8p8",
+      "check": "bolt_shear_equal_two_fastener_share",
+      "load_N": 1087.766,
+      "stress_MPa": 216.255666,
+      "allowable_MPa": 185.6,
+      "utilization": 1.165171,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Single-shear comparator; does not include simultaneous preload/bending interaction."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3x8_class8p8",
+      "check": "bolt_shear_single_fastener_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 432.511332,
+      "allowable_MPa": 185.6,
+      "utilization": 2.330341,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Single-shear comparator; does not include simultaneous preload/bending interaction."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_bending_equal_two_spacer_share",
+      "load_N": 1087.766,
+      "stress_MPa": 234.584466,
+      "allowable_MPa": 177.5,
+      "utilization": 1.321603,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Short-span simply-supported tube model with central transverse load; material assumed S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_slot_end_bearing_equal_two_spacer_share",
+      "load_N": 1087.766,
+      "stress_MPa": 90.647167,
+      "allowable_MPa": 177.5,
+      "utilization": 0.510688,
+      "screen_pass": true,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Projected slot bearing area = strap thickness x sleeve OD; cap strap material assumed S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_bending_single_spacer_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 469.168932,
+      "allowable_MPa": 177.5,
+      "utilization": 2.643205,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Short-span simply-supported tube model with central transverse load; material assumed S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_slot_end_bearing_single_spacer_takes_all",
+      "load_N": 2175.531999,
+      "stress_MPa": 181.294333,
+      "allowable_MPa": 177.5,
+      "utilization": 1.021377,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Projected slot bearing area = strap thickness x sleeve OD; cap strap material assumed S355 proxy."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "4mm_host_side_cheek",
+      "check": "combined_direct_plus_eccentric_bending_single_cheek",
+      "load_N": 2175.531999,
+      "stress_MPa": 426.041683,
+      "allowable_MPa": 177.5,
+      "utilization": 2.400235,
+      "screen_pass": false,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Conservative one-cheek load; e=5.6 mm from host-wall weld plane to spacer axis."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "cheek_to_RHS_perimeter_weld",
+      "check": "elastic_weld_group_line_stress",
+      "load_N": 2175.531999,
+      "stress_MPa": 95.58115,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.932684,
+      "screen_pass": true,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. 14x12 mm perimeter, assumed effective throat 0.70 mm only for sensitivity; no WPS/code selection."
+    },
+    {
+      "scenario": "prior_actuator_high_sensitivity_2p176kN",
+      "component": "3mm_cap_side_strap",
+      "check": "slot_end_tearout_single_strap",
+      "load_N": 2175.531999,
+      "stress_MPa": 64.174985,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.626222,
+      "screen_pass": true,
+      "notes": "Prior I1 scenario: mu=0.30, 5 deg, 500 N lateral sensitivity, 2 s, then service factor 2; not a selected actuator rating. Two-plane shear-out idealization; end distance=5.65 mm, slot-end radius/stress concentration excluded."
+    },
+    {
+      "scenario": "preload_sensitivity_50pct_M3_proof",
+      "component": "M3_spacer_OD4_ID3p2",
+      "check": "spacer_axial_compression",
+      "load_N": 1460.0,
+      "stress_MPa": 322.730857,
+      "allowable_MPa": 177.5,
+      "utilization": 1.818202,
+      "screen_pass": false,
+      "notes": "Illustrative preload = 50% of M3 class 8.8 proof load; not a torque recommendation. S355 proxy compression comparator."
+    },
+    {
+      "scenario": "preload_sensitivity_50pct_M3_proof",
+      "component": "4mm_tapped_S355_cheek",
+      "check": "basic_profile_internal_thread_stripping",
+      "load_N": 1460.0,
+      "stress_MPa": 44.260242,
+      "allowable_MPa": 102.479673,
+      "utilization": 0.431893,
+      "screen_pass": true,
+      "notes": "Basic-profile approximation, M3x0.5, 4.0 mm nominal engagement; internal shear area=32.99 mm2, capacity=3380 N; thread class/tap runout/tolerances excluded."
+    }
+  ],
+  "decision": [
+    "The V6 1.5 x 1.8 mm crossbar is grossly under-sized as a load-bearing stop: even the uniformly distributed 1.229 kN case exceeds the S355/FOS2 comparator by orders of magnitude.",
+    "The V6 OD4/ID3.2 spacer is weak in bending for a one-sided load and in axial compression under the illustrative 50% proof preload.",
+    "A single M3 may exceed the chosen shear comparator if it attracts the full axial load; direct reliance on the fastener as the lateral stop is not acceptable.",
+    "The 4 mm cheek has insufficient section margin when one cheek takes the full eccentric load; load-sharing is not guaranteed by the current CAD.",
+    "The V2 actuator high-sensitivity screen is 2.176 kN, above the 1.229 kN V6 basis. Neither is an actuator stall rating; the actual stall/limit force is still unknown.",
+    "The current V6 detail is not structurally qualified and must not be treated as a load-rated positive stop or used for vehicle lifting."
+  ],
+  "references": {
+    "ISO_898_1_2013_proof_loads": "https://cdn.standards.iteh.ai/samples/60610/e211f7b6697643f192d041ceceb1f2be/ISO-898-1-2013.pdf#page=15",
+    "S355_plate_mechanical_properties": "https://ucpcdn.thyssenkrupp.com/_legacy/UCPthyssenkruppBAMaterialsSchulte/assets.files/content/pdf/leistungserklaerungen/04_walzstahl-flachprodukte/walzstahlflach_marcegaglia_s355j2_en.pdf#page=2",
+    "thread_stripping_equations": "https://www.reliablefastener.org/wp-content/uploads/2020/06/124894297-Asme-b1-13M-2005.pdf#page=61",
+    "thread_stripping_background": "https://dcc.ligo.org/public/0048/C960964/000/C960964-01-V%20%28Att.3-Part%202%29.pdf#page=111"
+  },
+  "limitations": [
+    "The V2 actuator reaction study uses a steel-proxy mass basis and excludes actuators, cables, fasteners and weld metal; it is not recalibrated for final V4/V6 mass.",
+    "The 2.176 kN case is a sensitivity target from mu=0.30, 5 degree tilt, 500 N tip side-load sensitivity and 2 s movement; it is not a verified operating envelope or stall setting.",
+    "Crossbar is represented as a simply supported beam between connector arms; actual cap/connector weld and contact distribution are unknown.",
+    "The spacer beam model is simply supported between cheek and washer; local contact, sleeve-to-cheek bearing, screw bending and washer prying are not captured.",
+    "S355 and class 8.8 values are proxies until material certificates and fastener lot data are available.",
+    "Weld throat 0.70 mm is an assumed sensitivity value, not a weld recommendation or a qualified WPS/PQR.",
+    "No fatigue, vibration, impact, buckling, FEA, proof test, prototype or vehicle test is included."
+  ]
+}

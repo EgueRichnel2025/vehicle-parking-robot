@@ -1,0 +1,139 @@
+{
+  "scenario": "underbody_insertion_arm_deploy_tread_engagement_plans9_11_v1",
+  "storyboard": "docs/project/presentation/DEMO_STORYBOARD_V1.md",
+  "engine": "MuJoCo 4.1.0",
+  "robot_CAD_reference": "cad/exports/robot/parking_robot_compact_v2_retracted.gltf",
+  "underbody_component_reference": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+  "underbody_component_geoms": 47,
+  "robot_count": 2,
+  "arm_count": 8,
+  "roller_count": 24,
+  "rollers_per_tire": 6,
+  "robot_envelope_mm": [
+    620,
+    384,
+    90
+  ],
+  "final_wheel_contacts": {
+    "front_left": 6,
+    "front_right": 6,
+    "rear_left": 6,
+    "rear_right": 6
+  },
+  "contact_history_1s_samples": [
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 0,
+      "front_right": 0,
+      "rear_left": 0,
+      "rear_right": 0
+    },
+    {
+      "front_left": 4,
+      "front_right": 4,
+      "rear_left": 4,
+      "rear_right": 4
+    },
+    {
+      "front_left": 6,
+      "front_right": 6,
+      "rear_left": 6,
+      "rear_right": 6
+    },
+    {
+      "front_left": 6,
+      "front_right": 6,
+      "rear_left": 6,
+      "rear_right": 6
+    }
+  ],
+  "entry_path_vertical_AABB_gap_mm_from_existing_study": 58,
+  "unintended_robot_contacts": [],
+  "vehicle_lifted": false,
+  "duration_s": 12.0,
+  "fps": 30.0,
+  "frames": 361,
+  "video": "assets/animations/robot_underbody_insertion_engagement_plan9_11_v1.mp4",
+  "review_board": "assets/renders/robot_underbody_insertion_storyboard_v1.png",
+  "renders": [
+    "assets/renders/robot_underbody_insertion_main_v1.png",
+    "assets/renders/robot_underbody_insertion_top_v1.png",
+    "assets/renders/robot_underbody_insertion_closeup_v1.png",
+    "assets/renders/robot_underbody_insertion_robot_sensor_v1.png"
+  ],
+  "trajectory_csv": "simulation/results/robot_underbody_insertion_trajectory_v1.csv",
+  "checks": {
+    "underbody_component_models_loaded": true,
+    "both_platforms_inserted_to_axles": true,
+    "eight_articulated_arms_present": true,
+    "twenty_four_roller_geometries_present": true,
+    "six_muJoCo_roller_contacts_per_tire": true,
+    "no_unintended_robot_to_underbody_contacts": true,
+    "both_robots_at_correct_axle_centres": true,
+    "vehicle_not_lifted": true,
+    "video_written_at_30_fps": true,
+    "four_camera_stills_exported": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Underbody component positions and sections are provisional proxies; the source report says actual installed OEM coordinates and loaded conditions are not validated.",
+    "The 58 mm entry-path clearance is an AABB screen, not a certified physical clearance.",
+    "Robot motion and telescopic actuation are kinematic; no motor, force or closed-loop controller is integrated.",
+    "Roller contacts are small geometric preloads; tire deformation and clamping force are not simulated.",
+    "No lift, TR24x5 wedge motion, mechanical lock or vehicle transport is actuated in plans 9–11.",
+    "The camera and contact state use known model geometry, not a trained detector, SLAM or real LiDAR."
+  ]
+}

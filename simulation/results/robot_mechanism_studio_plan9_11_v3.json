@@ -1,0 +1,51 @@
+{
+  "scenario": "neutral_studio_visual_pass_for_plans_9_11",
+  "source_simulation": "simulation/models/simulate_underbody_insertion_v1.py",
+  "source_trajectory": "simulation/results/robot_underbody_insertion_trajectory_v1.csv",
+  "render_only_changes": [
+    "studio background/floor appearance",
+    "parking scenery visibility",
+    "vehicle body alpha",
+    "robot/underbody colour palette",
+    "camera path and HUD"
+  ],
+  "collision_masks_changed": false,
+  "duration_s": 12.0,
+  "fps": 30.0,
+  "frames": 361,
+  "final_wheel_contacts": {
+    "front_left": 6,
+    "front_right": 6,
+    "rear_left": 6,
+    "rear_right": 6
+  },
+  "unintended_robot_contacts": [],
+  "video": "assets/animations/robot_mechanism_studio_plan9_11_v3.mp4",
+  "review_board": "assets/renders/robot_mechanism_studio_board_v3.png",
+  "stills": {
+    "opaque_vehicle": "assets/renders/robot_mechanism_studio_vehicle_opaque_v3.png",
+    "transparent_overview": "assets/renders/robot_mechanism_studio_transparent_overview_v3.png",
+    "arms_deployed": "assets/renders/robot_mechanism_studio_arms_deployed_v3.png",
+    "final_contact": "assets/renders/robot_mechanism_studio_final_contact_v3.png",
+    "front_axle_detail": "assets/renders/robot_mechanism_studio_front_axle_detail_v3.png",
+    "rear_axle_detail": "assets/renders/robot_mechanism_studio_rear_axle_detail_v3.png"
+  },
+  "checks": {
+    "source_trajectory_reused": true,
+    "two_platforms_and_eight_arms_and_24_rollers": true,
+    "six_muJoCo_contacts_per_each_tire": true,
+    "no_unintended_robot_contacts": true,
+    "collision_masks_unchanged": true,
+    "all_six_stills_exported": false,
+    "review_board_exported": true,
+    "video_written_at_30_fps": true
+  },
+  "all_checks_passed": false,
+  "limitations": [
+    "The vehicle transparency is a visual inspection cutaway, not a real sensor view.",
+    "Underbody component placement remains based on provisional proxies, not OEM-validated installed geometry.",
+    "The platforms and arms follow the existing kinematic plan 9–11 trajectory; this is not force-controlled actuation.",
+    "Six MuJoCo geometric contacts per tyre do not prove clamping force or load capacity.",
+    "The vehicle remains on the ground; no lift, lock or vehicle transport is included."
+  ]
+}

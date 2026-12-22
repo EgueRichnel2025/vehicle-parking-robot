@@ -1,0 +1,36 @@
+{
+  "purpose": "visual_inspection_render_only",
+  "source": "simulation/models/simulate_underbody_insertion_v1.py",
+  "physics_geometry_changed": false,
+  "render_fps": 30,
+  "duration_s": 12.0,
+  "video": "assets/animations/robot_underbody_insertion_cutaway_v2.mp4",
+  "review_board": "assets/renders/robot_underbody_inspection_board_v2.png",
+  "final_wheel_contacts": {
+    "front_left": 6,
+    "front_right": 6,
+    "rear_left": 6,
+    "rear_right": 6
+  },
+  "outputs": [
+    "assets/renders/robot_underbody_cutaway_overview_v2.png",
+    "assets/renders/robot_front_axle_mechanism_detail_v2.png",
+    "assets/renders/robot_rear_axle_mechanism_detail_v2.png",
+    "assets/renders/robot_front_wheel_side_section_v2.png",
+    "assets/renders/robot_underbody_inspection_board_v2.png"
+  ],
+  "validation": {
+    "six_contacts_per_each_of_four_tires": true,
+    "overview_exported": true,
+    "front_and_rear_closeups_exported": true,
+    "side_section_exported": true,
+    "video_exported": true,
+    "board_exported": true
+  },
+  "limitations": [
+    "Cutaway transparency is a rendering device, not a physical sensor view.",
+    "Underbody geometry is still the provisional model in the existing component report.",
+    "This is the same kinematic insertion/contact sequence; no lift or dynamic actuation is added."
+  ],
+  "all_checks_passed": true
+}

@@ -1,0 +1,148 @@
+{
+  "model": "supervisory fault-injection simulation",
+  "time_step_s": 0.1,
+  "target_lift_mm": 40.0,
+  "nominal_lift_speed_mm_s": 5.0,
+  "allowed_height_skew_mm": 1.0,
+  "stall_timeout_s": 0.6,
+  "min_progress_mm_per_sample": 0.05,
+  "max_plausible_height_rate_mm_s": 8.0,
+  "scenarios": [
+    {
+      "name": "nominal",
+      "final_state": "READY",
+      "time_s": 12.5,
+      "fault_reason": "",
+      "drive_permit": true,
+      "max_height_spread_mm": 0.0,
+      "samples": 126,
+      "hold_brakes_on_fault": null,
+      "all_axes_stopped_on_fault": null,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "Hauteurs et charges dans les seuils",
+        "4 verrous mécaniques confirmés"
+      ]
+    },
+    {
+      "name": "slow_FL",
+      "final_state": "FAULT",
+      "time_s": 3.9,
+      "fault_reason": "désynchronisation en cours de levage: 1.20 mm",
+      "drive_permit": false,
+      "max_height_spread_mm": 1.2,
+      "samples": 40,
+      "hold_brakes_on_fault": true,
+      "all_axes_stopped_on_fault": true,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "FAULT: désynchronisation en cours de levage: 1.20 mm"
+      ]
+    },
+    {
+      "name": "blocked_FR",
+      "final_state": "FAULT",
+      "time_s": 3.8,
+      "fault_reason": "désynchronisation en cours de levage: 1.50 mm",
+      "drive_permit": false,
+      "max_height_spread_mm": 1.5,
+      "samples": 39,
+      "hold_brakes_on_fault": true,
+      "all_axes_stopped_on_fault": true,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "FAULT: désynchronisation en cours de levage: 1.50 mm"
+      ]
+    },
+    {
+      "name": "blocked_FR_watchdog",
+      "final_state": "FAULT",
+      "time_s": 4.1,
+      "fault_reason": "absence de progression / module bloqué: FR",
+      "drive_permit": false,
+      "max_height_spread_mm": 0.6,
+      "samples": 42,
+      "hold_brakes_on_fault": true,
+      "all_axes_stopped_on_fault": true,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "FAULT: absence de progression / module bloqué: FR"
+      ]
+    },
+    {
+      "name": "sensor_invalid_FR",
+      "final_state": "FAULT",
+      "time_s": 3.6,
+      "fault_reason": "capteur de hauteur invalide sur FR",
+      "drive_permit": false,
+      "max_height_spread_mm": 0.0,
+      "samples": 37,
+      "hold_brakes_on_fault": true,
+      "all_axes_stopped_on_fault": true,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "FAULT: capteur de hauteur invalide sur FR"
+      ]
+    },
+    {
+      "name": "sensor_spike_FR",
+      "final_state": "FAULT",
+      "time_s": 3.6,
+      "fault_reason": "saut de mesure hauteur sur FR: 8.50 mm/0.10 s",
+      "drive_permit": false,
+      "max_height_spread_mm": 8.0,
+      "samples": 37,
+      "hold_brakes_on_fault": true,
+      "all_axes_stopped_on_fault": true,
+      "passed": true,
+      "events": [
+        "Cycle armé",
+        "Les 4 cassettes sont déployées",
+        "Contact confirmé sur les 4 pneus",
+        "FAULT: saut de mesure hauteur sur FR: 8.50 mm/0.10 s"
+      ]
+    }
+  ],
+  "post_lift_interlocks": [
+    {
+      "test": "lock_sensor_drop_after_READY",
+      "final_state": "FAULT",
+      "drive_permit": false,
+      "reason": "perte de verrouillage ou désynchronisation en état READY",
+      "hold_brakes_on": true,
+      "axes_stopped": true,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "interpretation": {
+    "nominal": "Four axes reach 40 mm, all four lock sensors confirm, then drive is permitted.",
+    "slow_FL": "FL lifts at 2 mm/s while other modules lift at 5 mm/s; the supervisor stops on height skew.",
+    "blocked_FR": "FR produces no travel while the other axes continue; the supervisor stops on height skew.",
+    "blocked_FR_watchdog": "FR produces no travel while peer axes move slowly; the no-progress watchdog diagnoses the blocked cassette.",
+    "sensor_invalid_FR": "FR height sensor explicitly reports invalid; lifting is inhibited immediately.",
+    "sensor_spike_FR": "An 8 mm height jump in one 0.1 s sample exceeds the plausibility bound and faults.",
+    "lock_sensor_drop_after_READY": "A lock confirmation disappears after READY; drive authorization is revoked and axes stop."
+  },
+  "limitations": [
+    "Deterministic actuator/sensor model, not hardware-in-the-loop.",
+    "Loads, speeds, sensor failures and the 1 mm synchronization tolerance are simulation assumptions.",
+    "No vehicle dynamics, tyre deformation, suspension, floor unevenness, mechanical lock strength or braking-distance model.",
+    "A software FAULT/READY result is not a certified safety function."
+  ]
+}

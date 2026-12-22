@@ -1,0 +1,210 @@
+{
+  "study": "tr24x5_6204_seat_fit_screen_v1",
+  "status": "FIT_CLASSES_SCREENED_NOT_RELEASED",
+  "bearing": {
+    "designation": "SKF 6204 open",
+    "bore_deviation_mm": [
+      -0.008,
+      0.0
+    ],
+    "outer_diameter_deviation_mm": [
+      -0.009,
+      0.0
+    ],
+    "B_deviation_mm": [
+      -0.06,
+      0.0
+    ],
+    "C_N": 13500.0,
+    "C0_N": 6550.0
+  },
+  "load_classification": {
+    "all_end_support_radial_loads_below_0_05C": true,
+    "maximum_P_over_C": 0.014284236893859659,
+    "SKF_0_05C_threshold_N": 675.0,
+    "reversing_motor_note": "Lift/lower reversals may make the outer-ring load direction alternating or indeterminate; actual bevel-force vectors over both torque signs must be resolved."
+  },
+  "shaft_seat_fit_options": [
+    {
+      "interface": "6204 inner ring / shaft journal",
+      "fit_class": "j6",
+      "nominal_mm": 20.0,
+      "shaft_min_mm": 19.996,
+      "shaft_max_mm": 20.009,
+      "minimum_clearance_mm": -0.01699999999999946,
+      "maximum_clearance_mm": 0.004000000000001336,
+      "minimum_interference_mm": 0.0,
+      "maximum_interference_mm": 0.01699999999999946,
+      "recommendation_context": "SKF standard-condition light rotating inner-ring load fit for solid steel shaft"
+    },
+    {
+      "interface": "6204 inner ring / shaft journal",
+      "fit_class": "k5",
+      "nominal_mm": 20.0,
+      "shaft_min_mm": 20.002,
+      "shaft_max_mm": 20.011,
+      "minimum_clearance_mm": -0.01899999999999835,
+      "maximum_clearance_mm": -0.0019999999999988916,
+      "minimum_interference_mm": 0.0019999999999988916,
+      "maximum_interference_mm": 0.01899999999999835,
+      "recommendation_context": "SKF alternative for normally/heavily loaded ball bearing only with larger-than-normal radial clearance review"
+    }
+  ],
+  "housing_seat_fit_options": [
+    {
+      "interface": "6204 outer ring / stationary housing seat",
+      "fit_class": "H7",
+      "nominal_mm": 47.0,
+      "housing_min_mm": 47.0,
+      "housing_max_mm": 47.025,
+      "bearing_OD_min_mm": 46.991,
+      "bearing_OD_max_mm": 47.0,
+      "minimum_clearance_mm": 0.0,
+      "maximum_clearance_mm": 0.03399999999999892,
+      "minimum_interference_mm": 0.0,
+      "maximum_interference_mm": 0.0,
+      "recommendation_context": "screening clearance fit option; SKF standard-condition stationary outer-ring guidance must be reconciled with load reversal and split housing"
+    },
+    {
+      "interface": "6204 outer ring / stationary housing seat",
+      "fit_class": "H8",
+      "nominal_mm": 47.0,
+      "housing_min_mm": 47.0,
+      "housing_max_mm": 47.039,
+      "bearing_OD_min_mm": 46.991,
+      "bearing_OD_max_mm": 47.0,
+      "minimum_clearance_mm": 0.0,
+      "maximum_clearance_mm": 0.04800000000000182,
+      "minimum_interference_mm": 0.0,
+      "maximum_interference_mm": 0.0,
+      "recommendation_context": "screening clearance fit option; SKF standard-condition stationary outer-ring guidance must be reconciled with load reversal and split housing"
+    }
+  ],
+  "float_and_cartridge_concept": {
+    "plain_6204": {
+      "architecture": "inner ring interference/transition fit on rotating shaft; outer ring sliding directly in stationary housing",
+      "risk": "load reversal may turn the outer-ring load into an indeterminate/oscillating condition; sliding clearance conflicts with the preferred interference fit for an indeterminate load direction and can promote creep/fretting"
+    },
+    "anti_rotation_floating_cartridge": {
+      "architecture": "6204 outer ring interference-fitted into a separate carrier sleeve; carrier sleeve slides axially in housing and is mechanically prevented from rotating by an axial guide",
+      "potential_benefit": "bearing outer ring no longer relies on a loose fit directly against the housing; carrier guide can transmit circumferential reaction while preserving axial translation",
+      "new_risks": [
+        "carrier-to-housing sliding wear and fretting",
+        "guide key/slot contact stress and jamming under radial load",
+        "additional radial clearance and compliance",
+        "carrier wall thickness, interference pressure and outer-ring distortion",
+        "sealing, lubrication, corrosion and assembly complexity"
+      ],
+      "status": "concept only; requires separate load, fit, wear and structural design"
+    },
+    "NU204_internal_float": {
+      "architecture": "NU204 ECP fixed to shaft and housing; axial displacement occurs internally",
+      "potential_benefit": "both bearing rings can be securely located, avoiding a loose outer-ring sliding seat",
+      "unresolved_issue": "SKF minimum radial load screen fails the 420 kg and 720 kg nominal cases in the existing model"
+    }
+  },
+  "load_cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "radial_load_N": 67.84735913311212,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.0050257303061564534,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "radial_load_N": 66.49113172318646,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.00492526901653233,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "radial_load_N": 98.65726714036963,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.007307945714101454,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "radial_load_N": 96.67470498606521,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.007161089258227052,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "radial_load_N": 120.23212964896159,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.008906083677700858,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "radial_load_N": 117.81227260380156,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.008726835007689004,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "radial_load_N": 192.8371980671054,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.014284236893859659,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "radial_load_N": 188.94849808863938,
+      "bearing_C_N": 13500.0,
+      "P_over_C": 0.013996185043602918,
+      "SKF_light_load_limit_0_05C_N": 675.0,
+      "below_0_05C": true,
+      "shaft_speed_rpm": 1504.893
+    }
+  ],
+  "conclusions": [
+    "For radial end loads in the current model, P/C is below 0.05; SKF standard-condition guidance for a solid steel shaft with a rotating inner-ring light load points to j6 for the 20 mm shaft seat.",
+    "The j6 screening envelope is transitional against the SKF 6204 bore tolerance: up to 4 µm clearance or 17 µm interference; it is not an unconditional guaranteed interference fit.",
+    "k5 would produce 2 to 19 µm diametral interference, but SKF notes that greater-than-normal internal clearance is often needed when tighter fits are used for ball bearings; it is not selected here.",
+    "H7 and H8 housing options produce 0 to 34 µm and 0 to 48 µm diametral clearance respectively against the SKF 6204 outer-ring tolerance; these are only geometric fit envelopes, not a validated sliding-seat recommendation.",
+    "The motor's lift/lower reversal means the outer-ring load direction may be indeterminate. SKF warns that loose fits under oscillating/indeterminate load can cause creep and fretting; the simple sliding-outer-ring concept is therefore not accepted without a validated wear-control strategy.",
+    "An anti-rotation floating carrier sleeve is a possible concept, not a selected design. The NU204 internal-float architecture remains the mechanically simpler comparator, subject to resolving minimum load."
+  ],
+  "limitations": [
+    "The j6/k5 and H7/H8 values are standard ISO 286 fit deviations used for a tolerance envelope screen; actual product, shaft, housing and process requirements must be confirmed.",
+    "No bearing internal clearance class has been selected; interference can reduce operating clearance.",
+    "No gear force-vector reversal simulation has yet confirmed whether each outer-ring load is stationary, oscillating or indeterminate.",
+    "The split housing is an envelope only; housing distortion and axial float guide are not modelled.",
+    "No carrier wear, contact pressure, antirotation key, heat treatment or fatigue calculation has been performed.",
+    "No ISO 281 life, lubrication, contamination or physical test is performed."
+  ],
+  "sources": [
+    "SKF 6204 product data: https://www.skf.com/hr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6204",
+    "SKF seat tolerances for standard conditions: https://www.skf.com/uk/products/rolling-bearings/principles-of-rolling-bearing-selection/bearing-selection-process/bearing-interfaces/seat-tolerances-for-standard-conditions",
+    "SKF bearing interfaces, conditions of rotation (Rolling bearings catalogue, B.6): https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf",
+    "ISO 286-2:2010 current edition status: https://www.iso.org/standard/54915.html"
+  ]
+}

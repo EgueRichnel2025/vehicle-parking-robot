@@ -1,0 +1,66 @@
+{
+  "study": "tr24x5_rack_pawl_contact_pressure_screen_v1",
+  "status": "CONTACT_PRESSURE_SENSITIVITY_ONLY_NO_PAD_OR_MATERIAL_SELECTED",
+  "load_input": {
+    "single_pawl_model_peak_N": 34234.805,
+    "source": "tr24x5_one_way_rack_pawl_tooth_profile_v1",
+    "measured_or_rated": false,
+    "moving_mass_scenario_kg": 720.0,
+    "moving_mass_scenario_verified": false
+  },
+  "hertz_sphere_on_flat": {
+    "formula_contact_radius": "a = (3 F R / 4 E*)^(1/3)",
+    "formula_peak_pressure": "p0 = 3 F / (2 pi a^2)",
+    "formula_approach": "delta = a^2 / R",
+    "current_tip_at_115_GPa": {
+      "load_N": 34234.805,
+      "sphere_radius_mm": 0.75,
+      "effective_modulus_GPa": 115.0,
+      "hertz_contact_radius_mm": 0.55119,
+      "hertz_peak_pressure_MPa": 53803.96,
+      "hertz_approach_mm": 0.405073,
+      "contact_radius_to_sphere_radius_ratio": 0.73491,
+      "small_contact_assumption_requires_review": true
+    },
+    "effective_moduli_sweep_GPa": [
+      50.0,
+      80.0,
+      115.0,
+      160.0
+    ],
+    "tip_radii_sweep_mm": [
+      0.75,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      24.0,
+      32.0
+    ],
+    "case_count": 32,
+    "interpretation": "The a/R ratio is reported to indicate whether the small-contact Hertz assumptions need review; do not treat these values as a valid stress prediction when the ratio is large."
+  },
+  "flat_pad_projected_pressure": {
+    "formula": "p_avg = F / (width * length)",
+    "case_count": 5,
+    "interpretation": "Uniform nominal projected pressure only; real contact area, edge loading, tilt and compliance are not modeled."
+  },
+  "limitations": [
+    "The 34.235 kN force is a numerical contact peak from a simplified MuJoCo model, not a measured or rated design force.",
+    "The effective modulus sweep is not a material selection or material property declaration for the mechanism.",
+    "The Hertz sphere-on-flat model assumes elastic half-space contact and is not reliable when contact dimensions are not small relative to the sphere radius or local body thickness.",
+    "The 0.75 mm radius tip in the current prototype produces a large contact-radius-to-sphere-radius ratio; the computed peak pressure is therefore a warning indicator, not a trustworthy design stress.",
+    "The flat-pad average pressure assumes the full stated rectangular area carries load uniformly; no contact mechanics or edge pressure solution is included.",
+    "No plasticity, yield, brinelling, surface hardness, coating, lubrication, wear or fatigue is included.",
+    "No material, heat treatment, allowable pressure, factor of safety or contact shoe geometry is selected.",
+    "No FEA or physical pressure-film/contact test is included.",
+    "No manufacturing, vehicle lifting or service authorization is granted."
+  ],
+  "outputs": {
+    "hertz_csv": "simulation/results/tr24x5_rack_pawl_contact_pressure_screen_v1/tr24x5_rack_pawl_contact_pressure_screen_v1_hertz.csv",
+    "flat_pad_csv": "simulation/results/tr24x5_rack_pawl_contact_pressure_screen_v1/tr24x5_rack_pawl_contact_pressure_screen_v1_flat_pad.csv",
+    "summary": "simulation/results/tr24x5_rack_pawl_contact_pressure_screen_v1/tr24x5_rack_pawl_contact_pressure_screen_v1.json",
+    "documentation": "docs/mechanical/tr24x5-rack-pawl-contact-pressure-screen-v1.md"
+  }
+}

@@ -1,0 +1,823 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "model": "compact_split_frame_v2_arm_deployment_retraction",
+  "vehicle": "2025 Hyundai Elantra SE (US specification) \u2014 simplified body and assumed underbody proxies",
+  "motion_sequence": [
+    "swing_out: arm turns 0 to 90 degrees at 138 mm reach",
+    "telescope_out: 138 mm to inner tyre sidewall reach",
+    "pad_raise: 14 to 70 mm pad height at tyre sidewall",
+    "pad_lower",
+    "telescope_retract",
+    "swing_in"
+  ],
+  "sampling": {
+    "state_count": 207,
+    "swing_increment_deg": 2,
+    "telescoping_increment_mm": 10,
+    "pad_vertical_increment_mm": 4,
+    "arm_count": 8,
+    "moving_parts_per_arm": [
+      "outer_arm",
+      "telescopic_slide",
+      "sidewall_pad"
+    ]
+  },
+  "vehicle_track_mm": {
+    "front": 1593,
+    "rear": 1603
+  },
+  "robot_parameters_mm": {
+    "stowed_length": 138,
+    "pivot_x_offsets": [
+      -208,
+      208
+    ],
+    "pivot_y_offsets": [
+      -120,
+      120
+    ],
+    "robot_retracted_envelope": [
+      620,
+      384,
+      90
+    ],
+    "max_deployed_height": 115,
+    "front_reach": 579,
+    "rear_reach": 584
+  },
+  "method": {
+    "moving_geometry": "oriented rectangular boxes sampled through the full planar arm swing, telescope extension/retraction and pad height change",
+    "obstacles": "AABBs derived from existing tube centerlines/radii, ellipsoid centers/radii and box bounds",
+    "coordinate_mapping": "underbody source (+X front,+Y lateral,+Z up) -> Blender vehicle frame (-X front,-Y lateral,+Z up)",
+    "collision_rule": "3D AABB intersection; XY overlap and signed vertical gap are also retained"
+  },
+  "stage_results": {
+    "swing_out": {
+      "state_count": 46,
+      "minimum_vertical_gap_mm": 61.0,
+      "xy_overlap_pairs": 1174,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "front",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "exhaust_front_pipe",
+        "gap_mm": 61.0,
+        "theta_deg": 0.0,
+        "reach_mm": 138.0,
+        "pad_height_mm": 14.0
+      }
+    },
+    "telescope_out": {
+      "state_count": 44,
+      "minimum_vertical_gap_mm": 59.0,
+      "xy_overlap_pairs": 1486,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "front",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "front_left_lower_arm_outer",
+        "gap_mm": 59.0,
+        "theta_deg": 90.0,
+        "reach_mm": 158.0,
+        "pad_height_mm": 14.0
+      }
+    },
+    "pad_raise": {
+      "state_count": 14,
+      "minimum_vertical_gap_mm": 31.0,
+      "xy_overlap_pairs": 434,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "front",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "front_left_lower_arm_outer",
+        "gap_mm": 31.0,
+        "theta_deg": 90.0,
+        "reach_mm": 584.0,
+        "pad_height_mm": 70.0
+      }
+    },
+    "pad_lower": {
+      "state_count": 14,
+      "minimum_vertical_gap_mm": 33.0,
+      "xy_overlap_pairs": 434,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "front",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "front_left_lower_arm_outer",
+        "gap_mm": 33.0,
+        "theta_deg": 90.0,
+        "reach_mm": 584.0,
+        "pad_height_mm": 66.0
+      }
+    },
+    "telescope_retract": {
+      "state_count": 44,
+      "minimum_vertical_gap_mm": 59.0,
+      "xy_overlap_pairs": 1487,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "front",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "front_left_lower_arm_outer",
+        "gap_mm": 59.0,
+        "theta_deg": 90.0,
+        "reach_mm": 574.0,
+        "pad_height_mm": 14.0
+      }
+    },
+    "swing_in": {
+      "state_count": 45,
+      "minimum_vertical_gap_mm": 61.0,
+      "xy_overlap_pairs": 1152,
+      "aabb_intersections": 0,
+      "worst_pair": {
+        "axle": "rear",
+        "arm_sx": -1,
+        "arm_sy": -1,
+        "part": "sidewall_pad",
+        "component": "center_exhaust_pipe_rear",
+        "gap_mm": 61.0,
+        "theta_deg": 10.0,
+        "reach_mm": 138.0,
+        "pad_height_mm": 14.0
+      }
+    }
+  },
+  "collision_counts": {
+    "sampled_3d_aabb_intersections": 0,
+    "unique_arm_component_part_collision_events": 0
+  },
+  "first_collision_events": [],
+  "closest_component_pairs": [
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_left_lower_arm_outer",
+      "gap_mm": 31.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_right_lower_arm_outer",
+      "gap_mm": 31.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_left_lower_arm_inner",
+      "gap_mm": 33.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_right_lower_arm_inner",
+      "gap_mm": 33.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_under_cover_left",
+      "gap_mm": 60.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_under_cover_right",
+      "gap_mm": 60.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "exhaust_front_pipe",
+      "gap_mm": 61.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic centerline and diameter; exhaust service diagram confirms the connected component family",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "rear",
+      "part": "sidewall_pad",
+      "component": "center_exhaust_pipe_rear",
+      "gap_mm": 61.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic centerline and diameter",
+      "fitment": "emissions_option_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_left_rail",
+      "gap_mm": 62.0,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_right_rail",
+      "gap_mm": 62.0,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_engine_sump_guard",
+      "gap_mm": 68.0,
+      "stage": "swing_out",
+      "theta_deg": 20.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "illustrative envelope; component geometry not documented",
+      "fitment": "visual_assumption_only"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_left_lower_arm_outer",
+      "gap_mm": 71.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_right_lower_arm_outer",
+      "gap_mm": 71.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_left_lower_arm_inner",
+      "gap_mm": 73.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_right_lower_arm_inner",
+      "gap_mm": 73.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_subframe_left_rail",
+      "gap_mm": 74.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_subframe_right_rail",
+      "gap_mm": 74.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_center_brace",
+      "gap_mm": 75.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "rear",
+      "part": "sidewall_pad",
+      "component": "rear_muffler",
+      "gap_mm": 78.0,
+      "stage": "swing_out",
+      "theta_deg": 62.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic placement and envelope; service diagram identifies rear muffler",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "outer_arm",
+      "component": "front_engine_sump_guard",
+      "gap_mm": 84.0,
+      "stage": "swing_out",
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "illustrative envelope; component geometry not documented",
+      "fitment": "visual_assumption_only"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_subframe_center_brace",
+      "gap_mm": 87.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 148.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_steering_rack",
+      "gap_mm": 90.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed housing envelope; named component source-backed",
+      "fitment": "service_topology_only"
+    },
+    {
+      "axle": "front",
+      "part": "outer_arm",
+      "component": "front_subframe_center_brace",
+      "gap_mm": 91.0,
+      "stage": "swing_out",
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "rear",
+      "part": "outer_arm",
+      "component": "rear_muffler",
+      "gap_mm": 94.0,
+      "stage": "swing_out",
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic placement and envelope; service diagram identifies rear muffler",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_under_cover_left",
+      "gap_mm": 100.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 148.0,
+      "pad_height_mm": 14.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_under_cover_right",
+      "gap_mm": 100.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 148.0,
+      "pad_height_mm": 14.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "outer_arm",
+      "component": "front_under_cover_left",
+      "gap_mm": 104.2,
+      "stage": "swing_out",
+      "theta_deg": 84.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "outer_arm",
+      "component": "front_under_cover_right",
+      "gap_mm": 104.2,
+      "stage": "swing_out",
+      "theta_deg": 84.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "outer_arm",
+      "component": "front_steering_rack",
+      "gap_mm": 106.867,
+      "stage": "swing_in",
+      "theta_deg": 64.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed housing envelope; named component source-backed",
+      "fitment": "service_topology_only"
+    },
+    {
+      "axle": "rear",
+      "part": "sidewall_pad",
+      "component": "center_heat_shield",
+      "gap_mm": 118.0,
+      "stage": "swing_out",
+      "theta_deg": 82.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "illustrative shield corridor; exact contours and stand-off unknown",
+      "fitment": "variant_fitment_confirmed"
+    }
+  ],
+  "pairs_with_less_than_80mm_vertical_gap": [
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_left_lower_arm_outer",
+      "gap_mm": 31.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_right_lower_arm_outer",
+      "gap_mm": 31.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_left_lower_arm_inner",
+      "gap_mm": 33.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_right_lower_arm_inner",
+      "gap_mm": 33.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_under_cover_left",
+      "gap_mm": 60.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_under_cover_right",
+      "gap_mm": 60.0,
+      "stage": "pad_raise",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "component_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "exhaust_front_pipe",
+      "gap_mm": 61.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic centerline and diameter; exhaust service diagram confirms the connected component family",
+      "fitment": "plant_restriction_unresolved"
+    },
+    {
+      "axle": "rear",
+      "part": "sidewall_pad",
+      "component": "center_exhaust_pipe_rear",
+      "gap_mm": 61.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic centerline and diameter",
+      "fitment": "emissions_option_unresolved"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_left_rail",
+      "gap_mm": 62.0,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_right_rail",
+      "gap_mm": 62.0,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_engine_sump_guard",
+      "gap_mm": 68.0,
+      "stage": "swing_out",
+      "theta_deg": 20.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "illustrative envelope; component geometry not documented",
+      "fitment": "visual_assumption_only"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_left_lower_arm_outer",
+      "gap_mm": 71.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_right_lower_arm_outer",
+      "gap_mm": 71.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_left_lower_arm_inner",
+      "gap_mm": 73.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_right_lower_arm_inner",
+      "gap_mm": 73.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 158.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed position/section; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_subframe_left_rail",
+      "gap_mm": 74.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "telescopic_slide",
+      "component": "front_subframe_right_rail",
+      "gap_mm": 74.5,
+      "stage": "telescope_out",
+      "theta_deg": 90.0,
+      "reach_mm": 268.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "front",
+      "part": "sidewall_pad",
+      "component": "front_subframe_center_brace",
+      "gap_mm": 75.0,
+      "stage": "swing_out",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "assumed section and position; topology source-backed",
+      "fitment": "variant_fitment_confirmed"
+    },
+    {
+      "axle": "rear",
+      "part": "sidewall_pad",
+      "component": "rear_muffler",
+      "gap_mm": 78.0,
+      "stage": "swing_out",
+      "theta_deg": 62.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "component_status": "schematic placement and envelope; service diagram identifies rear muffler",
+      "fitment": "plant_restriction_unresolved"
+    }
+  ],
+  "keypose_frames": [
+    {
+      "frame": 1,
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "label": "retracted"
+    },
+    {
+      "frame": 31,
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "label": "arms_swung"
+    },
+    {
+      "frame": 76,
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 14.0,
+      "label": "telescoped"
+    },
+    {
+      "frame": 91,
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 70.0,
+      "label": "pads_raised"
+    },
+    {
+      "frame": 106,
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pad_height_mm": 14.0,
+      "label": "pads_lowered"
+    },
+    {
+      "frame": 151,
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "label": "telescopes_retracted"
+    },
+    {
+      "frame": 181,
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pad_height_mm": 14.0,
+      "label": "folded"
+    }
+  ],
+  "artifacts": {
+    "blender_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_compact_v2_arm_deployment_sweep_v1.blend",
+    "gif": "assets/renders/elantra_se_2025_compact_v2_arm_sweep_v1/compact_v2_arm_deployment_retraction_underbody.gif",
+    "contact_sheet": "assets/renders/elantra_se_2025_compact_v2_arm_sweep_v1/compact_v2_arm_sweep_underbody_contact_sheet.png",
+    "state_csv": "simulation/results/compact_v2_arm_deployment_sweep_v1.csv",
+    "underbody_blender_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_compact_v2_underbody_cutaway_sweep_v1.blend"
+  },
+  "limits": [
+    "The moving arms are simplified OBB proxies reconstructed from compact_v2 CAD dimensions; the original static GLTF is not a moving-joint model.",
+    "The underbody parts use assumed installed positions and sections; many are topology-supported only, not measured.",
+    "AABB intersections are conservative: a reported overlap may be false positive; zero overlap is not proof of physical clearance.",
+    "The motion test covers final pad rise but not tire deformation, lifting force, structural deflection, screw backlash or synchronization under load.",
+    "No swept collision validation against exact OEM Elantra underbody CAD is available.",
+    "This is a sampled geometric screening, not a multibody or physical simulation."
+  ],
+  "visualization_unit_correction": "Robot placement in Blender was corrected from millimetres to metres; collision sweep itself remains in millimetres and its results are unchanged."
+}

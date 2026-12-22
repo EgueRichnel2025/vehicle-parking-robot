@@ -1,0 +1,182 @@
+{
+  "purpose": "Preliminary motor and transmission envelope for one wheel cassette with two TR24x5 screws.",
+  "source_model": "tr24x5_wedge_lift_mujoco_v3",
+  "assumptions": {
+    "screws_per_wheel_cassette": 2,
+    "service_factor": 2.0,
+    "combined_gearbox_and_distribution_efficiency": 0.85,
+    "candidate_reduction_ratios": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "trajectory": "8 s smoothstep lift; peak screw speed is 1.5 times mean speed.",
+    "screw_joint_damping_Nm_s_rad_from_MJCF": 0.02,
+    "screw_rotational_inertia_kg_m2_from_MJCF": 0.006,
+    "gearbox_motor_and_distribution_inertia": "not yet included; supplier data required",
+    "screw_thread_friction": "analytical correction using the assumptions already documented in v3"
+  },
+  "kinematics": {
+    "screw_mean_speed_rpm": 426.92,
+    "screw_peak_speed_rpm": 640.38,
+    "motor_mean_speed_at_2_to_1_rpm": 853.84,
+    "motor_peak_speed_at_2_to_1_rpm": 1280.76,
+    "screw_max_acceleration_rad_s2": 33.53,
+    "screw_inertia_torque_peak_Nm_each": 0.201
+  },
+  "load_only_case": {
+    "mean_thread_load_torque_Nm_each": 0.699,
+    "peak_thread_load_torque_Nm_each": 0.764,
+    "conservative_peak_including_screw_inertia_Nm_each": 0.965,
+    "design_output_torque_Nm_pair_after_service_factor": 3.861,
+    "estimated_mean_screw_output_power_W_pair": 62.5,
+    "conservative_motor_peak_power_requirement_W": 304.6,
+    "ratio_sweep": [
+      {
+        "reduction_ratio": 2,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 853.84,
+        "motor_peak_speed_rpm": 1280.76,
+        "gearbox_design_output_torque_pair_Nm": 3.861,
+        "motor_required_peak_torque_Nm": 2.271,
+        "motor_required_conservative_peak_power_W": 304.6,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": true,
+        "500W_nominal_torque_margin_percent": 40.2
+      },
+      {
+        "reduction_ratio": 3,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 1280.76,
+        "motor_peak_speed_rpm": 1921.14,
+        "gearbox_design_output_torque_pair_Nm": 3.861,
+        "motor_required_peak_torque_Nm": 1.514,
+        "motor_required_conservative_peak_power_W": 304.6,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      },
+      {
+        "reduction_ratio": 4,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 1707.68,
+        "motor_peak_speed_rpm": 2561.52,
+        "gearbox_design_output_torque_pair_Nm": 3.861,
+        "motor_required_peak_torque_Nm": 1.136,
+        "motor_required_conservative_peak_power_W": 304.6,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      },
+      {
+        "reduction_ratio": 5,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 2134.6,
+        "motor_peak_speed_rpm": 3201.9,
+        "gearbox_design_output_torque_pair_Nm": 3.861,
+        "motor_required_peak_torque_Nm": 0.908,
+        "motor_required_conservative_peak_power_W": 304.6,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      }
+    ]
+  },
+  "uncalibrated_damping_sensitivity": {
+    "warning": "The 0.02 N.m.s/rad screw hinge damping in the MJCF is an uncalibrated simulation parameter, not measured bearing friction. Do not size the motor from this case unless the value is physically justified.",
+    "mean_damping_torque_Nm_each": 0.894,
+    "peak_damping_torque_Nm_each": 1.341,
+    "mean_thread_load_plus_damping_Nm_each": 1.593,
+    "peak_thread_load_plus_damping_Nm_each": 2.105,
+    "design_output_torque_Nm_pair_after_service_factor": 8.421,
+    "conservative_motor_peak_power_requirement_W": 664.4,
+    "ratio_sweep": [
+      {
+        "reduction_ratio": 2,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 853.84,
+        "motor_peak_speed_rpm": 1280.76,
+        "gearbox_design_output_torque_pair_Nm": 8.421,
+        "motor_required_peak_torque_Nm": 4.953,
+        "motor_required_conservative_peak_power_W": 664.4,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": true,
+        "500W_nominal_torque_margin_percent": -35.7
+      },
+      {
+        "reduction_ratio": 3,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 1280.76,
+        "motor_peak_speed_rpm": 1921.14,
+        "gearbox_design_output_torque_pair_Nm": 8.421,
+        "motor_required_peak_torque_Nm": 3.302,
+        "motor_required_conservative_peak_power_W": 664.4,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      },
+      {
+        "reduction_ratio": 4,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 1707.68,
+        "motor_peak_speed_rpm": 2561.52,
+        "gearbox_design_output_torque_pair_Nm": 8.421,
+        "motor_required_peak_torque_Nm": 2.477,
+        "motor_required_conservative_peak_power_W": 664.4,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      },
+      {
+        "reduction_ratio": 5,
+        "screw_mean_speed_rpm": 426.92,
+        "screw_peak_speed_rpm": 640.38,
+        "motor_mean_speed_rpm": 2134.6,
+        "motor_peak_speed_rpm": 3201.9,
+        "gearbox_design_output_torque_pair_Nm": 8.421,
+        "motor_required_peak_torque_Nm": 1.981,
+        "motor_required_conservative_peak_power_W": 664.4,
+        "reference_motor_nominal_speed_rpm": 1500.0,
+        "reference_500W_motor_nominal_torque_Nm": 3.183,
+        "motor_peak_speed_within_reference_nominal_speed": false,
+        "500W_nominal_torque_margin_percent": null
+      }
+    ]
+  },
+  "provisional_architecture": {
+    "motor_per_wheel_cassette": 1,
+    "screws_per_motor": 2,
+    "mechanical_synchronization": "One motor with a common synchronous timing-belt or shaft distribution to both screws; final layout and tooth/pulley sizing pending CAD.",
+    "candidate_reduction_ratio": "2:1",
+    "candidate_motor_class": "48 V BLDC/PMSM servo with encoder, approximately 500 W at 1500 rpm, rated torque at least 3.2 N.m; supply voltage remains unconfirmed.",
+    "candidate_reducer_output": "At least 5 N.m rated output torque and at least 650 rpm output speed, efficiency target at least 85%.",
+    "baseline_design_pair_output_torque_Nm": 3.861,
+    "baseline_required_motor_torque_at_2_to_1_Nm": 2.271,
+    "motor_nominal_torque_for_500W_1500rpm_Nm": 3.183,
+    "status": "provisional sizing target only; not a selected or validated commercial motor/gearbox"
+  },
+  "limitations": [
+    "Service factor 2.0 and transmission efficiency 85% are preliminary assumptions, not qualified design values.",
+    "The v3 screw joint damping coefficient is not calibrated and can dominate the controller effort; it is isolated as a sensitivity case.",
+    "Motor rotor, gearbox, belt, pulley, and coupling inertias are unknown.",
+    "Breakaway friction, guide friction, bearing losses, lubrication, temperature, and wear are not measured.",
+    "The duty cycle and number of lift cycles per hour are not yet defined, so thermal sizing is open.",
+    "The model sizes one wheel cassette with two screws; the number of motors for the complete vehicle depends on the final four-cassette architecture.",
+    "No supplier torque-speed curves, peak-current limits, braking-resistor sizing, or bus-voltage validation are included."
+  ]
+}

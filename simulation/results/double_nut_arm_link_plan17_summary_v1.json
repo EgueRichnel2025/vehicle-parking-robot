@@ -1,0 +1,74 @@
+{
+  "model": "double_nut_arm_link_plan17_v1",
+  "status": "kinematic proof-of-concept for one module; not integrated into full vehicle yet",
+  "reference_architecture": "opposed double-nut ball screw, two sliding nuts, two connecting arm links, two hinged lifting arms",
+  "prototype_assumptions": {
+    "arm_pivot_mm": [
+      220.0,
+      128.0,
+      25.0
+    ],
+    "arm_link_attachment_radius_mm": 45.0,
+    "nut_axis_y_mm": 100.0,
+    "nut_axis_z_mm": 65.0,
+    "link_hinge_drop_mm": 40.0,
+    "arm_pivot_plane_z_mm": 25.0,
+    "deployed_nut_x_mm": [
+      -90.0,
+      90.0
+    ],
+    "stowed_nut_x_mm": [
+      -28.558885554636674,
+      28.558885554636674
+    ],
+    "link_length_mm": 149.093930124603,
+    "double_nut_screw_lead_assumed_mm_per_rev": 10.0,
+    "screw_lead_source": "provisional 10 mm/rev test value; not specified in current CAD report",
+    "drive_actuator": "ideal position actuator; 60 N.m force limit; not motor sizing"
+  },
+  "trajectory": {
+    "settle_s": 0.5,
+    "motion_s": 5.0,
+    "hold_s": 1.0,
+    "total_s": 6.5,
+    "timestep_s": 0.001,
+    "fps": 30,
+    "frames_saved": 197,
+    "target_screw_angle_rad": 38.604590753984624
+  },
+  "results": {
+    "final_arm_angle_deg": {
+      "left": -89.98521054234112,
+      "right": 89.98521054234112
+    },
+    "initial_nut_separation_mm": 180.0,
+    "final_nut_separation_mm": 57.12221780750421,
+    "nut_screw_coupling_max_error_mm": 0.02782727904815374,
+    "link_endpoint_max_error_mm": 0.0004050600489517921,
+    "max_arm_symmetry_error_deg": 2.5444437451708134e-14,
+    "peak_motor_actuator_torque_Nm": 1.531322435222597
+  },
+  "checks": {
+    "two_revolute_arms_present": true,
+    "arms_reach_stowed_angles_within_3deg": true,
+    "two_nuts_move_toward_each_other": true,
+    "nut_screw_helical_coupling_error_below_0_1mm": true,
+    "link_endpoint_residual_below_1mm": true,
+    "left_right_arm_symmetry_below_1deg": true,
+    "nut_separation_final_within_5mm_of_target": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "This is one module only; not yet connected to the full vehicle or to the roller carriage.",
+    "The 154 mm link length and 45 mm arm-link attachment radius are geometry hypotheses chosen to close the current anchor spacing; confirm against detailed production CAD.",
+    "The 10 mm/rev screw lead is a provisional test parameter because no deployment screw lead is declared in the current CAD source.",
+    "Double-nut screw thread and nut travel are imposed by ideal equality constraints; no ball/roller contact, friction, backlash, bearing compliance, motor electrical model, gear reduction or thermal limits.",
+    "No load-bearing contact, arm bending, pin shear, screw buckling, fatigue, tolerance or physical prototype validation."
+  ],
+  "files": {
+    "mjcf": "simulation/models/double_nut_arm_link_plan17_v1.xml",
+    "csv": "simulation/results/double_nut_arm_link_plan17_v1.csv",
+    "summary": "simulation/results/double_nut_arm_link_plan17_summary_v1.json",
+    "states": "simulation/results/double_nut_arm_link_plan17_states_v1.npz"
+  }
+}

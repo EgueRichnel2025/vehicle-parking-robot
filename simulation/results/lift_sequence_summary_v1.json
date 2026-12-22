@@ -1,0 +1,48 @@
+{
+  "model": "deterministic kinematic supervisory simulation",
+  "assumptions": {
+    "dt_s": 0.1,
+    "deployment_time_s": 3.0,
+    "contact_confirmation_s": 0.5,
+    "lift_speed_mm_s": 5.0,
+    "target_lift_mm": 40.0,
+    "height_sync_tolerance_mm": 1.0,
+    "load_window_n": [
+      500,
+      9000
+    ],
+    "lock_confirmation_after_s": 12.0
+  },
+  "nominal": {
+    "final_state": "READY",
+    "duration_s": 12.0,
+    "samples": 121,
+    "max_height_spread_mm": 0.0,
+    "drive_permit": true,
+    "events": [
+      "Cycle armé",
+      "Les 4 cassettes sont déployées",
+      "Contact confirmé sur les 4 pneus",
+      "Hauteurs et charges dans les seuils",
+      "4 verrous mécaniques confirmés"
+    ]
+  },
+  "interlock_tests": [
+    {
+      "test": "no_lock_no_drive",
+      "passed": true,
+      "state": "FAULT"
+    },
+    {
+      "test": "height_mismatch_fault",
+      "passed": true,
+      "state": "FAULT",
+      "reason": "désynchronisation finale: 2.50 mm"
+    }
+  ],
+  "limitations": [
+    "No multibody dynamics, tire deformation, friction/contact solver, structural stress, or hardware timing.",
+    "Loads and actuator speeds are imposed test inputs, not measured properties.",
+    "A READY state is a logical simulation result, not a real-world safety certification."
+  ]
+}

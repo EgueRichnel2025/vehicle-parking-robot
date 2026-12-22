@@ -1,0 +1,157 @@
+{
+  "study": "tr24x5_n204_mount_compatibility_v1",
+  "status": "PROMISING_CANDIDATE_PACKAGING_AND_FITS_OPEN",
+  "bearing_catalogue_data": {
+    "designation": "SKF N 204 ECP",
+    "d_mm": 20.0,
+    "D_mm": 47.0,
+    "B_mm": 14.0,
+    "d1_inner_ring_shoulder_mm": 29.7,
+    "E_outer_raceway_mm": 41.5,
+    "spacer_diameter_min_mm": 25.0,
+    "spacer_diameter_max_mm": 40.0,
+    "housing_abutment_diameter_min_mm": 43.0,
+    "housing_abutment_diameter_max_mm": 43.5,
+    "fillet_radius_a_max_mm": 1.0,
+    "fillet_radius_b_max_mm": 0.6,
+    "permissible_axial_displacement_mm": 1.0,
+    "C_N": 28500.0,
+    "C0_N": 22000.0,
+    "kr": 0.12,
+    "reference_speed_rpm": 17000.0,
+    "limiting_speed_rpm": 19000.0,
+    "inner_ring_flanges": 2,
+    "outer_ring_flanges": 0
+  },
+  "v3_geometry": {
+    "left_journal_diameter_mm": 20.0,
+    "right_journal_diameter_mm": 20.0,
+    "left_journal_width_mm": 14.0,
+    "right_journal_width_mm": 14.000003814697266,
+    "left_shoulder_diameter_mm": 28.0,
+    "right_shoulder_diameter_mm": 28.0,
+    "left_shoulder_width_mm": 4.0,
+    "right_shoulder_width_mm": 4.0,
+    "left_spacer_diameter_mm": 25.0,
+    "right_spacer_diameter_mm": 25.0,
+    "left_spacer_width_mm": 3.0,
+    "right_spacer_width_mm": 3.0,
+    "housing_envelope_dimensions_mm": [
+      [
+        22.0,
+        68.0,
+        68.0
+      ],
+      [
+        22.0,
+        68.0,
+        68.0
+      ]
+    ],
+    "axial_gaps_mm": {
+      "left_shoulder_to_journal_gap_mm": 1.0,
+      "left_journal_to_spacer_gap_mm": 1.5,
+      "right_journal_to_shoulder_gap_mm": 0.9999980926513672,
+      "right_shoulder_to_spacer_gap_mm": 6.5
+    }
+  },
+  "minimum_load_checks": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "radial_load_N": 67.84735913311212,
+      "minimum_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 0.7928819972135529,
+      "meets_minimum_load": false
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "radial_load_N": 66.49113172318646,
+      "minimum_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 0.777032768721875,
+      "meets_minimum_load": false
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "radial_load_N": 98.65726714036963,
+      "minimum_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.152934646379054,
+      "meets_minimum_load": true
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "radial_load_N": 96.67470498606521,
+      "minimum_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.1297659061275602,
+      "meets_minimum_load": true
+    }
+  ],
+  "thermal_travel": {
+    "catalogue_max_internal_axial_displacement_mm": 1.0,
+    "maximum_absolute_illustrative_thermal_shift_mm": 0.2676,
+    "remaining_one_direction_displacement_envelope_mm": 0.7323999999999999,
+    "note": "Treat s max 1 mm as a total catalogue permissible displacement envelope until SKF confirms the interpretation for the exact application; do not assume ±1 mm."
+  },
+  "fit_guidance": {
+    "inner_ring_shaft": {
+      "standard_condition_reference": "SKF table 6, radial roller bearing, solid steel shaft, rotating inner-ring load or indeterminate load, light load P <= 0.05 C: j6 for d > 17 to 100 mm.",
+      "screening_start": "j6 on the nominal Ø20 journal, subject to actual journal tolerance, steel grade, load reversals, internal clearance and runout validation."
+    },
+    "outer_ring_housing": {
+      "standard_condition_reference": "SKF table 8, cast iron/steel housing, direction of load indeterminate and light/variable load; evaluate M7 recommendation for the non-locating outer ring when it does not need to slide axially.",
+      "screening_start": "M7 is a starting fit-table candidate only; calculate resulting fit against the actual SKF Normal-tolerance outer diameter and confirm with SKF because the bearing must retain operating internal clearance."
+    },
+    "axial_location": "Both rings must be positively retained axially in the housing/shaft as appropriate; N204 roller set accommodates shaft/housing axial displacement internally.",
+    "not_selected": true
+  },
+  "interface_audit": [
+    {
+      "interface": "journal / N204 bore",
+      "status": "NOMINAL_MATCH_FIT_OPEN",
+      "finding": "V3 end journals are Ø20 x 14 mm nominal, matching N204 20 mm bore and 14 mm width; journal tolerance, form, surface finish and internal-clearance reduction are not defined."
+    },
+    {
+      "interface": "shaft shoulder / inner-ring spacer support",
+      "status": "NOMINAL_SPACER_RANGE_MATCH",
+      "finding": "V3 OD25 spacer sleeves (25.0/25.0 mm) sit at the N204 catalogue minimum 25 mm; V3 Ø28 shoulders (28.0/28.0 mm) are within the N204 25-40 mm spacer/abutment envelope, but the positive axial gaps and actual ring contact faces must be redesigned."
+    },
+    {
+      "interface": "outer-ring housing seat",
+      "status": "NOT_DEFINED_IN_V3",
+      "finding": "V3 housing is only a 68 mm split envelope; no machined Ø47 bearing seat, axial end caps or SKF N204 abutment lips with D_a 43-43.5 mm are modelled."
+    },
+    {
+      "interface": "internal axial float",
+      "status": "PROMISING_THERMAL_ENVELOPE",
+      "finding": "N204 internal axial displacement s max 1.0 mm; maximum absolute shift in the illustrative thermal scenarios is 0.268 mm, below the catalogue figure but without the full tolerance/gradient/assembly stack."
+    },
+    {
+      "interface": "both bearing ring fits under reversing load",
+      "status": "FIT_DESIGN_REQUIRED",
+      "finding": "Internal axial displacement removes the need for a loose sliding ring seat. SKF guidance permits securing both rings for internally floating cylindrical roller bearings; fit classes and residual internal clearance still need application-specific confirmation."
+    }
+  ],
+  "conclusions": [
+    "N204 ECP has the same 20 x 47 x 14 mm envelope as the existing end bearings and is designed to accommodate axial displacement in both directions.",
+    "Its minimum-load estimate is lower than NU204, but it still fails the 420 kg/side nominal case and passes the 720 kg/side case with limited margin.",
+    "The V3 nominal Ø20 journals and OD25 spacers are compatible with N204 principal dimensions, but fit classes and physical shaft continuity remain unresolved.",
+    "N204 housing abutments must be redesigned to its 43-43.5 mm specification; current V3 split-housing geometry is only an envelope.",
+    "Because the axial float is internal, the outer ring need not slide on the housing seat; this avoids the central creep/fretting conflict of a plain floating 6204 outer ring.",
+    "N204 is the strongest candidate to develop next, but not yet selected or released."
+  ],
+  "limitations": [
+    "The bearing s max 1 mm is not interpreted as ±1 mm; confirm the allowed axial displacement with SKF.",
+    "Thermal sensitivities assume generic steel/aluminium coefficients and common reference temperature; actual materials and temperature field are unknown.",
+    "No actual tolerance fit calculation for N204 M7/J6 is released; exact bearing size deviations and internal-clearance reduction must be checked.",
+    "No bearing life, reliability, lubrication, contamination, fatigue or housing structural calculation is completed.",
+    "No CAD is modified and no physical shaft/bearing prototype exists."
+  ],
+  "sources": [
+    "SKF N204 ECP product data: https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/single-row-cylindrical-roller-bearings/productid-N%20204%20ECP",
+    "SKF bearing interfaces, fit selection and seat tolerances, tables 6 and 8: https://www.skf.com/binaries/pub12/Images/0901d196802809de-Rolling-bearings---17000_1-EN_tcm_12-121486.pdf",
+    "ISO 286-2 current edition: https://www.iso.org/standard/54915.html"
+  ]
+}

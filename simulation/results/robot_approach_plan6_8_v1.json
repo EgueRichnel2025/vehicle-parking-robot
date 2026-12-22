@@ -1,0 +1,126 @@
+{
+  "scenario": "two_robot_approach_pre_alignment_plans6_8_v1",
+  "source_storyboard": "docs/project/presentation/DEMO_STORYBOARD_V1.md",
+  "engine": "MuJoCo 4.1.0",
+  "robot_CAD_source": "cad/exports/robot/parking_robot_compact_v2_retracted.gltf",
+  "robot_CAD_mesh_conversion": {
+    "vertices": 3200,
+    "triangles": 2752,
+    "source_bounds_mm": [
+      [
+        -310.0,
+        -192.0,
+        0.0
+      ],
+      [
+        310.0,
+        192.0,
+        90.0
+      ]
+    ],
+    "source_extents_mm": [
+      620.0,
+      384.0,
+      90.0
+    ],
+    "normalized_bounds_mm": [
+      [
+        -310.0,
+        -192.0,
+        0.0
+      ],
+      [
+        310.0,
+        192.0,
+        90.0
+      ]
+    ],
+    "normalized_extents_mm": [
+      620.0,
+      384.0,
+      90.0
+    ],
+    "centering_offset_mm": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "architecture": "2 platforms; F-01 assigned to front axle, R-01 to rear axle; each retracted compact_v2 envelope 620 x 384 x 90 mm",
+  "initial_poses": {
+    "front": [
+      10.25,
+      -1.95,
+      3.167772592369708
+    ],
+    "rear": [
+      3.7,
+      -1.65,
+      -0.026179938779914945
+    ]
+  },
+  "final_poses": {
+    "front": {
+      "x_m": 9.9,
+      "y_m": -1.8,
+      "yaw_rad": 3.141592653589793
+    },
+    "rear": {
+      "x_m": 4.4,
+      "y_m": -1.8,
+      "yaw_rad": 0.0
+    }
+  },
+  "front_axle_center_x_m": 8.51,
+  "rear_axle_center_x_m": 5.79,
+  "front_robot_to_body_envelope_gap_m": 0.10200000000000031,
+  "rear_robot_to_body_envelope_gap_m": 0.10200000000000031,
+  "maximum_platform_speed_m_s": 0.28219359669572236,
+  "front_camera_geometric_tire_range_m": 1.5959038191570323,
+  "rear_camera_geometric_tire_range_m": 1.5959038191570314,
+  "collision_events": [],
+  "trajectory_points": 361,
+  "duration_s": 12.0,
+  "fps": 30.0,
+  "frames": 361,
+  "video": "assets/animations/robot_approach_plan6_8_v1.mp4",
+  "review_board": "assets/renders/robot_approach_plan6_8_storyboard_v1.png",
+  "renders": [
+    "assets/renders/robot_approach_main_view_v1.png",
+    "assets/renders/robot_approach_top_hud_v1.png",
+    "assets/renders/robot_front_sensor_view_v1.png",
+    "assets/renders/robot_rear_sensor_view_v1.png"
+  ],
+  "trajectory_csv": "simulation/results/robot_approach_trajectory_v1.csv",
+  "sensing_status": "Synthetic geometry-based target association and camera renders. No learned detector, LiDAR driver, SLAM or hardware sensor is validated in this phase.",
+  "current_stop_condition": "Both platforms stop outside the vehicle envelope with approximately 0.10 m clearance; underbody insertion is the next storyboard sequence.",
+  "checks": {
+    "reference_parking_scene_compiles": true,
+    "retracted_robot_CAD_imported": true,
+    "robot_CAD_envelope_matches_compact_v2": true,
+    "exactly_two_platforms_in_scene": true,
+    "front_platform_assigned_to_front_axle": true,
+    "rear_platform_assigned_to_rear_axle": true,
+    "both_robots_remain_in_circulation_aisle": true,
+    "front_platform_stops_before_body": true,
+    "rear_platform_stops_before_body": true,
+    "front_yaw_pre_alignment_under_0_1_deg": true,
+    "rear_yaw_pre_alignment_under_0_1_deg": true,
+    "approach_speed_under_0_4_m_s": true,
+    "no_robot_to_vehicle_or_parked_car_contacts": true,
+    "both_embedded_sensor_cameras_present": true,
+    "driver_remains_on_protected_sidewalk": true,
+    "lifting_arms_remain_retracted": true,
+    "video_rendered_at_30_fps": true,
+    "top_view_and_both_sensor_stills_exported": true,
+    "review_board_exported": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Robot visuals are imported from the retracted compact_v2 CAD GLTF; collision is represented by the measured 620 x 384 x 90 mm chassis envelope proxy, not every individual robot component.",
+    "Platform motion is a prescribed smooth kinematic trajectory; drive-wheel dynamics, motor control and odometry are not yet integrated.",
+    "Tire target ranges and obstacle status are geometric measurements from known scene objects, not outputs of a trained computer-vision or LiDAR perception stack.",
+    "No insertion beneath the vehicle, arm deployment, tire engagement, lifting or transport is simulated in this phase.",
+    "The compact_v2 underbody clearance is not validated over the full car geometry; the later insertion phase must retain the existing clearance caveats and audit before movement."
+  ]
+}

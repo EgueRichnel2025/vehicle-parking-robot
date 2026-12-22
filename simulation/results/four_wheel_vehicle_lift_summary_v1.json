@@ -1,0 +1,168 @@
+{
+  "model": "four_wheel_vehicle_lift_v1",
+  "source": "four copies of CAD-aligned wheel_lift module V10 plus one rigid vehicle chassis",
+  "assumptions": {
+    "vehicle_mass_kg": 1600.0,
+    "chassis_mass_kg": 1400.0,
+    "corner_mass_kg": 50.0,
+    "front_track_m": 1.593,
+    "rear_track_m": 1.603,
+    "wheelbase_m": 2.72,
+    "vehicle_initial_body_z_m": 0.6,
+    "wheels_rigidly_attached_to_chassis": true,
+    "suspension_model": "not included; rigid wheel-to-body attachment for first synchronized-lift integration"
+  },
+  "model_inventory": {
+    "bodies": 66,
+    "geoms": 438,
+    "joints": 53,
+    "equalities": 32,
+    "actuators": 4,
+    "modules": 4,
+    "CAD_primitives": 432,
+    "tread_rollers": 24,
+    "support_arms": 8,
+    "wedge_sliders": 8,
+    "TR24x5_screw_representations": 8
+  },
+  "module_transforms": {
+    "fr": {
+      "translation_m": [
+        1.36,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "wheel_center_m": [
+        1.36,
+        0.7965,
+        0.31725
+      ]
+    },
+    "fl": {
+      "translation_m": [
+        1.36,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 180.0,
+      "wheel_center_m": [
+        1.36,
+        -0.7965,
+        0.31725
+      ]
+    },
+    "rr": {
+      "translation_m": [
+        -1.36,
+        0.0050000000000000044,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "wheel_center_m": [
+        -1.36,
+        0.8015,
+        0.31725
+      ]
+    },
+    "rl": {
+      "translation_m": [
+        -1.36,
+        -0.0050000000000000044,
+        0.0
+      ],
+      "yaw_deg": 180.0,
+      "wheel_center_m": [
+        -1.36,
+        -0.8015,
+        0.31725
+      ]
+    }
+  },
+  "dynamic_results": {
+    "duration_s": 21.0,
+    "timestep_s": 0.001,
+    "max_carriage_lift_mm": {
+      "fr": 39.9234465794111,
+      "fl": 39.92345738878213,
+      "rr": 39.92344685107945,
+      "rl": 39.92345734009273
+    },
+    "peak_tire_lift_mm": {
+      "fr": 41.295515540820446,
+      "fl": 41.29563156560096,
+      "rr": 41.29551020693173,
+      "rl": 41.295626960053625
+    },
+    "max_roller_contact_pairs_per_tire": {
+      "fr": 6,
+      "fl": 6,
+      "rr": 6,
+      "rl": 6
+    },
+    "locks_engaged": {
+      "fr": true,
+      "fl": true,
+      "rr": true,
+      "rl": true
+    },
+    "max_lock_drift_mm": {
+      "fr": 0.00010335164180030887,
+      "fl": 0.00010327169580603979,
+      "rr": 0.00010334684913404502,
+      "rl": 0.00010328649924229438
+    },
+    "max_wedge_sync_error_mm": 0.31537460365030356,
+    "max_vehicle_roll_deg": 0.00790801589249886,
+    "max_vehicle_pitch_deg": 0.005054598395174155,
+    "max_vehicle_rise_mm": 41.29557114233107,
+    "settled_baseline_vehicle_z_m": 0.6013717233132161,
+    "final_vehicle_z_m": 0.6013717263115638,
+    "vehicle_return_error_mm": 2.9983476812489585e-06,
+    "wheel_return_error_mm": {
+      "fr": 4.8779053574143916e-06,
+      "fl": 1.1191504944996211e-06,
+      "rr": 4.88934198683566e-06,
+      "rl": 1.1069916650008338e-06
+    },
+    "max_unexpected_contacts": 0,
+    "max_actuator_torque_Nm": 14.882288532020766,
+    "actuator_torque_per_module_Nm": {
+      "fr": 14.882288532020766,
+      "fl": 14.35819990886057,
+      "rr": 14.3697041804312,
+      "rl": 14.585730550403241
+    },
+    "csv": "simulation/results/four_wheel_vehicle_lift_v1.csv",
+    "render_frames": 630
+  },
+  "checks": {
+    "four_CAD_modules_instantiated": true,
+    "all_432_CAD_primitives_retained": true,
+    "all_24_tread_rollers_contact_their_tire": true,
+    "all_four_carriages_reach_at_least_38mm": true,
+    "all_four_wheels_lift_clear_of_ground": true,
+    "four_module_locks_engage": true,
+    "lock_drift_below_0_1mm": true,
+    "four_wheel_lift_synchronization_below_0_5mm": true,
+    "vehicle_roll_and_pitch_below_1deg": true,
+    "vehicle_returns_within_1mm_of_settled_height": true,
+    "no_unexpected_collision_contacts": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Rigid vehicle body and rigid wheel attachments; real suspension articulation is not modeled.",
+    "Four module loads are not equal by assumption in a flexible vehicle; no structural compliance or load-cell validation.",
+    "Shafts, gearboxes and TR24x5 screw transmissions remain ideal equality constraints.",
+    "Mechanical lock is an ideal positional equality, not a physical pin shear/bearing model.",
+    "CAD collision proxies and 420/400 kg corner-load assumptions are provisional; no tire deformation, contact pressure, chassis stress, fatigue, tolerance, manufacturing or physical validation.",
+    "The four modules are coordinated by one synchronized numerical command; no real-time bus, communication latency or fault-tolerant controller is modeled."
+  ],
+  "files": {
+    "script": "simulation/models/simulate_four_wheel_vehicle_lift_v1.py",
+    "mjcf": "simulation/models/four_wheel_vehicle_lift_v1.xml",
+    "summary": "simulation/results/four_wheel_vehicle_lift_summary_v1.json",
+    "csv": "simulation/results/four_wheel_vehicle_lift_v1.csv",
+    "states": "simulation/results/four_wheel_vehicle_lift_states_v1.npz"
+  }
+}

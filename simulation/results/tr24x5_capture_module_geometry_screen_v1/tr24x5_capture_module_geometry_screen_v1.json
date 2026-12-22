@@ -1,0 +1,1321 @@
+{
+  "study": "tr24x5_capture_module_geometry_screen_v1",
+  "status": "PRELIMINARY_GEOMETRY_SENSITIVITY_ONLY_NO_COMPONENT_SELECTED",
+  "source_energy_screen": "tr24x5_single_catch_endstop_energy_v1",
+  "static_load_N": 7063.2,
+  "capture_reference_force_N": 65532.26371103356,
+  "capture_reference_definition": "largest ideal constant-force plateau in 324-case energy screen; not a measured or rated impact peak",
+  "load_verified": false,
+  "single_catch_takes_full_reference_force": true,
+  "equal_load_sharing_assumed": false,
+  "method": {
+    "tooth_root_bending": "sigma = 6 F e / (b h^2), rectangular cantilever approximation",
+    "tooth_root_shear": "tau_max = 1.5 F / (b h)",
+    "pivot_pin_shear": "F divided by two ideal equal shear planes; pin bending not included",
+    "clevis_bearing": "projected area; both equal-ear sharing and one-ear fault shown",
+    "shoe_pressure": "uniform projected pressure; actual contact patch is not represented"
+  },
+  "sweep": {
+    "tooth_widths_mm": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0
+    ],
+    "tooth_root_depths_mm": [
+      12.0,
+      16.0,
+      20.0,
+      24.0,
+      28.0
+    ],
+    "tooth_overhangs_mm": [
+      2.0,
+      3.0,
+      4.0,
+      5.0
+    ],
+    "pin_diameters_mm": [
+      16.0,
+      20.0,
+      24.0,
+      28.0,
+      32.0
+    ],
+    "ear_thicknesses_mm": [
+      10.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "shoe_sizes_mm": [
+      [
+        40.0,
+        20.0
+      ],
+      [
+        50.0,
+        25.0
+      ],
+      [
+        60.0,
+        25.0
+      ],
+      [
+        80.0,
+        30.0
+      ],
+      [
+        100.0,
+        40.0
+      ]
+    ],
+    "tooth_root_case_count": 100,
+    "pin_case_count": 5,
+    "clevis_case_count": 20,
+    "shoe_case_count": 5
+  },
+  "visualization_envelope_candidate_not_selected": {
+    "tooth_width_mm": 60.0,
+    "tooth_root_depth_mm": 20.0,
+    "tooth_overhang_mm": 3.0,
+    "pivot_pin_diameter_mm": 24.0,
+    "clevis_ear_thickness_mm": 12.0,
+    "contact_shoe_mm": [
+      60.0,
+      25.0
+    ]
+  },
+  "visualization_candidate_screen": {
+    "tooth_root": {
+      "reference_load_N": 65532.26371103356,
+      "width_mm": 60.0,
+      "root_depth_mm": 20.0,
+      "overhang_mm": 3.0,
+      "root_moment_Nmm": 196596.7911331007,
+      "nominal_bending_MPa": 49.14919778327518,
+      "nominal_rectangular_shear_MPa": 81.91532963879196
+    },
+    "pivot_pin": {
+      "reference_load_N": 65532.26371103356,
+      "pin_diameter_mm": 24.0,
+      "ideal_double_shear_area_mm2": 904.7786842338604,
+      "nominal_average_double_shear_MPa": 72.429053483421,
+      "pin_bending_checked": false
+    },
+    "clevis_ear": {
+      "reference_load_N": 65532.26371103356,
+      "pin_diameter_mm": 24.0,
+      "ear_thickness_mm": 12.0,
+      "two_ear_equal_share_nominal_MPa": 113.77129116498882,
+      "single_ear_fault_nominal_MPa": 227.54258232997765,
+      "equal_sharing_verified": false
+    },
+    "contact_shoe": {
+      "reference_load_N": 65532.26371103356,
+      "shoe_width_mm": 60.0,
+      "shoe_length_mm": 25.0,
+      "projected_area_mm2": 1500.0,
+      "nominal_average_projected_pressure_MPa": 43.68817580735571,
+      "uniform_contact_assumed": true
+    }
+  },
+  "extremes": {
+    "minimum_root_bending_case": {
+      "reference_load_N": 65532.26371103356,
+      "width_mm": 80.0,
+      "root_depth_mm": 28.0,
+      "overhang_mm": 2.0,
+      "root_moment_Nmm": 131064.52742206713,
+      "nominal_bending_MPa": 12.538060658998768,
+      "nominal_rectangular_shear_MPa": 43.88321230649569
+    },
+    "maximum_root_bending_case": {
+      "reference_load_N": 65532.26371103356,
+      "width_mm": 40.0,
+      "root_depth_mm": 12.0,
+      "overhang_mm": 5.0,
+      "root_moment_Nmm": 327661.3185551678,
+      "nominal_bending_MPa": 341.31387349496646,
+      "nominal_rectangular_shear_MPa": 204.7883240969799
+    },
+    "minimum_pin_shear_case": {
+      "reference_load_N": 65532.26371103356,
+      "pin_diameter_mm": 32.0,
+      "ideal_double_shear_area_mm2": 1608.495438637974,
+      "nominal_average_double_shear_MPa": 40.741342584424316,
+      "pin_bending_checked": false
+    },
+    "maximum_single_ear_bearing_case": {
+      "reference_load_N": 65532.26371103356,
+      "pin_diameter_mm": 16.0,
+      "ear_thickness_mm": 10.0,
+      "two_ear_equal_share_nominal_MPa": 204.7883240969799,
+      "single_ear_fault_nominal_MPa": 409.5766481939598,
+      "equal_sharing_verified": false
+    },
+    "minimum_shoe_pressure_case": {
+      "reference_load_N": 65532.26371103356,
+      "shoe_width_mm": 100.0,
+      "shoe_length_mm": 40.0,
+      "projected_area_mm2": 4000.0,
+      "nominal_average_projected_pressure_MPa": 16.38306592775839,
+      "uniform_contact_assumed": true
+    }
+  },
+  "limitations": [
+    "The reference force is an idealized plateau from an energy-balance screen, not a real dynamic peak, measured load, or rated design load.",
+    "The 7,063.2 N static load and 720 kg equivalent mass remain unverified assumptions.",
+    "All formulae are elementary nominal screens; stress concentrations, plasticity, contact nonlinearity and fatigue are absent.",
+    "Pin bending, pin-hole clearance, ear tear-out, net section, prying, welds, fasteners, support flexibility and chassis response are not checked.",
+    "Equal load sharing between clevis ears is not guaranteed; a single-ear arithmetic fault case is displayed but not a full fault simulation.",
+    "No material, allowable stress, factor of safety, heat treatment or manufacturing process is selected.",
+    "No FEA, physical test, independent review, safety qualification, manufacturing or vehicle lifting authorization."
+  ],
+  "results": {
+    "tooth_roots": [
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 136.5255493979866,
+        "nominal_rectangular_shear_MPa": 204.7883240969799
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 204.78832409697992,
+        "nominal_rectangular_shear_MPa": 204.7883240969799
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 273.0510987959732,
+        "nominal_rectangular_shear_MPa": 204.7883240969799
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 341.31387349496646,
+        "nominal_rectangular_shear_MPa": 204.7883240969799
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 76.79562153636746,
+        "nominal_rectangular_shear_MPa": 153.59124307273493
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 115.1934323045512,
+        "nominal_rectangular_shear_MPa": 153.59124307273493
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 153.59124307273493,
+        "nominal_rectangular_shear_MPa": 153.59124307273493
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 191.98905384091864,
+        "nominal_rectangular_shear_MPa": 153.59124307273493
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 49.14919778327517,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 73.72379667491276,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 98.29839556655034,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 122.87299445818792,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 34.13138734949665,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 51.19708102424498,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 68.2627746989933,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 85.32846837374161,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 25.076121317997536,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 37.614181976996306,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 50.15224263599507,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 40.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 62.69030329499384,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 109.22043951838927,
+        "nominal_rectangular_shear_MPa": 163.83065927758392
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 163.83065927758392,
+        "nominal_rectangular_shear_MPa": 163.83065927758392
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 218.44087903677854,
+        "nominal_rectangular_shear_MPa": 163.83065927758392
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 273.0510987959732,
+        "nominal_rectangular_shear_MPa": 163.83065927758392
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 61.436497229093966,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 92.15474584364095,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 122.87299445818793,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 153.5912430727349,
+        "nominal_rectangular_shear_MPa": 122.87299445818793
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 39.31935822662014,
+        "nominal_rectangular_shear_MPa": 98.29839556655034
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 58.979037339930215,
+        "nominal_rectangular_shear_MPa": 98.29839556655034
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 78.63871645324028,
+        "nominal_rectangular_shear_MPa": 98.29839556655034
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 98.29839556655034,
+        "nominal_rectangular_shear_MPa": 98.29839556655034
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 27.305109879597318,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 40.95766481939598,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 54.610219759194635,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 68.2627746989933,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 20.06089705439803,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 30.091345581597047,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 40.12179410879606,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 50.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 50.15224263599507,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 91.01703293199105,
+        "nominal_rectangular_shear_MPa": 136.5255493979866
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 136.5255493979866,
+        "nominal_rectangular_shear_MPa": 136.5255493979866
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 182.0340658639821,
+        "nominal_rectangular_shear_MPa": 136.5255493979866
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 227.54258232997765,
+        "nominal_rectangular_shear_MPa": 136.5255493979866
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 51.19708102424497,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 76.79562153636746,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 102.39416204848995,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 127.99270256061241,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 32.76613185551678,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 49.14919778327518,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 65.53226371103356,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 81.91532963879195,
+        "nominal_rectangular_shear_MPa": 81.91532963879196
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 22.754258232997763,
+        "nominal_rectangular_shear_MPa": 68.2627746989933
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 34.13138734949665,
+        "nominal_rectangular_shear_MPa": 68.2627746989933
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 45.50851646599553,
+        "nominal_rectangular_shear_MPa": 68.2627746989933
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 56.88564558249441,
+        "nominal_rectangular_shear_MPa": 68.2627746989933
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 16.717414211998356,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 25.07612131799754,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 33.43482842399671,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 60.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 41.79353552999589,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 78.01459965599234,
+        "nominal_rectangular_shear_MPa": 117.0218994839885
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 117.02189948398852,
+        "nominal_rectangular_shear_MPa": 117.0218994839885
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 156.02919931198468,
+        "nominal_rectangular_shear_MPa": 117.0218994839885
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 195.03649913998083,
+        "nominal_rectangular_shear_MPa": 117.0218994839885
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 43.88321230649569,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 65.82481845974354,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 87.76642461299139,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 109.70803076623922,
+        "nominal_rectangular_shear_MPa": 87.76642461299139
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 28.08525587615724,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 42.127883814235865,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 56.17051175231448,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 70.2131396903931,
+        "nominal_rectangular_shear_MPa": 70.2131396903931
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 19.503649913998085,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 29.25547487099713,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 39.00729982799617,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 48.75912478499521,
+        "nominal_rectangular_shear_MPa": 58.51094974199425
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 14.329212181712878,
+        "nominal_rectangular_shear_MPa": 50.15224263599507
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 21.49381827256932,
+        "nominal_rectangular_shear_MPa": 50.15224263599507
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 28.658424363425755,
+        "nominal_rectangular_shear_MPa": 50.15224263599507
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 70.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 35.8230304542822,
+        "nominal_rectangular_shear_MPa": 50.15224263599507
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 68.2627746989933,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 102.39416204848996,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 136.5255493979866,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 12.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 170.65693674748323,
+        "nominal_rectangular_shear_MPa": 102.39416204848995
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 38.39781076818373,
+        "nominal_rectangular_shear_MPa": 76.79562153636746
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 57.5967161522756,
+        "nominal_rectangular_shear_MPa": 76.79562153636746
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 76.79562153636746,
+        "nominal_rectangular_shear_MPa": 76.79562153636746
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 16.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 95.99452692045932,
+        "nominal_rectangular_shear_MPa": 76.79562153636746
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 24.574598891637585,
+        "nominal_rectangular_shear_MPa": 61.436497229093966
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 36.86189833745638,
+        "nominal_rectangular_shear_MPa": 61.436497229093966
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 49.14919778327517,
+        "nominal_rectangular_shear_MPa": 61.436497229093966
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 20.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 61.43649722909396,
+        "nominal_rectangular_shear_MPa": 61.436497229093966
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 17.065693674748324,
+        "nominal_rectangular_shear_MPa": 51.19708102424497
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 25.59854051212249,
+        "nominal_rectangular_shear_MPa": 51.19708102424497
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 34.13138734949665,
+        "nominal_rectangular_shear_MPa": 51.19708102424497
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 24.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 42.66423418687081,
+        "nominal_rectangular_shear_MPa": 51.19708102424497
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 2.0,
+        "root_moment_Nmm": 131064.52742206713,
+        "nominal_bending_MPa": 12.538060658998768,
+        "nominal_rectangular_shear_MPa": 43.88321230649569
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 3.0,
+        "root_moment_Nmm": 196596.7911331007,
+        "nominal_bending_MPa": 18.807090988498153,
+        "nominal_rectangular_shear_MPa": 43.88321230649569
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 4.0,
+        "root_moment_Nmm": 262129.05484413425,
+        "nominal_bending_MPa": 25.076121317997536,
+        "nominal_rectangular_shear_MPa": 43.88321230649569
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "width_mm": 80.0,
+        "root_depth_mm": 28.0,
+        "overhang_mm": 5.0,
+        "root_moment_Nmm": 327661.3185551678,
+        "nominal_bending_MPa": 31.34515164749692,
+        "nominal_rectangular_shear_MPa": 43.88321230649569
+      }
+    ],
+    "pins": [
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 16.0,
+        "ideal_double_shear_area_mm2": 402.1238596594935,
+        "nominal_average_double_shear_MPa": 162.96537033769727,
+        "pin_bending_checked": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 20.0,
+        "ideal_double_shear_area_mm2": 628.3185307179587,
+        "nominal_average_double_shear_MPa": 104.29783701612625,
+        "pin_bending_checked": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 24.0,
+        "ideal_double_shear_area_mm2": 904.7786842338604,
+        "nominal_average_double_shear_MPa": 72.429053483421,
+        "pin_bending_checked": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 28.0,
+        "ideal_double_shear_area_mm2": 1231.5043202071988,
+        "nominal_average_double_shear_MPa": 53.21318215108482,
+        "pin_bending_checked": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 32.0,
+        "ideal_double_shear_area_mm2": 1608.495438637974,
+        "nominal_average_double_shear_MPa": 40.741342584424316,
+        "pin_bending_checked": false
+      }
+    ],
+    "clevis_ears": [
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 16.0,
+        "ear_thickness_mm": 10.0,
+        "two_ear_equal_share_nominal_MPa": 204.7883240969799,
+        "single_ear_fault_nominal_MPa": 409.5766481939598,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 16.0,
+        "ear_thickness_mm": 12.0,
+        "two_ear_equal_share_nominal_MPa": 170.65693674748323,
+        "single_ear_fault_nominal_MPa": 341.31387349496646,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 16.0,
+        "ear_thickness_mm": 16.0,
+        "two_ear_equal_share_nominal_MPa": 127.99270256061243,
+        "single_ear_fault_nominal_MPa": 255.98540512122486,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 16.0,
+        "ear_thickness_mm": 20.0,
+        "two_ear_equal_share_nominal_MPa": 102.39416204848995,
+        "single_ear_fault_nominal_MPa": 204.7883240969799,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 20.0,
+        "ear_thickness_mm": 10.0,
+        "two_ear_equal_share_nominal_MPa": 163.83065927758392,
+        "single_ear_fault_nominal_MPa": 327.66131855516784,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 20.0,
+        "ear_thickness_mm": 12.0,
+        "two_ear_equal_share_nominal_MPa": 136.5255493979866,
+        "single_ear_fault_nominal_MPa": 273.0510987959732,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 20.0,
+        "ear_thickness_mm": 16.0,
+        "two_ear_equal_share_nominal_MPa": 102.39416204848995,
+        "single_ear_fault_nominal_MPa": 204.7883240969799,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 20.0,
+        "ear_thickness_mm": 20.0,
+        "two_ear_equal_share_nominal_MPa": 81.91532963879196,
+        "single_ear_fault_nominal_MPa": 163.83065927758392,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 24.0,
+        "ear_thickness_mm": 10.0,
+        "two_ear_equal_share_nominal_MPa": 136.5255493979866,
+        "single_ear_fault_nominal_MPa": 273.0510987959732,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 24.0,
+        "ear_thickness_mm": 12.0,
+        "two_ear_equal_share_nominal_MPa": 113.77129116498882,
+        "single_ear_fault_nominal_MPa": 227.54258232997765,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 24.0,
+        "ear_thickness_mm": 16.0,
+        "two_ear_equal_share_nominal_MPa": 85.32846837374161,
+        "single_ear_fault_nominal_MPa": 170.65693674748323,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 24.0,
+        "ear_thickness_mm": 20.0,
+        "two_ear_equal_share_nominal_MPa": 68.2627746989933,
+        "single_ear_fault_nominal_MPa": 136.5255493979866,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 28.0,
+        "ear_thickness_mm": 10.0,
+        "two_ear_equal_share_nominal_MPa": 117.0218994839885,
+        "single_ear_fault_nominal_MPa": 234.043798967977,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 28.0,
+        "ear_thickness_mm": 12.0,
+        "two_ear_equal_share_nominal_MPa": 97.51824956999042,
+        "single_ear_fault_nominal_MPa": 195.03649913998083,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 28.0,
+        "ear_thickness_mm": 16.0,
+        "two_ear_equal_share_nominal_MPa": 73.13868717749281,
+        "single_ear_fault_nominal_MPa": 146.27737435498562,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 28.0,
+        "ear_thickness_mm": 20.0,
+        "two_ear_equal_share_nominal_MPa": 58.51094974199425,
+        "single_ear_fault_nominal_MPa": 117.0218994839885,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 32.0,
+        "ear_thickness_mm": 10.0,
+        "two_ear_equal_share_nominal_MPa": 102.39416204848995,
+        "single_ear_fault_nominal_MPa": 204.7883240969799,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 32.0,
+        "ear_thickness_mm": 12.0,
+        "two_ear_equal_share_nominal_MPa": 85.32846837374161,
+        "single_ear_fault_nominal_MPa": 170.65693674748323,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 32.0,
+        "ear_thickness_mm": 16.0,
+        "two_ear_equal_share_nominal_MPa": 63.996351280306214,
+        "single_ear_fault_nominal_MPa": 127.99270256061243,
+        "equal_sharing_verified": false
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "pin_diameter_mm": 32.0,
+        "ear_thickness_mm": 20.0,
+        "two_ear_equal_share_nominal_MPa": 51.19708102424497,
+        "single_ear_fault_nominal_MPa": 102.39416204848995,
+        "equal_sharing_verified": false
+      }
+    ],
+    "shoes": [
+      {
+        "reference_load_N": 65532.26371103356,
+        "shoe_width_mm": 40.0,
+        "shoe_length_mm": 20.0,
+        "projected_area_mm2": 800.0,
+        "nominal_average_projected_pressure_MPa": 81.91532963879196,
+        "uniform_contact_assumed": true
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "shoe_width_mm": 50.0,
+        "shoe_length_mm": 25.0,
+        "projected_area_mm2": 1250.0,
+        "nominal_average_projected_pressure_MPa": 52.42581096882685,
+        "uniform_contact_assumed": true
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "shoe_width_mm": 60.0,
+        "shoe_length_mm": 25.0,
+        "projected_area_mm2": 1500.0,
+        "nominal_average_projected_pressure_MPa": 43.68817580735571,
+        "uniform_contact_assumed": true
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "shoe_width_mm": 80.0,
+        "shoe_length_mm": 30.0,
+        "projected_area_mm2": 2400.0,
+        "nominal_average_projected_pressure_MPa": 27.305109879597318,
+        "uniform_contact_assumed": true
+      },
+      {
+        "reference_load_N": 65532.26371103356,
+        "shoe_width_mm": 100.0,
+        "shoe_length_mm": 40.0,
+        "projected_area_mm2": 4000.0,
+        "nominal_average_projected_pressure_MPa": 16.38306592775839,
+        "uniform_contact_assumed": true
+      }
+    ]
+  }
+}

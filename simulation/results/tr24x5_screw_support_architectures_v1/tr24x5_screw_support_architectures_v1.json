@@ -1,0 +1,413 @@
+{
+  "study": "tr24x5_screw_support_architectures_v1",
+  "status": "PRELIMINARY_ARCHITECTURE_COMPARISON_NOT_FINAL_BEARING_SELECTION",
+  "load_basis": {
+    "screw_axial_thrust_N": 1403.865061864931,
+    "screw_torque_Nm": 3.422921808847863,
+    "gear_mesh_Ft_N": 136.92,
+    "gear_mesh_Fr_N": 35.23852818389328,
+    "gear_mesh_Fa_N": 35.23852818389327,
+    "gear_mesh_transverse_resultant_N": 141.3818951229861,
+    "gear_mesh_station_y_mm": -290.0,
+    "screw_beam_span_mm": [
+      -340.0,
+      280.0
+    ],
+    "screw_mass_upper_envelope_kg": 1.9711938812912426,
+    "self_weight_included": true,
+    "rpm_for_minimum_load_comparison": 300,
+    "oil_viscosity_sensitivity_mm2_s": [
+      10,
+      15,
+      30,
+      50,
+      100
+    ]
+  },
+  "bearing_reference_data": {
+    "SKF_7204_BEGAP": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 14300.0,
+      "C0_N": 8150.0,
+      "Pu_N": 345.0,
+      "e_pair": 1.1,
+      "X_pair": 0.57,
+      "Y1_pair": 0.55,
+      "Y2_pair": 0.93,
+      "Y0_pair": 0.52,
+      "X_single": 0.35,
+      "Y2_single": 0.57,
+      "Y0_single": 0.26,
+      "C_pair_factor": 1.62,
+      "C0_pair_factor": 2.0
+    },
+    "SKF_NU_204_ECP": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 28500.0,
+      "C0_N": 22000.0,
+      "Pu_N": 2750.0,
+      "kr": 0.15,
+      "reference_speed_rpm": 17000.0,
+      "axial_travel_mm": 1.0
+    },
+    "SKF_6204": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 13500.0,
+      "C0_N": 6550.0,
+      "Pu_N": 280.0,
+      "kr": 0.025,
+      "f0": 13.0,
+      "e": 0.19,
+      "X": 0.56,
+      "Y": 2.3,
+      "Y0": 0.5,
+      "first_table_f0Fa_over_C0": 0.172
+    },
+    "SKF_3204_A_2ZTN9_MT33": {
+      "designation": "SKF 3204 A-2ZTN9/MT33",
+      "bore_mm": 20.0,
+      "outer_diameter_mm": 47.0,
+      "width_mm": 20.6,
+      "pressure_point_distance_mm": 28.0,
+      "contact_angle_deg": 30.0,
+      "C_N": 20400.0,
+      "C0_N": 12900.0,
+      "Pu_N": 550.0,
+      "kr": 0.06,
+      "e": 0.8,
+      "X": 0.63,
+      "Y1": 0.78,
+      "Y2": 1.2,
+      "Y0": 0.66,
+      "reference_speed_rpm": 16000.0,
+      "limiting_speed_rpm": 14000.0
+    }
+  },
+  "architectures": [
+    {
+      "id": "A_adjacent_7204_pair_plus_NU204",
+      "title": "Paire 7204 BEGAP adjacente + NU 204 ECP éloigné",
+      "support_positions_mm": [
+        -326.0,
+        -312.0,
+        240.0
+      ],
+      "fixed_row_positions_mm": [
+        -326.0,
+        -312.0
+      ],
+      "far_position_mm": 240.0,
+      "fixed_bearing_type": "2 x SKF 7204 BEGAP DB/O, immediately adjacent",
+      "far_bearing_type": "SKF NU 204 ECP; internal axial float",
+      "far_min_load_formula": "cylindrical_roller",
+      "support_reactions": {
+        "-326.0": {
+          "gear_plane_signed_N": 203.89476232302547,
+          "weight_plane_signed_N": 88.69520443825911,
+          "combined_radial_N": 222.35087900232736
+        },
+        "-312.0": {
+          "gear_plane_signed_N": -344.81311574278095,
+          "weight_plane_signed_N": -100.10870085162021,
+          "combined_radial_N": 359.051301034328
+        },
+        "240.0": {
+          "gear_plane_signed_N": -0.4635417032307032,
+          "weight_plane_signed_N": -7.923915562105514,
+          "combined_radial_N": 7.937462361864274
+        }
+      },
+      "fixed_support_external_radial_resultant_N": 141.37980842720404,
+      "fixed_support_max_individual_row_reaction_N": 359.051301034328,
+      "fixed_support_axial_worst_N": 1439.1035900488243,
+      "fixed_support_load_screen": {
+        "Fr_N": 141.37980842720404,
+        "Fa_N": 1439.1035900488243,
+        "Fa_over_Fr": 10.178989532227394,
+        "P_dynamic_N": 1418.9528295489129,
+        "P0_static_N": 889.7136752525927,
+        "C_pair_N": 23166.0,
+        "C0_pair_N": 16300.0,
+        "s0_pair": 18.32050068846292,
+        "L10_basic_million_rev": 4351.603134108912
+      },
+      "far_support_radial_load_N": 7.937462361864274,
+      "far_minimum_load_screen": {
+        "bearing": "SKF NU 204 ECP",
+        "reference_speed_rpm_for_min_load_screen": 300.0,
+        "required_minimum_load_N": 102.19076470588237,
+        "actual_radial_load_N": 7.937462361864274,
+        "load_ratio_actual_over_minimum": 0.07767299114268564,
+        "meets_at_300rpm": false
+      },
+      "shaft_max_vector_deflection_mm": 0.004108300845839008,
+      "shaft_far_end_deflection_vector_mm": 0.004108300845839008,
+      "gear_plane_max_deflection_mm": 0.0007647718074833606,
+      "weight_plane_max_deflection_mm": 0.00403649104079275,
+      "supports_count": 3,
+      "limitations": [
+        "The pressure-centre model for the double-row 3204 A uses two radial support planes 28 mm apart; it does not solve the internal row contact distribution or moment rating.",
+        "The 3204 A equivalent load screen uses the exact catalogue factors for the stated -2ZTN9/MT33 variant; actual mounted fits, internal clearance, grease and temperature must be confirmed.",
+        "For option A, the SKF adjacent-pair capacity factor applies only to two immediately adjacent 7204 BEGAP bearings in a qualifying paired arrangement.",
+        "The far support radial load is very low because the bevel gear load sits close to the drive-end support cartridge.",
+        "The linear beam model omits support stiffness, bearing preload, fits, housing deformation, local shoulder flexibility, shaft grooves and gear hub compliance."
+      ]
+    },
+    {
+      "id": "B_double_row_3204A_plus_NU204",
+      "title": "SKF 3204 A double rangée + NU 204 ECP éloigné",
+      "support_positions_mm": [
+        -340.0,
+        -312.0,
+        240.0
+      ],
+      "fixed_row_positions_mm": [
+        -340.0,
+        -312.0
+      ],
+      "far_position_mm": 240.0,
+      "fixed_bearing_type": "1 x SKF 3204 A-2ZTN9/MT33; pressure centres 28 mm apart",
+      "far_bearing_type": "SKF NU 204 ECP; internal axial float",
+      "far_min_load_formula": "cylindrical_roller",
+      "support_reactions": {
+        "-340.0": {
+          "gear_plane_signed_N": 99.48658230589012,
+          "weight_plane_signed_N": 43.27408245562334,
+          "combined_radial_N": 108.49067366037846
+        },
+        "-312.0": {
+          "gear_plane_signed_N": -240.28011259528807,
+          "weight_plane_signed_N": -54.63312496793663,
+          "combined_radial_N": 246.4128869449942
+        },
+        "240.0": {
+          "gear_plane_signed_N": -0.588364833588372,
+          "weight_plane_signed_N": -7.978369463153478,
+          "combined_radial_N": 8.000034529174446
+        }
+      },
+      "fixed_support_external_radial_resultant_N": 141.2510036004989,
+      "fixed_support_max_individual_row_reaction_N": 246.4128869449942,
+      "fixed_support_axial_worst_N": 1439.1035900488243,
+      "fixed_support_load_screen": {
+        "Fr_N": 141.2510036004989,
+        "Fa_N": 1439.1035900488243,
+        "Fa_over_Fr": 10.18827161128745,
+        "P_dynamic_N": 1815.9124403269034,
+        "P0_static_N": 1091.059373032723,
+        "s0": 11.823371228774645,
+        "L10_basic_million_rev": 1417.7700267723237,
+        "C_N": 20400.0,
+        "C0_N": 12900.0
+      },
+      "far_support_radial_load_N": 8.000034529174446,
+      "far_minimum_load_screen": {
+        "bearing": "SKF NU 204 ECP",
+        "reference_speed_rpm_for_min_load_screen": 300.0,
+        "required_minimum_load_N": 102.19076470588237,
+        "actual_radial_load_N": 8.000034529174446,
+        "load_ratio_actual_over_minimum": 0.07828529860011843,
+        "meets_at_300rpm": false
+      },
+      "shaft_max_vector_deflection_mm": 0.004241624714954271,
+      "shaft_far_end_deflection_vector_mm": 0.004241624714954271,
+      "gear_plane_max_deflection_mm": 0.0009747653108862691,
+      "weight_plane_max_deflection_mm": 0.004128100387733286,
+      "supports_count": 3,
+      "limitations": [
+        "The pressure-centre model for the double-row 3204 A uses two radial support planes 28 mm apart; it does not solve the internal row contact distribution or moment rating.",
+        "The 3204 A equivalent load screen uses the exact catalogue factors for the stated -2ZTN9/MT33 variant; actual mounted fits, internal clearance, grease and temperature must be confirmed.",
+        "For option A, the SKF adjacent-pair capacity factor applies only to two immediately adjacent 7204 BEGAP bearings in a qualifying paired arrangement.",
+        "The far support radial load is very low because the bevel gear load sits close to the drive-end support cartridge.",
+        "The linear beam model omits support stiffness, bearing preload, fits, housing deformation, local shoulder flexibility, shaft grooves and gear hub compliance."
+      ]
+    },
+    {
+      "id": "C_double_row_3204A_plus_floating_6204",
+      "title": "SKF 3204 A double rangée + 6204 en logement coulissant",
+      "support_positions_mm": [
+        -340.0,
+        -312.0,
+        240.0
+      ],
+      "fixed_row_positions_mm": [
+        -340.0,
+        -312.0
+      ],
+      "far_position_mm": 240.0,
+      "fixed_bearing_type": "1 x SKF 3204 A-2ZTN9/MT33; pressure centres 28 mm apart",
+      "far_bearing_type": "SKF 6204; outer ring slides axially in extended housing seat",
+      "far_min_load_formula": "deep_groove",
+      "support_reactions": {
+        "-340.0": {
+          "gear_plane_signed_N": 99.48658230589012,
+          "weight_plane_signed_N": 43.27408245562334,
+          "combined_radial_N": 108.49067366037846
+        },
+        "-312.0": {
+          "gear_plane_signed_N": -240.28011259528807,
+          "weight_plane_signed_N": -54.63312496793663,
+          "combined_radial_N": 246.4128869449942
+        },
+        "240.0": {
+          "gear_plane_signed_N": -0.588364833588372,
+          "weight_plane_signed_N": -7.978369463153478,
+          "combined_radial_N": 8.000034529174446
+        }
+      },
+      "fixed_support_external_radial_resultant_N": 141.2510036004989,
+      "fixed_support_max_individual_row_reaction_N": 246.4128869449942,
+      "fixed_support_axial_worst_N": 1439.1035900488243,
+      "fixed_support_load_screen": {
+        "Fr_N": 141.2510036004989,
+        "Fa_N": 1439.1035900488243,
+        "Fa_over_Fr": 10.18827161128745,
+        "P_dynamic_N": 1815.9124403269034,
+        "P0_static_N": 1091.059373032723,
+        "s0": 11.823371228774645,
+        "L10_basic_million_rev": 1417.7700267723237,
+        "C_N": 20400.0,
+        "C0_N": 12900.0
+      },
+      "far_support_radial_load_N": 8.000034529174446,
+      "far_minimum_load_screen": {
+        "bearing": "SKF 6204",
+        "speed_rpm": 300.0,
+        "minimum_load_vs_operating_oil_viscosity": {
+          "10": {
+            "viscosity_mm2_s": 10.0,
+            "minimum_load_N": 5.83593517605,
+            "actual_radial_load_N": 8.000034529174446,
+            "load_ratio_actual_over_minimum": 1.370823062258412,
+            "meets": true
+          },
+          "15": {
+            "viscosity_mm2_s": 15.0,
+            "minimum_load_N": 7.647238444897009,
+            "actual_radial_load_N": 8.000034529174446,
+            "load_ratio_actual_over_minimum": 1.0461337889251847,
+            "meets": true
+          },
+          "30": {
+            "viscosity_mm2_s": 30.0,
+            "minimum_load_N": 12.139234352081168,
+            "actual_radial_load_N": 8.000034529174446,
+            "load_ratio_actual_over_minimum": 0.6590229908365604,
+            "meets": false
+          },
+          "50": {
+            "viscosity_mm2_s": 50.0,
+            "minimum_load_N": 17.064377973830624,
+            "actual_radial_load_N": 8.000034529174446,
+            "load_ratio_actual_over_minimum": 0.4688148927223154,
+            "meets": false
+          },
+          "100": {
+            "viscosity_mm2_s": 100.0,
+            "minimum_load_N": 27.088011546841702,
+            "actual_radial_load_N": 8.000034529174446,
+            "load_ratio_actual_over_minimum": 0.295334875922526,
+            "meets": false
+          }
+        },
+        "maximum_viscosity_for_minimum_load_at_300rpm_mm2_s": 16.04989159296534,
+        "outer_ring_sliding_fit_warning": "The non-locating 6204 requires controlled axial sliding of one ring, usually the outer ring; sliding fit creep, wear and radial stiffness must be checked."
+      },
+      "shaft_max_vector_deflection_mm": 0.004241624714954271,
+      "shaft_far_end_deflection_vector_mm": 0.004241624714954271,
+      "gear_plane_max_deflection_mm": 0.0009747653108862691,
+      "weight_plane_max_deflection_mm": 0.004128100387733286,
+      "supports_count": 3,
+      "limitations": [
+        "The pressure-centre model for the double-row 3204 A uses two radial support planes 28 mm apart; it does not solve the internal row contact distribution or moment rating.",
+        "The 3204 A equivalent load screen uses the exact catalogue factors for the stated -2ZTN9/MT33 variant; actual mounted fits, internal clearance, grease and temperature must be confirmed.",
+        "For option A, the SKF adjacent-pair capacity factor applies only to two immediately adjacent 7204 BEGAP bearings in a qualifying paired arrangement.",
+        "The far support radial load is very low because the bevel gear load sits close to the drive-end support cartridge.",
+        "The linear beam model omits support stiffness, bearing preload, fits, housing deformation, local shoulder flexibility, shaft grooves and gear hub compliance."
+      ]
+    },
+    {
+      "id": "D_double_row_3204A_drive_end_only",
+      "title": "SKF 3204 A double rangée seul, sans palier distant",
+      "support_positions_mm": [
+        -340.0,
+        -312.0
+      ],
+      "fixed_row_positions_mm": [
+        -340.0,
+        -312.0
+      ],
+      "far_position_mm": null,
+      "fixed_bearing_type": "1 x SKF 3204 A-2ZTN9/MT33; pressure centres 28 mm apart",
+      "far_bearing_type": "none",
+      "far_min_load_formula": "none",
+      "support_reactions": {
+        "-340.0": {
+          "gear_plane_signed_N": 111.08577473948948,
+          "weight_plane_signed_N": 200.56193758635067,
+          "combined_radial_N": 229.2708881604113
+        },
+        "-312.0": {
+          "gear_plane_signed_N": -252.46766986247553,
+          "weight_plane_signed_N": -219.8993495618106,
+          "combined_radial_N": 334.80688204320904
+        }
+      },
+      "fixed_support_external_radial_resultant_N": 142.69819820332594,
+      "fixed_support_max_individual_row_reaction_N": 334.80688204320904,
+      "fixed_support_axial_worst_N": 1439.1035900488243,
+      "fixed_support_load_screen": {
+        "Fr_N": 142.69819820332594,
+        "Fa_N": 1439.1035900488243,
+        "Fa_over_Fr": 10.08494576783859,
+        "P_dynamic_N": 1816.8241729266845,
+        "P0_static_N": 1092.50656763555,
+        "s0": 11.807709337545438,
+        "L10_basic_million_rev": 1415.636669118702,
+        "C_N": 20400.0,
+        "C0_N": 12900.0
+      },
+      "far_support_radial_load_N": null,
+      "far_minimum_load_screen": {},
+      "shaft_max_vector_deflection_mm": 0.4278552278383125,
+      "shaft_far_end_deflection_vector_mm": 0.4278552278383125,
+      "gear_plane_max_deflection_mm": 0.030799984255312426,
+      "weight_plane_max_deflection_mm": 0.4267451897308824,
+      "supports_count": 2,
+      "limitations": [
+        "The pressure-centre model for the double-row 3204 A uses two radial support planes 28 mm apart; it does not solve the internal row contact distribution or moment rating.",
+        "The 3204 A equivalent load screen uses the exact catalogue factors for the stated -2ZTN9/MT33 variant; actual mounted fits, internal clearance, grease and temperature must be confirmed.",
+        "For option A, the SKF adjacent-pair capacity factor applies only to two immediately adjacent 7204 BEGAP bearings in a qualifying paired arrangement.",
+        "The far support radial load is very low because the bevel gear load sits close to the drive-end support cartridge.",
+        "The linear beam model omits support stiffness, bearing preload, fits, housing deformation, local shoulder flexibility, shaft grooves and gear hub compliance."
+      ]
+    }
+  ],
+  "buckling_sensitivity": {
+    "screw_core_diameter_mm": 18.5,
+    "axial_compressive_load_N": 1403.865061864931,
+    "prior_design_free_length_mm": 300.0,
+    "prior_pinned_pinned_critical_load_N": 132413.8286347629,
+    "prior_pinned_pinned_safety_ratio": 94.32090891902453,
+    "540mm_fixed_free_screen": {
+      "effective_length_factor_K": 2.0,
+      "critical_load_N": 10217.116407003308,
+      "safety_ratio": 7.277847910418558
+    },
+    "note": "540 mm fixed-free is an intentionally conservative boundary sensitivity for an unsupported far portion; actual nut travel, shaft end constraint, bearing rotational stiffness and load position determine the effective buckling length."
+  },
+  "limitations": [
+    "The screw thrust, bevel gear forces, vehicle mass, load split, friction, and material properties remain provisional assumptions.",
+    "The 3204 double-row bearing pressure-centre model is a beam boundary representation, not an internal bearing contact calculation.",
+    "The 6204 non-locating arrangement needs a controlled sliding fit, which can cause ring creep/wear if not designed correctly.",
+    "NU204 and 6204 minimum-load checks depend on actual speed and operating lubricant viscosity; neither is finalized.",
+    "The 540mm fixed-free Euler screen is a boundary sensitivity, not a validated physical effective length.",
+    "No ISO 281 modified life, SKF SimPro, dynamic misalignment, shaft fatigue, housing structural analysis, physical test or real vehicle lifting approval."
+  ]
+}

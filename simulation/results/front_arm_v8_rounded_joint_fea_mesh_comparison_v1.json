@@ -1,0 +1,746 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_rounded_joint_fea_mesh_comparison_v1",
+  "status": "mesh_sensitivity_remains_unresolved",
+  "geometry": {
+    "rhs_outer_width_mm": 76.0,
+    "rhs_outer_height_mm": 88.0,
+    "rhs_wall_mm": 4.5,
+    "rhs_outer_corner_radius_mm": 4.5,
+    "rhs_inner_corner_radius_proxy_mm": 0.0,
+    "saddle_plate_thickness_mm": 12.0,
+    "saddle_interface_gap_scenario_mm": 0.0,
+    "saddle_x_start_mm": 3.0,
+    "saddle_x_end_mm": 25.0,
+    "saddle_x_length_mm": 22.0,
+    "lower_toe_z_mm": 18.0,
+    "weld_leg_mm_assumed_not_selected": 3.0,
+    "weld_termination_runout_mm_scenario": 3.0,
+    "segments_per_corner": 12
+  },
+  "levels": [
+    {
+      "source": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh28.json",
+      "global_max_edge_mm": 2.8,
+      "rhs_wall_max_edge_mm": 1.5,
+      "weld_max_edge_mm": 1.5,
+      "elements": 29296,
+      "nodes": 38454,
+      "dofs": 115362,
+      "stiffness_nnz": 6626148,
+      "material_volume_error_percent": {
+        "RHS_host_mm3": 0.6084962101984948,
+        "saddle_mm3": -0.23364126090462678,
+        "welds_mm3": 2.5761925960994247
+      },
+      "cases": [
+        {
+          "distribution": "one_side_full",
+          "cg_iterations": 3630,
+          "relative_residual": 9.988194617992206e-09,
+          "force_balance_error_percent": 6.199673320142489e-07,
+          "maximum_displacement_mm": 0.015129941696878993
+        },
+        {
+          "distribution": "symmetric_half_each",
+          "cg_iterations": 2776,
+          "relative_residual": 9.988895462786897e-09,
+          "force_balance_error_percent": 1.284511414351667e-07,
+          "maximum_displacement_mm": 0.006034749463792141
+        }
+      ]
+    },
+    {
+      "source": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225.json",
+      "global_max_edge_mm": 2.25,
+      "rhs_wall_max_edge_mm": 1.5,
+      "weld_max_edge_mm": 1.0,
+      "elements": 54472,
+      "nodes": 69286,
+      "dofs": 207858,
+      "stiffness_nnz": 12079540,
+      "material_volume_error_percent": {
+        "RHS_host_mm3": 0.6084962101984948,
+        "saddle_mm3": -0.23364126090462678,
+        "welds_mm3": 1.421470563144922
+      },
+      "cases": [
+        {
+          "distribution": "one_side_full",
+          "cg_iterations": 4214,
+          "relative_residual": 9.583683168896489e-09,
+          "force_balance_error_percent": 2.0903469843364866e-07,
+          "maximum_displacement_mm": 0.015366544446518828
+        },
+        {
+          "distribution": "symmetric_half_each",
+          "cg_iterations": 3133,
+          "relative_residual": 9.856455768706717e-09,
+          "force_balance_error_percent": 1.275364762137152e-07,
+          "maximum_displacement_mm": 0.006179410126035744
+        }
+      ]
+    },
+    {
+      "source": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225_localfine.json",
+      "global_max_edge_mm": 2.25,
+      "rhs_wall_max_edge_mm": 1.0,
+      "weld_max_edge_mm": 0.75,
+      "elements": 112898,
+      "nodes": 133966,
+      "dofs": 401898,
+      "stiffness_nnz": 24259434,
+      "material_volume_error_percent": {
+        "RHS_host_mm3": 0.08585467144421877,
+        "saddle_mm3": -0.037218569375652155,
+        "welds_mm3": 0.5390726751157482
+      },
+      "cases": [
+        {
+          "distribution": "one_side_full",
+          "cg_iterations": 6323,
+          "relative_residual": 9.590850280456693e-09,
+          "force_balance_error_percent": 1.2173582063201322e-07,
+          "maximum_displacement_mm": 0.01569113675601912
+        },
+        {
+          "distribution": "symmetric_half_each",
+          "cg_iterations": 4493,
+          "relative_residual": 9.928464532065134e-09,
+          "force_balance_error_percent": 1.7320529391872844e-07,
+          "maximum_displacement_mm": 0.00630651124398525
+        }
+      ]
+    }
+  ],
+  "pairwise_comparison": [
+    {
+      "from": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh28.json",
+      "to": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225.json",
+      "cases": [
+        {
+          "distribution": "one_side_full",
+          "maximum_displacement_from_mm": 0.015129941696878993,
+          "maximum_displacement_to_mm": 0.015366544446518828,
+          "maximum_displacement_delta_percent": 1.5638047679234823,
+          "stress_comparison": [
+            {
+              "part": "RHS_host",
+              "region": "all",
+              "p95_delta_percent": 1.8230909554176833,
+              "p99_delta_percent": 3.9007736023689343,
+              "max_delta_percent": 2.7922385520461113,
+              "from_p95_MPa": 12.598210411930879,
+              "to_p95_MPa": 12.827887246495278,
+              "from_p99_MPa": 19.897522204447636,
+              "to_p99_MPa": 20.673679498124226,
+              "from_max_MPa": 91.86930144148629,
+              "to_max_MPa": 94.43451149383093,
+              "from_max_location_mm": [
+                2.25,
+                37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                37.25,
+                40.25
+              ]
+            },
+            {
+              "part": "RHS_host",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -0.2663474263656429,
+              "p99_delta_percent": 0.7358550160625699,
+              "max_delta_percent": 3.1547958717848656,
+              "from_p95_MPa": 10.237909001229786,
+              "to_p95_MPa": 10.210640594091354,
+              "from_p99_MPa": 17.630130461650296,
+              "to_p99_MPa": 17.759862660990724,
+              "from_max_MPa": 91.54640915697927,
+              "to_max_MPa": 94.43451149383093,
+              "from_max_location_mm": [
+                3.7222222222222223,
+                37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                37.25,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "all",
+              "p95_delta_percent": -1.3676917217005147,
+              "p99_delta_percent": -5.560025847845173,
+              "max_delta_percent": 23.467395754511532,
+              "from_p95_MPa": 17.595177797795998,
+              "to_p95_MPa": 17.354530007637056,
+              "from_p99_MPa": 36.76911933475609,
+              "to_p99_MPa": 34.724746795718616,
+              "from_max_MPa": 175.76196829374018,
+              "to_max_MPa": 217.00872497915125,
+              "from_max_location_mm": [
+                3.7222222222222223,
+                38.75,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -1.3676917217005147,
+              "p99_delta_percent": -5.560025847845173,
+              "max_delta_percent": 23.467395754511532,
+              "from_p95_MPa": 17.595177797795998,
+              "to_p95_MPa": 17.354530007637056,
+              "from_p99_MPa": 36.76911933475609,
+              "to_p99_MPa": 34.724746795718616,
+              "from_max_MPa": 175.76196829374018,
+              "to_max_MPa": 217.00872497915125,
+              "from_max_location_mm": [
+                3.7222222222222223,
+                38.75,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "all",
+              "p95_delta_percent": -5.338629205139444,
+              "p99_delta_percent": -5.167988401761059,
+              "max_delta_percent": 25.438087910991936,
+              "from_p95_MPa": 61.801711210002544,
+              "to_p95_MPa": 58.502347006069414,
+              "from_p99_MPa": 119.90353315444504,
+              "to_p99_MPa": 113.7069324677216,
+              "from_max_MPa": 147.89817568437817,
+              "to_max_MPa": 185.52064363372358,
+              "from_max_location_mm": [
+                0.75,
+                38.75,
+                38.78333333333333
+              ],
+              "to_max_location_mm": [
+                2.5,
+                38.5,
+                39.01136363636364
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "lower_toe_X3_to25_only",
+              "p95_delta_percent": -4.6906724268924505,
+              "p99_delta_percent": 1.0800008982148057,
+              "max_delta_percent": -4.707780834910125,
+              "from_p95_MPa": 22.547098390754815,
+              "to_p95_MPa": 21.489487863475368,
+              "from_p99_MPa": 27.35845246817181,
+              "to_p99_MPa": 27.653924000565738,
+              "from_max_MPa": 35.29788182581726,
+              "to_max_MPa": 33.63613491009221,
+              "from_max_location_mm": [
+                24.375,
+                38.75,
+                15.75
+              ],
+              "to_max_location_mm": [
+                24.5,
+                38.5,
+                16.5
+              ]
+            }
+          ]
+        },
+        {
+          "distribution": "symmetric_half_each",
+          "maximum_displacement_from_mm": 0.006034749463792141,
+          "maximum_displacement_to_mm": 0.006179410126035744,
+          "maximum_displacement_delta_percent": 2.3971278859470813,
+          "stress_comparison": [
+            {
+              "part": "RHS_host",
+              "region": "all",
+              "p95_delta_percent": 1.840818168904934,
+              "p99_delta_percent": 4.502457557524586,
+              "max_delta_percent": 3.0057104227870335,
+              "from_p95_MPa": 6.921366318940477,
+              "to_p95_MPa": 7.048776087675999,
+              "from_p99_MPa": 11.969473394548478,
+              "to_p99_MPa": 12.50839385399722,
+              "from_max_MPa": 45.070627831816296,
+              "to_max_MPa": 46.42532039017275,
+              "from_max_location_mm": [
+                3.7222222222222223,
+                -37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                -37.25,
+                40.25
+              ]
+            },
+            {
+              "part": "RHS_host",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -0.6784442757988174,
+              "p99_delta_percent": 6.535249703843116,
+              "max_delta_percent": 3.0057104227870335,
+              "from_p95_MPa": 6.915890671707675,
+              "to_p95_MPa": 6.8689702073249705,
+              "from_p99_MPa": 10.29097965117238,
+              "to_p99_MPa": 10.963520868348178,
+              "from_max_MPa": 45.070627831816296,
+              "to_max_MPa": 46.42532039017275,
+              "from_max_location_mm": [
+                3.7222222222222223,
+                -37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                -37.25,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "all",
+              "p95_delta_percent": -4.739667177315853,
+              "p99_delta_percent": -5.12154483315298,
+              "max_delta_percent": 21.428762247852084,
+              "from_p95_MPa": 11.516433798454596,
+              "to_p95_MPa": 10.970593165711934,
+              "from_p99_MPa": 26.290566620543036,
+              "to_p99_MPa": 24.944083464181972,
+              "from_max_MPa": 86.19671824102372,
+              "to_max_MPa": 104.66760805834363,
+              "from_max_location_mm": [
+                16.5,
+                -49.25,
+                44.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -4.739667177315853,
+              "p99_delta_percent": -5.12154483315298,
+              "max_delta_percent": 21.428762247852084,
+              "from_p95_MPa": 11.516433798454596,
+              "to_p95_MPa": 10.970593165711934,
+              "from_p99_MPa": 26.290566620543036,
+              "to_p99_MPa": 24.944083464181972,
+              "from_max_MPa": 86.19671824102372,
+              "to_max_MPa": 104.66760805834363,
+              "from_max_location_mm": [
+                16.5,
+                -49.25,
+                44.25
+              ],
+              "to_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "all",
+              "p95_delta_percent": -13.760011186719378,
+              "p99_delta_percent": 2.9268536491067643,
+              "max_delta_percent": 27.1156973751979,
+              "from_p95_MPa": 45.236002907421934,
+              "to_p95_MPa": 39.01152384693597,
+              "from_p99_MPa": 68.66919527685414,
+              "to_p99_MPa": 70.67904212462699,
+              "from_max_MPa": 70.21597763359074,
+              "to_max_MPa": 89.25552963775185,
+              "from_max_location_mm": [
+                0.75,
+                38.75,
+                38.78333333333333
+              ],
+              "to_max_location_mm": [
+                2.5,
+                -38.5,
+                39.01136363636364
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "lower_toe_X3_to25_only",
+              "p95_delta_percent": -3.050382965940568,
+              "p99_delta_percent": -2.6684568431763145,
+              "max_delta_percent": -2.4643453795517356,
+              "from_p95_MPa": 10.828280104999042,
+              "to_p95_MPa": 10.49797609317182,
+              "from_p99_MPa": 13.326674574952655,
+              "to_p99_MPa": 12.971058015289493,
+              "from_max_MPa": 13.340206871819717,
+              "to_max_MPa": 13.011458100151385,
+              "from_max_location_mm": [
+                24.375,
+                -38.75,
+                15.75
+              ],
+              "to_max_location_mm": [
+                24.5,
+                38.5,
+                16.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "from": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225.json",
+      "to": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225_localfine.json",
+      "cases": [
+        {
+          "distribution": "one_side_full",
+          "maximum_displacement_from_mm": 0.015366544446518828,
+          "maximum_displacement_to_mm": 0.01569113675601912,
+          "maximum_displacement_delta_percent": 2.1123311791404475,
+          "stress_comparison": [
+            {
+              "part": "RHS_host",
+              "region": "all",
+              "p95_delta_percent": 2.5733082556832265,
+              "p99_delta_percent": 4.687086071552304,
+              "max_delta_percent": 45.597149718092965,
+              "from_p95_MPa": 12.827887246495278,
+              "to_p95_MPa": 13.157988328039076,
+              "from_p99_MPa": 20.673679498124226,
+              "to_p99_MPa": 21.642672650358172,
+              "from_max_MPa": 94.43451149383093,
+              "to_max_MPa": 137.49395708522272,
+              "from_max_location_mm": [
+                3.5,
+                37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                2.625,
+                37.55,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "RHS_host",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": 1.3863494425018663,
+              "p99_delta_percent": -1.5025540210605315,
+              "max_delta_percent": 27.94687572642538,
+              "from_p95_MPa": 10.210640594091354,
+              "to_p95_MPa": 10.352195753043409,
+              "from_p99_MPa": 17.759862660990724,
+              "to_p99_MPa": 17.49301113044318,
+              "from_max_MPa": 94.43451149383093,
+              "to_max_MPa": 120.82600706386874,
+              "from_max_location_mm": [
+                3.5,
+                37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                37.55,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "all",
+              "p95_delta_percent": -0.5051902036451006,
+              "p99_delta_percent": -3.409443694321368,
+              "max_delta_percent": 12.771785350059384,
+              "from_p95_MPa": 17.354530007637056,
+              "to_p95_MPa": 17.266856622149824,
+              "from_p99_MPa": 34.724746795718616,
+              "to_p99_MPa": 33.54082610572293,
+              "from_max_MPa": 217.00872497915125,
+              "to_max_MPa": 244.72461352438916,
+              "from_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                38.375,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -0.5051902036451006,
+              "p99_delta_percent": -3.409443694321368,
+              "max_delta_percent": 12.771785350059384,
+              "from_p95_MPa": 17.354530007637056,
+              "to_p95_MPa": 17.266856622149824,
+              "from_p99_MPa": 34.724746795718616,
+              "to_p99_MPa": 33.54082610572293,
+              "from_max_MPa": 217.00872497915125,
+              "to_max_MPa": 244.72461352438916,
+              "from_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                38.375,
+                40.25
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "all",
+              "p95_delta_percent": 0.010587901632153063,
+              "p99_delta_percent": -0.9320202921902276,
+              "max_delta_percent": 21.565864977843408,
+              "from_p95_MPa": 58.502347006069414,
+              "to_p95_MPa": 58.50854117702292,
+              "from_p99_MPa": 113.7069324677216,
+              "to_p99_MPa": 112.6471607834954,
+              "from_max_MPa": 185.52064363372358,
+              "to_max_MPa": 225.52977514579845,
+              "from_max_location_mm": [
+                2.5,
+                38.5,
+                39.01136363636364
+              ],
+              "to_max_location_mm": [
+                2.625,
+                38.375,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "lower_toe_X3_to25_only",
+              "p95_delta_percent": -5.379254372670761,
+              "p99_delta_percent": 10.378565713534593,
+              "max_delta_percent": 34.815941762157095,
+              "from_p95_MPa": 21.489487863475368,
+              "to_p95_MPa": 20.333513647914817,
+              "from_p99_MPa": 27.653924000565738,
+              "to_p99_MPa": 30.52400467533537,
+              "from_max_MPa": 33.63613491009221,
+              "to_max_MPa": 45.34687205143051,
+              "from_max_location_mm": [
+                24.5,
+                38.5,
+                16.5
+              ],
+              "to_max_location_mm": [
+                23.92857142857143,
+                38.375,
+                15.375
+              ]
+            }
+          ]
+        },
+        {
+          "distribution": "symmetric_half_each",
+          "maximum_displacement_from_mm": 0.006179410126035744,
+          "maximum_displacement_to_mm": 0.00630651124398525,
+          "maximum_displacement_delta_percent": 2.0568487178734163,
+          "stress_comparison": [
+            {
+              "part": "RHS_host",
+              "region": "all",
+              "p95_delta_percent": 4.545376776361243,
+              "p99_delta_percent": 6.955074356700353,
+              "max_delta_percent": 42.11858912913653,
+              "from_p95_MPa": 7.048776087675999,
+              "to_p95_MPa": 7.369169518982929,
+              "from_p99_MPa": 12.50839385399722,
+              "to_p99_MPa": 13.378361947371662,
+              "from_max_MPa": 46.42532039017275,
+              "to_max_MPa": 65.97901033719485,
+              "from_max_location_mm": [
+                3.5,
+                -37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                2.625,
+                37.55,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "RHS_host",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -2.433481517906988,
+              "p99_delta_percent": -1.539955355549938,
+              "max_delta_percent": 28.635836761405265,
+              "from_p95_MPa": 6.8689702073249705,
+              "to_p95_MPa": 6.70181508685918,
+              "from_p99_MPa": 10.963520868348178,
+              "to_p99_MPa": 10.794687541579215,
+              "from_max_MPa": 46.42532039017275,
+              "to_max_MPa": 59.719599353062016,
+              "from_max_location_mm": [
+                3.5,
+                -37.25,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                -37.55,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "all",
+              "p95_delta_percent": -0.9665392636766912,
+              "p99_delta_percent": -3.580558721017868,
+              "max_delta_percent": 12.675344425625346,
+              "from_p95_MPa": 10.970593165711934,
+              "to_p95_MPa": 10.864558075307096,
+              "from_p99_MPa": 24.944083464181972,
+              "to_p99_MPa": 24.05094590832723,
+              "from_max_MPa": 104.66760805834363,
+              "to_max_MPa": 117.93458788180227,
+              "from_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                38.375,
+                40.25
+              ]
+            },
+            {
+              "part": "V8_saddle",
+              "region": "joint_region_X3_to25",
+              "p95_delta_percent": -0.9665392636766912,
+              "p99_delta_percent": -3.580558721017868,
+              "max_delta_percent": 12.675344425625346,
+              "from_p95_MPa": 10.970593165711934,
+              "to_p95_MPa": 10.864558075307096,
+              "from_p99_MPa": 24.944083464181972,
+              "to_p99_MPa": 24.05094590832723,
+              "from_max_MPa": 104.66760805834363,
+              "to_max_MPa": 117.93458788180227,
+              "from_max_location_mm": [
+                3.5,
+                38.5,
+                40.25
+              ],
+              "to_max_location_mm": [
+                3.361111111111111,
+                38.375,
+                40.25
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "all",
+              "p95_delta_percent": 4.495627936673707,
+              "p99_delta_percent": 2.8771401570444777,
+              "max_delta_percent": 21.613257104027326,
+              "from_p95_MPa": 39.01152384693597,
+              "to_p95_MPa": 40.76533681152095,
+              "from_p99_MPa": 70.67904212462699,
+              "to_p99_MPa": 72.71257722820901,
+              "from_max_MPa": 89.25552963775185,
+              "to_max_MPa": 108.54655673792047,
+              "from_max_location_mm": [
+                2.5,
+                -38.5,
+                39.01136363636364
+              ],
+              "to_max_location_mm": [
+                2.625,
+                38.375,
+                39.12931034482759
+              ]
+            },
+            {
+              "part": "fillet_weld_solid",
+              "region": "lower_toe_X3_to25_only",
+              "p95_delta_percent": 2.0716252116853795,
+              "p99_delta_percent": 6.828816473846633,
+              "max_delta_percent": 31.01491834596335,
+              "from_p95_MPa": 10.49797609317182,
+              "to_p95_MPa": 10.715454812634672,
+              "from_p99_MPa": 12.971058015289493,
+              "to_p99_MPa": 13.856827761869788,
+              "from_max_MPa": 13.011458100151385,
+              "to_max_MPa": 17.046951205532572,
+              "from_max_location_mm": [
+                24.5,
+                38.5,
+                16.5
+              ],
+              "to_max_location_mm": [
+                23.92857142857143,
+                38.375,
+                15.375
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "last_refinement_assessment": {
+    "from": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225.json",
+    "to": "simulation/results/front_arm_v8_rounded_joint_fea_screen_v1_r4p5_mesh225_localfine.json",
+    "maximum_absolute_displacement_delta_percent": 2.1123311791404475,
+    "maximum_absolute_p95_delta_percent": 5.379254372670761,
+    "maximum_absolute_p99_delta_percent": 10.378565713534593,
+    "maximum_absolute_peak_stress_delta_percent": 45.597149718092965,
+    "screening_thresholds_not_acceptance_criteria": {
+      "displacement_percent": 5.0,
+      "p95_percent": 10.0,
+      "p99_percent": 10.0,
+      "peak_percent": 10.0
+    },
+    "displacement_stable_by_screen": true,
+    "bulk_stress_percentiles_stable_by_screen": false,
+    "peak_stress_stable_by_screen": false,
+    "interpretation": "These thresholds are internal numerical screening flags only. They are not design allowables, code requirements or structural pass/fail criteria."
+  },
+  "method_limitations": [
+    "All models use the same analytical scenario, material proxy, load patches and boundary assumptions, but the RHS curved boundaries and saddle pocket are represented by center-classified Cartesian voxel/staircase cells.",
+    "Parent curved surfaces are not conforming exact CAD surfaces. The weld cross-section area and run-out are represented by fractional stiffness weighting, not conforming tetrahedral weld solids.",
+    "A mesh-volume match is necessary bookkeeping evidence, not proof of local shape, interface quality or element accuracy.",
+    "The weld toes and return junctions remain sharp/overlapping idealized transitions; local maximum stresses can be singular or mesh-dependent.",
+    "Only one radius, one gap, one weld-leg assumption and one boundary/load idealization are compared. No structural qualification or physical fit is established."
+  ],
+  "authorization": {
+    "structural_design_approval": false,
+    "weld_code_approval": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_or_loaded_telescope_operation_authorized": false
+  },
+  "decision": "Use this comparison only to identify numerical sensitivity. If peaks remain mesh-dependent, replace the staircase/fractional method with a conforming curved-boundary tetrahedral or higher-order mesh and resolve the toe/run-out geometry before interpreting local maxima."
+}

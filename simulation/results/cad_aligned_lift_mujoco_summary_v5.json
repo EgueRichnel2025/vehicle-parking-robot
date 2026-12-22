@@ -1,0 +1,136 @@
+{
+  "model": "cad_aligned_lift_mujoco_v5",
+  "source": "wheel_lift_cad_collision_proxy_v1.xml",
+  "frame": "native CAD frame; X wedge axes +/-220 mm, wedge travel along -Y, wheel center Y=796.5 mm; four follower pads carry wedge force",
+  "design_inputs": {
+    "lift_mm": 40.0,
+    "wedge_angle_deg": 8.0,
+    "wedge_stroke_mm": 284.61478889536835,
+    "screw": "TR24x5",
+    "screw_revolutions": 56.92295777907367,
+    "reference_corner_mass_kg": 420.0
+  },
+  "cad_geometry": {
+    "static_geom_count": 56,
+    "carriage_geom_count": 36,
+    "roller_count": 6,
+    "wedge_mesh_and_nut_count": [
+      3,
+      3
+    ],
+    "screw_count": 2,
+    "rotating_shaft_count": 2,
+    "roller_names": [
+      "tread_support_roller_1_0_0",
+      "tread_support_roller_1_0_1",
+      "tread_support_roller_1_0_2",
+      "tread_support_roller_1_1_0",
+      "tread_support_roller_1_1_1",
+      "tread_support_roller_1_1_2"
+    ],
+    "xml_path": "simulation/models/cad_aligned_lift_mujoco_v5.xml"
+  },
+  "static_configurations": {
+    "deployed": {
+      "lift_mm": 0.0,
+      "tire_roller_distances_mm": [
+        -0.13774203348746372,
+        4.787096700505079e-07,
+        -0.13774203515102534,
+        -0.13774203348745415,
+        4.787096700505079e-07,
+        -0.13774203515103242
+      ],
+      "wedge_follower_pad_distances_mm": [
+        1.1240854691507707e-05,
+        1.1240854691507707e-05,
+        1.1240854691507707e-05,
+        1.1240854691507707e-05
+      ],
+      "tire_ground_distance_mm": 0.0
+    },
+    "raised": {
+      "lift_mm": 40.0,
+      "tire_roller_distances_mm": [
+        -0.046787077317097664,
+        7.669312934142808e-07,
+        -0.04678707722702609,
+        -0.04678707731710037,
+        7.669312934142808e-07,
+        -0.04678707722704674
+      ],
+      "wedge_follower_pad_distances_mm": [
+        -5.884265297240177e-07,
+        -5.884265297240177e-07,
+        -5.884265297240177e-07,
+        -5.884265297240177e-07
+      ],
+      "tire_ground_distance_mm": 39.99999999999998
+    }
+  },
+  "dynamic_results": {
+    "simulation_duration_s": 21.0,
+    "timestep_s": 0.001,
+    "max_carriage_lift_mm": 39.861754981239315,
+    "final_carriage_lift_mm": -0.0005973305982795641,
+    "final_tire_lift_mm": 1.369868343692912,
+    "settled_baseline_tire_lift_mm": 1.3698683434926289,
+    "final_tire_return_error_mm": 2.0028312341935361e-10,
+    "peak_tire_roller_contact_pairs": 6,
+    "lock_wedge_drift_mm": 0.0,
+    "max_line_shaft_torque_Nm": 34.09084464075386,
+    "max_unexpected_contact_pairs": 0,
+    "lock_sample": {
+      "time_s": 9.05,
+      "line_shaft_rad": 356.7066172804368,
+      "left_wedge_mm": 283.7816548629449,
+      "right_wedge_mm": 283.7816548629449,
+      "carriage_lift_mm": 39.83947874544466,
+      "tire_lift_mm": 41.20995554409954,
+      "tire_roller_contact_pairs": 6,
+      "tire_ground_contact_points": 0,
+      "wedge_rail_contact_pairs": 4,
+      "unexpected_contact_pairs": 0,
+      "motor_torque_Nm": 0.0
+    },
+    "final_sample": {
+      "time_s": 20.999,
+      "line_shaft_rad": 6.007051654404465e-09,
+      "left_wedge_mm": 4.780295263249334e-09,
+      "right_wedge_mm": 4.780295263249334e-09,
+      "carriage_lift_mm": -0.0005973305982795641,
+      "tire_lift_mm": 1.369868343692912,
+      "tire_roller_contact_pairs": 6,
+      "tire_ground_contact_points": 0,
+      "wedge_rail_contact_pairs": 0,
+      "unexpected_contact_pairs": 0,
+      "motor_torque_Nm": 5.678347981374405e-09
+    },
+    "csv": "simulation/results/cad_aligned_lift_mujoco_v5.csv"
+  },
+  "checks": {
+    "CAD_108_primitives_retained": true,
+    "six_roller_contacts_appear_during_lift": true,
+    "carriage_reaches_at_least_38mm_before_lock": false,
+    "wheel_is_lifted_from_ground": true,
+    "lock_hold_wedge_drift_below_0_1mm": true,
+    "wedge_follower_pad_contacts_exist_during_lift": true,
+    "mechanism_returns_within_1mm_of_settled_baseline": true,
+    "no_unexpected_collision_pairs": true
+  },
+  "all_checks_passed": false,
+  "limitations": [
+    "Single wheel-lift module only; not yet duplicated into the complete two-robot/four-wheel vehicle scene.",
+    "Frame and arm geometry are retained as static collision-disabled CAD visuals; carriage, four dedicated wedge follower pads, rollers, wedges, screws and shafts are articulated. The long carriage rails are visual/structural proxies and are not used as wedge contact bodies.",
+    "Masses and inertias are lumped assumptions; the 420 kg wheel-corner load is a provisional comparison input.",
+    "Lead-screw constraints, 1:1 right-angle gearboxes and common-shaft synchronization are ideal equality constraints, not meshed physical contacts.",
+    "The hold lock is an ideal positional equality, not a shear/bearing analysis of the CAD lock pin.",
+    "No tyre deformation, tread pressure, stress, fatigue, floor irregularity, tolerances or manufacturing verification.",
+    "A single rigid wheel vertical degree of freedom is used; suspension and full vehicle body dynamics are not included."
+  ],
+  "files": {
+    "mjcf": "simulation/models/cad_aligned_lift_mujoco_v5.xml",
+    "summary": "simulation/results/cad_aligned_lift_mujoco_summary_v5.json",
+    "csv": "simulation/results/cad_aligned_lift_mujoco_v5.csv"
+  }
+}

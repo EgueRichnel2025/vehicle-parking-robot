@@ -1,0 +1,928 @@
+{
+  "study": "tr24x5_radial_float_bearing_alternatives_v1",
+  "status": "PRELIMINARY_CANDIDATE_COMPARISON_NOT_SELECTION",
+  "speed_basis_rpm": 1504.893,
+  "candidate_catalogue_data": {
+    "SKF_NU_204_ECP": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 28500.0,
+      "C0_N": 22000.0,
+      "kr": 0.15,
+      "reference_speed_rpm": 17000.0,
+      "axial_float": "internal, both directions, s max 1 mm",
+      "retention": "both rings can be secured; inner ring no integral flanges, outer ring has two flanges"
+    },
+    "SKF_N_204_ECP": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 28500.0,
+      "C0_N": 22000.0,
+      "kr": 0.12,
+      "reference_speed_rpm": 17000.0,
+      "axial_float": "internal, both directions, s max 1 mm",
+      "retention": "both rings can be secured; inner ring has two flanges, outer ring has none"
+    },
+    "SKF_6204": {
+      "d_mm": 20.0,
+      "D_mm": 47.0,
+      "B_mm": 14.0,
+      "C_N": 13500.0,
+      "C0_N": 6550.0,
+      "kr": 0.025,
+      "reference_speed_rpm": 32000.0,
+      "axial_float": "not internal; non-locating concept needs one ring sliding in its seat",
+      "retention": "inner ring on rotating shaft; outer ring sliding in housing for this concept"
+    }
+  },
+  "load_cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 67.84735913311212,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 66.49113172318646,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 98.65726714036963,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 96.67470498606521,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "radial_reaction_N": 120.23212964896159,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "radial_reaction_N": 117.81227260380156,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "radial_reaction_N": 192.8371980671054,
+      "speed_rpm": 1504.893
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "radial_reaction_N": 188.94849808863938,
+      "speed_rpm": 1504.893
+    }
+  ],
+  "cylindrical_roller_minimum_load_screen": [
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 0.6343055977708423,
+      "meets_minimum_load": false,
+      "load_over_C": 0.002380609092389899
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 0.6216262149774999,
+      "meets_minimum_load": false,
+      "load_over_C": 0.0023330221657258407
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 0.922347717103243,
+      "meets_minimum_load": false,
+      "load_over_C": 0.00346165849615332
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 0.903812724902048,
+      "meets_minimum_load": false,
+      "load_over_C": 0.003392094911791762
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 1.1240513093313056,
+      "meets_minimum_load": true,
+      "load_over_C": 0.004218671215753038
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 1.101428043088344,
+      "meets_minimum_load": true,
+      "load_over_C": 0.004133763951010581
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 1.8028367758932249,
+      "meets_minimum_load": true,
+      "load_over_C": 0.006766217476038785
+    },
+    {
+      "bearing_id": "SKF_NU_204_ECP",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 106.96320412676472,
+      "load_over_minimum_ratio": 1.7664812832711319,
+      "meets_minimum_load": true,
+      "load_over_C": 0.006629771862759277
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 0.7928819972135529,
+      "meets_minimum_load": false,
+      "load_over_C": 0.002380609092389899
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 0.777032768721875,
+      "meets_minimum_load": false,
+      "load_over_C": 0.0023330221657258407
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.152934646379054,
+      "meets_minimum_load": true,
+      "load_over_C": 0.00346165849615332
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.1297659061275602,
+      "meets_minimum_load": true,
+      "load_over_C": 0.003392094911791762
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.405064136664132,
+      "meets_minimum_load": true,
+      "load_over_C": 0.004218671215753038
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 1.3767850538604303,
+      "meets_minimum_load": true,
+      "load_over_C": 0.004133763951010581
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 2.2535459698665314,
+      "meets_minimum_load": true,
+      "load_over_C": 0.006766217476038785
+    },
+    {
+      "bearing_id": "SKF_N_204_ECP",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 85.57056330141177,
+      "load_over_minimum_ratio": 2.2081016040889154,
+      "meets_minimum_load": true,
+      "load_over_C": 0.006629771862759277
+    }
+  ],
+  "6204_viscosity_sweep": [
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 3.027648157674192,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 2.345404693927928,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 1.8269763478470156,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 1.4343694365805753,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.1053342705381286,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 0.8547377997440054,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 0.736590706660004,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 67.84735913311212,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 0.6522870220104402,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 2.967127313952145,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 2.2985214817599693,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 1.7904562027463826,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 1.405697264653683,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.0832393112944994,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 0.8376521114117881,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 0.7218667068016031,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_420kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 66.49113172318646,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 0.6392482014919625,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 4.402522027610266,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 3.410467561267195,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 2.656617676968854,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 2.0857255240410453,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.6072734414605316,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 1.242879553777086,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 1.0710811304754806,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 98.65726714036963,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 0.9484946179913064,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 4.314051367430586,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 3.341932681765303,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 2.60323174993602,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 2.0438119315801155,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.5749745587829436,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 1.217903330158695,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 1.0495572734396985,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 96.67470498606521,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 0.9294341920571937,
+      "meets_minimum_load": false
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 5.365287469932888,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 4.156285592286263,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 3.237580060986126,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 2.541842368913928,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.958760002140186,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 1.514678644353236,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 1.305310486258031,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 120.23212964896159,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 1.155916144721681,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 5.25730278463011,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 4.072633934434439,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 3.1724187688862435,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 2.490683870914589,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 1.919336936069614,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 1.484193400522048,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 1.279039099520434,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "analytical_worst_arm",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 117.81227260380156,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 1.132651549520833,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 8.605245582417767,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 6.666158790692973,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 5.192670788593029,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 4.0767951277310575,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 3.141604424719538,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 2.4293538391273297,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 2.0935536741512215,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "left",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 192.8371980671054,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 1.8539439599004461,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 15.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 22.409261446426378,
+      "load_over_minimum_ratio": 8.431714652459961,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 22.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 28.927783468995226,
+      "load_over_minimum_ratio": 6.531730932345861,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 32.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 37.13641898706913,
+      "load_over_minimum_ratio": 5.08795686935865,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 46.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 47.30117458083527,
+      "load_over_minimum_ratio": 3.9945836390539546,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 68.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 61.381756579465176,
+      "load_over_minimum_ratio": 3.0782517252341184,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 100.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 79.37797901699498,
+      "load_over_minimum_ratio": 2.3803641819626717,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 125.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 92.10998526000837,
+      "load_over_minimum_ratio": 2.051335667411898,
+      "meets_minimum_load": true
+    },
+    {
+      "bearing_id": "SKF_6204",
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "side": "right",
+      "base_oil_viscosity_cSt_at_operating_temperature": 150.0,
+      "radial_reaction_N": 188.94849808863938,
+      "minimum_radial_load_N": 104.01457769924203,
+      "load_over_minimum_ratio": 1.8165578543709868,
+      "meets_minimum_load": true
+    }
+  ],
+  "summary": {
+    "NU204_minimum_load_N": 106.96320412676472,
+    "N204_minimum_load_N": 85.57056330141177,
+    "N204_minimum_load_reduction_vs_NU204_percent": 20.00000000000001,
+    "420kg_case_lower_end_reaction_N": 66.49113172318646,
+    "720kg_case_lower_end_reaction_N": 96.67470498606521,
+    "N204_meets_both_ends_420kg": false,
+    "N204_meets_both_ends_720kg": true,
+    "6204_minimum_load_viscosity_limit_420kg_right_end_cSt": 76.66471601703222,
+    "6204_minimum_load_viscosity_limit_720kg_right_end_cSt": 134.40617657150213,
+    "6204_load_reversal_risk": "outer-ring sliding fit may fret/creep under alternating or indeterminate radial-load direction"
+  },
+  "design_interpretation": [
+    "N204 ECP is the same 20x47x14 mm envelope as NU204 ECP and accommodates axial displacement internally in both directions.",
+    "The published N204 minimum-load factor is 0.12 versus 0.15 for NU204; at the V3 shaft speed, its estimated minimum load is lower but still above the least-loaded 420 kg case end reaction.",
+    "N204 ECP passes the current 720 kg nominal radial minimum-load screen but fails the 420 kg case at both ends; verify exact catalogue revision and formula application with SKF before selection.",
+    "6204 has a much lower minimum-load estimate, but the plain floating arrangement puts axial translation at a loose outer-ring housing fit. Reversing lift/lower torque may make the outer-ring load oscillating or indeterminate, increasing creep/fretting risk.",
+    "A floating anti-rotation carrier could be investigated for 6204, but it introduces a separate sliding carrier/housing interface and is not yet sized.",
+    "The NU204/N204 internal-float alternatives avoid a loose outer-ring sliding seat; the rings can be securely mounted, subject to minimum-load and fit-clearance checks."
+  ],
+  "limitations": [
+    "Formula screens are not a bearing life or lubrication calculation.",
+    "Actual base-oil viscosity at bearing operating temperature is not known for the 6204 sweep.",
+    "Reversing bevel mesh force vectors have not yet been resolved from a signed gear model.",
+    "The N204 flange arrangement requires updated shaft and housing abutment design; the V3 housing is still an envelope.",
+    "The SKF product data and minimum-load factor should be reconfirmed for the exact supplier variant and catalogue issue.",
+    "No physical components have been manufactured or tested."
+  ],
+  "sources": [
+    "SKF NU204 ECP: https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/single-row-cylindrical-roller-bearings/productid-NU%20204%20ECP",
+    "SKF N204 ECP: https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/single-row-cylindrical-roller-bearings/productid-N%20204%20ECP",
+    "SKF 6204: https://www.skf.com/hr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6204",
+    "SKF axial location of bearing rings: https://www.skf.com/group/products/super-precision-bearings/principles/bearing-selection-process/bearing-interfaces/axial-location-of-bearing-rings"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "study": "motor_gearbox_design_load_sizing_v1",
+  "status": "PRELIMINARY_SCREEN_ONLY_NO_COMMERCIAL_MOTOR_SELECTED",
+  "basis": {
+    "vehicle_mass_assumption_kg": 1600.0,
+    "front_static_fraction_assumption": 0.6,
+    "dynamic_factor_assumption": 1.5,
+    "design_front_wheel_mass_kg": 720.0,
+    "design_front_wheel_load_N": 7063.2,
+    "sensitivity_simulation_mass_kg": 720.0,
+    "sensitivity_simulation_load_N": 7063.2,
+    "simulation_checks_passed": true,
+    "single_corner_rigid_load_only": true
+  },
+  "kinematics": {
+    "screw_mean_speed_rpm": 426.92,
+    "screw_peak_speed_rpm": 640.38,
+    "motor_mean_speed_rpm_at_2_to_1": 853.84,
+    "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+    "screw_angular_acceleration_peak_rad_s2": 33.5304,
+    "screw_rotational_inertia_kg_m2_from_mjcf": 0.006,
+    "screw_inertia_torque_each_Nm": 0.2012
+  },
+  "load_only_design_case": {
+    "assumed_screw_damping_Nm_s_rad": 0.0,
+    "viscous_peak_torque_each_Nm": 0.0,
+    "thread_peak_torque_each_Nm": 1.203,
+    "screw_inertia_torque_each_Nm": 0.2012,
+    "combined_peak_torque_each_Nm": 1.4042,
+    "design_output_torque_pair_Nm_after_service_factor": 5.6167,
+    "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+    "motor_required_peak_torque_Nm_at_2_to_1": 3.304,
+    "conservative_peak_motor_power_W": 443.1,
+    "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+    "nominal_torque_margin_percent": -3.66,
+    "mean_thread_torque_each_Nm": 1.112,
+    "mean_thread_power_pair_W": 99.4,
+    "service_factor": 2.0,
+    "transmission_efficiency_assumption": 0.85,
+    "reduction_ratio": 2.0
+  },
+  "uncalibrated_damping_sensitivity": {
+    "mjcf_damping_Nm_s_rad": 0.02,
+    "warning": "The damping coefficient is uncalibrated simulation input, not measured bearing loss. The screw inertia term is included consistently in every row.",
+    "rows": [
+      {
+        "assumed_screw_damping_Nm_s_rad": 0.0,
+        "viscous_peak_torque_each_Nm": 0.0,
+        "thread_peak_torque_each_Nm": 1.203,
+        "screw_inertia_torque_each_Nm": 0.2012,
+        "combined_peak_torque_each_Nm": 1.4042,
+        "design_output_torque_pair_Nm_after_service_factor": 5.6167,
+        "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+        "motor_required_peak_torque_Nm_at_2_to_1": 3.304,
+        "conservative_peak_motor_power_W": 443.1,
+        "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+        "nominal_torque_margin_percent": -3.66
+      },
+      {
+        "assumed_screw_damping_Nm_s_rad": 0.002,
+        "viscous_peak_torque_each_Nm": 0.1341,
+        "thread_peak_torque_each_Nm": 1.203,
+        "screw_inertia_torque_each_Nm": 0.2012,
+        "combined_peak_torque_each_Nm": 1.5383,
+        "design_output_torque_pair_Nm_after_service_factor": 6.1532,
+        "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+        "motor_required_peak_torque_Nm_at_2_to_1": 3.6195,
+        "conservative_peak_motor_power_W": 485.5,
+        "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+        "nominal_torque_margin_percent": -12.06
+      },
+      {
+        "assumed_screw_damping_Nm_s_rad": 0.005,
+        "viscous_peak_torque_each_Nm": 0.3353,
+        "thread_peak_torque_each_Nm": 1.203,
+        "screw_inertia_torque_each_Nm": 0.2012,
+        "combined_peak_torque_each_Nm": 1.7395,
+        "design_output_torque_pair_Nm_after_service_factor": 6.9579,
+        "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+        "motor_required_peak_torque_Nm_at_2_to_1": 4.0929,
+        "conservative_peak_motor_power_W": 548.9,
+        "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+        "nominal_torque_margin_percent": -22.23
+      },
+      {
+        "assumed_screw_damping_Nm_s_rad": 0.01,
+        "viscous_peak_torque_each_Nm": 0.6706,
+        "thread_peak_torque_each_Nm": 1.203,
+        "screw_inertia_torque_each_Nm": 0.2012,
+        "combined_peak_torque_each_Nm": 2.0748,
+        "design_output_torque_pair_Nm_after_service_factor": 8.2991,
+        "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+        "motor_required_peak_torque_Nm_at_2_to_1": 4.8819,
+        "conservative_peak_motor_power_W": 654.8,
+        "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+        "nominal_torque_margin_percent": -34.8
+      },
+      {
+        "assumed_screw_damping_Nm_s_rad": 0.02,
+        "viscous_peak_torque_each_Nm": 1.3412,
+        "thread_peak_torque_each_Nm": 1.203,
+        "screw_inertia_torque_each_Nm": 0.2012,
+        "combined_peak_torque_each_Nm": 2.7454,
+        "design_output_torque_pair_Nm_after_service_factor": 10.9816,
+        "motor_peak_speed_rpm_at_2_to_1": 1280.76,
+        "motor_required_peak_torque_Nm_at_2_to_1": 6.4597,
+        "conservative_peak_motor_power_W": 866.4,
+        "reference_500W_1500rpm_motor_nominal_torque_Nm": 3.1831,
+        "nominal_torque_margin_percent": -50.72
+      }
+    ]
+  },
+  "legacy_v1_analytical_architecture": {
+    "legacy_reported_pair_screw_torque_Nm": 6.845843617695726,
+    "legacy_reported_motor_torque_before_gearbox_Nm": 0.4278652261059829,
+    "legacy_reported_motor_nominal_torque_Nm": 0.75,
+    "legacy_reduction_ratio": 20.0,
+    "implied_motor_mean_speed_rpm": 8538.4,
+    "implied_motor_peak_speed_rpm": 12807.6,
+    "implied_gearbox_output_torque_from_0_75Nm_at_80pct_Nm": 12.0,
+    "status": "legacy analytical estimate; not reconciled with the later 2:1 / 500 W target"
+  },
+  "model_discrepancies_to_close": [
+    "The legacy analytical builder applies wedge friction coefficient 0.12 and actuator allowance 1.25, and evaluates both screws at the 60% worst-arm load; the MuJoCo model uses an ideal prismatic wedge joint with 5 N frictionloss and a rolling follower. They are not the same friction/load model.",
+    "The legacy builder uses a 20:1 / 80% motor-side conversion; the later motor sizing note uses a 2:1 / 85% common-drive target. Motor speed requirements differ materially.",
+    "The v3 MuJoCo model controls two screws independently at equal references; a common mechanical shaft or timing belt is not modelled.",
+    "The 225 mm lock pin activates ideal constraints; actual pin geometry, shear, bending, bearing and engagement tolerance remain unverified.",
+    "The 500 W / 1500 rpm motor target does not have a checked supplier torque-speed curve, peak-current rating, thermal cycle or braking analysis."
+  ],
+  "limitations": [
+    "Vehicle mass, axle split and dynamic factor remain unverified historical assumptions.",
+    "The 720 kg simulation is a single rigid corner payload, not a full vehicle with suspension, compliant tyre, pitch/roll or four-module load redistribution.",
+    "Thread friction coefficient and lead geometry are analytical assumptions; actual screw/nut, lubrication and wear are not qualified.",
+    "The result excludes measured guide, bearing, belt, coupling and gearbox losses and all drive inertias other than the screw.",
+    "The service factor 2.0 and efficiency 85% are provisional, not standards-based or measured.",
+    "No FEA, fatigue, weld, pin, roller, tyre contact pressure, stability or fabrication release is established by this analysis."
+  ],
+  "source_files": {
+    "sensitivity_summary": "simulation/results/tr24x5_front_design_load_720kg_v1/tr24x5_wedge_lift_physics_summary_v3.json",
+    "sensitivity_mjcf": "simulation/models/sensitivity/tr24x5_front_design_load_720kg_v1/tr24x5_wedge_lift_mujoco_v3.xml",
+    "legacy_analytical_sizing": "cad/reports/robot/wheel_lift_mechanism_sizing_v1.json"
+  }
+}

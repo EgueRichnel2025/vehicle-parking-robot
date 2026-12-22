@@ -1,0 +1,91 @@
+{
+  "model": "vehicle_deposit_plan14_v1",
+  "description": "release four lift locks and lower the vehicle onto its own tires at the destination",
+  "trajectory": {
+    "settle_s": 0.5,
+    "lower_s": 8.0,
+    "verify_s": 2.0,
+    "total_s": 10.5,
+    "timestep_s": 0.001,
+    "frames_saved": 319,
+    "fps": 30
+  },
+  "results": {
+    "raised_vehicle_z_m": 0.6411444233507243,
+    "final_vehicle_z_m": 0.6017976652831504,
+    "baseline_vehicle_z_m": 0.6013717233132161,
+    "vehicle_height_return_error_mm": 0.4259419699342848,
+    "vehicle_drop_mm": 39.34675806757393,
+    "final_carriage_lift_mm": {
+      "fr": -6.218731979224975e-05,
+      "fl": -6.358454063005722e-05,
+      "rr": -6.217960262121096e-05,
+      "rl": -6.379441127550285e-05
+    },
+    "tire_ground_contact_min_counts": {
+      "fr": 0,
+      "fl": 0,
+      "rr": 0,
+      "rl": 0
+    },
+    "tire_ground_contact_max_counts": {
+      "fr": 2,
+      "fl": 2,
+      "rr": 2,
+      "rl": 2
+    },
+    "final_tire_ground_contacts": {
+      "fr": 2,
+      "fl": 2,
+      "rr": 2,
+      "rl": 2
+    },
+    "min_platform_drive_ground_contacts": {
+      "front": 0,
+      "rear": 4
+    },
+    "final_platform_drive_ground_contacts": {
+      "front": 8,
+      "rear": 8
+    },
+    "roller_tire_contact_min_counts_during_lowering": {
+      "fr": 0,
+      "fl": 0,
+      "rr": 0,
+      "rl": 0
+    },
+    "roller_tire_contact_max_counts": {
+      "fr": 6,
+      "fl": 6,
+      "rr": 6,
+      "rl": 6
+    },
+    "max_platform_drift_mm": 0.2100163157640264,
+    "max_roll_deg": 0.006147542292671081,
+    "max_pitch_deg": 0.003186148105890177,
+    "max_unexpected_contacts": 0
+  },
+  "checks": {
+    "all_four_locks_engaged_at_start": true,
+    "all_four_locks_released_for_lowering": true,
+    "all_four_carriages_fully_lowered_below_2mm": true,
+    "vehicle_returns_to_baseline_height_within_1mm": true,
+    "all_four_tires_contact_ground_after_deposit": true,
+    "all_platform_drive_wheels_contact_floor_at_deposit": true,
+    "platforms_remain_stationary_within_20mm": true,
+    "vehicle_roll_pitch_below_1deg": true,
+    "no_unexpected_drive_or_tire_contacts": true
+  },
+  "all_checks_passed": true,
+  "files": {
+    "mjcf": "simulation/models/vehicle_deposit_plan14_v1.xml",
+    "csv": "simulation/results/vehicle_deposit_plan14_v1.csv",
+    "summary": "simulation/results/vehicle_deposit_plan14_summary_v1.json",
+    "states": "simulation/results/vehicle_deposit_plan14_states_v1.npz"
+  },
+  "limitations": [
+    "Vehicle wheels remain rigidly attached to a rigid chassis; suspension compliance and tire deformation are not modeled.",
+    "Screw drive and mechanical locks remain idealized MuJoCo position/equality representations, not real thread or pin mechanics.",
+    "Vehicle mass, inertia and load distribution remain provisional; no structural stress, fatigue, contact pressure or physical prototype validation."
+  ]
+}
