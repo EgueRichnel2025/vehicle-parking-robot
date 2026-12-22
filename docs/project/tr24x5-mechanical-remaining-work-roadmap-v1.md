@@ -14,7 +14,7 @@ Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'in
 |---:|---|---|---|
 | 1 | Ajustage géométrique des raccords | Pré-études géométriques du raccord haut, du raccord montant–base et du pied–sol | Pré-études réalisées ; choix et détails de liaison restent à faire |
 | 2 | Sélection des profilés et matériaux réels | Références fournisseur, rayons, tolérances, nuances et orientation confirmés | Catalogue, avant-métré net, dossier de consultation et contrôle des offres préparés ; demandes non envoyées, devis, certificats de lots et dimensions réelles manquants |
-| 3 | Choix des architectures de liaison | Topologie et procédé soudé/boulonné/mixte choisis pour chaque interface | Accès, maintenance, inspection et atelier connus |
+| 3 | Choix des architectures de liaison | Topologie et procédé soudé/boulonné/mixte choisis pour chaque interface | Neuf topologies comparées selon les procédés ; sélection suspendue aux profils, capacités d’atelier, code de calcul et données de dalle |
 | 4 | Dimensionnement détaillé des liaisons | Géométrie de platines/goussets/diaphragmes, soudures, boulons et ancrages documentée | Charges réglementaires et matériaux définis |
 | 5 | Combinaisons de charges et critères | Cas de calcul conformes aux règles applicables, facteurs et critères de service définis | Norme et juridiction confirmées |
 | 6 | Modèles locaux coques/solides | FEA locale formulée, maillée, vérifiée et examinée indépendamment | Entrées requises renseignées ; précontrôle actuel bloqué |
