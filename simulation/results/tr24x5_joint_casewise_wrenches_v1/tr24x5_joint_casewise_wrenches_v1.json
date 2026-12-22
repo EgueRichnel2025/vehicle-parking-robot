@@ -1,0 +1,1316 @@
+{
+  "case": "tr24x5_joint_casewise_wrenches_v1",
+  "status": "CASEWISE_WRENCH_EXPORT_VALIDATED_EQUILIBRIUM_NO_CONNECTION_DESIGN",
+  "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json",
+  "source_detail_csv": "simulation/results/tr24x5_bench_joint_interfaces_v2/joint_demand_envelope_v2.csv",
+  "outputs": {
+    "csv": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.csv",
+    "summary_json": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.json"
+  },
+  "units": {
+    "position": "mm",
+    "force": "N",
+    "moment": "N.mm"
+  },
+  "source_cases": {
+    "case_count": 1458,
+    "base_force_N": 7063.200000000001,
+    "load_sensitivity_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "eccentricity_x_mm": [
+      -120.0,
+      0.0,
+      120.0
+    ],
+    "eccentricity_y_sensitivity_mm": [
+      -50.0,
+      0.0,
+      50.0
+    ],
+    "candidate_section_sweeps": true,
+    "support_conditions": [
+      "fixed",
+      "pinned"
+    ]
+  },
+  "row_count": 20412,
+  "interface_count": 8,
+  "interfaces": {
+    "BASE_COLUMN_LEFT": {
+      "reference_point_xyz_mm": [
+        -470.0,
+        0.0,
+        60.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 3,
+      "member_role_end_row_counts": {
+        "base_y:end": 1458,
+        "base_y:start": 1458,
+        "column:start": 1458
+      },
+      "action_type": "INTERNAL_MEMBER_END_ACTIONS",
+      "channels": {
+        "base_y:end": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 354,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              -562.0331391385658,
+              -12831.361688967156,
+              -5163.189038255985
+            ],
+            "moment_vector_Nmm": [
+              677757.0338088811,
+              16092.742487537602,
+              -124362.64437835323
+            ],
+            "force_resultant_N": 13842.624212458806,
+            "moment_resultant_Nmm": 689260.2125140836,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 462,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              -634.523835938216,
+              -8749.760978270659,
+              -5246.655861473285
+            ],
+            "moment_vector_Nmm": [
+              916325.2825977711,
+              -12896.909269954685,
+              -139727.49746248027
+            ],
+            "force_resultant_N": 10221.95360016732,
+            "moment_resultant_Nmm": 927007.0805251327,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 462,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              -634.523835938216,
+              -8749.760978270659,
+              -5246.655861473285
+            ],
+            "moment_vector_Nmm": [
+              1135069.3070545376,
+              -28760.005168410087,
+              -139727.49746248027
+            ],
+            "force_resultant_N": 10221.95360016732,
+            "moment_resultant_Nmm": 1143998.7951312198,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 354,
+          "maximum_moment_case_index": 462
+        },
+        "base_y:start": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 360,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              -562.0331391385656,
+              12831.361688967116,
+              -5163.189038255978
+            ],
+            "moment_vector_Nmm": [
+              -677757.0338088816,
+              16092.742487537596,
+              124362.64437835323
+            ],
+            "force_resultant_N": 13842.624212458766,
+            "moment_resultant_Nmm": 689260.2125140842,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 468,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              -634.523835938216,
+              8749.760978270659,
+              -5246.655861473287
+            ],
+            "moment_vector_Nmm": [
+              -916325.2825977714,
+              -12896.909269954682,
+              139727.49746248027
+            ],
+            "force_resultant_N": 10221.953600167322,
+            "moment_resultant_Nmm": 927007.0805251331,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 468,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              -634.523835938216,
+              8749.760978270659,
+              -5246.655861473287
+            ],
+            "moment_vector_Nmm": [
+              -1135069.3070545378,
+              -28760.005168410084,
+              139727.49746248027
+            ],
+            "force_resultant_N": 10221.953600167322,
+            "moment_resultant_Nmm": 1143998.79513122,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 360,
+          "maximum_moment_case_index": 468
+        },
+        "column:start": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              1426.2174618557056,
+              -42.34164081845867,
+              9118.34311604057
+            ],
+            "moment_vector_Nmm": [
+              -379788.3181329305,
+              81750.2550784729,
+              -19900.57118467649
+            ],
+            "force_resultant_N": 9229.304970846602,
+            "moment_resultant_Nmm": 388996.53408367507,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 291,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              1368.5674399367003,
+              37.61882327845316,
+              5097.263786386024
+            ],
+            "moment_vector_Nmm": [
+              -333648.71451195976,
+              375941.7797627408,
+              17680.84694087491
+            ],
+            "force_resultant_N": 5277.9247930907595,
+            "moment_resultant_Nmm": 502957.5517031303,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 291,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              1368.5674399367003,
+              37.61882327845316,
+              5097.263786386024
+            ],
+            "moment_vector_Nmm": [
+              -333648.71451195976,
+              375941.7797627408,
+              17680.84694087491
+            ],
+            "force_resultant_N": 5277.9247930907595,
+            "moment_resultant_Nmm": 502957.5517031303,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 435,
+          "maximum_moment_case_index": 291
+        }
+      }
+    },
+    "BASE_COLUMN_RIGHT": {
+      "reference_point_xyz_mm": [
+        470.0,
+        0.0,
+        60.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 3,
+      "member_role_end_row_counts": {
+        "base_y:end": 1458,
+        "base_y:start": 1458,
+        "column:start": 1458
+      },
+      "action_type": "INTERNAL_MEMBER_END_ACTIONS",
+      "channels": {
+        "base_y:end": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 372,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              562.033139138545,
+              -12831.36168896709,
+              -5163.189038255954
+            ],
+            "moment_vector_Nmm": [
+              677757.0338088776,
+              -16092.742487541884,
+              124362.64437834926
+            ],
+            "force_resultant_N": 13842.624212458732,
+            "moment_resultant_Nmm": 689260.2125140795,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 480,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              634.5238359382397,
+              -8749.760978270757,
+              -5246.655861473311
+            ],
+            "moment_vector_Nmm": [
+              916325.2825977727,
+              12896.909269951213,
+              139727.4974624856
+            ],
+            "force_resultant_N": 10221.953600167419,
+            "moment_resultant_Nmm": 927007.080525135,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 480,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "end",
+            "force_vector_N": [
+              634.5238359382397,
+              -8749.760978270757,
+              -5246.655861473311
+            ],
+            "moment_vector_Nmm": [
+              1135069.3070545415,
+              28760.005168407206,
+              139727.4974624856
+            ],
+            "force_resultant_N": 10221.953600167419,
+            "moment_resultant_Nmm": 1143998.7951312242,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 372,
+          "maximum_moment_case_index": 480
+        },
+        "base_y:start": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 378,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              562.033139138545,
+              12831.361688967092,
+              -5163.189038255956
+            ],
+            "moment_vector_Nmm": [
+              -677757.0338088778,
+              -16092.742487541884,
+              -124362.64437834924
+            ],
+            "force_resultant_N": 13842.624212458735,
+            "moment_resultant_Nmm": 689260.2125140798,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 486,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              634.5238359382397,
+              8749.760978270757,
+              -5246.655861473309
+            ],
+            "moment_vector_Nmm": [
+              -916325.2825977727,
+              12896.90926995121,
+              -139727.49746248557
+            ],
+            "force_resultant_N": 10221.953600167419,
+            "moment_resultant_Nmm": 927007.080525135,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 486,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "base_y",
+            "member_end": "start",
+            "force_vector_N": [
+              634.5238359382397,
+              8749.760978270757,
+              -5246.655861473309
+            ],
+            "moment_vector_Nmm": [
+              -1135069.3070545415,
+              28760.005168407202,
+              -139727.49746248557
+            ],
+            "force_resultant_N": 10221.953600167419,
+            "moment_resultant_Nmm": 1143998.7951312242,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 378,
+          "maximum_moment_case_index": 486
+        },
+        "column:start": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              -1426.2174618557078,
+              -42.341640818463276,
+              9118.343116040587
+            ],
+            "moment_vector_Nmm": [
+              -379788.3181329259,
+              -81750.25507847383,
+              19900.571184676654
+            ],
+            "force_resultant_N": 9229.304970846619,
+            "moment_resultant_Nmm": 388996.5340836708,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 273,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              -1368.5674399366912,
+              37.61882327845987,
+              5097.263786385992
+            ],
+            "moment_vector_Nmm": [
+              -333648.7145119662,
+              -375941.7797627353,
+              -17680.846940874726
+            ],
+            "force_resultant_N": 5277.924793090726,
+            "moment_resultant_Nmm": 502957.5517031305,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 273,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "start",
+            "force_vector_N": [
+              -1368.5674399366912,
+              37.61882327845987,
+              5097.263786385992
+            ],
+            "moment_vector_Nmm": [
+              -333648.7145119662,
+              -375941.7797627353,
+              -17680.846940874726
+            ],
+            "force_resultant_N": 5277.924793090726,
+            "moment_resultant_Nmm": 502957.5517031305,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 453,
+          "maximum_moment_case_index": 273
+        }
+      }
+    },
+    "FOOT_FRONT_LEFT": {
+      "reference_point_xyz_mm": [
+        -470.0,
+        -270.0,
+        5.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 1,
+      "member_role_end_row_counts": {
+        "support_reaction:support": 1458
+      },
+      "action_type": "FLOOR_SUPPORT_REACTION",
+      "channels": {
+        "support_reaction:support": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 30,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_60x60x4",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              -1525.2455511330422,
+              12787.583111751837,
+              5104.237652461695
+            ],
+            "moment_vector_Nmm": [
+              0.0,
+              3.637978807091713e-12,
+              1.4551915228366852e-11
+            ],
+            "force_resultant_N": 13852.866051616165,
+            "moment_resultant_Nmm": 1.4999770885397668e-11,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 273,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              639.3324141864227,
+              -18.809411639258315,
+              5459.646449788534
+            ],
+            "moment_vector_Nmm": [
+              622904.6205850139,
+              147851.9349075891,
+              -80528.3266054461
+            ],
+            "force_resultant_N": 5496.984544864957,
+            "moment_resultant_Nmm": 645255.8968254002,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": null,
+          "maximum_force_case_index": 30,
+          "maximum_moment_case_index": 273
+        }
+      }
+    },
+    "FOOT_FRONT_RIGHT": {
+      "reference_point_xyz_mm": [
+        470.0,
+        -270.0,
+        5.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 1,
+      "member_role_end_row_counts": {
+        "support_reaction:support": 1458
+      },
+      "action_type": "FLOOR_SUPPORT_REACTION",
+      "channels": {
+        "support_reaction:support": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 48,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_60x60x4",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              1525.2455511330572,
+              12787.58311175178,
+              5104.237652461665
+            ],
+            "moment_vector_Nmm": [
+              0.0,
+              1.0913936421275139e-11,
+              -2.9103830456733704e-11
+            ],
+            "force_resultant_N": 13852.866051616102,
+            "moment_resultant_Nmm": 3.10829045531774e-11,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 291,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              -639.3324141864318,
+              -18.80941163919306,
+              5459.646449788529
+            ],
+            "moment_vector_Nmm": [
+              622904.6205850117,
+              -147851.9349075866,
+              80528.32660544729
+            ],
+            "force_resultant_N": 5496.984544864953,
+            "moment_resultant_Nmm": 645255.8968253976,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": null,
+          "maximum_force_case_index": 48,
+          "maximum_moment_case_index": 291
+        }
+      }
+    },
+    "FOOT_REAR_LEFT": {
+      "reference_point_xyz_mm": [
+        -470.0,
+        270.0,
+        5.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 1,
+      "member_role_end_row_counts": {
+        "support_reaction:support": 1458
+      },
+      "action_type": "FLOOR_SUPPORT_REACTION",
+      "channels": {
+        "support_reaction:support": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 36,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_60x60x4",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              -1525.2455511330427,
+              -12787.583111751852,
+              5104.237652461697
+            ],
+            "moment_vector_Nmm": [
+              0.0,
+              -7.275957614183426e-12,
+              0.0
+            ],
+            "force_resultant_N": 13852.866051616178,
+            "moment_resultant_Nmm": 7.275957614183426e-12,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 279,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              639.3324141864227,
+              18.809411639258315,
+              5459.646449788534
+            ],
+            "moment_vector_Nmm": [
+              -622904.6205850139,
+              147851.9349075891,
+              80528.3266054461
+            ],
+            "force_resultant_N": 5496.984544864957,
+            "moment_resultant_Nmm": 645255.8968254002,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": null,
+          "maximum_force_case_index": 36,
+          "maximum_moment_case_index": 279
+        }
+      }
+    },
+    "FOOT_REAR_RIGHT": {
+      "reference_point_xyz_mm": [
+        470.0,
+        270.0,
+        5.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 1,
+      "member_role_end_row_counts": {
+        "support_reaction:support": 1458
+      },
+      "action_type": "FLOOR_SUPPORT_REACTION",
+      "channels": {
+        "support_reaction:support": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 54,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_60x60x4",
+              "base": "SHS_50x50x4",
+              "base_condition": "pinned",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              1525.2455511330577,
+              -12787.583111751777,
+              5104.237652461663
+            ],
+            "moment_vector_Nmm": [
+              1.1641532182693481e-10,
+              0.0,
+              1.4551915228366852e-11
+            ],
+            "force_resultant_N": 13852.866051616098,
+            "moment_resultant_Nmm": 1.173212913024843e-10,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 297,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_80x80x5",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "support_reaction",
+            "member_end": "support",
+            "force_vector_N": [
+              -639.3324141864318,
+              18.80941163919306,
+              5459.646449788529
+            ],
+            "moment_vector_Nmm": [
+              -622904.6205850117,
+              -147851.9349075866,
+              -80528.32660544729
+            ],
+            "force_resultant_N": 5496.984544864953,
+            "moment_resultant_Nmm": 645255.8968253976,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": null,
+          "maximum_force_case_index": 54,
+          "maximum_moment_case_index": 297
+        }
+      }
+    },
+    "TOP_LEFT": {
+      "reference_point_xyz_mm": [
+        -470.0,
+        0.0,
+        1100.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 2,
+      "member_role_end_row_counts": {
+        "column:end": 1458,
+        "crosshead:start": 1458
+      },
+      "action_type": "INTERNAL_MEMBER_END_ACTIONS",
+      "channels": {
+        "column:end": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557056,
+              42.34164081845867,
+              -9118.34311604057
+            ],
+            "moment_vector_Nmm": [
+              423823.6245841277,
+              1401515.9052514613,
+              19900.57118467649
+            ],
+            "force_resultant_N": 9229.304970846602,
+            "moment_resultant_Nmm": 1464332.3837715012,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557056,
+              42.34164081845867,
+              -9118.34311604057
+            ],
+            "moment_vector_Nmm": [
+              423823.6245841277,
+              1401515.9052514613,
+              19900.57118467649
+            ],
+            "force_resultant_N": 9229.304970846602,
+            "moment_resultant_Nmm": 1464332.3837715012,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557056,
+              42.34164081845867,
+              -9118.34311604057
+            ],
+            "moment_vector_Nmm": [
+              425517.290216866,
+              1458564.6037256895,
+              19900.57118467649
+            ],
+            "force_resultant_N": 9229.304970846602,
+            "moment_resultant_Nmm": 1519497.1866536832,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 435,
+          "maximum_moment_case_index": 435
+        },
+        "crosshead:start": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "start",
+            "force_vector_N": [
+              1426.2174618557328,
+              -42.34164081846211,
+              9118.343116040573
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841276,
+              -1401515.9052514613,
+              -19900.57118467749
+            ],
+            "force_resultant_N": 9229.304970846608,
+            "moment_resultant_Nmm": 1464332.3837715012,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "start",
+            "force_vector_N": [
+              1426.2174618557328,
+              -42.34164081846211,
+              9118.343116040573
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841276,
+              -1401515.9052514613,
+              -19900.57118467749
+            ],
+            "force_resultant_N": 9229.304970846608,
+            "moment_resultant_Nmm": 1464332.3837715012,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 435,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "-120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "start",
+            "force_vector_N": [
+              1426.2174618557328,
+              -42.34164081846211,
+              9118.343116040573
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841276,
+              -1675066.1987326785,
+              -21170.820409231354
+            ],
+            "force_resultant_N": 9229.304970846608,
+            "moment_resultant_Nmm": 1727981.8976277423,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 435,
+          "maximum_moment_case_index": 435
+        }
+      }
+    },
+    "TOP_RIGHT": {
+      "reference_point_xyz_mm": [
+        470.0,
+        0.0,
+        1100.0
+      ],
+      "case_count": 1458,
+      "rows_per_case": 2,
+      "member_role_end_row_counts": {
+        "column:end": 1458,
+        "crosshead:end": 1458
+      },
+      "action_type": "INTERNAL_MEMBER_END_ACTIONS",
+      "channels": {
+        "column:end": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              1426.2174618557078,
+              42.341640818463276,
+              -9118.343116040587
+            ],
+            "moment_vector_Nmm": [
+              423823.6245841277,
+              -1401515.9052514625,
+              -19900.571184676654
+            ],
+            "force_resultant_N": 9229.304970846619,
+            "moment_resultant_Nmm": 1464332.3837715024,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              1426.2174618557078,
+              42.341640818463276,
+              -9118.343116040587
+            ],
+            "moment_vector_Nmm": [
+              423823.6245841277,
+              -1401515.9052514625,
+              -19900.571184676654
+            ],
+            "force_resultant_N": 9229.304970846619,
+            "moment_resultant_Nmm": 1464332.3837715024,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "column",
+            "member_end": "end",
+            "force_vector_N": [
+              1426.2174618557078,
+              42.341640818463276,
+              -9118.343116040587
+            ],
+            "moment_vector_Nmm": [
+              425517.29021686624,
+              -1458564.6037256909,
+              -19900.571184676654
+            ],
+            "force_resultant_N": 9229.304970846619,
+            "moment_resultant_Nmm": 1519497.1866536848,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 453,
+          "maximum_moment_case_index": 453
+        },
+        "crosshead:end": {
+          "case_count": 1458,
+          "maximum_force_case_with_concurrent_moment": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557328,
+              -42.34164081846757,
+              9118.343116040574
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841278,
+              1401515.9052514622,
+              19900.571184676395
+            ],
+            "force_resultant_N": 9229.30497084661,
+            "moment_resultant_Nmm": 1464332.3837715022,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_moment_case_with_concurrent_force": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557328,
+              -42.34164081846757,
+              9118.343116040574
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841278,
+              1401515.9052514622,
+              19900.571184676395
+            ],
+            "force_resultant_N": 9229.30497084661,
+            "moment_resultant_Nmm": 1464332.3837715022,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_physical_end_moment_case_with_concurrent_force": {
+            "case_index": 453,
+            "case": {
+              "crosshead": "RHS_80x60x4",
+              "column": "SHS_100x100x6",
+              "base": "SHS_80x80x5",
+              "base_condition": "fixed",
+              "eccentricity_x_mm": "120.0",
+              "eccentricity_y_sensitivity_mm": "-50.0",
+              "load_multiplier": "2.0"
+            },
+            "member_role": "crosshead",
+            "member_end": "end",
+            "force_vector_N": [
+              -1426.2174618557328,
+              -42.34164081846757,
+              9118.343116040574
+            ],
+            "moment_vector_Nmm": [
+              -423823.6245841278,
+              1675066.1987326795,
+              21170.820409230422
+            ],
+            "force_resultant_N": 9229.30497084661,
+            "moment_resultant_Nmm": 1727981.8976277432,
+            "warning": "Force and moment vectors in this record are concurrent from the same load case and same reference point."
+          },
+          "maximum_force_case_index": 453,
+          "maximum_moment_case_index": 453
+        }
+      }
+    }
+  },
+  "rigid_offset_transport_verification": {
+    "rule": "M_reference = M_physical + r_cross_F; F_reference = F_physical; physical_point = reference_point + r.",
+    "maximum_position_offset_residual_mm": 0.0,
+    "maximum_force_transport_residual_N": 0.0,
+    "maximum_moment_transport_residual_Nmm": 1.7462298274040222e-10,
+    "screen_tolerances_not_design_allowables": {
+      "position_mm": 1e-08,
+      "force_N": 1e-08,
+      "moment_Nmm": 1e-06
+    },
+    "passed": true
+  },
+  "equilibrium_verification": {
+    "applies_to": "Internal junction member-end actions summed at their common rigid-offset FEM reference node; floor support reactions are not included in this internal-node sum.",
+    "maximum_force_residual_N": 9.328572525378308e-10,
+    "maximum_force_residual_case": {
+      "interface_id": "BASE_COLUMN_RIGHT",
+      "case_index": 1026
+    },
+    "maximum_moment_residual_Nmm": 2.5358850095051365e-08,
+    "maximum_moment_residual_Nm": 2.5358850095051365e-11,
+    "maximum_moment_residual_case": {
+      "interface_id": "TOP_LEFT",
+      "case_index": 1047
+    },
+    "acceptance_screen_not_design_allowable": {
+      "force_residual_N": 1e-05,
+      "moment_residual_Nmm": 0.001
+    },
+    "passed": true
+  },
+  "wrench_semantics": {
+    "reference_wrench": "Global Cartesian solver member-end action transported to the FEM reference node using the rigid-offset transform; force in N, moment in N.mm.",
+    "physical_end_wrench": "Same element-end action at the physical beam endpoint; point coordinates and rigid offset are included; force in N, moment in N.mm.",
+    "floor_reaction": "Global Cartesian support reaction at the floor reference node; physical member endpoint is not applicable.",
+    "sign_convention": "Positive global X/Y/Z forces; positive right-hand-rule global X/Y/Z moments. The file preserves the solver member-end-action sign. To apply a load to the connector free body, select the correct side of the cut and use action-reaction consistently.",
+    "concurrency": "Each CSV row contains force and moment vectors from the same case, same action source and same reference point. Critical force and moment summary entries are separate cases but preserve the co-occurring other vector within each entry."
+  },
+  "not_included": [
+    "code load combinations",
+    "connection stiffness",
+    "plate/weld/bolt/anchor capacities",
+    "concrete resistance",
+    "local shell/solid FEA"
+  ],
+  "warning": "The 1.0/1.5/2.0 factors are model sensitivity multipliers, not code load factors or safety factors. Candidate sections remain unselected. This export is not a connection design or fabrication release.",
+  "decision": "USE_AS_CASEWISE_LOAD_INPUT_PACKAGE_FOR_ENGINEERING_REVIEW_ONLY_NO_STRUCTURAL_RELEASE"
+}
