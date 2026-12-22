@@ -12,7 +12,9 @@ Un registre des actions et scénarios candidats a été créé : quinze familles
 
 Un registre de provenance des paramètres moteur/transmission/cycle consolide 42 paramètres et leurs sources historiques. Il sépare hypothèses, résultats dérivés, paramètres MJCF non calibrés, cibles génériques et données inconnues ; aucune valeur n'est promue en mesure réelle.
 
-Une fiche fournisseur et d'essai du groupe moteur–variateur–réducteur–distribution–frein est maintenant préparée. Elle contient 44 champs essentiels à renseigner, un questionnaire fournisseur, un gabarit d'acquisition synchronisée et un écran de quatre références IEC. Les normes restent candidates et leur champ d'application n'est pas décidé. Aucun retour fournisseur et aucun essai physique ne sont enregistrés.
+Une fiche fournisseur et d'essai du groupe moteur–variateur–réducteur–distribution–frein est préparée. Elle contient 44 champs essentiels à renseigner, un questionnaire fournisseur et un gabarit d'acquisition synchronisée de 40 colonnes, encore sans mesure.
+
+Un premier écran documentaire de deux servomoteurs 48 V et deux variateurs compatibles est maintenant disponible, avec 32 points de comparaison couple/vitesse pour quatre rapports et quatre cas de charge historiques. Il identifie une piste 750 W / MBDV mono-axe avec rapport 4:1 à approfondir, sans sélectionner de composant. La tension batterie, la durée de pointe, le cycle thermique, les pertes réelles, le réducteur, la distribution commune et le frein indépendant restent à vérifier.
 
 ## Étapes restantes
 
@@ -22,15 +24,13 @@ Une fiche fournisseur et d'essai du groupe moteur–variateur–réducteur–dis
 | 2 | Sélection des profilés et matériaux réels | Références, rayons, tolérances et nuances confirmés | Consultation préparée ; offres, certificats et mesures manquants |
 | 3 | Choix des architectures de liaison | Topologie et procédé par interface | Comparaison qualitative réalisée ; choix suspendu aux données réelles |
 | 4 | Dimensionnement détaillé des liaisons | Platines, goussets, soudures, boulons et ancrages calculés | Enveloppes de torseurs préparées ; charges de calcul, matériaux, détails d'assemblage et données de dalle/atelier manquants |
-| 5 | Combinaisons de charges et critères | Cas de calcul et critères de service justifiés | Actions et paramètres tracés ; références normatives à examiner, données réelles quantifiées, simultanéités et revue indépendante manquantes |
+| 5 | Combinaisons de charges et critères | Cas de calcul et critères de service justifiés | Actions, paramètres et candidats d'entraînement tracés ; base normative, données réelles, simultanéités et revue indépendante manquantes |
 | 6 | Modèles locaux coques/solides | FEA locale vérifiée et revue indépendante | Préflight bloqué par les entrées manquantes |
 | 7 | Vérification globale intégrée | Stabilité, flambement, fatigue, rigidité et déformations | Après définition et vérification des joints |
 | 8 | Dossier de fabrication | Plans, nomenclature, tolérances et contrôles | Après revue de conception |
 | 9 | Prototype instrumenté et essais | Essais progressifs et corrélation | Après fabrication autorisée |
 | 10 | Revue finale et libération | Revue indépendante et décision contrôlée | Toutes les étapes précédentes |
 
-**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** Les registres d'actions, de paramètres et la fiche fournisseur/essais préparent l'étape 5 ; ils ne constituent ni une base de calcul approuvée ni des mesures.
+**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** Les registres et l'écran fournisseur préparent les étapes 2 et 5 ; ils ne constituent ni une sélection de matériel, ni une base de calcul approuvée, ni des mesures.
 
 Le préflight FEA reste bloqué. Aucun calcul local ne doit démarrer tant que les données d'ingénierie requises ne sont pas disponibles et examinées. Aucune fabrication ni aucun chargement ne sont autorisés par ces documents.
-
-La fiche fournisseur et d'essai du groupe moteur couvre 44 champs essentiels, 44 lignes de demande d'information fournisseur et un gabarit d'acquisition synchronisée de 40 colonnes, encore sans mesure.
