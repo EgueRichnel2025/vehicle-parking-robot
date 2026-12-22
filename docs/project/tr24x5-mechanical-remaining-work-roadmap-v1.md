@@ -6,7 +6,7 @@
 
 ## État actuel
 
-Les pré-études géométriques des trois interfaces, le modèle portique, le registre d'interfaces, l'export des torseurs cohérents, les comparaisons de topologies/procédés, la recherche fournisseur et l'avant-métré sont disponibles. Le nouveau formulaire de relevé atelier/dalle définit les preuves à collecter pour réduire les inconnues de fabrication et de fondation. Aucun relevé réel n'a été fourni ; le formulaire est donc vierge et son audit demeure incomplet. Les demandes fournisseurs ne sont pas envoyées et aucune offre locale ou certification de lot n'est confirmée.
+Les pré-études géométriques des trois interfaces, le modèle portique, le registre d'interfaces, l'export des torseurs cohérents, les comparaisons de topologies/procédés, la recherche fournisseur et l'avant-métré sont disponibles. Les enveloppes de torseurs par canal ont maintenant été extraites pour les huit interfaces, avec conservation des cas et des vecteurs simultanés. Le formulaire de relevé atelier/dalle définit les preuves à collecter ; aucun relevé réel n'a été fourni et son audit demeure incomplet. Les demandes fournisseurs ne sont pas envoyées et aucune offre locale ou certification de lot n'est confirmée.
 
 ## Étapes restantes
 
@@ -15,7 +15,7 @@ Les pré-études géométriques des trois interfaces, le modèle portique, le re
 | 1 | Ajustage géométrique des raccords | Pré-études des trois interfaces | Pré-études réalisées ; joints non dimensionnés |
 | 2 | Sélection des profilés et matériaux réels | Références, rayons, tolérances et nuances confirmés | Consultation préparée ; offres, certificats et mesures manquants |
 | 3 | Choix des architectures de liaison | Topologie et procédé par interface | Comparaison qualitative réalisée ; choix suspendu aux données réelles |
-| 4 | Dimensionnement détaillé des liaisons | Platines, goussets, soudures, boulons et ancrages calculés | Charges, matériaux et données d'atelier/dalle manquants |
+| 4 | Dimensionnement détaillé des liaisons | Platines, goussets, soudures, boulons et ancrages calculés | Enveloppes de torseurs préparées ; charges de calcul, matériaux, détails d'assemblage et données de dalle/atelier manquants |
 | 5 | Combinaisons de charges et critères | Cas de calcul et critères de service justifiés | Norme et juridiction à confirmer |
 | 6 | Modèles locaux coques/solides | FEA locale vérifiée et revue indépendante | Préflight bloqué par les entrées manquantes |
 | 7 | Vérification globale intégrée | Stabilité, flambement, fatigue, rigidité et déformations | Après définition et vérification des joints |
@@ -23,6 +23,6 @@ Les pré-études géométriques des trois interfaces, le modèle portique, le re
 | 9 | Prototype instrumenté et essais | Essais progressifs et corrélation | Après fabrication autorisée |
 | 10 | Revue finale et libération | Revue indépendante et décision contrôlée | Toutes les étapes précédentes |
 
-**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** Les nouveaux outils de collecte ne ferment aucune de ces étapes et ne rapprochent pas le banc d'une autorisation de fabrication ou de chargement.
+**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** L'extraction des enveloppes constitue une préparation des entrées du dimensionnement ; elle ne clôt pas l'étape 4 et ne vaut pas combinaison réglementaire.
 
 Le préflight FEA reste bloqué. Aucun calcul local ne doit démarrer tant que les données d'ingénierie requises ne sont pas disponibles et examinées.
