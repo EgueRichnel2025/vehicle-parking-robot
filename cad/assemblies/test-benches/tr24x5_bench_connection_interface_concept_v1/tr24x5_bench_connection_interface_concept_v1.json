@@ -1,0 +1,99 @@
+{
+  "case": "tr24x5_bench_connection_interface_concept_v1",
+  "status": "CONNECTION_INTERFACE_CONCEPT_ENVELOPES_ONLY_NO_FABRICATION_RELEASE",
+  "units": "mm",
+  "scope": "Local interface atlas using inherited solid envelope proxies and reference/contact traces. It is not a plate/gusset/weld/bolt/anchor design.",
+  "interface_families": [
+    {
+      "id": "TOP_LEFT_AND_RIGHT",
+      "type": "crosshead_to_column",
+      "count": 2,
+      "source_overlap_envelope_mm": [
+        60.0,
+        60.0,
+        80.0
+      ],
+      "open_items": [
+        "actual profile and wall thickness",
+        "end preparation",
+        "gusset/diaphragm topology",
+        "weld or bolt details",
+        "local wall checks"
+      ]
+    },
+    {
+      "id": "BASE_COLUMN_LEFT_AND_RIGHT",
+      "type": "column_to_transverse_base_member",
+      "count": 2,
+      "reference_candidate_envelopes_mm": {
+        "column": [
+          60.0,
+          60.0
+        ],
+        "base_member": [
+          50.0,
+          50.0
+        ]
+      },
+      "nominal_overhang_each_side_mm": 5.0,
+      "open_items": [
+        "selected profiles",
+        "contact detail",
+        "local wall reinforcement",
+        "plate/gusset topology",
+        "weld or bolt details"
+      ]
+    },
+    {
+      "id": "FOUR_FLOOR_SUPPORTS",
+      "type": "base_grillage_to_floor",
+      "count": 4,
+      "inherited_visual_foot_envelope_mm": [
+        160.0,
+        650.0,
+        20.0
+      ],
+      "blocked_marker_coordinates_local_mm": [
+        [
+          0.0,
+          -275.0
+        ],
+        [
+          0.0,
+          275.0
+        ]
+      ],
+      "open_items": [
+        "true anchor pattern",
+        "plate sizing",
+        "anchor type/diameter/grade/embedment",
+        "concrete slab properties",
+        "base contact/grout"
+      ]
+    }
+  ],
+  "source_dimensions": {
+    "portal_builder": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+    "space_frame_model": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+    "joint_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+  },
+  "not_defined": [
+    "plate thicknesses or detailed plate boundaries",
+    "gusset/diaphragm/stiffener dimensions",
+    "weld process, type, throat, length or inspection class",
+    "bolt diameter, grade, count, pitch, edge distance or hole geometry",
+    "anchor type, diameter, grade, spacing or embedment",
+    "concrete grade, slab thickness, edge distance or breakout resistance",
+    "local shell/solid FEA, mesh or connection stiffness"
+  ],
+  "critical_geometry_observation": "The inherited anchor markers at local Y=\u00b1275 mm are located inside the 50 mm transverse base-member envelope; they are blocked visual markers, not holes or valid anchor coordinates.",
+  "physical_component_geometry_created": false,
+  "structural_release": false,
+  "decision": "INTERFACE_ATLAS_ONLY_DO_NOT_FABRICATE_OR_LOAD",
+  "exports": {
+    "blend": "cad/assemblies/test-benches/tr24x5_bench_connection_interface_concept_v1/tr24x5_bench_connection_interface_concept_v1.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_bench_connection_interface_concept_v1/tr24x5_bench_connection_interface_concept_v1.glb",
+    "elevations_render": "cad/assemblies/test-benches/tr24x5_bench_connection_interface_concept_v1/renders/tr24x5_bench_connection_interface_concept_v1_elevations.png",
+    "foot_plan_render": "cad/assemblies/test-benches/tr24x5_bench_connection_interface_concept_v1/renders/tr24x5_bench_connection_interface_concept_v1_foot_plan.png"
+  }
+}
