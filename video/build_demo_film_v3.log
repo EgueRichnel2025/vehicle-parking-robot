@@ -1,0 +1,20 @@
+SEGMENT_DONE handoff {"file": "driver_handoff_plan5_v1.mp4", "source_frames": 1259, "source_fps": 30.0, "source_duration_s": 41.96666666666667, "speed_multiplier": 1.45, "output_frames": 869, "output_duration_s": 28.966666666666665, "phase": "handoff"}
+SEGMENT_DONE approach {"file": "robot_approach_plan6_8_v1.mp4", "source_frames": 361, "source_fps": 30.0, "source_duration_s": 12.033333333333333, "speed_multiplier": 1.25, "output_frames": 289, "output_duration_s": 9.633333333333333, "phase": "approach"}
+SEGMENT_DONE insertion_detail {"file": "robot_mechanism_studio_plan9_11_v7.mp4", "source_frames": 361, "source_fps": 30.0, "source_duration_s": 12.033333333333333, "speed_multiplier": 1.4, "output_frames": 258, "output_duration_s": 8.6, "phase": "insertion_detail"}
+SEGMENT_DONE mechanism_detail {"file": "double_nut_deployment_transmission_v3.mp4", "source_frames": 349, "source_fps": 30.0, "source_duration_s": 11.633333333333333, "speed_multiplier": 1.5, "output_frames": 233, "output_duration_s": 7.766666666666667, "phase": "mechanism_detail"}
+SEGMENT_DONE underbody_insert {"file": "robot_underbody_insertion_cutaway_v2.mp4", "source_frames": 361, "source_fps": 30.0, "source_duration_s": 12.033333333333333, "speed_multiplier": 1.25, "output_frames": 289, "output_duration_s": 9.633333333333333, "phase": "underbody_insert"}
+SEGMENT_DONE lift {"file": "four_wheel_vehicle_lift_plan12_v1.mp4", "source_frames": 630, "source_fps": 30.0, "source_duration_s": 21.0, "speed_multiplier": 1.45, "output_frames": 435, "output_duration_s": 14.5, "phase": "lift"}
+SEGMENT_DONE transport {"file": "vehicle_transport_plan13_hud_v1.mp4", "source_frames": 435, "source_fps": 30.0, "source_duration_s": 14.5, "speed_multiplier": 1.4, "output_frames": 311, "output_duration_s": 10.366666666666667, "phase": "transport"}
+SEGMENT_DONE safety {"file": "vehicle_transport_pedestrian_safety_plan14_v1.mp4", "source_frames": 575, "source_fps": 30.0, "source_duration_s": 19.166666666666668, "speed_multiplier": 1.55, "output_frames": 371, "output_duration_s": 12.366666666666667, "phase": "safety"}
+SEGMENT_DONE deposit {"file": "vehicle_deposit_plan14_lowering_v1.mp4", "source_frames": 315, "source_fps": 30.0, "source_duration_s": 10.5, "speed_multiplier": 1.4, "output_frames": 225, "output_duration_s": 7.5, "phase": "deposit"}
+SEGMENT_DONE withdrawal {"file": "platform_withdrawal_plan15_v1.mp4", "source_frames": 643, "source_fps": 30.0, "source_duration_s": 21.433333333333334, "speed_multiplier": 2.2, "output_frames": 293, "output_duration_s": 9.766666666666667, "phase": "withdrawal"}
+SEGMENT_DONE retraction {"file": "full_arm_retraction_plan16_v1.mp4", "source_frames": 643, "source_fps": 30.0, "source_duration_s": 21.433333333333334, "speed_multiplier": 2.3, "output_frames": 280, "output_duration_s": 9.333333333333334, "phase": "retraction"}
+SEGMENT_DONE final_park {"file": "final_parking_aerial_plan20_v1.mp4", "source_frames": 240, "source_fps": 30.0, "source_duration_s": 8.0, "speed_multiplier": 1.0, "output_frames": 240, "output_duration_s": 8.0, "phase": "final_park"}
+Traceback (most recent call last):
+  File "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/video/build_demo_film_v3.py", line 250, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/video/build_demo_film_v3.py", line 209, in main
+    t=(segment['approx_start_s']+segment['approx_end_s'])/2
+       ~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'approx_start_s'
