@@ -8,7 +8,9 @@
 
 Les pré-études géométriques des trois interfaces, le modèle portique, le registre d'interfaces, l'export des torseurs cohérents, les comparaisons de topologies/procédés, la recherche fournisseur et l'avant-métré sont disponibles. Les enveloppes de torseurs par canal ont été extraites pour les huit interfaces, avec conservation des cas et des vecteurs simultanés. Le formulaire de relevé atelier/dalle définit les preuves à collecter ; aucun relevé réel n'a été fourni et son audit demeure incomplet. Les demandes fournisseurs ne sont pas envoyées et aucune offre locale ou certification de lot n'est confirmée.
 
-Un registre des actions et scénarios candidats est maintenant créé : quinze familles d'actions et dix situations candidates. Il reste vierge, et son audit bloque la combinaison des charges : juridiction, norme, édition, enveloppe d'exploitation, amplitudes, directions, points d'application, historiques temporels et preuves ne sont pas renseignés. Aucun coefficient ni aucune combinaison réglementaire ne sont calculés.
+Un registre des actions et scénarios candidats a été créé : quinze familles d'actions et dix situations candidates. Il reste vierge et l'audit bloque la combinaison des charges.
+
+Un registre de provenance des paramètres moteur/transmission/cycle consolide maintenant 42 paramètres et les sources historiques correspondantes. Il sépare hypothèses, résultats dérivés, paramètres MJCF non calibrés, cibles génériques et données inconnues. La traçabilité documentaire est vérifiée, mais aucune de ces valeurs n'est promue en mesure réelle. Les courbes fournisseur, inerties de transmission, tension batterie réelle, surcharge, thermique, pertes physiques et cycle de service réel manquent toujours. Aucune mesure de pertes ni mesure synchronisée de partage des deux vis n'a été fournie.
 
 ## Étapes restantes
 
@@ -18,13 +20,13 @@ Un registre des actions et scénarios candidats est maintenant créé : quinze f
 | 2 | Sélection des profilés et matériaux réels | Références, rayons, tolérances et nuances confirmés | Consultation préparée ; offres, certificats et mesures manquants |
 | 3 | Choix des architectures de liaison | Topologie et procédé par interface | Comparaison qualitative réalisée ; choix suspendu aux données réelles |
 | 4 | Dimensionnement détaillé des liaisons | Platines, goussets, soudures, boulons et ancrages calculés | Enveloppes de torseurs préparées ; charges de calcul, matériaux, détails d'assemblage et données de dalle/atelier manquants |
-| 5 | Combinaisons de charges et critères | Cas de calcul et critères de service justifiés | Inventaire des actions/scénarios créé ; base normative, données quantifiées, simultanéités et revue indépendante manquantes |
+| 5 | Combinaisons de charges et critères | Cas de calcul et critères de service justifiés | Actions inventoriées et paramètres historiques tracés ; base normative, données réelles quantifiées, simultanéités et revue indépendante manquantes |
 | 6 | Modèles locaux coques/solides | FEA locale vérifiée et revue indépendante | Préflight bloqué par les entrées manquantes |
 | 7 | Vérification globale intégrée | Stabilité, flambement, fatigue, rigidité et déformations | Après définition et vérification des joints |
 | 8 | Dossier de fabrication | Plans, nomenclature, tolérances et contrôles | Après revue de conception |
 | 9 | Prototype instrumenté et essais | Essais progressifs et corrélation | Après fabrication autorisée |
 | 10 | Revue finale et libération | Revue indépendante et décision contrôlée | Toutes les étapes précédentes |
 
-**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** L'inventaire des actions prépare l'étape 5 mais ne la clôt pas. L'extraction des enveloppes prépare les entrées du dimensionnement ; elle ne clôt pas l'étape 4.
+**Décompte : 9 grandes étapes restent après la pré-étude géométrique.** Les registres d'actions et de paramètres préparent l'étape 5 mais ne la clôturent pas. L'extraction des enveloppes prépare les entrées du dimensionnement ; elle ne clôt pas l'étape 4.
 
 Le préflight FEA reste bloqué. Aucun calcul local ne doit démarrer tant que les données d'ingénierie requises ne sont pas disponibles et examinées. Aucune fabrication ni aucun chargement ne sont autorisés par ces documents.
