@@ -1,0 +1,429 @@
+{
+  "case": "tr24x5_preliminary_member_takeoff_v1",
+  "date": "2026-12-22",
+  "status": "PRELIMINARY_NET_MEMBER_TAKEOFF_NO_CUTTING_OR_PROCUREMENT_RELEASE",
+  "source_geometry": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+  "source_supplier_register": "simulation/inputs/mechanical-design/tr24x5_profile_supplier_register_v1.json",
+  "geometry_inputs_mm": {
+    "portal_x_centres_mm": [
+      -470.0,
+      470.0
+    ],
+    "base_y_rail_centres_mm": [
+      -270.0,
+      270.0
+    ],
+    "base_x_end_offset_mm": 30.0,
+    "base_y_end_offset_mm": 25.0,
+    "crosshead_end_offset_mm": 30.0,
+    "column_base_z_mm": 60.0,
+    "column_top_physical_z_mm": 1140.0
+  },
+  "physical_net_member_lengths": {
+    "crosshead": {
+      "quantity": 1,
+      "net_member_length_mm": 1000.0,
+      "basis": "One continuous upper crosshead between physical end planes; FEM subdivision at load node is analytical only."
+    },
+    "columns": {
+      "quantity": 2,
+      "net_member_length_mm": 1080.0,
+      "basis": "Two physical column axes from Z=60 mm to Z=1140 mm."
+    },
+    "base_x": {
+      "quantity": 2,
+      "net_member_length_mm": 1000.0,
+      "basis": "Two longitudinal base rails at Y=±270 mm; physical end offsets extend to X=±500 mm."
+    },
+    "base_y_continuous": {
+      "quantity": 2,
+      "net_member_length_mm": 590.0,
+      "basis": "Two transverse base rails at X=±470 mm, continuous through the column-base intersection; physical end planes Y=±295 mm."
+    },
+    "base_y_fem_half_segments": {
+      "quantity": 4,
+      "net_member_length_mm": 295.0,
+      "basis": "Alternative FEM half-member segmentation at Y=0; not a required physical splice or fabrication recommendation."
+    }
+  },
+  "transverse_base_rail_alternative": {
+    "quantity": 4,
+    "net_member_length_mm": 295.0,
+    "total_net_member_length_m": 1.18,
+    "status": "ANALYTICAL_HALF_SEGMENT_ALTERNATIVE_NOT_A_REQUIRED_PHYSICAL_SPLICE"
+  },
+  "supplier_quote_line_items": [
+    {
+      "model_section": "RHS_100x80x5",
+      "catalogue_designation": "RHS 100/80 x 5.0 mm",
+      "product_form": "RHS",
+      "outer_width_mm": 100.0,
+      "outer_height_mm": 80.0,
+      "wall_thickness_mm": 5.0,
+      "roles": [
+        "crosshead"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "crosshead",
+          "quantity": 1,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 1000.0,
+          "basis": "One continuous upper crosshead between physical end planes; FEM subdivision at load node is analytical only."
+        }
+      ],
+      "total_net_member_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1700.0,
+      "theoretical_mass_kg_per_m": 13.344999999999999,
+      "theoretical_total_mass_estimate_kg": 13.344999999999999,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "RHS_80x60x4",
+      "catalogue_designation": "RHS 80/60 x 4.0 mm",
+      "product_form": "RHS",
+      "outer_width_mm": 80.0,
+      "outer_height_mm": 60.0,
+      "wall_thickness_mm": 4.0,
+      "roles": [
+        "crosshead"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "crosshead",
+          "quantity": 1,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 1000.0,
+          "basis": "One continuous upper crosshead between physical end planes; FEM subdivision at load node is analytical only."
+        }
+      ],
+      "total_net_member_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1056.0,
+      "theoretical_mass_kg_per_m": 8.289599999999998,
+      "theoretical_total_mass_estimate_kg": 8.289599999999998,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "RHS_80x80x4",
+      "catalogue_designation": "SHS 80/80 x 4.0 mm",
+      "product_form": "SHS",
+      "outer_width_mm": 80.0,
+      "outer_height_mm": 80.0,
+      "wall_thickness_mm": 4.0,
+      "roles": [
+        "crosshead"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "crosshead",
+          "quantity": 1,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 1000.0,
+          "basis": "One continuous upper crosshead between physical end planes; FEM subdivision at load node is analytical only."
+        }
+      ],
+      "total_net_member_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1216.0,
+      "theoretical_mass_kg_per_m": 9.545599999999999,
+      "theoretical_total_mass_estimate_kg": 9.545599999999999,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "SHS_100x100x6",
+      "catalogue_designation": "SHS 100/100 x 6.0 mm",
+      "product_form": "SHS",
+      "outer_width_mm": 100.0,
+      "outer_height_mm": 100.0,
+      "wall_thickness_mm": 6.0,
+      "roles": [
+        "columns"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "columns",
+          "quantity": 2,
+          "net_member_length_mm": 1080.0,
+          "net_total_length_mm": 2160.0,
+          "basis": "Two physical column axes from Z=60 mm to Z=1140 mm."
+        }
+      ],
+      "total_net_member_length_m": 2.16,
+      "ideal_sharp_corner_area_mm2": 2256.0,
+      "theoretical_mass_kg_per_m": 17.7096,
+      "theoretical_total_mass_estimate_kg": 38.252736,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "SHS_50x50x4",
+      "catalogue_designation": "SHS 50/50 x 4.0 mm",
+      "product_form": "SHS",
+      "outer_width_mm": 50.0,
+      "outer_height_mm": 50.0,
+      "wall_thickness_mm": 4.0,
+      "roles": [
+        "base_members"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "base_x",
+          "quantity": 2,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 2000.0,
+          "basis": "Two longitudinal base rails at Y=±270 mm; physical end offsets extend to X=±500 mm."
+        },
+        {
+          "role": "base_y_continuous",
+          "quantity": 2,
+          "net_member_length_mm": 590.0,
+          "net_total_length_mm": 1180.0,
+          "basis": "Two transverse base rails at X=±470 mm, continuous through the column-base intersection; physical end planes Y=±295 mm."
+        }
+      ],
+      "total_net_member_length_m": 3.18,
+      "ideal_sharp_corner_area_mm2": 736.0,
+      "theoretical_mass_kg_per_m": 5.7776,
+      "theoretical_total_mass_estimate_kg": 18.372768,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "SHS_60x60x4",
+      "catalogue_designation": "SHS 60/60 x 4.0 mm",
+      "product_form": "SHS",
+      "outer_width_mm": 60.0,
+      "outer_height_mm": 60.0,
+      "wall_thickness_mm": 4.0,
+      "roles": [
+        "base_members",
+        "columns"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "columns",
+          "quantity": 2,
+          "net_member_length_mm": 1080.0,
+          "net_total_length_mm": 2160.0,
+          "basis": "Two physical column axes from Z=60 mm to Z=1140 mm."
+        },
+        {
+          "role": "base_x",
+          "quantity": 2,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 2000.0,
+          "basis": "Two longitudinal base rails at Y=±270 mm; physical end offsets extend to X=±500 mm."
+        },
+        {
+          "role": "base_y_continuous",
+          "quantity": 2,
+          "net_member_length_mm": 590.0,
+          "net_total_length_mm": 1180.0,
+          "basis": "Two transverse base rails at X=±470 mm, continuous through the column-base intersection; physical end planes Y=±295 mm."
+        }
+      ],
+      "total_net_member_length_m": 5.34,
+      "ideal_sharp_corner_area_mm2": 896.0,
+      "theoretical_mass_kg_per_m": 7.0336,
+      "theoretical_total_mass_estimate_kg": 37.559424,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    },
+    {
+      "model_section": "SHS_80x80x5",
+      "catalogue_designation": "SHS 80/80 x 5.0 mm",
+      "product_form": "SHS",
+      "outer_width_mm": 80.0,
+      "outer_height_mm": 80.0,
+      "wall_thickness_mm": 5.0,
+      "roles": [
+        "base_members",
+        "columns"
+      ],
+      "net_member_schedule": [
+        {
+          "role": "columns",
+          "quantity": 2,
+          "net_member_length_mm": 1080.0,
+          "net_total_length_mm": 2160.0,
+          "basis": "Two physical column axes from Z=60 mm to Z=1140 mm."
+        },
+        {
+          "role": "base_x",
+          "quantity": 2,
+          "net_member_length_mm": 1000.0,
+          "net_total_length_mm": 2000.0,
+          "basis": "Two longitudinal base rails at Y=±270 mm; physical end offsets extend to X=±500 mm."
+        },
+        {
+          "role": "base_y_continuous",
+          "quantity": 2,
+          "net_member_length_mm": 590.0,
+          "net_total_length_mm": 1180.0,
+          "basis": "Two transverse base rails at X=±470 mm, continuous through the column-base intersection; physical end planes Y=±295 mm."
+        }
+      ],
+      "total_net_member_length_m": 5.34,
+      "ideal_sharp_corner_area_mm2": 1500.0,
+      "theoretical_mass_kg_per_m": 11.775,
+      "theoretical_total_mass_estimate_kg": 62.8785,
+      "mass_density_kg_m3": 7850.0,
+      "mass_method": "Sharp-corner rectangular hollow section area multiplied by 7850 kg/m3; no corner radii, seam, tolerances, coating or mill mass tolerance.",
+      "selected": false
+    }
+  ],
+  "detail_rows": [
+    {
+      "model_section": "RHS_100x80x5",
+      "role": "crosshead",
+      "quantity": 1,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1700.0,
+      "theoretical_mass_kg_per_m": 13.344999999999999,
+      "theoretical_mass_estimate_kg": 13.344999999999999,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "RHS_80x60x4",
+      "role": "crosshead",
+      "quantity": 1,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1056.0,
+      "theoretical_mass_kg_per_m": 8.289599999999998,
+      "theoretical_mass_estimate_kg": 8.289599999999998,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "RHS_80x80x4",
+      "role": "crosshead",
+      "quantity": 1,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 1.0,
+      "ideal_sharp_corner_area_mm2": 1216.0,
+      "theoretical_mass_kg_per_m": 9.545599999999999,
+      "theoretical_mass_estimate_kg": 9.545599999999999,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_100x100x6",
+      "role": "columns",
+      "quantity": 2,
+      "net_member_length_mm": 1080.0,
+      "net_total_length_m": 2.16,
+      "ideal_sharp_corner_area_mm2": 2256.0,
+      "theoretical_mass_kg_per_m": 17.7096,
+      "theoretical_mass_estimate_kg": 38.252736,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_50x50x4",
+      "role": "base_x",
+      "quantity": 2,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 2.0,
+      "ideal_sharp_corner_area_mm2": 736.0,
+      "theoretical_mass_kg_per_m": 5.7776,
+      "theoretical_mass_estimate_kg": 11.5552,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_50x50x4",
+      "role": "base_y_continuous",
+      "quantity": 2,
+      "net_member_length_mm": 590.0,
+      "net_total_length_m": 1.18,
+      "ideal_sharp_corner_area_mm2": 736.0,
+      "theoretical_mass_kg_per_m": 5.7776,
+      "theoretical_mass_estimate_kg": 6.817568,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_60x60x4",
+      "role": "columns",
+      "quantity": 2,
+      "net_member_length_mm": 1080.0,
+      "net_total_length_m": 2.16,
+      "ideal_sharp_corner_area_mm2": 896.0,
+      "theoretical_mass_kg_per_m": 7.0336,
+      "theoretical_mass_estimate_kg": 15.192576,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_60x60x4",
+      "role": "base_x",
+      "quantity": 2,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 2.0,
+      "ideal_sharp_corner_area_mm2": 896.0,
+      "theoretical_mass_kg_per_m": 7.0336,
+      "theoretical_mass_estimate_kg": 14.0672,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_60x60x4",
+      "role": "base_y_continuous",
+      "quantity": 2,
+      "net_member_length_mm": 590.0,
+      "net_total_length_m": 1.18,
+      "ideal_sharp_corner_area_mm2": 896.0,
+      "theoretical_mass_kg_per_m": 7.0336,
+      "theoretical_mass_estimate_kg": 8.299648,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_80x80x5",
+      "role": "columns",
+      "quantity": 2,
+      "net_member_length_mm": 1080.0,
+      "net_total_length_m": 2.16,
+      "ideal_sharp_corner_area_mm2": 1500.0,
+      "theoretical_mass_kg_per_m": 11.775,
+      "theoretical_mass_estimate_kg": 25.434,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_80x80x5",
+      "role": "base_x",
+      "quantity": 2,
+      "net_member_length_mm": 1000.0,
+      "net_total_length_m": 2.0,
+      "ideal_sharp_corner_area_mm2": 1500.0,
+      "theoretical_mass_kg_per_m": 11.775,
+      "theoretical_mass_estimate_kg": 23.55,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    },
+    {
+      "model_section": "SHS_80x80x5",
+      "role": "base_y_continuous",
+      "quantity": 2,
+      "net_member_length_mm": 590.0,
+      "net_total_length_m": 1.18,
+      "ideal_sharp_corner_area_mm2": 1500.0,
+      "theoretical_mass_kg_per_m": 11.775,
+      "theoretical_mass_estimate_kg": 13.894499999999999,
+      "status": "PRELIMINARY_NET_GEOMETRY_NOT_A_CUT_LIST"
+    }
+  ],
+  "limitations": [
+    "No connection plates, seats, gussets, diaphragms, end caps, anchor plates or reinforcement parts included.",
+    "No allowance for saw kerf, bevel, cope, mitre, weld gap, trimming, end preparation, machining or stock optimization.",
+    "No commercial stock length, minimum order quantity, offcut reuse or supplier cutting service assumed.",
+    "Base-Y rail is counted as one continuous physical member per side for net takeoff; FEM's two half-elements are an analytical split only.",
+    "Alternative four 295 mm FEM half-segments are shown for traceability but are not counted in place of the two continuous rails.",
+    "All candidate profile options are alternatives; do not add all seven line-item masses into one finished assembly bill.",
+    "Theoretical mass ignores corner radii, weld seam, thickness tolerance, coating, mill tolerance and actual product mass tables.",
+    "Final cut lengths and quantities depend on selected section, connection topology, detailed drawings and supplier response."
+  ],
+  "procurement_decision": "REQUEST_BUDGETARY_QUOTES_ONLY_NET_MEMBER_LENGTHS_NOT_FINAL_CUTTING_INSTRUCTIONS",
+  "fabrication_release": false
+}
