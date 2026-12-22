@@ -1,0 +1,198 @@
+{
+  "case": "tr24x5_connection_architecture_study_v1",
+  "status": "TOPOLOGY_ALTERNATIVES_ONLY_UNSELECTED_NOT_FOR_FABRICATION",
+  "units": "mm for inherited member envelope display only; topology markers are not dimensioned",
+  "alternatives": [
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "A",
+      "name": "External side-plate topology",
+      "principle": "Paired side plates spanning the beam/column overlap; joining process deliberately unselected.",
+      "potential_benefits": [
+        "Can provide a visible load-transfer path on both sides",
+        "Can be inspected from the exterior depending on access"
+      ],
+      "risks_and_checks": [
+        "Local wall bending and prying",
+        "Plate force transfer and end effects",
+        "Access for welding or bolting",
+        "Interference with carriage envelope"
+      ]
+    },
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "B",
+      "name": "Paired external gusset topology",
+      "principle": "Triangular gusset surfaces on both sides of the beam/column corner.",
+      "potential_benefits": [
+        "Makes the corner load path visually explicit",
+        "May reduce local panel flexibility when properly designed"
+      ],
+      "risks_and_checks": [
+        "Gusset buckling and weld termination",
+        "Local RHS/SHS wall yielding or crippling",
+        "Fatigue-sensitive weld toes and access",
+        "Eccentric load transfer"
+      ]
+    },
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "C",
+      "name": "Internal diaphragm topology",
+      "principle": "Internal diaphragm planes inside the hollow members; not represented as fitted parts.",
+      "potential_benefits": [
+        "Potentially distributes concentrated forces into multiple walls",
+        "Can reduce local face distortion when properly detailed"
+      ],
+      "risks_and_checks": [
+        "Fit-up and internal welding access",
+        "Sealed cavities/corrosion and inspection",
+        "Diaphragm continuity and local stress concentration",
+        "Actual hollow-section corner/radius geometry"
+      ]
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "A",
+      "name": "Paired base gusset topology",
+      "principle": "External paired gusset surfaces between the column and transverse base member.",
+      "potential_benefits": [
+        "Visible transfer path for base shear and bending",
+        "Geometry can be inspected externally"
+      ],
+      "risks_and_checks": [
+        "Local wall crippling of the 50 mm visual envelope",
+        "Gusset buckling and weld details",
+        "Clearance to adjacent longitudinal rails",
+        "Actual base-section choice"
+      ]
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "B",
+      "name": "Seat / saddle topology",
+      "principle": "A seat or saddle surface supporting the column over the transverse base member.",
+      "potential_benefits": [
+        "Can provide a defined bearing/contact area",
+        "May simplify assembly positioning"
+      ],
+      "risks_and_checks": [
+        "Bearing, local indentation and plate bending",
+        "Load reversal and uplift transfer",
+        "Weld/bolt access and fit-up",
+        "Contact and tolerance effects"
+      ]
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "C",
+      "name": "Internal base diaphragm topology",
+      "principle": "Internal diaphragm planes in the transverse hollow member near the column intersection.",
+      "potential_benefits": [
+        "Can distribute column forces to member walls",
+        "Keeps external envelope comparatively clear"
+      ],
+      "risks_and_checks": [
+        "Internal installation and weld accessibility",
+        "Local panel and diaphragm stability",
+        "Inspectability and corrosion protection",
+        "Dimensioned section and wall thickness required"
+      ]
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "A",
+      "name": "Outboard anchor-wing topology",
+      "principle": "Outboard attachment wings extending from a foot plate; fixation axes are diagrammatic only.",
+      "potential_benefits": [
+        "Moves candidate fixings outside the obstructed base-member envelope",
+        "Can expose anchor heads for inspection"
+      ],
+      "risks_and_checks": [
+        "Plate cantilever bending and prying",
+        "Anchor tension/shear interaction and edge distance",
+        "Concrete breakout and slab reinforcement",
+        "Actual available floor footprint"
+      ]
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "B",
+      "name": "Enlarged baseplate topology",
+      "principle": "A larger perimeter plate around the base intersection with a generic fixation-axis grid.",
+      "potential_benefits": [
+        "Provides more freedom to separate members from fixation locations",
+        "Can distribute bearing over a larger footprint"
+      ],
+      "risks_and_checks": [
+        "Plate bending, grout/contact and flatness",
+        "Anchor-group action and slab edge distances",
+        "Interference with frame members and access",
+        "Concrete thickness/reinforcement unknown"
+      ]
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "C",
+      "name": "Shear-key-assisted topology",
+      "principle": "A shear-key reference surface under the plate; key shape and welds not defined.",
+      "potential_benefits": [
+        "Could provide a deliberate shear-transfer path separate from anchor tension",
+        "May reduce dependence on friction where detailed for it"
+      ],
+      "risks_and_checks": [
+        "Concrete bearing/crushing and breakout",
+        "Key weld and plate root stresses",
+        "Installation pocket and grout",
+        "Slab reinforcement and edge distances"
+      ]
+    }
+  ],
+  "screening_demands_at_reference_nodes_not_connector_capacities": {
+    "TOP_FRAME_JOINT": {
+      "max_resultant_force_N": 9229.304970846608,
+      "max_resultant_moment_Nm": 1464.3323837715013,
+      "max_force_and_moment_may_be_from_different_cases": true,
+      "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+    },
+    "BASE_COLUMN_JOINT": {
+      "max_resultant_force_N": 13842.624212458806,
+      "max_resultant_moment_Nm": 927.0070805251331,
+      "max_force_and_moment_may_be_from_different_cases": true,
+      "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+    },
+    "FLOOR_SUPPORT": {
+      "max_resultant_force_N": 13852.866051616165,
+      "max_resultant_moment_Nm": 645.2558968254001,
+      "max_force_and_moment_may_be_from_different_cases": true,
+      "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+    }
+  },
+  "screening_demand_note": "V2 rigid-offset beam-model envelopes only; force and moment maxima may be non-concurrent. Included load sensitivity multiplier reaches 2.0 and is not a code factor.",
+  "selection_status": "ALL_UNSELECTED",
+  "scoring": "NOT SCORED: fabrication capability, material, joining process, access, environment and cost are not yet known",
+  "not_included": [
+    "physical connector parts",
+    "plate thicknesses",
+    "gusset dimensions",
+    "weld beads or weld sizes",
+    "bolt holes or bolt patterns",
+    "anchor holes or anchor groups",
+    "materials and grades",
+    "local shell/solid analysis"
+  ],
+  "required_next_inputs": [
+    "selected actual hollow sections and wall thicknesses",
+    "preferred joining process and shop capabilities",
+    "weld/bolt specifications and inspection requirements",
+    "available tools and access constraints",
+    "footprint and concrete slab drawings/properties",
+    "manufacturing and budget constraints"
+  ],
+  "decision": "DO_NOT_SELECT_OR_FABRICATE_FROM_THIS_ATLAS",
+  "exports": {
+    "blend": "cad/assemblies/test-benches/tr24x5_connection_architecture_study_v1/tr24x5_connection_architecture_study_v1.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_connection_architecture_study_v1/tr24x5_connection_architecture_study_v1.glb",
+    "render": "cad/assemblies/test-benches/tr24x5_connection_architecture_study_v1/renders/tr24x5_connection_architecture_study_v1_overview.png"
+  }
+}
