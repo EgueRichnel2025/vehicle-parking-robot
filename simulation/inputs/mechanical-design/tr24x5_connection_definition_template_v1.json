@@ -1,7 +1,12 @@
 {
   "case": "tr24x5_connection_definition_v1",
   "status": "UNFILLED_ENGINEERING_INPUT_TEMPLATE_NOT_A_DESIGN",
-  "units": {"length": "mm", "force": "N", "moment": "N.mm", "stress": "MPa"},
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "moment": "N.mm",
+    "stress": "MPa"
+  },
   "material": {
     "specification_and_grade": null,
     "certificate_or_source": null,
@@ -11,9 +16,33 @@
     "ultimate_strength_mpa": null
   },
   "member_profiles": {
-    "crosshead": {"section_type": null, "outer_width_mm": null, "outer_height_mm": null, "wall_thickness_mm": null, "corner_radius_mm": null, "orientation": null, "product_standard": null},
-    "columns": {"section_type": null, "outer_width_mm": null, "outer_height_mm": null, "wall_thickness_mm": null, "corner_radius_mm": null, "orientation": null, "product_standard": null},
-    "base_members": {"section_type": null, "outer_width_mm": null, "outer_height_mm": null, "wall_thickness_mm": null, "corner_radius_mm": null, "orientation": null, "product_standard": null}
+    "crosshead": {
+      "section_type": null,
+      "outer_width_mm": null,
+      "outer_height_mm": null,
+      "wall_thickness_mm": null,
+      "corner_radius_mm": null,
+      "orientation": null,
+      "product_standard": null
+    },
+    "columns": {
+      "section_type": null,
+      "outer_width_mm": null,
+      "outer_height_mm": null,
+      "wall_thickness_mm": null,
+      "corner_radius_mm": null,
+      "orientation": null,
+      "product_standard": null
+    },
+    "base_members": {
+      "section_type": null,
+      "outer_width_mm": null,
+      "outer_height_mm": null,
+      "wall_thickness_mm": null,
+      "corner_radius_mm": null,
+      "orientation": null,
+      "product_standard": null
+    }
   },
   "top_joint": {
     "selected_topology": null,
@@ -60,11 +89,89 @@
     "shear_key_dimensions_mm": null
   },
   "load_cases": {
-    "source_register_and_case_ids": null,
-    "physical_interface_force_vectors_N": null,
-    "physical_interface_moment_vectors_Nmm": null,
+    "source_register_and_case_ids": {
+      "register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json",
+      "original_detail_csv": "simulation/results/tr24x5_bench_joint_interfaces_v2/joint_demand_envelope_v2.csv",
+      "normalized_casewise_csv": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.csv",
+      "normalized_summary_json": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.json",
+      "case_count": 1458,
+      "interface_count": 8,
+      "row_count": 20412,
+      "case_id_field": "case_index",
+      "join_key_fields": [
+        "case_index",
+        "interface_id"
+      ]
+    },
+    "physical_interface_force_vectors_N": {
+      "file": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.csv",
+      "reference_node_columns": [
+        "reference_Fx_N",
+        "reference_Fy_N",
+        "reference_Fz_N"
+      ],
+      "physical_member_end_columns": [
+        "physical_end_Fx_N",
+        "physical_end_Fy_N",
+        "physical_end_Fz_N"
+      ],
+      "reference_point_columns": [
+        "reference_x_mm",
+        "reference_y_mm",
+        "reference_z_mm"
+      ],
+      "physical_point_columns": [
+        "physical_end_x_mm",
+        "physical_end_y_mm",
+        "physical_end_z_mm"
+      ],
+      "record_key": [
+        "case_index",
+        "interface_id",
+        "member_role",
+        "member_end"
+      ]
+    },
+    "physical_interface_moment_vectors_Nmm": {
+      "file": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.csv",
+      "reference_node_columns": [
+        "reference_Mx_Nmm",
+        "reference_My_Nmm",
+        "reference_Mz_Nmm"
+      ],
+      "physical_member_end_columns": [
+        "physical_end_Mx_Nmm",
+        "physical_end_My_Nmm",
+        "physical_end_Mz_Nmm"
+      ],
+      "reference_point_columns": [
+        "reference_x_mm",
+        "reference_y_mm",
+        "reference_z_mm"
+      ],
+      "physical_point_columns": [
+        "physical_end_x_mm",
+        "physical_end_y_mm",
+        "physical_end_z_mm"
+      ],
+      "record_key": [
+        "case_index",
+        "interface_id",
+        "member_role",
+        "member_end"
+      ],
+      "concurrency_rule": "Use force and moment vectors from the same CSV row, same action source and same point. Do not combine independently critical maxima."
+    },
     "load_combinations_and_factors": null,
-    "sign_convention_and_coordinate_system": null
+    "sign_convention_and_coordinate_system": {
+      "coordinate_system": "Global Cartesian XYZ, millimetres for position.",
+      "force_sign": "Positive global +X, +Y and +Z.",
+      "moment_sign": "Positive right-hand-rule moments about global +X, +Y and +Z.",
+      "member_end_action": "Solver element-end action sign is preserved. Apply action-reaction consistently when defining the connector free body.",
+      "reference_wrench": "Transported to the FEM reference node through the rigid-offset kinematic transform.",
+      "physical_end_wrench": "Reported at the physical member endpoint before transport to the FEM reference node.",
+      "support_reaction": "Support reaction at the floor reference node; no physical member-end point is assigned."
+    }
   },
   "analysis_definition": {
     "solver_and_version": null,
