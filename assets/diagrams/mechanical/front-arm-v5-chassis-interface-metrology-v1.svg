@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <style>
+      .title{font:700 28px sans-serif;fill:#183247}.subtitle{font:16px sans-serif;fill:#465b6b}
+      .head{font:700 20px sans-serif;fill:#183247}.label{font:15px sans-serif;fill:#243b4b}
+      .small{font:13px sans-serif;fill:#405565}.dim{font:14px sans-serif;fill:#9b3f19;font-weight:700}
+      .rail{fill:#aab9c5;stroke:#29465b;stroke-width:2}.plate{fill:#e9a15d;stroke:#9b3f19;stroke-width:2}
+      .cover{fill:#6c91a9;stroke:#29465b;stroke-width:2}.cross{fill:#d6dfe5;stroke:#516777;stroke-width:2}
+      .guide{stroke:#9b3f19;stroke-width:2;fill:none;marker-start:url(#arr);marker-end:url(#arr)}
+      .dash{stroke:#6b7f8d;stroke-width:1.5;stroke-dasharray:6 5;fill:none}
+      .warn{fill:#fff3e8;stroke:#bd6230;stroke-width:1.5}
+    </style>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0,0 L7,3.5 L0,7 Z" fill="#9b3f19"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#f6f8fa"/>
+  <text x="54" y="56" class="title">Interface châssis V5 — relevé nominal de la CAO</text>
+  <text x="54" y="86" class="subtitle">Cotes reconstruites depuis les meshes Blender ; elles ne décrivent pas encore une section physique ni un plan de fabrication.</text>
+
+  <text x="70" y="140" class="head">Vue en plan — empreinte du longeron et de la platine</text>
+  <rect x="110" y="180" width="560" height="40" rx="2" class="rail"/>
+  <text x="120" y="205" class="label">Longeron 03 — enveloppe 560 × 40 mm</text>
+  <rect x="260" y="183" width="260" height="34" class="cover" opacity="0.9"/>
+  <text x="270" y="204" class="small" fill="#fff">Capot supérieur — 260 × 34 mm</text>
+  <rect x="629" y="189" width="44" height="22" class="plate"/>
+  <text x="500" y="256" class="label">Platine 44 × 22 mm</text>
+  <path d="M650 212 L650 238 L585 238" class="dash"/>
+  <text x="110" y="285" class="small">Échelle schématique en X : 1 px ≈ 1 mm ; l’extrémité droite du longeron correspond à X = −1080 mm.</text>
+  <line x1="110" y1="160" x2="670" y2="160" class="guide"/>
+  <text x="370" y="153" text-anchor="middle" class="dim">560 mm</text>
+  <line x1="670" y1="175" x2="670" y2="225" class="dash"/>
+  <line x1="673" y1="170" x2="673" y2="238" class="guide"/>
+  <text x="690" y="202" class="dim">+3 mm</text>
+  <line x1="629" y1="232" x2="670" y2="232" class="guide"/>
+  <text x="649" y="252" text-anchor="middle" class="dim">41 mm recouverts</text>
+  <text x="110" y="326" class="small">Y : longeron [−148 ; −108] mm · platine [−139 ; −117] mm · marges latérales nominales : 9 mm / côté.</text>
+
+  <text x="70" y="390" class="head">Vue latérale — plan d’appui et traverse voisine</text>
+  <rect x="110" y="465" width="560" height="84" class="rail"/>
+  <text x="125" y="520" class="label">Longeron — Z 12 à 54 mm</text>
+  <rect x="520" y="465" width="150" height="12" class="cross"/>
+  <text x="532" y="458" class="small">Traverse voisine (dessus Z=48)</text>
+  <rect x="590" y="457" width="44" height="8" class="plate"/>
+  <text x="590" y="440" class="small">Platine — bas Z=54</text>
+  <line x1="650" y1="465" x2="650" y2="477" class="guide"/>
+  <text x="675" y="475" class="dim">6 mm</text>
+  <line x1="700" y1="465" x2="700" y2="477" class="dash"/>
+  <text x="710" y="520" class="small">La traverse est 6 mm plus basse ; elle n’est pas comptée comme appui.</text>
+
+  <rect x="760" y="160" width="380" height="210" rx="12" class="warn"/>
+  <text x="785" y="196" class="head">Ce que le modèle ne définit pas</text>
+  <text x="785" y="234" class="label">• Section creuse ou pleine réelle</text>
+  <text x="785" y="264" class="label">• Épaisseur de paroi / rayons de coin</text>
+  <text x="785" y="294" class="label">• Nuance matière et état de surface</text>
+  <text x="785" y="324" class="label">• Zones autorisées de perçage / soudage</text>
+  <text x="785" y="354" class="label">• Motif de fixation ou précharge</text>
+
+  <rect x="760" y="405" width="380" height="144" rx="12" fill="#eaf1f5" stroke="#678196" stroke-width="1.5"/>
+  <text x="785" y="442" class="head">Audit géométrique</text>
+  <text x="785" y="477" class="label">Recouvrement projeté : 902 mm²</text>
+  <text x="785" y="507" class="label">Débord X : 3 mm · écart traverse : 6 mm</text>
+  <text x="785" y="535" class="small">Aucune capacité mécanique n’en découle.</text>
+
+  <rect x="70" y="600" width="1070" height="92" rx="10" fill="#183247"/>
+  <text x="96" y="637" style="font:700 18px sans-serif;fill:#fff">Prochaine porte : mesurer la pièce physique et identifier sa matière avant de concevoir le berceau.</text>
+  <text x="96" y="668" style="font:14px sans-serif;fill:#dce8ef">Formulaire : front_arm_v5_chassis_interface_metrology_input_v1.json · Trois stations, méthode, instrument, résolution, incertitude et photos.</text>
+</svg>

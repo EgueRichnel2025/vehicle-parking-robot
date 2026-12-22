@@ -1,0 +1,132 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#22384b"/></marker>
+ <marker id="orangeArrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c76824"/></marker>
+ <style>
+  text{font-family:DejaVu Sans,Arial,sans-serif;fill:#21384b}
+  .title{font-size:32px;font-weight:700}
+  .panel{fill:#fff;stroke:#b8c5d0;stroke-width:2}
+  .h{font-size:21px;font-weight:700}
+  .t{font-size:16px}
+  .s{font-size:14px}
+  .dim{stroke:#22384b;stroke-width:2;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
+  .guide{stroke:#65798a;stroke-width:1.6;stroke-dasharray:8 6;fill:none}
+  .arm{fill:#607f95;stroke:#27445a;stroke-width:2}
+  .roller{fill:#b5c1c9;stroke:#486171;stroke-width:2}
+  .tire{fill:#1b242b;stroke:#0c1116;stroke-width:3}
+  .ghost{fill:#80bfd7;fill-opacity:.18;stroke:#1786ac;stroke-width:3;stroke-dasharray:9 6}
+  .wedge{fill:#de7d31;stroke:#984711;stroke-width:2}
+  .yellow{fill:#f4c64c;stroke:#9a7419;stroke-width:2}
+ </style>
+</defs>
+<rect width="1800" height="1250" fill="#eef3f7"/>
+<text x="40" y="55" class="title">VEHICLE PARKING ROBOT — MÉCANISME DE LEVAGE DES PNEUS · V1</text>
+<text x="40" y="88" class="t">Appui sur la bande de roulement par rouleaux · levage vertical par coin · butée anti-déroulement et verrou mécanique</text>
+
+<!-- PANEL 1: top view -->
+<rect class="panel" x="30" y="120" width="550" height="1080" rx="14"/>
+<text x="55" y="160" class="h">1. VUE EN PLAN — UN PNEU</text>
+<text x="55" y="189" class="s">Le robot est centré sous l’essieu ; deux bras atteignent le pneu depuis l’intérieur.</text>
+<g transform="translate(300,620)">
+ <!-- base 620 x 384 at scale 0.32 -->
+ <rect x="-99" y="-62" width="198" height="123" rx="10" fill="#314e63" stroke="#1d384d" stroke-width="3"/>
+ <rect x="-88" y="-47" width="176" height="18" fill="#718fa2"/>
+ <rect x="-88" y="29" width="176" height="18" fill="#718fa2"/>
+ <text x="0" y="3" font-size="16" text-anchor="middle" fill="#fff">BASE 620 × 384</text>
+ <!-- arms at x +-140, y extend outward -->
+ <rect class="arm" x="-53" y="-434" width="22" height="372" rx="5"/>
+ <rect class="arm" x="31" y="-434" width="22" height="372" rx="5"/>
+ <rect class="arm" x="-53" y="-434" width="22" height="180" fill="#7f9bad"/>
+ <rect class="arm" x="31" y="-434" width="22" height="180" fill="#7f9bad"/>
+ <!-- wedge pads at tyre contact -->
+ <rect class="wedge" x="-58" y="-466" width="32" height="88" rx="4"/>
+ <rect class="wedge" x="26" y="-466" width="32" height="88" rx="4"/>
+ <!-- tyre footprint -->
+ <rect x="-95" y="-535" width="190" height="62" rx="9" class="tire"/>
+ <text x="0" y="-497" text-anchor="middle" font-size="16" fill="#fff">PNEU 195 × 634</text>
+ <!-- roller dots, 3 on each arm -->
+ <g fill="#f5f6f7" stroke="#30495c" stroke-width="2">
+  <circle cx="-42" cy="-483" r="8"/><circle cx="-42" cy="-502" r="8"/><circle cx="-42" cy="-521" r="8"/>
+  <circle cx="42" cy="-483" r="8"/><circle cx="42" cy="-502" r="8"/><circle cx="42" cy="-521" r="8"/>
+ </g>
+ <path d="M-95 -565 L95 -565" class="dim"/>
+ <text x="0" y="-578" text-anchor="middle" class="s">Empreinte du pneu (schématique)</text>
+ <path d="M-42 -450 L-42 -90" class="dim"/>
+ <text x="-58" y="-270" class="s" text-anchor="end">Bras télescopique</text>
+ <text x="0" y="98" class="s" text-anchor="middle">Deux bras par pneu · 6 rouleaux par pneu</text>
+</g>
+<text x="55" y="1130" class="s">Centres de rouleaux : X = ±140 mm ; Y réparti sur la largeur de 195 mm.</text>
+<text x="55" y="1155" class="s">Les rouleaux portent le pneu par dessous ; aucun serrage de flanc n’est prévu.</text>
+
+<!-- PANEL 2: wheel vertical section -->
+<rect class="panel" x="605" y="120" width="635" height="520" rx="14"/>
+<text x="630" y="160" class="h">2. COUPE X–Z — CONTACT / LEVÉE</text>
+<text x="630" y="189" class="s">Contact calculé sur la courbe inférieure du pneu à X = ±140 mm.</text>
+<g transform="translate(930,510)">
+ <line x1="-260" y1="0" x2="260" y2="0" stroke="#354c5e" stroke-width="3"/>
+ <text x="250" y="24" class="s" text-anchor="end">SOL</text>
+ <!-- lifted tyre and ghost -->
+ <circle cx="0" cy="-317" r="317" class="ghost"/>
+ <circle cx="0" cy="-357" r="317" class="tire"/>
+ <!-- roller contact points -->
+ <circle cx="-140" cy="-72.6" r="15" class="roller"/>
+ <circle cx="140" cy="-72.6" r="15" class="roller"/>
+ <circle cx="-140" cy="-32.6" r="15" fill="#80bfd7" stroke="#1786ac" stroke-width="2" opacity=".8"/>
+ <circle cx="140" cy="-32.6" r="15" fill="#80bfd7" stroke="#1786ac" stroke-width="2" opacity=".8"/>
+ <line x1="-140" y1="-32.6" x2="-140" y2="-72.6" stroke="#c76824" stroke-width="3" marker-end="url(#orangeArrow)"/>
+ <line x1="140" y1="-32.6" x2="140" y2="-72.6" stroke="#c76824" stroke-width="3" marker-end="url(#orangeArrow)"/>
+ <text x="175" y="-48" class="s">+40 mm</text>
+ <line x1="-317" y1="-317" x2="317" y2="-317" class="guide"/>
+ <text x="-305" y="-327" class="s">Position initiale (fantôme bleu)</text>
+ <line x1="-357" y1="-317" x2="-357" y2="-357" class="dim"/>
+ <text x="-370" y="-335" class="s" text-anchor="end">40</text>
+</g>
+<text x="630" y="605" class="s">Rayon pneu 317,25 mm · contact initial ≈ 32,6 mm au-dessus du sol · levée verticale 40 mm.</text>
+
+<!-- PANEL 3: wedge detail -->
+<rect class="panel" x="1265" y="120" width="505" height="520" rx="14"/>
+<text x="1290" y="160" class="h">3. COIN ÉLÉVATEUR</text>
+<text x="1290" y="189" class="s">Un coin par bras ; deux vis synchronisées par cassette de pneu.</text>
+<g transform="translate(1310,275)">
+ <rect x="0" y="165" width="410" height="35" rx="4" fill="#58778e" stroke="#27445a" stroke-width="2"/>
+ <path d="M20 165 L300 165 L300 125 Z" class="wedge"/>
+ <rect x="20" y="93" width="340" height="32" rx="5" fill="#a9b7c0" stroke="#526878" stroke-width="2"/>
+ <rect x="58" y="80" width="245" height="13" class="yellow"/>
+ <line x1="302" y1="80" x2="302" y2="42" stroke="#c76824" stroke-width="3" marker-end="url(#orangeArrow)"/>
+ <text x="320" y="48" class="s">+40 mm</text>
+ <line x1="300" y1="210" x2="300" y2="165" class="dim"/>
+ <text x="315" y="192" class="s">H = 40</text>
+ <line x1="20" y1="235" x2="300" y2="235" class="dim"/>
+ <text x="160" y="256" class="s" text-anchor="middle">Course = 284,6 mm</text>
+ <text x="160" y="148" class="s" text-anchor="middle">Porte-rouleaux guidé</text>
+ <text x="160" y="282" class="s" text-anchor="middle">Coin 8° · vis TR24×5 · verrou indépendant</text>
+</g>
+<text x="1290" y="605" class="s">La vis pousse le coin ; le verrou mécanique reprend la charge en position haute.</text>
+
+<!-- PANEL 4: load / calculation summary -->
+<rect class="panel" x="605" y="665" width="1165" height="535" rx="14"/>
+<text x="630" y="705" class="h">4. PRÉ-DIMENSIONNEMENT — CAS DE CALCUL</text>
+<text x="630" y="742" class="t">Masse scénario : 1 600 kg · répartition avant/arrière 60/40 · facteur dynamique 1,5 · matériau supposé S355.</text>
+<g transform="translate(640,785)">
+ <rect x="0" y="0" width="520" height="105" rx="9" fill="#edf3f7" stroke="#bac7d1"/>
+ <text x="18" y="30" class="h">ROUE AVANT</text>
+ <text x="18" y="59" class="t">Charge de calcul : 7,06 kN</text>
+ <text x="18" y="84" class="t">Bras le plus chargé (60/40) : 4,24 kN</text>
+ <rect x="545" y="0" width="540" height="105" rx="9" fill="#edf3f7" stroke="#bac7d1"/>
+ <text x="563" y="30" class="h">BRAS PORTEUR</text>
+ <text x="563" y="59" class="t">Section équivalente : 70 × 45 mm</text>
+ <text x="563" y="84" class="t">Contrainte 120 MPa · flèche 3,77 mm · FoS 2,96</text>
+ <rect x="0" y="130" width="520" height="105" rx="9" fill="#edf3f7" stroke="#bac7d1"/>
+ <text x="18" y="160" class="h">VIS DE LEVAGE</text>
+ <text x="18" y="189" class="t">TR24×5 · poussée ≈ 1,41 kN par coin</text>
+ <text x="18" y="214" class="t">Couple ≈ 3,42 N·m par vis</text>
+ <rect x="545" y="130" width="540" height="105" rx="9" fill="#edf3f7" stroke="#bac7d1"/>
+ <text x="563" y="160" class="h">CASSETTE DE PNEU</text>
+ <text x="563" y="189" class="t">2 bras · 6 rouleaux · 2 coins synchronisés</text>
+ <text x="563" y="214" class="t">1 moteur de levage + 1 moteur de déploiement</text>
+</g>
+<text x="630" y="1080" class="s">Sécurité : butée anti-recul à bascule, broche de verrouillage mécanique, capteurs de fin de course et mesure de charge sur les appuis.</text>
+<text x="630" y="1110" class="s">Limites : masse et répartition hypothétiques ; calculs préliminaires sans fatigue, soudures, roulements, contact pneu ni essai dynamique.</text>
+<text x="630" y="1140" class="s">La cote de garde au sol globale n’est pas une cartographie de dégagement local. La simulation de passage reste à réaliser.</text>
+</svg>

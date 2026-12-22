@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Y100 — architecture fonctionnelle de protection contre la chute</title>
+  <desc id="desc">Schéma abstrait à deux niveaux : retenue locale du bloc et dispositif mécanique indépendant de retenue de charge, avec ancrage séparé du support des rails.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f5f7fa}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.title{font:700 27px sans-serif;fill:#172b4d}.subtitle{font:700 19px sans-serif;fill:#26364a}.label{font:14px sans-serif;fill:#334155}.small{font:12px sans-serif;fill:#475569}.tiny{font:11px sans-serif;fill:#64748b}.primary{fill:#6d9bc2;stroke:#28577e;stroke-width:2}.moving{fill:#e8b45a;stroke:#91631e;stroke-width:2}.keeper{fill:#5eaaa3;stroke:#216c67;stroke-width:2}.safety{fill:#d66c55;stroke:#8e3025;stroke-width:2}.anchor{fill:#64748b;stroke:#334155;stroke-width:2}.dashed{stroke:#c34c3b;stroke-width:4;stroke-dasharray:8 6;fill:none}.arrow{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arr)}.ok{font:700 17px sans-serif;fill:#166534}.warn{font:600 13px sans-serif;fill:#92400e}
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="760"/>
+  <text id="title" x="38" y="48" class="title">Y100 — protection contre la chute : deux fonctions distinctes</text>
+  <text x="38" y="77" class="label">Schéma fonctionnel, non dimensionné · ne constitue pas un plan de fabrication</text>
+
+  <g transform="translate(35,110)">
+    <rect class="panel" width="650" height="560" rx="12"/>
+    <text x="24" y="38" class="subtitle">Niveau A — retenue locale du bloc</text>
+    <text x="24" y="62" class="small">Objectif : empêcher la séparation libre du bloc si les billes sont perdues.</text>
+    <rect class="anchor" x="115" y="115" width="30" height="360"/>
+    <rect class="primary" x="145" y="115" width="55" height="360"/>
+    <rect class="moving" x="200" y="230" width="220" height="150" rx="10"/>
+    <text x="245" y="310" class="subtitle">Bloc + chariot</text>
+    <path d="M190 215 L430 215 L430 395 L190 395" class="keeper" fill="none" stroke-width="18"/>
+    <text x="24" y="510" class="label">Retenue captive autour du profil</text>
+    <text x="24" y="532" class="small">Jeu normal sans frottement, compatible avec toute la course.</text>
+    <text x="24" y="552" class="warn">Ne protège pas contre la rupture du rail ou de son support.</text>
+  </g>
+
+  <g transform="translate(715,110)">
+    <rect class="panel" width="650" height="560" rx="12"/>
+    <text x="24" y="38" class="subtitle">Niveau B — arrêt mécanique indépendant</text>
+    <text x="24" y="62" class="small">Objectif : retenir le chariot si le guidage, son support ou la transmission échoue.</text>
+    <rect class="anchor" x="95" y="105" width="30" height="365"/>
+    <rect class="primary" x="125" y="135" width="50" height="315"/>
+    <rect class="moving" x="175" y="245" width="210" height="145" rx="10"/>
+    <text x="207" y="323" class="subtitle">Chariot</text>
+    <rect class="safety" x="460" y="125" width="36" height="340"/>
+    <rect class="keeper" x="410" y="245" width="110" height="36" rx="5"/>
+    <text x="450" y="105" class="small">Crémaillère indépendante</text>
+    <path d="M390 300 C420 300 425 260 450 260" class="dashed"/>
+    <path d="M496 260 L545 260" class="arrow"/>
+    <text x="535" y="255" class="small">Ancrage</text>
+    <rect class="anchor" x="545" y="270" width="72" height="90" rx="5"/>
+    <text x="530" y="385" class="tiny">Sur un autre membre</text>
+    <text x="530" y="400" class="tiny">de châssis vérifié</text>
+    <text x="24" y="510" class="label">Engagement passif, libération commandée</text>
+    <text x="24" y="532" class="small">Ressort engagé ; ne dépend pas de l'alimentation ou du logiciel.</text>
+    <text x="24" y="552" class="warn">Ancrage séparé du pont et des vis des rails primaires.</text>
+  </g>
+
+  <g transform="translate(45,708)">
+    <rect x="0" y="-12" width="18" height="12" class="primary"/><text x="25" y="-2" class="small">Guidage primaire R1607/R1622</text>
+    <rect x="240" y="-12" width="18" height="12" class="keeper"/><text x="265" y="-2" class="small">Retenue locale</text>
+    <rect x="390" y="-12" width="18" height="12" class="safety"/><text x="415" y="-2" class="small">Arrêt secondaire indépendant</text>
+    <rect x="680" y="-12" width="18" height="12" class="anchor"/><text x="705" y="-2" class="small">Ancrage de châssis distinct</text>
+    <text x="1010" y="-2" class="ok">Exigences uniquement — aucune pièce dimensionnée</text>
+  </g>
+</svg>

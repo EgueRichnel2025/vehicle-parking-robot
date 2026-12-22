@@ -1,0 +1,110 @@
+{
+  "configuration": "retracted",
+  "vehicle": "2025 Hyundai Elantra SE (US specification)",
+  "source_body_scene": "cad/vehicle/blender/elantra_se_2025_body_reference_v1.blend",
+  "source_robot_cad": "cad/exports/robot/parking_robot_compact_v2_retracted.gltf",
+  "robot_units_per_vehicle": 2,
+  "robots_by_axle": {
+    "Front": {
+      "mesh_count": 48,
+      "bounds_m": {
+        "min": [
+          -1.6700000762939453,
+          -0.19200004637241364,
+          -2.5796902392016818e-08
+        ],
+        "max": [
+          -1.0499999523162842,
+          0.19200006127357483,
+          0.09000004082918167
+        ],
+        "dimensions": [
+          0.6200001239776611,
+          0.38400010764598846,
+          0.09000006662608406
+        ]
+      }
+    },
+    "Rear": {
+      "mesh_count": 48,
+      "bounds_m": {
+        "min": [
+          1.0499999523162842,
+          -0.19200004637241364,
+          -2.5796902392016818e-08
+        ],
+        "max": [
+          1.6700000762939453,
+          0.19200006127357483,
+          0.09000004082918167
+        ],
+        "dimensions": [
+          0.6200001239776611,
+          0.38400010764598846,
+          0.09000006662608406
+        ]
+      }
+    }
+  },
+  "vehicle_tyres": [
+    {
+      "name": "Front_Left_Tyre_195_65_R15",
+      "center_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Front_Right_Tyre_195_65_R15",
+      "center_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Rear_Left_Tyre_195_65_R15",
+      "center_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Rear_Right_Tyre_195_65_R15",
+      "center_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "nominal_inner_tire_sidewall_y_m": {
+    "front": 0.699,
+    "rear": 0.704
+  },
+  "underbody_clearance_screening": {
+    "front_installed_minimum_aabb_gap_mm": 65,
+    "rear_installed_minimum_aabb_gap_mm": 75,
+    "front_entry_sweep_minimum_aabb_gap_mm": 58,
+    "rear_entry_sweep_minimum_aabb_gap_mm": 58,
+    "aabb_intersection_count": 0,
+    "qualification": "Assumption-based component envelopes/AABB screening from robot_compact_v2_validation.json; not measured underbody geometry or a physical clearance proof."
+  },
+  "vehicle_dimensions_m": {
+    "length": 4.67614,
+    "body_width_without_mirrors": 1.82626,
+    "wheelbase": 2.72034,
+    "front_track": 1.59258,
+    "rear_track": 1.60274,
+    "minimum_global_ground_clearance": 0.1397
+  },
+  "limits": [
+    "Geometric integration only; not a multibody simulation.",
+    "The car body is a stylized visual proxy, not OEM CAD.",
+    "The 65/75 mm installed and 58 mm entry-path vertical gaps come from assumed underbody component proxies and AABB screening.",
+    "The minimum 139.7 mm ground-clearance value is global and is not a uniform free corridor.",
+    "Deployed arms are visual contact geometry; tire deformation, sidewall pressure, load distribution, braking and stability are not validated."
+  ]
+}
