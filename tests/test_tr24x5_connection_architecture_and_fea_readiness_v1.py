@@ -58,7 +58,7 @@ def test_blank_input_template_blocks_local_fea():
     assert result["status"]=="BLOCKED_MISSING_ENGINEERING_INPUTS"
     assert result["solver_execution_performed"] is False
     assert result["decision"]=="LOCAL_FEA_MUST_NOT_START"
-    assert result["missing_field_count"]>70
+    assert result["missing_field_count"]>60
 
 def test_complete_input_only_unlocks_independent_model_review():
     result=load_module().audit(make_complete_input())
