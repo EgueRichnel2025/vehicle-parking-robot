@@ -1,0 +1,357 @@
+{
+  "case": "tr24x5_floor_foot_interface_fitup_study_v1",
+  "status": "FLOOR_FOOT_INTERFACE_FITUP_ONLY_NO_ANCHOR_DESIGN",
+  "date": "2026-12-22",
+  "units": "mm",
+  "source_model": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+  "source_foot_envelope": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+  "member_candidates": [
+    {
+      "name": "SHS_50x50x4",
+      "breadth_mm": 50.0,
+      "depth_mm": 50.0,
+      "wall_mm": 4.0
+    },
+    {
+      "name": "SHS_60x60x4",
+      "breadth_mm": 60.0,
+      "depth_mm": 60.0,
+      "wall_mm": 4.0
+    },
+    {
+      "name": "SHS_80x80x5",
+      "breadth_mm": 80.0,
+      "depth_mm": 80.0,
+      "wall_mm": 5.0
+    }
+  ],
+  "inherited_visual_foot_envelope": {
+    "dimensions_xyz_mm": [
+      160.0,
+      650.0,
+      20.0
+    ],
+    "centre_z_mm": 15.0,
+    "floor_contact_reference_z_mm": 5.0,
+    "anchor_marker_positions_xy_mm": [
+      [
+        0.0,
+        -275.0
+      ],
+      [
+        0.0,
+        275.0
+      ]
+    ]
+  },
+  "configuration_count": 3,
+  "configurations": [
+    {
+      "configuration_id": "FOOT-01",
+      "base_section": {
+        "name": "SHS_50x50x4",
+        "breadth_mm": 50.0,
+        "depth_mm": 50.0,
+        "wall_mm": 4.0,
+        "used_for": [
+          "base_x",
+          "base_y"
+        ]
+      },
+      "existing_visual_foot_envelope": {
+        "dimensions_xyz_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "centre_xyz_local_mm": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "status": "INHERITED_VISUAL_ENVELOPE_NOT_A_DESIGNED_PLATE"
+      },
+      "physical_member_end_reference": {
+        "transverse_base_y_ends_mm": [
+          -295.0,
+          295.0
+        ],
+        "longitudinal_base_x_ends_mm": [
+          -500.0,
+          500.0
+        ],
+        "base_member_centerline_z_mm": 35.0,
+        "floor_support_reference_z_mm": 5.0,
+        "base_y_end_rigid_offset_xyz_mm": [
+          0.0,
+          25.0,
+          30.0
+        ],
+        "base_x_end_rigid_offset_xyz_mm": [
+          30.0,
+          0.0,
+          30.0
+        ]
+      },
+      "fitup_screen": {
+        "base_member_outer_bottom_z_mm": 10.0,
+        "base_member_outer_top_z_mm": 60.0,
+        "floor_contact_reference_z_mm": 5.0,
+        "member_bottom_to_floor_signed_gap_mm": 5.0,
+        "member_intrusion_below_floor_reference_mm": 0.0,
+        "member_clearance_above_floor_reference_mm": 5.0,
+        "existing_foot_plate_envelope_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "existing_foot_plate_outer_z_mm": [
+          5.0,
+          25.0
+        ],
+        "plate_top_to_member_bottom_signed_gap_mm": -15.0,
+        "plate_to_member_outer_envelope_interference_mm": 15.0,
+        "plate_overhang_each_side_global_x_mm": 55.0,
+        "plate_overhang_each_end_global_y_mm": 30.0,
+        "anchor_marker_local_positions_xy_mm": [
+          [
+            0.0,
+            -275.0
+          ],
+          [
+            0.0,
+            275.0
+          ]
+        ],
+        "anchor_marker_radius_mm_visual_only": 10.0,
+        "anchor_marker_to_transverse_member_centerline_x_mm": 0.0,
+        "anchor_marker_to_longitudinal_rail_centerline_y_mm": 5.0,
+        "anchor_marker_inside_longitudinal_member_outer_envelope": true,
+        "anchor_marker_margin_inside_longitudinal_outer_envelope_mm": 20.0,
+        "anchor_marker_to_transverse_member_physical_open_end_y_mm": 20.0,
+        "anchor_marker_requires_undefined_member_wall_penetrations": true,
+        "base_member_crossing_count": 2,
+        "base_member_crossing_outer_envelope_overlap_box_mm": [
+          50.0,
+          50.0,
+          50.0
+        ],
+        "base_member_crossing_outer_envelope_overlap_volume_mm3": 125000.0,
+        "interpretation": "EXISTING_VISUAL_FOOT_ENVELOPE_AND_MEMBER_AXIS_INTERSECTIONS_ONLY_NOT_AN_ANCHOR_OR_FOOTING_DESIGN"
+      },
+      "anchor_and_plate_design_status": "UNDEFINED_NO_HOLES_OR_ANCHORS",
+      "selection_status": "UNSELECTED_CANDIDATE"
+    },
+    {
+      "configuration_id": "FOOT-02",
+      "base_section": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0,
+        "used_for": [
+          "base_x",
+          "base_y"
+        ]
+      },
+      "existing_visual_foot_envelope": {
+        "dimensions_xyz_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "centre_xyz_local_mm": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "status": "INHERITED_VISUAL_ENVELOPE_NOT_A_DESIGNED_PLATE"
+      },
+      "physical_member_end_reference": {
+        "transverse_base_y_ends_mm": [
+          -295.0,
+          295.0
+        ],
+        "longitudinal_base_x_ends_mm": [
+          -500.0,
+          500.0
+        ],
+        "base_member_centerline_z_mm": 35.0,
+        "floor_support_reference_z_mm": 5.0,
+        "base_y_end_rigid_offset_xyz_mm": [
+          0.0,
+          25.0,
+          30.0
+        ],
+        "base_x_end_rigid_offset_xyz_mm": [
+          30.0,
+          0.0,
+          30.0
+        ]
+      },
+      "fitup_screen": {
+        "base_member_outer_bottom_z_mm": 5.0,
+        "base_member_outer_top_z_mm": 65.0,
+        "floor_contact_reference_z_mm": 5.0,
+        "member_bottom_to_floor_signed_gap_mm": 0.0,
+        "member_intrusion_below_floor_reference_mm": 0.0,
+        "member_clearance_above_floor_reference_mm": 0.0,
+        "existing_foot_plate_envelope_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "existing_foot_plate_outer_z_mm": [
+          5.0,
+          25.0
+        ],
+        "plate_top_to_member_bottom_signed_gap_mm": -20.0,
+        "plate_to_member_outer_envelope_interference_mm": 20.0,
+        "plate_overhang_each_side_global_x_mm": 50.0,
+        "plate_overhang_each_end_global_y_mm": 30.0,
+        "anchor_marker_local_positions_xy_mm": [
+          [
+            0.0,
+            -275.0
+          ],
+          [
+            0.0,
+            275.0
+          ]
+        ],
+        "anchor_marker_radius_mm_visual_only": 10.0,
+        "anchor_marker_to_transverse_member_centerline_x_mm": 0.0,
+        "anchor_marker_to_longitudinal_rail_centerline_y_mm": 5.0,
+        "anchor_marker_inside_longitudinal_member_outer_envelope": true,
+        "anchor_marker_margin_inside_longitudinal_outer_envelope_mm": 25.0,
+        "anchor_marker_to_transverse_member_physical_open_end_y_mm": 20.0,
+        "anchor_marker_requires_undefined_member_wall_penetrations": true,
+        "base_member_crossing_count": 2,
+        "base_member_crossing_outer_envelope_overlap_box_mm": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "base_member_crossing_outer_envelope_overlap_volume_mm3": 216000.0,
+        "interpretation": "EXISTING_VISUAL_FOOT_ENVELOPE_AND_MEMBER_AXIS_INTERSECTIONS_ONLY_NOT_AN_ANCHOR_OR_FOOTING_DESIGN"
+      },
+      "anchor_and_plate_design_status": "UNDEFINED_NO_HOLES_OR_ANCHORS",
+      "selection_status": "UNSELECTED_CANDIDATE"
+    },
+    {
+      "configuration_id": "FOOT-03",
+      "base_section": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0,
+        "used_for": [
+          "base_x",
+          "base_y"
+        ]
+      },
+      "existing_visual_foot_envelope": {
+        "dimensions_xyz_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "centre_xyz_local_mm": [
+          0.0,
+          0.0,
+          15.0
+        ],
+        "status": "INHERITED_VISUAL_ENVELOPE_NOT_A_DESIGNED_PLATE"
+      },
+      "physical_member_end_reference": {
+        "transverse_base_y_ends_mm": [
+          -295.0,
+          295.0
+        ],
+        "longitudinal_base_x_ends_mm": [
+          -500.0,
+          500.0
+        ],
+        "base_member_centerline_z_mm": 35.0,
+        "floor_support_reference_z_mm": 5.0,
+        "base_y_end_rigid_offset_xyz_mm": [
+          0.0,
+          25.0,
+          30.0
+        ],
+        "base_x_end_rigid_offset_xyz_mm": [
+          30.0,
+          0.0,
+          30.0
+        ]
+      },
+      "fitup_screen": {
+        "base_member_outer_bottom_z_mm": -5.0,
+        "base_member_outer_top_z_mm": 75.0,
+        "floor_contact_reference_z_mm": 5.0,
+        "member_bottom_to_floor_signed_gap_mm": -10.0,
+        "member_intrusion_below_floor_reference_mm": 10.0,
+        "member_clearance_above_floor_reference_mm": 0.0,
+        "existing_foot_plate_envelope_mm": [
+          160.0,
+          650.0,
+          20.0
+        ],
+        "existing_foot_plate_outer_z_mm": [
+          5.0,
+          25.0
+        ],
+        "plate_top_to_member_bottom_signed_gap_mm": -30.0,
+        "plate_to_member_outer_envelope_interference_mm": 30.0,
+        "plate_overhang_each_side_global_x_mm": 40.0,
+        "plate_overhang_each_end_global_y_mm": 30.0,
+        "anchor_marker_local_positions_xy_mm": [
+          [
+            0.0,
+            -275.0
+          ],
+          [
+            0.0,
+            275.0
+          ]
+        ],
+        "anchor_marker_radius_mm_visual_only": 10.0,
+        "anchor_marker_to_transverse_member_centerline_x_mm": 0.0,
+        "anchor_marker_to_longitudinal_rail_centerline_y_mm": 5.0,
+        "anchor_marker_inside_longitudinal_member_outer_envelope": true,
+        "anchor_marker_margin_inside_longitudinal_outer_envelope_mm": 35.0,
+        "anchor_marker_to_transverse_member_physical_open_end_y_mm": 20.0,
+        "anchor_marker_requires_undefined_member_wall_penetrations": true,
+        "base_member_crossing_count": 2,
+        "base_member_crossing_outer_envelope_overlap_box_mm": [
+          80.0,
+          80.0,
+          80.0
+        ],
+        "base_member_crossing_outer_envelope_overlap_volume_mm3": 512000.0,
+        "interpretation": "EXISTING_VISUAL_FOOT_ENVELOPE_AND_MEMBER_AXIS_INTERSECTIONS_ONLY_NOT_AN_ANCHOR_OR_FOOTING_DESIGN"
+      },
+      "anchor_and_plate_design_status": "UNDEFINED_NO_HOLES_OR_ANCHORS",
+      "selection_status": "UNSELECTED_CANDIDATE"
+    }
+  ],
+  "screening_method": "Plan and height envelope comparison using inherited coordinates. Member crossings are outer-envelope intersections only; marker axes are visual placeholders. No physical plate, anchor, hole, concrete or contact design.",
+  "not_included": [
+    "plate thickness or final dimensions",
+    "anchor product, diameter, embedment or hole",
+    "edge-distance or concrete breakout check",
+    "grout/contact specification",
+    "rebar and slab data",
+    "member cut/cope geometry",
+    "welds or bolts",
+    "material grade",
+    "local FEA"
+  ],
+  "decision": "DO_NOT_FABRICATE_OR_LOAD_FROM_THIS_STUDY",
+  "exports": {
+    "blend": "cad/assemblies/test-benches/tr24x5_floor_foot_interface_fitup_study_v1/tr24x5_floor_foot_interface_fitup_study_v1.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_floor_foot_interface_fitup_study_v1/tr24x5_floor_foot_interface_fitup_study_v1.glb",
+    "overview_png": "cad/assemblies/test-benches/tr24x5_floor_foot_interface_fitup_study_v1/renders/tr24x5_floor_foot_interface_fitup_study_v1_overview.png",
+    "manifest": "cad/assemblies/test-benches/tr24x5_floor_foot_interface_fitup_study_v1/tr24x5_floor_foot_interface_fitup_study_v1.json"
+  }
+}
