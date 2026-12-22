@@ -1,0 +1,71 @@
+{
+  "case": "tr24x5_supplier_offer_audit_v1",
+  "status": "OFFER_INTAKE_AUDIT_ONLY_NO_MATERIAL_SELECTION_OR_APPROVAL",
+  "input_csv": "simulation/inputs/mechanical-design/tr24x5_supplier_offer_intake_v1.csv",
+  "supplier_count": 4,
+  "profile_line_count": 7,
+  "supplier_profile_rows": 28,
+  "technical_review_status_counts": {
+    "NOT_SENT": 28
+  },
+  "commercial_completeness_counts": {
+    "NO_OFFER": 28
+  },
+  "supplier_summaries": {
+    "DECOUPE_LASER": {
+      "profile_rows": 7,
+      "technical_status_counts": {
+        "NOT_SENT": 7
+      },
+      "commercial_status_counts": {
+        "NO_OFFER": 7
+      },
+      "responses_received": 0
+    },
+    "JLO": {
+      "profile_rows": 7,
+      "technical_status_counts": {
+        "NOT_SENT": 7
+      },
+      "commercial_status_counts": {
+        "NO_OFFER": 7
+      },
+      "responses_received": 0
+    },
+    "KODAMA": {
+      "profile_rows": 7,
+      "technical_status_counts": {
+        "NOT_SENT": 7
+      },
+      "commercial_status_counts": {
+        "NO_OFFER": 7
+      },
+      "responses_received": 0
+    },
+    "SIAB": {
+      "profile_rows": 7,
+      "technical_status_counts": {
+        "NOT_SENT": 7
+      },
+      "commercial_status_counts": {
+        "NO_OFFER": 7
+      },
+      "responses_received": 0
+    }
+  },
+  "ready_for_independent_engineering_review": 0,
+  "supplier_responses_received": 0,
+  "material_selected": false,
+  "engineering_approved": false,
+  "fabrication_release": false,
+  "structural_release": false,
+  "limitations": [
+    "The audit checks declared CSV fields only; it does not authenticate certificates, laboratory reports, mill markings or supplier identity.",
+    "A 3.1 certificate declaration and heat/lot text must be checked against the actual certificate and delivered product.",
+    "S355J2H is a quotation reference, not an approved project material. Alternate grades require a separate engineering decision.",
+    "No design tolerance, section substitution, product standard edition or orientation is automatically accepted by this script.",
+    "Commercial completeness does not imply technical suitability, and technical completeness does not imply commercial preference.",
+    "READY_FOR_INDEPENDENT_ENGINEERING_REVIEW is not material approval, structural release, fabrication release or permission to load the bench."
+  ],
+  "next_action": "Enter dated supplier responses in the intake CSV, attach and verify source documents separately, then submit technically complete offers for independent engineering review."
+}
