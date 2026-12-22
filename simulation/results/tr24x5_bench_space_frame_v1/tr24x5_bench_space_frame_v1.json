@@ -1,0 +1,926 @@
+{
+  "study": "tr24x5_bench_space_frame_v1",
+  "status": "PRELIMINARY_3D_SPACE_FRAME_SCREEN_NO_STRUCTURAL_RELEASE",
+  "scope": "Linear elastic 3D space-frame finite-element model with Euler-Bernoulli beam elements, 6 DOF/node, axial/biaxial bending/torsion and rectangular base grillage. Not shell/solid FEA or connection design.",
+  "input_basis": {
+    "cad_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json",
+    "cad_manifest_sha256": "60f4fe9743f46e41beeead4868aeaeb85d22902c543344a7a7d3325af541eb75",
+    "cad_builder": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+    "cad_builder_sha256": "9e9368279ee4cb9f4e2b00ae7f91ff5343ed432088cc16f4a08e743f3137551f",
+    "load_envelope": "simulation/results/tr24x5_dual_screw_bench_instrumentation_v1/tr24x5_dual_screw_bench_instrumentation_v1.json",
+    "load_envelope_sha256": "26440790f2951fd70d4289250159dabd7db12a61f10284f7174bca23e44e3fae"
+  },
+  "geometry": {
+    "portal_column_centres_x_mm": [
+      -470.0,
+      470.0
+    ],
+    "base_rail_centres_y_mm": [
+      -270.0,
+      270.0
+    ],
+    "base_frame_centreline_z_mm": 35.0,
+    "crosshead_centreline_z_mm": 1100.0,
+    "portal_column_centreline_length_mm": 1065.0,
+    "base_plan_span_x_mm": 940.0,
+    "base_plan_span_y_mm": 540.0,
+    "four_floor_support_points": [
+      "front_left",
+      "front_right",
+      "rear_right",
+      "rear_left"
+    ],
+    "test_article_support_span_mm": 280.0,
+    "ram_eccentricity_x_cases_mm": [
+      -120.0,
+      0.0,
+      120.0
+    ],
+    "out_of_plane_ram_eccentricity_in_main_sweep_mm": 0.0,
+    "out_of_plane_offset_sensitivity_mm": [
+      -50.0,
+      0.0,
+      50.0
+    ],
+    "out_of_plane_offset_sensitivity_status": "illustrative only; +/-50 mm lie within the concept platen half-width but are not measured tolerances or approved load positions"
+  },
+  "load_basis": {
+    "payload_force_N": 7063.200000000001,
+    "source_project_case_kg": 720.0,
+    "load_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "multipliers_are_sensitivity_values_not_code_factors": true,
+    "fixture_tare_and_self_weight": "not included; actual mass distribution and tare have not been established",
+    "dynamic_impact_or_stall_load": "not included"
+  },
+  "material_assumptions": {
+    "elastic_modulus_MPa": 210000.0,
+    "poisson_ratio": 0.3,
+    "shear_modulus_MPa": 80769.23076923077,
+    "assumed_yield_strength_MPa": 355.0,
+    "material_selected": false,
+    "allowable_stress_or_code_factor": null
+  },
+  "section_candidates": {
+    "crosshead": [
+      {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      }
+    ],
+    "columns": [
+      {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0
+      }
+    ],
+    "base_grillage": [
+      {
+        "name": "SHS_50x50x4",
+        "breadth_mm": 50.0,
+        "depth_mm": 50.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      }
+    ],
+    "all_profiles_are_ideal_sharp_corner_hollow_rectangles": true
+  },
+  "solver": {
+    "element": "3D Euler-Bernoulli frame beam element",
+    "degrees_of_freedom_per_node": [
+      "Ux",
+      "Uy",
+      "Uz",
+      "Rx",
+      "Ry",
+      "Rz"
+    ],
+    "stiffness_terms": [
+      "EA axial",
+      "GJ torsion",
+      "EIz bending",
+      "EIy bending"
+    ],
+    "joints": "perfectly rigid node compatibility at member intersections",
+    "base_boundary_conditions": [
+      "fixed",
+      "pinned"
+    ],
+    "self_weight": false,
+    "shear_deformation": false,
+    "geometric_nonlinearity_and_second_order": false,
+    "local_plate_or_shell_behavior": false,
+    "weld_bolt_anchor_contact_or_joint_spring": false,
+    "stress": "member-end axial + biaxial bending normal-stress envelope and Bredt thin-wall torsional shear envelope; not local peak stress"
+  },
+  "equilibrium_verification": {
+    "case_count": 486,
+    "maximum_absolute_global_force_residual_N": 1.4695160643896088e-09,
+    "maximum_absolute_global_moment_residual_Nm": 6.320988177321851e-11,
+    "all_cases_in_global_equilibrium": true
+  },
+  "out_of_plane_load_line_sensitivity": {
+    "case_count": 18,
+    "results_csv": "simulation/results/tr24x5_bench_space_frame_v1/out_of_plane_offset_sensitivity_v1.csv",
+    "interpretation": "equivalent nodal torsional couple for a vertical load line shifted in global Y; no physical bracket/seat model"
+  },
+  "mesh_subdivision_sensitivity": {
+    "case_count": 16,
+    "results_csv": "simulation/results/tr24x5_bench_space_frame_v1/mesh_refinement_v1.csv",
+    "spreads": {
+      "fixed_ecc_+0": {
+        "ram_displacement_peak_to_peak_mm": 9.103828801926284e-14,
+        "stress_envelope_peak_to_peak_MPa": 6.0893512454640586e-12,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "fixed_ecc_+120": {
+        "ram_displacement_peak_to_peak_mm": 6.968869925572108e-13,
+        "stress_envelope_peak_to_peak_MPa": 4.8039794364740374e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "pinned_ecc_+0": {
+        "ram_displacement_peak_to_peak_mm": 2.1305179842556754e-13,
+        "stress_envelope_peak_to_peak_MPa": 1.2676082405960187e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "pinned_ecc_+120": {
+        "ram_displacement_peak_to_peak_mm": 3.8258285428582894e-13,
+        "stress_envelope_peak_to_peak_MPa": 3.318945118735428e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      }
+    },
+    "interpretation": "The exact prismatic beam response should be invariant to subdivision. This checks implementation/segmentation only and does not establish shell/solid mesh convergence."
+  },
+  "service_envelope_findings": {
+    "maximum_member_stress_envelope_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": -120.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_100x100x6",
+      "base_candidate": "SHS_50x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            325.72423446779385,
+            5.684341886080802e-14,
+            2216.642553191503
+          ],
+          "reaction_moment_Nm": [
+            2.3283064365386963e-13,
+            1.8189894035458565e-15,
+            1.4551915228366852e-14
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -325.7242344677934,
+            -5.684341886080802e-14,
+            1314.9574468085175
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -325.7242344677934,
+            5.684341886080802e-14,
+            1314.9574468085175
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            325.72423446779385,
+            -5.684341886080802e-14,
+            2216.642553191503
+          ],
+          "reaction_moment_Nm": [
+            -2.3283064365386963e-13,
+            1.8189894035458565e-15,
+            -1.4551915228366852e-14
+          ]
+        }
+      },
+      "global_force_residual_N": [
+        9.094947017729282e-13,
+        0.0,
+        4.001776687800884e-11
+      ],
+      "global_moment_residual_Nm": [
+        0.0,
+        6.366462912410498e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        0.11917386400809687,
+        0.0,
+        -0.5237874881569983
+      ],
+      "ram_displacement_magnitude_mm": 0.5371738476624099,
+      "maximum_top_translation_magnitude_mm": 0.5371738476624099,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 1880.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 18.318234261966225,
+          "max_shear_local_z_N": 5.684341886080802e-14,
+          "max_torsion_Nm": 15.677018572220478,
+          "max_bending_moment_local_y_Nm": 16.044119386960958,
+          "max_bending_moment_local_z_Nm": 16.536957381625566,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 1.5337060450766677,
+          "max_bending_stress_z_MPa": 1.580817924104124,
+          "max_absolute_normal_stress_envelope_MPa": 3.1145239691807918,
+          "max_torsional_shear_envelope_MPa": 0.9260998683967673,
+          "max_von_mises_envelope_MPa": 3.503318777007768
+        },
+        "base_y": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1080.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 2234.9607874534704,
+          "max_shear_local_z_N": 325.7242344677939,
+          "max_torsion_Nm": 16.53695738162556,
+          "max_bending_moment_local_y_Nm": 71.90142391934344,
+          "max_bending_moment_local_z_Nm": 587.7623940402163,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 6.873275239047279,
+          "max_bending_stress_z_MPa": 56.18599033492768,
+          "max_absolute_normal_stress_envelope_MPa": 63.05926557397496,
+          "max_torsional_shear_envelope_MPa": 0.9768996562869541,
+          "max_von_mises_envelope_MPa": 63.059304204666155
+        },
+        "column": {
+          "candidate": "SHS_100x100x6",
+          "member_count": 2,
+          "total_member_length_mm": 2130.0,
+          "max_axial_force_N": 4469.921574906941,
+          "max_shear_local_y_N": 0.0,
+          "max_shear_local_z_N": 651.448468935587,
+          "max_torsion_Nm": 0.0,
+          "max_bending_moment_local_y_Nm": 695.1569850656454,
+          "max_bending_moment_local_z_Nm": 0.0,
+          "max_axial_stress_MPa": 1.9813482158275446,
+          "max_bending_stress_y_MPa": 10.419419346210605,
+          "max_bending_stress_z_MPa": 0.0,
+          "max_absolute_normal_stress_envelope_MPa": 12.40076756203815,
+          "max_torsional_shear_envelope_MPa": 0.0,
+          "max_von_mises_envelope_MPa": 12.40076756203815
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 940.0,
+          "max_axial_force_N": 651.4484689355886,
+          "max_shear_local_y_N": 4469.9215749069135,
+          "max_shear_local_z_N": 0.0,
+          "max_torsion_Nm": 0.0,
+          "max_bending_moment_local_y_Nm": 0.0,
+          "max_bending_moment_local_z_Nm": 869.3155661517733,
+          "max_axial_stress_MPa": 0.6169019592193073,
+          "max_bending_stress_y_MPa": 0.0,
+          "max_bending_stress_z_MPa": 43.73166684198795,
+          "max_absolute_normal_stress_envelope_MPa": 44.34856880120726,
+          "max_torsional_shear_envelope_MPa": 0.0,
+          "max_von_mises_envelope_MPa": 44.34856880120726
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 63.059304204666155,
+      "maximum_member_envelope_over_assumed_yield": 0.17763184283004552,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_ONLY"
+    },
+    "maximum_ram_displacement_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 0.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "SHS_50x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            234.5309041352155,
+            3.907985046680551e-13,
+            1765.7999999999956
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -234.53090413521096,
+            -3.907985046680551e-13,
+            1765.7999999999984
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            7.275957614183426e-15,
+            -1.4551915228366852e-14
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -234.53090413521096,
+            3.907985046680551e-13,
+            1765.7999999999984
+          ],
+          "reaction_moment_Nm": [
+            -1.1641532182693482e-13,
+            7.275957614183426e-15,
+            1.4551915228366852e-14
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            234.5309041352155,
+            -3.907985046680551e-13,
+            1765.7999999999956
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        }
+      },
+      "global_force_residual_N": [
+        9.094947017729282e-12,
+        0.0,
+        -1.2732925824820995e-11
+      ],
+      "global_moment_residual_Nm": [
+        -5.684341886080802e-14,
+        -2.0463630789890885e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        1.1354296146120575e-16,
+        -1.875105681933863e-17,
+        -0.8217076726585909
+      ],
+      "ram_displacement_magnitude_mm": 0.8217076726585909,
+      "maximum_top_translation_magnitude_mm": 0.8217076726585909,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 1880.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 1.4210854715202004e-14,
+          "max_shear_local_z_N": 3.907985046680551e-13,
+          "max_torsion_Nm": 2.1827872842550278e-14,
+          "max_bending_moment_local_y_Nm": 11.55223169693063,
+          "max_bending_moment_local_z_Nm": 31.413658486816477,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 1.1043128737939947,
+          "max_bending_stress_z_MPa": 3.00292691404177,
+          "max_absolute_normal_stress_envelope_MPa": 4.1072397878357645,
+          "max_torsional_shear_envelope_MPa": 1.2894537359729607e-15,
+          "max_von_mises_envelope_MPa": 4.1072397878357645
+        },
+        "base_y": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1080.0,
+          "max_axial_force_N": 8.400838972942759e-16,
+          "max_shear_local_y_N": 1765.7999999999993,
+          "max_shear_local_z_N": 234.53090413521554,
+          "max_torsion_Nm": 31.413658486816477,
+          "max_bending_moment_local_y_Nm": 51.771112419577584,
+          "max_bending_moment_local_z_Nm": 476.7659999999998,
+          "max_axial_stress_MPa": 1.1414183387150489e-18,
+          "max_bending_stress_y_MPa": 4.948957693669343,
+          "max_bending_stress_z_MPa": 45.575508300024445,
+          "max_absolute_normal_stress_envelope_MPa": 50.524465993693745,
+          "max_torsional_shear_envelope_MPa": 1.8557217915179864,
+          "max_von_mises_envelope_MPa": 50.62660144677361
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2130.0,
+          "max_axial_force_N": 3531.600000000006,
+          "max_shear_local_y_N": 1.680167794588547e-15,
+          "max_shear_local_z_N": 469.0618082704633,
+          "max_torsion_Nm": 7.896788634565841e-16,
+          "max_bending_moment_local_y_Nm": 436.7235088344103,
+          "max_bending_moment_local_z_Nm": 2.1510065420823854e-15,
+          "max_axial_stress_MPa": 3.9415178571428635,
+          "max_bending_stress_y_MPa": 27.83459183730917,
+          "max_bending_stress_z_MPa": 1.3709449554946312e-16,
+          "max_absolute_normal_stress_envelope_MPa": 31.776109694452032,
+          "max_torsional_shear_envelope_MPa": 3.1476357758951855e-17,
+          "max_von_mises_envelope_MPa": 31.776109694452032
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 940.0,
+          "max_axial_force_N": 469.06180827046353,
+          "max_shear_local_y_N": 3531.600000000002,
+          "max_shear_local_z_N": 1.680167794588465e-15,
+          "max_torsion_Nm": 3.616278408455824e-16,
+          "max_bending_moment_local_y_Nm": 7.896788634565791e-16,
+          "max_bending_moment_local_z_Nm": 1223.128491165591,
+          "max_axial_stress_MPa": 0.44418731843793896,
+          "max_bending_stress_y_MPa": 3.351095122626032e-17,
+          "max_bending_stress_z_MPa": 61.53053018178479,
+          "max_absolute_normal_stress_envelope_MPa": 61.97471750022273,
+          "max_torsional_shear_envelope_MPa": 1.062111844588764e-17,
+          "max_von_mises_envelope_MPa": 61.97471750022273
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 61.97471750022273,
+      "maximum_member_envelope_over_assumed_yield": 0.17457666901471192,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_ONLY"
+    },
+    "maximum_top_translation_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 0.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "SHS_50x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            234.5309041352155,
+            3.907985046680551e-13,
+            1765.7999999999956
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -234.53090413521096,
+            -3.907985046680551e-13,
+            1765.7999999999984
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            7.275957614183426e-15,
+            -1.4551915228366852e-14
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -234.53090413521096,
+            3.907985046680551e-13,
+            1765.7999999999984
+          ],
+          "reaction_moment_Nm": [
+            -1.1641532182693482e-13,
+            7.275957614183426e-15,
+            1.4551915228366852e-14
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            234.5309041352155,
+            -3.907985046680551e-13,
+            1765.7999999999956
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            3.637978807091713e-15,
+            0.0
+          ]
+        }
+      },
+      "global_force_residual_N": [
+        9.094947017729282e-12,
+        0.0,
+        -1.2732925824820995e-11
+      ],
+      "global_moment_residual_Nm": [
+        -5.684341886080802e-14,
+        -2.0463630789890885e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        1.1354296146120575e-16,
+        -1.875105681933863e-17,
+        -0.8217076726585909
+      ],
+      "ram_displacement_magnitude_mm": 0.8217076726585909,
+      "maximum_top_translation_magnitude_mm": 0.8217076726585909,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 1880.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 1.4210854715202004e-14,
+          "max_shear_local_z_N": 3.907985046680551e-13,
+          "max_torsion_Nm": 2.1827872842550278e-14,
+          "max_bending_moment_local_y_Nm": 11.55223169693063,
+          "max_bending_moment_local_z_Nm": 31.413658486816477,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 1.1043128737939947,
+          "max_bending_stress_z_MPa": 3.00292691404177,
+          "max_absolute_normal_stress_envelope_MPa": 4.1072397878357645,
+          "max_torsional_shear_envelope_MPa": 1.2894537359729607e-15,
+          "max_von_mises_envelope_MPa": 4.1072397878357645
+        },
+        "base_y": {
+          "candidate": "SHS_50x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1080.0,
+          "max_axial_force_N": 8.400838972942759e-16,
+          "max_shear_local_y_N": 1765.7999999999993,
+          "max_shear_local_z_N": 234.53090413521554,
+          "max_torsion_Nm": 31.413658486816477,
+          "max_bending_moment_local_y_Nm": 51.771112419577584,
+          "max_bending_moment_local_z_Nm": 476.7659999999998,
+          "max_axial_stress_MPa": 1.1414183387150489e-18,
+          "max_bending_stress_y_MPa": 4.948957693669343,
+          "max_bending_stress_z_MPa": 45.575508300024445,
+          "max_absolute_normal_stress_envelope_MPa": 50.524465993693745,
+          "max_torsional_shear_envelope_MPa": 1.8557217915179864,
+          "max_von_mises_envelope_MPa": 50.62660144677361
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2130.0,
+          "max_axial_force_N": 3531.600000000006,
+          "max_shear_local_y_N": 1.680167794588547e-15,
+          "max_shear_local_z_N": 469.0618082704633,
+          "max_torsion_Nm": 7.896788634565841e-16,
+          "max_bending_moment_local_y_Nm": 436.7235088344103,
+          "max_bending_moment_local_z_Nm": 2.1510065420823854e-15,
+          "max_axial_stress_MPa": 3.9415178571428635,
+          "max_bending_stress_y_MPa": 27.83459183730917,
+          "max_bending_stress_z_MPa": 1.3709449554946312e-16,
+          "max_absolute_normal_stress_envelope_MPa": 31.776109694452032,
+          "max_torsional_shear_envelope_MPa": 3.1476357758951855e-17,
+          "max_von_mises_envelope_MPa": 31.776109694452032
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 940.0,
+          "max_axial_force_N": 469.06180827046353,
+          "max_shear_local_y_N": 3531.600000000002,
+          "max_shear_local_z_N": 1.680167794588465e-15,
+          "max_torsion_Nm": 3.616278408455824e-16,
+          "max_bending_moment_local_y_Nm": 7.896788634565791e-16,
+          "max_bending_moment_local_z_Nm": 1223.128491165591,
+          "max_axial_stress_MPa": 0.44418731843793896,
+          "max_bending_stress_y_MPa": 3.351095122626032e-17,
+          "max_bending_stress_z_MPa": 61.53053018178479,
+          "max_absolute_normal_stress_envelope_MPa": 61.97471750022273,
+          "max_torsional_shear_envelope_MPa": 1.062111844588764e-17,
+          "max_von_mises_envelope_MPa": 61.97471750022273
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 61.97471750022273,
+      "maximum_member_envelope_over_assumed_yield": 0.17457666901471192,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_ONLY"
+    },
+    "maximum_corner_support_reaction_case": {
+      "base_condition": "fixed",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": -120.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_100x100x6",
+      "base_candidate": "SHS_80x80x5",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            386.1510955102175,
+            0.0,
+            2287.295824963213
+          ],
+          "reaction_moment_Nm": [
+            308.7849363700338,
+            32.770478393064515,
+            -52.13039789387937
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -386.1510955102061,
+            0.0,
+            1244.3041750367843
+          ],
+          "reaction_moment_Nm": [
+            167.9810636299659,
+            -99.18455385848088,
+            52.130397893877834
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            -386.1510955102061,
+            0.0,
+            1244.3041750367843
+          ],
+          "reaction_moment_Nm": [
+            -167.9810636299659,
+            -99.18455385848088,
+            -52.130397893877834
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            270.0,
+            35.0
+          ],
+          "reaction_force_N": [
+            386.1510955102175,
+            0.0,
+            2287.295824963213
+          ],
+          "reaction_moment_Nm": [
+            -308.7849363700338,
+            32.770478393064515,
+            52.13039789387937
+          ]
+        }
+      },
+      "global_force_residual_N": [
+        2.2737367544323206e-11,
+        0.0,
+        -6.366462912410498e-12
+      ],
+      "global_moment_residual_Nm": [
+        0.0,
+        1.0686562745831907e-11,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        0.11022892925052512,
+        0.0,
+        -0.2978977427385158
+      ],
+      "ram_displacement_magnitude_mm": 0.31763734347903777,
+      "maximum_top_translation_magnitude_mm": 0.31763734347903777,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "SHS_80x80x5",
+          "member_count": 2,
+          "total_member_length_mm": 1880.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 0.0,
+          "max_shear_local_z_N": 0.0,
+          "max_torsion_Nm": 0.0,
+          "max_bending_moment_local_y_Nm": 0.0,
+          "max_bending_moment_local_z_Nm": 0.0,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 0.0,
+          "max_bending_stress_z_MPa": 0.0,
+          "max_absolute_normal_stress_envelope_MPa": 0.0,
+          "max_torsional_shear_envelope_MPa": 0.0,
+          "max_von_mises_envelope_MPa": 0.0
+        },
+        "base_y": {
+          "candidate": "SHS_80x80x5",
+          "member_count": 4,
+          "total_member_length_mm": 1080.0,
+          "max_axial_force_N": 0.0,
+          "max_shear_local_y_N": 2287.295824963213,
+          "max_shear_local_z_N": 386.1510955102175,
+          "max_torsion_Nm": 99.18455385848088,
+          "max_bending_moment_local_y_Nm": 52.13039789387937,
+          "max_bending_moment_local_z_Nm": 308.7849363700338,
+          "max_axial_stress_MPa": 0.0,
+          "max_bending_stress_y_MPa": 1.4762590554018935,
+          "max_bending_stress_z_MPa": 8.744352180390337,
+          "max_absolute_normal_stress_envelope_MPa": 10.22061123579223,
+          "max_torsional_shear_envelope_MPa": 1.7632809574841046,
+          "max_von_mises_envelope_MPa": 10.270302544863295
+        },
+        "column": {
+          "candidate": "SHS_100x100x6",
+          "member_count": 2,
+          "total_member_length_mm": 2130.0,
+          "max_axial_force_N": 4574.591649926425,
+          "max_shear_local_y_N": 0.0,
+          "max_shear_local_z_N": 772.3021910204309,
+          "max_torsion_Nm": 0.0,
+          "max_bending_moment_local_y_Nm": 756.9608766506298,
+          "max_bending_moment_local_z_Nm": 0.0,
+          "max_axial_stress_MPa": 2.027744525676607,
+          "max_bending_stress_y_MPa": 11.345772209644581,
+          "max_bending_stress_z_MPa": 0.0,
+          "max_absolute_normal_stress_envelope_MPa": 13.373516735321187,
+          "max_torsional_shear_envelope_MPa": 0.0,
+          "max_von_mises_envelope_MPa": 13.373516735321187
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 940.0,
+          "max_axial_force_N": 772.3021910204407,
+          "max_shear_local_y_N": 4574.591649926422,
+          "max_shear_local_z_N": 0.0,
+          "max_torsion_Nm": 0.0,
+          "max_bending_moment_local_y_Nm": 0.0,
+          "max_bending_moment_local_z_Nm": 844.1462008236185,
+          "max_axial_stress_MPa": 0.7313467717996597,
+          "max_bending_stress_y_MPa": 0.0,
+          "max_bending_stress_z_MPa": 42.46550028290096,
+          "max_absolute_normal_stress_envelope_MPa": 43.19684705470062,
+          "max_torsional_shear_envelope_MPa": 0.0,
+          "max_von_mises_envelope_MPa": 43.19684705470062
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 43.19684705470062,
+      "maximum_member_envelope_over_assumed_yield": 0.12168125930901583,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_ONLY"
+    }
+  },
+  "results_csv": "simulation/results/tr24x5_bench_space_frame_v1/space_frame_case_sweep_v1.csv",
+  "not_modelled": [
+    "local beam-to-column joint plates, end plates, gussets, stiffeners and their welds/bolts",
+    "base plates, anchor rods, grout, concrete/floor strength, pull-out and breakout",
+    "solid/shell stress concentrations, local plate bending and local/distortional buckling",
+    "section corner radii, manufacturing tolerances, residual stress and initial imperfections",
+    "physical out-of-plane ram/bracket, actuator seat and contact details; only an equivalent nodal-couple sensitivity is included",
+    "load-cell pedestals, spherical seats, lower fixture and contact load transfer details",
+    "vehicle/fixture tare distribution, self-weight, dynamic impact, actuator jam/stall and end-stop energy",
+    "fatigue, fracture, plasticity, stability design code load combinations and machinery safety"
+  ],
+  "decision": {
+    "status": "DO_NOT_RELEASE_FOR_FABRICATION_OR_LOADING",
+    "reason": "The space-frame beam model includes the base grillage and 3D member actions but rigid joints and floor supports remain idealized; no local connection, plate, weld, anchor, floor or solid stress assessment is performed.",
+    "next_gate": "Define actual joint plates/gussets/welds/bolts, base plates and anchor layout, then build and independently verify local 3D shell/solid models with contact, bolt/weld load paths and mesh convergence; separately verify floor/anchor capacity."
+  }
+}
