@@ -1,0 +1,43 @@
+parameter_id,name,reported_value,unit,classification,actual_measurement_confirmed,source_references,required_evidence
+P01,vehicle_mass_scenario,1600,kg,UNVERIFIED_SCENARIO_ASSUMPTION,false,simulation/results/motor_gearbox_design_load_sizing_v1.json,Vehicle specification or measured mass
+P02,front_static_load_fraction,0.6,fraction,UNVERIFIED_SCENARIO_ASSUMPTION,false,simulation/results/motor_gearbox_design_load_sizing_v1.json,Documented or measured axle load distribution
+P03,dynamic_load_factor,1.5,dimensionless,UNVERIFIED_SCENARIO_ASSUMPTION,false,simulation/results/motor_gearbox_design_load_sizing_v1.json,Approved dynamic analysis and design basis
+P04,single_front_wheel_sensitivity_mass,720,kg,MODEL_DERIVED_SCENARIO,false,simulation/results/motor_gearbox_design_load_sizing_v1.json,Measured four-module load redistribution
+P05,lower_load_sensitivity_mass,420,kg,MODEL_SCENARIO_ONLY,false,docs/mechanical/motor-gearbox-sizing-v1.md,Approved operating payload
+P06,screw_nominal_lead,5,mm/rev,NOMINAL_DESIGN_PARAMETER_UNVERIFIED,false,docs/mechanical/motor-gearbox-sizing-v1.md,Manufacturer reference and dimensional check
+P07,screw_mean_thread_diameter,21,mm,ANALYTICAL_GEOMETRY_ASSUMPTION,false,docs/mechanical/tr24x5-twin-screw-loadshare-and-crossshaft-impact-v1.md,Manufacturer drawing and measurement
+P08,thread_half_flank_angle,15,deg,NOMINAL_GEOMETRY_ASSUMPTION,false,docs/mechanical/tr24x5-twin-screw-loadshare-and-crossshaft-impact-v1.md,Verified thread profile
+P09,thread_friction_coefficient_reference,0.12,dimensionless,UNMEASURED_FRICTION_ASSUMPTION,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Traceable screw-nut tests
+P10,wedge_travel,284.615,mm,MODEL_GEOMETRY_INPUT,false,docs/mechanical/motor-gearbox-sizing-v1.md,Real assembly drawing and stroke measurement
+P11,lift_duration,8,s,TRAJECTORY_ASSUMPTION,false,docs/mechanical/motor-gearbox-sizing-v1.md,Operating requirement and measured cycle
+P12,trajectory_profile,smoothstep,profile_name,SIMULATION_PROFILE_ASSUMPTION,false,simulation/results/motor_gearbox_sizing_v1.json,Drive command and captured trajectory
+P13,mean_screw_speed,426.92,rpm,MODEL_DERIVED_KINEMATICS,false,simulation/results/motor_gearbox_sizing_v1.json,Encoder measurements
+P14,peak_screw_speed,640.38,rpm,MODEL_DERIVED_KINEMATICS,false,simulation/results/motor_gearbox_sizing_v1.json,Encoder measurements and verified profile
+P15,peak_screw_angular_acceleration,33.5304,rad/s2,MODEL_DERIVED_KINEMATICS,false,simulation/results/motor_gearbox_design_load_sizing_v1.json,Timestamped speed/position acquisition
+P16,screw_rotational_inertia,0.006,kg.m2,SIMULATION_MODEL_PROPERTY,false,simulation/results/motor_gearbox_sizing_v1.json,Real geometry and mass or inertia measurement
+P17,screw_hinge_damping,0.02,N.m.s/rad,UNCALIBRATED_SIMULATION_PARAMETER,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Measured bearing and joint losses
+P18,wedge_translation_damping,2,N.s/m,UNCALIBRATED_SIMULATION_PARAMETER,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Loaded guide force-speed test
+P19,wedge_dry_frictionloss,5,N,UNCALIBRATED_SIMULATION_PARAMETER,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Loaded guide force test
+P20,follower_rotational_damping,0.015,N.m.s/rad,UNCALIBRATED_SIMULATION_PARAMETER,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Measured roller losses
+P21,support_roller_rotational_damping,0.015,N.m.s/rad,UNCALIBRATED_SIMULATION_PARAMETER,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Measured bearing losses
+P22,combined_transmission_efficiency,0.85,fraction,UNVERIFIED_DESIGN_ASSUMPTION,false,docs/mechanical/motor-gearbox-sizing-v1.md,Component data and train efficiency test
+P23,service_factor,2.0,dimensionless,PROVISIONAL_ENGINEERING_MARGIN,false,simulation/results/motor_gearbox_sizing_v1.json,Approved design basis and duty spectrum
+P24,candidate_reduction_ratio,2.0,motor_rpm_per_screw_rpm,UNSELECTED_ARCHITECTURE_CANDIDATE,false,docs/mechanical/tr24x5-motor-reduction-ratio-sensitivity-v1.md,Final transmission geometry
+P25,speed_match_reduction_ratio,2.34236,motor_rpm_per_screw_rpm,DERIVED_REFERENCE_POINT_NOT_SELECTION,false,simulation/results/tr24x5_motor_reduction_ratio_v1/tr24x5_motor_reduction_ratio_v1.json,Real motor torque-speed curve
+P26,motor_reference_power,500,W,GENERIC_REFERENCE_TARGET_ONLY,false,docs/mechanical/motor-gearbox-sizing-v1.md,Commercial motor specification
+P27,motor_reference_speed,1500,rpm,GENERIC_REFERENCE_TARGET_ONLY,false,docs/mechanical/motor-gearbox-sizing-v1.md,Commercial motor specification
+P28,motor_reference_nominal_torque,3.1831,N.m,MODEL_DERIVED_REFERENCE_VALUE,false,docs/mechanical/tr24x5-motor-reduction-ratio-sensitivity-v1.md,Verified manufacturer rating
+P29,motor_supply_voltage_candidate,48 V,candidate_class,UNCONFIRMED_SYSTEM_TARGET,false,docs/mechanical/motor-gearbox-sizing-v1.md,Measured battery bus range
+P30,duty_cycle_timing,"8 lift / 8 lower / 7 non-motion",s,SIMPLIFIED_DUTY_SCENARIO,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Real operating sequence
+P31,cycles_per_hour_sweep,"1;2;4;6;10;20;40",cycles/hour,SENSITIVITY_SWEEP_NOT_OPERATING_REQUIREMENT,false,simulation/results/mechanical_loss_duty_sweep_v1.json,Operational usage specification
+P32,moving_mechanism_subassembly_mass,17.1,kg,MODEL_MASS_ASSUMPTION,false,docs/mechanical/tr24x5-twin-screw-loadshare-and-crossshaft-impact-v1.md,Measured complete moving assembly
+P33,gearbox_belt_shaft_rotational_inertia,,kg.m2,UNKNOWN,false,simulation/results/motor_gearbox_sizing_v1.json,Component inertia data
+P34,actual_motor_torque_speed_curve,,manufacturer_curve,UNKNOWN,false,docs/mechanical/tr24x5-motor-reduction-ratio-sensitivity-v1.md,Official manufacturer curve
+P35,peak_torque_duration_and_overload,,time_and_torque_envelope,UNKNOWN,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Peak overload and drive current data
+P36,motor_thermal_limits_and_cooling,,manufacturer_thermal_data,UNKNOWN,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Thermal rating and cooling conditions
+P37,battery_bus_voltage_range,,V,UNKNOWN,false,docs/mechanical/motor-gearbox-sizing-v1.md,Architecture and battery min/max
+P38,physical_loss_measurements,,test_dataset,NO_PHYSICAL_MEASUREMENTS,false,simulation/results/mechanical_loss_test_analysis_v1.json,Calibrated loss test rows
+P39,synchronized_dual_screw_measurements,0,measurement_rows,NO_PHYSICAL_MEASUREMENTS,false,simulation/results/tr24x5_dual_screw_loadshare_measurement_analysis_v1.json,Four simultaneous calibrated sensor channels
+P40,common_mechanical_synchronization,undefined,architecture_status,UNSELECTED_ARCHITECTURE_CANDIDATE,false,docs/mechanical/tr24x5-twin-screw-loadshare-and-crossshaft-impact-v1.md,Final kinematic architecture and torsional model
+P41,emergency_stop_and_braking_profile,,time_torque_speed_profile,UNKNOWN,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Safety analysis and measured stop profile
+P42,downward_motion_and_holding_strategy,,control_and_brake_definition,UNKNOWN,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Approved descent and mechanical holding strategy
