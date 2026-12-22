@@ -6,14 +6,14 @@
 
 ## État actuel
 
-Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'interfaces, l'atlas de topologies, le précontrôle de préparation FEA et l'export des torseurs cohérents par cas sont réalisés. Les trois interfaces du portique disposent maintenant d'une pré-étude géométrique : raccord supérieur (15 configurations), raccord montant–base (9 paires) et pied–sol (3 profils). Ces études ne constituent pas des liaisons dimensionnées.
+Les pré-études de membres, le modèle portique poutres 2D/3D, le registre d'interfaces, l'atlas de topologies, le précontrôle de préparation FEA et l'export des torseurs cohérents par cas sont réalisés. Les trois interfaces du portique disposent maintenant d'une pré-étude géométrique : raccord supérieur (15 configurations), raccord montant–base (9 paires) et pied–sol (3 profils). Ces études ne constituent pas des liaisons dimensionnées. La recherche documentaire a identifié une gamme fabricant correspondant aux neuf lignes rôle/profil du modèle, ainsi que quatre pistes de fournisseurs au Bénin ; aucune offre locale, disponibilité réelle ou nuance certifiée n'a encore été confirmée.
 
 ## Étapes restantes
 
 | Nº | Étape | Résultat attendu | Dépendance / statut |
 |---:|---|---|---|
 | 1 | Ajustage géométrique des raccords | Pré-études géométriques du raccord haut, du raccord montant–base et du pied–sol | Pré-études réalisées ; choix et détails de liaison restent à faire |
-| 2 | Sélection des profilés et matériaux réels | Références fournisseur, rayons, tolérances, nuances et orientation confirmés | Fiches fournisseurs et contraintes d'atelier |
+| 2 | Sélection des profilés et matériaux réels | Références fournisseur, rayons, tolérances, nuances et orientation confirmés | Recherche catalogue engagée ; devis locaux et certificats de lots manquants |
 | 3 | Choix des architectures de liaison | Topologie et procédé soudé/boulonné/mixte choisis pour chaque interface | Accès, maintenance, inspection et atelier connus |
 | 4 | Dimensionnement détaillé des liaisons | Géométrie de platines/goussets/diaphragmes, soudures, boulons et ancrages documentée | Charges réglementaires et matériaux définis |
 | 5 | Combinaisons de charges et critères | Cas de calcul conformes aux règles applicables, facteurs et critères de service définis | Norme et juridiction confirmées |
