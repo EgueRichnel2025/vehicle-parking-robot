@@ -1,0 +1,113 @@
+{
+  "study": "tr24x5_dual_support_module_v1",
+  "status": "PAIRED_KINEMATIC_PACKAGING_STUDY_NOT_A_MANUFACTURING_OR_SAFETY_VALIDATION",
+  "units": "mm",
+  "coordinate_system": {
+    "X": "transverse across wheel tread; mirror plane x=-220 mm",
+    "Y": "arm and wedge travel axis",
+    "Z": "vertical"
+  },
+  "architecture": {
+    "support_arms_per_tyre": 2,
+    "independent_lift_cassettes": 2,
+    "rollers_per_arm": 3,
+    "total_segmented_tread_rollers": 6,
+    "safety_rack_pawl_sets": 2,
+    "common_transverse_frame_ties": 2,
+    "shared_synchronising_shaft_axis": "X",
+    "right_angle_gearbox_envelopes": 2,
+    "central_motor_gearbox_envelope": 1,
+    "single_reference_tyre": true
+  },
+  "wheel_interface": {
+    "tyre_radius_mm": 317.25,
+    "tyre_width_mm": 195.0,
+    "roller_diameter_mm": 30.0,
+    "tyre_centre_x_mm": -220.0,
+    "primary_roller_centre_x_mm": 10.401891252955096,
+    "paired_roller_centre_x_mm": -450.4018912529551,
+    "roller_centre_z_mm": 77.86530749218434,
+    "ideal_radial_clearance_mm": 0.0,
+    "geometry_check": "PASS"
+  },
+  "lift_kinematics": {
+    "wedge_angle_deg": 8.0,
+    "vertical_lift_mm": 40.0,
+    "horizontal_travel_mm": 284.61478889536835,
+    "TR24x5_lead_mm": 5.0,
+    "ideal_screw_turns": 56.92295777907367
+  },
+  "animation": {
+    "frames": 120,
+    "fps": 24,
+    "duration_s": 5.0,
+    "phases": [
+      {
+        "name": "retracted",
+        "frame": 1,
+        "carriage_lift_mm": 0.0,
+        "catch_carrier_lift_mm": 0.0,
+        "wedge_advance_mm": 0.0,
+        "absorber_compression_mm": 0.0
+      },
+      {
+        "name": "full_lift",
+        "frame": 36,
+        "carriage_lift_mm": 40.0,
+        "catch_carrier_lift_mm": 40.0,
+        "wedge_advance_mm": 284.61478889536835,
+        "absorber_compression_mm": 0.0
+      },
+      {
+        "name": "pawl_capture",
+        "frame": 60,
+        "carriage_lift_mm": 31.75,
+        "catch_carrier_lift_mm": 31.75,
+        "wedge_advance_mm": 225.91298868569862,
+        "absorber_compression_mm": 0.0
+      },
+      {
+        "name": "absorber_bottomed",
+        "frame": 96,
+        "carriage_lift_mm": 11.75,
+        "catch_carrier_lift_mm": 31.75,
+        "wedge_advance_mm": 225.91298868569862,
+        "absorber_compression_mm": 20.0
+      },
+      {
+        "name": "static_hold",
+        "frame": 120,
+        "carriage_lift_mm": 11.75,
+        "catch_carrier_lift_mm": 31.75,
+        "wedge_advance_mm": 225.91298868569862,
+        "absorber_compression_mm": 20.0
+      }
+    ],
+    "both_cassettes_follow_same_prescribed_vertical_motion": true
+  },
+  "drive_sync": {
+    "concept": "one motor/reducer envelope drives a transverse shaft; right-angle gearbox envelopes turn both parallel TR24x5 screws",
+    "shaft_diameter_assumed_mm": 18.0,
+    "shaft_span_between_screw_axes_mm": 440.0,
+    "gear_ratio": null,
+    "gear_tooth_geometry": "not modelled",
+    "status": "schematic layout only; ratio, torsional stiffness, backlash, bearing supports and gear strength not verified"
+  },
+  "files": {
+    "blend": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v1/tr24x5_dual_support_module_v1.blend",
+    "glb": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v1/tr24x5_dual_support_module_v1.glb",
+    "mp4": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v1/tr24x5_dual_support_module_v1.mp4",
+    "states": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v1/states"
+  },
+  "mesh_object_count": 130,
+  "limitations": [
+    "The tyre and two three-roller banks use a simplified rigid cylindrical tyre and idealised tangent geometry; tyre deformation, tread profile and contact patch pressure are not modelled.",
+    "The mirrored pair is a single-wheel support module, not the complete vehicle or the two-robot parking system.",
+    "The transverse shaft, centre drive and right-angle gearbox bodies are packaging envelopes. No gear ratio, tooth form, bearing layout, shaft torsion, fatigue or motor sizing is established.",
+    "The two safety rack/pawl assemblies are mirrored visual concepts. Their teeth, engagement timing, load sharing, impact forces and structural load paths are not validated.",
+    "The absorber and end-stop sequence remains prescribed kinematics derived from the earlier unverified exploratory case.",
+    "No physical collision solver, tyre/suspension compliance, chassis roll, uneven floor or robot-to-vehicle dynamics are included.",
+    "No FEA, material selection, weld/bolt/pin sizing, manufacturing tolerances, fatigue assessment or physical test is completed.",
+    "No lifting of a real vehicle is authorized by this model."
+  ]
+}

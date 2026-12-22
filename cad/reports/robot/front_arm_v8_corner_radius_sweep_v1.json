@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_corner_radius_sweep_v1",
+  "status": "parametric_geometric_sensitivity_only",
+  "source_reports": [
+    "cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept.json",
+    "cad/reports/robot/front_arm_v8_machined_saddle_c_weld_concept.json"
+  ],
+  "reference_inputs": {
+    "rhs_outer_width_mm": 76.0,
+    "rhs_outer_height_mm": 88.0,
+    "rhs_nominal_wall_thickness_mm": 4.5,
+    "lower_toe_length_mm": 22.0,
+    "lower_return_start_z_mm": 18.0,
+    "legacy_return_end_z_mm": 39.5,
+    "legacy_equivalent_outer_corner_radius_mm": 4.5,
+    "assumed_weld_leg_mm_not_selected": 3.0,
+    "legacy_total_weld_path_mm": 130.0,
+    "legacy_ideal_bead_volume_mm3": 585.0
+  },
+  "scenario_generation": {
+    "method": "outer corner radius expressed as a multiple of the legacy nominal RHS wall thickness",
+    "radius_over_wall_factors": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "explicit_radius_scenarios_mm": null,
+    "legacy_baseline_radius_added_when_missing_mm": null,
+    "note": "These are synthetic sensitivity points, not product standards, measurements, tolerances, or a probability distribution."
+  },
+  "legacy_geometry_consistency": {
+    "equivalent_radius_implied_by_legacy_return_endpoint_mm": 4.5,
+    "legacy_wall_thickness_mm": 4.5,
+    "equivalent_radius_equals_wall_thickness": true,
+    "legacy_path_and_bead_volume_reproduced": true,
+    "interpretation": "The legacy C-weld path endpoint implies a 4.5 mm tangent offset for the 88 mm high envelope, numerically equal to the old 4.5 mm wall assumption. This equality is an inherited modelling coincidence, not evidence that the physical RHS corner radius is 4.5 mm."
+  },
+  "scenarios": [
+    {
+      "outer_corner_radius_mm": 0.0,
+      "radius_over_legacy_wall_thickness": 0.0,
+      "upper_sidewall_tangent_z_mm": 44.0,
+      "straight_sidewall_height_mm": 88.0,
+      "available_return_length_each_mm": 26.0,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 148.0,
+      "path_reduction_vs_sharp_corner_percent": 0.0,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 666.0,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 2.25,
+      "radius_over_legacy_wall_thickness": 0.5,
+      "upper_sidewall_tangent_z_mm": 41.75,
+      "straight_sidewall_height_mm": 83.5,
+      "available_return_length_each_mm": 23.75,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 139.0,
+      "path_reduction_vs_sharp_corner_percent": 6.081081081081086,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 625.5,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 4.5,
+      "radius_over_legacy_wall_thickness": 1.0,
+      "upper_sidewall_tangent_z_mm": 39.5,
+      "straight_sidewall_height_mm": 79.0,
+      "available_return_length_each_mm": 21.5,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 130.0,
+      "path_reduction_vs_sharp_corner_percent": 12.16216216216216,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 585.0,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 6.75,
+      "radius_over_legacy_wall_thickness": 1.5,
+      "upper_sidewall_tangent_z_mm": 37.25,
+      "straight_sidewall_height_mm": 74.5,
+      "available_return_length_each_mm": 19.25,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 121.0,
+      "path_reduction_vs_sharp_corner_percent": 18.243243243243246,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 544.5,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 9.0,
+      "radius_over_legacy_wall_thickness": 2.0,
+      "upper_sidewall_tangent_z_mm": 35.0,
+      "straight_sidewall_height_mm": 70.0,
+      "available_return_length_each_mm": 17.0,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 112.0,
+      "path_reduction_vs_sharp_corner_percent": 24.32432432432432,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 504.0,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 13.5,
+      "radius_over_legacy_wall_thickness": 3.0,
+      "upper_sidewall_tangent_z_mm": 30.5,
+      "straight_sidewall_height_mm": 61.0,
+      "available_return_length_each_mm": 12.5,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 94.0,
+      "path_reduction_vs_sharp_corner_percent": 36.48648648648649,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 423.0,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    },
+    {
+      "outer_corner_radius_mm": 18.0,
+      "radius_over_legacy_wall_thickness": 4.0,
+      "upper_sidewall_tangent_z_mm": 26.0,
+      "straight_sidewall_height_mm": 52.0,
+      "available_return_length_each_mm": 8.0,
+      "lower_toe_length_each_mm": 22.0,
+      "total_C_weld_path_both_sides_mm": 76.0,
+      "path_reduction_vs_sharp_corner_percent": 48.64864864864865,
+      "ideal_triangular_bead_volume_mm3_at_assumed_leg": 342.0,
+      "sidewall_returns_geometrically_available": true,
+      "status": "geometric_scenario_only"
+    }
+  ],
+  "authorization": {
+    "measurement_claim": false,
+    "fit_acceptance": false,
+    "weld_design_approval": false,
+    "fea_restart_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_or_loaded_telescope_operation_authorized": false
+  },
+  "limitations": [
+    "RHS width, height, and wall thickness are inherited from the legacy V8 concept report, not measured physical data or certified material specifications.",
+    "The unknown outer radius is varied synthetically; a constant-radius rounded-rectangle proxy is not a reconstruction of the actual tube profile.",
+    "The calculation only truncates the vertical side returns at the idealized upper sidewall tangent. It does not model rounded-surface weld paths, corner transitions, root gaps, saddle pocket clearance, seam location, or torch access.",
+    "The lower toe length and Z start are inherited from the existing layout. They are held fixed and may also be changed by a later packaging revision.",
+    "The 3 mm equal-leg weld input is the old FEA sensitivity assumption only, not a selected weld size or manufacturing recommendation.",
+    "Ideal bead volume is path length times a right-triangle area; no shrinkage, convexity, run-out, defects, HAZ, residual stress, or weld-code resistance is calculated.",
+    "No stress, stiffness, fatigue, pass/fail, fit, tolerance, FEA, fabrication, lifting, or loaded telescopic-operation conclusion follows from this study."
+  ],
+  "decision": "Resolve the RHS corner profile and the saddle interface before treating the C-weld path as physical geometry. The previous sharp-corner FEA and the C-weld return endpoint are not geometrically equivalent."
+}

@@ -1,0 +1,214 @@
+{
+  "title": "Front arm V8 \u2014 RHS / saddle / continuous C-weld assembly",
+  "status": "assembled_but_saddle_weld_interference_detected_redesign_required",
+  "scenario": {
+    "rhs_outer_width_mm": 76.0,
+    "rhs_outer_height_mm": 88.0,
+    "rhs_wall_mm": 4.5,
+    "rhs_outer_corner_radius_mm": 4.5,
+    "saddle_plate_mm": 12.0,
+    "interface_gap_mm": 0.0,
+    "saddle_x_mm": [
+      3.0,
+      25.0
+    ],
+    "weld_leg_mm_assumed_not_selected": 3.0,
+    "junction_radius_mm_scenario": 2.0,
+    "runout_mm_scenario": 3.0
+  },
+  "components": {
+    "RHS": "RHS_76x88x4p5_R4p5_SCENARIO",
+    "saddle": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+    "welds": [
+      "WELD_LEFT_CONTINUOUS_C",
+      "WELD_RIGHT_CONTINUOUS_C"
+    ]
+  },
+  "part_mesh_checks": {
+    "RHS_76x88x4p5_R4p5_SCENARIO": {
+      "vertices": 512,
+      "edges": 1024,
+      "faces": 512,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 137542.83042963204,
+      "euler_characteristic": 0,
+      "bvh_nonadjacent_overlap_pairs": 520,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "SADDLE_U_R12_SQUARE_OUTER_SCENARIO": {
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 40321.21452713779,
+      "euler_characteristic": 2,
+      "bvh_nonadjacent_overlap_pairs": 0,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "WELD_LEFT_CONTINUOUS_C": {
+      "vertices": 683,
+      "edges": 1365,
+      "faces": 684,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 289.6891420678183,
+      "euler_characteristic": 2,
+      "bvh_nonadjacent_overlap_pairs": 0,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "WELD_RIGHT_CONTINUOUS_C": {
+      "vertices": 683,
+      "edges": 1365,
+      "faces": 684,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 289.68914210808487,
+      "euler_characteristic": 2,
+      "bvh_nonadjacent_overlap_pairs": 0,
+      "closed_manifold": true,
+      "positive_volume": true
+    }
+  },
+  "proximity_checks": {
+    "RHS_to_saddle": {
+      "sampled_source_vertices": 64,
+      "vertices_within_0p01mm": 6,
+      "minimum_vertex_to_surface_distance_mm": 1.3969838619232178e-06,
+      "p95_vertex_to_surface_distance_mm": 12.000001966953278,
+      "interpretation": "vertex samples only; not a contact pressure, interference or fit test"
+    },
+    "left_weld_to_RHS": {
+      "sampled_source_vertices": 683,
+      "vertices_within_0p01mm": 442,
+      "minimum_vertex_to_surface_distance_mm": 0.0,
+      "p95_vertex_to_surface_distance_mm": 3.0000023543834686,
+      "interpretation": "vertex samples only; not a contact pressure, interference or fit test"
+    },
+    "left_weld_to_saddle": {
+      "sampled_source_vertices": 683,
+      "vertices_within_0p01mm": 402,
+      "minimum_vertex_to_surface_distance_mm": 0.0,
+      "p95_vertex_to_surface_distance_mm": 3.0000004917383194,
+      "interpretation": "vertex samples only; not a contact pressure, interference or fit test"
+    },
+    "right_weld_to_RHS": {
+      "sampled_source_vertices": 683,
+      "vertices_within_0p01mm": 456,
+      "minimum_vertex_to_surface_distance_mm": 0.0,
+      "p95_vertex_to_surface_distance_mm": 3.0000025872141123,
+      "interpretation": "vertex samples only; not a contact pressure, interference or fit test"
+    },
+    "right_weld_to_saddle": {
+      "sampled_source_vertices": 683,
+      "vertices_within_0p01mm": 402,
+      "minimum_vertex_to_surface_distance_mm": 0.0,
+      "p95_vertex_to_surface_distance_mm": 3.0000004917383194,
+      "interpretation": "vertex samples only; not a contact pressure, interference or fit test"
+    }
+  },
+  "interpretation": [
+    "All dimensions are inherited nominal scenarios, not physical measurements or certified product specifications.",
+    "RHS and saddle are separate solids; at zero gap their intended inner/outer U profiles are nominally coincident.",
+    "The weld solids are separate from both parent bodies; vertex-to-surface samples report proximity only.",
+    "A zero nearest distance does not prove a conforming shared interface, complete fusion, no penetration, or a valid weld design.",
+    "The RHS inner corner is a max(Router-wall,0) proxy and is not a manufacturer hollow-section corner model."
+  ],
+  "not_performed": [
+    "No Boolean fusion or conforming shared-node interface",
+    "No contact/friction or weld residual stress",
+    "No access/torch/inspection study",
+    "No conforming volume mesh",
+    "No FEM solve"
+  ],
+  "authorization": {
+    "fit_accepted": false,
+    "weld_size_selected": false,
+    "weld_code_checked": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "interface_validation": [
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "intersection_vertices": 24,
+      "intersection_faces": 20,
+      "intersection_volume_mm3": 1.5095400832812122e-10,
+      "status": "zero_or_below_numeric_resolution"
+    },
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "WELD_LEFT_CONTINUOUS_C",
+      "intersection_vertices": 958,
+      "intersection_faces": 922,
+      "intersection_volume_mm3": 289.6891420496695,
+      "status": "boolean_ambiguous_at_coplanar_rhs_contact_use_analytic_halfspace_check",
+      "analytic_side_plane_check": {
+        "side": "LEFT",
+        "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+        "minimum_outward_clearance_mm": -1.2218952178955078e-06,
+        "interpretation": "The bead convex mesh remains in the exterior half-space; Boolean INTERSECT result is ambiguous at the coplanar RHS contact face and is not treated as a physical overlap result."
+      }
+    },
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 946,
+      "intersection_faces": 909,
+      "intersection_volume_mm3": 289.6891421975442,
+      "status": "boolean_ambiguous_at_coplanar_rhs_contact_use_analytic_halfspace_check",
+      "analytic_side_plane_check": {
+        "side": "RIGHT",
+        "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+        "minimum_outward_clearance_mm": -1.2218952178955078e-06,
+        "interpretation": "The bead convex mesh remains in the exterior half-space; Boolean INTERSECT result is ambiguous at the coplanar RHS contact face and is not treated as a physical overlap result."
+      }
+    },
+    {
+      "object_a": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "object_b": "WELD_LEFT_CONTINUOUS_C",
+      "intersection_vertices": 260,
+      "intersection_faces": 197,
+      "intersection_volume_mm3": 4.725329492284154,
+      "status": "nonzero_intersection_volume"
+    },
+    {
+      "object_a": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 260,
+      "intersection_faces": 197,
+      "intersection_volume_mm3": 4.725329424871608,
+      "status": "nonzero_intersection_volume"
+    },
+    {
+      "object_a": "WELD_LEFT_CONTINUOUS_C",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 0,
+      "intersection_faces": 0,
+      "intersection_volume_mm3": 0.0,
+      "status": "zero_or_below_numeric_resolution"
+    }
+  ],
+  "decision": "Do not restart FEA. Redesign the lower transition of the saddle/weld interface, or explicitly define and review a controlled fusion-zone concept, then regenerate and revalidate the assembly and conforming mesh.",
+  "assembly_findings": {
+    "rhs_to_saddle": "Nominal zero-gap profiles have a Boolean intersection volume below numeric resolution (~1.5e-10 mm3); this does not establish fit acceptance or conformal shared-node meshing.",
+    "weld_to_rhs": "Boolean INTERSECT returns an ambiguous full-bead result at the coplanar contact face. Analytic side-plane classification confirms all bead vertices remain on or outside y=\u00b138 mm; treat this Boolean result as indeterminate, not as a physical overlap.",
+    "weld_to_saddle": "Exact Boolean INTERSECT reports 4.725329 mm3 overlap per side. An independent strict-coordinate scan identifies 62 bead vertices per side inside the saddle sidewall region. This is an actual geometric intrusion in the current tessellated scenario.",
+    "weld_to_weld": "No intersection volume detected between left and right bead solids."
+  }
+}

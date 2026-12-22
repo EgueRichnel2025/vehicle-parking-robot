@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_rhs_wraparound_saddle_concept",
+  "status": "generated_concept_pending_independent_validation",
+  "source_scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v7_structural_keeper_concept.blend",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v8_rhs_wraparound_saddle_concept.blend",
+  "geometry": {
+    "host_RHS_outer_W_H_wall_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "host_RHS_display_length_mm": 100.0,
+    "saddle_type": "single U-profile wrap-around crown and two side legs",
+    "saddle_plate_thickness_mm": 12.0,
+    "saddle_X_range_mm": [
+      3.0,
+      25.0
+    ],
+    "saddle_X_length_mm": 22.0,
+    "saddle_external_width_mm": 100.0,
+    "saddle_Z_range_mm": [
+      18.0,
+      56.0
+    ],
+    "side_wall_overlap_height_mm": 26.0,
+    "side_wall_overlap_area_per_side_mm2": 572.0,
+    "side_wall_overlap_height_gain_vs_V7": 3.7142857142857144,
+    "top_roof_nominal_coverage_mm": [
+      22.0,
+      76.0
+    ],
+    "top_roof_nominal_coverage_area_mm2": 1672.0,
+    "two_side_plus_roof_nominal_contact_area_mm2": 2816.0,
+    "M5_tap_drill_diameter_mm": 4.2,
+    "M5_nominal_blind_depth_mm": 9.5,
+    "material_remaining_behind_tap_mm": 2.5,
+    "nominal_profile_volume_mm3_before_holes": 40128.0,
+    "steel_mass_estimate_kg_at_7850kg_m3": 0.3150048
+  },
+  "design_intent": [
+    "Move the keeper reaction from two short local cheek patches into a U-profile saddle that contacts the two RHS side walls and top roof.",
+    "Retain the original V7 fastener axis at X=18 mm, Z=44.5 mm and nominal M5 blind engagement of 9.5 mm in 12 mm material.",
+    "Keep V7 moving cap, shoulder screws, service envelopes and liner-removal direction unchanged for this local packaging concept."
+  ],
+  "not_resolved": [
+    "The U-section manufacturing route is not selected: one-piece forming/machining or a multi-piece welded saddle require different corner, seam and inspection details.",
+    "The saddle is not bonded to the host RHS in this scene; all weld sizes, weld locations, access and WPS/PQR remain undefined.",
+    "Local RHS wall bending, side-wall shear lag, roof wall local yielding, corner stress, tear-out, fatigue and the closed-section load distribution require a detailed shell analysis/FEA and code design.",
+    "Host RHS profile radii, seam location, grade, actual thickness tolerance and corrosion condition are not known.",
+    "M5 thread geometry, tap runout, fastener proof, installation torque, locking and fatigue are not validated.",
+    "Global vehicle/robot packaging clearances outside this local I1 assembly were not re-run."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_front_arm_v8_rhs_wraparound_saddle_concept.py",
+    "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v8_rhs_wraparound_saddle_concept.blend",
+    "renders": [
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v8_rhs_wraparound_saddle_concept/isometric_wraparound_saddle.png",
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v8_rhs_wraparound_saddle_concept/side_section_wraparound_saddle.png"
+    ]
+  },
+  "load_screen": {
+    "status": "preliminary_comparative_screen_only_no_code_pass_fail",
+    "report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/front_arm_v8_rhs_saddle_load_screen_v1.json",
+    "validation": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept_validation.json",
+    "high_load_side_weld_group_indicator_MPa": 49.770207,
+    "matched_V7_indicator_MPa": 97.039703,
+    "indicator_reduction_percent": 48.71
+  },
+  "finite_element_screen": {
+    "status": "linear_elastic_solution_converged_mesh_convergence_pending",
+    "coarse_report": "simulation/results/front_arm_v8_rhs_shell_fea_screen_v1.json",
+    "fine_report": "simulation/results/front_arm_v8_rhs_shell_fea_screen_v1_mesh1p75.json",
+    "mesh_convergence_report": "simulation/results/front_arm_v8_rhs_shell_fea_mesh_convergence_v1.json",
+    "fine_mesh_elements": 44040,
+    "fine_mesh_nodes": 57000,
+    "fine_mesh_through_wall_elements": 3,
+    "one_side_full_high_load_saddle_peak_MPa": 152.14314234188524,
+    "one_side_full_high_load_host_peak_MPa": 76.43704919898288,
+    "maximum_displacement_change_between_meshes_percent": 1.07,
+    "maximum_peak_stress_change_between_meshes_percent": 14.37,
+    "weld_modeled": false,
+    "design_release": false
+  }
+}

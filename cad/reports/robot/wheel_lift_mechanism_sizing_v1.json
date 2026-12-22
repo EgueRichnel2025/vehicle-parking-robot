@@ -1,0 +1,87 @@
+{
+  "assumptions": {
+    "vehicle_mass_kg": 1600.0,
+    "front_static_load_fraction": 0.6,
+    "rear_static_load_fraction": 0.4,
+    "dynamic_factor": 1.5,
+    "arm_load_imbalance_fraction": 0.6,
+    "lift_stroke_mm": 40.0,
+    "wedge_angle_deg": 8.0,
+    "wedge_friction_coefficient": 0.12,
+    "actuator_allowance_factor": 1.25,
+    "steel_grade_assumed": "S355",
+    "elastic_modulus_MPa": 210000.0,
+    "steel_yield_MPa": 355.0,
+    "note": "Provisional sizing scenario; vehicle mass, axle distribution, friction, material and load factors must be verified."
+  },
+  "axle_loads": {
+    "front_static_N": 9417.6,
+    "rear_static_N": 6278.400000000001,
+    "front_design_N": 14126.400000000001,
+    "rear_design_N": 9417.6,
+    "front_design_per_wheel_N": 7063.200000000001,
+    "rear_design_per_wheel_N": 4708.8,
+    "front_nominal_per_arm_N": 3531.6000000000004,
+    "rear_nominal_per_arm_N": 2354.4,
+    "front_imbalanced_per_arm_N": 4237.92,
+    "rear_imbalanced_per_arm_N": 2825.28,
+    "controlling_design_arm_load_N": 4237.92
+  },
+  "wedge_actuator": {
+    "angle_deg": 8.0,
+    "stroke_mm": 284.61478889536835,
+    "friction_angle_deg": 6.84277341263094,
+    "horizontal_force_per_wedge_N": 1403.865061864931,
+    "two_wedge_screw_torque_Nm": 6.845843617695726,
+    "motor_torque_before_gearbox_Nm": 0.4278652261059829,
+    "selected_motor_nominal_torque_Nm": 0.75,
+    "lead_screw": "TR24x5 trapezoidal screw (conceptual selection)",
+    "lead_angle_deg": 4.334051094292076,
+    "thread_friction_angle_deg": 7.081750491935746,
+    "thread_self_locking_under_assumed_mu": true,
+    "secondary_mechanical_lock_required": true
+  },
+  "arm_beam": {
+    "section_mm": [
+      70.0,
+      45.0
+    ],
+    "cantilever_span_mm": 668.0,
+    "section_modulus_mm3": 23625.0,
+    "second_moment_mm4": 531562.5,
+    "bending_moment_Nmm": 2830930.56,
+    "bending_stress_MPa": 119.82774857142857,
+    "yield_factor_of_safety": 2.9625859137993125,
+    "tip_deflection_mm": 3.7721352577451244,
+    "status": "screening calculation only; holes, welds, local buckling and fatigue not included"
+  },
+  "roller_pin": {
+    "roller_diameter_mm": 30.0,
+    "roller_pin_diameter_mm": 15.0,
+    "rollers_per_arm": 3,
+    "load_per_roller_N": 1412.64,
+    "pin_double_shear_stress_MPa": 7.993907157665246,
+    "status": "pin shear only; bearing life, roller contact pressure and tyre pressure not checked"
+  },
+  "screw": {
+    "nominal_diameter_mm": 24.0,
+    "root_diameter_assumed_mm": 18.5,
+    "lead_mm": 5.0,
+    "axial_stress_MPa": 5.2226632936114115,
+    "Euler_critical_load_N_pinned_pinned": 132413.8286347629,
+    "buckling_factor_of_safety": 94.32090891902453,
+    "free_length_mm": 300.0,
+    "status": "approximate screw screening; nut engagement, fatigue, bearing and support details to verify"
+  },
+  "loads_per_car": {
+    "lifting_modules": 4,
+    "support_arms": 8,
+    "roller_count": 24,
+    "wedge_screw_count": 8,
+    "wedge_pair_drive_motors": 4,
+    "deployment_double_nut_screws": 4,
+    "deployment_motors": 4,
+    "total_lift_and_deployment_motors": 8,
+    "robots": 2
+  }
+}

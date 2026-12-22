@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_rigid_cap_floating_end_study_v1",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_rigid_cap_floating_end_study_v1.blend",
+  "status": "validated_sampled_geometry_and_service_corridor",
+  "source_v4_scene_modified": false,
+  "reference_geometry": {
+    "host_RHS_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "child_RHS_mm": [
+      60.0,
+      72.0,
+      4.0
+    ],
+    "station_X_mm": -131.3161666667,
+    "pad_mm": [
+      50.0,
+      56.0,
+      2.0
+    ],
+    "backer_thickness_mm": 1.0,
+    "nominal_running_clearance_mm": 0.5
+  },
+  "rigid_cap": {
+    "count": 1,
+    "stop_face_X_mm": -106.06616666670001,
+    "thickness_X_mm": 4.0,
+    "cheek_count": 2,
+    "cheek_thickness_mm": 4.0,
+    "M3_screws": 2,
+    "screw_axis": "X",
+    "screw_nominal_diameter_mm": 3.0,
+    "thread_engagement_target_mm": 4.0,
+    "thread_receiver": "cap plate concept",
+    "screw_load_path": "axial clamp/retention; +X operating stop load intended to pass by cap-to-cheek shoulder bearing; reverse load not checked"
+  },
+  "floating_end": {
+    "fixed_datum": "negative X",
+    "floating_end": "positive X",
+    "cold_nominal_gap_mm": 0.25,
+    "thermal_growth_reference_I1_at_plus_40C_mm": 0.156,
+    "thermal_float_reference_mm": [
+      0.2,
+      0.25
+    ]
+  },
+  "service": {
+    "required_state": "child stage withdrawn",
+    "withdrawn_control_X_mm": 320.0,
+    "access_direction": "axial from open host end",
+    "tool": "1.5 mm hex key",
+    "corridor_center_Y_mm": [
+      -31.5,
+      31.5
+    ],
+    "corridor_center_Z_mm": 38.0
+  },
+  "renders": [
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_rigid_cap_floating_end_study_v1/installed_deployed.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_rigid_cap_floating_end_study_v1/maintenance_access.png"
+  ],
+  "unresolved": [
+    "M3 screw class, proof load and thread form not specified.",
+    "V2 M3 single-shear utilisation is not transferable because these screws are modelled on the X axis.",
+    "Cap/cheek shoulder load transfer, prying, thread stripping, edge tear-out and fatigue are not checked.",
+    "Cheek-to-RHS attachment and weld distortion are not designed or qualified.",
+    "Backer-to-RHS weld, liner material approval, flat-pad wear/pressure/PV and full tolerance stack remain open.",
+    "Only one upper cassette on one rail is represented; twin-rail symmetry and other interfaces are not modelled.",
+    "Service corridor is a geometric access envelope; no physical hex-key insertion test or tool clearance measurement has been performed.",
+    "No vehicle-level collision sweep, FEA, physical prototype or load test."
+  ],
+  "validation_report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_rigid_cap_floating_end_study_v1_validation.json",
+  "validation_summary": {
+    "moving_stage_pair_checks": 99,
+    "moving_stage_exact_intersections": 0,
+    "service_tool_pair_checks": 12,
+    "service_tool_exact_intersections": 0,
+    "minimum_tool_clearance_mm": 0.3500000000000014,
+    "floating_gap_cold_mm": 0.25,
+    "floating_gap_at_plus_40C_nominal_mm": 0.094
+  }
+}

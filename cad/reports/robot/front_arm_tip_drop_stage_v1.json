@@ -1,0 +1,68 @@
+{
+  "status": "tip_drop_stage_v1_created",
+  "source_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_vertical_lift_stage_v1.blend",
+  "output_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_tip_drop_stage_v1.blend",
+  "distal_reference_object": "YawMoving_Front_Compact_v2_retracted_36",
+  "distal_face_vertex_count": 12,
+  "distal_face_center_world_mm": [
+    -1152.0,
+    -245.0,
+    103.0
+  ],
+  "stage_center_local_to_yaw_rotor_mm": [
+    -125.0,
+    -0.0,
+    9.0
+  ],
+  "approach_radial_local": [
+    -1.0,
+    -1e-06,
+    0.0
+  ],
+  "drop_stage": {
+    "stroke_mm": 32.0,
+    "axis": "local Z",
+    "guide_rods": 2,
+    "guide_rod_diameter_mm": 6,
+    "guide_rod_spacing_mm": 28,
+    "lead_screw_diameter_mm": 5,
+    "guide_length_mm": 56,
+    "carriage_plate_mm": [
+      60,
+      42,
+      6
+    ],
+    "pad_interface_envelope_mm": [
+      70,
+      50
+    ],
+    "pad_interface_orientation": "vertical plane normal to radial telescope approach"
+  },
+  "motion": [
+    {
+      "frame": 1,
+      "state": "stowed",
+      "drop_mm": 0
+    },
+    {
+      "frame": 16,
+      "state": "arm_lifted_32mm",
+      "drop_mm": 0
+    },
+    {
+      "frame": 34,
+      "state": "yaw_90deg_drop_retracted",
+      "drop_mm": 0
+    },
+    {
+      "frame": 40,
+      "state": "yaw_90deg_pad_dropped",
+      "drop_mm": 32
+    }
+  ],
+  "validation_scope": "Concept geometry and keyframed local-Z carriage created at the measured distal face of the moving telescope. No collision, load, bearing-fit, actuator-torque, tire-contact or structural validation performed in this build. The 70x50 mm pad interface is an envelope, not the final conformal tyre shoe.",
+  "renders": [
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_tip_drop_v1/tip_drop_stage_retracted.png",
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_tip_drop_v1/tip_drop_stage_lowered_32mm.png"
+  ]
+}

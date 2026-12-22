@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v8_z25_global_integration_v1",
+  "status": "blocked_without_mount_and_lift_redesign",
+  "scenario": {
+    "type": "conditional_rigid_body_root_translation",
+    "assumed_root_z_offset_mm": -19.5,
+    "meaning": "The V5 moving front-arm assembly is translated down 19.5 mm relative to the fixed V5 robot/chassis/vehicle geometry. This tests the kinematic consequence if the Z25 ear mounting datum directly lowers the existing arm root by the inherited V8 delta.",
+    "not_a_direct_cad_attachment": true
+  },
+  "source_models": {
+    "robot_motion_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v5.blend",
+    "v5_validator": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/validate_front_arm_deployment_sequence_v5.py",
+    "v8_attachment_assumptions": "cad/reports/robot/front_arm_v8_attachment_alternative_family_v1.json"
+  },
+  "interface_geometry_comparison": {
+    "v8_external_ear_host_assumption": {
+      "rhs_cross_section_mm": [
+        76,
+        88,
+        4.5
+      ],
+      "rhs_length_mm_in_local_scene": 100.0,
+      "external_ear_dimensions_mm": [
+        22,
+        12,
+        24
+      ],
+      "external_ear_mount_center_z_mm": 25,
+      "legacy_mount_center_z_mm": 44.5,
+      "delta_z_mm": -19.5,
+      "physical_measurement": false
+    },
+    "actual_v5_robot_mount": {
+      "pivot_support_object": "Front_Compact_v2_deployed_35",
+      "pivot_support_world_bounds_mm": [
+        [
+          -1169.0,
+          -1135.0
+        ],
+        [
+          -137.0,
+          -103.0
+        ],
+        [
+          56.0,
+          68.0
+        ]
+      ],
+      "pivot_support_world_aabb_dimensions_mm": [
+        34.0,
+        34.0,
+        12.0
+      ],
+      "telescopic_base_bottom_world_aabb_dimensions_mm": [
+        54.0,
+        186.0,
+        2.0
+      ],
+      "telescopic_base_outer_envelope_world_aabb_dimensions_mm": [
+        54.0,
+        186.0,
+        16.0
+      ],
+      "telescopic_base_outer_envelope_world_bounds_mm": [
+        [
+          -1179.17,
+          -1125.17
+        ],
+        [
+          -306.0,
+          -120.0
+        ],
+        [
+          78.5,
+          94.5
+        ]
+      ],
+      "telescopic_base_left_side_world_aabb_dimensions_mm": [
+        2.0,
+        186.0,
+        14.0
+      ],
+      "telescopic_base_right_side_world_aabb_dimensions_mm": [
+        2.0,
+        186.0,
+        14.0
+      ],
+      "lift_stroke_mm_in_v5_scene": 36.0
+    },
+    "direct_host_correspondence_found": false,
+    "reason": "V8 is built around a 76 x 88 x 4.5 mm, 100 mm-long RHS scenario. The actual V5 telescopic boom is a 54 x 16 mm envelope, 186 mm-long base section, and the existing pivot support is a separate 34 x 34 x 12 mm block. No matching RHS host or registered V8-to-V5 transform exists in the assembled robot CAD."
+  },
+  "conditional_motion_results": {
+    "sampled_motion_states": 412,
+    "exact_triangle_intersection_pairs_detected": 150283,
+    "phases": {
+      "lift": {
+        "sampled_states": 37,
+        "states_with_exact_triangle_intersections": 18,
+        "states_without_exact_triangle_intersections": 19,
+        "exact_triangle_intersection_pairs": 30532,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "yaw": {
+        "sampled_states": 91,
+        "states_with_exact_triangle_intersections": 90,
+        "states_without_exact_triangle_intersections": 1,
+        "exact_triangle_intersection_pairs": 72186,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "stow_slide": {
+        "sampled_states": 15,
+        "states_with_exact_triangle_intersections": 15,
+        "states_without_exact_triangle_intersections": 0,
+        "exact_triangle_intersection_pairs": 10605,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "telescope_extension": {
+        "sampled_states": 127,
+        "states_with_exact_triangle_intersections": 127,
+        "states_without_exact_triangle_intersections": 0,
+        "exact_triangle_intersection_pairs": 23170,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "tip_vertical_alignment": {
+        "sampled_states": 14,
+        "states_with_exact_triangle_intersections": 14,
+        "states_without_exact_triangle_intersections": 0,
+        "exact_triangle_intersection_pairs": 1596,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "tip_unfold": {
+        "sampled_states": 91,
+        "states_with_exact_triangle_intersections": 91,
+        "states_without_exact_triangle_intersections": 0,
+        "exact_triangle_intersection_pairs": 10374,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      },
+      "tip_drop": {
+        "sampled_states": 37,
+        "states_with_exact_triangle_intersections": 6,
+        "states_without_exact_triangle_intersections": 31,
+        "exact_triangle_intersection_pairs": 1820,
+        "baseline_collision_free": true,
+        "conditional_collision_free": false
+      }
+    },
+    "telescopic_internal_interfaces": {
+      "sampled_extension_states": 127,
+      "interface_comparisons": 381,
+      "exact_triangle_intersections": 0,
+      "collision_free_all_samples": true
+    },
+    "lock_pin_dimensional_check": {
+      "shafts_checked": 12,
+      "maximum_alignment_error_mm": 9.8e-05,
+      "minimum_radial_clearance_mm": 0.25,
+      "all_shaft_bore_paths_clear": true
+    },
+    "stored_envelope_after_offset_mm": {
+      "x": [
+        -1356.01,
+        -1152.17
+      ],
+      "y": [
+        -147.9,
+        45.56
+      ],
+      "z": [
+        14.0,
+        85.0
+      ]
+    },
+    "within_nominal_compact_envelope": true
+  },
+  "kinematic_implication": {
+    "existing_v5_lift_stroke_mm": 36.0,
+    "root_datum_shift_mm": 19.5,
+    "additional_vertical_recovery_to_restore_original_high_pivot_datum_mm": 19.5,
+    "nominal_stroke_if_recovery_is_added_to_current_36mm_stage_mm": 55.5,
+    "interpretation": "A simple lowered mounting datum consumes 19.5 mm of the current vertical positioning range. Restoring the old upper pivot datum by stroke alone would raise the nominal lift requirement from 36 mm to 55.5 mm; guide span, supports, packaging and the entire motion sequence would then need a new check. This arithmetic is not proof that 55.5 mm is sufficient or collision-free."
+  },
+  "engineering_assessment": {
+    "external_ears_z25_compatible_without_rework": false,
+    "external_ears_architecture_selected": false,
+    "short_return_option_selected": false,
+    "short_return_option_global_fit_confirmed": false,
+    "next_gate": "Register the real host section and its coordinates, redesign the arm-root/pivot support or lift stage for the shifted datum, then rerun the whole collision sweep including covers, cables, fasteners, service access and continuous motion."
+  },
+  "limitations": [
+    "The V8 ear and RHS are not inserted into the global V5 scene because no common host part or coordinate transform is established.",
+    "The conditional test moves the complete front-left moving arm root rigidly; it does not model ear plates, perimeter welds, local support flexibility or load transfer.",
+    "The baseline V5 validator's intentional pivot-support exclusion is retained; mounting contact geometry is not collision-tested.",
+    "Exact triangle intersections are collision indicators in the modeled proxy geometry; they are not measured interference volumes or stress results.",
+    "The collision sweep samples discrete motion states and does not prove continuous swept-volume clearance.",
+    "The vehicle underbody and suspension are partly proxy geometry; no physical vehicle fit is certified.",
+    "No structural strength, fatigue, weld code, M5 thread capacity, FEA, fabrication release or vehicle lifting authorization is provided."
+  ],
+  "authorization": {
+    "architecture_selected": false,
+    "fit_accepted": false,
+    "structural_design_approved": false,
+    "FEA_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  }
+}

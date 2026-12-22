@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_vertical_lift_root_integration_audit_v1",
+  "status": "blocking_integration_gaps_detected",
+  "v5_root_interface": {
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v5.blend",
+    "pivot_boss": {
+      "object": "Front_Compact_v2_deployed_35",
+      "world_bounds_mm": [
+        [
+          -1168.99991,
+          -1134.99999
+        ],
+        [
+          -137.000039,
+          -103.000022
+        ],
+        [
+          55.999991,
+          67.999996
+        ]
+      ],
+      "dimensions_mm": [
+        33.99992,
+        34.000017,
+        12.000006
+      ],
+      "topology": {
+        "boundary_edges": 128,
+        "non_manifold_edges": 128
+      },
+      "known_bore_or_retention_geometry": false
+    },
+    "lift": {
+      "control": "Front_Left_Lift_Control_V5",
+      "nominal_stroke_mm": 36.0,
+      "yaw_control": "Front_Left_Yaw_Control_V5",
+      "sequence_frames_checked": [
+        1,
+        16
+      ],
+      "frames": [
+        {
+          "frame": 1,
+          "lift_control_world_mm": [
+            -1152.169943,
+            -119.999997,
+            61.999999
+          ],
+          "yaw_deg": 0.0,
+          "base_bottom_bounds_world_mm": [
+            [
+              -1338.169932,
+              -1152.169943
+            ],
+            [
+              -147.0,
+              -92.999995
+            ],
+            [
+              61.999999,
+              63.999996
+            ]
+          ],
+          "boss_base_aabb_gap_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "boss_base_exact_intersection_volume_mm3": 890.542257,
+          "boss_base_overlap": true
+        },
+        {
+          "frame": 16,
+          "lift_control_world_mm": [
+            -1152.169943,
+            -119.999997,
+            97.999997
+          ],
+          "yaw_deg": 0.0,
+          "base_bottom_bounds_world_mm": [
+            [
+              -1338.169932,
+              -1152.169943
+            ],
+            [
+              -147.0,
+              -92.999995
+            ],
+            [
+              97.999997,
+              99.999994
+            ]
+          ],
+          "boss_base_aabb_gap_mm": [
+            0.0,
+            0.0,
+            30.000001
+          ],
+          "boss_base_exact_intersection_volume_mm3": 0.0,
+          "boss_base_overlap": false
+        }
+      ],
+      "lift_stage_hardware_objects_in_v5_scene": 0,
+      "validator_excludes_pivot_boss_as_mount_interface": true
+    }
+  },
+  "legacy_vertical_lift_v1": {
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_vertical_lift_stage_v1.blend",
+    "nominal_stroke_mm": 32.0,
+    "guide_rods_and_static_supports_present": true,
+    "static_hardware_coordinate_audit": {
+      "LiftStage_Base_Saddle_122x42x6": {
+        "actual_bounds_world_mm": [
+          [
+            -1190.848112,
+            -1068.848014
+          ],
+          [
+            -148.880005,
+            -106.880002
+          ],
+          [
+            45.938,
+            51.938001
+          ]
+        ],
+        "actual_center_world_mm": [
+          -1129.848063,
+          -127.880003,
+          48.938001
+        ],
+        "intended_center_world_mm_from_builder_arguments": [
+          -1131.0,
+          -128.0,
+          49.0
+        ],
+        "center_error_mm": 1.159828,
+        "center_delta_mm": [
+          1.151937,
+          0.119997,
+          -0.061999
+        ]
+      },
+      "LiftStage_Vertical_Guide_Rod_A": {
+        "actual_bounds_world_mm": [
+          [
+            -1112.848043,
+            -1104.848027
+          ],
+          [
+            -131.880015,
+            -123.880006
+          ],
+          [
+            51.938001,
+            109.938011
+          ]
+        ],
+        "actual_center_world_mm": [
+          -1108.848035,
+          -127.880011,
+          80.938006
+        ],
+        "intended_center_world_mm_from_builder_arguments": [
+          -1110.0,
+          -128.0,
+          81.0
+        ],
+        "center_error_mm": 1.159855,
+        "center_delta_mm": [
+          1.151965,
+          0.119989,
+          -0.061994
+        ]
+      },
+      "LiftStage_Vertical_Guide_Rod_B": {
+        "actual_bounds_world_mm": [
+          [
+            -1090.848088,
+            -1082.848072
+          ],
+          [
+            -131.880015,
+            -123.880006
+          ],
+          [
+            51.938001,
+            109.938011
+          ]
+        ],
+        "actual_center_world_mm": [
+          -1086.84808,
+          -127.880011,
+          80.938006
+        ],
+        "intended_center_world_mm_from_builder_arguments": [
+          -1088.0,
+          -128.0,
+          81.0
+        ],
+        "center_error_mm": 1.15981,
+        "center_delta_mm": [
+          1.15192,
+          0.119989,
+          -0.061994
+        ]
+      },
+      "LiftStage_Lead_Screw_M6": {
+        "actual_bounds_world_mm": [
+          [
+            -1100.848079,
+            -1094.848037
+          ],
+          [
+            -130.880013,
+            -124.880001
+          ],
+          [
+            51.938001,
+            109.938011
+          ]
+        ],
+        "actual_center_world_mm": [
+          -1097.848058,
+          -127.880007,
+          80.938006
+        ],
+        "intended_center_world_mm_from_builder_arguments": [
+          -1099.0,
+          -128.0,
+          81.0
+        ],
+        "center_error_mm": 1.159833,
+        "center_delta_mm": [
+          1.151942,
+          0.119993,
+          -0.061994
+        ]
+      }
+    },
+    "maximum_static_component_center_error_mm": 1.159855,
+    "moving_hardware_coordinate_audit": [
+      {
+        "frame": 1,
+        "lift_control_world_mm": [
+          -1152.00007,
+          -120.000005,
+          62.000003
+        ],
+        "nominal_lift_from_stowed_mm": 3e-06,
+        "moving_components": {
+          "LiftStage_Cantilever_Carriage_Plate": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2342.848301,
+                -2220.848083
+              ],
+              [
+                -268.88001,
+                -226.880014
+              ],
+              [
+                107.938007,
+                113.938004
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2281.848192,
+              -247.880012,
+              110.938005
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1131.0,
+              -128.0,
+              49.000003
+            ],
+            "center_error_mm": 1158.731675,
+            "center_delta_mm": [
+              -1150.848192,
+              -119.880012,
+              61.938002
+            ]
+          },
+          "LiftStage_Sliding_Bearing_Block_A": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2269.848108,
+                -2251.848221
+              ],
+              [
+                -256.880015,
+                -238.880008
+              ],
+              [
+                113.938004,
+                129.938006
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2260.848165,
+              -247.880012,
+              121.938005
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1110.0,
+              -128.0,
+              60.000003
+            ],
+            "center_error_mm": 1158.731648,
+            "center_delta_mm": [
+              -1150.848165,
+              -119.880012,
+              61.938002
+            ]
+          },
+          "LiftStage_Sliding_Bearing_Block_B": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2247.848034,
+                -2229.848146
+              ],
+              [
+                -256.880015,
+                -238.880008
+              ],
+              [
+                113.938004,
+                129.938006
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2238.84809,
+              -247.880012,
+              121.938005
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1088.0,
+              -128.0,
+              60.000003
+            ],
+            "center_error_mm": 1158.731574,
+            "center_delta_mm": [
+              -1150.84809,
+              -119.880012,
+              61.938002
+            ]
+          },
+          "LiftStage_Lead_Screw_Nut_Block": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2255.848169,
+                -2243.848085
+              ],
+              [
+                -253.880024,
+                -241.88
+              ],
+              [
+                117.938004,
+                125.937998
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2249.848127,
+              -247.880012,
+              121.938001
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1099.0,
+              -128.0,
+              60.000003
+            ],
+            "center_error_mm": 1158.73161,
+            "center_delta_mm": [
+              -1150.848127,
+              -119.880012,
+              61.937999
+            ]
+          }
+        }
+      },
+      {
+        "frame": 16,
+        "lift_control_world_mm": [
+          -1152.00007,
+          -120.000005,
+          94.000004
+        ],
+        "nominal_lift_from_stowed_mm": 32.000004,
+        "moving_components": {
+          "LiftStage_Cantilever_Carriage_Plate": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2342.848301,
+                -2220.848083
+              ],
+              [
+                -268.88001,
+                -226.880014
+              ],
+              [
+                139.937997,
+                145.938009
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2281.848192,
+              -247.880012,
+              142.938003
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1131.0,
+              -128.0,
+              81.000004
+            ],
+            "center_error_mm": 1158.731675,
+            "center_delta_mm": [
+              -1150.848192,
+              -119.880012,
+              61.937999
+            ]
+          },
+          "LiftStage_Sliding_Bearing_Block_A": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2269.848108,
+                -2251.848221
+              ],
+              [
+                -256.880015,
+                -238.880008
+              ],
+              [
+                145.938009,
+                161.938012
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2260.848165,
+              -247.880012,
+              153.93801
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1110.0,
+              -128.0,
+              92.000004
+            ],
+            "center_error_mm": 1158.731648,
+            "center_delta_mm": [
+              -1150.848165,
+              -119.880012,
+              61.938006
+            ]
+          },
+          "LiftStage_Sliding_Bearing_Block_B": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2247.848034,
+                -2229.848146
+              ],
+              [
+                -256.880015,
+                -238.880008
+              ],
+              [
+                145.938009,
+                161.938012
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2238.84809,
+              -247.880012,
+              153.93801
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1088.0,
+              -128.0,
+              92.000004
+            ],
+            "center_error_mm": 1158.731574,
+            "center_delta_mm": [
+              -1150.84809,
+              -119.880012,
+              61.938006
+            ]
+          },
+          "LiftStage_Lead_Screw_Nut_Block": {
+            "parent": "Vertical_Lift_Carriage_Control_32mm",
+            "actual_bounds_world_mm": [
+              [
+                -2255.848169,
+                -2243.848085
+              ],
+              [
+                -253.880024,
+                -241.88
+              ],
+              [
+                149.938002,
+                157.938004
+              ]
+            ],
+            "actual_center_world_mm": [
+              -2249.848127,
+              -247.880012,
+              153.938003
+            ],
+            "intended_center_world_mm_from_builder_arguments": [
+              -1099.0,
+              -128.0,
+              92.000004
+            ],
+            "center_error_mm": 1158.73161,
+            "center_delta_mm": [
+              -1150.848127,
+              -119.880012,
+              61.937999
+            ]
+          }
+        }
+      }
+    ],
+    "maximum_moving_component_center_error_mm": 1158.731675,
+    "expected_common_world_offset_from_mixed_unit_formula_mm": [
+      -1150.848,
+      -119.88,
+      61.938
+    ],
+    "builder_formula_box_obj": "(c + Vector(k)*s - PIVOT)*MM",
+    "builder_formula_cyl_obj": "(p-PIVOT)*MM",
+    "correct_local_coordinate_formula": "c*MM-PIVOT",
+    "builder_unit_defect_confirmed": true
+  },
+  "findings": [
+    "The V5 pivot boss is a Ø34 x 12 mm faceted mesh with no modeled bore, bearing race, keyway, bolt pattern or axial retention.",
+    "At frame 1, the V5 root bottom plate intersects the static pivot boss; at frame 16, the 36 mm lift has separated the plate from the boss by a vertical gap.",
+    "The V5 collision validator explicitly excludes the pivot boss as an intentional bolted/mating mount interface, so that interface continuity is not screened by the system collision result.",
+    "The V5 scene contains no LiftStage_* guide/actuator hardware objects.",
+    "The older lift-stage V1 has a 32 mm stroke and is based on a different source assembly. Its moving carriage plate, bearing blocks and nut block are displaced by about 1.15 m because its builder subtracts a metre-valued pivot from millimetre-valued coordinates before scaling; its fixed hardware also carries an approximately 1.16 mm systematic offset.",
+    "The legacy V1 stage therefore cannot be treated as an integrated or validated V5 lift mechanism; it needs a corrected coordinate transform and a V5-specific mounting/retention definition."
+  ],
+  "decision": {
+    "v5_pivot_interface_selected": false,
+    "legacy_lift_v1_accepted_for_transfer": false,
+    "lift_guides_and_actuator_integrated": false,
+    "continuous_root_retention_verified": false,
+    "load_path_approved": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "limitations": [
+    "The source CAD meshes are nominal proxies, not physical measurements.",
+    "Boolean volume and AABB gaps describe modeled geometry only; they do not establish bearing fit, pressure, preload, stiffness or strength.",
+    "The 36 mm animation is a kinematic control, not evidence of an actuator or guide mechanism.",
+    "No material, fastener grade, thread engagement, weld procedure, actuator force or vehicle support rating is established."
+  ]
+}

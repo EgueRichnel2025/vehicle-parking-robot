@@ -1,0 +1,196 @@
+{
+  "status": "assumption_based_deployed_arm_aabb_screening",
+  "vehicle": "2025 Hyundai Elantra SE provisional underbody model",
+  "robot": "compact_split_frame_v2 deployed GLTF assembly",
+  "robot_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_deployed_assembly_v1.blend",
+  "component_source": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+  "coordinate_mapping": "component source (X front, Y lateral, Z up) mapped to Blender (-X, -Y, Z); compared against deployed robot meshes in metres converted to mm.",
+  "method": "Conservative component AABBs from tubes (centerline +/- radius), ellipsoids (center +/- radii), and boxes (stored bounds), versus each deployed robot mesh world AABB. XY-only overlap pairs are screened for vertical gap. This is not exact mesh Boolean or swept collision analysis.",
+  "component_geometry_quality": "All proxy positions and sections remain partly assumed; the front engine sump guard is visual assumption only, under-cover variant/plant applicability unresolved, exhaust variant depends on emissions/VIN, and suspension dimensions are not measured.",
+  "results": {
+    "Front": {
+      "robot_mesh_count": 52,
+      "component_aabb_xy_overlap_count": 15,
+      "aabb_intersection_count": 0,
+      "minimum_aabb_gap_mm": 31.0,
+      "intersections": [],
+      "nearest_component_pairs": [
+        {
+          "robot_part": "Front_Compact_v2_deployed_38",
+          "component": "front_left_lower_arm_outer",
+          "vertical_gap_mm": 31.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_32",
+          "component": "front_right_lower_arm_outer",
+          "vertical_gap_mm": 31.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_38",
+          "component": "front_left_lower_arm_inner",
+          "vertical_gap_mm": 33.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_32",
+          "component": "front_right_lower_arm_inner",
+          "vertical_gap_mm": 33.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_50",
+          "component": "front_under_cover_left",
+          "vertical_gap_mm": 60.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_44",
+          "component": "front_under_cover_right",
+          "vertical_gap_mm": 60.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_18",
+          "component": "front_engine_sump_guard",
+          "vertical_gap_mm": 65.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_08",
+          "component": "front_subframe_center_brace",
+          "vertical_gap_mm": 72.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_37",
+          "component": "front_subframe_left_rail",
+          "vertical_gap_mm": 74.5,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_43",
+          "component": "front_subframe_right_rail",
+          "vertical_gap_mm": 74.5,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_26",
+          "component": "exhaust_front_pipe",
+          "vertical_gap_mm": 88.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_06",
+          "component": "catalytic_converter",
+          "vertical_gap_mm": 112.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_01",
+          "component": "front_steering_rack",
+          "vertical_gap_mm": 117.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_18",
+          "component": "front_stabilizer_bar",
+          "vertical_gap_mm": 118.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Front_Compact_v2_deployed_08",
+          "component": "front_heat_shield",
+          "vertical_gap_mm": 130.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        }
+      ]
+    },
+    "Rear": {
+      "robot_mesh_count": 52,
+      "component_aabb_xy_overlap_count": 5,
+      "aabb_intersection_count": 0,
+      "minimum_aabb_gap_mm": 75.0,
+      "intersections": [],
+      "nearest_component_pairs": [
+        {
+          "robot_part": "Rear_Compact_v2_deployed_08",
+          "component": "rear_muffler",
+          "vertical_gap_mm": 75.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Rear_Compact_v2_deployed_26",
+          "component": "center_exhaust_pipe_rear",
+          "vertical_gap_mm": 88.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Rear_Compact_v2_deployed_01",
+          "component": "rear_torsion_beam",
+          "vertical_gap_mm": 101.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Rear_Compact_v2_deployed_00",
+          "component": "center_heat_shield",
+          "vertical_gap_mm": 151.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        },
+        {
+          "robot_part": "Rear_Compact_v2_deployed_08",
+          "component": "rear_heat_shield",
+          "vertical_gap_mm": 155.0,
+          "state": "above",
+          "xy_overlap": true,
+          "aabb_intersection_3d": false
+        }
+      ]
+    }
+  },
+  "global_limits": [
+    "No actual installed underbody CAD or measured 2025 US SE underside data.",
+    "Deployed arm contact geometry and tire sidewall pressure are not validated.",
+    "No swept-volume simulation of the deployment motion; only the final deployed pose is checked.",
+    "AABB no-intersection is not proof of physical clearance."
+  ]
+}

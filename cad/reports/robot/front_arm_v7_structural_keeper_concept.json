@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v7_structural_keeper_concept",
+  "status": "generated_concept_geometry_validated_strength_screen_preliminary_only",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v7_structural_keeper_concept.blend",
+  "source_basis": {
+    "interface": "I1",
+    "host_section_mm": [
+      76.0,
+      88.0,
+      4.5
+    ],
+    "child_section_mm": [
+      60.0,
+      72.0,
+      4.0
+    ],
+    "liner_mm": [
+      50.0,
+      56.0,
+      2.0
+    ],
+    "backer_mm": [
+      62.0,
+      56.0,
+      1.0
+    ],
+    "nominal_running_clearance_mm": 0.5,
+    "load_case": "V2 unloaded-motion drag screen, mu=0.30, factor 2",
+    "design_axial_load_N": 1228.831542077611,
+    "source_caveat": "V2 actuator reaction sensitivity was not recalibrated for V4 moving mass."
+  },
+  "keeper": {
+    "type": "L_section_contact_toe_and_deep_transverse_web_with_two_gussets_and_shouldered_sliding_mounts",
+    "contact_toe_X_length_mm": 6.5,
+    "contact_toe_Z_height_mm": 1.8,
+    "contact_toe_liner_bearing_area_mm2": 100.8,
+    "deep_web_X_thickness_mm": 12.0,
+    "deep_web_Z_height_mm": 16.0,
+    "deep_web_clear_span_screen_mm": 68.0,
+    "cheek_thickness_mm": 12.0,
+    "cheek_count": 2,
+    "shoulder_fastener_standard": "ISO 7379, DS6.5 / M5 x 0.8 shoulder screw; shoulder length 10 mm",
+    "shoulder_fastener_property_class": "12.9",
+    "shoulder_diameter_mm": 6.5,
+    "shoulder_length_mm": 10.0,
+    "M5_thread_length_mm": 9.5,
+    "cap_strap_thickness_mm": 9.8,
+    "slot_overall_length_mm": 7.2,
+    "slot_width_mm": 6.8,
+    "geometric_sleeve_travel_each_direction_mm": 0.3500000000000001,
+    "declared_operating_outward_float_mm": 0.25,
+    "slot_shoulder_radial_clearance_each_side_mm": 0.1499999999999999,
+    "cap_axial_clearance_to_shoulder_head_mm": 0.1999999999999993,
+    "head_diameter_mm": 10.0,
+    "head_height_mm": 4.5,
+    "values_are_preliminary_comparators_not_design_approval": true
+  },
+  "thermal": {
+    "temperature_rise_C": 40.0,
+    "differential_growth_over_50mm_mm": 0.156,
+    "available_outward_float_mm": 0.25,
+    "remaining_geometric_margin_mm": 0.094,
+    "material_status": "iglide G candidate only; flat-pad performance not qualified"
+  },
+  "service": {
+    "fastener_access": "side access along +/-Y with straight 10 mm diameter tool envelope",
+    "liner_removal_direction": "+X after withdrawing Stage 1 and removing the rigid cap",
+    "extraction_corridor_length_mm": 60.0,
+    "extraction_corridor_width_mm": 56.0,
+    "service_tool_access_envelopes": 2,
+    "requires_stage_withdrawn": true,
+    "requires_cap_removed": true
+  },
+  "important_limits": [
+    "Host roof is omitted in the cutaway scene for visibility; no roof cutout or production host modification is defined.",
+    "Cheek-to-host weld geometry, size, code, distortion and fatigue are not designed.",
+    "ISO7379 M5 shoulder-screw thread engagement, proof, prying, edge tear-out, fatigue and locking are not qualified.",
+    "Specify the DS6.5/M5 shoulder pair explicitly; some supplier catalogs list a separate DS6.0/M5 product. Confirm the exact part number, shoulder diameter tolerance and class 12.9 certificate before procurement.",
+    "Tightening torque cannot be taken from class 12.9 alone; the manufacturer's shoulder/head bearing limits and transition recesses govern the permitted torque.",
+    "ISO7379 shoulder screws are represented using nominal DS6.5 / M5 geometry; supplier series, shoulder tolerance, class 12.9 certificate and exact 10 mm shoulder length must be confirmed.",
+    "The 7.2 x 6.8 mm capsule slots and 6.5 mm shoulders provide nominal 0.15 mm radial clearance per side; slot-end bearing, wear and cap impact are not qualified.",
+    "The cap/cheek CAD does not prove the V2 bolt/cheek calculations; those remain first-pass screens.",
+    "Stage 1 must be withdrawn before extracting the flat liner insert; service corridor is a maintenance-state envelope.",
+    "No structural FEA, WPS/PQR, prototype, vibration, contamination, wear or physical service-cycle test was performed.",
+    "No vehicle lifting or loaded telescope movement is authorized."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_front_arm_v7_structural_keeper_concept.py",
+    "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v7_structural_keeper_concept.blend",
+    "report": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/reports/robot/front_arm_v7_structural_keeper_concept.json",
+    "renders": [
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v7_structural_keeper_concept/isometric_keeper_detail.png",
+      "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/front_arm_v7_structural_keeper_concept/external_cheeks_and_fasteners.png"
+    ]
+  },
+  "validation_report": "cad/reports/robot/front_arm_v7_structural_keeper_concept_validation.json",
+  "strength_screen": "simulation/results/front_arm_v7_keeper_strength_screen_v1.json",
+  "strength_screen_status": "preliminary_screen_only; two polymer contact pressure checks have no qualified allowable"
+}

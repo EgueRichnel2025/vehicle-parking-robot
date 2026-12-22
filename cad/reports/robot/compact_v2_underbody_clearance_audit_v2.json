@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-13",
+  "status": "preliminary AABB screening only; vehicle-local clearances not physically validated",
+  "vehicle": "2025 Hyundai Elantra SE (US specification, provisional underbody reconstruction)",
+  "robot": "compact_split_frame_v2",
+  "source_reports": [
+    "cad/reports/robot/robot_compact_v2_validation.json",
+    "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+    "cad/reports/robot/compact_v2_deployed_underbody_aabb_audit_v1.json"
+  ],
+  "vehicle_global_min_ground_clearance_mm": 139.7,
+  "robot_envelopes_mm": {
+    "retracted": [
+      620,
+      384,
+      90
+    ],
+    "deployed": [
+      620,
+      1406,
+      115
+    ]
+  },
+  "results": {
+    "retracted_entry_sweep": {
+      "front": {
+        "minimum_gap_mm": 58,
+        "limiting_component": "exhaust_front_pipe",
+        "aabb_intersections": 0
+      },
+      "rear": {
+        "minimum_gap_mm": 58,
+        "limiting_components": [
+          "center_exhaust_pipe_rear",
+          "rear_cat_to_rear_muffler_pipe_option"
+        ],
+        "aabb_intersections": 0
+      }
+    },
+    "retracted_installed": {
+      "front": {
+        "minimum_gap_mm": 65,
+        "limiting_component": "front_engine_sump_guard",
+        "other_nearby": [
+          {
+            "component": "front_subframe_center_brace",
+            "gap_mm": 72
+          },
+          {
+            "component": "exhaust_front_pipe",
+            "gap_mm": 88
+          },
+          {
+            "component": "front_steering_rack",
+            "gap_mm": 91
+          }
+        ]
+      },
+      "rear": {
+        "minimum_gap_mm": 75,
+        "limiting_components": [
+          "rear_muffler",
+          "rear_torsion_beam"
+        ],
+        "other_nearby": [
+          {
+            "component": "center_exhaust_pipe_rear",
+            "gap_mm": 88
+          },
+          {
+            "component": "rear_catalytic_converter_option",
+            "gap_mm": 85
+          }
+        ]
+      }
+    },
+    "deployed_final_pose": {
+      "front": {
+        "xy_component_overlaps": 15,
+        "aabb_intersections": 0,
+        "minimum_vertical_gap_mm": 31,
+        "limiting_components": [
+          "front_left_lower_arm_outer",
+          "front_right_lower_arm_outer"
+        ],
+        "next_nearest": [
+          {
+            "component": "front_left_lower_arm_inner",
+            "gap_mm": 33
+          },
+          {
+            "component": "front_right_lower_arm_inner",
+            "gap_mm": 33
+          },
+          {
+            "component": "front_under_cover_left",
+            "gap_mm": 60
+          },
+          {
+            "component": "front_under_cover_right",
+            "gap_mm": 60
+          },
+          {
+            "component": "front_engine_sump_guard",
+            "gap_mm": 65
+          },
+          {
+            "component": "front_subframe_center_brace",
+            "gap_mm": 72
+          }
+        ]
+      },
+      "rear": {
+        "xy_component_overlaps": 5,
+        "aabb_intersections": 0,
+        "minimum_vertical_gap_mm": 75,
+        "limiting_component": "rear_muffler",
+        "next_nearest": [
+          {
+            "component": "center_exhaust_pipe_rear",
+            "gap_mm": 88
+          },
+          {
+            "component": "rear_torsion_beam",
+            "gap_mm": 101
+          },
+          {
+            "component": "center_heat_shield",
+            "gap_mm": 151
+          }
+        ]
+      }
+    }
+  },
+  "global_height_screening": {
+    "retracted_nominal_gap_mm": 49.7,
+    "deployed_nominal_gap_mm": 24.7,
+    "explanation": "139.7 mm published global minimum minus 90 mm retracted or 115 mm maximum deployed robot envelope. This is a conservative global height comparison, not a measured local passage; the deployed arms are intended to operate near the tyres."
+  },
+  "sensitivity_test": {
+    "method": "Subtract an assumed downward shift of underbody components or upward increase of robot/floor envelope from the nominal AABB gap. Stress-test only; not a measured uncertainty bound.",
+    "rows": [
+      {
+        "combined_deviation_mm": 0,
+        "front_deployed_gap_mm": 31,
+        "rear_deployed_gap_mm": 75,
+        "front_entry_gap_mm": 58,
+        "rear_entry_gap_mm": 58,
+        "front_retracted_installed_gap_mm": 65,
+        "rear_retracted_installed_gap_mm": 75
+      },
+      {
+        "combined_deviation_mm": 10,
+        "front_deployed_gap_mm": 21,
+        "rear_deployed_gap_mm": 65,
+        "front_entry_gap_mm": 48,
+        "rear_entry_gap_mm": 48,
+        "front_retracted_installed_gap_mm": 55,
+        "rear_retracted_installed_gap_mm": 65
+      },
+      {
+        "combined_deviation_mm": 20,
+        "front_deployed_gap_mm": 11,
+        "rear_deployed_gap_mm": 55,
+        "front_entry_gap_mm": 38,
+        "rear_entry_gap_mm": 38,
+        "front_retracted_installed_gap_mm": 45,
+        "rear_retracted_installed_gap_mm": 55
+      },
+      {
+        "combined_deviation_mm": 30,
+        "front_deployed_gap_mm": 1,
+        "rear_deployed_gap_mm": 45,
+        "front_entry_gap_mm": 28,
+        "rear_entry_gap_mm": 28,
+        "front_retracted_installed_gap_mm": 35,
+        "rear_retracted_installed_gap_mm": 45
+      },
+      {
+        "combined_deviation_mm": 40,
+        "front_deployed_gap_mm": -9,
+        "rear_deployed_gap_mm": 35,
+        "front_entry_gap_mm": 18,
+        "rear_entry_gap_mm": 18,
+        "front_retracted_installed_gap_mm": 25,
+        "rear_retracted_installed_gap_mm": 35
+      }
+    ],
+    "interpretation": "The 31 mm front deployed-pose gap falls to 11 mm under a 20 mm combined deviation and to 1 mm under 30 mm. The design should not be frozen from this proxy geometry."
+  },
+  "reconciliation": {
+    "legacy_v1_report": "cad/reports/robot/exhaust_robot_clearance_comparison_v1.json",
+    "legacy_robot_envelope_mm": [
+      900,
+      460,
+      110
+    ],
+    "legacy_minimum_gaps_mm": [
+      37,
+      38
+    ],
+    "decision": "Do not apply the 37\u201338 mm legacy v1 gaps to compact v2. That report screens a 900 \u00d7 460 \u00d7 110 mm robot. Current compact v2 is 620 \u00d7 384 \u00d7 90 mm retracted and uses its own report above."
+  },
+  "geometry_confidence": {
+    "supported": "Underbody component families and broad topology are supported by service illustrations/catalogue references.",
+    "assumed": "Installed XYZ positions, sections/radii, cover footprints, exhaust routing and local Z heights are mostly assumed.",
+    "photo_calibration": "No underbody component geometry in v1.1 was recalibrated from reference photos (geometry_recalibrated_from_photos=false).",
+    "variant_unknowns": [
+      "Exact US plant/under-cover fitment is unresolved.",
+      "Exhaust with/without rear catalyst must be confirmed from VIN/build/emissions data.",
+      "Actual installed suspension, engine-cover and exhaust dimensions have not been measured."
+    ]
+  },
+  "decision": "Keep compact v2 as a concept candidate. The retracted envelope shows no AABB intersection in the current assumed model, but the front deployed arms approach the modeled front lower control arms to 31 mm. Do not declare clearance validated or change dimensions solely from these assumptions.",
+  "next_measurements": [
+    "Obtain a clear underbody view of the exact 2025 SE 2.0 NA configuration or a vehicle lift inspection.",
+    "Measure Z-height and lateral/longitudinal envelopes of front lower arms, subframe, sump/under-cover and exhaust at the front station.",
+    "Measure rear muffler, exhaust pipe and torsion-beam envelopes at the rear station.",
+    "Measure all local lowest points and verify which ones lie inside each robot insertion/deployment swept volume.",
+    "Check deployed arm path as a swept volume, not only the final pose.",
+    "Repeat contact and clearance screening with actual measured dimensions and a defined allowance for manufacturing tolerance, tire deflection, vehicle loading and floor unevenness."
+  ]
+}

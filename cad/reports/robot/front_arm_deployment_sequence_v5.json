@@ -1,0 +1,6079 @@
+{
+  "schema_version": "1.0",
+  "status": "validated",
+  "scene": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v5.blend",
+  "controls": {
+    "lift": "Front_Left_Lift_Control_V5",
+    "yaw": "Front_Left_Yaw_Control_V5",
+    "stages": [
+      "Front_Left_Telescopic_Base_Control_V5",
+      "Front_Left_Telescopic_Stage_1_Control_V5",
+      "Front_Left_Telescopic_Stage_2_Control_V5",
+      "Front_Left_Telescopic_Stage_3_Control_V5"
+    ],
+    "tip_stow_slide": "Front_Left_Tip_Stow_Slide_Control_V5",
+    "tip_fold_hinge": "Front_Left_Tip_Fold_Hinge_Control_V5",
+    "stow_slide_rail_offset_z_mm": 5,
+    "tip_vertical_alignment": {
+      "stroke_mm": 13,
+      "extra_stow_compaction_drop_mm": 5,
+      "stowed_z_offset_mm": -4.95,
+      "deployed_z_offset_mm": 8.05
+    },
+    "drop": "Tip_Drop_V3_Moving_Carriage",
+    "radial_clearance": "Tip_Drop_V3_Radial_Clearance_Slide"
+  },
+  "boom": {
+    "section_center_offset_z_mm": 8,
+    "stage_count": 4,
+    "segment_length_mm": 186,
+    "stowed_start_offsets_mm": [
+      0,
+      -3,
+      -6,
+      -9
+    ],
+    "deployed_start_offsets_mm": [
+      0,
+      -126,
+      -252,
+      -378
+    ],
+    "deployed_reach_mm": 563.897,
+    "retracted_package_length_mm": 195,
+    "section_widths_mm": [
+      54,
+      46,
+      38,
+      30
+    ],
+    "section_heights_mm": [
+      16,
+      12,
+      9,
+      6
+    ],
+    "overlap_when_deployed_mm": [
+      60,
+      60,
+      60
+    ],
+    "stage_z_offsets_mm": [
+      0,
+      0.65,
+      1.4,
+      1.95
+    ],
+    "stage_travel_mm": [
+      0,
+      123,
+      246,
+      369
+    ]
+  },
+  "guide_interfaces": [
+    {
+      "id": "I1",
+      "host": "Base",
+      "child": "Stage_1",
+      "side_clearance_each_side_mm": 0.25,
+      "POM_side_pad_thickness_mm": 1.7,
+      "POM_floor_pad_thickness_mm": 0.58,
+      "floor_running_clearance_mm": 0.05,
+      "side_pad_length_mm": 18,
+      "pad_station_centres_host_x_mm": [
+        -173,
+        -139
+      ],
+      "floor_pad_centres_y_mm": [
+        0.0
+      ],
+      "retention_lane_y_mm": 16.0
+    },
+    {
+      "id": "I2",
+      "host": "Stage_1",
+      "child": "Stage_2",
+      "side_clearance_each_side_mm": 0.25,
+      "POM_side_pad_thickness_mm": 2.1,
+      "POM_floor_pad_thickness_mm": 0.58,
+      "floor_running_clearance_mm": 0.05,
+      "side_pad_length_mm": 18,
+      "pad_station_centres_host_x_mm": [
+        -173,
+        -139
+      ],
+      "floor_pad_centres_y_mm": [
+        0.0
+      ],
+      "retention_lane_y_mm": -12.0
+    },
+    {
+      "id": "I3",
+      "host": "Stage_2",
+      "child": "Stage_3",
+      "side_clearance_each_side_mm": 0.25,
+      "POM_side_pad_thickness_mm": 2.3,
+      "POM_floor_pad_thickness_mm": 0.58,
+      "floor_running_clearance_mm": 0.05,
+      "side_pad_length_mm": 18,
+      "pad_station_centres_host_x_mm": [
+        -173,
+        -139
+      ],
+      "floor_pad_centres_y_mm": [
+        0.0
+      ],
+      "retention_lane_y_mm": 10.5
+    }
+  ],
+  "retention_studs": {
+    "diameter_mm": 4.0,
+    "slot_width_mm": 5.2,
+    "lateral_clearance_each_side_mm": 0.6,
+    "retaining_washer_od_mm": 8.0,
+    "retaining_washer_thickness_mm": 0.3,
+    "slot_length_mm": 131,
+    "nominal_pin_centres_host_x_mm": [
+      -63,
+      -186
+    ],
+    "emergency_overtravel_mm_each_end": 2.0
+  },
+  "positive_locks": {
+    "type": "removable transverse indexing pin",
+    "pin_diameter_mm": 3.0,
+    "bore_diameter_mm": 3.5,
+    "radial_clearance_mm": 0.25,
+    "pins_per_interface": 2,
+    "host_bore_x_mm": -156,
+    "child_hole_local_x_mm": [
+      -153,
+      -30
+    ],
+    "states": [
+      "stowed",
+      "fully_deployed"
+    ],
+    "actuator": "manual removal and reinsertion; not powered"
+  },
+  "sequence": [
+    {
+      "frame": 1,
+      "state": "stowed",
+      "lift_mm": 0,
+      "yaw_deg": 0,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70,
+      "all_three_locks_engaged": true
+    },
+    {
+      "frame": 16,
+      "state": "raised",
+      "lift_mm": 36,
+      "yaw_deg": 0,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70
+    },
+    {
+      "frame": 34,
+      "state": "yawed_retracted",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 70
+    },
+    {
+      "frame": 40,
+      "state": "tip_stow_slide_retracted",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 195,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 0
+    },
+    {
+      "frame": 46,
+      "state": "stage_1_extended",
+      "stage_starts_mm": [
+        -126,
+        -129,
+        -132
+      ],
+      "overlap_mm": [
+        60,
+        183,
+        183
+      ],
+      "lock_I1_engaged": true
+    },
+    {
+      "frame": 58,
+      "state": "stage_2_extended",
+      "stage_starts_mm": [
+        -126,
+        -252,
+        -255
+      ],
+      "overlap_mm": [
+        60,
+        60,
+        183
+      ],
+      "lock_I2_engaged": true
+    },
+    {
+      "frame": 70,
+      "state": "telescoped_full",
+      "stage_starts_mm": [
+        -126,
+        -252,
+        -378
+      ],
+      "overlap_mm": [
+        60,
+        60,
+        60
+      ],
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": -90,
+      "tip_vertical_alignment_mm": 0,
+      "lock_I3_engaged": true
+    },
+    {
+      "frame": 72,
+      "state": "tip_vertical_alignment",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": -90,
+      "tip_slide_mm": 0,
+      "tip_vertical_alignment_mm": 13
+    },
+    {
+      "frame": 76,
+      "state": "tip_unfolded",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": 0,
+      "tip_slide_mm": 0,
+      "tip_vertical_alignment_mm": 13
+    },
+    {
+      "frame": 158,
+      "state": "shoe_contact_position",
+      "lift_mm": 36,
+      "yaw_deg": 90,
+      "telescope_mm": 563.897,
+      "tip_fold_deg": 0,
+      "tip_drop_mm": 36,
+      "radial_clearance_slide_mm": 0
+    }
+  ],
+  "drop_path": [
+    {
+      "frame": 76,
+      "drop_mm": 0,
+      "radial_slide_mm": 10
+    },
+    {
+      "frame": 86,
+      "drop_mm": 4.5,
+      "radial_slide_mm": 8
+    },
+    {
+      "frame": 96,
+      "drop_mm": 9,
+      "radial_slide_mm": 8
+    },
+    {
+      "frame": 106,
+      "drop_mm": 13.5,
+      "radial_slide_mm": 6
+    },
+    {
+      "frame": 116,
+      "drop_mm": 18,
+      "radial_slide_mm": 6
+    },
+    {
+      "frame": 126,
+      "drop_mm": 22.5,
+      "radial_slide_mm": 4
+    },
+    {
+      "frame": 136,
+      "drop_mm": 27,
+      "radial_slide_mm": 4
+    },
+    {
+      "frame": 146,
+      "drop_mm": 31.5,
+      "radial_slide_mm": 2
+    },
+    {
+      "frame": 158,
+      "drop_mm": 36,
+      "radial_slide_mm": 0
+    }
+  ],
+  "opposing_arm": "actual stowed V3 front-left arm/telescope and shoe",
+  "stored_shoe": "actual stowed V3 conformal rubber/backing is shifted 135 mm inboard to a dedicated parking pocket and shown there until frame 76; the separate pickup/transfer shuttle is not modelled",
+  "limits": [
+    "Four 186 mm nested U-channel sections and the POM guide pads are a concept. Material grade, wear, creep, lubrication, contamination tolerance, tube-wall strength and sliding friction are not validated.",
+    "The 4 mm retention studs run in 5.2 mm slots with 8 mm retaining washers; end-stop reserve and pin paths are geometric concepts and require tolerance and stress analysis.",
+    "The transverse 3 mm indexing pins are manually removed/reinserted at the stowed and deployed holes; their shear strength, fatigue, retention and human-factors locking procedure are not validated.",
+    "The 70 mm lateral tip slide, 13 mm total vertical storage-to-deployment movement and 90 degree fold remain animation controls; detailed hinge/shuttle supports and physical V3-to-V6 shoe transfer are not modelled.",
+    "The discrete screen tests moving members against static scene obstacles. Interstage channel/pad clearance is checked separately, but moving locks and stop hardware are treated as intentional mating hardware and are not strength-tested.",
+    "Continuous collision between samples, dynamic deflection, structural strength, buckling, fatigue, actuator/screw sizing, tire deformation, suspension motion and vehicle-lifting safety are not validated."
+  ],
+  "renders": [
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v5/front_left_v5_stowed.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v5/front_left_v5_yawed_retracted.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v5/front_left_v5_telescoped.png",
+    "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v5/front_left_v5_contact.png"
+  ],
+  "collision_validation": {
+    "lift": {
+      "states": 37,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "yaw": {
+      "states": 91,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "stow_slide": {
+      "states": 15,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "telescope_extension": {
+      "states": 127,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "tip_vertical_alignment": {
+      "states": 14,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "tip_unfold": {
+      "states": 91,
+      "moving_meshes": 130,
+      "obstacle_meshes": 199,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "tip_drop": {
+      "states": 37,
+      "moving_meshes": 35,
+      "obstacle_meshes": 197,
+      "total_exact_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_state_count": 0,
+      "colliding_states": []
+    },
+    "front_arm_mount_geometry_reference": {
+      "Front_Compact_v2_deployed_35": {
+        "world_bounds_mm": [
+          [
+            -1169.0,
+            -1135.0
+          ],
+          [
+            -137.0,
+            -103.0
+          ],
+          [
+            56.0,
+            68.0
+          ]
+        ],
+        "world_aabb_dimensions_mm": [
+          34.0,
+          34.0,
+          12.0
+        ]
+      },
+      "Front_Left_Telescopic_Base_Bottom": {
+        "world_bounds_mm": [
+          [
+            -1179.17,
+            -1125.17
+          ],
+          [
+            -306.0,
+            -120.0
+          ],
+          [
+            98.0,
+            100.0
+          ]
+        ],
+        "world_aabb_dimensions_mm": [
+          54.0,
+          186.0,
+          2.0
+        ]
+      },
+      "Front_Left_Telescopic_Base_Side_L": {
+        "world_bounds_mm": [
+          [
+            -1127.17,
+            -1125.17
+          ],
+          [
+            -306.0,
+            -120.0
+          ],
+          [
+            100.0,
+            114.0
+          ]
+        ],
+        "world_aabb_dimensions_mm": [
+          2.0,
+          186.0,
+          14.0
+        ]
+      },
+      "Front_Left_Telescopic_Base_Side_R": {
+        "world_bounds_mm": [
+          [
+            -1179.17,
+            -1177.17
+          ],
+          [
+            -306.0,
+            -120.0
+          ],
+          [
+            100.0,
+            114.0
+          ]
+        ],
+        "world_aabb_dimensions_mm": [
+          2.0,
+          186.0,
+          14.0
+        ]
+      }
+    },
+    "front_arm_root_control_world_position_mm": [
+      -1152.17,
+      -120.0,
+      98.0
+    ],
+    "scenario": "baseline_v5",
+    "assumed_root_offset_z_mm": 0.0,
+    "stored_envelope_mm": {
+      "x": [
+        -1356.01,
+        -1152.17
+      ],
+      "y": [
+        -147.9,
+        45.56
+      ],
+      "z": [
+        33.5,
+        85.0
+      ]
+    },
+    "within_nominal_compact_envelope": true,
+    "interstage_clearance_validation": {
+      "states": 127,
+      "interfaces_tested_per_state": 3,
+      "total_interface_checks": 381,
+      "total_aabb_pairs": 381,
+      "total_bvh_candidates": 0,
+      "total_exact_triangle_intersections": 0,
+      "collision_free_all_samples": true,
+      "colliding_samples": [],
+      "sample_results": [
+        {
+          "label": "extend_stage1_0mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_3mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_6mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_9mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_12mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_15mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_18mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_21mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_24mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_27mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_30mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_33mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_36mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_39mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_42mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_45mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_48mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_51mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_54mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_57mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_60mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_63mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_66mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_69mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_72mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_75mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_78mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_81mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_84mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_87mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_90mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_93mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_96mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_99mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_102mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_105mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_108mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_111mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_114mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_117mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_120mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage1_123mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_0mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_3mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_6mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_9mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_12mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_15mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_18mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_21mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_24mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_27mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_30mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_33mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_36mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_39mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_42mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_45mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_48mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_51mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_54mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_57mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_60mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_63mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_66mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_69mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_72mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_75mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_78mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_81mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_84mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_87mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_90mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_93mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_96mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_99mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_102mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_105mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_108mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_111mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_114mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_117mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_120mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage2_123mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_0mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_3mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_6mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_9mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_12mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_15mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_18mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_21mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_24mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_27mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_30mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_33mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_36mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_39mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_42mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_45mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_48mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_51mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_54mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_57mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_60mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_63mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_66mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_69mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_72mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_75mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_78mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_81mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_84mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_87mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_90mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_93mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_96mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_99mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_102mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_105mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_108mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_111mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_114mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_117mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_120mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_stage3_123mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        },
+        {
+          "label": "extend_full_123mm",
+          "interfaces": [
+            {
+              "interface": "I1",
+              "host_meshes": 21,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I2",
+              "host_meshes": 27,
+              "child_meshes": 27,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            },
+            {
+              "interface": "I3",
+              "host_meshes": 27,
+              "child_meshes": 9,
+              "aabb_pairs": 1,
+              "bvh_candidates": 0,
+              "exact_triangle_intersections": 0,
+              "collision_free": true,
+              "examples": []
+            }
+          ],
+          "total_aabb_pairs": 3,
+          "total_bvh_candidates": 0,
+          "total_exact_triangle_intersections": 0,
+          "collision_free": true
+        }
+      ],
+      "nominal_clearances_mm": {
+        "side_each_side": 0.25,
+        "floor_running": 0.05,
+        "host_side_pad_relief": 0.05,
+        "retention_stud_radial_in_slot": 0.6,
+        "retaining_washer_underfloor": 0.05,
+        "lock_pin_radial_in_bore": 0.25
+      },
+      "scope": "Exact triangle checks of each child-stage assembly (channel, wear pads for next interface, pad retainers, retention stud/washer and lock bosses) against the host-stage assembly (channel, pads, pad retainers and slotted floor) throughout all sampled extension states. Lock-pin shafts/heads are excluded from these moving clearance pairs because they are intentionally inserted through the matching host/child bores at the stowed and deployed lock positions; their diameter-to-bore clearance is checked analytically."
+    },
+    "lock_pin_fit_validation": {
+      "shafts_checked": 12,
+      "indexed_states": [
+        "stowed",
+        "deployed"
+      ],
+      "interfaces": 3,
+      "sides_per_interface": 2,
+      "max_alignment_error_mm": 9.8e-05,
+      "minimum_radial_clearance_mm": 0.25,
+      "all_shaft_bore_paths_clear": true,
+      "nominal_pin_diameter_mm": 3.0,
+      "nominal_bore_diameter_mm": 3.5,
+      "pin_heads": "flush with host cheek outer faces; heads are not part of the running-clearance interface",
+      "method": "Analytical coaxiality, radial-clearance and axial coverage checks for the shaft through host wall, child wall and reinforcement bosses. The bores are boolean-cut in those components. The 0.25 mm radial gap is the nominal diametral fit; structural strength and wear are not implied.",
+      "results": [
+        {
+          "interface": "I1",
+          "state": "stowed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000021,
+          "alignment_error_x_mm": 2.1e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -27.0,
+            -20.4
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -27.0,
+              -25.0
+            ],
+            "child_wall": [
+              -23.0,
+              -21.4
+            ],
+            "boss_1": [
+              -21.4,
+              -20.4
+            ],
+            "boss_2": [
+              -21.4,
+              -20.4
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I1",
+          "state": "stowed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000021,
+          "alignment_error_x_mm": 2.1e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            20.4,
+            27.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              25.0,
+              27.0
+            ],
+            "child_wall": [
+              21.4,
+              23.0
+            ],
+            "boss_1": [
+              20.4,
+              21.4
+            ],
+            "boss_2": [
+              20.4,
+              21.4
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I2",
+          "state": "stowed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000021,
+          "alignment_error_x_mm": 2.1e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -23.0,
+            -16.6
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -23.0,
+              -21.4
+            ],
+            "child_wall": [
+              -19.0,
+              -17.6
+            ],
+            "boss_1": [
+              -17.6,
+              -16.6
+            ],
+            "boss_2": [
+              -17.6,
+              -16.6
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I2",
+          "state": "stowed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000021,
+          "alignment_error_x_mm": 2.1e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            16.6,
+            23.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              21.4,
+              23.0
+            ],
+            "child_wall": [
+              17.6,
+              19.0
+            ],
+            "boss_1": [
+              16.6,
+              17.6
+            ],
+            "boss_2": [
+              16.6,
+              17.6
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I3",
+          "state": "stowed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -155.999902,
+          "alignment_error_x_mm": 9.8e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -19.0,
+            -12.8
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -19.0,
+              -17.6
+            ],
+            "child_wall": [
+              -15.0,
+              -13.8
+            ],
+            "boss_1": [
+              -13.8,
+              -12.8
+            ],
+            "boss_2": [
+              -13.8,
+              -12.8
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I3",
+          "state": "stowed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -155.999902,
+          "alignment_error_x_mm": 9.8e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            12.8,
+            19.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              17.6,
+              19.0
+            ],
+            "child_wall": [
+              13.8,
+              15.0
+            ],
+            "boss_1": [
+              12.8,
+              13.8
+            ],
+            "boss_2": [
+              12.8,
+              13.8
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I1",
+          "state": "deployed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000002,
+          "alignment_error_x_mm": 4e-06,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -27.0,
+            -20.4
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -26.9999,
+              -25.0
+            ],
+            "child_wall": [
+              -23.0,
+              -21.4
+            ],
+            "boss_1": [
+              -21.4,
+              -20.4
+            ],
+            "boss_2": [
+              -21.4,
+              -20.4
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I1",
+          "state": "deployed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000002,
+          "alignment_error_x_mm": 4e-06,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            20.4,
+            27.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              25.0,
+              27.0
+            ],
+            "child_wall": [
+              21.4,
+              23.0
+            ],
+            "boss_1": [
+              20.4001,
+              21.4
+            ],
+            "boss_2": [
+              20.4001,
+              21.4
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I2",
+          "state": "deployed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000017,
+          "alignment_error_x_mm": 1.7e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -23.0,
+            -16.6
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -23.0,
+              -21.4
+            ],
+            "child_wall": [
+              -19.0,
+              -17.6
+            ],
+            "boss_1": [
+              -17.6,
+              -16.6
+            ],
+            "boss_2": [
+              -17.6,
+              -16.6
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I2",
+          "state": "deployed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000017,
+          "alignment_error_x_mm": 1.7e-05,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            16.6,
+            23.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              21.4,
+              23.0
+            ],
+            "child_wall": [
+              17.6,
+              19.0001
+            ],
+            "boss_1": [
+              16.6,
+              17.6
+            ],
+            "boss_2": [
+              16.6,
+              17.6
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I3",
+          "state": "deployed",
+          "side": "Neg",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000002,
+          "alignment_error_x_mm": 4e-06,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            -19.0,
+            -12.8
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              -19.0,
+              -17.6
+            ],
+            "child_wall": [
+              -15.0,
+              -13.8
+            ],
+            "boss_1": [
+              -13.8,
+              -12.7999
+            ],
+            "boss_2": [
+              -13.8,
+              -12.8
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        },
+        {
+          "interface": "I3",
+          "state": "deployed",
+          "side": "Pos",
+          "host_bore_x_mm": -156.0,
+          "pin_axis_x_mm": -155.999996,
+          "child_bore_world_x_mm": -156.000002,
+          "alignment_error_x_mm": 4e-06,
+          "alignment_error_z_mm": 0.0,
+          "pin_radial_clearance_mm": 0.25,
+          "shaft_y_bounds_host_mm": [
+            12.8,
+            19.0
+          ],
+          "component_y_bounds_host_mm": {
+            "host_wall": [
+              17.6,
+              19.0001
+            ],
+            "child_wall": [
+              13.8,
+              15.0
+            ],
+            "boss_1": [
+              12.8,
+              13.8001
+            ],
+            "boss_2": [
+              12.8,
+              13.8
+            ]
+          },
+          "shaft_covers_all_walls_and_bosses": true,
+          "coverage_checks": {
+            "host_wall": true,
+            "child_wall": true,
+            "boss_1": true,
+            "boss_2": true
+          },
+          "dimensionally_aligned": true
+        }
+      ]
+    },
+    "allowed_mount_interfaces": {
+      "Front_Compact_v2_deployed_35": "Existing front-left pivot support; the base boom is mounted to this block."
+    },
+    "nominal_compact_envelope_mm": {
+      "x": [
+        -1670,
+        -1050
+      ],
+      "y": [
+        -192,
+        192
+      ],
+      "z": [
+        0,
+        90
+      ]
+    },
+    "scope": "Exact triangle SAT/BVH screening of the four-stage boom and V3/V6 tip assembly against static vehicle obstacles over seven phase sweeps, plus 127 telescope-extension states with exact child-assembly versus host-assembly checks at all three nested interfaces, and 12 lock-pin shaft states with analytical alignment and clearance checks through host, child and lock-boss bores. The existing pivot block Front_Compact_v2_deployed_35 is excluded as the intentional bolted/mating base interface. Continuous motion between discrete samples, polymer running-in/wear, strength, load, deflection and lifting safety remain unvalidated.",
+    "decisions": {
+      "boom_stowed_length_mm": 195,
+      "boom_deployed_reach_mm": 563.897,
+      "boom_section_length_mm": 186,
+      "boom_stage_overlap_mm": [
+        60,
+        60,
+        60
+      ],
+      "tip_stow_slide_mm": 70,
+      "stored_shoe_inboard_offset_mm": 135,
+      "tip_fold_deg": -90,
+      "tip_vertical_alignment_mm": 13,
+      "extra_stow_compaction_drop_mm": 5,
+      "active_shoe_handover": "stored shoe hidden / deployed V6 shoe shown; pickup coupling not modelled"
+    }
+  },
+  "guide_system": {
+    "POM_side_pads_per_interface": 4,
+    "POM_side_pad_stations_host_x_mm": [
+      -173,
+      -139
+    ],
+    "POM_side_pad_length_mm": 18,
+    "POM_floor_pads_per_interface": 2,
+    "POM_floor_pad_size_mm": [
+      18,
+      14,
+      0.58
+    ],
+    "POM_floor_pad_centres_y_mm": [
+      0.0
+    ],
+    "side_pad_retainer_head_diameter_mm": 3.2,
+    "side_pad_retainer_head_thickness_mm": 0.3,
+    "side_pad_retainer_heads_flush": true,
+    "retention_lanes_y_mm": {
+      "I1": 16.0,
+      "I2": -12.0,
+      "I3": 10.5
+    }
+  },
+  "validation_summary": {
+    "static_obstacle_samples": 412,
+    "static_obstacle_exact_triangle_intersections": 0,
+    "interstage_states": 127,
+    "interstage_interface_pair_checks": 381,
+    "interstage_exact_triangle_intersections": 0,
+    "lock_pin_endpoint_shafts_checked": 12,
+    "lock_pin_max_alignment_error_mm": 9.8e-05,
+    "lock_pin_radial_clearance_mm": 0.25,
+    "lock_pin_all_dimensional_checks_passed": true,
+    "stowed_envelope_mm": {
+      "x_span": 203.84,
+      "y_span": 193.46,
+      "z_span": 51.5,
+      "z_min": 33.5,
+      "z_max": 85.0
+    },
+    "nominal_vertical_headroom_mm": 5.0,
+    "within_nominal_compact_envelope": true
+  },
+  "contact_sheet": "/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_front_arm_deployment_v5/front_left_v5_sequence_contact_sheet.png"
+}

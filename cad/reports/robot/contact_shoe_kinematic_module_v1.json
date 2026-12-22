@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "status": "kinematic_end_effector_concept_created",
+  "source_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_contact_shoes_stowed_v3.blend",
+  "output_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_contact_shoe_kinematic_module_v1.blend",
+  "representative_pad": {
+    "axle": "front",
+    "wheel_side": "left",
+    "longitudinal_side": "sx+1",
+    "rubber_mesh": "Front_Left_sx+1_Stowed_Contact_Rubber",
+    "backing_mesh": "Front_Left_sx+1_Stowed_Contact_Backing"
+  },
+  "mechanism": {
+    "linear_slide_stroke_mm": 60,
+    "guide_rods": 2,
+    "guide_rod_diameter_mm": 8,
+    "guide_length_mm": 150,
+    "hinge_axis": "X",
+    "hinge_shaft_diameter_mm": 8,
+    "hinge_rotation_deg": 90,
+    "hinge_axis_offset_above_shoe_centroid_mm": 4,
+    "telescopic_support_guides": 2,
+    "support_rod_diameter_mm": 5,
+    "support_extension_mm": 9,
+    "locks": {
+      "slide_pin_mm": 6,
+      "hinge_pin_mm": 6,
+      "extension_pin_mm": 5
+    }
+  },
+  "sequence": [
+    {
+      "frame": 1,
+      "state": "stowed",
+      "slide_mm": 0,
+      "rotation_deg": 0,
+      "support_extension_mm": 0
+    },
+    {
+      "frame": 21,
+      "state": "slide_out_locked",
+      "slide_mm": 60,
+      "rotation_deg": 0,
+      "support_extension_mm": 0
+    },
+    {
+      "frame": 41,
+      "state": "rotate_locked",
+      "slide_mm": 60,
+      "rotation_deg": 90,
+      "support_extension_mm": 0
+    },
+    {
+      "frame": 61,
+      "state": "support_extended_locked",
+      "slide_mm": 60,
+      "rotation_deg": 90,
+      "support_extension_mm": 9
+    }
+  ],
+  "scope": "One local front-left end-effector module. Existing robot lateral arm/telescope provides the remaining approx. 572 mm movement to the tyre after the module’s net 5 mm normal-direction offset; full robot motion path not integrated.",
+  "validation": {
+    "actual_V3_shoe_meshes_reused": true,
+    "animation_keyframes_created": true,
+    "exact_internal_collision_test": "not performed; guide/shaft/pin interfaces are conceptual",
+    "full_robot_integration": "not performed",
+    "underbody_clearance": "not performed",
+    "strength_load_fatigue_and_vehicle_lift_safety": "not validated"
+  },
+  "renders": [
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/renders/contact_shoe_kinematic_module_v1/kinematic_module_stowed.png",
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/renders/contact_shoe_kinematic_module_v1/kinematic_module_deployed.png"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_mechanical_readiness_gate_v1",
+  "status": "BLOCKED_PREREQUISITES_MISSING",
+  "scope": "readiness audit only; not a design approval, safety certification or release authorization",
+  "gate_count": 6,
+  "gates_with_inputs_present": 0,
+  "gates_blocked": 6,
+  "blocked_gate_ids": [
+    "physical_chassis_interface",
+    "verified_design_loads",
+    "linear_guidance",
+    "pivot_and_axial_retention",
+    "chassis_attachment",
+    "positive_load_locks"
+  ],
+  "preliminary_mechanical_design_inputs_complete": false,
+  "manufacturing_release_authorized": false,
+  "fea_authorized": false,
+  "loaded_motion_authorized": false,
+  "vehicle_lifting_authorized": false,
+  "gates": [
+    {
+      "id": "physical_chassis_interface",
+      "title": "Physical chassis interface characterization",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "metrology status: incomplete_physical_interface_inputs",
+        "measurement definitions: 0/17"
+      ],
+      "blockers": [
+        "A complete, valid physical metrology record with identified sample, section type, wall faces where applicable, material evidence, attachment permissions and traceable photos is missing."
+      ],
+      "next_action": "Measure the real host member and complete the metrology input; then obtain an engineering fit review."
+    },
+    {
+      "id": "verified_design_loads",
+      "title": "Verified vehicle and design load basis",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "vehicle mass verified: False",
+        "load basis status: historical_hypothetical_sensitivity_case_not_verified_vehicle_data",
+        "design load cases verified: False"
+      ],
+      "blockers": [
+        "The current load report marks the 1,600 kg vehicle mass and derived loads as historical assumptions; a verified set of vertical, horizontal, overturning, transient and uneven-load cases is absent."
+      ],
+      "next_action": "Replace historical assumptions with traceable vehicle data and approved worst-case load cases, including dynamic and asymmetric cases."
+    },
+    {
+      "id": "linear_guidance",
+      "title": "Wide-spaced linear guidance and support structure",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "architecture status: REDESIGN_REQUIRED",
+        "supplier ratings verified: False",
+        "guide spacing verified: False"
+      ],
+      "blockers": [
+        "The Ø8 mm rods at 30 mm pitch were rejected for service-moment support; no approved replacement guide, supplier moment/static ratings or verified support spacing is recorded."
+      ],
+      "next_action": "Redesign around rated profile rails or a captured carriage; calculate moment, direct shear, stiffness, fasteners and mounting structure from verified loads."
+    },
+    {
+      "id": "pivot_and_axial_retention",
+      "title": "Pivot bearing, hub and axial retention",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "bearing selected for V5: False",
+        "axial retention status: NOT_DEFINED",
+        "supplier installation reviewed: False"
+      ],
+      "blockers": [
+        "The Ø34 mm open boss is not a bearing seat; no V5 bearing selection, controlled hub/shoulders, retaining flange or supplier-reviewed installation is recorded."
+      ],
+      "next_action": "Define a dedicated annular bearing housing and hub, then verify fit, stiffness, bolt group, retention and supplier installation requirements."
+    },
+    {
+      "id": "chassis_attachment",
+      "title": "Structural subframe and chassis attachment",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "chassis mount status: BLOCKED",
+        "joint calculation status: missing",
+        "physical interface complete: False"
+      ],
+      "blockers": [
+        "No accepted structural mounting zone, approved drilling/welding method, joint calculation or verified host-member section is recorded."
+      ],
+      "next_action": "Design a subframe matched to the measured section and permitted attachment method; document the complete load path and joint calculations."
+    },
+    {
+      "id": "positive_load_locks",
+      "title": "Independent positive mechanical load locks",
+      "status": "BLOCKED",
+      "inputs_present": false,
+      "evidence": [
+        "anti-backdrive status: REQUIREMENT_DEFINED_NOT_DESIGNED",
+        "hardware defined: False",
+        "lock sensing verified: False"
+      ],
+      "blockers": [
+        "No independent positive lock hardware, lock engagement geometry, sensing or control interlock is defined; the drive screw or motor brake cannot substitute for the locks."
+      ],
+      "next_action": "Design mechanically captured service locks that transfer load into the fixed frame; add independent state sensing and a motion interlock."
+    }
+  ],
+  "decision": "Do not freeze the chassis interface, size its attachment, generate a production interface or treat the assembly as load-bearing. Continue only with non-committal concept work while the listed evidence is missing.",
+  "limitations": [
+    "The gate only checks the explicit fields in its source reports; it does not verify the authenticity of external evidence.",
+    "An INPUTS_PRESENT status is not a calculation, independent review, design acceptance or proof of safety.",
+    "This program never grants manufacturing, FEA, loaded-motion or vehicle-lifting authorization."
+  ],
+  "sources": {
+    "metrology_validation": "cad/reports/robot/front_arm_v5_chassis_interface_metrology_validation_v1.json",
+    "load_path_assessment": "cad/reports/robot/front_arm_v5_load_path_and_actuation_gate_v1.json"
+  }
+}

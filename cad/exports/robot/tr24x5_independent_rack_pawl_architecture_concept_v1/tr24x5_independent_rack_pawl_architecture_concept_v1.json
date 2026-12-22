@@ -1,0 +1,108 @@
+{
+  "study": "tr24x5_independent_rack_pawl_architecture_concept_v1",
+  "status": "VISUAL_ARCHITECTURE_STUDY_NOT_A_MANUFACTURING_OR_STRENGTH_DESIGN",
+  "blender_version": "5.2.6 LTS",
+  "units": "millimetres (1 Blender unit = 1 mm; STL units are not encoded)",
+  "architecture": {
+    "fixed_side": "continuous rack backbone with an integral-tooth architecture concept, rear triangular buttresses, backing flange and dedicated safety crossmember; visual teeth are separate overlapping mesh objects",
+    "moving_side": "pivoted pawl on double-shear clevis with schematic torsion spring and broad flat replaceable shoe",
+    "drive_separation": "TR24x5 shaft/nut shown as a separate actuator reference; not part of the safety catch reaction path",
+    "load_path": "shoe -> pawl lever -> pivot pin/clevis -> moving carriage interface; rack tooth concept -> backbone -> buttress/flange -> dedicated safety crossmember"
+  },
+  "study_parameters_mm": {
+    "rack_backbone_section": [
+      38.0,
+      30.0
+    ],
+    "rack_backbone_height": 100.0,
+    "tooth_visual_pitch": 3.0,
+    "tooth_visual_height": 2.2,
+    "tooth_visual_projection": 6.0,
+    "tooth_visual_width": 32.0,
+    "tooth_count": 18,
+    "pawl_shoe_size": [
+      28.0,
+      10.0,
+      5.0
+    ],
+    "pivot_pin_diameter": 8.0,
+    "pivot_pin_span": 44.0,
+    "backing_flange_section": [
+      68.0,
+      10.0
+    ],
+    "frame_crossmember_section": [
+      100.0,
+      12.0
+    ],
+    "anchor_placeholders": 4,
+    "drive_axis_reference_offset_x": 92.0
+  },
+  "object_count_mesh": 48,
+  "objects": [
+    "Studio floor",
+    "Rack | continuous machined backbone",
+    "Rack tooth 01 | integral profile",
+    "Rack tooth 02 | integral profile",
+    "Rack tooth 03 | integral profile",
+    "Rack tooth 04 | integral profile",
+    "Rack tooth 05 | integral profile",
+    "Rack tooth 06 | integral profile",
+    "Rack tooth 07 | integral profile",
+    "Rack tooth 08 | integral profile",
+    "Rack tooth 09 | integral profile",
+    "Rack tooth 10 | integral profile",
+    "Rack tooth 11 | integral profile",
+    "Rack tooth 12 | integral profile",
+    "Rack tooth 13 | integral profile",
+    "Rack tooth 14 | integral profile",
+    "Rack tooth 15 | integral profile",
+    "Rack tooth 16 | integral profile",
+    "Rack tooth 17 | integral profile",
+    "Rack tooth 18 | integral profile",
+    "Rack | structural backing flange",
+    "Rack | left rear triangular buttress",
+    "Rack | right rear triangular buttress",
+    "Fixed frame | independent safety crossmember",
+    "Anchor placeholder | shank -24_17",
+    "Anchor placeholder | head -24_17",
+    "Anchor placeholder | shank -24_93",
+    "Anchor placeholder | head -24_93",
+    "Anchor placeholder | shank +24_17",
+    "Anchor placeholder | head +24_17",
+    "Anchor placeholder | shank +24_93",
+    "Anchor placeholder | head +24_93",
+    "Moving load carriage | pawl mounting plate",
+    "Pawl clevis | left ear",
+    "Pawl clevis | right ear",
+    "Pawl pivot | generic double-shear pin",
+    "Pawl pivot | retainer cap -22.5",
+    "Pawl pivot | retainer cap +22.5",
+    "Pawl | pivoted lever arm",
+    "Pawl | broad replaceable flat contact shoe",
+    "Pawl spring | reaction leg",
+    "TR24x5 drive reference | not the safety catch",
+    "TR24x5 nut reference | actuation only",
+    "TR24x5 drive support reference",
+    "External load direction_shaft",
+    "External load direction_head",
+    "Rack reaction direction_shaft",
+    "Rack reaction direction_head"
+  ],
+  "limitations": [
+    "All dimensions are visual architecture-study inputs; no part size is selected or released.",
+    "Tooth geometry is simplified; individual tooth meshes overlap the backbone visually but are not boolean-fused into a single manufacturable solid. No nonlinear contact or structural FEA model is linked.",
+    "Pawl spring, pivot pin, clevis ears, shoe and fasteners are schematic and not rated components.",
+    "No material, heat treatment, weld class, bolt grade, preload or allowable stress is assigned.",
+    "No stiffness, strength, fatigue, wear, impact, buckling, contact pressure or anchor calculation is contained in this Blender scene.",
+    "Frame and carriage are generic interfaces, not measured robot structure.",
+    "TR24x5 is shown only as a visual reference and is not part of the safety catch force path.",
+    "No manufacturing, vehicle lifting or operational authorization is implied."
+  ],
+  "outputs": {
+    "blend": "cad/exports/robot/tr24x5_independent_rack_pawl_architecture_concept_v1/tr24x5_independent_rack_pawl_architecture_concept_v1.blend",
+    "obj": "cad/exports/robot/tr24x5_independent_rack_pawl_architecture_concept_v1/tr24x5_independent_rack_pawl_architecture_concept_v1_assembly.obj",
+    "stl": "cad/exports/robot/tr24x5_independent_rack_pawl_architecture_concept_v1/tr24x5_independent_rack_pawl_architecture_concept_v1_assembly.stl",
+    "render": "assets/renders/tr24x5_independent_rack_pawl_architecture_concept_v1.png"
+  }
+}

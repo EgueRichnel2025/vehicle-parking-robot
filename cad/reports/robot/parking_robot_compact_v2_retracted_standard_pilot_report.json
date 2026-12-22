@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "model": "parking_robot_compact_v2_retracted_standard_pilot",
+  "status": "pilot_pass_internal_structural_and_vtk_import_checks; not yet independently validated by Khronos Validator or Blender/Assimp",
+  "source_model": "cad/exports/robot/parking_robot_compact_v2_retracted.gltf",
+  "pilot_model": "cad/exports/robot/parking_robot_compact_v2_retracted_standard_pilot.gltf",
+  "converter": "cad/tools/convert_project_gltf_to_standard.py",
+  "render": "assets/renders/parking_robot_compact_v2_retracted_standard_pilot.png",
+  "source_sha256": "40f38d2a36ee603d7646bba315f302b42a30e345dd6c750c0cb118da93d7318b",
+  "pilot_sha256": "c991ab09fdbfe1096aa66776fa98a77dc3ac22c87b961a1c7a8cc25541abb49b",
+  "conversion": {
+    "source_axes": {
+      "longitudinal": "+X",
+      "lateral": "+Y",
+      "up": "+Z"
+    },
+    "source_length_unit": "mm",
+    "target_axes": {
+      "right": "+X",
+      "up": "+Y",
+      "forward": "+Z"
+    },
+    "target_length_unit": "m",
+    "coordinate_mapping": "x_gltf=y_project/1000; y_gltf=z_project/1000; z_gltf=x_project/1000",
+    "root_matrix_column_major": [
+      0.0,
+      0.0,
+      0.001,
+      0.0,
+      0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "matrix_determinant": 1e-09,
+    "method": "single scene-root wrapper; mesh data and node-local coordinates remain untouched"
+  },
+  "source_geometry": {
+    "nodes": 50,
+    "meshes": 48,
+    "materials": 48,
+    "accessors": 144,
+    "buffer_views": 144,
+    "buffers": 144,
+    "expected_project_bounds_mm": [
+      -310.0,
+      310.0,
+      -192.0,
+      192.0,
+      0.0,
+      90.0
+    ]
+  },
+  "pilot_geometry": {
+    "nodes": 51,
+    "meshes": 48,
+    "materials": 48,
+    "accessors": 144,
+    "buffer_views": 144,
+    "buffers": 144,
+    "vtk_imported_actor_count": 48,
+    "vtk_imported_world_bounds_m": [
+      -0.192,
+      0.192,
+      0.0,
+      0.09,
+      -0.31,
+      0.31
+    ],
+    "expected_world_bounds_m": [
+      -0.192,
+      0.192,
+      0.0,
+      0.09,
+      -0.31,
+      0.31
+    ]
+  },
+  "camera_conversion": {
+    "source": {
+      "xmag": 885.7142857142858,
+      "ymag": 620.0,
+      "zfar": 3812.383765343825,
+      "znear": 2401.5519015022137
+    },
+    "pilot": {
+      "xmag": 0.8857142857142858,
+      "ymag": 0.62,
+      "zfar": 3.812383765343825,
+      "znear": 2.4015519015022138
+    },
+    "projection": "orthographic xmag, ymag, znear and zfar scaled by 0.001"
+  },
+  "checks": {
+    "source_file_unchanged": true,
+    "mesh_arrays_unchanged": true,
+    "materials_unchanged": true,
+    "accessors_unchanged": true,
+    "buffer_views_unchanged": true,
+    "embedded_buffers_unchanged": true,
+    "camera_projection_distances_scaled": true,
+    "vtk_import_48_actors": true,
+    "vtk_world_bounds_match_expected": true,
+    "render_created": true
+  },
+  "limitations": [
+    "Validation used the project-installed VTK 9.5.2 importer, not an independent renderer.",
+    "Khronos glTF Validator, Blender and Assimp are not installed in the current environment.",
+    "Only the compact retracted V2 model has been converted; other existing glTF exports remain in their original project-local frame.",
+    "The project viewer cad/tools/tools/view_model.py still uses project millimetre camera presets and has not been extended for the standard pilot.",
+    "No geometry, material, physical dimension or STL export was changed."
+  ]
+}

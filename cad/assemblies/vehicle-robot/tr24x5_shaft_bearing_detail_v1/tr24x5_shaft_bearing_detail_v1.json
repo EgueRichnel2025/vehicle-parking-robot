@@ -1,0 +1,214 @@
+{
+  "study": "tr24x5_shaft_bearing_detail_v1",
+  "status": "DETAILED_PACKAGING_CONCEPT_NOT_MANUFACTURING_RELEASE",
+  "coordinate_system": {
+    "x": "across wheel pair",
+    "y": "TR24x5 screw axis",
+    "z": "vertical"
+  },
+  "screw_shafts": {
+    "count": 2,
+    "axis": "Y",
+    "axis_x_mm": [
+      -440.0,
+      0.0
+    ],
+    "thread_major_diameter_mm_assumed": 24.0,
+    "thread_root_diameter_mm_assumed": 18.5,
+    "lead_mm": 5.0,
+    "threaded_section_y_mm": [
+      -235,
+      225
+    ],
+    "journal_diameter_mm_assumed": 20,
+    "bearing_support_centres_y_mm": [
+      -326,
+      -312,
+      240
+    ],
+    "arrangement": "two adjacent SKF 7204 BEGAP angular-contact bearings in DB/O arrangement on the drive end; one SKF NU 204 ECP radial floating bearing at the far end",
+    "fixed_pair": {
+      "designation": "SKF 7204 BEGAP",
+      "quantity_per_screw": 2,
+      "contact_angle_deg": 40,
+      "arrangement": "DB/O back-to-back",
+      "preload": "light preload as published for the variant; supplier to confirm orderable pair and mounting condition"
+    },
+    "floating_bearing": {
+      "designation": "SKF NU 204 ECP",
+      "quantity_per_screw": 1,
+      "axial_displacement_capability": "both directions internally",
+      "permissible_axial_displacement_mm": 1.0
+    },
+    "retention": "Ø28 mm shaft abutment, OD25 mm spacer sleeve, tab washer and locknut for the fixed pair; Ø28 mm NU shaft abutment, OD25 mm spacer sleeve and retaining ring at floating end; all fit details preliminary"
+  },
+  "cross_shaft": {
+    "axis": "X",
+    "physical_span_mm": 496.0,
+    "audit_limits_x_mm": [
+      -468.0,
+      28.0
+    ],
+    "torque_path_branch_length_each_mm": 220,
+    "total_torque_path_mm": 440,
+    "physical_end_overhang_each_mm": 28,
+    "bearing_stations_x_mm": [
+      -420,
+      -250,
+      -236,
+      -20
+    ],
+    "bearing_roles": {
+      "left_output_station": "SKF NU 204 ECP floating radial support",
+      "central_input_station": "two adjacent SKF 7204 BEGAP bearings in DB/O locating pair",
+      "right_output_station": "SKF NU 204 ECP floating radial support"
+    },
+    "gear_stations_x_mm": [
+      -440,
+      -220,
+      0
+    ],
+    "length_interpretation": "The 496 mm audited physical shaft includes 28 mm extensions beyond each output mesh station. The earlier 440 mm torsion span is the sum of the two 220 mm loaded branches between gear mesh stations, not the full physical shaft length."
+  },
+  "bearing_envelope": {
+    "bore_mm": 20.0,
+    "outer_diameter_mm": 47.0,
+    "width_mm": 14.0,
+    "housing_outer_diameter_mm": 68.0,
+    "housing_width_mm": 22.0,
+    "status": "exact common principal envelope of selected SKF candidate references; housing geometry remains conceptual"
+  },
+  "bearing_selection": {
+    "manufacturer": "SKF",
+    "status": "PRELIMINARY_CATALOGUE_CANDIDATES_NOT_PURCHASE_OR_MANUFACTURING_RELEASE",
+    "provisional_axial_load_per_screw_kN": 1.403865061864931,
+    "provisional_axial_load_source": "wheel_lift_mechanism_sizing_v1.json horizontal_force_per_wedge_N; not a measured load or complete bearing-equivalent load",
+    "items": [
+      {
+        "designation": "7204 BEGAP",
+        "manufacturer": "SKF",
+        "quantity": 6,
+        "function": "six individual bearings forming three DB/O pairs",
+        "notes": "40 degree contact; two adjacent universal-matchable bearings per DB/O pair; light preload condition to confirm at procurement",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "contact_angle_deg": 40,
+        "basic_dynamic_load_rating_kN": 14.3,
+        "basic_static_load_rating_kN": 8.15,
+        "universal_matching": true,
+        "published_matched_condition": "light preload",
+        "pair_arrangement": "DB/O back-to-back"
+      },
+      {
+        "designation": "NU 204 ECP",
+        "manufacturer": "SKF",
+        "quantity": 5,
+        "function": "floating radial supports",
+        "notes": "allows internal axial displacement both directions; published maximum 1 mm",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "basic_dynamic_load_rating_kN": 28.5,
+        "basic_static_load_rating_kN": 22.0,
+        "axial_displacement_both_directions": true,
+        "permissible_internal_axial_displacement_mm": 1.0
+      },
+      {
+        "designation": "6204",
+        "manufacturer": "SKF",
+        "quantity": 1,
+        "function": "motor-input locating deep-groove support",
+        "notes": "open deep-groove variant; seal and grease choice pending",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "basic_dynamic_load_rating_kN": 13.5,
+        "basic_static_load_rating_kN": 6.55,
+        "axial_load_both_directions": true
+      }
+    ],
+    "positions": {
+      "screw_shafts": "2 x (2 x 7204 BEGAP DB/O + 1 x NU 204 ECP)",
+      "cross_shaft": "2 x 7204 BEGAP DB/O central + 2 x NU 204 ECP at ends",
+      "motor_input": "1 x 6204 locating + 1 x NU 204 ECP floating"
+    },
+    "installation_envelopes_mm": {
+      "7204_BEGAP": {
+        "shaft_abutment_diameter_min": 25.6,
+        "housing_abutment_Da_max": 41.4,
+        "housing_abutment_Db_max": 42.8,
+        "fillet_ra_max": 1.0,
+        "fillet_rb_max": 0.6
+      },
+      "NU_204_ECP": {
+        "spacer_sleeve_diameter_min": 24.0,
+        "spacer_sleeve_diameter_max": 25.4,
+        "shaft_abutment_diameter_min": 28.0,
+        "housing_abutment_Da_max": 41.7,
+        "fillet_ra_max": 1.0,
+        "fillet_rb_max": 0.6
+      },
+      "6204": {
+        "shaft_abutment_diameter_min": 25.6,
+        "housing_abutment_Da_max": 41.4,
+        "fillet_ra_max": 1.0
+      }
+    },
+    "manufacturer_sources": {
+      "7204 BEGAP": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings/productid-7204%20BEGAP?failover=true",
+      "NU 204 ECP": "https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/single-row-cylindrical-roller-bearings/productid-NU%20204%20ECP",
+      "6204": "https://www.skf.com/hr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6204"
+    }
+  },
+  "foundation": {
+    "plate_dimensions_mm": [
+      680,
+      650,
+      20
+    ],
+    "plate_centre_mm": [
+      -220,
+      -30,
+      -46
+    ],
+    "standoffs": 4,
+    "status": "mounting-interface envelope only; not structurally sized"
+  },
+  "bevel_gears": {
+    "module_mm_visual_reference": 2.5,
+    "teeth_visual_reference": 20,
+    "status": "smooth conical blanks only; no production tooth geometry, contact pattern or backlash"
+  },
+  "components": {
+    "screw_bearings": 6,
+    "cross_shaft_bearings": 4,
+    "motor_input_bearings": 2,
+    "total_bearings": 12,
+    "shaft_count": 4,
+    "common_foundation_plate_count": 1,
+    "foundation_standoffs": 4
+  },
+  "files": {
+    "blend": "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/tr24x5_shaft_bearing_detail_v1.blend",
+    "glb": "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/tr24x5_shaft_bearing_detail_v1.glb",
+    "renders": "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/renders",
+    "bearing_bom_csv": "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/bearing_bom.csv"
+  },
+  "known_geometry_conflicts": [
+    "The 496 mm physical shaft length and 440 mm total torque path are reconciled: the two loaded branches are 220 mm each between the centre and output mesh stations, with 28 mm physical overhang at each end.",
+    "The previous dual-support module GLB still shows the earlier 440 mm overall shaft and has not been overwritten; its geometry should be refreshed during full-module integration.",
+    "The old 480 mm screw bearing support span is replaced by an adjacent 7204 BEGAP DB/O pair at Y=-326/-312 and one NU 204 ECP at Y=240; this packaging proposal requires a final shaft/housing fit and clearance audit."
+  ],
+  "limitations": [
+    "SKF 7204 BEGAP, NU 204 ECP and 6204 are preliminary catalogue references with verified principal dimensions; purchasing variants, fits, lubricant, seals and supplier availability still require confirmation.",
+    "The 7204 BEGAP opposing pairs require correct DB/O orientation, adjacent pair mounting, clean shoulders, matched preload condition and proper housing retention; assembly preload must be confirmed with SKF or its distributor.",
+    "NU 204 ECP permits only up to 1 mm internal axial displacement; thermal growth and shaft alignment must be checked against the full operating temperature range.",
+    "The screw axial load input is approximately 1.404 kN per screw from the provisional wedge sizing; gear-induced radial/axial loads, load spectrum and duty cycle are not yet assembled into equivalent bearing loads, so no L10 life or static safety factor is claimed.",
+    "The two screw locating pairs and the cross-shaft bearing stations require a real housing/cap/bolt design and an axial constraint review.",
+    "The 20 mm journal seats and revised 25–28 mm abutment/spacer envelopes follow preliminary SKF installation limits; final fits, shoulder runout, corner radii and manufacturable TR24x5 end machining remain to be specified.",
+    "Smooth bevel blanks are not gear teeth. ISO 10300/AGMA, contact, root bending, lubrication, backlash, efficiency and alignment remain open.",
+    "No fatigue, stress concentration, shaft critical speed, combined shaft FEA, bearing L10, thermal expansion or test is included.",
+    "No vehicle lifting authorization, component procurement or fabrication release follows from this model."
+  ]
+}

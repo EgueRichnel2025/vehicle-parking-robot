@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "study": "vehicle_load_basis_acquisition_v1",
+  "status": "BLOCKED_PENDING_EXACT_VEHICLE_AND_MEASUREMENTS",
+  "vehicle_candidate": {
+    "model": "Hyundai Elantra SE",
+    "model_year": 2025,
+    "market": "United States",
+    "trim": "SE",
+    "vin_confirmed": false,
+    "variant_confirmed": false
+  },
+  "published_reference": {
+    "curb_mass_lb_range": [
+      2725,
+      2868
+    ],
+    "curb_mass_kg_range_approx": [
+      1236,
+      1301
+    ],
+    "scope": "published range for the presented model lineup; not GVWR",
+    "source": "https://www.hyundaiusa.com/us/en/vehicles/2025-elantra/se"
+  },
+  "regulatory_limits": {
+    "gvwr_kg": null,
+    "front_gawr_kg": null,
+    "rear_gawr_kg": null
+  },
+  "measured_vehicle": {
+    "four_corner_wheel_loads_N": null,
+    "weighing_date": null,
+    "scale_ids": null,
+    "measurement_uncertainty": null,
+    "condition": null
+  },
+  "historical_hypotheses": {
+    "vehicle_mass_kg": {
+      "value": 1600.0,
+      "verified": false
+    },
+    "front_rear_distribution": {
+      "value": [
+        0.6,
+        0.4
+      ],
+      "verified": false
+    },
+    "dynamic_factor": {
+      "value": 1.5,
+      "verified": false
+    },
+    "two_arm_uneven_share": {
+      "value": [
+        0.6,
+        0.4
+      ],
+      "verified": false
+    }
+  },
+  "gates": {
+    "exact_variant": "BLOCKED",
+    "gvwr_gawr_label": "BLOCKED",
+    "four_corner_weighing": "BLOCKED",
+    "center_of_gravity": "BLOCKED",
+    "dynamic_load_cases": "BLOCKED",
+    "robot_load_distribution": "BLOCKED"
+  },
+  "authorizations": {
+    "fea": false,
+    "manufacturing": false,
+    "loaded_motion": false,
+    "vehicle_lifting": false
+  },
+  "measurement_template": "cad/reports/vehicle/vehicle_four_corner_weighing_template_v1.csv"
+}

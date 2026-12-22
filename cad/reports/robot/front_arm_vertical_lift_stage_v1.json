@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "status": "vertical_lift_stage_v1_created",
+  "source_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_first_arm_module_integration_v2_4.blend",
+  "output_scene": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_vertical_lift_stage_v1.blend",
+  "trajectory": [
+    {
+      "frame": 1,
+      "state": "stowed",
+      "lift_mm": 0,
+      "yaw_deg": 0
+    },
+    {
+      "frame": 16,
+      "state": "lifted",
+      "lift_mm": 32,
+      "yaw_deg": 0
+    },
+    {
+      "frame": 34,
+      "state": "lifted_and_pivoted",
+      "lift_mm": 32,
+      "yaw_deg": 90
+    }
+  ],
+  "lift_stage": {
+    "stroke_mm": 32,
+    "axis": "Z",
+    "guide_rods": 2,
+    "guide_rod_diameter_mm": 8,
+    "guide_rod_spacing_mm": 22,
+    "lead_screw_diameter_mm": 6,
+    "carriage_plate_mm": [
+      122,
+      42,
+      6
+    ],
+    "fixed_guide_rod_span_z_mm": [
+      52,
+      110
+    ]
+  },
+  "pivot": {
+    "axis": "Z",
+    "rotation_deg": 90,
+    "origin_mm": [
+      -1152.0,
+      -120.0,
+      62.0
+    ]
+  },
+  "collision_screen_reference": "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/simulation/results/first_arm_vertical_clearance_sweep_v1.json",
+  "sweep_result": {
+    "moving_meshes_tested": 49,
+    "robot_obstacle_meshes": 177,
+    "underbody_proxy_components": 25,
+    "tested_lifts_mm": [
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44
+    ],
+    "first_collision_free_lift_mm": 32,
+    "collision_free_yaw_samples_deg": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+    ],
+    "top_of_moving_assembly_at_32mm_mm": 122,
+    "global_min_clearance_reference_mm": 139.7,
+    "nominal_global_margin_mm": 17.7
+  },
+  "validation_scope": "The 32 mm lift-then-pivot path passed the sampled BVH screen against the V2.4 scene meshes and 25 provisional underbody proxies. The added elevator hardware is a concept layout; detailed local fit, bore tolerances, fastener design, load rating and actuator torque are not validated.",
+  "not_yet_validated": [
+    "telescope extension to the tire",
+    "32 mm compensating pad drop at the arm tip",
+    "contact-pad rotation and final sidewall contact in the elevated-arm architecture",
+    "continuous collision between samples",
+    "strength, fatigue, vehicle support and lifting safety"
+  ],
+  "renders": [
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_vertical_lift_v1/vertical_lift_stage_stowed.png",
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_vertical_lift_v1/vertical_lift_stage_lifted_32mm.png",
+    "/run/media/richnel/Richnel_disque/Projet/vehicle-parking-robot/assets/renders/elantra_se_2025_compact_v2_vertical_lift_v1/vertical_lift_stage_lifted_and_pivoted_90deg.png"
+  ]
+}

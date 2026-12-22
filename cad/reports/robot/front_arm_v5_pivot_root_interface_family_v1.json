@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_pivot_root_interface_family_v1",
+  "status": "geometry_family_and_independent_checks_complete_no_interface_selected",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_deployment_sequence_v5.blend",
+  "source_objects": {
+    "pivot_boss": "Front_Compact_v2_deployed_35",
+    "base_channel": "Front_Left_Telescopic_Base_*"
+  },
+  "nominal_geometry": {
+    "pivot_boss_diameter_mm": 34.0,
+    "pivot_boss_height_mm": 12.0,
+    "pivot_boss_centre_x_relative_to_root_mm": -0.17,
+    "channel_length_mm": 186.0,
+    "channel_width_mm": 54.0,
+    "channel_height_mm": 16.0,
+    "wall_mm": 2.0,
+    "channel_bottom_local_z_mm": [
+      0,
+      2
+    ],
+    "channel_sidewall_local_z_mm": [
+      2,
+      16
+    ],
+    "physical_metrology": false
+  },
+  "variants": [
+    {
+      "id": "A_OPEN_RELIEF_NOTCH",
+      "description": "Circular open notch in the 2 mm bottom plate; nominal radial clearance 1 mm to the Ø34 boss. Removes the current volume interference without shifting the root.",
+      "root_z_offset_mm": 0.0,
+      "bottom_plate_local_x_range_mm": [
+        -186.0,
+        0.0
+      ],
+      "notch_diameter_mm": 36.0,
+      "nominal_notch_radial_clearance_to_boss_mm": 1.0,
+      "bottom_plate_length_mm": 186.0,
+      "boss_leftmost_x_mm": -17.17,
+      "cutback_clearance_x_mm": null,
+      "boss_top_z_mm": 6.0,
+      "channel_bottom_z_mm": 0.0,
+      "vertical_gap_mm": -6.0,
+      "exact_boss_bottom_plate_intersection_volume_mm3": 0.0,
+      "nominal_top_face_contact_area_mm2_geometry_only": 0.0,
+      "bottom_plate_topology": {
+        "vertices": 142,
+        "edges": 213,
+        "faces": 73,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "loose_edges": 0,
+        "components": 1,
+        "volume_mm3": 19058.297552377342,
+        "closed_manifold": true,
+        "positive_volume": true
+      },
+      "retention_defined": false,
+      "bearing_function_defined": false,
+      "load_capacity_assessed": false
+    },
+    {
+      "id": "B_SHORTENED_BOTTOM_PLATE",
+      "description": "Bottom plate ends at local X=-18.5 mm. The boss left-most tangent is at X=-17.17 mm, giving about 1.33 mm axial clearance; side cheeks remain full length.",
+      "root_z_offset_mm": 0.0,
+      "bottom_plate_local_x_range_mm": [
+        -186.0,
+        -18.5
+      ],
+      "notch_diameter_mm": null,
+      "nominal_notch_radial_clearance_to_boss_mm": null,
+      "bottom_plate_length_mm": 167.5,
+      "boss_leftmost_x_mm": -17.17,
+      "cutback_clearance_x_mm": 1.33,
+      "boss_top_z_mm": 6.0,
+      "channel_bottom_z_mm": 0.0,
+      "vertical_gap_mm": -6.0,
+      "exact_boss_bottom_plate_intersection_volume_mm3": 0.0,
+      "nominal_top_face_contact_area_mm2_geometry_only": 0.0,
+      "bottom_plate_topology": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "loose_edges": 0,
+        "components": 1,
+        "volume_mm3": 18090.001155091457,
+        "closed_manifold": true,
+        "positive_volume": true
+      },
+      "retention_defined": false,
+      "bearing_function_defined": false,
+      "load_capacity_assessed": false
+    },
+    {
+      "id": "C_ROOT_RAISE_6MM_FACE_TOUCH",
+      "description": "Raise the complete U-channel by 6 mm so its bottom face is coplanar with the boss top. Only a partial top-face region is geometrically covered because the boss is near the open root end; no retention is represented.",
+      "root_z_offset_mm": 6.0,
+      "bottom_plate_local_x_range_mm": [
+        -186.0,
+        0.0
+      ],
+      "notch_diameter_mm": null,
+      "nominal_notch_radial_clearance_to_boss_mm": null,
+      "bottom_plate_length_mm": 186.0,
+      "boss_leftmost_x_mm": -17.17,
+      "cutback_clearance_x_mm": null,
+      "boss_top_z_mm": 6.0,
+      "channel_bottom_z_mm": 6.0,
+      "vertical_gap_mm": 0.0,
+      "exact_boss_bottom_plate_intersection_volume_mm3": 0.0,
+      "nominal_top_face_contact_area_mm2_geometry_only": 459.740042,
+      "bottom_plate_topology": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "loose_edges": 0,
+        "components": 1,
+        "volume_mm3": 20088.00359719996,
+        "closed_manifold": true,
+        "positive_volume": true
+      },
+      "retention_defined": false,
+      "bearing_function_defined": false,
+      "load_capacity_assessed": false
+    },
+    {
+      "id": "D_ROOT_RAISE_6P5MM_CLEARANCE",
+      "description": "Raise the complete U-channel by 6.5 mm, producing 0.5 mm nominal vertical clearance above the boss. No contact or load transfer is credited.",
+      "root_z_offset_mm": 6.5,
+      "bottom_plate_local_x_range_mm": [
+        -186.0,
+        0.0
+      ],
+      "notch_diameter_mm": null,
+      "nominal_notch_radial_clearance_to_boss_mm": null,
+      "bottom_plate_length_mm": 186.0,
+      "boss_leftmost_x_mm": -17.17,
+      "cutback_clearance_x_mm": null,
+      "boss_top_z_mm": 6.0,
+      "channel_bottom_z_mm": 6.5,
+      "vertical_gap_mm": 0.5,
+      "exact_boss_bottom_plate_intersection_volume_mm3": 0.0,
+      "nominal_top_face_contact_area_mm2_geometry_only": 0.0,
+      "bottom_plate_topology": {
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "loose_edges": 0,
+        "components": 1,
+        "volume_mm3": 20088.00567591236,
+        "closed_manifold": true,
+        "positive_volume": true
+      },
+      "retention_defined": false,
+      "bearing_function_defined": false,
+      "load_capacity_assessed": false
+    }
+  ],
+  "system_implications": {
+    "existing_lift_stroke_mm": 36.0,
+    "root_offsets_to_check_globally_mm": [
+      0,
+      6.0,
+      6.5
+    ],
+    "positive_root_offsets_shift_whole_arm_and_change_vehicle_clearance": true,
+    "baseline_scene_modified": false
+  },
+  "limitations": [
+    "The pivot boss is a mesh proxy with no known bore, keyway, bearing race, material, bolt pattern or axial retention.",
+    "No fastener or bearing placeholders are interpreted as actual hardware.",
+    "The notch and cutback options remove bottom-plate material and do not define an alternate load path.",
+    "The +6 mm option creates a geometric top-face touch only; the covered region is partial because the boss is adjacent to the open end of the U-channel.",
+    "The +6.5 mm option has an intentional 0.5 mm gap and therefore no contact path.",
+    "Exact Boolean intersection volume checks only solid overlap, not fit, contact pressure, tolerance, stiffness, strength or fatigue.",
+    "Global collision screens are discrete pose checks and retain their proxy/model limitations.",
+    "No physical metrology, bearing selection, axial retention design, structural approval, FEA, manufacturing release or loaded motion authorization."
+  ],
+  "authorization": {
+    "variant_selected": false,
+    "fit_accepted": false,
+    "bearing_function_approved": false,
+    "axial_retention_approved": false,
+    "load_path_approved": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_front_arm_v5_pivot_root_interface_family_v1.py",
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v5_pivot_root_interface_family_v1.blend",
+    "render": "assets/renders/front_arm_v5_pivot_root_interface_family_v1/attachment_family.png",
+    "report": "cad/reports/robot/front_arm_v5_pivot_root_interface_family_v1.json"
+  },
+  "independent_validation": {
+    "status": "passed_independent_topology_and_exact_boss_clearance_recheck",
+    "solid_mesh_count": 16,
+    "all_solids_closed_manifold_single_component_positive": true,
+    "all_boss_bottom_plate_intersections_at_or_below_1e-5_mm3": true,
+    "report": "cad/reports/robot/front_arm_v5_pivot_root_interface_family_v1_validation.json"
+  },
+  "system_motion_screens": {
+    "0.0": {
+      "assumed_root_z_offset_mm": 0.0,
+      "sampled_motion_states": 412,
+      "states_with_exact_triangle_intersections": 0,
+      "exact_triangle_intersection_pairs": 0,
+      "phase_results": {
+        "lift": {
+          "states": 37,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "yaw": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "stow_slide": {
+          "states": 15,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "telescope_extension": {
+          "states": 127,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_vertical_alignment": {
+          "states": 14,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_unfold": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_drop": {
+          "states": 37,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        }
+      },
+      "within_nominal_620x384x90_stored_envelope": true,
+      "stored_z_bounds_mm": [
+        33.5,
+        85.0
+      ],
+      "stored_height_overrun_mm": 0.0,
+      "interstage_checks": 381,
+      "interstage_triangle_intersections": 0,
+      "all_lock_pin_shaft_paths_clear": true,
+      "validation_report": "cad/reports/robot/front_arm_deployment_sequence_v5_collision_validation.json"
+    },
+    "6.0": {
+      "assumed_root_z_offset_mm": 6.0,
+      "sampled_motion_states": 412,
+      "states_with_exact_triangle_intersections": 0,
+      "exact_triangle_intersection_pairs": 0,
+      "phase_results": {
+        "lift": {
+          "states": 37,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "yaw": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "stow_slide": {
+          "states": 15,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "telescope_extension": {
+          "states": 127,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_vertical_alignment": {
+          "states": 14,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_unfold": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_drop": {
+          "states": 37,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        }
+      },
+      "within_nominal_620x384x90_stored_envelope": false,
+      "stored_z_bounds_mm": [
+        39.5,
+        90.5
+      ],
+      "stored_height_overrun_mm": 0.5,
+      "interstage_checks": 381,
+      "interstage_triangle_intersections": 0,
+      "all_lock_pin_shaft_paths_clear": true,
+      "validation_report": "cad/reports/robot/front_arm_v5_root_offset_plus6mm_validation.json"
+    },
+    "6.5": {
+      "assumed_root_z_offset_mm": 6.5,
+      "sampled_motion_states": 412,
+      "states_with_exact_triangle_intersections": 1,
+      "exact_triangle_intersection_pairs": 12,
+      "phase_results": {
+        "lift": {
+          "states": 37,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "yaw": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "stow_slide": {
+          "states": 15,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "telescope_extension": {
+          "states": 127,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_vertical_alignment": {
+          "states": 14,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_unfold": {
+          "states": 91,
+          "colliding_states": 0,
+          "triangle_intersection_pairs": 0,
+          "collision_free_all_samples": true
+        },
+        "tip_drop": {
+          "states": 37,
+          "colliding_states": 1,
+          "triangle_intersection_pairs": 12,
+          "collision_free_all_samples": false
+        }
+      },
+      "within_nominal_620x384x90_stored_envelope": false,
+      "stored_z_bounds_mm": [
+        40.0,
+        91.0
+      ],
+      "stored_height_overrun_mm": 1.0,
+      "interstage_checks": 381,
+      "interstage_triangle_intersections": 0,
+      "all_lock_pin_shaft_paths_clear": true,
+      "validation_report": "cad/reports/robot/front_arm_v5_root_offset_plus6p5mm_validation.json"
+    }
+  },
+  "interpretation": [
+    "The V5 validator retains the existing pivot support as an intentional mounting exclusion. Its system-motion results do not validate the new boss/adapter interface or load path.",
+    "The notch and bottom-plate cutback preserve the original root datum; their global motion geometry is therefore the baseline V5 sweep, but their local root interface still requires a separate adapter/retention design.",
+    "The +6.0 mm root lift is collision-free in the sampled motion phases (412 states) but exceeds the nominal stored Z envelope by 0.5 mm.",
+    "The +6.5 mm root lift exceeds the stored Z envelope by 1.0 mm and creates one sampled tip-drop collision (12 exact triangle pairs).",
+    "The 0.5 mm nominal gap and the +6 mm coplanar contact are geometric assumptions, not tolerance or contact-pressure results."
+  ]
+}

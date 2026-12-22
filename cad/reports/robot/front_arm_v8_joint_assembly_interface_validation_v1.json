@@ -1,0 +1,79 @@
+{
+  "title": "V8 assembly interface boolean-intersection screen",
+  "status": "boolean_screen_completed_pending_engineering_review",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v8_joint_assembly_v1.blend",
+  "method": "Blender exact Boolean INTERSECT on temporary copies; absolute evaluated intersection volume in mm3",
+  "pairs": [
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "intersection_vertices": 24,
+      "intersection_faces": 20,
+      "intersection_volume_mm3": 1.5095400832812122e-10,
+      "status": "zero_or_below_numeric_resolution"
+    },
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "WELD_LEFT_CONTINUOUS_C",
+      "intersection_vertices": 958,
+      "intersection_faces": 922,
+      "intersection_volume_mm3": 289.6891420496695,
+      "status": "boolean_ambiguous_at_coplanar_rhs_contact_use_analytic_halfspace_check",
+      "analytic_side_plane_check": {
+        "side": "LEFT",
+        "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+        "minimum_outward_clearance_mm": -1.2218952178955078e-06,
+        "interpretation": "The bead convex mesh remains in the exterior half-space; Boolean INTERSECT result is ambiguous at the coplanar RHS contact face and is not treated as a physical overlap result."
+      }
+    },
+    {
+      "object_a": "RHS_76x88x4p5_R4p5_SCENARIO",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 946,
+      "intersection_faces": 909,
+      "intersection_volume_mm3": 289.6891421975442,
+      "status": "boolean_ambiguous_at_coplanar_rhs_contact_use_analytic_halfspace_check",
+      "analytic_side_plane_check": {
+        "side": "RIGHT",
+        "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+        "minimum_outward_clearance_mm": -1.2218952178955078e-06,
+        "interpretation": "The bead convex mesh remains in the exterior half-space; Boolean INTERSECT result is ambiguous at the coplanar RHS contact face and is not treated as a physical overlap result."
+      }
+    },
+    {
+      "object_a": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "object_b": "WELD_LEFT_CONTINUOUS_C",
+      "intersection_vertices": 260,
+      "intersection_faces": 197,
+      "intersection_volume_mm3": 4.725329492284154,
+      "status": "nonzero_intersection_volume"
+    },
+    {
+      "object_a": "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 260,
+      "intersection_faces": 197,
+      "intersection_volume_mm3": 4.725329424871608,
+      "status": "nonzero_intersection_volume"
+    },
+    {
+      "object_a": "WELD_LEFT_CONTINUOUS_C",
+      "object_b": "WELD_RIGHT_CONTINUOUS_C",
+      "intersection_vertices": 0,
+      "intersection_faces": 0,
+      "intersection_volume_mm3": 0.0,
+      "status": "zero_or_below_numeric_resolution"
+    }
+  ],
+  "interpretation_limits": [
+    "A zero Boolean volume is not proof of conformal contact, shared nodes, fit acceptance or complete weld fusion.",
+    "A nonzero Boolean volume identifies geometric overlap in this tessellated scenario, not a structural failure judgment.",
+    "Boolean robustness at coincident/tangent surfaces depends on tessellation and exact solver tolerance."
+  ],
+  "authorization": {
+    "fit_accepted": false,
+    "weld_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}

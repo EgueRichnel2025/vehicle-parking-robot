@@ -1,0 +1,113 @@
+{
+  "model": "double_nut_deployment_transmission_v3",
+  "scope": "revised packaging and kinematic-ratio audit including rail-end and bearing-to-rail clearances; not torque, gear-tooth or structural sizing",
+  "architecture": {
+    "motor": "one brushless motor, axis X",
+    "primary_reducer": {
+      "type": "planetary",
+      "ratio": 10.0,
+      "status": "concept selection"
+    },
+    "secondary_reducer": {
+      "type": "synchronous timing belt",
+      "pitch_mm": 5.0,
+      "drive_pulley_teeth": 20,
+      "driven_pulley_teeth": 40,
+      "ratio": 2.0,
+      "belt_teeth": 88,
+      "belt_pitch_length_mm": 440.0,
+      "belt_width_mm": 20.0,
+      "centre_distance_mm": 144.12121557504508
+    },
+    "total_reduction": 20.0,
+    "output": "opposed-hand deployment spindle; two translating nut carriages"
+  },
+  "dimensions_mm": {
+    "motor_pulley_center": [
+      300.0,
+      20.878784424954915,
+      90.0
+    ],
+    "screw_pulley_center": [
+      300.0,
+      165.0,
+      90.0
+    ],
+    "drive_pitch_diameter": 31.830988618379067,
+    "driven_pitch_diameter": 63.66197723675813,
+    "guide_rod_diameter": 16.0,
+    "guide_rod_length": 300.0,
+    "guide_rod_centres_Y": [
+      135.0,
+      185.0
+    ],
+    "guide_rod_Z": 145.0,
+    "screw_journal_diameter_assumed": 20.0,
+    "bearing_outer_diameter_concept": 47.0,
+    "bearing_stations_X": [
+      -150,
+      150,
+      250,
+      266
+    ],
+    "nut_travel_each": 53.54602123482289,
+    "screw_lead_test_value": 5.0
+  },
+  "kinematics": {
+    "screw_revolutions_for_nut_travel": 10.709204246964578,
+    "screw_mean_speed_for_10s_move_rpm": 64.25522548178746,
+    "motor_mean_speed_for_10s_move_rpm": 1285.1045096357493,
+    "note": "Speed values are ideal kinematic estimates based on the V3 10 s linear nut-travel scenario; acceleration, inertia and load are omitted."
+  },
+  "clearance_screen_mm": {
+    "guide_to_belt_vertical_gap": 15.16950447787741,
+    "nut_carriage_to_bearing_housing_gap": 25.0,
+    "nut_carriage_to_belt_plane_gap": 178.0,
+    "bearing_OD47_to_rail_corner": 2.748809496813376,
+    "belt_plane_to_rail_end_X": 10.0,
+    "belt_plane_to_guide_end_X": 140.0,
+    "nut_stowed_face_gap": 28.907957530354224,
+    "motor_to_base_vertical_gap": 15.0
+  },
+  "checks": {
+    "belt_pitch_length_matches_88T_5M": true,
+    "pulley_pitch_ratio_is_2_to_1": true,
+    "planetary_and_belt_total_reduction_is_20_to_1": true,
+    "belt_center_distance_reconciles_pitch_length": true,
+    "pulley_width_remains_inside_base_envelope_in_X": true,
+    "motor_housing_clears_base_top": true,
+    "belt_and_pulleys_clear_rail_end_in_X": true,
+    "belt_plane_outboard_of_guide_rod_ends": true,
+    "circular_bearings_clear_rail_corner": true,
+    "bearing_pedestals_clear_rail_outer_face": true,
+    "bearing_pedestals_fit_on_base_deck": true,
+    "guide_rods_clear_belt_upper_envelope": true,
+    "guide_rods_are_above_side_rail": true,
+    "nut_bearing_carriages_fit_between_guide_end_supports": true,
+    "nut_carriages_clear_screw_bearing_housings": true,
+    "nut_carriages_clear_belt_plane": true,
+    "nut_pair_retains_positive_face_gap": true,
+    "screw_has_radial_and_fixed_bearing_stations": true,
+    "fixed_bearing_pair_has_positive_spacing": true,
+    "opposed_thread_sections_cover_nut_motion": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "5 mm/rev TR24x5-like spindle lead remains provisional pending supplier confirmation; choose an actual opposite-hand screw and confirm its lead and nut geometry.",
+    "A 10:1 planetary reducer and 20T/40T 5M pulley pair are concept-level selections; catalogue availability, rated torque, service factor and duty cycle are not checked.",
+    "The 88T 5M belt pitch length and centre distance use the standard open-belt approximation; final pitch-line length, tensioner position and belt supplier tolerances must be checked against a selected belt.",
+    "Motor sizing is covered by a separate unloaded-deployment analytical screening report; this CAD packaging audit does not validate a supplier motor or loaded torque requirement.",
+    "Two Ø16 guide rods and the raised moving cross-carriage are packaging proxies; rod bending, bearing capacity, alignment, lubrication and preload are not calculated.",
+    "Screw journals are assumed Ø20 mm; the actual screw manufacturer's end-machining and bearing arrangement must be specified.",
+    "Bearing cartridges, motor mount, guard, pulleys and coupler are simplified CAD envelopes; no bolt, weld, tooth-contact, shaft torsion, fatigue, vibration or thermal calculations.",
+    "The dynamic model includes ideal planetary and belt ratio constraints, but not physical belt tooth contact or guide compliance; the assembly is not integrated into the four-wheel model.",
+    "Only one wheel-module deployment assembly is shown; the opposite-side and other-wheel modules require mirrored instances and synchronized control."
+  ],
+  "outputs": {
+    "gltf": "cad/exports/robot/mechanisms/double-nut/double_nut_deployment_transmission_v3.gltf",
+    "main_png": "assets/renders/double_nut_deployment_transmission_v3.png",
+    "top_png": "assets/renders/double_nut_deployment_transmission_v3_top.png",
+    "drive_detail_png": "assets/renders/double_nut_deployment_transmission_v3_drive_detail.png",
+    "board": "assets/renders/double_nut_deployment_transmission_v3_board.png"
+  }
+}

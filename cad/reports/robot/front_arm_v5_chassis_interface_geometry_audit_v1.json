@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_chassis_interface_geometry_audit_v1",
+  "status": "nominal_geometry_reconstructed_physical_section_and_mounting_authority_unknown",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_vertical_lift_carriage_v1.blend",
+  "source_builder": "cad/robot/builders/build_robot_compact_v2.py",
+  "source_builder_line_check": {
+    "uses_vtk_cube_source": true,
+    "rail_size_560_40_42_mm": true,
+    "no_hollow_section_or_wall_thickness_parameter": true
+  },
+  "components": {
+    "host_longeron": {
+      "object": "Front_Compact_v2_deployed_03",
+      "bounds_mm": [
+        [
+          -1640.0001,
+          -1079.9999
+        ],
+        [
+          -148.0001,
+          -108.0
+        ],
+        [
+          12.0,
+          54.0
+        ]
+      ],
+      "topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "boundary_edges": 24,
+        "non_manifold_edges": 24,
+        "closed_manifold": false
+      }
+    },
+    "top_cover": {
+      "object": "Front_Compact_v2_deployed_04",
+      "bounds_mm": [
+        [
+          -1490.0,
+          -1230.0
+        ],
+        [
+          -145.0,
+          -111.0
+        ],
+        [
+          54.0,
+          60.0
+        ]
+      ],
+      "topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "boundary_edges": 24,
+        "non_manifold_edges": 24,
+        "closed_manifold": false
+      }
+    },
+    "end_crossmember": {
+      "object": "Front_Compact_v2_deployed_06",
+      "bounds_mm": [
+        [
+          -1110.0,
+          -1050.0
+        ],
+        [
+          -185.0001,
+          185.0
+        ],
+        [
+          12.0,
+          48.0
+        ]
+      ],
+      "topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "boundary_edges": 24,
+        "non_manifold_edges": 24,
+        "closed_manifold": false
+      }
+    },
+    "lower_anchor_plate": {
+      "object": "V5_Lift_Fixed_Lower_Anchor_Plate",
+      "bounds_mm": [
+        [
+          -1121.0001,
+          -1077.0001
+        ],
+        [
+          -139.0,
+          -117.0
+        ],
+        [
+          54.0,
+          58.0
+        ]
+      ],
+      "topology": {
+        "vertices": 584,
+        "edges": 888,
+        "faces": 300,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "closed_manifold": true
+      }
+    }
+  },
+  "anchor_interface": {
+    "rail_top_plane_z_mm": 54.0,
+    "plate_bottom_plane_z_mm": 54.0,
+    "nominal_z_plane_difference_mm": 0.0,
+    "projected_overlap_x_mm": 41.0002,
+    "projected_overlap_y_mm": 22.0,
+    "projected_overlap_area_mm2": 902.0044,
+    "plate_base_projected_area_mm2": 968.0,
+    "projected_overlap_fraction": 0.931823,
+    "plate_x_overhang_beyond_rail_end_mm": 2.9998,
+    "plate_y_margin_to_inboard_rail_edge_mm": 9.0001,
+    "plate_y_margin_to_outboard_rail_edge_mm": 9.0,
+    "fastener_pattern_present": false,
+    "contact_or_load_capacity_established": false
+  },
+  "nearby_top_cover": {
+    "x_gap_to_anchor_plate_mm": 108.9999,
+    "overlaps_anchor_footprint": false
+  },
+  "end_crossmember": {
+    "top_plane_z_mm": 48.0,
+    "vertical_gap_to_anchor_plate_bottom_mm": 6.0,
+    "projected_overlap_x_mm": 32.9999,
+    "projected_overlap_y_mm": 22.0,
+    "can_be_counted_as_support": false
+  },
+  "decision": {
+    "host_can_be_treated_as_a_hollow_tube": false,
+    "host_wall_thickness_known": false,
+    "host_material_known": false,
+    "anchor_connection_defined": false,
+    "load_path_approved": false,
+    "next_step": "measure_or_obtain_the_physical_host_section_and_material_then_define_permitted_attachment_zones_before_creating_a_saddle_or_fastener_pattern"
+  },
+  "limitations": [
+    "All bounds are from nominal Blender scene meshes, not physical metrology or OEM drawings.",
+    "The source compact-V2 builder creates the two longitudinal rails as VTK cube primitives 560x40x42mm; no hollow section or wall thickness is specified.",
+    "The anchor overlap calculation is a 2D projected footprint at a nominal coplanar plane; it is not proof of contact, preload, friction, bearing area or strength.",
+    "The end crossmember is 6mm below the anchor plate in the nominal model and is not credited as a support.",
+    "No bolt, weld, material, stiffness, load, fatigue or manufacturing approval is included."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "lift": {
+    "states": 37,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "yaw": {
+    "states": 91,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "stow_slide": {
+    "states": 15,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "telescope_extension": {
+    "states": 150,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "tip_vertical_alignment": {
+    "states": 14,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "tip_unfold": {
+    "states": 91,
+    "moving_meshes": 46,
+    "obstacle_meshes": 199,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "tip_drop": {
+    "states": 37,
+    "moving_meshes": 35,
+    "obstacle_meshes": 197,
+    "total_exact_intersections": 0,
+    "collision_free_all_samples": true,
+    "colliding_states": []
+  },
+  "stored_envelope_mm": {
+    "x": [
+      -1356.01,
+      -1152.17
+    ],
+    "y": [
+      -147.0,
+      45.56
+    ],
+    "z": [
+      33.5,
+      85.0
+    ]
+  },
+  "within_nominal_compact_envelope": true,
+  "allowed_mount_interfaces": {
+    "Front_Compact_v2_deployed_35": "Existing front-left pivot support; the base boom is mounted to this block."
+  },
+  "nominal_compact_envelope_mm": {
+    "x": [
+      -1670,
+      -1050
+    ],
+    "y": [
+      -192,
+      192
+    ],
+    "z": [
+      0,
+      90
+    ]
+  },
+  "scope": "BVH candidate generation and exact triangle-triangle SAT tests for each moving mesh against static scene obstacles across seven phase sweeps (435 states). The sole static-object exclusion is the intentional front-left pivot mounting interface Front_Compact_v2_deployed_35. Moving members are not tested against each other; nested telescopic overlaps are intentional and sliding clearances remain unchecked. The stowed envelope is checked against the nominal 620 x 384 x 90 mm box and has 5 mm vertical headroom. Discrete samples do not prove collision-free continuous motion. No structural/load/vehicle-lifting validation is included.",
+  "decisions": {
+    "boom_stowed_length_mm": 195,
+    "boom_deployed_reach_mm": 563.897,
+    "boom_stage_overlap_mm": [
+      12,
+      12,
+      12
+    ],
+    "tip_stow_slide_mm": 70,
+    "stored_shoe_inboard_offset_mm": 135,
+    "tip_fold_deg": -90,
+    "tip_vertical_alignment_mm": 13,
+    "extra_stow_compaction_drop_mm": 5,
+    "active_shoe_handover": "stored shoe hidden / deployed V6 shoe shown; pickup coupling not modelled"
+  },
+  "stowed_vertical_headroom_mm": 5.0,
+  "total_discrete_states_tested": 435,
+  "static_obstacle_exact_triangle_intersections": 0
+}

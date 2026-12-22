@@ -1,0 +1,265 @@
+{
+  "model": "arm_pivot_support_frame_v2",
+  "status": "four-node axle support-frame packaging concept; not structural release",
+  "bearing": {
+    "manufacturer": "THK",
+    "series": "RB-H crossed-roller ring",
+    "model": "RB20035H",
+    "bore_mm": 200.0,
+    "outer_diameter_mm": 295.0,
+    "roller_pitch_diameter_mm": 247.7,
+    "width_mm": 35.0,
+    "dynamic_C_kN": 175.0,
+    "static_C0_kN": 296.0,
+    "mass_kg": 9.82,
+    "ds_max_mm": 225.0,
+    "Dh_min_mm": 270.0
+  },
+  "THK_mounting_guidance": {
+    "housing_thickness_min_fraction_B": 0.6,
+    "housing_thickness_min_mm": 21.0,
+    "presser_flange_thickness_range_fraction_B": [
+      0.5,
+      1.2
+    ],
+    "presser_flange_thickness_range_mm": [
+      17.5,
+      42.0
+    ],
+    "D_range_200_500_presser_bolts": "16 or more, M5 to M12, equally spaced",
+    "sources": [
+      "THK Model RB-H specification table",
+      "THK Designing the Housing and the Presser Flange"
+    ]
+  },
+  "design": {
+    "pivot_positions_mm": [
+      [
+        -220.0,
+        -168.0,
+        62.0
+      ],
+      [
+        220.0,
+        -168.0,
+        62.0
+      ],
+      [
+        -220.0,
+        168.0,
+        62.0
+      ],
+      [
+        220.0,
+        168.0,
+        62.0
+      ]
+    ],
+    "pivot_count_per_axle_platform": 4,
+    "pivot_count_vehicle_total_for_front_and_rear_platforms": 8,
+    "housing_seat": {
+      "OD_mm": 330.0,
+      "shoulder_Dh_mm": 275.0,
+      "thickness_mm": 25.0
+    },
+    "bearing_stack": {
+      "bottom_z_mm": 0,
+      "housing_top_z_mm": 25.0,
+      "bearing_top_z_mm": 60.0,
+      "presser_top_z_mm": 80.0,
+      "presser_thickness_mm": 20.0,
+      "height_limit_mm": 90
+    },
+    "inner_ring_shoulder_ds_mm": 220.0,
+    "presser_bolts": {
+      "count": 20,
+      "size": "M8",
+      "PCD_mm": 312.0,
+      "status": "preliminary evenly spaced concept pattern; replace with THK-approved hole positions"
+    },
+    "support_frame_member": {
+      "section_mm": [
+        80.0,
+        40.0,
+        6.0
+      ],
+      "name": "RHS 80x40x6 concept"
+    },
+    "frame_envelope_mm": [
+      850.0,
+      750.0,
+      90.0
+    ],
+    "central_tunnel_nominal_width_mm": 216,
+    "inner_sidewall_clearance_mm": 324.0,
+    "load_path": "arm root -> rotating inner-ring body/hub -> crossed rollers -> split stationary outer ring -> 25 mm housing seat and 20 mm presser flange -> side-pod beams/cross-ties -> original robot core rails"
+  },
+  "clearance_screen": {
+    "method": "AABB plan-overlap / vertical-gap screen using the 25 provisional underbody component models in underbody_component_collision_report_v1_1.json",
+    "front": {
+      "robot_origin_x_mm": 1360.0,
+      "plan_overlap_component_count": 15,
+      "aabb_3d_intersection_count": 0,
+      "minimum_vertical_aabb_gap_mm": 56.0,
+      "critical_components": [
+        {
+          "axle": "front",
+          "component_id": "front_left_lower_arm_outer",
+          "vertical_aabb_gap_mm": 56.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed position/section; topology source-backed"
+        },
+        {
+          "axle": "front",
+          "component_id": "front_right_lower_arm_outer",
+          "vertical_aabb_gap_mm": 56.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed position/section; topology source-backed"
+        },
+        {
+          "axle": "front",
+          "component_id": "front_subframe_rear_crossmember",
+          "vertical_aabb_gap_mm": 57.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed section and position; topology source-backed"
+        },
+        {
+          "axle": "front",
+          "component_id": "front_left_lower_arm_inner",
+          "vertical_aabb_gap_mm": 58.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed position/section; topology source-backed"
+        },
+        {
+          "axle": "front",
+          "component_id": "front_right_lower_arm_inner",
+          "vertical_aabb_gap_mm": 58.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed position/section; topology source-backed"
+        },
+        {
+          "axle": "front",
+          "component_id": "exhaust_front_pipe",
+          "vertical_aabb_gap_mm": 58.0,
+          "aabb_intersection_3d": false,
+          "component_status": "schematic centerline and diameter; exhaust service diagram confirms the connected component family"
+        },
+        {
+          "axle": "front",
+          "component_id": "front_engine_sump_guard",
+          "vertical_aabb_gap_mm": 65.0,
+          "aabb_intersection_3d": false,
+          "component_status": "illustrative envelope; component geometry not documented"
+        },
+        {
+          "axle": "front",
+          "component_id": "catalytic_converter",
+          "vertical_aabb_gap_mm": 70.0,
+          "aabb_intersection_3d": false,
+          "component_status": "schematic placement and envelope; service diagram identifies catalytic converter"
+        }
+      ]
+    },
+    "rear": {
+      "robot_origin_x_mm": -1360.0,
+      "plan_overlap_component_count": 5,
+      "aabb_3d_intersection_count": 0,
+      "minimum_vertical_aabb_gap_mm": 58.0,
+      "critical_components": [
+        {
+          "axle": "rear",
+          "component_id": "center_exhaust_pipe_rear",
+          "vertical_aabb_gap_mm": 58.0,
+          "aabb_intersection_3d": false,
+          "component_status": "schematic centerline and diameter"
+        },
+        {
+          "axle": "rear",
+          "component_id": "rear_torsion_beam",
+          "vertical_aabb_gap_mm": 71.0,
+          "aabb_intersection_3d": false,
+          "component_status": "assumed section and location; CN7 rear torsion beam topology source-backed"
+        },
+        {
+          "axle": "rear",
+          "component_id": "rear_muffler",
+          "vertical_aabb_gap_mm": 75.0,
+          "aabb_intersection_3d": false,
+          "component_status": "schematic placement and envelope; service diagram identifies rear muffler"
+        },
+        {
+          "axle": "rear",
+          "component_id": "center_heat_shield",
+          "vertical_aabb_gap_mm": 115.0,
+          "aabb_intersection_3d": false,
+          "component_status": "illustrative shield corridor; exact contours and stand-off unknown"
+        },
+        {
+          "axle": "rear",
+          "component_id": "rear_heat_shield",
+          "vertical_aabb_gap_mm": 155.0,
+          "aabb_intersection_3d": false,
+          "component_status": "illustrative shield panel; exact contours and stand-off unknown"
+        }
+      ]
+    },
+    "limitations": "underbody coordinates/sections are assumed or topology-supported only; AABB is not exact mesh collision or surveyed OEM clearance."
+  },
+  "packaging_comparison": {
+    "core_frame_mm": [
+      620.0,
+      384.0,
+      90.0
+    ],
+    "support_frame_envelope_mm": [
+      850.0,
+      750.0,
+      90.0
+    ],
+    "length_growth_percent": 37.09677419354838,
+    "width_growth_percent": 95.3125,
+    "flange_edge_gap_between_left_right_nodes_mm": 6.0,
+    "flange_edge_gap_between_front_rear_nodes_mm": 110.0,
+    "outer_frame_to_tire_inner_sidewall_gap_mm": 324.0,
+    "finding": "The original 620x384 envelope cannot directly support four RB20035H nodes. V2 adds a bilateral side-pod frame; it remains within the assumed tire inner-sidewall corridor, but underbody collision screening is provisional."
+  },
+  "checks": {
+    "four_crossroller_pivot_nodes_present": true,
+    "bearing_outer_diameter_matches_catalog": true,
+    "housing_seat_thickness_at_least_60pct_B": true,
+    "presser_flange_thickness_within_THAK_range": true,
+    "housing_shoulder_diameter_at_least_catalog_Dh_min": true,
+    "rotating_shaft_shoulder_below_catalog_ds_max": true,
+    "twenty_M8_presser_bolts_meet_THK_count_guidance": true,
+    "presser_bolt_PCD_fits_flange_with_8mm_edge": true,
+    "four_support_housings_do_not_overlap": true,
+    "support_stack_below_90mm": true,
+    "arm_telescope_reaches_inner_tire_sidewall": true,
+    "frame_width_stays_inside_tire_inner_sidewalls": true,
+    "front_underbody_AABB_has_no_3D_overlap": true,
+    "rear_underbody_AABB_has_no_3D_overlap": true,
+    "front_underbody_vertical_gap_at_least_50mm": true,
+    "rear_underbody_vertical_gap_at_least_50mm": true
+  },
+  "checks_passed": 16,
+  "checks_total": 16,
+  "integration_ready": false,
+  "limitations": [
+    "RB20035H is a catalogue candidate only; obtain THK application approval for the actual combined load, oscillatory duty, lubrication and mounting stiffness.",
+    "The RB outer ring is separable. The retaining/presser arrangement and bolt pattern shown are concept only; use the exact THK drawing and prescribed mounting procedure.",
+    "The four-node frame and RHS 80x40x6 members are packaging concepts. No weld sizing, bolt-group analysis, plate bending, local buckling, global frame stress or stiffness calculation.",
+    "The 25 mm housing seat, 20 mm presser flange and shoulder diameters follow THK general design guidance; final fits, tolerances, flatness and surface finish are not designed.",
+    "The 20xM8 pattern and PCD312 are not a THK-approved bolt pattern; replace with the model drawing and supplier requirements.",
+    "No FEA, fatigue, bearing life under oscillatory motion, fretting, lubrication, impact, shaft stress concentrations, lock-pin strength or prototype test.",
+    "The underbody model is provisional and AABB-based. The 56/58 mm gaps are not measured vehicle clearances.",
+    "The underbody AABB screen covers the rigid frame envelope only; swept arm trajectories, deployed arms, wheel-pad contact motion, suspension travel and tire deformation are not included.",
+    "The support frame increases the axle-platform envelope from 620x384 to 850x750 mm. This packaging trade-off needs a real vehicle underside scan and insertion-path review."
+  ],
+  "files": {
+    "gltf": "cad/exports/robot/mechanisms/arm-pivots/arm_pivot_support_frame_v2.gltf",
+    "main": "assets/renders/arm_pivot_support_frame_v2.png",
+    "top": "assets/renders/arm_pivot_support_frame_v2_top.png",
+    "board": "assets/renders/arm_pivot_support_frame_v2_board.png",
+    "underbody_csv": "simulation/results/arm_pivot_support_frame_v2_underbody_clearance.csv"
+  }
+}

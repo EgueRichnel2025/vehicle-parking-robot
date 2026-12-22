@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "design_scope": "parametric geometry/overlap audit only; not a structural, gear-tooth, bearing-life or kinematic validation",
+  "wedge_length_mm": 284.61478889536835,
+  "wedge_support_interface": {
+    "wedge_width_mm": 100.0,
+    "wedge_half_width_mm": 50.0,
+    "carriage_rail_offsets_x_mm": [
+      -40.0,
+      40.0
+    ],
+    "carriage_rail_half_width_mm": 6.0,
+    "required_half_width_mm": 46.0,
+    "overlap_margin_mm_per_outer_side": 4.0
+  },
+  "screw_inner_end_y_mm_abs": 511.38521110463165,
+  "cross_shaft": {
+    "axis": "X",
+    "center_y_mm_abs": 511.38521110463165,
+    "center_z_mm": 12.0,
+    "length_mm": 496.0,
+    "x_limits_mm_relative_to_axle": [
+      -248.0,
+      248.0
+    ],
+    "gearbox_outer_faces_mm_relative_to_axle": [
+      -248.0,
+      248.0
+    ]
+  },
+  "longitudinal_drive_shaft": {
+    "axis": "Y",
+    "x_mm_relative_to_axle": 0.0,
+    "z_mm": 12.0,
+    "from_y_mm_abs": 330.0,
+    "to_y_mm_abs": 511.38521110463165,
+    "length_mm": 181.38521110463165,
+    "center_y_mm_abs": 420.69260555231585
+  },
+  "arm_end_connection": {
+    "main_arm_y_limits_mm": [
+      128.0,
+      428.0
+    ],
+    "telescopic_arm_y_limits_mm": [
+      328.0,
+      796.0
+    ],
+    "telescopic_overlap_mm": 100.0,
+    "tip_clevis_y_limits_mm": [
+      748.0,
+      812.0
+    ],
+    "carriage_center_y_mm": 796.0,
+    "carriage_rail_offsets_x_mm": [
+      -40.0,
+      40.0
+    ]
+  },
+  "roller_support": {
+    "roller_center_x_abs_mm": 230.4018912529551,
+    "bearing_bridge_width_x_mm": 110.0,
+    "bearing_bridge_half_width_mm": 55.0,
+    "vertical_support_post_count_per_arm": 4
+  },
+  "linear_guides": {
+    "guide_rod_center_z_mm": 50.0,
+    "guide_rod_length_mm": 100.0,
+    "guide_rod_z_limits_mm": [
+      0.0,
+      100.0
+    ],
+    "bushing_center_z_states_mm": [
+      18.0,
+      58.0
+    ],
+    "bushing_travel_mm": 40.0,
+    "guide_rods_fixed": true
+  },
+  "checks": {
+    "cross_shaft_reaches_left_gearbox_outer_face": true,
+    "cross_shaft_reaches_right_gearbox_outer_face": true,
+    "cross_shaft_y_matches_screw_inner_ends": true,
+    "cross_shaft_z_matches_screw_axes": true,
+    "line_shaft_reaches_center_gearbox": true,
+    "line_shaft_starts_at_drive_coupling": true,
+    "telescopic_arm_reaches_carriage_center": true,
+    "telescopic_arm_has_minimum_overlap": true,
+    "arm_tip_clevis_contains_carriage_center": true,
+    "arm_tip_clevis_spans_carriage_rails": true,
+    "fixed_guide_anchors_fit_inside_clevis": true,
+    "guide_rod_reaches_both_bushing_positions": true,
+    "guide_bushings_move_by_lift_stroke": true,
+    "bearing_bridge_spans_both_carriage_rails": true,
+    "stopper_end_tie_reaches_both_carriage_rails": true,
+    "wedge_width_covers_both_carriage_rail_footprints": true
+  },
+  "limitations": [
+    "Bevel gear teeth, ratios, backlash, lubrication and bearing arrangement are not modelled.",
+    "The gearbox and clevis bodies are conceptual envelopes; bolts, welds, pins and local contact stresses are not dimensioned.",
+    "Beam stresses, telescopic overlap strength, roller contact pressure and fatigue require separate structural verification.",
+    "The audit validates placement and designed overlap, not collision-free operation through the full lift stroke."
+  ]
+}

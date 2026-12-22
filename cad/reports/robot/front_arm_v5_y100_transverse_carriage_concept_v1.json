@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0",
+  "study": "front_arm_v5_y100_transverse_carriage_concept_v1",
+  "status": "CONCEPT_BUILT_WITH_412_STATE_GEOMETRY_SCREEN",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_vertical_lift_carriage_v1.blend",
+  "source_scene_sha256_before": "938d8bfea460bbcea894aecd6a2cccdb199fa0cd58699081cc7132c04599ca2a",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_y100_transverse_carriage_concept_v1.blend",
+  "method": {
+    "coordinates": "nominal world millimetres; converted once to Blender metres",
+    "rail_envelope": "20x20 mm cross-section, Z56..140 mm; packaging proxy only",
+    "guide_block_envelope": "34x34x16 mm with 21x21 mm square pass-through; generic proxy only",
+    "collision_method": "world-space AABB broad phase, Blender BVH candidate pairs, triangle-triangle SAT",
+    "motion_replay": "same seven V5 pose families and increments as wide-guide package screen",
+    "intentional_contact_pairs_excluded_from_collision_screen": [
+      "stanchion A / pivot carrier plate",
+      "stanchion B / pivot carrier plate"
+    ],
+    "nominal_body_envelope_mm": {
+      "x_mm": [
+        -1670.0,
+        -1050.0
+      ],
+      "y_mm": [
+        -192.0,
+        192.0
+      ],
+      "z_mm": [
+        0.0,
+        90.0
+      ]
+    }
+  },
+  "layout": {
+    "axis": "transverse Y",
+    "rail_center_spacing_mm": 100.0,
+    "rail_centers_xy_mm": [
+      [
+        -1099.0,
+        -170.0
+      ],
+      [
+        -1099.0,
+        -70.0
+      ]
+    ],
+    "rail_z_span_mm": [
+      56.0,
+      140.0
+    ],
+    "rail_objects": [
+      {
+        "name": "V5_Y100_Vertical_Rail_Envelope_A",
+        "bounds_mm": [
+          [
+            -1109.000087,
+            -1089.000106
+          ],
+          [
+            -180.000007,
+            -159.999996
+          ],
+          [
+            56.000002,
+            140.000015
+          ]
+        ]
+      },
+      {
+        "name": "V5_Y100_Vertical_Rail_Envelope_B",
+        "bounds_mm": [
+          [
+            -1109.000087,
+            -1089.000106
+          ],
+          [
+            -79.999998,
+            -59.999999
+          ],
+          [
+            56.000002,
+            140.000015
+          ]
+        ]
+      }
+    ],
+    "foot_adapters": [
+      {
+        "name": "V5_Y100_Fixed_Rail_Foot_Adapter_A",
+        "bounds_mm": [
+          [
+            -1110.000134,
+            -1088.000059
+          ],
+          [
+            -181.999996,
+            -158.000007
+          ],
+          [
+            48.0,
+            56.000002
+          ]
+        ]
+      },
+      {
+        "name": "V5_Y100_Fixed_Rail_Foot_Adapter_B",
+        "bounds_mm": [
+          [
+            -1110.000134,
+            -1088.000059
+          ],
+          [
+            -82.000002,
+            -57.999998
+          ],
+          [
+            48.0,
+            56.000002
+          ]
+        ]
+      }
+    ],
+    "guide_blocks": {
+      "objects": [
+        {
+          "name": "V5_Y100_Moving_Guide_Block_A_Proxy",
+          "bounds_mm": [
+            [
+              -1116.000056,
+              -1082.000136
+            ],
+            [
+              -187.000006,
+              -152.999997
+            ],
+            [
+              66.0,
+              82.000002
+            ]
+          ]
+        },
+        {
+          "name": "V5_Y100_Moving_Guide_Block_B_Proxy",
+          "bounds_mm": [
+            [
+              -1116.000056,
+              -1082.000136
+            ],
+            [
+              -86.999997,
+              -52.999999
+            ],
+            [
+              66.0,
+              82.000002
+            ]
+          ]
+        }
+      ],
+      "outer_dimensions_mm": [
+        34.0,
+        34.0,
+        16.0
+      ],
+      "inner_square_window_mm": [
+        21.0,
+        21.0
+      ],
+      "rail_envelope_mm": [
+        20.0,
+        20.0
+      ],
+      "nominal_radial_side_clearance_mm": 0.5
+    },
+    "moving_yoke": {
+      "object": "V5_Y100_Moving_Transverse_Yoke",
+      "dimensions_mm": [
+        52.0,
+        128.0,
+        8.0
+      ],
+      "bounds_mm": [
+        [
+          -1140.000105,
+          -1088.000059
+        ],
+        [
+          -184.000015,
+          -56.000002
+        ],
+        [
+          82.000002,
+          90.000004
+        ]
+      ],
+      "rail_windows_mm": [
+        21.5,
+        21.5
+      ],
+      "central_screw_bore_diameter_mm": 6.6,
+      "status": "not sized for stiffness, strength or fatigue"
+    },
+    "pivot_connection": {
+      "stanchions": [
+        {
+          "name": "V5_Y100_Pivot_Carrier_Stanchion_A",
+          "bounds_mm": [
+            [
+              -1134.000063,
+              -1121.999979
+            ],
+            [
+              -145.000011,
+              -138.999999
+            ],
+            [
+              60.000002,
+              82.000002
+            ]
+          ]
+        },
+        {
+          "name": "V5_Y100_Pivot_Carrier_Stanchion_B",
+          "bounds_mm": [
+            [
+              -1134.000063,
+              -1121.999979
+            ],
+            [
+              -101.000004,
+              -95.000006
+            ],
+            [
+              60.000002,
+              82.000002
+            ]
+          ]
+        }
+      ],
+      "contact_surface_each_mm2": 72.0,
+      "boss_bounds_mm": [
+        [
+          -1168.99991,
+          -1134.999871
+        ],
+        [
+          -137.000054,
+          -103.000037
+        ],
+        [
+          55.999998,
+          68.000004
+        ]
+      ],
+      "clearance_screen": {
+        "stanchion_A_to_boss_x_mm": 0.999808,
+        "stanchion_A_to_boss_y_mm": 1.999945,
+        "stanchion_B_to_boss_x_mm": 0.999808,
+        "stanchion_B_to_boss_y_mm": 2.000033,
+        "stanchions_do_not_overlap_boss_aabb": true
+      },
+      "connection_type": "mated nominal faces only; welds/bolts/retention not defined"
+    },
+    "drive_nut": {
+      "nut_block": "V5_Y100_Lead_Screw_Nut_Block_Proxy",
+      "adapter_shim": "V5_Y100_Lead_Screw_Nut_Adapter_Shim",
+      "screw_proxy": "V5_Y100_Lead_Screw_M6_Smooth_Proxy",
+      "thread_modelled": false,
+      "thrust_bearing_or_motor_defined": false
+    },
+    "host_geometry": {
+      "crossmember_bounds_mm": [
+        [
+          -1110.000014,
+          -1049.999952
+        ],
+        [
+          -185.000062,
+          185.000017
+        ],
+        [
+          11.999977,
+          48.000034
+        ]
+      ],
+      "crossmember_top_z_mm": 48.000034,
+      "rail_foot_bottom_z_mm": 56.0,
+      "foot_transition_height_mm": 8.0,
+      "physical_crossmember_section_verified": false,
+      "mounting_permissions_verified": false
+    },
+    "pad_support_projection": [
+      {
+        "pad": "V5_Y100_Fixed_Rail_Foot_Adapter_A",
+        "pad_bounds_mm": [
+          [
+            -1110.000134,
+            -1088.000059
+          ],
+          [
+            -181.999996,
+            -158.000007
+          ],
+          [
+            48.0,
+            56.000002
+          ]
+        ],
+        "rail_bounds_mm": [
+          [
+            -1109.000087,
+            -1089.000106
+          ],
+          [
+            -180.000007,
+            -159.999996
+          ],
+          [
+            56.000002,
+            140.000015
+          ]
+        ],
+        "crossmember_projected_overlap_fraction": 0.999995,
+        "pad_bottom_z_mm": 48.0,
+        "pad_top_z_mm": 56.000002,
+        "crossmember_top_z_mm": 48.000034,
+        "nominal_bottom_contact_gap_mm": -3.4e-05,
+        "rail_footprint_contained_in_pad_xy": true
+      },
+      {
+        "pad": "V5_Y100_Fixed_Rail_Foot_Adapter_B",
+        "pad_bounds_mm": [
+          [
+            -1110.000134,
+            -1088.000059
+          ],
+          [
+            -82.000002,
+            -57.999998
+          ],
+          [
+            48.0,
+            56.000002
+          ]
+        ],
+        "rail_bounds_mm": [
+          [
+            -1109.000087,
+            -1089.000106
+          ],
+          [
+            -79.999998,
+            -59.999999
+          ],
+          [
+            56.000002,
+            140.000015
+          ]
+        ],
+        "crossmember_projected_overlap_fraction": 0.999995,
+        "pad_bottom_z_mm": 48.0,
+        "pad_top_z_mm": 56.000002,
+        "crossmember_top_z_mm": 48.000034,
+        "nominal_bottom_contact_gap_mm": -3.4e-05,
+        "rail_footprint_contained_in_pad_xy": true
+      }
+    ],
+    "lock_zones": {
+      "service_lock_markers": [
+        "V5_Y100_Service_Lock_Zone_A_DATUM_ONLY",
+        "V5_Y100_Service_Lock_Zone_B_DATUM_ONLY"
+      ],
+      "full_stroke_fall_catch_markers": [
+        "V5_Y100_Full_Stroke_Fall_Catch_Zone_A_DATUM_ONLY",
+        "V5_Y100_Full_Stroke_Fall_Catch_Zone_B_DATUM_ONLY"
+      ],
+      "hardware_selected": false,
+      "continuous_full_stroke_mechanism_defined": false,
+      "markers_are_geometry_only": true
+    }
+  },
+  "mating_interfaces": [
+    {
+      "a": "V5_Y100_Fixed_Rail_Foot_Adapter_A",
+      "b": "Front_Compact_v2_deployed_06",
+      "mode": "coplanar underside/top contact at Z48",
+      "status": "nominal contact only; host is an unverified solid block proxy"
+    },
+    {
+      "a": "V5_Y100_Fixed_Rail_Foot_Adapter_B",
+      "b": "Front_Compact_v2_deployed_06",
+      "mode": "coplanar underside/top contact at Z48",
+      "status": "nominal contact only; host is an unverified solid block proxy"
+    },
+    {
+      "a": "V5_Y100_Vertical_Rail_Envelope_A",
+      "b": "V5_Y100_Fixed_Rail_Foot_Adapter_A",
+      "mode": "coplanar contact at Z56",
+      "status": "packaging interface only"
+    },
+    {
+      "a": "V5_Y100_Vertical_Rail_Envelope_B",
+      "b": "V5_Y100_Fixed_Rail_Foot_Adapter_B",
+      "mode": "coplanar contact at Z56",
+      "status": "packaging interface only"
+    },
+    {
+      "a": "V5_Y100_Pivot_Carrier_Stanchion_A",
+      "b": "Front_Compact_v2_deployed_34",
+      "mode": "coplanar contact at Z60",
+      "status": "intended face contact; no bolt/weld/joint defined"
+    },
+    {
+      "a": "V5_Y100_Pivot_Carrier_Stanchion_B",
+      "b": "Front_Compact_v2_deployed_34",
+      "mode": "coplanar contact at Z60",
+      "status": "intended face contact; no bolt/weld/joint defined"
+    },
+    {
+      "a": "V5_Y100_Pivot_Carrier_Stanchion_A",
+      "b": "V5_Y100_Moving_Transverse_Yoke",
+      "mode": "coplanar contact at Z82",
+      "status": "intended face contact; no joint defined"
+    },
+    {
+      "a": "V5_Y100_Pivot_Carrier_Stanchion_B",
+      "b": "V5_Y100_Moving_Transverse_Yoke",
+      "mode": "coplanar contact at Z82",
+      "status": "intended face contact; no joint defined"
+    },
+    {
+      "a": "V5_Y100_Moving_Guide_Block_A_Proxy",
+      "b": "V5_Y100_Moving_Transverse_Yoke",
+      "mode": "coplanar contact at Z82 around square rail window",
+      "status": "conceptual attachment face only"
+    },
+    {
+      "a": "V5_Y100_Moving_Guide_Block_B_Proxy",
+      "b": "V5_Y100_Moving_Transverse_Yoke",
+      "mode": "coplanar contact at Z82 around square rail window",
+      "status": "conceptual attachment face only"
+    },
+    {
+      "a": "V5_Y100_Lead_Screw_Nut_Block_Proxy",
+      "b": "V5_Y100_Lead_Screw_Nut_Adapter_Shim",
+      "mode": "coplanar contact at Z80",
+      "status": "conceptual drive interface only"
+    },
+    {
+      "a": "V5_Y100_Lead_Screw_Nut_Adapter_Shim",
+      "b": "V5_Y100_Moving_Transverse_Yoke",
+      "mode": "coplanar contact at Z82",
+      "status": "conceptual drive interface only"
+    }
+  ],
+  "stowed_geometry_screen": {
+    "mobile_to_static_scene": {
+      "aabb_pairs": 1,
+      "bvh_candidate_pairs": 0,
+      "exact_triangle_intersections": 0,
+      "collision_free": true,
+      "examples": []
+    },
+    "fixed_pad_to_static_scene_excluding_crossmember": {
+      "aabb_pairs": 0,
+      "bvh_candidate_pairs": 0,
+      "exact_triangle_intersections": 0,
+      "collision_free": true,
+      "examples": []
+    },
+    "mobile_to_moving_boom_excluding_intended_plate_contacts": {
+      "aabb_pairs": 0,
+      "bvh_candidate_pairs": 0,
+      "exact_triangle_intersections": 0,
+      "collision_free": true,
+      "examples": []
+    },
+    "screen_excludes_fixed_rail_envelopes_because_they_run_inside_guide_block_windows": true
+  },
+  "motion_sweep": {
+    "static_intersections": 0,
+    "moving_boom_intersections": 0,
+    "static_colliding_states": 0,
+    "moving_boom_colliding_states": 0,
+    "checked_states": 412,
+    "examples": [],
+    "states_by_phase": {
+      "lift": 37,
+      "yaw": 91,
+      "stow_slide": 15,
+      "telescope_extension": 127,
+      "tip_vertical_alignment": 14,
+      "tip_unfold": 91,
+      "tip_drop": 37
+    },
+    "expected_states": 412,
+    "all_expected_states_checked": true,
+    "collision_free_all_sampled_states": true
+  },
+  "authorization": {
+    "architecture_selected": false,
+    "rail_or_block_supplier_selected": false,
+    "fasteners_or_welds_selected": false,
+    "load_path_approved": false,
+    "service_lock_selected": false,
+    "fall_protection_selected": false,
+    "actuator_sized": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "limitations": [
+    "20x20 mm rails and 34x34x16 mm blocks are generic packaging envelopes, not supplier components or rated guides.",
+    "Foot adapters contact a nominal solid crossmember block at Z48; the real chassis section, material, wall thickness and attachment permissions are unknown.",
+    "The 8 mm transition is geometry only and does not establish a support subframe or load path.",
+    "Stanchions are coplanar contacts to an existing pivot plate; no bolts, welds, section sizing, bearing, contact pressure or fatigue design is defined.",
+    "The yoke, stanchions and blocks have no verified stiffness, strength, buckling, fatigue, weld/bolt design or manufacturing geometry.",
+    "The screw remains a smooth Ø6 proxy; no thread, nut specification, thrust bearing, motor, gearbox or anti-backdrive device is designed.",
+    "Service-lock and fall-catch positions are empty datums only; no lock mechanism or continuous independent protection is modelled.",
+    "The 412 states are discrete pose samples and do not prove continuous collision-free movement, deformation clearance or motion under load.",
+    "This concept cannot authorize a vehicle lift, loading, fabrication or FEA release."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_front_arm_v5_y100_transverse_carriage_concept_v1.py",
+    "report": "cad/reports/robot/front_arm_v5_y100_transverse_carriage_concept_v1.json",
+    "render": "assets/renders/front_arm_v5_y100_transverse_carriage_concept_v1/y100_transverse_carriage.png"
+  },
+  "source_scene_modified": false,
+  "removed_old_carriage_objects": [
+    "V5_Lift_Fixed_Lower_Anchor_Plate",
+    "V5_Lift_Guide_Rod_A_D8",
+    "V5_Lift_Guide_Rod_B_D8",
+    "V5_Lift_Lead_Screw_M6_Proxy",
+    "V5_Lift_Fixed_Upper_Crossbar",
+    "V5_Lift_Moving_Carriage_Bridge",
+    "V5_Lift_Moving_Pivot_Riser_Web",
+    "V5_Lift_Sliding_Bearing_Block_A_Proxy",
+    "V5_Lift_Sliding_Bearing_Block_B_Proxy",
+    "V5_Lift_Lead_Screw_Nut_Block_Proxy"
+  ]
+}

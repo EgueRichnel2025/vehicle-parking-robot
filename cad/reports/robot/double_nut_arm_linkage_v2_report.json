@@ -1,0 +1,43 @@
+{
+  "model": "double_nut_arm_linkage_v2",
+  "sources": [
+    "cad/robot/builders/build_tire_lift_mechanism_v1.py",
+    "simulation/experiments/integration/simulate_double_nut_arm_link_plan17_v2.py"
+  ],
+  "dimensions_mm": {
+    "pivot": [
+      220.0,
+      168.0,
+      25.0
+    ],
+    "nut_axis": [
+      90.0,
+      165.0,
+      90.0
+    ],
+    "arm_pin_radius": 45.0,
+    "arm_pin_riser": 65.0,
+    "link_length": 138.57849761056005,
+    "nut_travel_each": 53.54602123482289,
+    "final_nut_separation": 72.90795753035422
+  },
+  "clearance_screen_mm": {
+    "screw_to_rail_y": 9.0,
+    "nut_to_rail_y": 2.0,
+    "nut_to_rail_z": 6.0,
+    "link_to_rail_top": 14.0,
+    "pivot_to_rail_y": 2.0,
+    "arm_to_rail_y": 20.0
+  },
+  "outputs": {
+    "gltf": "cad/exports/robot/mechanisms/double-nut/double_nut_arm_linkage_v2.gltf",
+    "png": "assets/renders/double_nut_arm_linkage_v2.png",
+    "board": "assets/renders/double_nut_arm_linkage_v2_board.png"
+  },
+  "limitations": [
+    "Visual CAD proxy, not production drawings.",
+    "Pivot bracket requires structural sizing and rail reinforcement detail.",
+    "Drive motor/reducer mounting and shaft routing not redesigned in this revision.",
+    "No stress, fatigue, bearing, tolerance-stack or physical validation."
+  ]
+}

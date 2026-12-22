@@ -1,0 +1,113 @@
+{
+  "study": "tr24x5_capture_module_concept_v1",
+  "status": "VISUAL_ARCHITECTURE_STUDY_NOT_A_MANUFACTURING_OR_STRENGTH_DESIGN",
+  "blender_version": "5.2.6 LTS",
+  "units": "millimetres (1 Blender unit = 1 mm; STL units are not encoded)",
+  "architecture": {
+    "fixed_side": "continuous rack backbone with an integral-tooth architecture concept, rear triangular buttresses, backing flange and dedicated safety crossmember; visual teeth are separate overlapping mesh objects",
+    "moving_side": "pivoted pawl on a guided floating carrier with schematic return spring, broad engagement shoe, hydraulic absorber envelope and separate positive end-stop shoulders",
+    "drive_separation": "TR24x5 shaft/nut shown as a separate actuator reference; not part of the safety catch reaction path",
+    "load_path": "shoe -> pawl lever -> pivot pin/clevis -> moving carriage interface; rack tooth concept -> backbone -> buttress/flange -> dedicated safety crossmember"
+  },
+  "study_parameters_mm": {
+    "rack_backbone_section": [
+      70.0,
+      38.0
+    ],
+    "rack_backbone_height": 150.0,
+    "tooth_visual_pitch": 24.0,
+    "tooth_visual_height": 20.0,
+    "tooth_visual_projection": 3.0,
+    "tooth_visual_width": 60.0,
+    "tooth_count": 6,
+    "pawl_shoe_size": [
+      60.0,
+      25.0,
+      12.0
+    ],
+    "pivot_pin_diameter": 24.0,
+    "pivot_pin_span": 84.0,
+    "backing_flange_section": [
+      100.0,
+      16.0
+    ],
+    "frame_crossmember_section": [
+      150.0,
+      20.0
+    ],
+    "anchor_placeholders": 4,
+    "drive_axis_reference_offset_x": 145.0,
+    "visual_absorber_stroke_reference_mm": 20.0,
+    "visual_absorber_body_diameter_mm": 36.0,
+    "visual_end_stop_gap_mm": 20.0
+  },
+  "object_count_mesh": 47,
+  "objects": [
+    "Studio floor",
+    "Rack | continuous machined backbone",
+    "Rack tooth 01 | integral profile",
+    "Rack tooth 02 | integral profile",
+    "Rack tooth 03 | integral profile",
+    "Rack tooth 04 | integral profile",
+    "Rack tooth 05 | integral profile",
+    "Rack tooth 06 | integral profile",
+    "Rack | structural backing flange",
+    "Rack | left rear triangular buttress",
+    "Rack | right rear triangular buttress",
+    "Fixed frame | independent safety crossmember",
+    "Anchor placeholder | shank -45_12",
+    "Anchor placeholder | head -45_12",
+    "Anchor placeholder | shank -45_138",
+    "Anchor placeholder | head -45_138",
+    "Anchor placeholder | shank +45_12",
+    "Anchor placeholder | head +45_12",
+    "Anchor placeholder | shank +45_138",
+    "Anchor placeholder | head +45_138",
+    "Carrier guide post | left",
+    "Positive end-stop shoulder | left",
+    "Carrier guide post | right",
+    "Positive end-stop shoulder | right",
+    "Energy absorber | hydraulic body visual envelope",
+    "Energy absorber | lower mounting foot placeholder",
+    "Moving load carriage | pawl mounting plate",
+    "Pawl clevis | left ear",
+    "Pawl clevis | right ear",
+    "Pawl pivot | generic double-shear pin",
+    "Pawl pivot | retainer cap -42.0",
+    "Pawl pivot | retainer cap +42.0",
+    "Pawl | pivoted lever arm",
+    "Pawl | broad replaceable flat contact shoe",
+    "Pawl spring | reaction leg",
+    "Floating catch carrier | guided slider block",
+    "Carrier guide bushing | left",
+    "Carrier guide bushing | right",
+    "Energy absorber | piston rod visual envelope",
+    "Energy absorber | upper rod clevis placeholder",
+    "TR24x5 drive reference | not the safety catch",
+    "TR24x5 nut reference | actuation only",
+    "TR24x5 drive support reference",
+    "External load direction_shaft",
+    "External load direction_head",
+    "Rack reaction direction_shaft",
+    "Rack reaction direction_head"
+  ],
+  "limitations": [
+    "All dimensions are visual architecture-study inputs; no part size is selected or released.",
+    "Tooth geometry is simplified; individual tooth meshes overlap the backbone visually but are not boolean-fused into a single manufacturable solid. No nonlinear contact or structural FEA model is linked.",
+    "Pawl spring, pivot pin, clevis ears, shoe and fasteners are schematic and not rated components.",
+    "No material, heat treatment, weld class, bolt grade, preload or allowable stress is assigned.",
+    "No stiffness, strength, fatigue, wear, impact, buckling, contact pressure or anchor calculation is contained in this Blender scene.",
+    "Frame and carriage are generic interfaces, not measured robot structure.",
+    "TR24x5 is shown only as a visual reference and is not part of the safety catch force path.",
+    "The absorber cartridge is a visual envelope only; no damping coefficient, force curve, pressure rating, seal, mount or real stroke is selected.",
+    "The hard-stop shoulders are visual placeholders; no impact stress, local bearing, buckling or attachment strength is checked.",
+    "The 20 mm travel is carried over as an illustration from an idealized screening scenario, not a selected component stroke.",
+    "No manufacturing, vehicle lifting or operational authorization is implied."
+  ],
+  "outputs": {
+    "blend": "cad/exports/robot/tr24x5_capture_module_concept_v1/tr24x5_capture_module_concept_v1.blend",
+    "obj": "cad/exports/robot/tr24x5_capture_module_concept_v1/tr24x5_capture_module_concept_v1_assembly.obj",
+    "stl": "cad/exports/robot/tr24x5_capture_module_concept_v1/tr24x5_capture_module_concept_v1_assembly.stl",
+    "render": "assets/renders/tr24x5_capture_module_concept_v1.png"
+  }
+}
