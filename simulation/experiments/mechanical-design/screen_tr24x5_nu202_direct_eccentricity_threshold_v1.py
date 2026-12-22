@@ -228,7 +228,11 @@ def _threshold_rows(points: list[dict[str, Any]], gear_case_ids: list[str]) -> l
                 "criterion_ratio_boundary": 1.0,
                 "eccentricity_step_mm": ECCENTRICITY_STEP_MM,
                 "status": "CROSSED_WITHIN_TIRE_HALF_WIDTH" if first_failure else "NOT_CROSSED_WITHIN_TIRE_HALF_WIDTH",
-                "last_passing_eccentricity_abs_mm": abs(prior_pass["eccentricity_mm_positive_to_right"]) if prior_pass else (0.0 if branch and branch[0]["worst_nu202_minimum_load_ratio"] >= 1.0 else None),
+                "last_passing_eccentricity_abs_mm": (
+                    abs(prior_pass["eccentricity_mm_positive_to_right"])
+                    if first_failure is not None and prior_pass is not None
+                    else (abs(branch[-1]["eccentricity_mm_positive_to_right"]) if first_failure is None and branch else None)
+                ),
                 "first_failing_eccentricity_abs_mm": abs(first_failure["eccentricity_mm_positive_to_right"]) if first_failure else None,
                 "first_failing_signed_eccentricity_mm": first_failure["eccentricity_mm_positive_to_right"] if first_failure else None,
                 "first_failing_minimum_load_ratio": first_failure["worst_nu202_minimum_load_ratio"] if first_failure else None,

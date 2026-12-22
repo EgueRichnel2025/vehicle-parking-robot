@@ -61,6 +61,7 @@ def test_damping002_case_does_not_cross_the_minimum_load_threshold_in_tire_envel
     rows = [r for r in data["threshold_summary"] if r["gear_case_id"] == "mujoco_720kg_damping002_sf2"]
     assert len(rows) == 2
     assert all(r["status"] == "NOT_CROSSED_WITHIN_TIRE_HALF_WIDTH" for r in rows)
+    assert all(r["last_passing_eccentricity_abs_mm"] == 97.5 for r in rows)
     points = [r for r in data["points"] if r["gear_case_id"] == "mujoco_720kg_damping002_sf2"]
     assert min(r["worst_nu202_minimum_load_ratio"] for r in points) > 1.0
 
