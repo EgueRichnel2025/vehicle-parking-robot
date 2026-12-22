@@ -93,3 +93,9 @@ Le script simulation/experiments/mechanical-design/audit_tr24x5_profile_supplier
 Résultat attendu à cette étape : 9 lignes rôle/profil, 7 sections uniques à coter, 9 correspondances catalogue fabricant, 4 fournisseurs locaux à contacter, 0 stock local confirmé, 0 devis reçu et 0 matière/profilé sélectionné.
 
 **Décision :** la recherche catalogue est assez avancée pour lancer les demandes de devis, mais la sélection matière/profilé reste bloquée jusqu'à réception des offres, des certificats réels et de la confirmation du code de calcul applicable. Aucun champ de sélection de la fiche d'entrées structurelles ne doit être remplacé par le candidat S355J2H.
+
+## 9. Réception et contrôle des offres
+
+Un fichier d'entrée distinct, `simulation/inputs/mechanical-design/tr24x5_supplier_offer_intake_v1.csv`, permet d'enregistrer les retours sans modifier le registre fournisseur ni les sorties générées du dossier RFQ. Le contrôleur `simulation/experiments/mechanical-design/audit_tr24x5_supplier_offers_v1.py` vérifie les rubriques déclarées, la forme/dimension/épaisseur, les propriétés numériques, la déclaration 3.1 et la traçabilité coulée/lot.
+
+Son résultat maximal est `READY_FOR_INDEPENDENT_ENGINEERING_REVIEW`. Il ne vérifie pas l'authenticité du certificat, ne sélectionne pas un profilé et ne libère pas la structure. Voir `docs/mechanical/tr24x5-supplier-offer-intake-and-audit-v1.md` pour le protocole de saisie.

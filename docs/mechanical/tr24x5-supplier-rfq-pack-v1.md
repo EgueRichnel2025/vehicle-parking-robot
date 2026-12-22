@@ -200,3 +200,15 @@ L'étape suivante, après réception réelle des réponses, sera de comparer les
 2. **technique :** conformité de la section, propriétés matière, tolérances, certificat/traçabilité, géométrie des coins et cordon.
 
 Seules les lignes avec une documentation suffisante pourront alimenter une sélection de profilés pour revue d'ingénierie. Même après sélection documentaire, elles ne libéreront ni le dimensionnement des liaisons, ni la FEA locale, ni la fabrication ou le chargement du banc.
+
+## 9. Réception et audit des réponses
+
+Le fichier maître de saisie des retours est `simulation/inputs/mechanical-design/tr24x5_supplier_offer_intake_v1.csv`. Il est distinct du suivi initial généré dans `simulation/results` afin de préserver les futures réponses fournisseur. Le guide de saisie et de contrôle est `docs/mechanical/tr24x5-supplier-offer-intake-and-audit-v1.md`.
+
+Après réception d'une offre, renseigner la ligne fournisseur-section correspondante, enregistrer les références de devis et de pièces justificatives, puis exécuter :
+
+```bash
+python3 simulation/experiments/mechanical-design/audit_tr24x5_supplier_offers_v1.py
+```
+
+Le rapport produit est un contrôle de complétude et de correspondance, non une acceptation d'offre. Les réponses initiales sont toutes `NOT_SENT`.
