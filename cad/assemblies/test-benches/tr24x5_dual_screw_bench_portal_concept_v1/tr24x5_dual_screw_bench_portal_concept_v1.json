@@ -1,0 +1,137 @@
+{
+  "case": "tr24x5_dual_screw_bench_portal_concept_v1",
+  "status": "CONCEPT_GEOMETRY_NOT_STRUCTURAL_SIZING",
+  "structural_rating": null,
+  "safe_working_load": null,
+  "proof_load": null,
+  "test_permission": false,
+  "units": "mm",
+  "scope": "parametric-style packaging visualization of an instrumented dual-screw bench",
+  "not_included": [
+    "structural member sizing, material grade, wall thickness, weld design",
+    "fastener, anchor, base stability, buckling, fatigue or deflection calculations",
+    "proof load, safe working load, rated capacity or permission to test",
+    "actuator selection, hydraulic/electrical circuit, safety integrity or guarding certification",
+    "thread form, gear teeth, bearing fits, tolerances or manufacturing drawings"
+  ],
+  "frame": {
+    "type": "closed portal concept",
+    "nominal_visual_envelope_mm": [
+      1100.0,
+      650.0,
+      1135.0
+    ],
+    "member_envelopes_mm": {
+      "upright": [
+        60,
+        60
+      ],
+      "crosshead": [
+        80,
+        60
+      ],
+      "base_member": [
+        50,
+        50
+      ]
+    },
+    "member_envelopes_are_structural_sections": false
+  },
+  "geometry": {
+    "support_centres_mm": [
+      -140.0,
+      140.0
+    ],
+    "support_span_mm": 280.0,
+    "eccentricity_range_mm": [
+      -120.0,
+      120.0
+    ],
+    "crosshead_carriage_nominal_e_mm": 0.0,
+    "screw_axes_x_mm": [
+      -140.0,
+      140.0
+    ],
+    "screw_axis_z_direction": "vertical",
+    "load_cell_axes": {
+      "LC-L": "Z",
+      "LC-R": "Z",
+      "LC-ACT": "Z"
+    },
+    "torque_transducer_axes": {
+      "TC-L": "coaxial with screw L",
+      "TC-R": "coaxial with screw R"
+    }
+  },
+  "sensors": {
+    "LC-L": {
+      "type": "compression load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "LC-R": {
+      "type": "compression load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "LC-ACT": {
+      "type": "actuator reference load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "TC-L": {
+      "type": "inline torque transducer envelope",
+      "range_candidate_Nm": [
+        -5,
+        5
+      ]
+    },
+    "TC-R": {
+      "type": "inline torque transducer envelope",
+      "range_candidate_Nm": [
+        -5,
+        5
+      ]
+    },
+    "ENC-L": {
+      "minimum_pulses_per_revolution": 1024
+    },
+    "ENC-R": {
+      "minimum_pulses_per_revolution": 1024
+    },
+    "POS-E": {
+      "range_mm": [
+        -120.0,
+        120.0
+      ],
+      "resolution_target_mm": 0.1
+    },
+    "POS-Z": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "resolution_target_mm": 0.01,
+      "stroke_to_verify": true
+    },
+    "TEMP": {
+      "minimum_channels": 4,
+      "range_C": [
+        0,
+        100
+      ],
+      "operating_limit": false
+    }
+  },
+  "files": {
+    "blend": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.glb",
+    "render": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/renders/tr24x5_dual_screw_bench_portal_concept_v1_isometric.png"
+  }
+}
