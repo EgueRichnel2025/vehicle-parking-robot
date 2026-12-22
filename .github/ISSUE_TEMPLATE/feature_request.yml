@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: Apache-2.0
+name: "Proposer une fonctionnalité"
+description: "Décrire un besoin, sa valeur et un résultat attendu vérifiable."
+title: "[FEATURE] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une proposition doit partir d'un besoin identifié. Les fonctionnalités décrites dans la roadmap ne sont pas nécessairement déjà implémentées.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problème ou besoin
+      description: "Qui rencontre ce problème et dans quel contexte ?"
+    validations:
+      required: true
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Domaine concerné
+      options:
+        - Mécanique / conception
+        - CAO / géométrie
+        - Commande / contrôle
+        - Coordination multi-robots
+        - Navigation
+        - Perception
+        - Simulation / validation
+        - Documentation / outillage
+        - Autre / transversal
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Comportement ou solution proposée
+      description: "Expliquer ce que le système devrait faire, sans imposer prématurément une implémentation."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      description: "Quels éléments observables permettront de vérifier que le besoin est satisfait ?"
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Contraintes, risques et dépendances
+      description: "Préciser les contraintes matérielles, logicielles, de sécurité, de coût ou de validation."
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+      validations:
+        required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vérification préalable
+      options:
+        - label: "J'ai recherché une proposition ou une tâche similaire dans le dépôt."
+          required: true

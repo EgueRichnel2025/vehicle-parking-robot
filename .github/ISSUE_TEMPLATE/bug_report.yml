@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: Apache-2.0
+name: "Signaler un bug"
+description: "Décrire un comportement incorrect ou une régression reproductible."
+title: "[BUG] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de vérifier le README et la documentation du sous-système avant de créer ce rapport.
+        Ne publiez jamais de mot de passe, clé API, donnée personnelle ou fichier confidentiel.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Résumé du problème
+      description: "Que se passe-t-il ?"
+      placeholder: "Décrire le comportement constaté."
+    validations:
+      required: true
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Sous-système concerné
+      options:
+        - Commande / contrôle
+        - Coordination multi-robots
+        - Navigation
+        - Perception
+        - CAO / géométrie
+        - Simulation / physique
+        - Documentation
+        - Installation / CI
+        - Autre / non déterminé
+    validations:
+      required: true
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproductibilité
+      options:
+        - Toujours
+        - Souvent
+        - Parfois
+        - Une seule fois
+        - Impossible à reproduire pour le moment
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      description: "Lister les commandes, paramètres et actions nécessaires."
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportement attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportement observé
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environnement
+      description: "Version Python, système, branche/commit et profil de dépendances utilisé."
+      placeholder: "Ubuntu ..., Python ..., commit ..., profil ..."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Journaux et éléments de preuve
+      description: "Ajouter les extraits utiles en retirant les secrets et données personnelles. Ne joindre que les fichiers nécessaires."
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Vérifications préalables
+      options:
+        - label: "J'ai consulté la documentation pertinente et recherché un rapport similaire."
+          required: true
+        - label: "J'ai vérifié que les éléments joints ne contiennent ni secret ni donnée confidentielle."
+          required: true
