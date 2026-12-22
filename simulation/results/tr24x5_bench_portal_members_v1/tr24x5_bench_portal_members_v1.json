@@ -1,0 +1,210 @@
+{
+  "study": "tr24x5_bench_portal_members_v1",
+  "status": "PRELIMINARY_MEMBER_SCREEN_NO_STRUCTURAL_RELEASE",
+  "scope": "2D simply-supported crosshead beam and ideal pin-ended column sensitivity only; not a portal-frame solution or finite-element analysis.",
+  "input_basis": {
+    "cad_concept_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json",
+    "cad_concept_sha256": "60f4fe9743f46e41beeead4868aeaeb85d22902c543344a7a7d3325af541eb75",
+    "cad_builder": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+    "cad_builder_sha256": "9e9368279ee4cb9f4e2b00ae7f91ff5343ed432088cc16f4a08e743f3137551f",
+    "instrumentation_load_envelope": "simulation/results/tr24x5_dual_screw_bench_instrumentation_v1/tr24x5_dual_screw_bench_instrumentation_v1.json",
+    "instrumentation_load_envelope_sha256": "26440790f2951fd70d4289250159dabd7db12a61f10284f7174bca23e44e3fae"
+  },
+  "material_benchmark_only": {
+    "label": "generic steel benchmark (E=210 GPa, Fy=355 MPa assumed only)",
+    "E_MPa": 210000.0,
+    "assumed_yield_strength_MPa": 355.0,
+    "material_selected": false,
+    "design_allowable_or_code_factor": null
+  },
+  "geometry": {
+    "portal_column_centres_x_mm": [
+      -470.0,
+      470.0
+    ],
+    "crosshead_simple_support_span_mm": 940.0,
+    "column_unbraced_length_reference_mm": 1080.0,
+    "ram_eccentricity_cases_mm": [
+      -120.0,
+      0.0,
+      120.0
+    ],
+    "support_span_under_test_article_mm": 280.0,
+    "these_two_spans_are_distinct": true,
+    "note": "Portal span is inferred from the concept builder upright centre positions; it is not yet a released fabrication dimension."
+  },
+  "loads": {
+    "maximum_actuator_payload_force_N": 7063.200000000001,
+    "maximum_total_specimen_support_reaction_N_includes_assumed_mechanism_mass": 7230.951000000002,
+    "support_model_payload_moment_Nm_at_97_5mm": 688.6620000000001,
+    "portal_crosshead_loadline_moment_Nm_at_120mm": 847.5840000000001,
+    "baseline_central_crosshead_case": {
+      "load_position_from_left_mm": 470.0,
+      "distance_to_right_support_mm": 470.0,
+      "left_column_reaction_N": 3531.6000000000004,
+      "right_column_reaction_N": 3531.6000000000004,
+      "maximum_bending_moment_Nm": 1659.8520000000003,
+      "load_line_moment_about_portal_midline_Nm": 0.0,
+      "maximum_support_shear_N": 3531.6000000000004,
+      "deflection_at_load_mm_per_EI": 122220435600.00002
+    },
+    "positive_120mm_crosshead_case": {
+      "load_position_from_left_mm": 590.0,
+      "distance_to_right_support_mm": 350.0,
+      "left_column_reaction_N": 2629.914893617022,
+      "right_column_reaction_N": 4433.285106382979,
+      "maximum_bending_moment_Nm": 1551.6497872340428,
+      "load_line_moment_about_portal_midline_Nm": 847.5840000000001,
+      "maximum_support_shear_N": 4433.285106382979,
+      "deflection_at_load_mm_per_EI": 106805227021.27661
+    },
+    "sensitivity_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "multipliers_are_not_code_or_design_factors": true,
+    "support_cell_reactions_are_not_portal_column_reactions": true
+  },
+  "crosshead_candidates": {
+    "candidate_count": 5,
+    "evaluated_rows": 45,
+    "critical_row_by_bending_stress": {
+      "name": "RHS_80x60x4",
+      "breadth_mm": 80.0,
+      "depth_mm": 60.0,
+      "wall_mm": 4.0,
+      "area_mm2": 1056.0,
+      "I_bending_mm4": 596352.0,
+      "W_bending_mm3": 19878.4,
+      "I_min_mm4": 596352.0,
+      "radius_gyration_min_mm": 23.763991094243256,
+      "inner_breadth_mm": 72.0,
+      "inner_depth_mm": 52.0,
+      "load_multiplier_sensitivity": 2.0,
+      "eccentricity_mm": 0.0,
+      "applied_force_N": 14126.400000000001,
+      "load_position_from_left_mm": 470.0,
+      "distance_to_right_support_mm": 470.0,
+      "left_column_reaction_N": 7063.200000000001,
+      "right_column_reaction_N": 7063.200000000001,
+      "maximum_bending_moment_Nm": 3319.7040000000006,
+      "load_line_moment_about_portal_midline_Nm": 0.0,
+      "maximum_support_shear_N": 7063.200000000001,
+      "bending_stress_MPa": 167.00056342562783,
+      "bending_stress_over_assumed_yield": 0.4704241223257122,
+      "average_two_web_shear_MPa": 16.978846153846156,
+      "deflection_at_load_mm": 1.9518743100910683,
+      "deflection_ratio_span_over_delta": 481.5883866805658,
+      "deflection_L_over_500_mm": 1.88,
+      "deflection_L_over_1000_mm": 0.94,
+      "deflection_vs_L_over_500": 1.0382310160058874,
+      "deflection_vs_L_over_1000": 2.076462032011775,
+      "screen_status": "ANALYTICAL_BEAM_ONLY_NOT_A_MEMBER_SELECTION"
+    },
+    "candidates": [
+      {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "RHS_100x100x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "RHS_120x100x6",
+        "breadth_mm": 120.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0
+      }
+    ],
+    "csv": "simulation/results/tr24x5_bench_portal_members_v1/crosshead_section_sweep_v1.csv"
+  },
+  "column_candidates": {
+    "candidate_count": 4,
+    "evaluated_rows": 48,
+    "critical_row_by_applied_over_euler": {
+      "column_side": "left",
+      "eccentricity_mm": -120.0,
+      "name": "SHS_60x60x4",
+      "breadth_mm": 60.0,
+      "depth_mm": 60.0,
+      "wall_mm": 4.0,
+      "area_mm2": 896.0,
+      "I_bending_mm4": 470698.6666666667,
+      "W_bending_mm3": 15689.955555555556,
+      "I_min_mm4": 470698.6666666667,
+      "radius_gyration_min_mm": 22.920151250228113,
+      "inner_breadth_mm": 52.0,
+      "inner_depth_mm": 52.0,
+      "load_multiplier_sensitivity": 2.0,
+      "column_axial_load_N": 8866.570212765959,
+      "column_compression_stress_MPa": 9.895725683890578,
+      "compression_stress_over_assumed_yield": 0.02787528361659318,
+      "slenderness_K1_L_over_r": 47.12010790021516,
+      "ideal_euler_pinned_pinned_Pcr_N": 836400.9111327567,
+      "applied_over_ideal_euler_Pcr": 0.010600861494468917,
+      "screen_status": "IDEAL_EULER_REFERENCE_ONLY_NOT_A_COLUMN_DESIGN"
+    },
+    "candidates": [
+      {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0
+      },
+      {
+        "name": "SHS_120x120x6",
+        "breadth_mm": 120.0,
+        "depth_mm": 120.0,
+        "wall_mm": 6.0
+      }
+    ],
+    "csv": "simulation/results/tr24x5_bench_portal_members_v1/column_section_sweep_v1.csv",
+    "euler_boundary_condition": "ideal pin-pin, K=1, concentric axial load",
+    "euler_result_is_not_a_design_capacity": true
+  },
+  "not_analyzed": [
+    "rigid-jointed portal frame action, corner moment transfer and joint rotational stiffness",
+    "crosshead local flange/web bending, crippling, distortional/local buckling and load introduction patch",
+    "column frame sway, initial bow, residual stress, second-order effects and connection eccentricity",
+    "base beams, support pedestals, load-cell seats, carriage rails, carriage lock and anchor/floor load paths",
+    "weld groups, bolts, base plates, anchor tension/shear, concrete breakout, sliding and overturning",
+    "torsion from off-axis actuator/guide alignment and out-of-plane load components",
+    "fatigue, impact, actuator stall, end-stop energy, proof load, safety factors and applicable code checks",
+    "measured material certificates, actual vehicle corner loads, actual fixture tare and measured frame stiffness"
+  ],
+  "decision": {
+    "status": "DO_NOT_RELEASE_FOR_FABRICATION_OR_LOADING",
+    "reason": "A simple beam and ideal column screen cannot validate the portal frame, joints, base, carriage, anchors or safety containment.",
+    "next_structural_gate": "Define the real joint/load-path geometry and a qualified material/product specification, then run a rigid-frame calculation and independent FEA with connection, base and anchor checks."
+  }
+}
