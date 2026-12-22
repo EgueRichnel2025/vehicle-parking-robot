@@ -73,3 +73,9 @@ pytest -q tests/test_tr24x5_connection_architecture_and_fea_readiness_v1.py
 - Tests : `tests/test_tr24x5_connection_architecture_and_fea_readiness_v1.py`
 
 **Rappel :** cette étude ne valide pas un assemblage, une section, une fixation, un ancrage, un dimensionnement, un niveau de sécurité ou une mise en charge. Ne pas fabriquer à partir de ces schémas.
+
+## 7. Comparaison des procédés de liaison
+
+L'atlas géométrique de neuf topologies est maintenant complété par une comparaison qualitative des routes soudée, boulonnée et mixte dans le dossier tr24x5-connection-process-decision-matrix-v1.md. Le générateur et le résultat structuré sont respectivement le script build_tr24x5_connection_process_decision_matrix_v1.py et le rapport tr24x5_connection_process_decision_matrix_v1.json.
+
+La matrice ne sélectionne aucune option. Elle clarifie notamment que l'ancrage à une dalle en béton doit être traité séparément de la liaison acier–platine : une soudure seule ne fixe pas un banc à une dalle existante. Les champs de topologie et de procédé dans la fiche d'entrée restent nuls.
