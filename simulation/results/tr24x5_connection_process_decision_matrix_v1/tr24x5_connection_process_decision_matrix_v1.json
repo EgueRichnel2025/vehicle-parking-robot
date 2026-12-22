@@ -1,0 +1,536 @@
+{
+  "case": "tr24x5_connection_process_decision_matrix_v1",
+  "date": "2026-12-22",
+  "status": "QUALITATIVE_TOPOLOGY_AND_PROCESS_SCREEN_NO_SELECTION_NO_DIMENSIONING",
+  "scope": "Nine pre-existing topology alternatives expanded into welded, bolted and hybrid process routes for the three structural interfaces.",
+  "source_topology_manifest": "cad/assemblies/test-benches/tr24x5_connection_architecture_study_v1/tr24x5_connection_architecture_study_v1.json",
+  "source_casewise_wrench_summary": "simulation/results/tr24x5_joint_casewise_wrenches_v1/tr24x5_joint_casewise_wrenches_v1.json",
+  "source_cases": {
+    "case_count": 1458,
+    "base_force_N": 7063.200000000001,
+    "load_sensitivity_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "eccentricity_x_mm": [
+      -120.0,
+      0.0,
+      120.0
+    ],
+    "eccentricity_y_sensitivity_mm": [
+      -50.0,
+      0.0,
+      50.0
+    ],
+    "candidate_section_sweeps": true,
+    "support_conditions": [
+      "fixed",
+      "pinned"
+    ]
+  },
+  "process_family_comparison": {
+    "welded": {
+      "general_fit": "PERMANENT_SHOP_ASSEMBLY",
+      "advantages": [
+        "Can provide a compact continuous steel-to-steel load path when joint preparation and weld details are designed correctly.",
+        "Can reduce the number of field fasteners and external protrusions."
+      ],
+      "risks_and_evidence": [
+        "Requires an appropriate qualified welding procedure and qualified personnel for the actual material, thickness and process.",
+        "Heat input, distortion, residual stress, local HAZ effects and sequence must be controlled.",
+        "Weld access, root/fusion inspection and corrosion protection of cavities must be demonstrated.",
+        "Weld size, effective length, termination and inspection class cannot be selected from the present concept study."
+      ],
+      "maintenance_and_reversibility": "Low reversibility; repair or replacement generally requires cutting and rework.",
+      "required_shop_evidence": [
+        "Available welding process and position capability",
+        "WPS/PQR or applicable qualified procedure route",
+        "Welder qualification and inspection capability",
+        "Distortion-control and dimensional inspection plan"
+      ]
+    },
+    "bolted": {
+      "general_fit": "DEMOUNTABLE_MECHANICAL_ASSEMBLY",
+      "advantages": [
+        "Can permit disassembly, replacement and field assembly without site welding.",
+        "Can improve visual access to fasteners when the pattern and tool clearances are designed for it."
+      ],
+      "risks_and_evidence": [
+        "Bolt-group force distribution, eccentricity, prying, bearing, tear-out, net section, block shear and slip must be evaluated as applicable.",
+        "Hollow-section walls may need sleeves, internal plates, diaphragms or other anti-crushing load paths.",
+        "Through-bolt access, wrench clearance, hole tolerances and corrosion at faying surfaces must be resolved.",
+        "Bolt grade, diameter, preload, hole type, tightening method and locking method remain unspecified."
+      ],
+      "maintenance_and_reversibility": "Potentially high reversibility if bolts remain accessible and the joint is designed for repeat assembly.",
+      "required_shop_evidence": [
+        "Drilling/punching and hole-position capability",
+        "Access for bolt insertion and tightening",
+        "Torque/tension control and inspection method",
+        "Local reinforcement or sleeve fabrication capability"
+      ]
+    },
+    "hybrid": {
+      "general_fit": "SHOP_WELDED_SUBASSEMBLY_WITH_BOLTED_FIELD_INTERFACE",
+      "advantages": [
+        "Can move difficult welding into a controlled shop environment while keeping a field connection demountable.",
+        "Can separate a welded reinforcement/bracket from a serviceable bolted interface."
+      ],
+      "risks_and_evidence": [
+        "Both weld and bolt limit states must be designed with the full load path and load sharing defined.",
+        "Tolerance stack between welded subassembly, drilled holes and mating member can prevent fit-up.",
+        "Weld distortion, bolt access, galvanic/corrosion interfaces and inspection sequence all remain relevant.",
+        "Do not assume the weld group and bolt group share loads equally without a justified stiffness model."
+      ],
+      "maintenance_and_reversibility": "Moderate to high at the bolted interface; welded subassemblies remain permanent.",
+      "required_shop_evidence": [
+        "Qualified weld procedure and inspection",
+        "Hole-position and assembly jig capability",
+        "Bolted field assembly and tightening method",
+        "Dimensional control after welding"
+      ]
+    }
+  },
+  "interface_demand_context": {
+    "screening_demands_at_reference_nodes_not_connector_capacities": {
+      "TOP_FRAME_JOINT": {
+        "max_resultant_force_N": 9229.304970846608,
+        "max_resultant_moment_Nm": 1464.3323837715013,
+        "max_force_and_moment_may_be_from_different_cases": true,
+        "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+      },
+      "BASE_COLUMN_JOINT": {
+        "max_resultant_force_N": 13842.624212458806,
+        "max_resultant_moment_Nm": 927.0070805251331,
+        "max_force_and_moment_may_be_from_different_cases": true,
+        "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+      },
+      "FLOOR_SUPPORT": {
+        "max_resultant_force_N": 13852.866051616165,
+        "max_resultant_moment_Nm": 645.2558968254001,
+        "max_force_and_moment_may_be_from_different_cases": true,
+        "source_register": "simulation/results/tr24x5_bench_joint_interfaces_v2/tr24x5_bench_joint_interface_register_v2.json"
+      }
+    },
+    "interface_mapping_and_qualifiers": {
+      "TOP_FRAME_JOINT": {
+        "interface_ids": [
+          "TOP_LEFT",
+          "TOP_RIGHT"
+        ],
+        "interpretation": "Reference-node envelope from the V2 rigid-offset beam model, not a connector capacity.",
+        "qualifier": "Maximum force and maximum moment may occur in different cases; the load multiplier 2.0 is a sensitivity, not a code factor."
+      },
+      "BASE_COLUMN_JOINT": {
+        "interface_ids": [
+          "BASE_COLUMN_LEFT",
+          "BASE_COLUMN_RIGHT"
+        ],
+        "interpretation": "Reference-node envelope from the V2 rigid-offset beam model, not a connector capacity.",
+        "qualifier": "Member-end force and moment vectors must be taken from the same case and point; do not combine independent maxima."
+      },
+      "FLOOR_SUPPORT": {
+        "interface_ids": [
+          "FOOT_FRONT_LEFT",
+          "FOOT_FRONT_RIGHT",
+          "FOOT_REAR_RIGHT",
+          "FOOT_REAR_LEFT"
+        ],
+        "interpretation": "Floor support reaction envelope, not anchor tension/shear or concrete capacity.",
+        "qualifier": "Anchor group, plate flexibility, contact/grout and slab reinforcement are not represented in the space-frame model."
+      }
+    }
+  },
+  "alternatives": [
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "A",
+      "name": "External side-plate topology",
+      "short_name": "External side plates",
+      "principle": "Paired side plates spanning the beam/column overlap; joining process deliberately unselected.",
+      "potential_benefits": [
+        "Can provide a visible load-transfer path on both sides",
+        "Can be inspected from the exterior depending on access"
+      ],
+      "source_risks_and_checks": [
+        "Local wall bending and prying",
+        "Plate force transfer and end effects",
+        "Access for welding or bolting",
+        "Interference with carriage envelope"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Plates welded to both members; verify thin-wall load introduction, heat distortion and carriage clearance."
+        },
+        "bolted": {
+          "conceptual_compatibility": "CONDITIONAL",
+          "assessment": "Bolted plates require a designed attachment into both hollow members; through-bolts, sleeves or internal reinforcement may be needed."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Shop-weld plates to one member and bolt to the other; the detachable side and full load-transfer stiffness need definition."
+        }
+      },
+      "interface_specific_checks": [
+        "External plate bearing/bridging across the physical beam-column intersection",
+        "Local face bending, punching/crippling and prying in both HSS members",
+        "Carriage/ram envelope, tool access and plate edge clearance",
+        "Bolt insertion and inspection access if detachable"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "B",
+      "name": "Paired external gusset topology",
+      "short_name": "Paired external gussets",
+      "principle": "Triangular gusset surfaces on both sides of the beam/column corner.",
+      "potential_benefits": [
+        "Makes the corner load path visually explicit",
+        "May reduce local panel flexibility when properly designed"
+      ],
+      "source_risks_and_checks": [
+        "Gusset buckling and weld termination",
+        "Local RHS/SHS wall yielding or crippling",
+        "Fatigue-sensitive weld toes and access",
+        "Eccentric load transfer"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Gussets can be shop welded as part of a rigid corner; gusset buckling, weld termination and HSS wall transfer remain open."
+        },
+        "bolted": {
+          "conceptual_compatibility": "CONDITIONAL",
+          "assessment": "Bolted gusset cleats need a defined bracket and local wall reinforcement; plain bolts through unsupported HSS faces are not assumed adequate."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Weld gusset brackets to a shop subassembly and bolt a mating member; avoid unverified stiffness/load-sharing assumptions."
+        }
+      },
+      "interface_specific_checks": [
+        "Gusset in-plane and out-of-plane buckling",
+        "Weld toe/termination fatigue sensitivity and inspectability",
+        "Eccentricity between gusset plane and member centreline",
+        "Local wall yielding, crippling and load distribution into multiple faces"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "TOP_FRAME_JOINT",
+      "code": "C",
+      "name": "Internal diaphragm topology",
+      "short_name": "Internal diaphragms",
+      "principle": "Internal diaphragm planes inside the hollow members; not represented as fitted parts.",
+      "potential_benefits": [
+        "Potentially distributes concentrated forces into multiple walls",
+        "Can reduce local face distortion when properly detailed"
+      ],
+      "source_risks_and_checks": [
+        "Fit-up and internal welding access",
+        "Sealed cavities/corrosion and inspection",
+        "Diaphragm continuity and local stress concentration",
+        "Actual hollow-section corner/radius geometry"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "NATURAL_BUT_ACCESS_CRITICAL",
+          "assessment": "Internal diaphragms are normally integrated during open-end shop fabrication; internal weld access and inspection may govern."
+        },
+        "bolted": {
+          "conceptual_compatibility": "DIFFICULT",
+          "assessment": "Internal bolts or clamps require access openings and an inspectable fastening arrangement; these openings alter the member and need design."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONDITIONAL_DIFFICULT",
+          "assessment": "A diaphragm can be welded inside one open member and connected to a bolted end/cover arrangement only if assembly and inspection access are proven."
+        }
+      },
+      "interface_specific_checks": [
+        "Installation sequence before closing hollow members",
+        "Internal weld access, inspection and corrosion protection",
+        "Diaphragm continuity and local panel stability",
+        "Potential access holes and their effect on member resistance"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "A",
+      "name": "Paired base gusset topology",
+      "short_name": "Paired base gussets",
+      "principle": "External paired gusset surfaces between the column and transverse base member.",
+      "potential_benefits": [
+        "Visible transfer path for base shear and bending",
+        "Geometry can be inspected externally"
+      ],
+      "source_risks_and_checks": [
+        "Local wall crippling of the 50 mm visual envelope",
+        "Gusset buckling and weld details",
+        "Clearance to adjacent longitudinal rails",
+        "Actual base-section choice"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Shop-welded gussets give a visible base shear/bending path; inspect adjacent rail clearance and thin-wall load introduction."
+        },
+        "bolted": {
+          "conceptual_compatibility": "CONDITIONAL",
+          "assessment": "Bolted gusset brackets need a defined attachment to the column and base rail, with sleeves/reinforcement and tool access."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Weld gusset plates to a base subassembly and bolt the column if replaceability is needed; design both paths."
+        }
+      },
+      "interface_specific_checks": [
+        "Interference with the longitudinal and transverse base rails",
+        "Local wall crippling and bending at the base intersection",
+        "Gusset buckling and load reversal/uplift transfer",
+        "Access for inspection around the column perimeter"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "B",
+      "name": "Seat / saddle topology",
+      "short_name": "Seat / saddle",
+      "principle": "A seat or saddle surface supporting the column over the transverse base member.",
+      "potential_benefits": [
+        "Can provide a defined bearing/contact area",
+        "May simplify assembly positioning"
+      ],
+      "source_risks_and_checks": [
+        "Bearing, local indentation and plate bending",
+        "Load reversal and uplift transfer",
+        "Weld/bolt access and fit-up",
+        "Contact and tolerance effects"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "A seat can be shop-welded to the base, but the bearing footprint and uplift restraint must be designed separately."
+        },
+        "bolted": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE_WITH_REINFORCEMENT",
+          "assessment": "A bolted column-to-seat interface can be demountable; bearing, prying, wall crushing and bolt access need a deliberate load path."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "A welded seat with a bolted column interface is a plausible serviceable subassembly; no dimensions or capacities are established."
+        }
+      },
+      "interface_specific_checks": [
+        "Bearing/contact area and local indentation beneath the column",
+        "Uplift and reversal restraint; gravity seating alone is insufficient",
+        "Seat bending, prying and side restraint",
+        "Level adjustment, shimming/grout strategy and tolerance stack"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "BASE_COLUMN_JOINT",
+      "code": "C",
+      "name": "Internal base diaphragm topology",
+      "short_name": "Internal base diaphragms",
+      "principle": "Internal diaphragm planes in the transverse hollow member near the column intersection.",
+      "potential_benefits": [
+        "Can distribute column forces to member walls",
+        "Keeps external envelope comparatively clear"
+      ],
+      "source_risks_and_checks": [
+        "Internal installation and weld accessibility",
+        "Local panel and diaphragm stability",
+        "Inspectability and corrosion protection",
+        "Dimensioned section and wall thickness required"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "NATURAL_BUT_ACCESS_CRITICAL",
+          "assessment": "Internal diaphragms require an installation and welding sequence while the base member is accessible."
+        },
+        "bolted": {
+          "conceptual_compatibility": "DIFFICULT",
+          "assessment": "Bolted internal load spreaders need access openings or a through-bolt arrangement and require local opening checks."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONDITIONAL_DIFFICULT",
+          "assessment": "Internal welded load spreaders plus an external bolted column interface may be possible, subject to access and inspectability."
+        }
+      },
+      "interface_specific_checks": [
+        "Access from an open end before rail closure",
+        "Load transfer from column walls into the transverse rail walls",
+        "Internal inspection and corrosion protection",
+        "Interference between diaphragm, crossing rails and weld access"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "A",
+      "name": "Outboard anchor-wing topology",
+      "short_name": "Outboard anchor wings",
+      "principle": "Outboard attachment wings extending from a foot plate; fixation axes are diagrammatic only.",
+      "potential_benefits": [
+        "Moves candidate fixings outside the obstructed base-member envelope",
+        "Can expose anchor heads for inspection"
+      ],
+      "source_risks_and_checks": [
+        "Plate cantilever bending and prying",
+        "Anchor tension/shear interaction and edge distance",
+        "Concrete breakout and slab reinforcement",
+        "Actual available floor footprint"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "STEEL_PARTS_ONLY",
+          "assessment": "Wings may be welded to a steel foot/baseplate; the concrete interface still requires designed mechanical anchors or an engineered embedded connection."
+        },
+        "bolted": {
+          "conceptual_compatibility": "STEEL_PARTS_AND_CONCRETE_ANCHORS",
+          "assessment": "A bolted steel wing/plate arrangement and mechanical concrete anchors are possible concepts; slab edge distances and anchor group actions are unknown."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "A welded foot assembly with bolted anchors is a common concept route; concrete breakout, plate prying and anchor layout govern."
+        }
+      },
+      "interface_specific_checks": [
+        "Anchor tension/shear interaction, edge distance and group effects",
+        "Concrete breakout, pullout, pryout and slab reinforcement",
+        "Cantilever bending and prying of outboard wings",
+        "Actual slab footprint, joints, edges, cracks and embedment feasibility"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "B",
+      "name": "Enlarged baseplate topology",
+      "short_name": "Enlarged perimeter baseplate",
+      "principle": "A larger perimeter plate around the base intersection with a generic fixation-axis grid.",
+      "potential_benefits": [
+        "Provides more freedom to separate members from fixation locations",
+        "Can distribute bearing over a larger footprint"
+      ],
+      "source_risks_and_checks": [
+        "Plate bending, grout/contact and flatness",
+        "Anchor-group action and slab edge distances",
+        "Interference with frame members and access",
+        "Concrete thickness/reinforcement unknown"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "STEEL_PARTS_ONLY",
+          "assessment": "Frame members may be welded to a perimeter plate; slab attachment remains a separate anchor/grout/concrete design."
+        },
+        "bolted": {
+          "conceptual_compatibility": "STEEL_PARTS_AND_CONCRETE_ANCHORS",
+          "assessment": "A detachable frame-to-plate connection plus anchors is possible; bolt/anchor patterns and plate flexibility need design."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE",
+          "assessment": "Shop-weld frame to a larger plate and anchor the plate to concrete; inspect flatness, prying, grout and anchor layout."
+        }
+      },
+      "interface_specific_checks": [
+        "Plate bending, bearing footprint, flatness and grout support",
+        "Anchor group tension/shear, edge distances and reinforcement clashes",
+        "Clearance to base members, drive, service access and vehicle envelope",
+        "Concrete slab thickness, strength, joints and local reinforcement"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    },
+    {
+      "interface": "FLOOR_SUPPORT",
+      "code": "C",
+      "name": "Shear-key-assisted topology",
+      "short_name": "Shear-key-assisted baseplate",
+      "principle": "A shear-key reference surface under the plate; key shape and welds not defined.",
+      "potential_benefits": [
+        "Could provide a deliberate shear-transfer path separate from anchor tension",
+        "May reduce dependence on friction where detailed for it"
+      ],
+      "source_risks_and_checks": [
+        "Concrete bearing/crushing and breakout",
+        "Key weld and plate root stresses",
+        "Installation pocket and grout",
+        "Slab reinforcement and edge distances"
+      ],
+      "process_fit": {
+        "welded": {
+          "conceptual_compatibility": "STEEL_PARTS_ONLY",
+          "assessment": "The key can be welded to the underside of a steel plate; shear transfer into concrete still requires an engineered pocket/bearing/grout detail and anchor strategy."
+        },
+        "bolted": {
+          "conceptual_compatibility": "CONDITIONAL",
+          "assessment": "A mechanically attached key or replaceable shear lug is possible only with a designed plate attachment; the concrete pocket and anchors remain separate."
+        },
+        "hybrid": {
+          "conceptual_compatibility": "CONCEPTUALLY_COMPATIBLE_BUT_DETAIL_INTENSIVE",
+          "assessment": "A welded key/plate subassembly with bolted anchors and a grouted concrete pocket is plausible; concrete bearing and key root remain critical."
+        }
+      },
+      "interface_specific_checks": [
+        "Key bearing and local concrete crushing/breakout",
+        "Key-root plate bending and weld/bolt transfer",
+        "Pocket construction, grout placement and inspectability",
+        "Anchor group action under simultaneous uplift and shear"
+      ],
+      "selection": "NOT_SELECTED",
+      "dimensioning_status": "NOT_DIMENSIONED"
+    }
+  ],
+  "cross_interface_decision_rules": [
+    "Choose the actual hollow sections, grade, wall thickness, corners and member orientations before connector detailing.",
+    "Define required frame stiffness, permitted joint rotation, load reversals, fatigue duty, accidental cases and governing design rules.",
+    "Confirm actual shop processes, qualification, inspection, access, dimensional control and corrosion protection before preferring a joining route.",
+    "For SHS/RHS connections, do not rely on unsupported face bearing or bolt clamping; evaluate wall bending, crippling, local buckling, sleeves, diaphragms and load spread.",
+    "Keep force and moment vectors concurrent in each member-end free body, using the same case and same physical/reference point.",
+    "For floor supports, distinguish frame-to-baseplate steel connection from baseplate-to-concrete anchorage; a welded-only connection to an existing concrete slab is not a complete attachment concept.",
+    "Score or select alternatives only after the missing supplier, workshop, slab, maintenance and load-code inputs have been received."
+  ],
+  "required_inputs_before_selection": [
+    "Actual profile sections, wall thicknesses, orientation, corner radii, tolerances and batch certificates",
+    "Governing structural design code, jurisdiction and load combinations",
+    "Duty cycle, load reversals, fatigue requirements and service stiffness limits",
+    "Workshop welding process, WPS/PQR route, qualified welders, inspection and distortion control",
+    "Workshop drilling/boring capability, bolt installation access, tightening and locking methods",
+    "Actual steel frame envelope, carriage clearances, maintenance and replacement strategy",
+    "Floor slab drawings, concrete strength, thickness, reinforcement, joints, edges and condition",
+    "Corrosion environment, coating and cavity sealing/inspection strategy",
+    "Cost, lead time, manufacturing batch size and assembly logistics"
+  ],
+  "decisions": {
+    "selected_topology_by_interface": {
+      "TOP_FRAME_JOINT": null,
+      "BASE_COLUMN_JOINT": null,
+      "FLOOR_SUPPORT": null
+    },
+    "selected_process_by_interface": {
+      "TOP_FRAME_JOINT": null,
+      "BASE_COLUMN_JOINT": null,
+      "FLOOR_SUPPORT": null
+    },
+    "material_or_profile_selected": false,
+    "connection_dimensioning_complete": false,
+    "local_fea_authorized": false,
+    "fabrication_release": false,
+    "structural_release": false
+  },
+  "decision": "KEEP_ALL_OPTIONS_OPEN_PENDING_ACTUAL_PROFILE_SHOP_AND_SLAB_EVIDENCE",
+  "not_a_score_note": "No weighted score is computed: supplier product, workshop capability, design code, duty cycle and slab properties remain unknown. A numerical score here would create false precision."
+}
