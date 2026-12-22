@@ -1,0 +1,207 @@
+{
+  "schema": "tr24x5_servo_motor_candidate_screen_v1",
+  "revision": 1,
+  "status": "DOCUMENTARY_CANDIDATE_SCREEN_ONLY_NO_SELECTION",
+  "scope": "One 48 V candidate servo motor and one drive per wheel cassette; one motor mechanically distributes motion to two TR24x5 screws. This architecture remains unvalidated.",
+  "historical_model_basis": {
+    "screw_peak_speed_rpm": 640.38,
+    "combined_transmission_efficiency": 0.85,
+    "efficiency_status": "UNVERIFIED_ASSUMPTION",
+    "source_files": [
+      "simulation/results/tr24x5_motor_reduction_ratio_v1/tr24x5_motor_reduction_ratio_v1.json",
+      "simulation/results/motor_gearbox_design_load_sizing_v1.json"
+    ],
+    "load_cases": [
+      {
+        "id": "mujoco_420kg_sf2",
+        "description": "MuJoCo 420 kg single-corner sensitivity; historical service factor 2 is already included.",
+        "pair_screw_torque_Nm": 3.861,
+        "service_factor_already_included": true,
+        "classification": "MODEL_SCENARIO_NOT_MEASURED"
+      },
+      {
+        "id": "mujoco_720kg_sf2",
+        "description": "MuJoCo 720 kg single-corner sensitivity; historical service factor 2 is already included.",
+        "pair_screw_torque_Nm": 5.6167,
+        "service_factor_already_included": true,
+        "classification": "UNVERIFIED_SINGLE_CORNER_MODEL_SCENARIO_NOT_RATED_LOAD"
+      },
+      {
+        "id": "mujoco_720kg_damping002_sf2",
+        "description": "720 kg sensitivity including uncalibrated MJCF screw damping 0.02 N.m.s/rad; service factor 2 already included.",
+        "pair_screw_torque_Nm": 10.9816,
+        "service_factor_already_included": true,
+        "classification": "UNCALIBRATED_SIMULATION_SENSITIVITY_NOT_PHYSICAL_LOSS"
+      },
+      {
+        "id": "analytical_worst_arm_pair_no_motor_sf",
+        "description": "Historical analytical adverse arm case; wedge actuator factor 1.25 is included; no additional motor service factor was applied.",
+        "pair_screw_torque_Nm": 6.845843617695726,
+        "service_factor_already_included": false,
+        "classification": "SEPARATE_ANALYTICAL_MODEL_NOT_COMBINED_WITH_MUJOCO_CASES"
+      }
+    ],
+    "reduction_ratios_to_screen": [2.0, 2.342359224210625, 3.0, 4.0],
+    "ratio_definition": "motor speed / screw speed",
+    "warning": "The four load cases are different historical models and must remain separate. Do not add their torques or their maxima."
+  },
+  "motor_candidates": [
+    {
+      "id": "M400",
+      "manufacturer": "MOONS' / Applied Motion Products",
+      "model": "SM0602GSL-KCY-BNV",
+      "description": "Frame 60 mm, 400 W, 48 V DC winding, 16-bit incremental magnetic encoder, electromagnetic holding brake.",
+      "rated_voltage_V": 48,
+      "rated_power_W": 400,
+      "rated_speed_rpm": 3000,
+      "maximum_mechanical_speed_rpm": 4000,
+      "rated_continuous_torque_Nm": 1.27,
+      "peak_torque_Nm": 3.8,
+      "rated_current_Arms": 11.8,
+      "peak_current_Arms": 36.2,
+      "torque_constant_Nm_per_Arms": 0.122,
+      "rotor_inertia_with_brake_kg_m2": 0.000036,
+      "axial_shaft_load_limit_N": 70,
+      "radial_shaft_load_limit_N": 240,
+      "mass_with_brake_kg": 2.0,
+      "brake_holding_torque_Nm": 1.5,
+      "brake_supply_voltage_VDC": 24,
+      "protection_note": "IP65 stated for the product family; shaft sealing and installation details require exact variant verification.",
+      "source_references": [
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
+        "https://www.applied-motion.com/s/article/Product-Release-Announcement-SM-Series-Servo-Motors"
+      ],
+      "evidence_status": "MANUFACTURER_MANUAL_DATA_FOR_FAMILY_AND_MODEL_VARIANTS",
+      "screen_note": "Continuous rated torque is below the 720 kg scenario motor torque at every screened ratio 2:1 to 4:1. The model may enter its peak region, but peak duration and thermal suitability are not established."
+    },
+    {
+      "id": "M750",
+      "manufacturer": "MOONS' / Applied Motion Products",
+      "model": "SM0803GSL-KCY-BNV",
+      "description": "Frame 80 mm, 750 W, 48 V DC winding, 16-bit incremental magnetic encoder, electromagnetic holding brake.",
+      "rated_voltage_V": 48,
+      "rated_power_W": 750,
+      "rated_speed_rpm": 3000,
+      "maximum_mechanical_speed_rpm": 3600,
+      "rated_continuous_torque_Nm": 2.4,
+      "peak_torque_Nm": 7.2,
+      "rated_current_Arms": 18.8,
+      "peak_current_Arms": 56.7,
+      "torque_constant_Nm_per_Arms": 0.138,
+      "rotor_inertia_with_brake_kg_m2": 0.000097,
+      "axial_shaft_load_limit_N": 90,
+      "radial_shaft_load_limit_N": 270,
+      "mass_with_brake_kg": 3.4,
+      "motor_length_with_brake_mm": 156.8,
+      "brake_holding_torque_Nm": 3.2,
+      "brake_supply_voltage_VDC": 24,
+      "brake_release_current_A": 0.4,
+      "brake_release_power_W": 9.6,
+      "brake_release_time_max_ms": 25,
+      "brake_application_time_max_ms": 70,
+      "protection_note": "IP65 stated by product page except the shaft through-hole.",
+      "torque_curve_48V": {
+        "rated_torque_Nm": 2.4,
+        "rated_torque_curve_endpoint_approx_rpm": 3900,
+        "peak_torque_Nm_approx": 7.2,
+        "peak_torque_plateau_endpoint_approx_rpm": 2400,
+        "curve_reading_status": "Approximate manufacturer graph reading; do not replace the exact curve or manufacturer confirmation."
+      },
+      "source_references": [
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
+        "https://applied-motion.s3.amazonaws.com/documents/2D-Drawing/SM0803GSL-KCY-BNV_RevA1.pdf",
+        "https://www.applied-motion.com/s/product/servo-motorsm0803gslkcybnv/01t5i000000y18AAAQ",
+        "https://www.applied-motion.com/s/article/Product-Release-Announcement-SM-Series-Servo-Motors"
+      ],
+      "evidence_status": "MANUFACTURER_MANUAL_AND_PRODUCT_PAGE",
+      "screen_note": "At ratio 4:1, the historical 720 kg case requires approximately 1.652 N.m at 2562 rpm, below the 2.4 N.m rated torque and 3000 rpm rated speed. This is a paper screen only, with about 31.2% nominal torque headroom before uncertainty and derating."
+    }
+  ],
+  "drive_candidates": [
+    {
+      "id": "D1",
+      "manufacturer": "Applied Motion Products / MOONS'",
+      "model": "MBDV-520AC-H01",
+      "axis_count": 1,
+      "input_main_bus_min_VDC": 24,
+      "input_main_bus_max_VDC": 60,
+      "main_bus_tolerance": "±10% stated in manual; confirm exact permissible operating envelope with manufacturer",
+      "control_loop_supply_VDC": 24,
+      "continuous_output_current_Arms_per_axis": 20,
+      "peak_output_current_Arms_per_axis": 60,
+      "motor_power_support_note": "Manufacturer release announcement states support for SM-series motors up to 750 W.",
+      "communications": ["CANopen", "RS485/Modbus RTU"],
+      "control_modes": ["CiA402 PP", "PV", "PVT", "TQ", "HM", "Modbus position", "Modbus speed", "Modbus torque"],
+      "sto": "Built-in STO is listed in the manual; safety performance and certification must be confirmed from the exact certificate and application assessment.",
+      "regeneration": "External regenerative resistor required where needed; no built-in absorption resistor. Manual states minimum 10 ohm resistor value.",
+      "environment": "Operating temperature 0–50 °C; manual requires ventilation when ambient exceeds 45 °C.",
+      "motor_current_matching": {
+        "M400_continuous_current_Arms": 11.8,
+        "M400_peak_current_Arms": 36.2,
+        "M750_continuous_current_Arms": 18.8,
+        "M750_peak_current_Arms": 56.7,
+        "note": "M750 uses 94% of the drive's nominal 20 Arms continuous rating and 94.5% of its 60 Arms peak rating at the motor nameplate maxima; detailed drive derating and current definitions must be checked."
+      },
+      "source_references": [
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
+        "https://www.applied-motion.com/s/article/Product-Release-Announcement-MBDV-Servo-Drives-and-Cables",
+        "https://www.applied-motion.com/s/category/products/servo-products/servo-drives/0ZG5i0000008sUrGAI"
+      ],
+      "evidence_status": "MANUFACTURER_MANUAL_AND_PRODUCT_RELEASE"
+    },
+    {
+      "id": "D2",
+      "manufacturer": "Applied Motion Products / MOONS'",
+      "model": "MBDV-2X-520AC",
+      "axis_count": 2,
+      "input_main_bus_min_VDC": 24,
+      "input_main_bus_max_VDC": 60,
+      "continuous_output_current_Arms_per_axis": 20,
+      "peak_output_current_Arms_per_axis": 60,
+      "communications": ["CANopen", "RS485/Modbus RTU"],
+      "source_references": [
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
+        "https://www.applied-motion.com/s/article/Product-Release-Announcement-MBDV-Servo-Drives-and-Cables"
+      ],
+      "evidence_status": "MANUFACTURER_MANUAL_AND_PRODUCT_RELEASE",
+      "screen_note": "Two independent axes are available. This is not a mechanical synchronizer; two independent motors would require a separately validated synchronization and fault strategy."
+    }
+  ],
+  "screening_rules": {
+    "motor_required_speed_rpm": "screw peak speed × overall reduction ratio",
+    "motor_required_torque_Nm": "pair screw output torque / (overall reduction ratio × assumed combined efficiency)",
+    "motor_required_power_W": "pair screw output torque × screw angular speed / assumed combined efficiency",
+    "continuous_torque_comparison": "Compare required torque to manufacturer's rated continuous torque; this simple screen does not establish thermal capacity or duty suitability.",
+    "peak_torque_comparison": "A peak torque magnitude comparison is not approval without peak duration, repeat frequency, speed-dependent curve, drive current limit and thermal checks."
+  },
+  "decision_gates": {
+    "motor_selected": false,
+    "drive_selected": false,
+    "reducer_selected": false,
+    "reduction_ratio_selected": false,
+    "common_drive_distribution_validated": false,
+    "battery_bus_confirmed": false,
+    "peak_duration_confirmed": false,
+    "motor_thermal_duty_verified": false,
+    "brake_and_independent_lock_validated": false,
+    "supplier_quote_to_benin_received": false,
+    "motor_or_drive_physical_test_completed": false,
+    "load_combinations_authorized": false,
+    "dimensioning_authorized": false,
+    "local_fea_authorized": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "limitations": [
+    "All motor and drive candidates are documentary candidates only; no commercial component is selected.",
+    "The 720 kg case is a historical single-corner model sensitivity from unverified vehicle mass, front axle split and dynamic factor assumptions; it is not a rated load.",
+    "The 85% combined transmission efficiency is unmeasured and assumed.",
+    "Peak torque duration and repeatability for the selected motor/drive combination are not established.",
+    "The 0.02 N.m.s/rad screw damping case is uncalibrated and is not physical friction evidence.",
+    "The analytical worst-arm case and MuJoCo cases are different models and remain separate.",
+    "The motor brake is a normally-closed static holding brake; the manufacturer prohibits using it for regular deceleration. It is not a validated independent mechanical lock or emergency brake.",
+    "No reducer model, output torque rating, output speed rating, inertia, efficiency map, backlash or thermal duty data has been selected.",
+    "No battery voltage range, wiring, cooling, EMC, safety architecture, service life, environmental IP requirement, supply chain availability or Benin delivery quote is confirmed.",
+    "No physical test, dimensioning release, FEA release, fabrication release or loading release is established."
+  ]
+}
