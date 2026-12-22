@@ -1,0 +1,617 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<mujoco model="outdoor_parking_reference_scene_v1">
+  <compiler angle="radian" meshdir="assets/parking_scene_v1" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" />
+  <visual>
+    <global offwidth="1600" offheight="1400" />
+  </visual>
+  <default>
+    <geom friction="1.0 0.01 0.001" condim="4" solref="0.02 1" solimp="0.9 0.95 0.001" />
+  </default>
+  <asset>
+    <texture name="sky_gradient" type="skybox" builtin="gradient" rgb1=".58 .72 .85" rgb2=".93 .96 .98" width="512" height="3072" />
+    <mesh name="sedan_body" file="sedan_body.obj" />
+    <mesh name="sedan_cabin" file="sedan_cabin.obj" />
+    <mesh name="sedan_glazing" file="sedan_glazing.obj" />
+  </asset>
+  <worldbody>
+    <light name="sun_key" pos="-7 -10 22" dir="0.3 0.35 -1" diffuse="0.86 0.84 0.78" specular="0.18 0.18 0.18" directional="true" />
+    <light name="sky_fill" pos="8 4 15" dir="-0.2 -0.1 -1" diffuse="0.35 0.40 0.48" specular="0.05 0.05 0.05" directional="true" />
+    <geom name="parking_asphalt" type="box" pos="0 -0.8 -0.12" size="10.6 10.75 0.12" rgba="0.17 0.19 0.205 1" friction="1.2 0.02 0.002" />
+    <geom name="asphalt_joint_00" type="box" pos="-9.500 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_01" type="box" pos="-8.320 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_02" type="box" pos="-7.140 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_03" type="box" pos="-5.960 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_04" type="box" pos="-4.780 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_05" type="box" pos="-3.600 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_06" type="box" pos="-2.420 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_07" type="box" pos="-1.240 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_08" type="box" pos="-0.060 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_09" type="box" pos="1.120 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_10" type="box" pos="2.300 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_11" type="box" pos="3.480 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_12" type="box" pos="4.660 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_13" type="box" pos="5.840 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_14" type="box" pos="7.020 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_15" type="box" pos="8.200 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="asphalt_joint_16" type="box" pos="9.380 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
+    <geom name="north_walk" type="box" pos="0 7.55 -0.035" size="10.3 0.82 .035" rgba="0.57 0.59 0.58 1" contype="1" conaffinity="1" />
+    <geom name="south_walk" type="box" pos="0 -10.35 -0.035" size="10.3 0.72 .035" rgba="0.57 0.59 0.58 1" contype="1" conaffinity="1" />
+    <geom name="north_curb" type="box" pos="0 6.55 .095" size="10.3 .10 .095" rgba="0.73 0.75 0.73 1" />
+    <geom name="south_curb" type="box" pos="0 -9.9 .095" size="10.3 .10 .095" rgba="0.73 0.75 0.73 1" />
+    <geom name="stall_line_3.7_0_L" type="box" pos="-8.9000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_0_R" type="box" pos="-6.4000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_0" type="box" pos="-7.650 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_3.7_1_L" type="box" pos="-6.3500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_1_R" type="box" pos="-3.8500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_1" type="box" pos="-5.100 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_3.7_2_L" type="box" pos="-3.8000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_2_R" type="box" pos="-1.3000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_2" type="box" pos="-2.550 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_3.7_3_L" type="box" pos="-1.2500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_3_R" type="box" pos="1.2500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_4_L" type="box" pos="1.3000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_4_R" type="box" pos="3.8000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_4" type="box" pos="2.550 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_3.7_5_L" type="box" pos="3.8500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_5_R" type="box" pos="6.3500 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_5" type="box" pos="5.100 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_3.7_6_L" type="box" pos="6.4000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_3.7_6_R" type="box" pos="8.9000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_3.7_6" type="box" pos="7.650 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_0_L" type="box" pos="-8.9000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_0_R" type="box" pos="-6.4000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_0" type="box" pos="-7.650 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_1_L" type="box" pos="-6.3500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_1_R" type="box" pos="-3.8500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_1" type="box" pos="-5.100 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_2_L" type="box" pos="-3.8000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_2_R" type="box" pos="-1.3000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_2" type="box" pos="-2.550 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_3_L" type="box" pos="-1.2500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_3_R" type="box" pos="1.2500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_3" type="box" pos="0.000 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_4_L" type="box" pos="1.3000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_4_R" type="box" pos="3.8000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_4" type="box" pos="2.550 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_5_L" type="box" pos="3.8500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_5_R" type="box" pos="6.3500 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_5" type="box" pos="5.100 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="stall_line_-7.3_6_L" type="box" pos="6.4000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="stall_line_-7.3_6_R" type="box" pos="8.9000 -7.3000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
+    <geom name="wheel_stop_-7.3_6" type="box" pos="7.650 -4.910 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
+    <geom name="crosswalk_65" type="box" pos="-9.450 -1.80 .012" size=".22 2.78 .006" rgba="0.92 0.93 0.89 1" contype="0" conaffinity="0" />
+    <geom name="crosswalk_66" type="box" pos="-8.970 -1.80 .012" size=".22 2.78 .006" rgba="0.92 0.93 0.89 1" contype="0" conaffinity="0" />
+    <geom name="crosswalk_67" type="box" pos="-8.490 -1.80 .012" size=".22 2.78 .006" rgba="0.92 0.93 0.89 1" contype="0" conaffinity="0" />
+    <geom name="crosswalk_68" type="box" pos="-8.010 -1.80 .012" size=".22 2.78 .006" rgba="0.92 0.93 0.89 1" contype="0" conaffinity="0" />
+    <geom name="lane_dash_-5.8" type="box" pos="-5.8 -2.8 .012" size=".58 .025 .006" rgba="0.82 0.83 0.80 1" contype="0" conaffinity="0" />
+    <geom name="lane_dash_-1.5" type="box" pos="-1.5 -2.8 .012" size=".58 .025 .006" rgba="0.82 0.83 0.80 1" contype="0" conaffinity="0" />
+    <geom name="lane_dash_3.0" type="box" pos="3.0 -2.8 .012" size=".58 .025 .006" rgba="0.82 0.83 0.80 1" contype="0" conaffinity="0" />
+    <geom name="pickup_zone_pad" type="box" pos="7.15 -1.80 .006" size="2.45 1.35 .004" rgba="0.12 0.27 0.29 1" contype="0" conaffinity="0" />
+    <geom name="pickup_border_x_4.7" type="box" pos="4.7 -1.8 .016" size=".025 1.35 .008" rgba="0.20 0.76 0.70 1" contype="0" conaffinity="0" />
+    <geom name="pickup_border_x_9.6" type="box" pos="9.6 -1.8 .016" size=".025 1.35 .008" rgba="0.20 0.76 0.70 1" contype="0" conaffinity="0" />
+    <geom name="pickup_border_y_-3.15" type="box" pos="7.15 -3.15 .016" size="2.45 .025 .008" rgba="0.20 0.76 0.70 1" contype="0" conaffinity="0" />
+    <geom name="pickup_border_y_-0.45" type="box" pos="7.15 -0.45 .016" size="2.45 .025 .008" rgba="0.20 0.76 0.70 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_stem_-7.6" type="box" pos="-7.6 -3.75 .014" size=".52 .035 .007" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_-7.6_-1" type="box" pos="-7.26 -3.890 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_-7.6_1" type="box" pos="-7.26 -3.610 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_stem_-3.5" type="box" pos="-3.5 -3.75 .014" size=".52 .035 .007" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_-3.5_-1" type="box" pos="-3.16 -3.890 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_-3.5_1" type="box" pos="-3.16 -3.610 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_stem_1.5" type="box" pos="1.5 -3.75 .014" size=".52 .035 .007" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_1.5_-1" type="box" pos="1.84 -3.890 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_1.5_1" type="box" pos="1.84 -3.610 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_stem_5.8" type="box" pos="5.8 -3.75 .014" size=".52 .035 .007" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_5.8_-1" type="box" pos="6.14 -3.890 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <geom name="flow_arrow_head_5.8_1" type="box" pos="6.14 -3.610 .014" size=".22 .025 .007" quat="0.924 0 0 0.383" rgba="0.77 0.79 0.76 1" contype="0" conaffinity="0" />
+    <body name="north_parked_0" pos="-7.6500 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_0_lower_shell" type="mesh" mesh="sedan_body" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_0_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_0_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_0_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_0_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_0_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_0_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_0_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_0_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_0_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_0_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north_parked_1" pos="-5.1000 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_1_lower_shell" type="mesh" mesh="sedan_body" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_1_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_1_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_1_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_1_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_1_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_1_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_1_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.12 0.16 0.21 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_1_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_1_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_1_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north_parked_2" pos="-2.5500 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_2_lower_shell" type="mesh" mesh="sedan_body" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_2_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_2_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_2_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_2_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_2_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_2_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_2_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_2_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_2_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_2_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north_parked_4" pos="2.5500 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_4_lower_shell" type="mesh" mesh="sedan_body" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_4_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_4_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_4_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_4_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_4_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_4_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_4_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.8 0.82 0.83 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_4_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_4_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_4_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north_parked_5" pos="5.1000 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_5_lower_shell" type="mesh" mesh="sedan_body" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_5_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_5_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_5_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_5_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_5_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_5_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_5_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_5_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_5_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_5_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="north_parked_6" pos="7.6500 3.7000 0" quat="0.70710678 0 0 0.70710678">
+      <geom name="north_parked_6_lower_shell" type="mesh" mesh="sedan_body" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_6_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_6_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="north_parked_6_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_6_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="north_parked_6_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_6_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_6_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.43 0.45 0.43 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_6_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="north_parked_6_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="north_parked_6_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_0" pos="-7.6500 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_0_lower_shell" type="mesh" mesh="sedan_body" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_0_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_0_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_0_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_0_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_0_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_0_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_0_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.1 0.31 0.42 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_0_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_0_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_0_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_1" pos="-5.1000 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_1_lower_shell" type="mesh" mesh="sedan_body" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_1_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_1_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_1_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_1_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_1_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_1_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_1_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.78 0.78 0.72 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_1_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_1_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_1_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_2" pos="-2.5500 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_2_lower_shell" type="mesh" mesh="sedan_body" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_2_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_2_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_2_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_2_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_2_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_2_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_2_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.72 0.75 0.78 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_2_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_2_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_2_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_3" pos="0.0000 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_3_lower_shell" type="mesh" mesh="sedan_body" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_3_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_3_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_3_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_3_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_3_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_3_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_3_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.52 0.16 0.14 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_3_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_3_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_3_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_4" pos="2.5500 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_4_lower_shell" type="mesh" mesh="sedan_body" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_4_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_4_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_4_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_4_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_4_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_4_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_4_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.17 0.28 0.34 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_4_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_4_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_4_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_5" pos="5.1000 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_5_lower_shell" type="mesh" mesh="sedan_body" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_5_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_5_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_5_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_5_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_5_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_5_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_5_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.7 0.54 0.24 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_5_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_5_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_5_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="south_parked_6" pos="7.6500 -7.3000 0" quat="0.70710678 0 0 -0.70710678">
+      <geom name="south_parked_6_lower_shell" type="mesh" mesh="sedan_body" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_6_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_6_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="south_parked_6_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_6_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="south_parked_6_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_6_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_6_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.58 0.6 0.62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_6_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="south_parked_6_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="south_parked_6_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="main_vehicle_elantra_se_2025" pos="-5.8000 -1.8000 0" quat="1.00000000 0 0 0.00000000">
+      <freejoint name="main_vehicle_free" />
+      <inertial pos="0 0 .67" mass="1520" diaginertia="1180 1840 1780" />
+      <geom name="main_vehicle_elantra_se_2025_lower_shell" type="mesh" mesh="sedan_body" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" group="1" />
+      <geom name="main_vehicle_elantra_se_2025_cabin_shell" type="mesh" mesh="sedan_cabin" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" group="1" />
+      <geom name="main_vehicle_elantra_se_2025_glass" type="mesh" mesh="sedan_glazing" rgba=".075 .15 .20 1" contype="0" conaffinity="0" group="1" />
+      <geom name="main_vehicle_elantra_se_2025_collision_lower" type="box" pos="0 0 .64" size="2.12 .89 .30" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="main_vehicle_elantra_se_2025_collision_cabin" type="box" pos="0 0 1.06" size="1.20 .70 .19" rgba="0 0 0 0" contype="1" conaffinity="1" group="3" />
+      <geom name="main_vehicle_elantra_se_2025_rear_bumper" type="box" pos="-2.27 0 .49" size=".09 .76 .105" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_front_bumper" type="box" pos="2.27 0 .49" size=".09 .76 .105" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_grille" type="box" pos="2.355 0 .60" size=".012 .32 .105" rgba=".065 .075 .085 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_headlamp_-1" type="ellipsoid" pos="2.22 -0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_taillamp_-1" type="ellipsoid" pos="-2.22 -0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_mirror_-1" type="ellipsoid" pos=".88 -0.965 .965" size=".18 .105 .075" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_handle_-1_-0.58" type="box" pos="-0.58 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_handle_-1_0.48" type="box" pos="0.48 -0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_tire_-1_-1.36" type="cylinder" pos="-1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="main_vehicle_elantra_se_2025_rim_-1_-1.36" type="cylinder" pos="-1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_hub_-1_-1.36" type="cylinder" pos="-1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_tire_-1_1.36" type="cylinder" pos="1.36 -0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="main_vehicle_elantra_se_2025_rim_-1_1.36" type="cylinder" pos="1.36 -0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_hub_-1_1.36" type="cylinder" pos="1.36 -0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_headlamp_1" type="ellipsoid" pos="2.22 0.57 .755" size=".115 .17 .065" rgba=".91 .94 .86 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_taillamp_1" type="ellipsoid" pos="-2.22 0.57 .735" size=".105 .16 .075" rgba=".70 .055 .045 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_mirror_1" type="ellipsoid" pos=".88 0.965 .965" size=".18 .105 .075" rgba="0.055 0.22 0.43 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_handle_1_-0.58" type="box" pos="-0.58 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_handle_1_0.48" type="box" pos="0.48 0.909 .885" size=".115 .012 .018" rgba=".16 .17 .18 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_tire_1_-1.36" type="cylinder" pos="-1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="main_vehicle_elantra_se_2025_rim_1_-1.36" type="cylinder" pos="-1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_hub_1_-1.36" type="cylinder" pos="-1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_tire_1_1.36" type="cylinder" pos="1.36 0.765 .317" quat=".7071068 .7071068 0 0" size=".317 .100" rgba=".035 .039 .043 1" contype="1" conaffinity="1" />
+      <geom name="main_vehicle_elantra_se_2025_rim_1_1.36" type="cylinder" pos="1.36 0.795 .317" quat=".7071068 .7071068 0 0" size=".205 .104" rgba=".57 .60 .62 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_hub_1_1.36" type="cylinder" pos="1.36 0.899 .317" quat=".7071068 .7071068 0 0" size=".070 .008" rgba=".24 .27 .29 1" contype="0" conaffinity="0" />
+      <geom name="main_vehicle_elantra_se_2025_antenna" type="cylinder" pos="-.15 0 1.43" size=".012 .055" rgba=".08 .09 .10 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="pedestrian_north_west" pos="-7.8 7.55 0" quat="0.99718882 0 0 0.07492971">
+      <geom name="pedestrian_north_west_torso" type="capsule" pos="0 0 .99" size=".13 .27" rgba="0.17 0.35 0.56 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_west_head" type="sphere" pos="0 0 1.62" size=".115" rgba=".73 .52 .39 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_west_leg_-1" type="capsule" pos="-0.085 0 .43" size=".072 .25" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_west_arm_-1" type="capsule" pos="-0.205 0 1.02" quat=".97 0 -0.24 0" size=".055 .20" rgba="0.17 0.35 0.56 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_west_leg_1" type="capsule" pos="0.085 0 .43" size=".072 .25" rgba="0.13 0.15 0.18 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_west_arm_1" type="capsule" pos="0.205 0 1.02" quat=".97 0 0.24 0" size=".055 .20" rgba="0.17 0.35 0.56 1" contype="0" conaffinity="0" />
+    </body>
+    <body name="pedestrian_north_east" pos="7.9 7.55 0" quat="0.07492971 0 0 0.99718882">
+      <geom name="pedestrian_north_east_torso" type="capsule" pos="0 0 .99" size=".13 .27" rgba="0.72 0.34 0.12 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_east_head" type="sphere" pos="0 0 1.62" size=".115" rgba=".73 .52 .39 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_east_leg_-1" type="capsule" pos="-0.085 0 .43" size=".072 .25" rgba="0.22 0.23 0.24 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_east_arm_-1" type="capsule" pos="-0.205 0 1.02" quat=".97 0 -0.24 0" size=".055 .20" rgba="0.72 0.34 0.12 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_east_leg_1" type="capsule" pos="0.085 0 .43" size=".072 .25" rgba="0.22 0.23 0.24 1" contype="0" conaffinity="0" />
+      <geom name="pedestrian_north_east_arm_1" type="capsule" pos="0.205 0 1.02" quat=".97 0 0.24 0" size=".055 .20" rgba="0.72 0.34 0.12 1" contype="0" conaffinity="0" />
+    </body>
+    <geom name="planter_0" type="box" pos="-9.35 8.05 .15" size=".72 .46 .15" rgba=".31 .34 .31 1" />
+    <geom name="tree_trunk_0" type="cylinder" pos="-9.35 8.05 .92" size=".105 .77" rgba=".30 .20 .12 1" />
+    <geom name="tree_canopy_0" type="ellipsoid" pos="-9.35 8.05 2.02" size=".72 .66 .95" rgba=".16 .34 .22 1" />
+    <geom name="planter_1" type="box" pos="-5.9 8.05 .15" size=".72 .46 .15" rgba=".31 .34 .31 1" />
+    <geom name="tree_trunk_1" type="cylinder" pos="-5.9 8.05 .92" size=".105 .77" rgba=".30 .20 .12 1" />
+    <geom name="tree_canopy_1" type="ellipsoid" pos="-5.9 8.05 2.02" size=".72 .66 .95" rgba=".16 .34 .22 1" />
+    <geom name="planter_2" type="box" pos="5.9 8.05 .15" size=".72 .46 .15" rgba=".31 .34 .31 1" />
+    <geom name="tree_trunk_2" type="cylinder" pos="5.9 8.05 .92" size=".105 .77" rgba=".30 .20 .12 1" />
+    <geom name="tree_canopy_2" type="ellipsoid" pos="5.9 8.05 2.02" size=".72 .66 .95" rgba=".16 .34 .22 1" />
+    <geom name="planter_3" type="box" pos="9.35 8.05 .15" size=".72 .46 .15" rgba=".31 .34 .31 1" />
+    <geom name="tree_trunk_3" type="cylinder" pos="9.35 8.05 .92" size=".105 .77" rgba=".30 .20 .12 1" />
+    <geom name="tree_canopy_3" type="ellipsoid" pos="9.35 8.05 2.02" size=".72 .66 .95" rgba=".16 .34 .22 1" />
+    <geom name="light_pole_0" type="cylinder" pos="-8.9 6.95 2.35" size=".055 2.25" rgba=".25 .28 .30 1" />
+    <geom name="light_head_0" type="box" pos="-8.9 6.95 4.58" size=".34 .18 .08" rgba=".18 .20 .22 1" />
+    <geom name="light_pole_1" type="cylinder" pos="0 6.95 2.35" size=".055 2.25" rgba=".25 .28 .30 1" />
+    <geom name="light_head_1" type="box" pos="0 6.95 4.58" size=".34 .18 .08" rgba=".18 .20 .22 1" />
+    <geom name="light_pole_2" type="cylinder" pos="8.9 6.95 2.35" size=".055 2.25" rgba=".25 .28 .30 1" />
+    <geom name="light_head_2" type="box" pos="8.9 6.95 4.58" size=".34 .18 .08" rgba=".18 .20 .22 1" />
+    <geom name="bollard_0" type="cylinder" pos="-9.7 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
+    <geom name="bollard_1" type="cylinder" pos="-8.8 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
+    <geom name="bollard_2" type="cylinder" pos="8.8 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
+    <geom name="bollard_3" type="cylinder" pos="9.7 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
+    <geom name="wayfinding_post" type="cylinder" pos="9.2 8.6 1.15" size=".045 1.10" rgba=".22 .25 .27 1" />
+    <geom name="wayfinding_panel" type="box" pos="9.2 8.6 2.15" size=".55 .08 .33" rgba=".055 .24 .29 1" />
+    <camera name="CAM_MAIN" pos="17 -21 17" quat="0.824580140 0.448371777 0.164811166 0.303096718" fovy="48" />
+    <camera name="CAM_TOP" pos="0 -0.6 28" quat="1.000000000 0.000000000 0.000000000 0.000000000" fovy="48" />
+    <camera name="CAM_SIDE" pos="0 -25 9.0" quat="0.818881651 0.573962404 0.000000000 0.000000000" fovy="48" />
+    <camera name="CAM_APPROACH" pos="-15 -8.5 6.2" quat="0.729377145 0.474612324 -0.268720932 -0.412966322" fovy="48" />
+  </worldbody>
+</mujoco>
