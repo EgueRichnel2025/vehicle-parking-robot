@@ -53,7 +53,7 @@ Le rapport courant :
 
 `simulation/results/tr24x5_connection_local_fea_readiness_v1/tr24x5_connection_local_fea_readiness_v1.json`
 
-Résultat au 22 décembre 2026 : **69 champs fixes plus des choix et détails conditionnels ; 74 informations requises manquantes dans le modèle vierge ; `BLOCKED_MISSING_ENGINEERING_INPUTS`**. L'exécution d'un solveur est interdite. Lorsque les champs seront renseignés, le statut obtenu ne sera que `READY_FOR_INDEPENDENT_MODEL_REVIEW` : une revue de formulation et des conditions aux limites restera obligatoire avant tout calcul.
+Résultat au 22 décembre 2026 après l'export des torseurs cohérents : **69 champs fixes plus des choix et détails conditionnels ; 70 informations requises restent manquantes ; `BLOCKED_MISSING_ENGINEERING_INPUTS`**. Les sources, les vecteurs de forces, les vecteurs de moments et la convention globale sont désormais référencés dans la fiche. Les combinaisons réglementaires de charges restent volontairement non renseignées : les multiplicateurs 1,0 / 1,5 / 2,0 sont uniquement des sensibilités du modèle. L'exécution d'un solveur est interdite. Lorsque les champs seront renseignés, le statut obtenu ne sera que `READY_FOR_INDEPENDENT_MODEL_REVIEW` : une revue de formulation et des conditions aux limites restera obligatoire avant tout calcul.
 
 Reproduction :
 
