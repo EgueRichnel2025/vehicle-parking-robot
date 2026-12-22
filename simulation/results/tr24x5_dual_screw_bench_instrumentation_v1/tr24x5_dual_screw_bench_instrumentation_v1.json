@@ -1,0 +1,239 @@
+{
+  "study": "tr24x5_dual_screw_bench_instrumentation_v1",
+  "status": "PRELIMINARY_METROLOGY_RANGE_SCREEN_ONLY_NO_TEST_FRAME_OR_LIFT_RELEASE",
+  "model_envelope": {
+    "payload_cases_kg": [
+      420.0,
+      720.0
+    ],
+    "mechanism_mass_assumption_kg": 17.099999999999998,
+    "support_span_mm": 280.0,
+    "tire_half_width_mm": 97.5,
+    "eccentricity_step_mm": 0.5,
+    "friction_pairs": [
+      {
+        "left": 0.08,
+        "right": 0.08
+      },
+      {
+        "left": 0.08,
+        "right": 0.16
+      },
+      {
+        "left": 0.09,
+        "right": 0.15
+      },
+      {
+        "left": 0.12,
+        "right": 0.12
+      },
+      {
+        "left": 0.15,
+        "right": 0.09
+      },
+      {
+        "left": 0.16,
+        "right": 0.08
+      },
+      {
+        "left": 0.16,
+        "right": 0.16
+      }
+    ],
+    "evaluated_points": 5474,
+    "minimum_single_support_reaction_N": 709.263,
+    "minimum_single_support_reaction_case": {
+      "payload_mass_kg": 420.0,
+      "eccentricity_mm": 97.5,
+      "mu_left": 0.08,
+      "mu_right": 0.08
+    },
+    "maximum_left_support_reaction_N": 6074.982642857143,
+    "maximum_left_support_case": {
+      "payload_mass_kg": 720.0,
+      "eccentricity_mm": -97.5,
+      "mu_left": 0.08,
+      "mu_right": 0.08
+    },
+    "maximum_right_support_reaction_N": 6074.982642857143,
+    "maximum_right_support_case": {
+      "payload_mass_kg": 720.0,
+      "eccentricity_mm": 97.5,
+      "mu_left": 0.08,
+      "mu_right": 0.08
+    },
+    "maximum_total_support_reaction_N": 7230.951000000002,
+    "minimum_single_screw_torque_Nm": 0.16705703484007361,
+    "minimum_single_screw_torque_case": {
+      "payload_mass_kg": 420.0,
+      "eccentricity_mm": 97.5,
+      "mu_left": 0.08,
+      "mu_right": 0.08
+    },
+    "maximum_single_screw_torque_Nm": 2.1918899426331686,
+    "maximum_single_screw_torque_side": "left",
+    "maximum_single_screw_torque_case": {
+      "payload_mass_kg": 720.0,
+      "eccentricity_mm": -97.5,
+      "mu_left": 0.16,
+      "mu_right": 0.08
+    },
+    "maximum_total_pair_screw_torque_Nm": 2.6089702151180236,
+    "maximum_external_payload_force_N": 7063.200000000001,
+    "maximum_payload_eccentricity_moment_Nm": 688.6620000000001,
+    "maximum_payload_moment_case": {
+      "payload_mass_kg": 720.0,
+      "eccentricity_mm": -97.5
+    },
+    "maximum_screw_speed_reference_rpm": 640.38
+  },
+  "candidate_sensor_schedule": [
+    {
+      "id": "LC-L",
+      "quantity": "left vertical support reaction",
+      "channels": 1,
+      "technology": "compression load cell, strain-gauge bridge",
+      "range": "0 to 10 kN",
+      "candidate_full_scale_N": 10000.0,
+      "calculated_peak_N": 6074.982642857143,
+      "full_scale_utilization_percent": 60.74982642857143,
+      "metrology_target": "combined expanded uncertainty target ≤1.0% of reading over the calculated working range; supplier accuracy and assembled calibration to be documented",
+      "mounting": "coaxial compression stack with spherical load introduction; prevent side load and bending moment"
+    },
+    {
+      "id": "LC-R",
+      "quantity": "right vertical support reaction",
+      "channels": 1,
+      "technology": "compression load cell, strain-gauge bridge",
+      "range": "0 to 10 kN",
+      "candidate_full_scale_N": 10000.0,
+      "calculated_peak_N": 6074.982642857143,
+      "full_scale_utilization_percent": 60.74982642857143,
+      "metrology_target": "matched to LC-L; combined expanded uncertainty target ≤1.0% of reading over the calculated working range",
+      "mounting": "coaxial compression stack with spherical load introduction; prevent side load and bending moment"
+    },
+    {
+      "id": "LC-ACT",
+      "quantity": "independent reference force at loading actuator",
+      "channels": 1,
+      "technology": "compression load cell in actuator load path",
+      "range": "0 to 10 kN",
+      "candidate_full_scale_N": 10000.0,
+      "calculated_peak_N": 7063.200000000001,
+      "full_scale_utilization_percent": 70.632,
+      "metrology_target": "combined expanded uncertainty target ≤1.0% of reading; used for force-balance cross-check, not to replace both support cells",
+      "mounting": "inline with the ram and spherical seat; tare the loading head and fixture mass separately"
+    },
+    {
+      "id": "TC-L",
+      "quantity": "left screw output torque",
+      "channels": 1,
+      "technology": "rotary inline torque transducer, bidirectional",
+      "range": "−5 to +5 N·m",
+      "candidate_full_scale_Nm": 5.0,
+      "calculated_peak_Nm": 2.1918899426331686,
+      "full_scale_utilization_percent": 43.837798852663376,
+      "metrology_target": "accuracy target ≤0.05% FS, resolution ≤0.001 N·m, traceable calibration in both directions",
+      "mounting": "on the screw output path after the lateral reduction, aligned coaxially; do not measure only motor-side torque"
+    },
+    {
+      "id": "TC-R",
+      "quantity": "right screw output torque",
+      "channels": 1,
+      "technology": "rotary inline torque transducer, bidirectional",
+      "range": "−5 to +5 N·m",
+      "candidate_full_scale_Nm": 5.0,
+      "calculated_peak_Nm": 2.1918899426331686,
+      "full_scale_utilization_percent": 43.837798852663376,
+      "metrology_target": "matched to TC-L; accuracy target ≤0.05% FS, resolution ≤0.001 N·m, traceable calibration in both directions",
+      "mounting": "on the screw output path after the lateral reduction, aligned coaxially"
+    },
+    {
+      "id": "ENC-L/R",
+      "quantity": "left/right screw speed and synchronization",
+      "channels": 2,
+      "technology": "incremental rotary encoders or validated sensor-integrated speed outputs",
+      "range": "at least ±1,000 rpm",
+      "candidate_full_scale_rpm": 1000.0,
+      "calculated_peak_rpm_reference": 640.38,
+      "full_scale_utilization_percent": 64.038,
+      "metrology_target": "≥1,024 pulses/revolution per screw, direction sensing, hardware counter capture ≥100 kHz",
+      "mounting": "directly referenced to each screw shaft, not motor command speed"
+    },
+    {
+      "id": "POS-E",
+      "quantity": "load application eccentricity",
+      "channels": 1,
+      "technology": "linear scale or calibrated position encoder on the ram carriage",
+      "range": "at least −120 to +120 mm",
+      "candidate_full_scale_mm": 120.0,
+      "calculated_working_range_mm": [
+        -97.5,
+        97.5
+      ],
+      "metrology_target": "resolution ≤0.1 mm and verified zero at support midpoint",
+      "mounting": "measure the actual force-line offset relative to the two support midpoints"
+    },
+    {
+      "id": "POS-Z",
+      "quantity": "wedge/carriage displacement",
+      "channels": 1,
+      "technology": "LVDT or linear encoder",
+      "range": "0 to 50 mm minimum, subject to actual measured stroke",
+      "metrology_target": "resolution ≤0.01 mm; measure the moving wedge/carriage itself, not only actuator travel",
+      "mounting": "reference the stationary cassette frame and the moving wedge/carriage"
+    },
+    {
+      "id": "TEMP",
+      "quantity": "nut and bearing temperatures",
+      "channels": 4,
+      "technology": "4-wire Pt100 or calibrated thermocouple",
+      "range": "0 to 100 °C minimum measurement span",
+      "metrology_target": "calibrated channels; do not use a generic limit as a safe operating temperature",
+      "mounting": "left/right nut and left/right outer bearing housing; add channels where the actual rig requires"
+    }
+  ],
+  "acquisition_requirements": {
+    "simultaneous_analog_channels_minimum": 6,
+    "channels": "two support load cells + two output torque transducers + one actuator reference load cell + one displacement channel; temperature acquisition additional",
+    "sampling_rate_per_analog_channel_Hz": 1000.0,
+    "analog_front_end": "independent bridge inputs with appropriate excitation, anti-alias filtering, isolated/safe signal conditioning and timestamped raw data",
+    "encoder_counter_channels": 2,
+    "digital_linear_position_channels_minimum": 1,
+    "encoder_counter_capture_minimum_Hz": 100000,
+    "temperature_channels_minimum": 4,
+    "time_alignment": "all force/torque analogue channels sampled simultaneously; encoder counts and temperatures timestamped against the same clock",
+    "raw_data_policy": "retain unfiltered raw samples, calibration IDs, tare, configuration, direction, speed and temperature; derive stable-window statistics separately"
+  },
+  "test_rig_concept": {
+    "layout": "closed portal loading frame; two support stations at y=−140 and +140 mm; twin-screw drive cassette between stations; a vertically applied load through a laterally adjustable ram carriage with a spherical load seat",
+    "eccentricity_control": "calibrated ram position covering at least ±120 mm, with zero at the support midpoint and a positive direction marked to the right",
+    "measurement_force_path": "each support reaction cell sits directly in series with its own support compression path; each torque transducer sits in series with the corresponding screw output; actuator reference cell measures total applied load independently",
+    "safety_layers": [
+      "guard all rotating couplings, gears, screws and pinch points",
+      "independent mechanical travel stops and load-path retention; do not rely on software or load-cell overload rating as a mechanical stop",
+      "independent actuator force/pressure limit and emergency stop",
+      "remote operation from outside the hazard zone and a defined exclusion area",
+      "no human presence beneath or within the loaded frame; no vehicle on the first bench",
+      "independent review of frame, base, anchors, actuator, contact pads, fasteners, buckling, eccentric moment and failure containment before any load is applied"
+    ]
+  },
+  "limitations": [
+    "The 420 kg and 720 kg inputs are project design cases, not measured vehicle corner loads or approved test loads.",
+    "The model is a static rigid two-support calculation; it excludes impact, acceleration, backlash, misalignment, structural compliance and failure transients.",
+    "Candidate sensor full scales are measurement ranges only. They do not specify the structural capacity, proof load, safe working load or safety factor of the frame or fixtures.",
+    "The 10 kN load-cell candidates must be confirmed against actual fixture tare, off-axis sensitivity, overload ratings and expected transient loads before procurement.",
+    "The 5 N·m torque-transducer candidates are based on the current static model envelope only; commissioning must begin unloaded and use independent torque limiting.",
+    "No manufacturer or model is selected; no purchase recommendation, construction drawing or lifting authorization is issued by this screen."
+  ],
+  "inputs": {
+    "loadshare_model": {
+      "path": "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py",
+      "sha256": "fcce46ce09fb4d8fab9e134e7c70130bf2f026f87508a61d9e91f7836736bf61"
+    },
+    "loadshare_selected_cases": {
+      "path": "simulation/results/tr24x5_twin_screw_loadshare_v1/tr24x5_twin_screw_loadshare_v1.json",
+      "sha256": "71595b3fbc3d3f382dabe96399d2442beb816e992ba43c8b4db505e7b2396ec6"
+    }
+  }
+}
