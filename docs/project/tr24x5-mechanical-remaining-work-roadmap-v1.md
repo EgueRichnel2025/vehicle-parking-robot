@@ -142,3 +142,12 @@ Un écran géométrique a été ajouté dans simulation/experiments/mechanical-d
 Le rapport SVG, CSV, JSON et Markdown se trouve dans simulation/results/tr24x5_foot_anchor_clearance_windows_v1/. Six tests spécifiques passent. Ces couloirs ne prouvent pas qu'un ancrage peut y être installé : diamètre, rondelle, produit, distances minimales, épaisseur réelle de platine, béton, rives, ferraillage, réseaux et efforts combinés ne sont pas connus.
 
 **Suite logique :** comparer des architectures de pied qui déplacent les zones de fixation hors des enveloppes des profilés (oreilles/ailes extérieures, platine continue adaptée, ou appuis distincts), sans fixer de trous ni de dimensions avant le relevé de dalle et la définition du produit d'ancrage. Le choix restera suspendu à ces données et à une revue indépendante.
+
+
+## Progression du 23 décembre 2026 — comparaison des architectures de pied
+
+Trois familles de fixation ont été comparées sans dimensionnement : oreilles latérales extérieures, platine continue sous la grille et appuis indépendants. Pour chacune, le chemin d'effort, les atouts, les risques de flexion/prying, les questions d'accessibilité et les vérifications requises sont explicités. Aucune note pondérée n'est calculée, car le relevé de dalle reste `UNSURVEYED` (0/16 champs de dalle renseignés), les réactions simultanées par appui ne sont pas consolidées pour le dimensionnement du pied et aucun produit d'ancrage n'est choisi.
+
+L'écran des fenêtres latérales précédentes reste limité à 40–55 mm bruts avant les distances d'arête et l'enveloppe réelle d'installation. Aucun trou, axe, épaisseur de platine ou dimension d'oreille/sabot n'est défini. Les trois concepts restent non sélectionnés ; perçage, achat, fabrication et chargement restent interdits. Cinq tests spécifiques à la comparaison et six tests de l'écran géométrique passent.
+
+**Suite logique :** compléter le relevé réel de dalle et d'atelier, puis consolider les enveloppes de réactions simultanées aux quatre appuis. Les interfaces cotées ne pourront être développées qu'après ces deux entrées et devront passer une revue indépendante.
