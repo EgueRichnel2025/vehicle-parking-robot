@@ -130,3 +130,10 @@ L'acquisition est un système de mesure seulement. Le DAQ ne doit pas commander 
 - [NI — prise en charge CompactDAQ sous Linux](https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000kJH8SAM)
 - [DEWESoft SIRIUS Technical Reference Manual V26-1](https://downloads.dewesoft.com/manuals/dewesoft-sirius-manual-en.pdf)
 - [HBK QuantumX MX840B](https://www.hbm.com/en/2129/quantumx-mx840b-8-channel-universal-amplifier/)
+
+
+## Mise à jour du 23 décembre 2026 — hôte Ubuntu et architectures alternatives
+
+La vérification du PC a établi Ubuntu 26.04.1 LTS / noyau 7.0.0-48-generic. La matrice NI Linux Drivers 2026 Q4 consultée liste Ubuntu 22.04 et 24.04, pas 26.04 ; le cDAQ-9179 ne peut donc pas être considéré comme pris en charge sur le poste actuel sans confirmation écrite NI.
+
+Une comparaison distincte, `docs/mechanical/tr24x5-linux-daq-alternatives-v1.md`, ajoute DEWESoft SIRIUS XHS avec openDAQ comme candidat prioritaire à consulter et trois LabJack T8 comme alternative budgétaire. Le XHS peut accueillir 3 × XHS-UNI pour 24 voies analogiques (23 planifiées), et l'option SuperCounter annonce huit canaux compteur avec trois signaux A/B/Z chacun. L'enregistrement simultané des quatre codeurs et huit événements numériques, ainsi que le skew inter-domaines, doit être confirmé par Dewesoft. openDAQ documente Linux x86/x64 et Python ; Ubuntu 26.04.1 et Python 3.14.4 n'ont pas encore été testés ni certifiés dans le projet. Trois T8 sont à 4 200 USD de matériel sur la base des prix publics consultés, mais requièrent horloge externe et vérification de skew entre appareils. Aucun matériel n'est sélectionné et aucune commande n'est autorisée.

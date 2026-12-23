@@ -1,0 +1,148 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# TR24×5 — comparaison des DAQ compatibles Linux et pré-architecture SIRIUS XHS v1
+
+**Date :** 23 décembre 2026  
+**Statut :** comparaison documentaire ; aucune DAQ sélectionnée, aucun devis demandé ou envoyé, aucun achat ni essai physique autorisé.
+
+## 1. Décision de présélection
+
+La matrice NI Linux Drivers 2026 Q4 consultée ne liste pas Ubuntu 26.04, alors que le poste du projet utilise Ubuntu 26.04.1 LTS et le noyau 7.0.0-48-generic. Le CompactDAQ reste donc une possibilité conditionnée à une confirmation écrite NI ou à l'utilisation d'un hôte pris en charge.
+
+La solution la plus prometteuse à demander en configuration est **DEWESoft SIRIUS XHS avec le SDK openDAQ**. Le SIRIUS XHS combine des tranches analogiques XHS-UNI et une option SuperCounter, et le constructeur déclare l'appareil compatible openDAQ. Le SDK openDAQ fournit une voie logicielle Linux x86/x64 et des liaisons Python. Cela évite de dépendre du pilote NI-DAQmx pour la voie logicielle retenue.
+
+Ce point ne signifie pas que la compatibilité exacte avec Ubuntu 26.04.1 / Python 3.14.4 est déjà certifiée : le SDK n'a pas encore été construit sur la machine et le constructeur doit confirmer cette combinaison. La présélection porte sur une demande de configuration fournisseur, pas sur un choix d'achat.
+
+## 2. Besoin conservé
+
+Le cahier des charges reprend le protocole d'acquisition précédent :
+- 9 voies analogiques rapides minimales à 1 kS/s ;
+- extension jusqu'à 14 voies analogiques rapides ;
+- objectif de décalage d'ouverture analogique ≤100 µs ;
+- quatre codeurs incrémentaux A/B/Z, avec capture matérielle cible ≥100 kHz ;
+- neuf voies de température à ≥10 Hz ;
+- huit événements logiques, avec cible d'horodatage ≤1 ms.
+
+Ces chiffres sont des objectifs d'architecture, pas des performances mesurées. Les voies courant de phase PWM, si elles sont conservées, demandent une fréquence calculée à partir de la fréquence de commutation réelle du variateur ; 1 kS/s n'est pas une fréquence suffisante pour reconstruire les formes d'onde PWM.
+
+## 3. Option A — DEWESoft SIRIUS XHS + openDAQ
+
+### 3.1 Architecture analogique préliminaire
+
+Le SIRIUS XHS utilise des modules analogiques en tranches. La XHS-UNI comporte huit voies. Une configuration de trois tranches donne 24 entrées analogiques ; le plan actuel affecte 23 entrées et en garde une en réserve.
+
+| Tranche | Voies prévues | Affectation |
+|---|---:|---|
+| XHS-UNI 1 | 8 | LC-L, LC-R, LC-ACT, TC-L, TC-R, VBUS, IBUS, POS-E |
+| XHS-UNI 2 | 8 | POS-Z, TC-M, TC-G, I-PHASE-U/V/W, TEMP-MOTOR-CASE, TEMP-MOTOR-WINDING |
+| XHS-UNI 3 | 7 + 1 réserve | TEMP-DRIVE, TEMP-GEARBOX, TEMP-L/R-BEARING, TEMP-L/R-NUT, TEMP-AMBIENT, réserve |
+
+Le calcul est de 5 voies pont, 4 voies conditionnées de base, 5 voies rapides facultatives et 9 voies thermiques, soit 23 voies utilisées sur 24. Les deux couples facultatifs TC-M et TC-G peuvent nécessiter une entrée pont ou une entrée tension selon la sortie du transducteur finalement choisi ; cette allocation doit être revue lorsque les capteurs exacts seront connus.
+
+La XHS-UNI indique des mesures de tension, des ponts complets/demi/quarts de pont de 120 Ω et 350 Ω, et l'utilisation d'adaptateurs DSI pour thermocouples et RTD. Les LVDT et courants externes nécessitent leurs accessoires ou conditionneurs appropriés. Il faut donc demander la nomenclature détaillée des adaptateurs DSI-TH/DSI-RTD et le brochage complet.
+
+### 3.2 Synchronisation analogique
+
+La fiche constructeur annonce un délai de synchronisation des tranches de ±1 µs par rapport à l'horloge de référence. Cela est favorable par rapport à l'objectif inter-voies analogiques de 100 µs, mais ne prouve pas à lui seul le décalage complet analogique–compteur–numérique. Dewesoft devra fournir une démonstration avec trois tranches, SuperCounter, entrées d'état et filtres réellement configurés.
+
+Le mode analogique haute dynamique est annoncé jusqu'à 2 MS/s avec ADC 24 bits, tandis que le mode haute bande passante annonce jusqu'à 15 MS/s en 16 bits. Ces maxima de fiche produit ne sont pas des fréquences à appliquer sans justification au banc : on conserve 1 kS/s comme minimum actuel pour la mesure générale, et on déterminera le régime des voies PWM à partir du variateur exact.
+
+### 3.3 Codeurs et entrées d'état
+
+L'option SuperCounter dispose de huit canaux et chaque compteur peut utiliser A, B et Z. Le plan prévoit :
+- 4 compteurs pour les quatre codeurs, donc 12 lignes A/B/Z ;
+- 8 lignes pour les états DRIVE-ENABLE, DRIVE-FAULT, BRAKE-COMMAND, BRAKE-FEEDBACK, LOCK-FEEDBACK, E-STOP auxiliaire, GUARD-INTERLOCK et CYCLE-MARKER.
+
+La description produit annonce jusqu'à 24 entrées numériques et 8 sorties numériques lorsque les entrées compteur sont configurées comme E/S numériques. Le plan consommerait donc 20 lignes d'entrée sur 24, quatre restant théoriquement disponibles.
+
+**Point bloquant :** le fournisseur doit confirmer que les quatre codeurs A/B/Z et les huit entrées de statut peuvent être enregistrés simultanément dans une même configuration, sans mode exclusif ou partage de ressources caché. Il faut également obtenir le brochage du connecteur LEMO 1B 7 broches, les tensions d'entrée autorisées et la disponibilité d'une option de déclenchement variable.
+
+Les entrées standards sont décrites en logique 3,3 V TTL/CMOS (LOW <0,8 V, HIGH >2 V) avec protection continue ±25 V. L'option de déclenchement variable est annoncée pour une plage de −2 à +50 V. Une protection ±25 V ne signifie pas qu'une sortie 24 V industrielle est automatiquement compatible avec toutes les configurations et conditions de surtension : le fournisseur doit approuver l'interface exacte. Utiliser une interface isolée et adaptée pour les états de commande 24 V si nécessaire.
+
+Le compteur dispose d'une base de temps 150 MHz, d'une précision annoncée de 0,5 ppm typique / 2 ppm maximum, d'une bande passante de 15 MHz, d'un échantillonnage jusqu'à 5 MS/s et d'une résolution 32 bits. Ces caractéristiques de compteur doivent être mises en relation avec le type de sortie du codeur, le PPR et le câblage réel avant sélection.
+
+### 3.4 Excitation et capteurs
+
+La XHS-UNI annonce une excitation programmable de 0,15 à 24 V et une limite de courant de 100 mA ; la documentation produit fait également état d'une limite de puissance de 800 mW par canal dans la configuration concernée. Le fournisseur devra confirmer les limites applicables au mode pont choisi et aux cinq capteurs simultanés, avec leurs résistances et tensions d'excitation réelles. Ne pas traiter la limite maximale par canal comme une autorisation d'utiliser simultanément cette puissance sur toutes les voies.
+
+Pour les neuf températures, la XHS-UNI peut être équipée d'adaptateurs DSI-TH ou DSI-RTD. Le choix dépendra du capteur prévu pour les carters, les paliers, les écrous, l'ambiance et la sonde intégrée du moteur. Ne pas confondre température de carter et température d'enroulement.
+
+## 4. Logiciel Linux et openDAQ sur le PC du projet
+
+L'environnement observé localement le 23 décembre 2026 est :
+- Ubuntu 26.04.1 LTS ;
+- noyau 7.0.0-48-generic ;
+- Python 3.14.4 ;
+- GCC 15.2.0 ;
+- CMake 4.2.3 ;
+- bibliothèque runtime libusb disponible.
+
+Le dépôt openDAQ documente Linux x86/x64, GCC 7+, CMake 3.24+ et les bindings/outils Python. Le GCC et CMake locaux satisfont les minima généraux du dépôt. Cela ne suffit pas à garantir que le binding Python fonctionne sous Python 3.14, ni que la version exacte d'Ubuntu est certifiée par Dewesoft.
+
+La prochaine vérification logicielle sera un build isolé du SDK openDAQ dans un répertoire de test, suivi d'un test de détection matériel seulement si un appareil est disponible. Aucun pilote NI n'a besoin d'être installé pour ce chemin openDAQ ; l'acquisition reste conditionnée à la prise en charge officielle du matériel/transport par le SDK.
+
+## 5. Option B — trois LabJack T8, alternative moins chère
+
+Un LabJack T8 dispose de huit voies analogiques qui sont échantillonnées simultanément, avec entrées isolées et jusqu'à 40 kS/s par canal suivant la résolution/configuration. Trois T8 fourniraient 24 voies analogiques. Le prix public consulté est de 1 400 USD par unité, soit **4 200 USD de matériel** pour trois unités.
+
+Ce total n'inclut pas les alimentations/accessoires nécessaires, la distribution d'horloge externe, l'excitation des ponts, les transducteurs, les conditionneurs, les câbles, l'étalonnage, les frais de transport ou de douane vers le Bénin. Ce n'est donc pas un budget complet.
+
+LabJack documente un mode stream à horloge externe permettant de synchroniser plusieurs appareils T-Series. Cependant, aucune tolérance garantie de décalage d'ouverture entre trois T8 n'est établie dans cette pré-étude. Il faudra une démonstration du fournisseur et une mesure de skew sur trois unités.
+
+Le T8 offre sept compteurs matériels et des fonctions quadrature, mais l'affectation exacte de quatre codeurs avec index Z et de huit événements numériques simultanés doit être confirmée par LabJack. La chaîne d'excitation des ponts est aussi moins intégrée qu'un amplificateur de jauges dédié. C'est une alternative intéressante pour un budget à chiffrer, mais l'architecture est plus distribuée et complexe à étalonner.
+
+## 6. Autres solutions conservées
+
+### NI CompactDAQ
+
+L'architecture cDAQ-9179 documentée précédemment reste techniquement intéressante, mais la matrice NI Linux Drivers 2026 Q4 consultée liste Ubuntu 22.04 et 24.04, pas Ubuntu 26.04. Elle ne doit pas être choisie pour le poste actuel sans confirmation écrite NI ou changement d'hôte.
+
+### LabJack T7
+
+Le T7 est affiché à 570 USD et constitue un outil à bas coût pour vérifier des capteurs ou enregistrer un sous-ensemble. Il n'est pas adapté au banc complet : ses entrées analogiques ne sont pas simultanément échantillonnées comme sur T8 et le produit documente trois paires quadrature, insuffisantes pour quatre codeurs complets dans le plan retenu.
+
+### DEWESoft SIRIUS X / OBSIDIAN
+
+SIRIUS X offre une plateforme embarquée Linux/DewesoftRT et openDAQ, intéressante pour une architecture analogique. Toutefois, la matrice consultée ne documente pas la même option SuperCounter intégrée que le XHS. Un matériel compteur séparé demanderait une synchronisation indépendante à démontrer. Ce n'est donc pas retenu comme solution complète de référence à ce stade.
+
+## 7. Comparaison synthétique
+
+| Solution | Linux / Python | Analogique simultané | Codeurs | Points bloquants | Coût public |
+|---|---|---|---|---|---:|
+| NI cDAQ-9179 | Ubuntu 26 non listé par NI | Oui, selon modules | 4 A/B/Z avec 2 NI-9361 | OS, skew inter-modules | Devis |
+| SIRIUS XHS + openDAQ | Linux x86/x64 SDK, Python ; Ubuntu 26/Python 3.14 à confirmer | 24 voies avec 3 tranches XHS-UNI | 4 A/B/Z sur 8 SuperCounter en principe | mode mixte compteurs/DI, sync cross-domain, compatibilité host | Devis |
+| 3 × LabJack T8 | LJM Linux/Python ; binaire Python 3.14 à tester | 24 voies, huit simultanées par T8 | allocation quatre ABZ + 8 DI à confirmer | skew multi-appareils, DIO-EF, excitation | 4 200 USD matériel |
+| 1 × LabJack T7 | LJM Linux/Python | Pas simultané | 3 paires quadrature annoncées | hors spécification du banc complet | 570 USD |
+
+Le SIRIUS XHS est le meilleur candidat à demander en configuration technique ; trois T8 constituent une piste de comparaison budgétaire. Aucune de ces solutions n'est encore sélectionnée.
+
+## 8. Questions à envoyer aux fabricants
+
+Le registre `tr24x5_linux_daq_vendor_questions_v1.csv` contient 19 questions pour Dewesoft, LabJack et NI. Les questions bloquantes demandent notamment :
+1. confirmation de la configuration des trois tranches XHS-UNI et de l'option SuperCounter dans le même châssis ;
+2. démonstration des quatre codeurs A/B/Z et huit entrées d'état simultanées ;
+3. mesure du skew analogique / compteurs / entrées numériques ;
+4. confirmation de l'excitation simultanée des cinq ponts ;
+5. fréquence effective et précision des neuf voies thermiques ;
+6. prise en charge openDAQ et Python 3.14 sur Ubuntu 26.04.1 ;
+7. prix total, licences, accessoires, calibration, garantie et transport à Cotonou.
+
+Aucune demande fournisseur n'a encore été envoyée et aucune disponibilité ou livraison au Bénin n'est présumée.
+
+## 9. Frontière de sécurité
+
+Le système DAQ est un appareil de mesure. Il ne doit pas être utilisé comme automate de sécurité, arrêt d'urgence, contrôleur de frein, commande de verrou ou interverrouillage de protecteur. Ces fonctions doivent être autonomes, conçues et vérifiées indépendamment. Les signaux d'état de sécurité ne peuvent être observés que via des sorties auxiliaires compatibles, sans charger ni modifier les chaînes de sécurité.
+
+**Aucun matériel sélectionné. Aucun achat ni essai physique autorisé.**
+
+## 10. Sources officielles
+
+- NI Linux Drivers 2026 Q4 — matrice de compatibilité : https://www.ni.com/en/support/documentation/compatibility/26/ni-linux-device-drivers-2026-q4-compatibility.html
+- DEWESoft SIRIUS XHS — produit, SuperCounter et openDAQ : https://dewesoft.com/products/sirius-xhs
+- DEWESoft SIRIUS XHS — spécifications : https://dewesoft.com/products/sirius-xhs/tech-specs
+- openDAQ SDK — Linux x86/x64, prérequis de compilation et Python : https://github.com/openDAQ/openDAQ
+- LabJack T8 — entrées simultanées, isolation et prix public : https://labjack.com/products/t8
+- LabJack T-Series — fréquences d'acquisition : https://support.labjack.com/docs/a-1-1-stream-data-rates-t-series-datasheet
+- LabJack T-Series — modes de synchronisation multi-appareils : https://support.labjack.com/docs/3-2-2-special-stream-modes-t-series-datasheet
+- LabJack — note d'application ponts de jauges : https://support.labjack.com/docs/bridge-circuits-app-note
+- LabJack LJM — exigences Linux : https://support.labjack.com/docs/what-are-the-system-requirements-ljm-user-s-guide
+- LabJack T7 — produit et prix public : https://labjack.com/products/labjack-t7
