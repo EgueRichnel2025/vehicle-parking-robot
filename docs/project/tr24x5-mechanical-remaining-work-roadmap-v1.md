@@ -164,3 +164,14 @@ Les 18 cas d'excentricité transversale ±50 mm sont conservés séparément : i
 Aucun poids propre, tare, masse mobile, effort d'entraînement, frottement, transitoire, arrêt d'urgence ou blocage n'est inclus. Les profilés restent des variantes non sélectionnées ; les platines, soudures, ancrages, contacts et la dalle ne sont pas modélisés. Les extrema composante par composante ne doivent pas être recombinés en une charge fictive : les vecteurs simultanés et leur identifiant de cas sont conservés dans le JSON/CSV. La comparaison ne sélectionne ni profil, ni pied, ni ancrage et n'autorise aucune fabrication ou mise en charge. Six tests d'extraction et 31 tests ciblés (réactions, modèle portique, comparaison des pieds) passent.
 
 **Suite logique :** établir les masses réelles et les scénarios de charge approuvés avec leurs simultanéités, puis construire un modèle de pied intégrant contact, platine et ancrages sur la base d'un relevé de dalle, avant revue indépendante.
+
+
+## Progression du 23 décembre 2026 — ajout du poids propre des membres au portique V2
+
+L'avant-métré physique des membres est désormais utilisé dans le modèle poutres 3D V2 avec déports rigides. Le solveur accepte un chargement gravitaire linéique optionnel et construit les vecteurs de charges cohérents d'Euler–Bernoulli, transformés à travers les déports rigides jusqu'aux nœuds de référence. La voie de calcul historique reste inchangée lorsque l'option de poids propre n'est pas activée.
+
+Le balayage croise 27 combinaisons de profils, deux conditions idéalisées `pinned`/`fixed` et trois positions d'excentricité X, soit 162 états. Avec une densité théorique de 7 850 kg/m³, la masse des seuls membres rectilignes varie de 41,85 à 89,04 kg (poids de 410,5 à 873,2 N), soit 5,8 à 12,4 % de la charge utile historique de 7 063,2 N. La réaction verticale combinée, poids propre compris, s'étend de 1,405 à 2,485 kN par pied dans cet ensemble de cas. L'équilibre vertical et l'équilibre global force/moment passent sur les 162 états ; 33 tests ciblés couvrant le poids propre, le modèle V2 et l'extraction des réactions passent.
+
+Les masses restent théoriques : seuls les membres RHS/SHS sont comptés. Plaques, oreilles, goussets, renforts, métal de soudure, fixations, moteurs, réducteurs, vis, écrous, chariot, capteurs, câbles, supports d'actionneur, fixtures et accessoires restent exclus. Le cas 720 kg est historique et non nominal. La dalle, le contact, les ancrages et les assemblages réels ne sont pas modélisés. Aucune section ni masse réelle n'est déclarée et aucune fabrication ou mise en charge n'est autorisée.
+
+**Suite logique :** créer l'inventaire massique des éléments omis et leurs centres de gravité, puis le rapprocher des masses catalogue confirmées et d'une pesée réelle du bâti assemblé.
