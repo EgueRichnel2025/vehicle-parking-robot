@@ -57,6 +57,7 @@ def build() -> dict:
     cmake_major, cmake_minor, *_ = host["cmake"].split(".")
     cmake_tuple = (int(cmake_major), int(cmake_minor))
 
+    question_by_id = {row["question_id"]: row for row in questions}
     checks = {
         "observed_host_is_ubuntu_26_04": host["os"] == "Ubuntu 26.04.1 LTS" and host["kernel"] == "7.0.0-48-generic",
         "openDAQ_general_linux_toolchain_floor_is_met": gcc_major >= 7 and cmake_tuple >= (3, 24),
@@ -75,7 +76,17 @@ def build() -> dict:
             and "Python 3.14" in xhs["host_and_software"]["integration_route"]
         ),
         "LabJack_three_T8_cost_math_matches_public_price": t8_subtotal == int(t8["price"]["hardware_subtotal_USD"]) == 4200,
-        "supplier_questions_exist": len(questions) >= 10 and any(row["priority"] == "BLOCKER" for row in questions),
+        "supplier_questions_exist": len(questions) >= 21 and any(row["priority"] == "BLOCKER" for row in questions),
+        "SIRIUS_XHS_firmware_and_XHS_UNI_limitations_are_supplier_gates": all(
+            qid in question_by_id and question_by_id[qid]["priority"] == "BLOCKER"
+            for qid in ("DS-11", "DS-12")
+        ),
+        "openDAQ_native_network_and_mDNS_requirements_are_supplier_gates": (
+            "DS-13" in question_by_id
+            and question_by_id["DS-13"]["priority"] == "BLOCKER"
+            and "UDP 5353" in question_by_id["DS-13"]["question"]
+            and "TCP 7420" in question_by_id["DS-13"]["question"]
+        ),
         "all_selection_purchase_and_test_gates_remain_closed": all(value is False for value in data["decision_gates"].values()),
         "all_candidates_remain_unselected": data["decision"]["no_vendor_or_hardware_selected"] is True and data["decision"]["purchase_authorized"] is False,
         "architecture_document_exists": DOC.exists(),
@@ -108,6 +119,7 @@ def build() -> dict:
         "limitations": [
             "This audit verifies document arithmetic and status controls only; it does not validate any DAQ hardware.",
             "openDAQ generic Linux support and local compiler/CMake versions do not constitute Dewesoft certification for Ubuntu 26.04.1 or Python 3.14.4.",
+            "SIRIUS XHS standard versus special openDAQ firmware, XHS-UNI limitations and native-stream/mDNS behavior need manufacturer evidence.",
             "SIRIUS XHS mixed four-encoder plus eight-event operation, counter electrical interfaces and cross-domain synchronization need manufacturer evidence.",
             "Three T8 units require a common external scan clock; actual inter-unit skew and encoder allocation require bench/vendor proof.",
             "No list price for SIRIUS XHS or a fully configured NI cDAQ system was found; itemized quotes remain pending.",

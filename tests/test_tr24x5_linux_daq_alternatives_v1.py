@@ -117,11 +117,16 @@ def test_t7_is_not_misrepresented_as_full_4_encoder_simultaneous_system():
 
 def test_supplier_questions_cover_all_required_vendor_evidence():
     questions = rows(QUESTIONS)
-    assert len(questions) == 18
-    assert any(r["question_id"] == "DS-02" for r in questions)
-    assert any(r["question_id"] == "DS-06" for r in questions)
-    assert any(r["question_id"] == "LJ-02" for r in questions)
-    assert any(r["question_id"] == "NI-01" for r in questions)
+    assert len(questions) == 21
+    by_id = {row["question_id"]: row for row in questions}
+    assert {"DS-02", "DS-06", "DS-11", "DS-12", "DS-13", "LJ-02", "NI-01"} <= by_id.keys()
+    assert by_id["DS-11"]["priority"] == "BLOCKER"
+    assert by_id["DS-12"]["priority"] == "BLOCKER"
+    assert by_id["DS-13"]["priority"] == "BLOCKER"
+    assert "firmware" in by_id["DS-11"]["question"].lower()
+    assert "xhs-uni" in by_id["DS-12"]["question"].lower()
+    assert "udp 5353" in by_id["DS-13"]["question"].lower()
+    assert "tcp 7420" in by_id["DS-13"]["question"].lower()
 
 
 def test_all_selection_and_test_gates_remain_closed():
