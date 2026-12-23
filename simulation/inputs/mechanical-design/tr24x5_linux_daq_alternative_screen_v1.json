@@ -1,0 +1,262 @@
+{
+  "schema": "tr24x5_linux_daq_alternative_screen_v1",
+  "study": "Linux-compatible DAQ alternatives for the synchronized TR24x5 test bench",
+  "date": "2026-12-23",
+  "status": "ALTERNATIVE_SCREEN_COMPLETE_NO_VENDOR_OR_DEVICE_SELECTED",
+  "observed_host": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "gcc": "15.2.0",
+    "cmake": "4.2.3",
+    "libusb": "libusb-1.0.so and libusb-1.0.so.0 present",
+    "observed_on": "2026-12-23"
+  },
+  "daq_requirements": {
+    "base_fast_analog_channels": 9,
+    "maximum_fast_analog_channels": 14,
+    "temperature_channels": 9,
+    "encoder_count": 4,
+    "encoder_signals_per_channel": ["A", "B", "Z"],
+    "digital_event_channels": 8,
+    "analog_sample_rate_Hz_minimum": 1000,
+    "analog_aperture_skew_target_us": 100,
+    "encoder_hardware_capture_Hz_target": 100000,
+    "digital_event_timestamp_error_ms_target": 1,
+    "safety_boundary": "DAQ measures only; independent safety circuit, mechanical lock and E-stop must not depend on DAQ or PC."
+  },
+  "candidate_A_ni_compactdaq": {
+    "name": "NI CompactDAQ cDAQ-9179 modular",
+    "status": "DOCUMENTED_ARCHITECTURE_BUT_BLOCKED_FOR_OBSERVED_HOST",
+    "architecture": "cDAQ-9179 + 2x NI-9237 + NI-9220 + 2x NI-9361 + NI-9213 + NI-9423",
+    "slots_used": 7,
+    "slots_total": 14,
+    "main_strengths": [
+      "Clearly specified modular channel architecture",
+      "Bridge, voltage, quadrature encoder, thermocouple and correlated digital modules exist",
+      "Good room for module expansion"
+    ],
+    "host_and_software": {
+      "linux_driver": "NI-DAQmx / NI Linux Device Drivers",
+      "latest_reviewed_matrix": "2026 Q4",
+      "matrix_ubuntu_versions": ["22.04", "24.04"],
+      "observed_host_ubuntu_26_04_listed": false,
+      "openDAQ_sdk": false,
+      "python_api": "NI-DAQmx API available subject to supported OS and package compatibility",
+      "host_status": "NOT_LISTED_NOT_CONFIRMED_FOR_UBUNTU_26_04"
+    },
+    "constraints": [
+      "Current Ubuntu 26.04.1 host is not listed by NI Linux Drivers 2026 Q4",
+      "Cross-module synchronization and 100 us target still require demonstration",
+      "NI-9213 is thermocouple-only and scanned",
+      "Sensor excitation and actual input levels remain unknown"
+    ],
+    "price": "No directly comparable public list-price configuration; manufacturer/distributor quote required."
+  },
+  "candidate_B_dewesoft_sirius_xhs": {
+    "name": "DEWESoft SIRIUS XHS with openDAQ SDK",
+    "status": "LEADING_LINUX_SDK_CANDIDATE_CONFIGURATION_UNCONFIRMED",
+    "transport_preference": "1 GbE Ethernet/openDAQ; USB 3.0 remains an alternative after Linux transport confirmation",
+    "analog_front_end": {
+      "amplifier_model": "XHS-UNI",
+      "slice_count": 3,
+      "channels_per_slice": 8,
+      "analog_channels_total": 24,
+      "allocation": {
+        "bridge_strain_channels": 5,
+        "base_conditioned_voltage_channels": 4,
+        "optional_fast_channels": 5,
+        "temperature_channels": 9,
+        "total_planned": 23,
+        "spare_channels": 1
+      },
+      "sensor_capabilities": [
+        "Voltage",
+        "Full/half/quarter bridge strain, 120 ohm and 350 ohm",
+        "Resistance and RTD via DSI-RTD",
+        "Thermocouple via DSI-TH",
+        "Current via external shunt",
+        "Potentiometer and LVDT via DSI adapters"
+      ],
+      "rates": {
+        "high_bandwidth_mode": "16-bit up to 15 MS/s per channel",
+        "high_dynamic_mode": "alias-free up to 2 MS/s; 24-bit at up to 2 MS/s per manufacturer module table",
+        "analog_sample_rate_for_this_bench": "1 kS/s minimum remains the current base requirement; PWM phase-current waveform rate must be derived from selected drive switching frequency"
+      },
+      "slice_synchronization": "manufacturer specifies ±1 microsecond delay between slices relative to reference clock",
+      "excitation": "XHS-UNI offers programmable unipolar/bipolar excitation 0.15–24 V; current limit 100 mA, maximum 800 mW per channel per published specifications; confirm actual simultaneous bridge excitation configuration and power limits."
+    },
+    "counter_and_digital": {
+      "counter_option": "8-channel SuperCounter option",
+      "counter_modes": ["event counting", "waveform timing", "encoder", "tacho", "geartooth"],
+      "timebase_MHz": 150,
+      "timebase_accuracy_typical_ppm": 0.5,
+      "timebase_accuracy_max_ppm": 2,
+      "maximum_sampling_rate_MS_s": 5,
+      "bandwidth_MHz": 15,
+      "resolution_bits": 32,
+      "standard_logic": "3.3 V TTL/CMOS; LOW <0.8 V, HIGH >2 V",
+      "input_protection": "±25 V continuous",
+      "variable_trigger_option": "adjustable trigger range -2 V to +50 V",
+      "counter_connectors": "LEMO 1B 7-pin female",
+      "per_counter_signals": ["A", "B", "Z"],
+      "digital_capacity": "24 digital input lines and 8 digital outputs, according to manufacturer product description",
+      "proposed_usage": {
+        "encoder_channels": 4,
+        "encoder_signal_lines": 12,
+        "digital_event_lines": 8,
+        "total_digital_input_lines_planned": 20,
+        "digital_input_lines_nominally_remaining": 4
+      },
+      "critical_mixed_mode_check": "Dewesoft must confirm that four A/B/Z encoders can be acquired concurrently with at least eight independent digital status inputs in the same configuration and at the required synchronization accuracy."
+    },
+    "host_and_software": {
+      "hardware_open_daq_compliance": true,
+      "SDK_platforms": ["Linux x86/x64", "Windows", "macOS"],
+      "SDK_languages": ["C++", "Python", "Delphi"],
+      "Linux_build_prerequisites": "openDAQ repository documents Linux x86/x64 support with GCC 7+ and CMake 3.24+; Python 3 required for Python wrapper/tooling.",
+      "observed_host_toolchain_meets_general_minimum": true,
+      "exact_ubuntu_26_04_certification": "NOT_PUBLISHED_IN_REVIEWED_EVIDENCE; confirm with DEWESoft and build/test on the observed host",
+      "integration_route": "openDAQ client SDK on the Ubuntu x86_64 host; prefer Ethernet path; Python binding compatibility with Python 3.14 remains to be tested."
+    },
+    "price": "No public list price found; request itemized manufacturer quotation for three XHS-UNI slices, counter option, adapters, cables, software/SDK, calibration and shipping to Cotonou.",
+    "main_strengths": [
+      "One XHS chassis integrates 24 analog channels and eight encoder-capable SuperCounter channels",
+      "Supports four A/B/Z encoders on paper with four counter channels remaining",
+      "Potential 1 microsecond slice synchronization versus the 100 microsecond design target",
+      "openDAQ SDK supports Linux x86/x64 and Python; no NI-DAQmx kernel/driver dependency for the openDAQ path",
+      "Broad sensor front end including strain bridges, voltage, RTD and thermocouples via DSI"
+    ],
+    "constraints": [
+      "Exact Ubuntu 26.04.1 and Python 3.14 openDAQ client compatibility have not been vendor-certified or built locally",
+      "Mixed encoder and eight digital event simultaneous mode must be confirmed",
+      "3.3 V logic is standard; actual encoder output levels and 24 V status contacts need suitable interface or variable-trigger option",
+      "Temperature sensor DSI adapters, scan timing and accuracy must be stated in quote",
+      "No public system price; industrial DAQ may be substantially more expensive than hobby/entry-level units"
+    ]
+  },
+  "candidate_C_labjack_t8_multi_device": {
+    "name": "LabJack T8 multi-device synchronized system",
+    "status": "LOWER_COST_ENGINEERING_ALTERNATIVE_REQUIRES_MULTI_DEVICE_VALIDATION",
+    "device": "T8",
+    "units_required_for_23_analog_channels": 3,
+    "analog_channels_per_unit": 8,
+    "analog_channels_total": 24,
+    "analog_sampling": "All eight analog inputs are simultaneously sampled; up to 40 kS/s/channel depending on resolution index; input isolation 1000 Vrms channel-to-channel and channel-to-ground.",
+    "multi_device_sync": "T7/T8 external-clocked stream supports synchronizing multiple LabJack units; exact aperture skew and trigger distribution must be measured with three devices.",
+    "digital_and_encoder": {
+      "digital_io_per_unit": 20,
+      "hardware_counters_per_unit": 7,
+      "quadrature_mode": true,
+      "four_encoder_plus_index_and_eight_events_mapping": "NOT_CONFIRMED; ask LabJack for an exact simultaneous DIO-EF allocation and counter-resource table",
+      "logic_level": "T-Series digital I/O electrical limits and encoder outputs must be checked; use proper level conditioning"
+    },
+    "sensor_front_end": {
+      "bridge": "T8 can directly acquire small differential bridge outputs using internal amplification; bridge excitation must be supplied separately and measured/verified. The manufacturer notes two 3.3 V reference outputs on T8 can support bridge excitation.",
+      "temperature": "Thermocouple, RTD and thermistor processing available through T-Series analog input features; exact external sensor front end and channel allocation must be defined.",
+      "isolation": "Eight analog inputs are individually isolated; 1000 Vrms channel-to-channel and channel-to-ground."
+    },
+    "host_and_software": {
+      "library": "LabJack LJM",
+      "platforms": ["Linux", "Windows", "macOS"],
+      "python_api": "LJM has Python wrappers/examples",
+      "linux_requirements": "LabJack documents broad Linux distribution support, including Ubuntu; x86/x64, kernel 2.6.28+, GCC 7.5+ and glibc 2.29+ for newer x64 installers.",
+      "observed_host_toolchain": "Python 3.14.4, GCC 15.2, CMake 4.2.3; verify exact LJM binary and Python binding compatibility with Python 3.14."
+    },
+    "price": {
+      "T8_public_list_price_USD_per_unit": 1400,
+      "units": 3,
+      "hardware_subtotal_USD": 4200,
+      "exclusions": ["power supply/accessories where not included", "external clock distribution", "bridge excitation", "transducers/conditioners", "cabling", "calibration", "shipping", "customs/taxes"]
+    },
+    "main_strengths": [
+      "Published hardware list price",
+      "Eight simultaneously sampled isolated analog inputs per device",
+      "Linux LJM library with Python APIs",
+      "External-clocked stream mode can synchronize multiple T7/T8 units"
+    ],
+    "constraints": [
+      "Requires three T8 devices to cover 23 analog channels",
+      "Cross-device aperture skew and clock fan-out are not published as a guaranteed system-level figure",
+      "Four quadrature encoder channels with index plus eight discrete events need a confirmed hardware resource map",
+      "Bridge excitation is less integrated than a dedicated strain-gauge amplifier front end",
+      "Three devices, cables, excitation and synchronization electronics increase wiring and calibration complexity"
+    ]
+  },
+  "candidate_D_labjack_t7_single": {
+    "name": "LabJack T7 single multifunction DAQ",
+    "status": "AFFORDABLE_SUBSET_OR_AUXILIARY_LOGGER_NOT_FULL_BENCH_DAQ",
+    "price_USD": 570,
+    "analog_channels": 14,
+    "analog_rate": "Up to 100 kS/s depending on resolution; non-T8 T-Series analog channels are sampled sequentially, not simultaneously.",
+    "encoder": "The product page specifies three pairs of quadrature inputs; not enough for four independent encoders with A/B and index on one device without an additional validated counter device.",
+    "linux": "LJM supported on Linux including Ubuntu; exact Python 3.14 library binary/wrapper needs test.",
+    "reason_not_full_candidate": "Does not meet the synchronized simultaneous analog requirement for this multi-sensor bench and has insufficient documented quadrature pairs for the four-shaft measurement."
+  },
+  "candidate_E_dewesoft_sirius_x": {
+    "name": "DEWESoft SIRIUS X with embedded DewesoftRT",
+    "status": "LINUX_NATIVE_ANALOG_PLATFORM_BUT_COUNTER_I_O_REQUIRES_SEPARATE_SOLUTION",
+    "strengths": [
+      "Embedded Linux ARM and DewesoftRT",
+      "openDAQ compatible",
+      "Up to 16/32 analog channels depending model",
+      "PTPv2 synchronization; 100 ns sync accuracy on SIRIUS X technical specifications"
+    ],
+    "constraint": "Reviewed SIRIUS X analog amplifier matrix does not document the SIRIUS XHS SuperCounter option; a separate encoder/counter device would require synchronization proof."
+  },
+  "decision": {
+    "leading_candidate_for_vendor_configuration": "DEWESoft SIRIUS XHS with openDAQ SDK",
+    "fallback_candidate_for_costed_prototype_architecture": "3x LabJack T8 with external common clock, only after vendor confirms encoder/DIO map and inter-device skew",
+    "ni_compactdaq": "Keep as alternative if host changes to a supported Ubuntu release or NI confirms Ubuntu 26.04.",
+    "no_vendor_or_hardware_selected": true,
+    "no_quote_requested_or_sent": true,
+    "purchase_authorized": false,
+    "physical_test_authorized": false
+  },
+  "supplier_questions": [
+    "Confirm one SIRIUS XHS chassis can accept three XHS-UNI eight-channel slices and the eight-channel SuperCounter option simultaneously.",
+    "Provide a complete quote for 24 analog channels with five 120/350-ohm bridge sensors, four voltage inputs, nine RTD/thermocouple channels and five optional fast inputs.",
+    "Confirm excitation range/current/power limits per channel and whether five bridges can be excited simultaneously at the sensors' actual specified excitation.",
+    "Confirm four independent quadrature encoders with A/B/Z and eight independent digital state inputs are acquired concurrently in the same SIRIUS XHS configuration.",
+    "Confirm standard 3.3 V inputs or provide a recommended interface for the actual encoder outputs; price any variable-trigger counter option and isolated 24 V status interfaces.",
+    "Provide measured synchronization specification between XHS-UNI analog slices, SuperCounters and digital inputs; confirm the ≤100 us target.",
+    "Confirm openDAQ SDK version, supported Linux x86_64 distributions, Python 3.14 support and example program for Ubuntu 26.04.1 LTS.",
+    "Confirm whether Ethernet openDAQ connection supports full data rate required and whether USB 3.0 path is usable from Linux.",
+    "Provide native storage/data formats, openDAQ Python sample and raw data export preserving sample counters and timestamps.",
+    "Provide factory calibration scope, uncertainty specifications, warranty, service route and spare parts.",
+    "Provide itemized price, cables, LEMO adapters, DSI-TH/RTD adapters, excitation accessories and shipping to Cotonou, Benin."
+  ],
+  "decision_gates": {
+    "SIRIUS_XHS_three_analog_slices_confirmed": false,
+    "SIRIUS_XHS_24_channel_map_approved": false,
+    "SIRIUS_XHS_four_ABZ_encoders_confirmed": false,
+    "SIRIUS_XHS_eight_status_DI_concurrent_confirmed": false,
+    "SIRIUS_XHS_cross_domain_sync_verified": false,
+    "SIRIUS_XHS_bridge_excitation_budget_approved": false,
+    "SIRIUS_XHS_DSI_temperature_adapters_selected": false,
+    "openDAQ_linux_sdk_built_on_Ubuntu_26_04": false,
+    "openDAQ_Python_3_14_binding_tested": false,
+    "LabJack_three_device_skew_verified": false,
+    "LabJack_encoder_DI_map_confirmed": false,
+    "formal_supplier_quote_received": false,
+    "shipping_to_benin_confirmed": false,
+    "hardware_selected": false,
+    "purchase_authorized": false,
+    "physical_test_authorized": false
+  },
+  "sources": [
+    {"id": "NI Linux Drivers 2026 Q4 compatibility", "url": "https://www.ni.com/en/support/documentation/compatibility/26/ni-linux-device-drivers-2026-q4-compatibility.html"},
+    {"id": "Dewesoft SIRIUS XHS product/counter/openDAQ", "url": "https://dewesoft.com/products/sirius-xhs"},
+    {"id": "Dewesoft SIRIUS XHS technical specifications", "url": "https://dewesoft.com/products/sirius-xhs/tech-specs"},
+    {"id": "openDAQ SDK GitHub platform and Python binding", "url": "https://github.com/openDAQ/openDAQ"},
+    {"id": "LabJack T8 product price/specification", "url": "https://labjack.com/products/t8"},
+    {"id": "LabJack T8 stream rates", "url": "https://support.labjack.com/docs/a-1-1-stream-data-rates-t-series-datasheet"},
+    {"id": "LabJack multi-device external clock sync", "url": "https://support.labjack.com/docs/3-2-2-special-stream-modes-t-series-datasheet"},
+    {"id": "LabJack T8 bridge circuits", "url": "https://support.labjack.com/docs/bridge-circuits-app-note"},
+    {"id": "LabJack LJM Linux system requirements", "url": "https://support.labjack.com/docs/what-are-the-system-requirements-ljm-user-s-guide"},
+    {"id": "LabJack T7 product price/specifications", "url": "https://labjack.com/products/labjack-t7"},
+    {"id": "Dewesoft SIRIUS X embedded Linux", "url": "https://dewesoft.com/products/sirius-x"},
+    {"id": "Dewesoft SIRIUS XHS counters", "url": "https://dewesoft.com/blog/introducing-sirius-xhs-counters-and-can-fd"}
+  ]
+}

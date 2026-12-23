@@ -1,0 +1,95 @@
+{
+  "schema": "tr24x5_linux_daq_alternative_audit_v1",
+  "status": "LINUX_DAQ_ALTERNATIVES_SCREEN_AUDITED_NO_SELECTION",
+  "audit_pass": true,
+  "checks": {
+    "observed_host_is_ubuntu_26_04": true,
+    "openDAQ_general_linux_toolchain_floor_is_met": true,
+    "host_python_is_available": true,
+    "host_has_libusb_runtime": true,
+    "NI_host_gap_remains_explicit": true,
+    "SIRIUS_XHS_is_openDAQ_compliant": true,
+    "SIRIUS_XHS_has_three_8_channel_slices": true,
+    "SIRIUS_XHS_allocation_has_23_unique_signals": true,
+    "SIRIUS_XHS_has_one_spare_analog_channel": true,
+    "each_analog_slice_is_filled_to_eight": true,
+    "four_encoder_ABZ_lines_and_eight_events_fit_nominal_DIO_capacity": true,
+    "four_encoders_fit_counter_channel_count_on_paper": true,
+    "host_exact_ubuntu_and_python_binding_are_not_claimed": true,
+    "LabJack_three_T8_cost_math_matches_public_price": true,
+    "supplier_questions_exist": true,
+    "all_selection_purchase_and_test_gates_remain_closed": true,
+    "all_candidates_remain_unselected": true,
+    "architecture_document_exists": true
+  },
+  "observed_host": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "architecture": "x86_64",
+    "python": "3.14.4",
+    "gcc": "15.2.0",
+    "cmake": "4.2.3",
+    "libusb": "libusb-1.0.so and libusb-1.0.so.0 present",
+    "observed_on": "2026-12-23"
+  },
+  "sirius_xhs_provisional_allocation": {
+    "analog_slices": 3,
+    "analog_channels_total": 24,
+    "analog_channels_assigned": 23,
+    "analog_channels_spare": 1,
+    "counter_channels_total": 8,
+    "encoder_channels_planned": 4,
+    "encoder_signal_lines_planned": 12,
+    "digital_event_lines_planned": 8,
+    "digital_input_lines_nominally_remaining": 4
+  },
+  "labjack_t8_cost_screen": {
+    "units": 3,
+    "unit_price_USD": 1400,
+    "hardware_subtotal_USD": 4200,
+    "excludes": [
+      "power supply/accessories where not included",
+      "external clock distribution",
+      "bridge excitation",
+      "transducers/conditioners",
+      "cabling",
+      "calibration",
+      "shipping",
+      "customs/taxes"
+    ]
+  },
+  "vendor_question_count": 18,
+  "decision_gates": {
+    "SIRIUS_XHS_three_analog_slices_confirmed": false,
+    "SIRIUS_XHS_24_channel_map_approved": false,
+    "SIRIUS_XHS_four_ABZ_encoders_confirmed": false,
+    "SIRIUS_XHS_eight_status_DI_concurrent_confirmed": false,
+    "SIRIUS_XHS_cross_domain_sync_verified": false,
+    "SIRIUS_XHS_bridge_excitation_budget_approved": false,
+    "SIRIUS_XHS_DSI_temperature_adapters_selected": false,
+    "openDAQ_linux_sdk_built_on_Ubuntu_26_04": false,
+    "openDAQ_Python_3_14_binding_tested": false,
+    "LabJack_three_device_skew_verified": false,
+    "LabJack_encoder_DI_map_confirmed": false,
+    "formal_supplier_quote_received": false,
+    "shipping_to_benin_confirmed": false,
+    "hardware_selected": false,
+    "purchase_authorized": false,
+    "physical_test_authorized": false
+  },
+  "limitations": [
+    "This audit verifies document arithmetic and status controls only; it does not validate any DAQ hardware.",
+    "openDAQ generic Linux support and local compiler/CMake versions do not constitute Dewesoft certification for Ubuntu 26.04.1 or Python 3.14.4.",
+    "SIRIUS XHS mixed four-encoder plus eight-event operation, counter electrical interfaces and cross-domain synchronization need manufacturer evidence.",
+    "Three T8 units require a common external scan clock; actual inter-unit skew and encoder allocation require bench/vendor proof.",
+    "No list price for SIRIUS XHS or a fully configured NI cDAQ system was found; itemized quotes remain pending.",
+    "No sensor, DAQ, software, safety system or test is selected or authorized."
+  ],
+  "outputs": {
+    "screen": "simulation/inputs/mechanical-design/tr24x5_linux_daq_alternative_screen_v1.json",
+    "candidate_comparison": "simulation/inputs/mechanical-design/tr24x5_linux_daq_candidate_comparison_v1.csv",
+    "sirius_channel_allocation": "simulation/inputs/mechanical-design/tr24x5_sirius_xhs_channel_allocation_v1.csv",
+    "supplier_questions": "simulation/inputs/mechanical-design/tr24x5_linux_daq_vendor_questions_v1.csv",
+    "audit": "simulation/results/tr24x5_linux_daq_alternative_screen_v1/tr24x5_linux_daq_alternative_audit_v1.json"
+  }
+}
