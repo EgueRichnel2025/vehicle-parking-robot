@@ -9,12 +9,12 @@ Ce registre sépare les masses théoriques calculées, les hypothèses de modèl
 
 | Sous-ensemble | Quantité / périmètre | Masse | Statut |
 |---|---|---:|---|
-| Membres RHS/SHS du portique (traverse, montants, grille de base) | 1 | 41.85–89.04 kg | THEORETICAL_GEOMETRY_27_SECTION_COMBINATIONS |
+| Membres RHS/SHS du portique (traverse, montants, grille de base) | 1 | 42.55–90.46 kg | THEORETICAL_GEOMETRY_27_SECTION_COMBINATIONS |
 | Chariot mobile du mécanisme testé | 1 | 15.00 kg | MODEL_ASSUMPTION_NOT_MEASURED |
 | Rouleaux du mécanisme testé | 6 | 1.20 kg | MODEL_ASSUMPTION_NOT_MEASURED |
 | Suiveurs du mécanisme testé | 2 | 0.90 kg | MODEL_ASSUMPTION_NOT_MEASURED |
 | Vis TR24×5 | 2 | 3.94 kg | THEORETICAL_SOLID_ENVELOPE |
-| Arbre transversal de synchronisation | 1 | 0.99 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY |
+| Arbre transversal de synchronisation | 1 | 1.03 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY |
 | Arbre d'entrée du train central | 1 | 0.37 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW |
 
 ### Clarification des 17,1 kg
@@ -39,7 +39,7 @@ Les masses moteur et réducteur sont des valeurs de candidats. Il ne faut pas ad
 
 | Sous-ensemble | Quantité connue | Masse | Information manquante |
 |---|---:|---:|---|
-| SKF 7204 BEGAP | 6 | À renseigner | Trois paires DB/O: deux vis et une paire centrale d'arbre transversal. |
+| SKF 7204 BEGAP | 6 | À renseigner | Trois paires DB/O: deux vis et une paire centrale d'arbre transversal V3. |
 | SKF NU 204 ECP | 5 | À renseigner | Cinq roulements flottants radiaux selon la nomenclature préliminaire. |
 | SKF 6204 | 1 | À renseigner | Un roulement de positionnement d'arbre d'entrée, architecture à confirmer avec le réducteur. |
 | Capteurs du plan d'instrumentation (cellules, couples, codeurs, positions, températures) | 13 | À renseigner | Nombre de canaux du planning: 3 cellules d'effort + 2 couples + 2 codeurs + 2 positions + 4 températures. |
@@ -57,7 +57,7 @@ La nomenclature préliminaire des paliers comporte 6 SKF 7204 BEGAP, 5 SKF NU 20
 
 ## 4. Sous-total partiel — à ne pas confondre avec la masse totale
 
-**63.89 à 111.08 kg** pour les seuls éléments listés comme inclus dans le sous-total : charpente candidate + chariot mobile supposé + deux enveloppes de vis + arbre transversal.
+**64.62 à 112.53 kg** pour les seuls éléments listés comme inclus dans le sous-total : charpente candidate + groupe mobile du mécanisme de levage simulé + deux enveloppes de vis + barre principale d'arbre transversal V3.
 
 Partial known-mass subtotal only: frame member alternatives + modelled mobile carriage components + two screw envelopes + cross shaft. Excludes motor-input shaft due overlap ambiguity, all motor/reducer candidate masses, bearing masses, gear masses, instrumentation, actuator, housings, joints, fixtures and auxiliaries. Not the total mass of the rig.
 

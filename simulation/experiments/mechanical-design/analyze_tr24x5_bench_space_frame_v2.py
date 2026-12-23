@@ -35,7 +35,7 @@ FY_MPA = 355.0  # comparison assumption only; no grade selected
 
 # Centreline coordinates transcribed from the existing concept builder.
 PORTAL_X_CENTRES_MM = (-470.0, 470.0)
-BASE_Y_RAIL_CENTRES_MM = (-270.0, 270.0)
+BASE_Y_RAIL_CENTRES_MM = (-300.0, 300.0)
 BASE_Z_CENTRELINE_MM = 35.0
 FLOOR_CONTACT_Z_MM = 5.0
 BASE_FLOOR_RIGID_OFFSET_MM = (0.0, 0.0, BASE_Z_CENTRELINE_MM - FLOOR_CONTACT_Z_MM)

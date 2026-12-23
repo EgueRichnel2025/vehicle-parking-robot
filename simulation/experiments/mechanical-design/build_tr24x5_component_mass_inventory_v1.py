@@ -15,6 +15,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 FRAME = ROOT / "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json"
 BEARING = ROOT / "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json"
+MODULE_V3 = ROOT / "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json"
 MECHANISM_SCRIPT = ROOT / "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py"
 MOTOR_CANDIDATES = ROOT / "simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json"
 GEARBOX_SCREEN = ROOT / "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json"
@@ -30,6 +31,7 @@ def _read(path: Path) -> dict[str, Any]:
 def build_report() -> dict[str, Any]:
     frame = _read(FRAME)
     shafts = _read(BEARING)
+    module_v3 = _read(MODULE_V3)
     motors = _read(MOTOR_CANDIDATES)
     gearbox = _read(GEARBOX_SCREEN)
     instrumentation = _read(INSTRUMENTATION)
@@ -40,7 +42,8 @@ def build_report() -> dict[str, Any]:
 
     frame_range = frame["summary"]["member_mass_range_kg"]
     screw_unit = float(shafts["shaft_self_weight"]["screw_upper_envelope_mass_kg"])
-    cross_shaft_mass = float(shafts["shaft_self_weight"]["cross_shaft_mass_kg"])
+    cross_shaft_length_mm = float(module_v3["updated_drive_geometry"]["cross_shaft_length_mm"])
+    cross_shaft_mass = 7850.0 * 3.141592653589793 * (18.0 / 1000.0) ** 2 / 4.0 * (cross_shaft_length_mm / 1000.0)
     motor_input_shaft_mass = float(shafts["shaft_self_weight"]["motor_input_upper_envelope_mass_kg"])
 
     rows: list[dict[str, Any]] = []
@@ -83,8 +86,8 @@ def build_report() -> dict[str, Any]:
         "Une masse par vis; longueur de référence 620 mm dont 460 mm filetés. Pas de certificat ni pesée.")
     add("CROSS_SHAFT", "Transmission mécanique", "Arbre transversal de synchronisation", 1,
         cross_shaft_mass, cross_shaft_mass, cross_shaft_mass, cross_shaft_mass,
-        "THEORETICAL_SOLID_SHAFT_GEOMETRY", "Masse géométrique de l'arbre physique de 496 mm; densité acier supposée.",
-        str(BEARING.relative_to(ROOT)), True,
+        "THEORETICAL_SOLID_SHAFT_GEOMETRY", f"Masse géométrique de la barre principale Ø18 sur {cross_shaft_length_mm:.1f} mm (géométrie V3); densité acier 7850 kg/m³ supposée.",
+        str(MODULE_V3.relative_to(ROOT)), True,
         "Ne comprend pas les engrenages, accouplements, clavettes ou paliers.")
     add("MOTOR_INPUT_SHAFT", "Transmission mécanique", "Arbre d'entrée du train central", 1,
         motor_input_shaft_mass, motor_input_shaft_mass, motor_input_shaft_mass, motor_input_shaft_mass,
@@ -116,7 +119,7 @@ def build_report() -> dict[str, Any]:
 
     # Bearing quantities are transcribed from the existing preliminary bearing BOM.
     add("BEARINGS_7204", "Paliers", "SKF 7204 BEGAP", 6, None, None, None, None,
-        "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED", "Trois paires DB/O: deux vis et une paire centrale d'arbre transversal.",
+        "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED", "Trois paires DB/O: deux vis et une paire centrale d'arbre transversal V3.",
         str(BEARING_DOC.relative_to(ROOT)), False, "Masse unitaire fabricant à récupérer; ne pas assimiler capacité C/C0 à masse.")
     add("BEARINGS_NU204", "Paliers", "SKF NU 204 ECP", 5, None, None, None, None,
         "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED", "Cinq roulements flottants radiaux selon la nomenclature préliminaire.",
@@ -181,7 +184,7 @@ def build_report() -> dict[str, Any]:
         "status": "PARTIAL_COMPONENT_MASS_REGISTER_NO_COMPLETE_ASSEMBLY_MASS_NO_RELEASE",
         "date": "2026-12-23",
         "scope": "Portique d'essai du système de levage à deux vis TR24×5: charpente fixe, mécanisme de levage testé, chariot de réglage du banc, transmission, actionnement et instrumentation.",
-        "sources": [str(p.relative_to(ROOT)) for p in (FRAME, BEARING, MECHANISM_SCRIPT, MOTOR_CANDIDATES, GEARBOX_SCREEN, INSTRUMENTATION, BEARING_DOC)],
+        "sources": [str(p.relative_to(ROOT)) for p in (FRAME, BEARING, MODULE_V3, MECHANISM_SCRIPT, MOTOR_CANDIDATES, GEARBOX_SCREEN, INSTRUMENTATION, BEARING_DOC)],
         "inventory_rows": rows,
         "partial_subtotal": {
             "minimum_kg": subtotal_min,
@@ -217,6 +220,7 @@ def build_report() -> dict[str, Any]:
             "Two TR24x5 screw masses use an upper-envelope solid-cylinder approximation; thread groove volume and actual purchased screw mass may differ.",
             "The motor-input shaft upper-envelope estimate comes from bearing load screen V3 (150 mm Ø20 proxy) and is excluded from the partial subtotal because its interface boundary with the motor/reducer remains open.",
             "The 41.85–89.04 kg frame range represents alternative profile combinations, not uncertainty on a selected frame.",
+            "The cross-shaft bar mass follows the V3 extended 516.5 mm geometry; bevel blanks, retainers, journals, couplings and bearings remain excluded.",
             "The test portal eccentricity-adjustment carriage and its guides are separate from the 17.1 kg simulated lift mechanism; the portal carriage mass remains unknown.",
             "Masses of bearings, gears, nuts, actuator, load cells, torque transducers, encoders, cables, housings, welds, foot plates, anchors and fixtures remain unknown.",
             "No complete centre-of-gravity coordinates are available for the full rig; only the member-frame mass centroid is separately calculated in the prior self-weight screen.",
@@ -270,7 +274,7 @@ def write_outputs(report: dict[str, Any]) -> None:
     lines += [
         "", "La nomenclature préliminaire des paliers comporte 6 SKF 7204 BEGAP, 5 SKF NU 204 ECP et 1 SKF 6204. Les masses unitaires fabricant ne sont pas encore reprises. Le plan d'instrumentation compte 13 canaux d'appareils : 3 cellules d'effort, 2 transducteurs de couple, 2 codeurs, 2 mesures de position et 4 températures. Les masses et supports de ces appareils restent à obtenir.", "",
         "## 4. Sous-total partiel — à ne pas confondre avec la masse totale", "",
-        f"**{s['minimum_kg']:.2f} à {s['maximum_kg']:.2f} kg** pour les seuls éléments listés comme inclus dans le sous-total : charpente candidate + chariot mobile supposé + deux enveloppes de vis + arbre transversal.",
+        f"**{s['minimum_kg']:.2f} à {s['maximum_kg']:.2f} kg** pour les seuls éléments listés comme inclus dans le sous-total : charpente candidate + groupe mobile du mécanisme de levage simulé + deux enveloppes de vis + barre principale d'arbre transversal V3.",
         "", s["interpretation"],
         "", "## 5. État de complétude", "",
         f"- Lignes d'inventaire : {c['inventory_line_count']} ; lignes sans masse : {c['lines_without_mass']}.",

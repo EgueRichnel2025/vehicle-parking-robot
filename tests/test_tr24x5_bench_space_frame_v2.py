@@ -84,10 +84,10 @@ def test_reference_support_nodes_are_at_the_actual_floor_contact_plane():
     for point in supports.values():
         approx(nodes[point][2], 5.0)
     assert {tuple(nodes[index]) for index in supports.values()} == {
-        (-470.0, -270.0, 5.0),
-        (470.0, -270.0, 5.0),
-        (470.0, 270.0, 5.0),
-        (-470.0, 270.0, 5.0),
+        (-470.0, -300.0, 5.0),
+        (470.0, -300.0, 5.0),
+        (470.0, 300.0, 5.0),
+        (-470.0, 300.0, 5.0),
     }
 
 
@@ -100,15 +100,15 @@ def test_member_physical_centrelines_match_cad_member_envelopes():
         physical.append((role, tuple(np.round(p1, 6)), tuple(np.round(p2, 6))))
     base_x = [row for row in physical if row[0] == "base_x"]
     assert set(base_x) == {
-        ("base_x", (-500.0, -270.0, 35.0), (500.0, -270.0, 35.0)),
-        ("base_x", (-500.0, 270.0, 35.0), (500.0, 270.0, 35.0)),
+        ("base_x", (-500.0, -300.0, 35.0), (500.0, -300.0, 35.0)),
+        ("base_x", (-500.0, 300.0, 35.0), (500.0, 300.0, 35.0)),
     }
     base_y = [row for row in physical if row[0] == "base_y"]
     assert set(base_y) == {
-        ("base_y", (-470.0, -295.0, 35.0), (-470.0, 0.0, 35.0)),
-        ("base_y", (-470.0, 0.0, 35.0), (-470.0, 295.0, 35.0)),
-        ("base_y", (470.0, -295.0, 35.0), (470.0, 0.0, 35.0)),
-        ("base_y", (470.0, 0.0, 35.0), (470.0, 295.0, 35.0)),
+        ("base_y", (-470.0, -325.0, 35.0), (-470.0, 0.0, 35.0)),
+        ("base_y", (-470.0, 0.0, 35.0), (-470.0, 325.0, 35.0)),
+        ("base_y", (470.0, -325.0, 35.0), (470.0, 0.0, 35.0)),
+        ("base_y", (470.0, 0.0, 35.0), (470.0, 325.0, 35.0)),
     }
 
 
@@ -158,8 +158,8 @@ def test_mesh_subdivision_preserves_physical_endpoint_offsets():
                 tuple(np.round(nodes[start] + np.asarray(start_offset), 6)),
                 tuple(np.round(nodes[end] + np.asarray(end_offset), 6)),
             ))
-        assert (-500.0, -270.0, 35.0) in physical_points
-        assert (500.0, 270.0, 35.0) in physical_points
+        assert (-500.0, -300.0, 35.0) in physical_points
+        assert (500.0, 300.0, 35.0) in physical_points
         assert (-470.0, 0.0, 1140.0) in physical_points
         assert (500.0, 0.0, 1100.0) in physical_points
 
@@ -311,7 +311,7 @@ def test_v2_report_declares_all_five_rigid_offset_families_and_physical_dimensio
     assert geometry["base_member_to_column_base_rigid_offset_mm"] == [0.0, 0.0, -25.0]
     assert geometry["column_top_rigid_offset_mm"] == [0.0, 0.0, 40.0]
     assert geometry["base_member_physical_span_x_mm"] == 1000.0
-    assert geometry["base_member_physical_span_y_mm"] == 590.0
+    assert geometry["base_member_physical_span_y_mm"] == 650.0
     assert geometry["crosshead_physical_span_x_mm"] == 1000.0
 
 

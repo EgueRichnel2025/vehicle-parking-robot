@@ -1,6 +1,6 @@
 # TR24×5 — audit des CG locaux et des repères V1
 
-Statut : `LOCAL_CGS_ESTABLISHED_CROSS_ASSEMBLY_TRANSFORM_BLOCKED_BY_GEOMETRY_MISMATCH`
+Statut : `LOCAL_CGS_ESTABLISHED_CANDIDATE_PORTAL_TRANSFORM_FOUND_ASSEMBLY_CG_OPEN`
 
 ## CG local du mécanisme de levage testé
 
@@ -17,22 +17,22 @@ CG calculé dans le repère `SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM` : `[-220.
 
 La coordonnée axiale est une moyenne pondérée des volumes du noyau Ø18,5 mm et de la partie filetée représentée par un cylindre Ø24 mm.
 
-## Incompatibilité géométrique avec le portique de banc
+## Intégration géométrique candidate dans le portique
 
-- Entraxe des axes de vis dans la CAO du banc : **280 mm**.
-- Entraxe des axes de vis dans le module détaillé : **440 mm**.
-- Écart : **160 mm**. Une transformation rigide ne peut pas changer une distance entre axes.
-- Enveloppe de vis CAO du banc : 260 mm; noyau détaillé : 620 mm.
+- Portée des appuis métrologiques : **280 mm**, axe X.
+- Entraxe des vis du module : **440 mm**, axe Y.
+- Les deux dimensions sont perpendiculaires et coexistent après une rotation de 90° autour de Z.
+- Axe des vis transformé vers le portique : `[-1.0, 0.0, 0.0]`; longueur 620 mm.
 
-L'orientation de l'axe (Y dans le module détaillé, Z dans le banc) pourrait être tournée, mais l'entraxe incompatible bloque tout raccordement physique direct. Il faut choisir le module réel à tester et mettre à jour la maquette de banc en conséquence.
+Transformation candidate : rotation Z +90°, translation (-100, +220, +128) mm. Les CG locaux des vis, de l'arbre transversal et de l'arbre d'entrée ont des coordonnées candidates dans le repère du portique; elles ne constituent pas un CG global d'assemblage.
 
 ## Éléments encore sans CG de banc
 
-Le chariot de réglage horizontal de la CAO du banc est une enveloppe de 170×190×64 mm, sans masse ni position de CG physique. Les CG locaux des vis et de l'arbre ne sont pas transférés au banc. Le CG global du portique assemblé reste inconnu.
+Le chariot de réglage horizontal de la CAO du banc est une enveloppe de 170×190×64 mm, sans masse ni position de CG physique. Les CG des vis et de l'arbre sont transférés comme coordonnées candidates de packaging via la transformation nominale V2. La plaque du module déborde de 15 mm par côté en profondeur; le chemin d'effort détaillé entre les appuis des cellules et les cassettes n'est pas encore clos. Le CG global du portique assemblé reste inconnu.
 
 ## Décision
 
-KEEP_LOCAL_CGS_IN_THEIR_SOURCE_FRAMES; DO_NOT_TRANSFER_TO_PORTAL_OR_COMBINE_ASSEMBLY_CG
+USE_CANDIDATE_RIGID_TRANSFORM_FOR_PACKAGING_REVIEW; KEEP_COMPLETE_ASSEMBLY_CG_UNRESOLVED
 
 Générateur : `simulation/experiments/mechanical-design/audit_tr24x5_local_cg_and_coordinate_frames_v1.py`.
 Résultats : `simulation/results/tr24x5_local_cg_coordinate_audit_v1/`.

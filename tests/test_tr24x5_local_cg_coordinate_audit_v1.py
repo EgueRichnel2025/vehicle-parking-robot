@@ -18,11 +18,15 @@ def test_screw_pair_cg_uses_piecewise_mass_envelope_in_source_frame():
  assert abs(s["cg_xyz_mm"][1]+27.56546353)<1e-6
  assert s["cg_xyz_mm"][2]==12.0
  assert s["coordinate_frame"]=="SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM"
-def test_portal_and_detailed_screw_spacing_cannot_be_reconciled_by_rigid_transform():
+def test_portal_support_span_and_module_screw_spacing_are_orthogonal_and_transformable():
  d=data();r=d["portal_to_drive_geometry_reconciliation"]
- assert r["screw_axis_spacing_mm"]["portal"]==280.0
- assert r["screw_axis_spacing_mm"]["shaft_detail"]==440.0
- assert r["screw_axis_spacing_mm"]["rigid_transform_compatible"] is False
+ assert r["measurement_support_span_mm"]["value"]==280.0
+ assert r["screw_axis_spacing_mm"]["value"]==440.0
+ assert r["measurement_support_span_mm"]["axis"]=="X"
+ assert r["screw_axis_spacing_mm"]["axis"]=="Y"
+ assert r["axes_are_orthogonal"] is True
+ assert r["module_to_portal_transform"]["rotation_about_portal_z_deg"]==90.0
+ assert d["portal_frame_component_cg_candidates"]["screw_pair_cg_xyz_mm"] is not None
  assert d["global_portal_cg"]["xyz_mm"] is None
 def test_portal_eccentric_adjustment_carriage_mass_and_cg_remain_unknown():
  d=data();c=d["portal_to_drive_geometry_reconciliation"]["portal_test_carriage"]

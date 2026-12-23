@@ -1,6 +1,6 @@
 {
   "case": "tr24x5_local_cg_coordinate_audit_v1",
-  "status": "LOCAL_CGS_ESTABLISHED_CROSS_ASSEMBLY_TRANSFORM_BLOCKED_BY_GEOMETRY_MISMATCH",
+  "status": "LOCAL_CGS_ESTABLISHED_CANDIDATE_PORTAL_TRANSFORM_FOUND_ASSEMBLY_CG_OPEN",
   "units": {
     "mass": "kg",
     "coordinates": "mm"
@@ -161,13 +161,19 @@
     ]
   },
   "cross_shaft": {
-    "mass_kg_from_496mm_v1_detail": 0.9908005176373945,
+    "mass_kg_from_v3_516_5mm_bar": 1.0317509422574884,
     "cg_xyz_mm": [
       -220.0,
       -263.0,
       12.0
     ],
+    "cg_xyz_mm_portal_candidate": [
+      163.0,
+      0.0,
+      140.0
+    ],
     "coordinate_frame": "SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM",
+    "portal_coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2",
     "axis": "X",
     "evidence_status": "GEOMETRY_DERIVED_SOLID_CYLINDER_CG"
   },
@@ -178,27 +184,59 @@
       -338.0,
       12.0
     ],
+    "cg_xyz_mm_portal_candidate": [
+      238.0,
+      0.0,
+      140.0
+    ],
     "coordinate_frame": "SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM",
+    "portal_coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2",
     "axis": "Y",
-    "evidence_status": "150MM_D20_SCREEN_ENVELOPE_CENTRE_NOT_STEPPED_PART_CG",
+    "evidence_status": "150MM_D20_SCREEN_ENVELOPE_CENTROID_NOT_STEPPED_PART_CG",
     "source_reference": "simulation/experiments/mechanical-design/screen_tr24x5_bearing_load_screen_v3.py"
+  },
+  "portal_frame_component_cg_candidates": {
+    "screw_pair_cg_xyz_mm": [
+      -72.43453646941074,
+      0.0,
+      140.0
+    ],
+    "cross_shaft_cg_xyz_mm": [
+      163.0,
+      0.0,
+      140.0
+    ],
+    "motor_input_shaft_proxy_cg_xyz_mm": [
+      238.0,
+      0.0,
+      140.0
+    ],
+    "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2",
+    "status": "TRANSFORMED_LOCAL_CENTROIDS_NOT_COMPLETE_ASSEMBLY_CG"
   },
   "portal_to_drive_geometry_reconciliation": {
     "screw_axis_direction": {
-      "portal": "Z (vertical)",
       "shaft_detail": "Y",
-      "can_be_rotated_in_principle": true
+      "portal_v2": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "rigid_transform_status": "MAPPED_BY_RZ_PLUS_90_DEG"
+    },
+    "measurement_support_span_mm": {
+      "value": 280.0,
+      "axis": "X"
     },
     "screw_axis_spacing_mm": {
-      "portal": 280.0,
-      "shaft_detail": 440.0,
-      "difference_mm": 160.0,
-      "rigid_transform_compatible": false
+      "value": 440.0,
+      "axis": "Y"
     },
+    "axes_are_orthogonal": true,
     "screw_physical_length_mm": {
-      "portal_visual_proxy": 260.0,
+      "portal_v2": 620.0,
       "shaft_detail_root_core": 620.0,
-      "difference_mm": 360.0
+      "difference_mm": 0.0
     },
     "source_shaft_coordinate_system": {
       "x": "across wheel pair",
@@ -206,6 +244,36 @@
       "z": "vertical"
     },
     "portal_coordinate_system": "CAD concept X transverse, Y depth, Z vertical",
+    "module_to_portal_transform": {
+      "rotation_about_portal_z_deg": 90.0,
+      "rotation_matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_xyz_mm": [
+        -100.0,
+        220.0,
+        128.0
+      ],
+      "equations": [
+        "X_portal = -Y_module - 100",
+        "Y_portal = X_module + 220",
+        "Z_portal = Z_module + 128"
+      ]
+    },
     "portal_test_carriage": {
       "centre_of_envelope_xyz_mm": [
         0.0,
@@ -220,7 +288,7 @@
   "global_portal_cg": {
     "xyz_mm": null,
     "status": "NOT_ESTABLISHED",
-    "reason": "Les axes des vis du portique sont espacés de 280 mm alors que ceux du module détaillé sont espacés de 440 mm; une transformation rigide ne peut corriger cette différence. La longueur affichée de 260 mm est aussi une simple enveloppe contre 620 mm de noyau dans le module détaillé. Le chariot de réglage du banc n'a pas de masse ni de CG physique."
+    "reason": "La transformation géométrique candidate existe, mais les masses/CG des carters, engrenages, paliers, actionneur, chariot de réglage, instrumentation, platines, protections, câbles et outillage restent incomplets. La plaque du module déborde aussi de 15 mm par côté au-delà de l'enveloppe nominale du portique."
   },
-  "decision": "KEEP_LOCAL_CGS_IN_THEIR_SOURCE_FRAMES; DO_NOT_TRANSFER_TO_PORTAL_OR_COMBINE_ASSEMBLY_CG"
+  "decision": "USE_CANDIDATE_RIGID_TRANSFORM_FOR_PACKAGING_REVIEW; KEEP_COMPLETE_ASSEMBLY_CG_UNRESOLVED"
 }

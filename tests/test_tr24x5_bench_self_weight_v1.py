@@ -42,9 +42,9 @@ def test_default_solver_path_remains_payload_only_and_has_no_self_weight():
 def test_profile_member_mass_matches_previous_takeoff_for_one_candidate_group():
     cross, column, base = specs()
     result = model["solve_space_frame"](7063.2, 0.0, "pinned", cross, column, base, self_weight_density_kg_m3=7850.0)
-    expected = 8.2896 + 15.192576 + 18.372768
+    expected = 8.2896 + 15.192576 + 19.06608
     assert math.isclose(result["self_weight_total_mass_kg"], expected, rel_tol=0.0, abs_tol=1e-9)
-    assert math.isclose(result["self_weight_mass_by_role_kg"]["base_x"] + result["self_weight_mass_by_role_kg"]["base_y"], 18.372768, abs_tol=1e-9)
+    assert math.isclose(result["self_weight_mass_by_role_kg"]["base_x"] + result["self_weight_mass_by_role_kg"]["base_y"], 19.06608, abs_tol=1e-9)
 
 
 def test_self_weight_centre_of_mass_is_on_frame_symmetry_axes():
@@ -72,7 +72,7 @@ def test_self_weight_screen_covers_all_candidate_combinations_and_balances():
     assert report["section_combinations"] == 27
     assert report["summary"]["all_vertical_equilibria_pass"] is True
     assert report["summary"]["all_global_equilibria_pass"] is True
-    assert math.isclose(report["summary"]["member_mass_range_kg"]["minimum"], 41.854944, abs_tol=1e-9)
-    assert math.isclose(report["summary"]["member_mass_range_kg"]["maximum"], 89.042236, abs_tol=1e-9)
+    assert math.isclose(report["summary"]["member_mass_range_kg"]["minimum"], 42.548256, abs_tol=1e-9)
+    assert math.isclose(report["summary"]["member_mass_range_kg"]["maximum"], 90.455236, abs_tol=1e-9)
     assert report["decision"]["measured_frame_mass_available"] is False
     assert report["decision"]["fabrication_or_loading_authorized"] is False

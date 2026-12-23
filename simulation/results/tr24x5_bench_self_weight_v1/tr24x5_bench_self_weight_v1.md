@@ -11,10 +11,10 @@ Le balayage comprend 162 états : 27 combinaisons de sections × 2 conditions id
 
 ## Résultats de masse propre
 
-- Masse théorique des seuls membres : 41.85 à 89.04 kg.
-- Poids propre correspondant : 410.5 à 873.2 N.
-- Part du cas de charge historique 720 kg : 5.8 à 12.4 %.
-- Réaction verticale combinée minimale/maximale parmi les quatre appuis et tous les cas : 1.405 à 2.485 kN.
+- Masse théorique des seuls membres : 42.55 à 90.46 kg.
+- Poids propre correspondant : 417.3 à 887.1 N.
+- Part du cas de charge historique 720 kg : 5.9 à 12.6 %.
+- Réaction verticale combinée minimale/maximale parmi les quatre appuis et tous les cas : 1.408 à 2.487 kN.
 
 ## Par famille de membre
 
@@ -23,7 +23,7 @@ Le balayage comprend 162 états : 27 combinaisons de sections × 2 conditions id
 | crosshead | 8.29 kg | 13.34 kg |
 | column | 15.19 kg | 38.25 kg |
 | base_x | 11.56 kg | 23.55 kg |
-| base_y | 6.82 kg | 13.89 kg |
+| base_y | 7.51 kg | 15.31 kg |
 
 ## Validation numérique
 

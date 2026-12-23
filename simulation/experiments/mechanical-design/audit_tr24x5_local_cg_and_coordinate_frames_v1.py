@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[3]
 MJCF = ROOT / "simulation/models/tr24x5_wedge_lift_mujoco_v3.xml"
 SHAFT_META = ROOT / "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/tr24x5_shaft_bearing_detail_v1.json"
 SHAFT_GEOMETRY = ROOT / "simulation/results/tr24x5_nut_travel_buckling_v1/bearing_detail_scene_geometry.json"
-MODULE_V2 = ROOT / "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v2/tr24x5_dual_support_module_v2.json"
+MODULE_V2 = ROOT / "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json"
 MODULE_V3_BUILDER = ROOT / "cad/robot/builders/build_tr24x5_dual_support_module_v3.py"
 PORTAL_BUILDER = ROOT / "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py"
-PORTAL_MANIFEST = ROOT / "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json"
+PORTAL_MANIFEST = ROOT / "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v2/tr24x5_dual_screw_bench_portal_concept_v2.json"
 INVENTORY = ROOT / "simulation/results/tr24x5_component_mass_inventory_v1/tr24x5_component_mass_inventory_v1.json"
 OUT = ROOT / "simulation/results/tr24x5_local_cg_coordinate_audit_v1"
 RHO = 7850.0
@@ -98,41 +98,48 @@ def build() -> dict:
     portal = json.loads(PORTAL_MANIFEST.read_text())
     shaft_meta = json.loads(SHAFT_META.read_text())
     module = json.loads(MODULE_V2.read_text())
-    portal_axes = sorted(float(x) for x in portal["geometry"]["screw_axes_x_mm"])
-    source_axes = sorted(float(x) for x in shaft_meta["screw_shafts"]["axis_x_mm"])
-    portal_spacing = portal_axes[1] - portal_axes[0]
-    source_spacing = source_axes[1] - source_axes[0]
-    portal_screw_proxy_len = 260.0  # cylinder() call in the portal concept builder
-    source_screw_len = float(shaft_meta["screw_shafts"]["threaded_section_y_mm"][1] - shaft_meta["screw_shafts"]["threaded_section_y_mm"][0])
-    source_core_len = float(shaft_meta["screw_shafts"]["axis_x_mm"] and 620.0)
-    cross_axis_y = float(module["geometry_audit"]["cross_shaft_axis_y_mm"])
-    cross_axis_z = 12.0
-    cross_x_bounds = [float(x) for x in shaft_meta["cross_shaft"]["audit_limits_x_mm"]]
-    cross_cg = [(cross_x_bounds[0]+cross_x_bounds[1])/2.0, cross_axis_y, cross_axis_z]
-    cross_mass = RHO*math.pi*(18.0/1000.0)**2/4.0*(float(shaft_meta["cross_shaft"]["physical_span_mm"])/1000.0)
-    motor_bounds = [float(x) for x in module["updated_drive_geometry"]["input_shaft_envelope_y_bounds_mm"]]
-    motor_cg = [-220.0, sum(motor_bounds)/2.0, cross_axis_z]
+    transform = portal["geometry"]["module_to_portal_transform"]
+    rotation = transform["rotation_matrix"]
+    translation = transform["translation_xyz_mm"]
+
+    def to_portal(point):
+        return [sum(float(rotation[i][j]) * float(point[j]) for j in range(3)) + float(translation[i]) for i in range(3)]
+
     lift = _lift_mechanism_cg()
     screws = _screw_pair_cg()
+    screw_global = to_portal(screws["cg_xyz_mm"])
+    cross_bounds = [float(x) for x in module["geometry_audit_v3"]["cross_shaft_world_bounds_mm"]["x"]]
+    cross_local = [(cross_bounds[0] + cross_bounds[1]) / 2.0, float(module["geometry_audit_v3"]["cross_shaft_world_bounds_mm"]["y"][0] + module["geometry_audit_v3"]["cross_shaft_world_bounds_mm"]["y"][1]) / 2.0, 12.0]
+    cross_global = to_portal(cross_local)
+    cross_length = float(module["updated_drive_geometry"]["cross_shaft_length_mm"])
+    cross_mass = RHO * math.pi * (18.0 / 1000.0) ** 2 / 4.0 * (cross_length / 1000.0)
+    motor_bounds = [float(x) for x in module["updated_drive_geometry"]["input_shaft_envelope_y_bounds_mm"]]
+    motor_local = [-220.0, sum(motor_bounds) / 2.0, 12.0]
+    motor_global = to_portal(motor_local)
+    portal_geometry = portal["geometry"]
     discrepancies = {
-        "screw_axis_direction": {"portal": "Z (vertical)", "shaft_detail": shaft_meta["screw_shafts"]["axis"], "can_be_rotated_in_principle": True},
-        "screw_axis_spacing_mm": {"portal": portal_spacing, "shaft_detail": source_spacing, "difference_mm": source_spacing-portal_spacing, "rigid_transform_compatible": abs(source_spacing-portal_spacing)<1e-9},
-        "screw_physical_length_mm": {"portal_visual_proxy": portal_screw_proxy_len, "shaft_detail_root_core": source_core_len, "difference_mm": source_core_len-portal_screw_proxy_len},
+        "screw_axis_direction": {"shaft_detail": shaft_meta["screw_shafts"]["axis"], "portal_v2": portal_geometry["screw_axis_direction_portal"], "rigid_transform_status": "MAPPED_BY_RZ_PLUS_90_DEG"},
+        "measurement_support_span_mm": {"value": float(portal_geometry["support_span_mm"]), "axis": "X"},
+        "screw_axis_spacing_mm": {"value": float(portal_geometry["screw_axis_spacing_mm"]), "axis": "Y"},
+        "axes_are_orthogonal": bool(portal_geometry["screw_and_support_axes_orthogonal"]),
+        "screw_physical_length_mm": {"portal_v2": float(portal_geometry["screw_axis_length_mm"]), "shaft_detail_root_core": 620.0, "difference_mm": 0.0},
         "source_shaft_coordinate_system": shaft_meta["coordinate_system"],
         "portal_coordinate_system": "CAD concept X transverse, Y depth, Z vertical",
-        "portal_test_carriage": {"centre_of_envelope_xyz_mm": [0.0,0.0,965.0], "mass_kg": None, "physical_cg_xyz_mm": None, "status": "PACKAGING_ENVELOPE_ONLY"},
+        "module_to_portal_transform": transform,
+        "portal_test_carriage": {"centre_of_envelope_xyz_mm": [0.0, 0.0, 965.0], "mass_kg": None, "physical_cg_xyz_mm": None, "status": "PACKAGING_ENVELOPE_ONLY"},
     }
     return {
         "case": "tr24x5_local_cg_coordinate_audit_v1",
-        "status": "LOCAL_CGS_ESTABLISHED_CROSS_ASSEMBLY_TRANSFORM_BLOCKED_BY_GEOMETRY_MISMATCH",
-        "units": {"mass":"kg", "coordinates":"mm"},
+        "status": "LOCAL_CGS_ESTABLISHED_CANDIDATE_PORTAL_TRANSFORM_FOUND_ASSEMBLY_CG_OPEN",
+        "units": {"mass": "kg", "coordinates": "mm"},
         "tested_lift_mechanism_mobile_group": lift,
         "screw_pair": screws,
-        "cross_shaft": {"mass_kg_from_496mm_v1_detail": cross_mass, "cg_xyz_mm": cross_cg, "coordinate_frame":"SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM", "axis":"X", "evidence_status":"GEOMETRY_DERIVED_SOLID_CYLINDER_CG"},
-        "motor_input_shaft_proxy": {"mass_kg_screen_v3": 0.36992253496019817, "cg_xyz_mm_proxy": motor_cg, "coordinate_frame":"SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM", "axis":"Y", "evidence_status":"150MM_D20_SCREEN_ENVELOPE_CENTRE_NOT_STEPPED_PART_CG", "source_reference":"simulation/experiments/mechanical-design/screen_tr24x5_bearing_load_screen_v3.py"},
+        "cross_shaft": {"mass_kg_from_v3_516_5mm_bar": cross_mass, "cg_xyz_mm": cross_local, "cg_xyz_mm_portal_candidate": cross_global, "coordinate_frame": "SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM", "portal_coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2", "axis": "X", "evidence_status": "GEOMETRY_DERIVED_SOLID_CYLINDER_CG"},
+        "motor_input_shaft_proxy": {"mass_kg_screen_v3": 0.36992253496019817, "cg_xyz_mm_proxy": motor_local, "cg_xyz_mm_portal_candidate": motor_global, "coordinate_frame": "SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM", "portal_coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2", "axis": "Y", "evidence_status": "150MM_D20_SCREEN_ENVELOPE_CENTROID_NOT_STEPPED_PART_CG", "source_reference": "simulation/experiments/mechanical-design/screen_tr24x5_bearing_load_screen_v3.py"},
+        "portal_frame_component_cg_candidates": {"screw_pair_cg_xyz_mm": screw_global, "cross_shaft_cg_xyz_mm": cross_global, "motor_input_shaft_proxy_cg_xyz_mm": motor_global, "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2", "status": "TRANSFORMED_LOCAL_CENTROIDS_NOT_COMPLETE_ASSEMBLY_CG"},
         "portal_to_drive_geometry_reconciliation": discrepancies,
-        "global_portal_cg": {"xyz_mm": None, "status":"NOT_ESTABLISHED", "reason":"Les axes des vis du portique sont espacés de 280 mm alors que ceux du module détaillé sont espacés de 440 mm; une transformation rigide ne peut corriger cette différence. La longueur affichée de 260 mm est aussi une simple enveloppe contre 620 mm de noyau dans le module détaillé. Le chariot de réglage du banc n'a pas de masse ni de CG physique."},
-        "decision":"KEEP_LOCAL_CGS_IN_THEIR_SOURCE_FRAMES; DO_NOT_TRANSFER_TO_PORTAL_OR_COMBINE_ASSEMBLY_CG",
+        "global_portal_cg": {"xyz_mm": None, "status": "NOT_ESTABLISHED", "reason": "La transformation géométrique candidate existe, mais les masses/CG des carters, engrenages, paliers, actionneur, chariot de réglage, instrumentation, platines, protections, câbles et outillage restent incomplets. La plaque du module déborde aussi de 15 mm par côté au-delà de l'enveloppe nominale du portique."},
+        "decision": "USE_CANDIDATE_RIGID_TRANSFORM_FOR_PACKAGING_REVIEW; KEEP_COMPLETE_ASSEMBLY_CG_UNRESOLVED",
     }
 
 
@@ -148,7 +155,7 @@ def write(data: dict) -> None:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader()
         for row in rows:w.writerow({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()})
     lift=data["tested_lift_mechanism_mobile_group"]; screw=data["screw_pair"]; rec=data["portal_to_drive_geometry_reconciliation"]
-    md=["# TR24×5 — audit des CG locaux et des repères V1","",f"Statut : `{data['status']}`","","## CG local du mécanisme de levage testé","",f"Masse de groupe issue des inerties MJCF : **{lift['mass_kg']:.2f} kg**.",f"- Position au niveau de levée q=0 : `{[round(x,3) for x in lift['cg_xyz_mm_at_lift_q0']]}` mm.",f"- Position à q=40 mm : `{[round(x,3) for x in lift['cg_xyz_mm_at_lift_q40']]}` mm.","","Ce groupe comprend le corps `lift_carriage` (15 kg), six rouleaux (0,20 kg chacun) et deux suiveurs (0,45 kg chacun). C'est le sous-ensemble mobile du mécanisme simulé, pas le chariot horizontal de réglage excentré du banc.","","## CG local du couple de vis","",f"Masse d'enveloppe par vis : {screw['mass_per_screw_kg']:.6f} kg; paire : {screw['pair_mass_kg']:.6f} kg.",f"CG calculé dans le repère `SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM` : `{[round(x,3) for x in screw['cg_xyz_mm']]}` mm.","","La coordonnée axiale est une moyenne pondérée des volumes du noyau Ø18,5 mm et de la partie filetée représentée par un cylindre Ø24 mm.","","## Incompatibilité géométrique avec le portique de banc","",f"- Entraxe des axes de vis dans la CAO du banc : **{rec['screw_axis_spacing_mm']['portal']:.0f} mm**.",f"- Entraxe des axes de vis dans le module détaillé : **{rec['screw_axis_spacing_mm']['shaft_detail']:.0f} mm**.",f"- Écart : **{rec['screw_axis_spacing_mm']['difference_mm']:.0f} mm**. Une transformation rigide ne peut pas changer une distance entre axes.",f"- Enveloppe de vis CAO du banc : {rec['screw_physical_length_mm']['portal_visual_proxy']:.0f} mm; noyau détaillé : {rec['screw_physical_length_mm']['shaft_detail_root_core']:.0f} mm.","","L'orientation de l'axe (Y dans le module détaillé, Z dans le banc) pourrait être tournée, mais l'entraxe incompatible bloque tout raccordement physique direct. Il faut choisir le module réel à tester et mettre à jour la maquette de banc en conséquence.","","## Éléments encore sans CG de banc","","Le chariot de réglage horizontal de la CAO du banc est une enveloppe de 170×190×64 mm, sans masse ni position de CG physique. Les CG locaux des vis et de l'arbre ne sont pas transférés au banc. Le CG global du portique assemblé reste inconnu.","","## Décision","",data["decision"],"","Générateur : `simulation/experiments/mechanical-design/audit_tr24x5_local_cg_and_coordinate_frames_v1.py`.","Résultats : `simulation/results/tr24x5_local_cg_coordinate_audit_v1/`.",""]
+    md=["# TR24×5 — audit des CG locaux et des repères V1","",f"Statut : `{data['status']}`","","## CG local du mécanisme de levage testé","",f"Masse de groupe issue des inerties MJCF : **{lift['mass_kg']:.2f} kg**.",f"- Position au niveau de levée q=0 : `{[round(x,3) for x in lift['cg_xyz_mm_at_lift_q0']]}` mm.",f"- Position à q=40 mm : `{[round(x,3) for x in lift['cg_xyz_mm_at_lift_q40']]}` mm.","","Ce groupe comprend le corps `lift_carriage` (15 kg), six rouleaux (0,20 kg chacun) et deux suiveurs (0,45 kg chacun). C'est le sous-ensemble mobile du mécanisme simulé, pas le chariot horizontal de réglage excentré du banc.","","## CG local du couple de vis","",f"Masse d'enveloppe par vis : {screw['mass_per_screw_kg']:.6f} kg; paire : {screw['pair_mass_kg']:.6f} kg.",f"CG calculé dans le repère `SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM` : `{[round(x,3) for x in screw['cg_xyz_mm']]}` mm.","","La coordonnée axiale est une moyenne pondérée des volumes du noyau Ø18,5 mm et de la partie filetée représentée par un cylindre Ø24 mm.","","## Intégration géométrique candidate dans le portique","",f"- Portée des appuis métrologiques : **{rec['measurement_support_span_mm']['value']:.0f} mm**, axe X.",f"- Entraxe des vis du module : **{rec['screw_axis_spacing_mm']['value']:.0f} mm**, axe Y.","- Les deux dimensions sont perpendiculaires et coexistent après une rotation de 90° autour de Z.",f"- Axe des vis transformé vers le portique : `{rec['screw_axis_direction']['portal_v2']}`; longueur 620 mm.","","Transformation candidate : rotation Z +90°, translation (-100, +220, +128) mm. Les CG locaux des vis, de l'arbre transversal et de l'arbre d'entrée ont des coordonnées candidates dans le repère du portique; elles ne constituent pas un CG global d'assemblage.","","## Éléments encore sans CG de banc","","Le chariot de réglage horizontal de la CAO du banc est une enveloppe de 170×190×64 mm, sans masse ni position de CG physique. Les CG des vis et de l'arbre sont transférés comme coordonnées candidates de packaging via la transformation nominale V2. La plaque du module déborde de 15 mm par côté en profondeur; le chemin d'effort détaillé entre les appuis des cellules et les cassettes n'est pas encore clos. Le CG global du portique assemblé reste inconnu.","","## Décision","",data["decision"],"","Générateur : `simulation/experiments/mechanical-design/audit_tr24x5_local_cg_and_coordinate_frames_v1.py`.","Résultats : `simulation/results/tr24x5_local_cg_coordinate_audit_v1/`.",""]
     (OUT/"tr24x5_local_cg_coordinate_audit_v1.md").write_text("\n".join(md),encoding="utf-8")
 
 if __name__ == "__main__":

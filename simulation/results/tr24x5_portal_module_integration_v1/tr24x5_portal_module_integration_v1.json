@@ -1,0 +1,204 @@
+{
+  "case": "tr24x5_portal_module_integration_v1",
+  "status": "RIGID_PLAN_TRANSFORM_FOUND_MOUNTING_GEOMETRY_CANDIDATE_NOT_RELEASED",
+  "source_module": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+  "target_portal": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v2/tr24x5_dual_screw_bench_portal_concept_v2.json",
+  "transform": {
+    "rotation_about_z_deg": 90.0,
+    "rotation_matrix": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation_xyz_mm": [
+      -100.0,
+      220.0,
+      128.0
+    ],
+    "equations": [
+      "X_portal=-Y_module-100",
+      "Y_portal=X_module+220",
+      "Z_portal=Z_module+128"
+    ]
+  },
+  "measurement_supports": {
+    "centres_x_mm": [
+      -140.0,
+      140.0
+    ],
+    "span_mm": 280.0,
+    "axis": "X",
+    "source": "two-cell static load-share reference"
+  },
+  "screw_axes": {
+    "source_axis": "Y",
+    "portal_axis": "-X",
+    "reference_points_xyz_mm": [
+      [
+        190.0,
+        -220.0,
+        140.0
+      ],
+      [
+        190.0,
+        220.0,
+        140.0
+      ]
+    ],
+    "spacing_axis": "Y",
+    "spacing_mm": 440.0,
+    "screw_length_mm": 620.0,
+    "portal_x_bounds_mm": [
+      -371.0,
+      249.0
+    ]
+  },
+  "orthogonality": {
+    "measurement_support_axis": "X",
+    "screw_spacing_axis": "Y",
+    "axes_are_perpendicular": true,
+    "interpretation": "280 mm support span and 440 mm screw spacing describe different, perpendicular directions; they must not be compared as the same coordinate dimension."
+  },
+  "cross_shaft": {
+    "portal_axis_point_xyz_mm": [
+      163.0,
+      0.0,
+      140.0
+    ],
+    "portal_axis_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "length_mm": 516.5,
+    "portal_y_bounds_mm": [
+      -258.25,
+      258.25
+    ]
+  },
+  "module_plate": {
+    "portal_bounds_mm": {
+      "x": [
+        -395.0,
+        395.0
+      ],
+      "y": [
+        -340.0,
+        340.0
+      ],
+      "z": [
+        76.0,
+        96.0
+      ]
+    },
+    "portal_size_xy_mm": [
+      790.0,
+      680.0
+    ],
+    "nominal_portal_base_bounds_xy_mm": [
+      [
+        -500.0,
+        500.0
+      ],
+      [
+        -325.0,
+        325.0
+      ]
+    ],
+    "overhang_y_each_side_mm": 15.0
+  },
+  "central_reducer_envelope": {
+    "portal_centre_xyz_mm": [
+      345.0,
+      0.0,
+      128.0
+    ],
+    "portal_size_xyz_mm": [
+      96.0,
+      84.0,
+      72.0
+    ],
+    "portal_z_bounds_mm": [
+      92.0,
+      164.0
+    ],
+    "module_plate_top_z_mm": 96.0,
+    "penetration_into_plate_mm": 4.0
+  },
+  "mounting_feet": {
+    "portal_centres_xyz_mm": [
+      [
+        355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        -355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        355.0,
+        300.0,
+        68.0
+      ],
+      [
+        -355.0,
+        300.0,
+        68.0
+      ]
+    ],
+    "foot_size_xy_mm": [
+      42.0,
+      42.0
+    ],
+    "candidate_base_rail_centres_y_mm": [
+      -300.0,
+      300.0
+    ],
+    "candidate_base_rail_width_y_mm": 50.0,
+    "minimum_transverse_overlap_mm": 42.0,
+    "all_feet_on_longitudinal_rail_envelopes": true
+  },
+  "frame_geometry_change": {
+    "previous_base_rail_centres_y_mm": [
+      -270.0,
+      270.0
+    ],
+    "candidate_base_rail_centres_y_mm": [
+      -300.0,
+      300.0
+    ],
+    "candidate_crossmember_physical_span_y_mm": 650.0,
+    "nominal_frame_depth_mm": 650.0,
+    "status": "updated in portal concept V2 and space-frame model V2 geometry constants"
+  },
+  "checks": {
+    "screw_x_bounds_inside_portal_frame": true,
+    "crossshaft_y_bounds_inside_portal_frame": true,
+    "feet_fully_within_50mm_rail_width": true,
+    "module_plate_fits_650mm_base_depth": false,
+    "central_reducer_clear_of_module_plate": false
+  },
+  "decision": "USE_AS_CANDIDATE_LAYOUT_ONLY; plate overhangs the nominal base by 15 mm per side and the reducer envelope intrudes 4 mm into the plate; both packaging issues require correction before interface design, with no structural connection or load rating implied.",
+  "limitations": [
+    "Module and portal models are packaging concepts; the transformation aligns nominal datums but does not prove actual assembly access or tolerance stack.",
+    "The 15 mm plate overhang beyond the portal's nominal Y footprint remains unresolved.",
+    "The central reducer packaging envelope penetrates the module foundation plate by 4 mm in Z; this is a geometric clash, not an intentional joint or machining detail.",
+    "The four feet align with the updated rail centre lines in the V2 concept; welds, bolts, plate thickness, local bearing and structural load path are not designed.",
+    "Load-cell support span remains 280 mm and is not the screw spacing; load path between tire/roller supports and the two screw cassettes still needs detailed integration.",
+    "No overall centre of gravity, structural capacity, manufacturing release or physical test permission is established."
+  ]
+}

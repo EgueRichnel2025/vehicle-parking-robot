@@ -39,8 +39,8 @@ def test_packaging_centres_are_never_substituted_for_physical_component_cgs():
     assert all(m["meaning"] == "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG" for m in markers)
     rows = {row["item_id"]: row for row in data["inventory_components"]}
     assert rows["CARRIAGE_BODY"]["cg_xyz_mm"] is None
-    assert rows["SCREW_PAIR"]["cg_xyz_mm"] is None
-    assert rows["CROSS_SHAFT"]["cg_xyz_mm"] is None
+    assert rows["SCREW_PAIR"]["cg_xyz_mm"] == [-72.43453646941074, 0.0, 140.0]
+    assert rows["CROSS_SHAFT"]["cg_xyz_mm"] == [163.0, 0.0, 140.0]
     assert rows["MOTOR_M400"]["cg_xyz_mm"] is None
 
 

@@ -14,9 +14,10 @@
   "sources": {
     "mass_inventory": "simulation/results/tr24x5_component_mass_inventory_v1/tr24x5_component_mass_inventory_v1.json",
     "self_weight_model": "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json",
-    "cad_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json",
+    "cad_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v2/tr24x5_dual_screw_bench_portal_concept_v2.json",
     "frame_geometry_source": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
-    "cad_geometry_source": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py"
+    "cad_geometry_source": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v2.py",
+    "local_cg_audit": "simulation/results/tr24x5_local_cg_coordinate_audit_v1/tr24x5_local_cg_coordinate_audit_v1.json"
   },
   "frame_member_groups": [
     {
@@ -32,13 +33,13 @@
       "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
       "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
       "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
-      "geometry_note": "Deux longerons de base centrés à y=±270 mm; leur centre géométrique commun est (0,0,35) mm."
+      "geometry_note": "Deux longerons de base centrés à y=±300 mm dans l'implantation V2; leur centre géométrique commun est (0,0,35) mm."
     },
     {
       "item_id": "FRAME_BASE_Y_MEMBERS",
       "role": "base_y",
-      "mass_min_kg": 6.817568,
-      "mass_max_kg": 13.8945,
+      "mass_min_kg": 7.510879999999999,
+      "mass_max_kg": 15.3075,
       "cg_xyz_mm": [
         0.0,
         0.0,
@@ -47,7 +48,7 @@
       "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
       "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
       "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
-      "geometry_note": "Deux traverses de base centrées à x=±470 mm; leur centre géométrique commun est (0,0,35) mm."
+      "geometry_note": "Deux traverses de base centrées à x=±470 mm, span physique Y=650 mm; leur centre géométrique commun est (0,0,35) mm."
     },
     {
       "item_id": "FRAME_COLUMN_MEMBERS",
@@ -81,20 +82,20 @@
     }
   ],
   "frame_aggregate_cg": {
-    "mass_min_kg": 41.854943999999996,
-    "mass_max_kg": 89.042236,
+    "mass_min_kg": 42.548255999999995,
+    "mass_max_kg": 90.455236,
     "cg_xyz_range_mm": {
       "x": {
-        "min": -2.7162104845156654e-15,
-        "max": 2.7162104845156654e-15
+        "min": -2.6719505899752048e-15,
+        "max": 2.6719505899752048e-15
       },
       "y": {
         "min": 0.0,
         "max": 0.0
       },
       "z": {
-        "min": 320.78991310801194,
-        "max": 547.0046132581809
+        "min": 314.31215811901234,
+        "max": 541.981123691367
       }
     },
     "case_count": 162,
@@ -108,9 +109,9 @@
           "base": "SHS_80x80x5"
         },
         "cg_xyz_mm": [
-          -1.8659615981941315e-15,
+          -1.823667446099913e-15,
           0.0,
-          320.78991310801194
+          314.31215811901234
         ]
       },
       "maximum_z": {
@@ -123,7 +124,7 @@
         "cg_xyz_mm": [
           0.0,
           0.0,
-          547.0046132581809
+          541.981123691367
         ]
       }
     },
@@ -135,10 +136,10 @@
       "subsystem": "Structure fixe",
       "component": "Membres RHS/SHS du portique (traverse, montants, grille de base)",
       "quantity": 1,
-      "unit_mass_min_kg": 41.854943999999996,
-      "unit_mass_max_kg": 89.042236,
-      "total_mass_min_kg": 41.854943999999996,
-      "total_mass_max_kg": 89.042236,
+      "unit_mass_min_kg": 42.548255999999995,
+      "unit_mass_max_kg": 90.455236,
+      "total_mass_min_kg": 42.548255999999995,
+      "total_mass_max_kg": 90.455236,
       "evidence_status": "THEORETICAL_GEOMETRY_27_SECTION_COMBINATIONS",
       "mass_basis": "Masses théoriques de profilés à coins vifs, densité 7850 kg/m³; plaques et assemblages exclus.",
       "source_reference": "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json",
@@ -147,16 +148,16 @@
       "cg_xyz_mm": null,
       "cg_xyz_range_mm": {
         "x": {
-          "min": -2.7162104845156654e-15,
-          "max": 2.7162104845156654e-15
+          "min": -2.6719505899752048e-15,
+          "max": 2.6719505899752048e-15
         },
         "y": {
           "min": 0.0,
           "max": 0.0
         },
         "z": {
-          "min": 320.78991310801194,
-          "max": 547.0046132581809
+          "min": 314.31215811901234,
+          "max": 541.981123691367
         }
       },
       "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
@@ -241,36 +242,41 @@
       "source_reference": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
       "included_in_partial_subtotal": true,
       "selection_or_overlap_note": "Une masse par vis; longueur de référence 620 mm dont 460 mm filetés. Pas de certificat ni pesée.",
-      "cg_xyz_mm": null,
-      "cg_xyz_range_mm": null,
-      "coordinate_frame": null,
-      "cg_status": "NOT_ESTABLISHED",
-      "packaging_marker_ids": [
-        "screw_left",
-        "screw_right"
+      "cg_xyz_mm": [
+        -72.43453646941074,
+        0.0,
+        140.0
       ],
-      "cg_note": "Le portique CAO place ses axes à x=±140 mm (entraxe 280 mm), tandis que le module détaillé place les deux vis à x=-440 et 0 mm (entraxe 440 mm) avec axe Y. Une transformation rigide ne peut pas changer cet entraxe; aucun CG global n'est attribué."
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2",
+      "cg_status": "GEOMETRY_DERIVED_SOLID_ENVELOPE_CG_MAPPED_BY_RZ90",
+      "packaging_marker_ids": [],
+      "cg_note": "CG de la paire d'enveloppes de vis transformé dans le layout V2 par rotation Z +90° et translation; les 280 mm de mesure sont suivant X, les 440 mm entre vis suivant Y. Masse et CG des pièces filetées réelles à confirmer."
     },
     {
       "item_id": "CROSS_SHAFT",
       "subsystem": "Transmission mécanique",
       "component": "Arbre transversal de synchronisation",
       "quantity": 1,
-      "unit_mass_min_kg": 0.9908005176373944,
-      "unit_mass_max_kg": 0.9908005176373944,
-      "total_mass_min_kg": 0.9908005176373944,
-      "total_mass_max_kg": 0.9908005176373944,
+      "unit_mass_min_kg": 1.0317509422574884,
+      "unit_mass_max_kg": 1.0317509422574884,
+      "total_mass_min_kg": 1.0317509422574884,
+      "total_mass_max_kg": 1.0317509422574884,
       "evidence_status": "THEORETICAL_SOLID_SHAFT_GEOMETRY",
-      "mass_basis": "Masse géométrique de l'arbre physique de 496 mm; densité acier supposée.",
-      "source_reference": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+      "mass_basis": "Masse géométrique de la barre principale Ø18 sur 516.5 mm (géométrie V3); densité acier 7850 kg/m³ supposée.",
+      "source_reference": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
       "included_in_partial_subtotal": true,
       "selection_or_overlap_note": "Ne comprend pas les engrenages, accouplements, clavettes ou paliers.",
-      "cg_xyz_mm": null,
+      "cg_xyz_mm": [
+        163.0,
+        0.0,
+        140.0
+      ],
       "cg_xyz_range_mm": null,
-      "coordinate_frame": null,
-      "cg_status": "NOT_ESTABLISHED",
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2",
+      "cg_status": "GEOMETRY_DERIVED_V3_BAR_CG_MAPPED_BY_RZ90",
       "packaging_marker_ids": [],
-      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+      "cg_note": "CG de la barre principale Ø18 de 516,5 mm transformé dans le layout V2; engrenages, paliers, épaulements, clavettes et accessoires non compris."
     },
     {
       "item_id": "MOTOR_INPUT_SHAFT",
@@ -447,7 +453,7 @@
       "total_mass_min_kg": null,
       "total_mass_max_kg": null,
       "evidence_status": "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED",
-      "mass_basis": "Trois paires DB/O: deux vis et une paire centrale d'arbre transversal.",
+      "mass_basis": "Trois paires DB/O: deux vis et une paire centrale d'arbre transversal V3.",
       "source_reference": "docs/mechanical/tr24x5-shaft-bearing-detail-v1.md",
       "included_in_partial_subtotal": false,
       "selection_or_overlap_note": "Masse unitaire fabricant à récupérer; ne pas assimiler capacité C/C0 à masse.",
@@ -949,5 +955,5 @@
     "status": "NOT_ESTABLISHED",
     "reason": "Masses et/ou CG non établis pour le chariot, la transmission complète, les paliers, l'actionneur, l'instrumentation, les platines, protections, câbles et outillages. Les centres d'enveloppes CAO ne peuvent pas être substitués aux CG physiques."
   },
-  "decision": "USE_FRAME_MEMBER_CG_ONLY_FOR_FRAME_SELF_WEIGHT; DO_NOT_CLAIM_A_COMPLETE_RIG_CG_OR_TOTAL_MASS"
+  "decision": "USE_FRAME_MEMBER_AND_MAPPED_SHAFT_CGS_FOR_PACKAGING_ONLY; DO_NOT_CLAIM_A_COMPLETE_RIG_CG_OR_TOTAL_MASS"
 }

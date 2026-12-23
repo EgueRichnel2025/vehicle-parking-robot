@@ -31,10 +31,12 @@ def test_carriage_17_1kg_is_explicitly_broken_down_and_not_whole_machine_mass():
 
 def test_frame_and_rotating_shafts_match_previously_recorded_mass_screens():
     r = report()
-    assert row(r, "FRAME_MEMBERS")["total_mass_min_kg"] == 41.854943999999996
-    assert row(r, "FRAME_MEMBERS")["total_mass_max_kg"] == 89.042236
+    assert row(r, "FRAME_MEMBERS")["total_mass_min_kg"] == 42.548255999999995
+    assert row(r, "FRAME_MEMBERS")["total_mass_max_kg"] == 90.455236
     assert abs(row(r, "SCREW_PAIR")["total_mass_min_kg"] - 3.9423877625824852) < 1e-9
-    assert abs(row(r, "CROSS_SHAFT")["total_mass_min_kg"] - 0.9908005176373944) < 1e-9
+    import math
+    expected_cross = 7850.0 * math.pi * (0.018 ** 2) / 4.0 * 0.5165
+    assert abs(row(r, "CROSS_SHAFT")["total_mass_min_kg"] - expected_cross) < 1e-9
 
 
 def test_motor_and_reducer_options_are_separate_and_never_summed():
@@ -66,8 +68,10 @@ def test_motor_input_shaft_is_excluded_until_overlap_is_resolved():
 
 def test_partial_subtotal_is_not_declared_as_complete_rig_mass():
     r = report()
-    assert abs(r["partial_subtotal"]["minimum_kg"] - 63.88813228021988) < 1e-9
-    assert abs(r["partial_subtotal"]["maximum_kg"] - 111.07542428021988) < 1e-9
+    expected = (row(r, "FRAME_MEMBERS")["total_mass_min_kg"] + 17.1 + row(r, "SCREW_PAIR")["total_mass_min_kg"] + row(r, "CROSS_SHAFT")["total_mass_min_kg"])
+    assert abs(r["partial_subtotal"]["minimum_kg"] - expected) < 1e-9
+    expected_max = row(r, "FRAME_MEMBERS")["total_mass_max_kg"] + 17.1 + row(r, "SCREW_PAIR")["total_mass_max_kg"] + row(r, "CROSS_SHAFT")["total_mass_max_kg"]
+    assert abs(r["partial_subtotal"]["maximum_kg"] - expected_max) < 1e-9
     assert r["decision"]["complete_assembly_mass_available"] is False
     assert r["decision"]["mass_properties_or_centres_of_gravity_released"] is False
     assert r["decision"]["fabrication_or_loading_authorized"] is False

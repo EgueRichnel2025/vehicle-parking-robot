@@ -13,7 +13,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 INVENTORY = ROOT / "simulation/results/tr24x5_component_mass_inventory_v1/tr24x5_component_mass_inventory_v1.json"
 SELF_WEIGHT = ROOT / "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json"
-CAD_MANIFEST = ROOT / "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json"
+CAD_MANIFEST = ROOT / "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v2/tr24x5_dual_screw_bench_portal_concept_v2.json"
+LOCAL_CG_AUDIT = ROOT / "simulation/results/tr24x5_local_cg_coordinate_audit_v1/tr24x5_local_cg_coordinate_audit_v1.json"
 OUT = ROOT / "simulation/results/tr24x5_component_mass_cg_register_v1"
 
 # Physical member centrelines from analyze_tr24x5_bench_space_frame_v2.py.
@@ -24,8 +25,8 @@ FRAME_ROLE_CG = {
     "crosshead": [0.0, 0.0, 1100.0],
 }
 FRAME_ROLE_NOTES = {
-    "base_x": "Deux longerons de base centrés à y=±270 mm; leur centre géométrique commun est (0,0,35) mm.",
-    "base_y": "Deux traverses de base centrées à x=±470 mm; leur centre géométrique commun est (0,0,35) mm.",
+    "base_x": "Deux longerons de base centrés à y=±300 mm dans l'implantation V2; leur centre géométrique commun est (0,0,35) mm.",
+    "base_y": "Deux traverses de base centrées à x=±470 mm, span physique Y=650 mm; leur centre géométrique commun est (0,0,35) mm.",
     "column": "Deux montants de z=60 à 1140 mm, centrés à x=±470 mm; centre géométrique commun z=600 mm.",
     "crosshead": "Traverse supérieure centrée sur x=0 et z=1100 mm.",
 }
@@ -57,6 +58,7 @@ def build_register() -> dict[str, Any]:
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     self_weight = json.loads(SELF_WEIGHT.read_text(encoding="utf-8"))
     cad = json.loads(CAD_MANIFEST.read_text(encoding="utf-8"))
+    integration = json.loads(LOCAL_CG_AUDIT.read_text(encoding="utf-8"))
     cases = self_weight["candidate_cases"]
     if not cases:
         raise ValueError("Self-weight report has no candidate cases")
@@ -107,12 +109,19 @@ def build_register() -> dict[str, Any]:
             })
         elif item_id in {"CARRIAGE_BODY", "CARRIAGE_ROLLERS", "CARRIAGE_FOLLOWERS"}:
             row["cg_note"] = "Ces masses appartiennent au mécanisme de levage testé (modèle MuJoCo), pas au chariot horizontal de réglage excentré du banc. Leur CG local est calculé séparément dans tr24x5_local_cg_coordinate_audit_v1; aucune transformation vers le repère du portique n'est définie."
+        elif item_id == "CROSS_SHAFT":
+            row["cg_xyz_mm"] = integration["portal_frame_component_cg_candidates"]["cross_shaft_cg_xyz_mm"]
+            row["coordinate_frame"] = "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2"
+            row["cg_status"] = "GEOMETRY_DERIVED_V3_BAR_CG_MAPPED_BY_RZ90"
+            row["cg_note"] = "CG de la barre principale Ø18 de 516,5 mm transformé dans le layout V2; engrenages, paliers, épaulements, clavettes et accessoires non compris."
         elif item_id == "BENCH_ECCENTRIC_CARRIAGE_GUIDES":
             row["packaging_marker_ids"] = ["carriage_neutral"]
             row["cg_note"] = "Le marqueur est le centre de l'enveloppe du chariot de réglage du banc; sa masse et son CG physiques restent inconnus. Ne pas lui attribuer les 17,1 kg du mécanisme testé."
         elif item_id == "SCREW_PAIR":
-            row["packaging_marker_ids"] = ["screw_left", "screw_right"]
-            row["cg_note"] = "Le portique CAO place ses axes à x=±140 mm (entraxe 280 mm), tandis que le module détaillé place les deux vis à x=-440 et 0 mm (entraxe 440 mm) avec axe Y. Une transformation rigide ne peut pas changer cet entraxe; aucun CG global n'est attribué."
+            row["cg_xyz_mm"] = integration["portal_frame_component_cg_candidates"]["screw_pair_cg_xyz_mm"]
+            row["coordinate_frame"] = "PORTAL_GLOBAL_XYZ_MM_CANDIDATE_V2"
+            row["cg_status"] = "GEOMETRY_DERIVED_SOLID_ENVELOPE_CG_MAPPED_BY_RZ90"
+            row["cg_note"] = "CG de la paire d'enveloppes de vis transformé dans le layout V2 par rotation Z +90° et translation; les 280 mm de mesure sont suivant X, les 440 mm entre vis suivant Y. Masse et CG des pièces filetées réelles à confirmer."
         elif item_id in {"MOTOR_M400", "MOTOR_M750", "REDUCER_AB090", "REDUCER_PLE040", "REDUCER_PLE060", "REDUCER_PLE080"}:
             row["packaging_marker_ids"] = ["reduction_left", "reduction_right"]
             row["cg_note"] = "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
@@ -135,7 +144,8 @@ def build_register() -> dict[str, Any]:
             "self_weight_model": str(SELF_WEIGHT.relative_to(ROOT)),
             "cad_manifest": str(CAD_MANIFEST.relative_to(ROOT)),
             "frame_geometry_source": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
-            "cad_geometry_source": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+            "cad_geometry_source": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v2.py",
+            "local_cg_audit": str(LOCAL_CG_AUDIT.relative_to(ROOT)),
         },
         "frame_member_groups": frame_groups,
         "frame_aggregate_cg": {
@@ -157,7 +167,7 @@ def build_register() -> dict[str, Any]:
             "status": "NOT_ESTABLISHED",
             "reason": "Masses et/ou CG non établis pour le chariot, la transmission complète, les paliers, l'actionneur, l'instrumentation, les platines, protections, câbles et outillages. Les centres d'enveloppes CAO ne peuvent pas être substitués aux CG physiques.",
         },
-        "decision": "USE_FRAME_MEMBER_CG_ONLY_FOR_FRAME_SELF_WEIGHT; DO_NOT_CLAIM_A_COMPLETE_RIG_CG_OR_TOTAL_MASS",
+        "decision": "USE_FRAME_MEMBER_AND_MAPPED_SHAFT_CGS_FOR_PACKAGING_ONLY; DO_NOT_CLAIM_A_COMPLETE_RIG_CG_OR_TOTAL_MASS",
     }
 
 
@@ -188,7 +198,17 @@ def write_outputs(data: dict[str, Any]) -> None:
     for group in data["frame_member_groups"]:
         x, y, z = group["cg_xyz_mm"]
         lines.append(f"| {group['item_id']} | {x:.1f} | {y:.1f} | {z:.1f} | {group['mass_min_kg']:.2f}–{group['mass_max_kg']:.2f} |")
-    lines += ["", "## Ce qui reste inconnu", "", "Le CG de l'assemblage complet n'est pas établi. Le groupe mobile de 17,1 kg est une hypothèse de masse, mais son CG réel est inconnu. Les masses des paliers, capteurs, carters, engrenages, accouplements, écrous, actionneur, platines, ancrages, câbles et accessoires sont absentes ou incomplètes.", "", "Les centres d'enveloppes du fichier CAO sont exportés comme marqueurs de packaging séparés. Ils ne sont jamais injectés comme centres de gravité physiques. Le modèle de vis utilise un axe local Y alors que la CAO place des axes de vis verticaux; la transformation de repère n'étant pas documentée, aucun CG global des vis n'est attribué.", "", "## Décision", "", "Utiliser les CG des groupes de tubes uniquement pour le calcul de poids propre du portique. Ne pas utiliser ce registre pour annoncer la masse totale ou le CG complet du banc, ni pour autoriser une fabrication ou un essai physique.", ""]
+    mapped = {row["item_id"]: row for row in data["inventory_components"]}
+    lines += ["", "## Centroïdes candidats des arbres intégrés — V2", "", "| Sous-ensemble | CG candidat X, Y, Z (mm) | Base |", "|---|---:|---|"]
+    for key, label, basis in (
+        ("SCREW_PAIR", "Paire d'enveloppes de vis TR24×5", "enveloppe cylindrique pleine transformée par Rz(+90°)"),
+        ("CROSS_SHAFT", "Barre principale d'arbre transversal V3", "barre pleine Ø18 × 516,5 mm"),
+    ):
+        row = mapped[key]
+        xyz = row["cg_xyz_mm"]
+        lines.append(f"| {label} | ({xyz[0]:.3f}; {xyz[1]:.3f}; {xyz[2]:.3f}) | {basis} |")
+    motor = data["inventory_components"]
+    lines += ["", "Ces coordonnées sont des centroïdes géométriques candidats transformés dans le repère du portique V2. Elles n'incluent pas tous les composants de transmission et ne sont pas des mesures de pièces réelles.", "", "## Ce qui reste inconnu", "", "Le CG de l'assemblage complet n'est pas établi. Le groupe mobile de 17,1 kg appartient au mécanisme de levage simulé; son CG local est connu dans le modèle MuJoCo mais il n'est pas transféré dans le repère du banc. Les masses des paliers, capteurs, carters, engrenages, accouplements, écrous, actionneur, chariot de réglage, platines, ancrages, câbles et accessoires sont absentes ou incomplètes.", "", "Les centres d'enveloppes de packaging CAO restent séparés des centres de gravité des pièces physiques. La plaque du module V2 déborde de 15 mm par côté en profondeur; le fit-up et le chemin d'effort restent à traiter. Le CG global du banc reste inconnu.", "", "## Décision", "", "Utiliser les CG des groupes de tubes pour le poids propre et les CG transformés des arbres uniquement pour le packaging V2. Ne pas utiliser ce registre pour annoncer la masse totale ou le CG complet du banc, ni pour autoriser une fabrication ou un essai physique.", ""]
     (OUT / "tr24x5_component_mass_cg_register_v1.md").write_text("\n".join(lines), encoding="utf-8")
 
 
