@@ -103,3 +103,12 @@ Sur Ubuntu 26.04.1 / Python 3.14.4, l'import de openDAQ 3.40.4, la création d'u
 Connexion à `daqref://device0` : `RefDev0`, deux canaux `RefCh0` / `RefCh1`, signaux `AI0` / `AI1`. Le `StreamReader` Float64 a retourné 775 échantillons finis, plage observée [-5, +5], sur un signal synthétique du module de référence. Script reproductible : `simulation/experiments/mechanical-design/smoke_test_opendaq_python314_v1.py`. Résultat : `simulation/results/tr24x5_opendaq_python314_smoke_v1/tr24x5_opendaq_python314_smoke_v1.json`.
 
 Cette preuve valide le binding et un flux logiciel simulé sur le poste, pas le SDK C++ compilé depuis les sources ni le transport Linux du SIRIUS XHS réel. Le wheel complet et son SHA-256 global restent non validés ; la compilation C++ est encore bloquée par le téléchargement source incomplet et l'absence d'outils de build complémentaires. La confirmation écrite DEWESoft Ubuntu 26.04.1, la synchronisation analogique/compteurs/DI, les mesures, l'étalonnage et les essais physiques restent à faire. Aucun matériel DAQ n'est sélectionné ou connecté ; aucune autorisation de câblage, chargement ou essai mécanique n'est accordée.
+
+
+## Progression du 23 décembre 2026 — validation C++ openDAQ 3.40.3
+
+Le SDK C++ officiel 3.40.3 (paquet Debian amd64) a été téléchargé, vérifié par SHA-256 `46c178b1bb1022646bd6f123e0a58d41726fe1c8a6fd9f439d95fd7bdf79287b`, puis extrait dans le cache utilisateur sans installation système. Un client C++17 a été compilé avec G++ 15.2 / CMake 4.2.3, lié à `daq::opendaq`, puis exécuté sans `LD_LIBRARY_PATH` ajouté.
+
+Le test a découvert `daqref://device0` et `daqref://device1`, connecté `RefDev0`, détecté `AI0` / `AI1` et lu 86 échantillons Float64 finis sur `AI0` via `StreamReader`, plage observée [-5, +5]. Résultat `OPENDAQ_CPP_REFERENCE_STREAM_PASS`. Les sources, CMake et le lanceur sont dans `simulation/experiments/mechanical-design/opendaq_cpp_reference_smoke_v1/`; l'évidence JSON est dans `simulation/results/tr24x5_opendaq_cpp_smoke_v1/`.
+
+Le test C++ complète le smoke test Python openDAQ 3.40.4 antérieur. Ces deux validations concernent uniquement les modules logiciels de référence, avec deux versions séparées du SDK. Elles ne prouvent pas l'acquisition sur le SIRIUS XHS réel, les performances cross-domain analogique/compteurs/DI, l'étalonnage ou la précision de mesure. Aucun matériel n'est sélectionné ou connecté ; aucun essai mécanique, câblage ou chargement n'est autorisé.
