@@ -145,6 +145,8 @@ Fichiers :
 - Résumé : `simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_v1.json`
 - Audit : `simulation/experiments/mechanical-design/audit_tr24x5_operating_cycle_v1.py`
 - Résultat d’audit : `simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_audit_v1.json`
+- Protocole d’acquisition synchronisée : `docs/mechanical/tr24x5-synchronized-acquisition-protocol-v1.md`
+- Modèle CSV d’acquisition complète V2 : `simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v2.csv`
 - Tests : `tests/test_tr24x5_operating_cycle_v1.py`
 
 **Conclusion :** un profil temporel cinématique reproductible est prêt pour revue et discussion d'import. Il n'est ni mesuré, ni approuvé, ni chargé en couple. Il ne permet donc pas encore de finaliser le dimensionnement NCP, thermique ou de freinage. Aucun composant, essai, fabrication ou chargement n'est libéré.

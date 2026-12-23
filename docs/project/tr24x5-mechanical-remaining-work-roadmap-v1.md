@@ -39,4 +39,6 @@ Un profil cinématique de référence a été généré à 100 Hz pour deux vari
 
 **Décompte : 9 grandes étapes restent après la pré-étude géométrique.** Les registres et l'écran fournisseur préparent les étapes 2 et 5 ; ils ne constituent ni une sélection de matériel, ni une base de calcul approuvée, ni des mesures.
 
+Le protocole d’acquisition synchronisée v1 est maintenant préparé : cartographie de 35 canaux, modes statique et cycle complet, cible de 1 kHz pour les voies analogiques rapides, codeurs ≥100 kHz, températures ≥10 Hz, modèle CSV V2 avec temps monotone et horloge DAQ, matrice M0–M6 et liste de 25 points bloquants. L’audit confirme que les gabarits restent vides et que tous les essais sont non autorisés. Le capteur ±5 N·m historique n’est plus considéré comme une gamme universelle pour le cycle complet : un cas séparé à 10,9816 N·m agrégé paire de vis n’a pas de répartition de branche mesurée. Une gamme ±20 N·m est seulement un candidat de discussion, pas un choix de capteur.
+
 Le préflight FEA reste bloqué. Aucun calcul local ne doit démarrer tant que les données d'ingénierie requises ne sont pas disponibles et examinées. Aucune fabrication ni aucun chargement ne sont autorisés par ces documents.

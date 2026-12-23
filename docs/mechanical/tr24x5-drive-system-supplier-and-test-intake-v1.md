@@ -76,7 +76,13 @@ L'audit initial attend 44 champs essentiels, tous vides. Le CSV fournisseur est 
 
 - Intake JSON : simulation/inputs/mechanical-design/tr24x5_drive_system_supplier_and_test_intake_v1.json
 - Demande fournisseur CSV : simulation/inputs/mechanical-design/tr24x5_drive_vendor_data_request_v1.csv
-- Gabarit mesures CSV : simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v1.csv
+- Gabarit mesures CSV V1 : simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v1.csv
+- Gabarit mesures CSV V2 avec temps monotone : simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v2.csv
+- Protocole acquisition synchronisée : simulation/inputs/mechanical-design/tr24x5_synchronized_acquisition_protocol_v1.json
+- Cartographie canaux : simulation/inputs/mechanical-design/tr24x5_acquisition_channel_map_v1.csv
+- Liste de préparation avant essai : simulation/inputs/mechanical-design/tr24x5_pretest_readiness_checklist_v1.csv
+- Matrice de préparation M0–M6 : simulation/inputs/mechanical-design/tr24x5_acquisition_test_matrix_v1.csv
+- Audit acquisition : simulation/experiments/mechanical-design/audit_tr24x5_synchronized_acquisition_protocol_v1.py
 - Définition cycle cinématique : simulation/inputs/mechanical-design/tr24x5_operating_cycle_definition_v1.json
 - Trace de référence analytique : simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_kinematic_trace_v1.csv
 - Audit de trace : simulation/experiments/mechanical-design/audit_tr24x5_operating_cycle_v1.py
