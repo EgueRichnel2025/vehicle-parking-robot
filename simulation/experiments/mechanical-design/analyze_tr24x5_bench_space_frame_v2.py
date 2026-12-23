@@ -291,6 +291,30 @@ def build_space_frame(eccentricity_x_mm: float, divisions: int = 1):
     return np.asarray(nodes, dtype=float), mesh_members, supports, load_node
 
 
+def uniform_member_load_consistent_vector(q_local_n_per_mm: np.ndarray, length_mm: float) -> np.ndarray:
+    """Consistent 12-DOF element load for a constant local xyz line load.
+
+    Nodal force/moment values are work-equivalent to the uniform load on a
+    3D Euler-Bernoulli beam. Moments are in N.mm.
+    """
+    qx, qy, qz = np.asarray(q_local_n_per_mm, dtype=float)
+    if length_mm <= 0 or not np.all(np.isfinite([qx, qy, qz, length_mm])):
+        raise ValueError("Uniform load and member length must be finite; length must be positive")
+    length = float(length_mm)
+    vector = np.zeros(12, dtype=float)
+    # Local axial load.
+    vector[0] = vector[6] = qx * length / 2.0
+    # Local-y load with rz bending rotations.
+    vector[1] = vector[7] = qy * length / 2.0
+    vector[5] = qy * length**2 / 12.0
+    vector[11] = -qy * length**2 / 12.0
+    # Local-z load with the opposite ry sign convention used by the stiffness.
+    vector[2] = vector[8] = qz * length / 2.0
+    vector[4] = -qz * length**2 / 12.0
+    vector[10] = qz * length**2 / 12.0
+    return vector
+
+
 def solve_space_frame(
     force_n: float,
     eccentricity_x_mm: float,
@@ -300,9 +324,14 @@ def solve_space_frame(
     base: dict,
     divisions: int = 1,
     eccentricity_y_mm: float = 0.0,
+    self_weight_density_kg_m3: float | None = None,
 ) -> dict:
-    if force_n <= 0:
+    if not math.isfinite(force_n) or force_n <= 0:
         raise ValueError("Applied force must be positive")
+    if self_weight_density_kg_m3 is not None and (
+        not math.isfinite(self_weight_density_kg_m3) or self_weight_density_kg_m3 <= 0
+    ):
+        raise ValueError("Self-weight density must be finite and positive")
     if base_condition not in BASE_CONDITIONS:
         raise ValueError("base_condition must be fixed or pinned")
     nodes, members, supports, load_node = build_space_frame(eccentricity_x_mm, divisions)
@@ -320,6 +349,11 @@ def solve_space_frame(
         "crosshead": crosshead,
     }
     element_meta = []
+    self_weight_mass_by_role_kg: dict[str, float] = {}
+    self_weight_force_global_n = np.zeros(3, dtype=float)
+    self_weight_moment_global_nm = np.zeros(3, dtype=float)
+    self_weight_first_moment_kg_mm = np.zeros(3, dtype=float)
+    gravity_m_s2 = 9.80665
     for start, end, role, start_offset, end_offset in members:
         spec = spec_by_role[role]
         props = rhs_properties(spec["breadth_mm"], spec["depth_mm"], spec["wall_mm"])
@@ -340,6 +374,24 @@ def solve_space_frame(
             dtype=int,
         )
         global_k[np.ix_(dofs, dofs)] += k_global_e
+        local_equivalent_load = np.zeros(12, dtype=float)
+        if self_weight_density_kg_m3 is not None:
+            linear_mass_kg_m = props["area_mm2"] * 1e-6 * self_weight_density_kg_m3
+            member_mass_kg = linear_mass_kg_m * length / 1000.0
+            weight_n_per_mm = linear_mass_kg_m * gravity_m_s2 / 1000.0
+            gravity_global_n_per_mm = np.array([0.0, 0.0, -weight_n_per_mm])
+            gravity_local_n_per_mm = axes @ gravity_global_n_per_mm
+            local_equivalent_load = uniform_member_load_consistent_vector(
+                gravity_local_n_per_mm, length
+            )
+            global_f[dofs] += total_transform.T @ local_equivalent_load
+            self_weight_mass_by_role_kg[role] = self_weight_mass_by_role_kg.get(role, 0.0) + member_mass_kg
+            member_weight_global_n = np.array([0.0, 0.0, -member_mass_kg * gravity_m_s2])
+            member_centroid_mm = (physical_p1 + physical_p2) / 2.0
+            member_centroid_m = member_centroid_mm / 1000.0
+            self_weight_first_moment_kg_mm += member_centroid_mm * member_mass_kg
+            self_weight_force_global_n += member_weight_global_n
+            self_weight_moment_global_nm += np.cross(member_centroid_m, member_weight_global_n)
         element_meta.append({
             "start": start, "end": end, "role": role,
             "spec": spec, "props": props, "axes": axes,
@@ -351,6 +403,7 @@ def solve_space_frame(
             "physical_p1_mm": physical_p1,
             "physical_p2_mm": physical_p2,
             "k_local": k_local, "dofs": dofs,
+            "local_equivalent_load": local_equivalent_load,
             "length_mm": length,
         })
 
@@ -393,7 +446,8 @@ def solve_space_frame(
     load_force = np.array([0.0, 0.0, -force_n])
     moment_sum += np.cross(load_position_m, load_force)
     moment_sum += np.array([-force_n * eccentricity_y_mm / 1000.0, 0.0, 0.0])
-    force_sum += load_force
+    force_sum += load_force + self_weight_force_global_n
+    moment_sum += self_weight_moment_global_nm
 
     # Preserve each element-end action in global axes for downstream
     # connection-demand extraction. Forces are N; moments are converted N.mm -> N.m.
@@ -403,7 +457,7 @@ def solve_space_frame(
     for item in element_meta:
         d_global = displacement[item["dofs"]]
         d_local = item["total_transform"] @ d_global
-        q = item["k_local"] @ d_local
+        q = item["k_local"] @ d_local - item["local_equivalent_load"]
         q_global_physical = item["transform"].T @ q
         q_global_reference = item["offset_transform"].T @ q_global_physical
         element_end_actions.append({
@@ -492,6 +546,16 @@ def solve_space_frame(
         "force_N": force_n,
         "eccentricity_x_mm": eccentricity_x_mm,
         "eccentricity_y_sensitivity_mm": eccentricity_y_mm,
+        "self_weight_density_kg_m3": self_weight_density_kg_m3,
+        "self_weight_mass_by_role_kg": self_weight_mass_by_role_kg,
+        "self_weight_total_mass_kg": sum(self_weight_mass_by_role_kg.values()),
+        "self_weight_centre_of_mass_xyz_mm": (
+            [float(v) for v in self_weight_first_moment_kg_mm / sum(self_weight_mass_by_role_kg.values())]
+            if self_weight_mass_by_role_kg else None
+        ),
+        "self_weight_resultant_force_global_N": [float(v) for v in self_weight_force_global_n],
+        "self_weight_resultant_moment_global_Nm_about_origin": [float(v) for v in self_weight_moment_global_nm],
+        "self_weight_load_applied": self_weight_density_kg_m3 is not None,
         "mesh_divisions_per_base_member": divisions,
         "crosshead_candidate": crosshead["name"],
         "column_candidate": column["name"],
