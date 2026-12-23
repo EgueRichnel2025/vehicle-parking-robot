@@ -83,3 +83,23 @@ Sur le poste Ubuntu 26.04.1 x86_64, pip 26.3.1 sélectionne le wheel openDAQ 3.4
 La compilation du SDK depuis les sources n'a pas démarré : le clone/archive n'a pas été récupéré complètement et Ninja est absent. Aucune dépendance système n'a été installée ; le dépôt du projet reste isolé de la prévalidation. Le rapport `tr24x5-opendaq-python314-local-preflight-v1.md` conserve les commandes, les résultats et les portes restantes.
 
 Les tests d'import, de simulateur, le build C++, la découverte matérielle SIRIUS XHS et l'acquisition analogique/compteurs/DI restent à effectuer. Cette prévalidation ne certifie pas Ubuntu 26.04.1 côté Dewesoft et ne sélectionne pas la DAQ. Aucun achat, câblage ou essai physique n'est autorisé.
+
+
+## Progression du 23 décembre 2026 — documentation de compatibilité openDAQ Python 3.14 et blocage réseau
+
+La page PyPI openDAQ 3.40.4 annonce des roues construites et testées pour Python 3.8–3.14 sous Linux x86_64 manylinux_2_28 (glibc ≥2.28). Le PC projet est sous glibc 2.43 : le support générique annoncé couvre donc son ABI, sans constituer une certification DEWESoft de la distribution Ubuntu 26.04.1 ou du matériel SIRIUS XHS.
+
+Le wheel CPython 3.14 exact fait 46 407 836 octets (SHA-256 attendu : `6d490ed99f96bb219ed8615f0465eae0757628dafb73a7a2f1c861ce57dcb11d`). Le réseau de la machine n'a permis de télécharger que 7 516 160 octets avant arrêt contrôlé. Le partiel est conservé dans `~/.cache/opendaq-validation/` pour reprise ; l'empreinte, l'installation et l'import ne sont pas encore validés. Les essais de miroirs et téléchargements par plages n'ont pas amélioré le débit.
+
+La documentation CMake confirme que les bindings Python sont désactivés par défaut. Le preset `package` active aussi de nombreux modules, bindings et protocoles non indispensables à un smoke test. Ninja, lld et mono sont absents ; aucune installation système n'a été tentée. Une configuration ciblée devra activer les bindings Python et le module de référence sans lancer inutilement les tests complets de l'écosystème.
+
+Le test Python prévu après installation est `opendaq.Instance()` puis l'énumération de `instance.available_devices`. Le guide PyPI donne les appareils de référence `daqref://device0` et `daqref://device1`. À ce jour, aucun import, streaming simulé, build C++ ou test matériel n'a réussi ou été déclaré. Le candidat SIRIUS XHS n'est pas sélectionné ; la DAQ ne commande aucune fonction de sécurité et aucun essai physique n'est autorisé.
+
+
+## Progression du 23 décembre 2026 — smoke test openDAQ Python 3.14 réussi
+
+Sur Ubuntu 26.04.1 / Python 3.14.4, l'import de openDAQ 3.40.4, la création d'une instance et la découverte des références `daqref://device0` / `daqref://device1` réussissent. Le runtime a été extrait de manière sélective du wheel officiel (membres contrôlés CRC) dans un venv isolé ; le wheel complet n'a pas été téléchargé ni installé par pip. Le smoke test s'exécute sans `LD_LIBRARY_PATH` ajouté.
+
+Connexion à `daqref://device0` : `RefDev0`, deux canaux `RefCh0` / `RefCh1`, signaux `AI0` / `AI1`. Le `StreamReader` Float64 a retourné 775 échantillons finis, plage observée [-5, +5], sur un signal synthétique du module de référence. Script reproductible : `simulation/experiments/mechanical-design/smoke_test_opendaq_python314_v1.py`. Résultat : `simulation/results/tr24x5_opendaq_python314_smoke_v1/tr24x5_opendaq_python314_smoke_v1.json`.
+
+Cette preuve valide le binding et un flux logiciel simulé sur le poste, pas le SDK C++ compilé depuis les sources ni le transport Linux du SIRIUS XHS réel. Le wheel complet et son SHA-256 global restent non validés ; la compilation C++ est encore bloquée par le téléchargement source incomplet et l'absence d'outils de build complémentaires. La confirmation écrite DEWESoft Ubuntu 26.04.1, la synchronisation analogique/compteurs/DI, les mesures, l'étalonnage et les essais physiques restent à faire. Aucun matériel DAQ n'est sélectionné ou connecté ; aucune autorisation de câblage, chargement ou essai mécanique n'est accordée.
