@@ -132,3 +132,12 @@ def test_document_states_critical_safety_and_selection_limits():
     text = DOC.read_text(encoding="utf-8").lower()
     for phrase in ("aucun matériel sélectionné", "ni-9425", "index z", "ubuntu", "100 µs", "aucun essai physique autorisé", "sécurité"):
         assert phrase in text
+
+
+def test_current_host_ubuntu_version_is_explicitly_blocked():
+    data = json.loads(SOURCE.read_text())
+    host = data["current_host_environment"]
+    assert host["os_version"] == "26.04.1 LTS"
+    assert host["kernel"] == "7.0.0-48-generic"
+    assert host["NI_official_matrix_ubuntu_26_04_listed"] is False
+    assert data["decision_gates"]["host_os_listed_in_NI_linux_driver_matrix"] is False

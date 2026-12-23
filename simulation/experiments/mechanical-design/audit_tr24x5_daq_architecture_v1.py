@@ -73,6 +73,11 @@ def build() -> dict:
         "architecture_document_exists": DOC.exists(),
         "NI_linux_driver_check_is_open": data["decision_gates"]["current_ubuntu_driver_compatibility_confirmed"] is False,
         "cross_module_skew_check_is_open": data["decision_gates"]["cross_module_analog_skew_verified"] is False,
+        "current_project_host_compatibility_gap_is_explicit": (
+            data["current_host_environment"]["os_version"] == "26.04.1 LTS"
+            and data["current_host_environment"]["NI_official_matrix_ubuntu_26_04_listed"] is False
+            and data["decision_gates"]["host_os_listed_in_NI_linux_driver_matrix"] is False
+        ),
     }
 
     result = {
@@ -95,6 +100,7 @@ def build() -> dict:
             "digital_state_capacity": int(digital["aggregate_capacity"]),
         },
         "supplier_requirement_rows": len(requirements),
+        "current_host_environment": data["current_host_environment"],
         "unresolved_blockers": [r["requirement_id"] for r in requirements if r["priority"] == "BLOCKER"],
         "decision_gates": data["decision_gates"],
         "limitations": [

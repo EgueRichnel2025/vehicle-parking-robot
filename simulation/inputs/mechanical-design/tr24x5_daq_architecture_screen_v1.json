@@ -60,7 +60,24 @@
           "TC-L",
           "TC-R"
         ],
-        "constraints": "Confirm bridge resistance, excitation voltage, sensor connector/pinout, torque sensor bridge compatibility, shunt calibration procedure and synchronization between the two modules."
+        "constraints": "Confirm bridge resistance, excitation voltage, sensor connector/pinout, torque sensor bridge compatibility, shunt calibration procedure and synchronization between the two modules. Internal excitation levels are 2.5/3.3/5/10 V with 150 mW maximum total internal excitation power per module; calculate using actual bridge resistance and topology. Internal excitation may be reduced automatically.",
+        "sku_options": [
+          {
+            "part_number": "779521-01",
+            "connector": "4x RJ-50",
+            "note": "use only RJ-50 10-pin cables; RJ-45 cables damage the connector"
+          },
+          {
+            "part_number": "780264-01",
+            "connector": "37-pin D-SUB",
+            "note": "confirm exact accessory and bridge connector"
+          },
+          {
+            "part_number": "780264-02",
+            "connector": "37-pin D-SUB",
+            "note": "confirm exact accessory and bridge connector"
+          }
+        ]
       },
       {
         "model": "NI-9220",
@@ -82,7 +99,19 @@
           "I-PHASE-V_optional",
           "I-PHASE-W_optional"
         ],
-        "constraints": "Requires output-scaled isolated transducers/conditioners for voltage and current channels. Check dynamic range, bandwidth, common-mode, isolation, polarity and connector. Do not connect bus power directly."
+        "constraints": "Requires output-scaled isolated transducers/conditioners for voltage and current channels. Check dynamic range, bandwidth, common-mode, isolation, polarity and connector. Do not connect bus power directly. 782615-02 is the current active candidate with D-SUB connector; inputs are differential AI+/AI-/COM and must receive signal-conditioned outputs within ±10 V. Do not connect a nominal 48 V bus directly.",
+        "sku_options": [
+          {
+            "part_number": "782615-02",
+            "connector": "37-position D-SUB",
+            "status": "Active"
+          },
+          {
+            "part_number": "785188-01",
+            "connector": "36-position spring terminal",
+            "status": "Mature; not recommended for new designs"
+          }
+        ]
       },
       {
         "model": "NI-9361",
@@ -98,7 +127,21 @@
           "ENC-L",
           "ENC-R"
         ],
-        "constraints": "Two modules are required for four encoders with Z index. Verify the actual encoder output type and voltage level; differential/LVDS encoders need a compatible front end. Confirm counter update/sample rate and synchronization with analog acquisition."
+        "constraints": "Two modules are required for four encoders with Z index. Verify the actual encoder output type and voltage level; differential/LVDS encoders need a compatible front end. Confirm counter update/sample rate and synchronization with analog acquisition. SKU -01 is the 0–5 V/6-counter variant; SKU -02 is the 0–24 V/8-counter variant. Select only after confirming encoder logic level, single-ended/differential interface and index behavior. Each encoder with A/B/Z uses three input lines; two per module.",
+        "sku_options": [
+          {
+            "part_number": "783407-01",
+            "digital_input_range": "0–5 V",
+            "number_of_counters": 6,
+            "connector": "37-pin male D-SUB"
+          },
+          {
+            "part_number": "783407-02",
+            "digital_input_range": "0–24 V",
+            "number_of_counters": 8,
+            "connector": "37-pin male D-SUB"
+          }
+        ]
       },
       {
         "model": "NI-9213",
@@ -119,7 +162,7 @@
           "TEMP-R-NUT",
           "TEMP-AMBIENT"
         ],
-        "constraints": "Use high-speed mode to exceed the 10 Hz target; account for scanned channel timing, cold-junction compensation and terminal thermal gradients. High-resolution mode does not meet the 10 Hz target. Winding temperature only from a manufacturer-supported embedded sensor."
+        "constraints": "Use high-speed mode to exceed the 10 Hz target; account for scanned channel timing, cold-junction compensation and terminal thermal gradients. High-resolution mode does not meet the 10 Hz target. Winding temperature only from a manufacturer-supported embedded sensor. Thermocouple input only; it does not directly measure Pt100/Pt1000/NTC resistance. High-speed 75 S/s all channels is required for ≥10 Hz target; scanned channels are not simultaneous."
       },
       {
         "model": "NI-9423",
@@ -139,7 +182,17 @@
           "GUARD-INTERLOCK",
           "CYCLE-MARKER"
         ],
-        "constraints": "Confirm task sample-clock operation and timestamp accuracy for all eight channels on the selected chassis. Input compatibility must be verified against each signal source; never connect to safety circuits in a way that loads or compromises them."
+        "constraints": "Confirm task sample-clock operation and timestamp accuracy for all eight channels on the selected chassis. Input compatibility must be verified against each signal source; never connect to safety circuits in a way that loads or compromises them. Sinking input thresholds: ON 11–30 V with ≥3 mA; OFF ≤5 V; 5–11 V undefined. Verify sourcing outputs or add suitable isolated interface.",
+        "sku_options": [
+          {
+            "part_number": "783735-01",
+            "connector": "10-position spring terminal plug NI-9980"
+          },
+          {
+            "part_number": "779009-01",
+            "connector": "10-position screw terminal plug NI-9936"
+          }
+        ]
       }
     ],
     "module_slot_math": {
@@ -166,8 +219,21 @@
       "NI to confirm NI-9361 position/velocity update behavior for 4 quadrature encoders with Z index and intended pulse-per-revolution/rpm envelope.",
       "NI to confirm NI-9213 high-speed mode effective per-channel rate with 9 thermocouples and required accuracy.",
       "Sensor vendors to confirm bridge excitation, output sensitivity, electrical isolation, connector and cable requirements.",
-      "Power/current transducer vendors to provide isolated output scaling, bandwidth, overload and calibration data."
-    ]
+      "Power/current transducer vendors to provide isolated output scaling, bandwidth, overload and calibration data.",
+      "Current project host is Ubuntu 26.04.1/kernel 7.0; NI Linux Drivers 2026 Q4 matrix lists Ubuntu 22.04/24.04 only, so current host compatibility is not established.",
+      "Determine exact sensor output interfaces before selecting NI-9237 connector, NI-9361 voltage variant, NI-9423 terminal variant or cable assemblies."
+    ],
+    "software_host_compatibility": {
+      "observed_project_host": "Ubuntu 26.04.1 LTS / kernel 7.0.0-48-generic",
+      "latest_reviewed_NI_driver_matrix": "NI Linux Device Drivers 2026 Q4",
+      "matrix_lists_Ubuntu": [
+        "22.04",
+        "24.04"
+      ],
+      "matrix_lists_Ubuntu_26_04": false,
+      "decision": "BLOCKED_FOR_CURRENT_HOST_PENDING_WRITTEN_VENDOR_CONFIRMATION",
+      "note": "The matrix omission is not proof that operation is impossible; it prevents a supported-compatibility claim for this machine."
+    }
   },
   "alternative_B": {
     "name": "DEWESoft SIRIUS custom STGM-DB configuration",
@@ -232,7 +298,11 @@
     "shipping_to_benin_confirmed": false,
     "purchase_authorized": false,
     "calibration_completed": false,
-    "physical_test_authorized": false
+    "physical_test_authorized": false,
+    "host_os_listed_in_NI_linux_driver_matrix": false,
+    "bridge_excitation_budget_verified": false,
+    "encoder_logic_variant_selected": false,
+    "digital_signal_levels_verified": false
   },
   "safety_boundary": [
     "DAQ is measurement equipment only, not a safety controller.",
@@ -281,5 +351,20 @@
       "id": "HBK QuantumX MX840B",
       "url": "https://www.hbm.com/en/2129/quantumx-mx840b-8-channel-universal-amplifier/"
     }
-  ]
+  ],
+  "current_host_environment": {
+    "host_role": "developer_workstation_observed_during_remote_session",
+    "os": "Ubuntu",
+    "os_version": "26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "observation_date": "2026-12-23",
+    "NI_Linux_Drivers_latest_reviewed": "2026 Q4",
+    "NI_official_matrix_ubuntu_versions_listed": [
+      "22.04",
+      "24.04"
+    ],
+    "NI_official_matrix_ubuntu_26_04_listed": false,
+    "compatibility_status": "NOT_LISTED_NOT_CONFIRMED_FOR_CURRENT_HOST",
+    "required_action": "obtain written NI confirmation for Ubuntu 26.04/kernel 7.x or use a separately qualified NI-supported host; do not install experimental drivers as an assumed workaround"
+  }
 }

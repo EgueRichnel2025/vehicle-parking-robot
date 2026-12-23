@@ -21,7 +21,8 @@
     "safety_boundary_is_explicit": true,
     "architecture_document_exists": true,
     "NI_linux_driver_check_is_open": true,
-    "cross_module_skew_check_is_open": true
+    "cross_module_skew_check_is_open": true,
+    "current_project_host_compatibility_gap_is_explicit": true
   },
   "candidate_A": {
     "chassis": "NI cDAQ-9179",
@@ -38,6 +39,21 @@
     "digital_state_capacity": 8
   },
   "supplier_requirement_rows": 23,
+  "current_host_environment": {
+    "host_role": "developer_workstation_observed_during_remote_session",
+    "os": "Ubuntu",
+    "os_version": "26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "observation_date": "2026-12-23",
+    "NI_Linux_Drivers_latest_reviewed": "2026 Q4",
+    "NI_official_matrix_ubuntu_versions_listed": [
+      "22.04",
+      "24.04"
+    ],
+    "NI_official_matrix_ubuntu_26_04_listed": false,
+    "compatibility_status": "NOT_LISTED_NOT_CONFIRMED_FOR_CURRENT_HOST",
+    "required_action": "obtain written NI confirmation for Ubuntu 26.04/kernel 7.x or use a separately qualified NI-supported host; do not install experimental drivers as an assumed workaround"
+  },
   "unresolved_blockers": [
     "DAQ-001",
     "DAQ-002",
@@ -70,7 +86,11 @@
     "shipping_to_benin_confirmed": false,
     "purchase_authorized": false,
     "calibration_completed": false,
-    "physical_test_authorized": false
+    "physical_test_authorized": false,
+    "host_os_listed_in_NI_linux_driver_matrix": false,
+    "bridge_excitation_budget_verified": false,
+    "encoder_logic_variant_selected": false,
+    "digital_signal_levels_verified": false
   },
   "limitations": [
     "This audit verifies arithmetic and document consistency only; it does not validate a real vendor configuration.",

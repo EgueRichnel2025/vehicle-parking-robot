@@ -1,0 +1,66 @@
+{
+  "schema": "tr24x5_daq_signal_interface_analysis_v1",
+  "status": "INTERFACE_SCREEN_COMPLETE_SENSOR_AND_HOST_COMPATIBILITY_BLOCKED",
+  "wiring_channel_count": 35,
+  "encoder_screen": {
+    "NI9361_max_specified_input_signal_rate_Hz": 1000000,
+    "motor_rated_speed_candidate_rpm": 3000.0,
+    "motor_max_mechanical_speed_candidate_rpm": 3900.0,
+    "maximum_PPR_at_motor_mechanical_speed_without_margin": 15384.615,
+    "1024_PPR_A_or_B_frequency_at_motor_mechanical_max_Hz": 66560.0,
+    "1024_PPR_X4_count_rate_at_motor_mechanical_max_counts_per_s": 266240.0,
+    "1024_PPR_signal_frequency_utilization_percent": 6.656,
+    "interpretation": "PPR means A-channel cycles per revolution; X4 count rate is four times the A/B signal cycle frequency. The 1 MHz limit applies to input signal frequency, not the X4 decoded count total.",
+    "module_allocation": "Two NI-9361 modules remain required for four encoders using A/B/Z position/index signals: two such encoders per module. The exact 5 V vs 24 V SKU and single-ended vs differential wiring depend on the encoder output."
+  },
+  "bridge_excitation_screen": {
+    "NI9237_internal_excitation_levels_V": [
+      2.5,
+      3.3,
+      5.0,
+      10.0
+    ],
+    "NI9237_internal_excitation_power_limit_per_module_mW": 150.0,
+    "example_bridge_resistance_ohm": 350.0,
+    "formula": "P_total = number_of_bridges * Vexcitation^2 / R_bridge; full-bridge R is the bridge element resistance. Half/quarter-bridge wiring uses a different effective resistance; use the actual sensor wiring.",
+    "interpretation": "A hypothetical four-channel 350 ohm full-bridge bank at 3.3 V consumes about 124.46 mW; at 5 V it would exceed 150 mW and NI may reduce internal excitation. This example does not assert that any selected sensor is 350 ohm."
+  },
+  "open_interface_gates": [
+    "load-cell model, bridge resistance, mV/V sensitivity and rated excitation unknown",
+    "torque transducer output type and rotary telemetry unknown",
+    "encoder model, PPR, output logic and line-driver type unknown",
+    "motor winding temperature sensor type unknown; NI-9213 is thermocouple-only",
+    "drive digital output levels and source/sink polarity unknown",
+    "VBUS/IBUS transducer isolation and voltage scaling unknown",
+    "phase-current bandwidth and PWM spectrum unknown",
+    "host Ubuntu 26.04.1 is not listed in NI Linux Drivers 2026 Q4 supported Ubuntu matrix"
+  ],
+  "outputs": {
+    "wiring_map": "simulation/inputs/mechanical-design/tr24x5_daq_sensor_interface_wiring_map_v1.csv",
+    "encoder_envelope": "simulation/results/tr24x5_daq_signal_interface_v1/tr24x5_daq_encoder_frequency_envelope_v1.csv",
+    "bridge_excitation_examples": "simulation/results/tr24x5_daq_signal_interface_v1/tr24x5_ni9237_bridge_excitation_budget_examples_v1.csv",
+    "report": "simulation/results/tr24x5_daq_signal_interface_v1/tr24x5_daq_signal_interface_analysis_v1.json"
+  },
+  "decision_gates": {
+    "sensor_models_and_datasheets_received": false,
+    "load_cell_bridge_excitation_budget_verified": false,
+    "torque_sensor_signal_interface_verified": false,
+    "encoder_output_type_and_PPR_verified": false,
+    "NI9361_variant_selected": false,
+    "NI9237_connector_and_excitation_variant_selected": false,
+    "NI9213_thermocouple_type_and_channel_rate_verified": false,
+    "digital_signal_levels_and_polarity_verified": false,
+    "VBUS_IBUS_isolation_and_scaling_verified": false,
+    "phase_current_bandwidth_requirement_defined": false,
+    "host_OS_driver_compatibility_confirmed": false,
+    "wiring_review_signed": false,
+    "calibration_completed": false,
+    "physical_test_authorized": false
+  },
+  "limitations": [
+    "All encoder speeds are model or preliminary range values, not measured operation.",
+    "PPR sweep is a frequency compatibility screen, not an encoder selection or accuracy analysis.",
+    "Bridge power examples assume full-bridge resistance only and do not establish sensor compatibility.",
+    "No physical wiring, purchase, calibration or test is authorized."
+  ]
+}
