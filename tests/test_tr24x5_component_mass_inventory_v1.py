@@ -22,6 +22,8 @@ def row(r, item_id):
 def test_carriage_17_1kg_is_explicitly_broken_down_and_not_whole_machine_mass():
     r = report()
     assert row(r, "CARRIAGE_BODY")["total_mass_min_kg"] == 15.0
+    assert row(r, "CARRIAGE_BODY")["subsystem"] == "Mécanisme de levage testé"
+    assert row(r, "BENCH_ECCENTRIC_CARRIAGE_GUIDES")["total_mass_min_kg"] is None
     assert row(r, "CARRIAGE_ROLLERS")["total_mass_min_kg"] == 1.2
     assert row(r, "CARRIAGE_FOLLOWERS")["total_mass_min_kg"] == 0.9
     assert sum(row(r, key)["total_mass_min_kg"] for key in ("CARRIAGE_BODY", "CARRIAGE_ROLLERS", "CARRIAGE_FOLLOWERS")) == 17.1
@@ -75,4 +77,5 @@ def test_inventory_keeps_unknown_components_visible():
     r = report()
     ids = {x["item_id"] for x in r["inventory_rows"]}
     assert {"BEVEL_GEARS_AND_COUPLINGS", "ACTUATOR_STACK", "BEARING_HOUSINGS", "FOOT_JOINTS_AND_ANCHORS", "LOAD_FIXTURE", "DRIVE_ELECTRONICS"} <= ids
-    assert r["completeness"]["lines_without_mass"] == 12
+    assert r["completeness"]["lines_without_mass"] == 13
+    assert "BENCH_ECCENTRIC_CARRIAGE_GUIDES" in ids

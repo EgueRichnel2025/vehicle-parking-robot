@@ -106,11 +106,13 @@ def build_register() -> dict[str, Any]:
                 "cg_note": "Centre de gravité calculé par le modèle de poids propre pour les membres RHS/SHS seuls; plaques, assemblages et accessoires exclus.",
             })
         elif item_id in {"CARRIAGE_BODY", "CARRIAGE_ROLLERS", "CARRIAGE_FOLLOWERS"}:
+            row["cg_note"] = "Ces masses appartiennent au mécanisme de levage testé (modèle MuJoCo), pas au chariot horizontal de réglage excentré du banc. Leur CG local est calculé séparément dans tr24x5_local_cg_coordinate_audit_v1; aucune transformation vers le repère du portique n'est définie."
+        elif item_id == "BENCH_ECCENTRIC_CARRIAGE_GUIDES":
             row["packaging_marker_ids"] = ["carriage_neutral"]
-            row["cg_note"] = "Le marqueur décrit seulement le centre de l'enveloppe CAO du chariot; le CG du groupe mobile de 17,1 kg reste inconnu."
+            row["cg_note"] = "Le marqueur est le centre de l'enveloppe du chariot de réglage du banc; sa masse et son CG physiques restent inconnus. Ne pas lui attribuer les 17,1 kg du mécanisme testé."
         elif item_id == "SCREW_PAIR":
             row["packaging_marker_ids"] = ["screw_left", "screw_right"]
-            row["cg_note"] = "La CAO place des axes verticaux x=±140 mm, y=150 mm; le modèle de masse/roulements utilise un axe local Y. Transformation et datum entre ces modèles non établis: aucun CG global attribué."
+            row["cg_note"] = "Le portique CAO place ses axes à x=±140 mm (entraxe 280 mm), tandis que le module détaillé place les deux vis à x=-440 et 0 mm (entraxe 440 mm) avec axe Y. Une transformation rigide ne peut pas changer cet entraxe; aucun CG global n'est attribué."
         elif item_id in {"MOTOR_M400", "MOTOR_M750", "REDUCER_AB090", "REDUCER_PLE040", "REDUCER_PLE060", "REDUCER_PLE080"}:
             row["packaging_marker_ids"] = ["reduction_left", "reduction_right"]
             row["cg_note"] = "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."

@@ -14,7 +14,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
 FRAME = ROOT / "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json"
-BEARING = ROOT / "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json"
+BEARING = ROOT / "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json"
 MECHANISM_SCRIPT = ROOT / "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py"
 MOTOR_CANDIDATES = ROOT / "simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json"
 GEARBOX_SCREEN = ROOT / "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json"
@@ -41,7 +41,7 @@ def build_report() -> dict[str, Any]:
     frame_range = frame["summary"]["member_mass_range_kg"]
     screw_unit = float(shafts["shaft_self_weight"]["screw_upper_envelope_mass_kg"])
     cross_shaft_mass = float(shafts["shaft_self_weight"]["cross_shaft_mass_kg"])
-    motor_input_shaft_mass = float(shafts["shaft_self_weight"]["motor_input_mass_kg"])
+    motor_input_shaft_mass = float(shafts["shaft_self_weight"]["motor_input_upper_envelope_mass_kg"])
 
     rows: list[dict[str, Any]] = []
     def add(item_id: str, subsystem: str, component: str, quantity: int | None,
@@ -65,16 +65,16 @@ def build_report() -> dict[str, Any]:
         "Une combinaison de sections seulement; les 27 variantes sont alternatives, aucune n'est sélectionnée.")
 
     # The 17.1 kg assumption is explicitly decomposed, not represented as a whole mechanism mass.
-    add("CARRIAGE_BODY", "Ensemble mobile", "Chariot", 1, 15.0, 15.0, 15.0, 15.0,
-        "MODEL_ASSUMPTION_NOT_MEASURED", "Valeur hypothétique utilisée dans le modèle de partage de charge.",
-        str(MECHANISM_SCRIPT.relative_to(ROOT)), True,
-        "À confirmer par nomenclature ou pesée; ne représente pas le portique fixe.")
-    add("CARRIAGE_ROLLERS", "Ensemble mobile", "Rouleaux", 6, 0.20, 0.20, 1.20, 1.20,
-        "MODEL_ASSUMPTION_NOT_MEASURED", "6 × 0,20 kg d'après la constante du modèle.",
-        str(MECHANISM_SCRIPT.relative_to(ROOT)), True)
-    add("CARRIAGE_FOLLOWERS", "Ensemble mobile", "Suiveurs", 2, 0.45, 0.45, 0.90, 0.90,
-        "MODEL_ASSUMPTION_NOT_MEASURED", "2 × 0,45 kg d'après la constante du modèle.",
-        str(MECHANISM_SCRIPT.relative_to(ROOT)), True)
+    add("CARRIAGE_BODY", "Mécanisme de levage testé", "Chariot mobile du mécanisme testé", 1, 15.0, 15.0, 15.0, 15.0,
+        "MODEL_ASSUMPTION_NOT_MEASURED", "Masse inertielle de 15 kg déclarée pour le corps lift_carriage dans le modèle MuJoCo; hypothèse non pesée.",
+        "simulation/models/tr24x5_wedge_lift_mujoco_v3.xml; " + str(MECHANISM_SCRIPT.relative_to(ROOT)), True,
+        "Appartient au mécanisme de levage testé; ne pas confondre avec le chariot horizontal de réglage excentré du banc.")
+    add("CARRIAGE_ROLLERS", "Mécanisme de levage testé", "Rouleaux du mécanisme testé", 6, 0.20, 0.20, 1.20, 1.20,
+        "MODEL_ASSUMPTION_NOT_MEASURED", "6 masses inertielles de 0,20 kg dans le modèle MuJoCo.",
+        "simulation/models/tr24x5_wedge_lift_mujoco_v3.xml; " + str(MECHANISM_SCRIPT.relative_to(ROOT)), True)
+    add("CARRIAGE_FOLLOWERS", "Mécanisme de levage testé", "Suiveurs du mécanisme testé", 2, 0.45, 0.45, 0.90, 0.90,
+        "MODEL_ASSUMPTION_NOT_MEASURED", "2 masses inertielles de 0,45 kg dans le modèle MuJoCo.",
+        "simulation/models/tr24x5_wedge_lift_mujoco_v3.xml; " + str(MECHANISM_SCRIPT.relative_to(ROOT)), True)
 
     add("SCREW_PAIR", "Transmission mécanique", "Vis TR24×5", 2, screw_unit, screw_unit,
         2 * screw_unit, 2 * screw_unit, "THEORETICAL_SOLID_ENVELOPE", 
@@ -140,6 +140,11 @@ def build_report() -> dict[str, Any]:
         None, None, None, None, "PART_MASS_NOT_CAPTURED",
         "Deux voies de vis dans l'architecture; masse des écrous et porte-écrous non enregistrée.",
         "docs/mechanical/tr24x5-dual-screw-bench-design-v1.md", False)
+    add("BENCH_ECCENTRIC_CARRIAGE_GUIDES", "Portique d'essai", "Chariot horizontal de réglage excentré, rails, blocs et verrouillage", 1,
+        None, None, None, None, "CAD_ENVELOPE_ONLY_MASS_NOT_CAPTURED",
+        "Le chariot de réglage de la ligne de charge est représenté par une enveloppe CAO de 170×190×64 mm; rails, patins et verrouillage restent conceptuels.",
+        "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py", False,
+        "Sous-ensemble distinct du chariot de levage testé de 15 kg; masse et CG physiques à établir.")
     add("ACTUATOR_STACK", "Actionnement d'essai", "Actionneur, tige, siège sphérique et plateau de chargement", 1,
         None, None, None, None, "ENVELOPE_ONLY_MASS_NOT_CAPTURED",
         "Les volumes CAO sont des enveloppes conceptuelles; aucun modèle commercial sélectionné.",
@@ -175,7 +180,7 @@ def build_report() -> dict[str, Any]:
         "case": "tr24x5_component_mass_inventory_v1",
         "status": "PARTIAL_COMPONENT_MASS_REGISTER_NO_COMPLETE_ASSEMBLY_MASS_NO_RELEASE",
         "date": "2026-12-23",
-        "scope": "Portique d'essai du système de levage à deux vis TR24×5: charpente fixe, ensemble mobile, transmission, actionnement et instrumentation.",
+        "scope": "Portique d'essai du système de levage à deux vis TR24×5: charpente fixe, mécanisme de levage testé, chariot de réglage du banc, transmission, actionnement et instrumentation.",
         "sources": [str(p.relative_to(ROOT)) for p in (FRAME, BEARING, MECHANISM_SCRIPT, MOTOR_CANDIDATES, GEARBOX_SCREEN, INSTRUMENTATION, BEARING_DOC)],
         "inventory_rows": rows,
         "partial_subtotal": {
@@ -208,10 +213,11 @@ def build_report() -> dict[str, Any]:
         },
         "limitations": [
             "No sum is made across alternative motor or reducer candidates.",
-            "The 17.1 kg moving mechanism assumption is explicitly decomposed into trolley 15.0 kg, six rollers 0.20 kg each and two followers 0.45 kg each; it is not the whole machine mass.",
+            "The 17.1 kg moving mechanism assumption is the MuJoCo lift_carriage plus six rollers and two followers; it is not the test portal's eccentric positioning carriage, whose mass is separately unknown.",
             "Two TR24x5 screw masses use an upper-envelope solid-cylinder approximation; thread groove volume and actual purchased screw mass may differ.",
-            "The 0.345 kg motor-input shaft estimate is excluded from the partial subtotal because the interface boundary with the motor/reducer shaft is not closed and overlap is possible.",
+            "The motor-input shaft upper-envelope estimate comes from bearing load screen V3 (150 mm Ø20 proxy) and is excluded from the partial subtotal because its interface boundary with the motor/reducer remains open.",
             "The 41.85–89.04 kg frame range represents alternative profile combinations, not uncertainty on a selected frame.",
+            "The test portal eccentricity-adjustment carriage and its guides are separate from the 17.1 kg simulated lift mechanism; the portal carriage mass remains unknown.",
             "Masses of bearings, gears, nuts, actuator, load cells, torque transducers, encoders, cables, housings, welds, foot plates, anchors and fixtures remain unknown.",
             "No complete centre-of-gravity coordinates are available for the full rig; only the member-frame mass centroid is separately calculated in the prior self-weight screen.",
         ],
@@ -243,7 +249,7 @@ def write_outputs(report: dict[str, Any]) -> None:
             lines.append(f"| {r['component']} | {r['quantity'] if r['quantity'] is not None else '—'} | {mass} | {r['evidence_status']} |")
     lines += [
         "", "### Clarification des 17,1 kg", "",
-        "La masse de 17,1 kg utilisée dans le modèle de partage de charge correspond à l'ensemble mobile supposé : 15,0 kg de chariot + 6 rouleaux × 0,20 kg + 2 suiveurs × 0,45 kg. Ce n'est ni la masse du portique, ni la masse totale de la transmission, ni une mesure de pièce réelle.", "",
+        "La masse de 17,1 kg utilisée dans le modèle de partage de charge correspond au sous-ensemble mobile du mécanisme de levage simulé : 15,0 kg de corps `lift_carriage` + 6 rouleaux × 0,20 kg + 2 suiveurs × 0,45 kg. Elle ne correspond pas au chariot horizontal de réglage excentré dessiné sur le portique; la masse de ce dernier reste inconnue.", "",
         "## 2. Candidats catalogue — options alternatives", "",
         "| Composant | Candidat | Quantité d'architecture | Masse enregistrée | Statut |",
         "|---|---|---:|---:|---|",

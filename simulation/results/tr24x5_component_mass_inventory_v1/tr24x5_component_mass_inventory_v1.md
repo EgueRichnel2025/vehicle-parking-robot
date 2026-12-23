@@ -10,22 +10,22 @@ Ce registre sépare les masses théoriques calculées, les hypothèses de modèl
 | Sous-ensemble | Quantité / périmètre | Masse | Statut |
 |---|---|---:|---|
 | Membres RHS/SHS du portique (traverse, montants, grille de base) | 1 | 41.85–89.04 kg | THEORETICAL_GEOMETRY_27_SECTION_COMBINATIONS |
-| Chariot | 1 | 15.00 kg | MODEL_ASSUMPTION_NOT_MEASURED |
-| Rouleaux | 6 | 1.20 kg | MODEL_ASSUMPTION_NOT_MEASURED |
-| Suiveurs | 2 | 0.90 kg | MODEL_ASSUMPTION_NOT_MEASURED |
+| Chariot mobile du mécanisme testé | 1 | 15.00 kg | MODEL_ASSUMPTION_NOT_MEASURED |
+| Rouleaux du mécanisme testé | 6 | 1.20 kg | MODEL_ASSUMPTION_NOT_MEASURED |
+| Suiveurs du mécanisme testé | 2 | 0.90 kg | MODEL_ASSUMPTION_NOT_MEASURED |
 | Vis TR24×5 | 2 | 3.94 kg | THEORETICAL_SOLID_ENVELOPE |
 | Arbre transversal de synchronisation | 1 | 0.99 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY |
-| Arbre d'entrée du train central | 1 | 0.35 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW |
+| Arbre d'entrée du train central | 1 | 0.37 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW |
 
 ### Clarification des 17,1 kg
 
-La masse de 17,1 kg utilisée dans le modèle de partage de charge correspond à l'ensemble mobile supposé : 15,0 kg de chariot + 6 rouleaux × 0,20 kg + 2 suiveurs × 0,45 kg. Ce n'est ni la masse du portique, ni la masse totale de la transmission, ni une mesure de pièce réelle.
+La masse de 17,1 kg utilisée dans le modèle de partage de charge correspond au sous-ensemble mobile du mécanisme de levage simulé : 15,0 kg de corps `lift_carriage` + 6 rouleaux × 0,20 kg + 2 suiveurs × 0,45 kg. Elle ne correspond pas au chariot horizontal de réglage excentré dessiné sur le portique; la masse de ce dernier reste inconnue.
 
 ## 2. Candidats catalogue — options alternatives
 
 | Composant | Candidat | Quantité d'architecture | Masse enregistrée | Statut |
 |---|---|---:|---:|---|
-| Transmission mécanique | Arbre d'entrée du train central | 1 | 0.35 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW |
+| Transmission mécanique | Arbre d'entrée du train central | 1 | 0.37 kg | THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW |
 | Entraînement | Moteur MOONS' / Applied Motion Products SM0602GSL-KCY-BNV avec frein | 1 | 2.00 kg | MANUFACTURER_CANDIDATE_NOT_SELECTED |
 | Entraînement | Moteur MOONS' / Applied Motion Products SM0803GSL-KCY-BNV avec frein | 1 | 3.40 kg | MANUFACTURER_CANDIDATE_NOT_SELECTED |
 | Entraînement | Réducteur candidat AB090 | 1 | 6.40 kg | CATALOGUE_CANDIDATE_NOT_SELECTED |
@@ -45,6 +45,7 @@ Les masses moteur et réducteur sont des valeurs de candidats. Il ne faut pas ad
 | Capteurs du plan d'instrumentation (cellules, couples, codeurs, positions, températures) | 13 | À renseigner | Nombre de canaux du planning: 3 cellules d'effort + 2 couples + 2 codeurs + 2 positions + 4 températures. |
 | Engrenages coniques, moyeux, clavettes et accouplements | À relever | À renseigner | Les efforts de denture sont étudiés séparément; masses physiques des roues et interfaces non consolidées dans ce registre. |
 | Écrous TR24×5, porte-écrous et interfaces de chariot | 2 | À renseigner | Deux voies de vis dans l'architecture; masse des écrous et porte-écrous non enregistrée. |
+| Chariot horizontal de réglage excentré, rails, blocs et verrouillage | 1 | À renseigner | Le chariot de réglage de la ligne de charge est représenté par une enveloppe CAO de 170×190×64 mm; rails, patins et verrouillage restent conceptuels. |
 | Actionneur, tige, siège sphérique et plateau de chargement | 1 | À renseigner | Les volumes CAO sont des enveloppes conceptuelles; aucun modèle commercial sélectionné. |
 | Cartouches, carters, couvercles, supports et logements de paliers | À relever | À renseigner | Packaging et interfaces non calculés ni nomenclaturés en masse. |
 | Variateur, alimentation, résistance de freinage et câblage puissance | À relever | À renseigner | Références de variateurs documentaires; masse et accessoires non enregistrés. |
@@ -62,7 +63,7 @@ Partial known-mass subtotal only: frame member alternatives + modelled mobile ca
 
 ## 5. État de complétude
 
-- Lignes d'inventaire : 25 ; lignes sans masse : 12.
+- Lignes d'inventaire : 26 ; lignes sans masse : 13.
 - Candidats moteur : 2 ; candidats réducteur : 4.
 - Roulements identifiés : 12 ; masse fabricant non saisie.
 - Canaux d'instrumentation : 13 ; masses non saisies.
