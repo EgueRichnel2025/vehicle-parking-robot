@@ -175,3 +175,16 @@ Le balayage croise 27 combinaisons de profils, deux conditions idéalisées `pin
 Les masses restent théoriques : seuls les membres RHS/SHS sont comptés. Plaques, oreilles, goussets, renforts, métal de soudure, fixations, moteurs, réducteurs, vis, écrous, chariot, capteurs, câbles, supports d'actionneur, fixtures et accessoires restent exclus. Le cas 720 kg est historique et non nominal. La dalle, le contact, les ancrages et les assemblages réels ne sont pas modélisés. Aucune section ni masse réelle n'est déclarée et aucune fabrication ou mise en charge n'est autorisée.
 
 **Suite logique :** créer l'inventaire massique des éléments omis et leurs centres de gravité, puis le rapprocher des masses catalogue confirmées et d'une pesée réelle du bâti assemblé.
+
+
+## Progression du 23 décembre 2026 — inventaire massique partiel des composants
+
+Un registre de 25 lignes consolide les masses issues des études existantes. Il distingue les masses théoriques de profilés, les hypothèses de mécanisme mobile, les masses calculées des vis et arbres, les options moteur/réducteur issues des écrans catalogue et les composants dont la masse manque encore.
+
+La masse de mécanisme de **17,1 kg** a été clarifiée : elle représente uniquement une hypothèse d'ensemble mobile composée d'un chariot de 15,0 kg, de six rouleaux de 0,20 kg et de deux suiveurs de 0,45 kg. Elle n'est pas la masse du portique ou de toute la transmission. Le registre contient aussi une masse estimée de 1,971 kg par vis TR24×5 (deux vis) et 0,991 kg pour l'arbre transversal. L'arbre d'entrée estimé à 0,345 kg reste hors du sous-total partiel en raison d'une frontière d'interface non clarifiée.
+
+Les options moteur M400/M750 et quatre options de réducteur restent alternatives et non sélectionnées. Douze roulements sont identifiés mais leurs masses unitaires ne sont pas renseignées. Le planning instrument compte 13 canaux d'appareils, eux aussi sans masse fournisseur.
+
+Le sous-total partiel de 63,89–111,08 kg couvre uniquement les membres rectilignes du portique selon les variantes de sections, l'ensemble mobile supposé, les deux enveloppes de vis et l'arbre transversal. Il ne constitue pas une masse totale : l'actionneur, les moteurs/réducteurs, les engrenages, les roulements, les capteurs, les carters, les ancrages, l'outillage et les accessoires ne sont pas inclus. Douze lignes restent sans masse et aucun centre de gravité global n'est défini. Sept tests ciblés de registre passent.
+
+**Suite logique :** figer les frontières physiques et références commandables, obtenir les masses fabricant manquantes, calculer les masses CAO des pièces conçues, puis déterminer les centres de gravité et organiser la pesée des sous-ensembles réels.
