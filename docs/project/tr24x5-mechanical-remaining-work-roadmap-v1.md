@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # TR24×5 — feuille de route restante du dossier mécanique
 
-**Référence :** 22 décembre 2026  
+**Référence :** 23 décembre 2026  
 **Périmètre du décompte :** conception mécanique et validation du banc d'essai double vis TR24×5, et non l'ensemble des logiciels ou sous-systèmes du robot de parking.
 
 ## État actuel
@@ -15,6 +15,8 @@ Un registre de provenance des paramètres moteur/transmission/cycle consolide 42
 Une fiche fournisseur et d'essai du groupe moteur–variateur–réducteur–distribution–frein est préparée. Elle contient 44 champs essentiels à renseigner, un questionnaire fournisseur et un gabarit d'acquisition synchronisée de 40 colonnes, encore sans mesure.
 
 Un premier écran documentaire de deux servomoteurs 48 V et deux variateurs compatibles est maintenant disponible, avec 32 points de comparaison couple/vitesse pour quatre rapports et quatre cas de charge historiques. Il identifie une piste 750 W / MBDV mono-axe avec rapport 4:1 à approfondir, sans sélectionner de composant. La tension batterie, la durée de pointe, le cycle thermique, les pertes réelles, le réducteur, la distribution commune et le frein indépendant restent à vérifier.
+
+Un second écran compare quatre réducteurs planétaires 4:1 (Neugart PLE040/060/080 et APEX AB090) sur quatre cas de charge historiques, avec 16 lignes reproductibles. Il distingue explicitement les couples continus et cycliques Neugart, et ne convertit pas le couple nominal AB090 en couple continu. Le PLE060 est priorisé pour une configuration fournisseur grâce à son couple continu catalogue de 23 N·m et à une entrée de serrage Ø19 mm disponible ; le montage sur l’arbre SM0803 Ø19 h6 et la bride restent non vérifiés. Aucune sélection n’est faite : la cinématique réelle de distribution, les pertes en aval, les charges d’arbre, la durée de vie et le cycle thermique doivent être établis.
 
 ## Étapes restantes
 
