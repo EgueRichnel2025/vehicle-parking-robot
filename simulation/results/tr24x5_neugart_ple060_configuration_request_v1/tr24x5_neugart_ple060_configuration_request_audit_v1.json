@@ -1,0 +1,66 @@
+{
+  "schema": "tr24x5_neugart_ple060_configuration_request_audit_v1",
+  "status": "PREPARED_NOT_SENT_APPLICATION_DATA_INCOMPLETE",
+  "question_count": 15,
+  "expected_question_count": 15,
+  "missing_question_ids": [],
+  "request_line_count": 36,
+  "duplicate_csv_ids": [],
+  "missing_csv_values": [],
+  "all_csv_lines_prepared_not_sent": true,
+  "exact_motor_corrections": {
+    "rated_current_Arms": true,
+    "maximum_mechanical_speed_rpm": true,
+    "continuous_stall_current_Arms": true,
+    "brake_document_conflict_preserved": true
+  },
+  "candidate_configuration_complete": true,
+  "application_duty_cycle_missing": true,
+  "request_document_exists": true,
+  "all_decision_gates_closed": true,
+  "submission_controls_confirm_no_send": true,
+  "submission_control": {
+    "supplier_contact_identified": false,
+    "documents_attached_to_outbound_request": false,
+    "request_sent": false,
+    "supplier_reply_received": false,
+    "supplier_configuration_received": false,
+    "supplier_quote_received": false,
+    "supplier_shipping_to_benin_confirmed": false
+  },
+  "decision_gates": {
+    "motor_gearbox_mounting_verified": false,
+    "exact_product_code_generated": false,
+    "application_sizing_approved": false,
+    "continuous_and_cyclic_duty_verified": false,
+    "emergency_stop_use_verified": false,
+    "gearbox_thermal_capacity_verified": false,
+    "gearbox_life_verified": false,
+    "distribution_architecture_verified": false,
+    "motor_drive_pairing_verified": false,
+    "supplier_quote_received": false,
+    "delivery_to_benin_confirmed": false,
+    "gearbox_selected": false,
+    "dimensioning_authorized": false,
+    "local_fea_authorized": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "blockers": [
+    "No approved torque/speed/time trace or cycle repetition rate.",
+    "No verified motor-specific Neugart adapter geometry or Tec Data Finder product code.",
+    "Motor shaft axial length and usable engagement dimensions require interpretation from exact drawing and STEP.",
+    "Motor key/clamp compatibility and clamping installation torque require manufacturer confirmation.",
+    "SM0803 brake rating differs between MBDV manual revisions and requires written confirmation.",
+    "MBDV 20 Arms continuous candidate is below the motor's stated 21.7 Arms continuous-stall current.",
+    "No downstream two-screw distribution topology, branch load data or measured losses.",
+    "No supplier response, quotation or shipping confirmation."
+  ],
+  "outputs": {
+    "source": "simulation/inputs/mechanical-design/tr24x5_neugart_ple060_configuration_request_v1.json",
+    "request_lines": "simulation/inputs/mechanical-design/tr24x5_neugart_ple060_configuration_request_lines_v1.csv",
+    "request_document": "docs/mechanical/tr24x5-neugart-ple060-configuration-request-v1.md",
+    "audit": "simulation/results/tr24x5_neugart_ple060_configuration_request_v1/tr24x5_neugart_ple060_configuration_request_audit_v1.json"
+  },
+  "audit_pass": true
+}

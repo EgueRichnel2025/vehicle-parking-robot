@@ -1,0 +1,309 @@
+{
+  "schema": "tr24x5_neugart_ple060_configuration_request_v1",
+  "revision": 1,
+  "status": "PREPARED_NOT_SENT",
+  "purpose": "Request a manufacturer-specific technical configuration and quotation for a candidate Neugart PLE060 planetary gearbox with the candidate Applied Motion SM0803GSL-KCY-BNV servo motor. This is not a purchase order, selection, engineering approval or release.",
+  "supplier": {
+    "manufacturer": "Neugart GmbH",
+    "product_family": "PLE Economy Line",
+    "official_ple_page": "https://www.neugart.com/en/gearboxes/economy-gearboxes/ple",
+    "tec_data_finder": "https://www.neugart.com/en-us/gearboxes/tec-data-finder?tx_avtecdatafinder_configurator%5BlinkedFrom%5D=productSite&tx_avtecdatafinder_configurator%5Bseries%5D=PLE&tx_avtecdatafinder_configurator%5Bsize%5D=60",
+    "ncp_software_page": "https://www.neugart.com/en/service/tools-training/ncp",
+    "catalogue_reference": "PLE_2026_05_EN, May 2026",
+    "ncp_version_reference": "NCP 5.0"
+  },
+  "candidate_gearbox_configuration": {
+    "series": "PLE",
+    "frame_size": 60,
+    "model_candidate": "PLE060",
+    "number_of_stages": 1,
+    "nominal_ratio_motor_to_gearbox_output": 4.0,
+    "input_clamping_system_diameter_mm": 19.0,
+    "input_clamping_system_code": "E",
+    "output_configuration": "Shaft with feather key, DIN 6885-1, standard backlash",
+    "output_shaft_diameter_h7_mm": 14.0,
+    "output_shaft_key_mm": "5 x 5 x 25",
+    "output_centering_diameter_h7_mm": 40.0,
+    "housing_diameter_mm": 60.0,
+    "housing_mounting_threads": "4 x M5 x 8",
+    "configuration_status": "CATALOGUE_CANDIDATE_ONLY_TDF_PRODUCT_CODE_NOT_GENERATED"
+  },
+  "candidate_motor": {
+    "manufacturer": "Applied Motion Products / MOONS'",
+    "exact_model": "SM0803GSL-KCY-BNV",
+    "power_W": 750,
+    "dc_bus_reference_V": 48,
+    "rated_speed_rpm": 3000,
+    "maximum_mechanical_speed_rpm": 3900,
+    "rated_torque_Nm": 2.4,
+    "continuous_stall_torque_Nm": 3.0,
+    "peak_torque_Nm": 7.2,
+    "rated_current_Arms": 19.2,
+    "continuous_stall_current_Arms": 21.7,
+    "peak_current_Arms": 56.7,
+    "torque_constant_Nm_per_Arms": 0.138,
+    "rotor_inertia_kg_m2": 0.000097,
+    "thermal_resistance_mounted_C_per_W": 1.04,
+    "thermal_time_constant_min": 22,
+    "reference_heat_sink_mm": [240, 240, 6],
+    "ambient_operating_temperature_C": [0, 40],
+    "maximum_altitude_m": 1000,
+    "maximum_relative_humidity_percent_non_condensing": 85,
+    "insulation_class": "F (155 °C)",
+    "encoder": "16-bit incremental magnetic encoder, SPI",
+    "motor_mass_with_brake_kg": 3.4,
+    "drawing_revision": "Rev A1, 2024-01-22",
+    "drawing_pdf": "https://applied-motion.s3.amazonaws.com/documents/2D-Drawing/SM0803GSL-KCY-BNV_RevA1.pdf",
+    "step_model_product_page": "https://www.applied-motion.com/s/product/servo-motorsm0803gslkcybnv/01t5i000000y18AAAQ",
+    "mounting_geometry_known": {
+      "motor_shaft_diameter": "Ø19 h6",
+      "motor_centering_diameter": "Ø70 h7",
+      "motor_front_square_envelope": "80 mm",
+      "bolt_circle_diameter": "Ø90 mm",
+      "mounting_holes": "4 x Ø6.5",
+      "additional_thread_callout": "M5 depth 10 shown on drawing; exact relationship to the four Ø6.5 holes must be confirmed from the drawing/CAD",
+      "shaft_key": "6 h9, supplied separately and not installed",
+      "shaft_seal": "supplied separately and not installed",
+      "axial_shaft_dimensions_on_drawing_mm": ["40 ±1", "25", "9.5", "3"],
+      "shaft_length_field_status": "DO_NOT_ENTER_UNVERIFIED_INTERPRETATION_IN_TDF; ask Neugart to identify motor shaft length, usable length and centering dimensions from exact drawing and STEP model"
+    },
+    "brake": {
+      "type": "Normally closed electromagnetic holding brake",
+      "drawing_static_friction_torque_Nm": 4.0,
+      "rated_voltage_VDC": 24,
+      "revB_frame_80_current_A": 0.42,
+      "revB_frame_80_power_W": 10.0,
+      "revB_release_time_max_ms": 25,
+      "revB_application_time_max_ms": 70,
+      "document_conflict": "The exact model drawing Rev A1 and MBDV Hardware Manual RevB list 4.0 Nm for the 80 mm frame; MBDV Hardware Manual RevA lists 3.2 Nm for the SM0803 750 W model group. Obtain written confirmation for the exact orderable motor variant.",
+      "manual_revB": "https://applied-motion.s3.amazonaws.com/documents/Manuals/MBDV%20Hardware%20Manual_RevB_920-0164_.pdf",
+      "manual_revA": "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
+      "limitation": "Holding brake is not a normal dynamic deceleration brake and is not treated as an independent mechanical lock or service brake."
+    }
+  },
+  "candidate_drive_context_not_selected": {
+    "model_candidate": "MBDV-520AC-H01",
+    "main_bus_range_VDC": [24, 60],
+    "continuous_current_Arms": 20,
+    "peak_current_Arms": 60,
+    "current_matching": {
+      "motor_rated_current_as_percent_drive_continuous": 96.0,
+      "motor_continuous_stall_current_as_percent_drive_continuous": 108.5,
+      "motor_peak_current_as_percent_drive_peak": 94.5
+    },
+    "open_issue": "Drive continuous current is below the motor drawing's continuous-stall current. Applied Motion must confirm current limiting, torque capability and thermal operation across the actual cycle before the motor/drive pairing is considered compatible."
+  },
+  "application_pre_screen_inputs": {
+    "ratio_motor_to_screw_candidate": 4.0,
+    "screw_peak_speed_rpm_model": 640.38,
+    "motor_peak_speed_rpm_derived": 2561.52,
+    "overall_transmission_efficiency_assumption": 0.85,
+    "efficiency_status": "UNMEASURED_WHOLE_TRANSMISSION_ASSUMPTION_NOT_A_GEARBOX_EFFICIENCY",
+    "load_cases": [
+      {
+        "id": "mujoco_420kg_sf2",
+        "aggregate_pair_screw_torque_Nm": 3.861,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 1.1355882353,
+        "service_factor_already_included": true,
+        "status": "UNVERIFIED_MODEL_SENSITIVITY_NOT_RATED_LOAD"
+      },
+      {
+        "id": "mujoco_720kg_sf2",
+        "aggregate_pair_screw_torque_Nm": 5.6167,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 1.6520,
+        "service_factor_already_included": true,
+        "status": "UNVERIFIED_MODEL_SENSITIVITY_NOT_RATED_LOAD"
+      },
+      {
+        "id": "mujoco_720kg_damping002_sf2",
+        "aggregate_pair_screw_torque_Nm": 10.9816,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 3.2298823529,
+        "service_factor_already_included": true,
+        "status": "UNCALIBRATED_SIMULATION_SENSITIVITY_NOT_PHYSICAL_FRICTION"
+      },
+      {
+        "id": "analytical_worst_arm_pair_no_motor_sf",
+        "aggregate_pair_screw_torque_Nm": 6.8458436177,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 2.0134834170,
+        "service_factor_already_included": false,
+        "status": "SEPARATE_ANALYTICAL_MODEL_NOT_COMBINED_WITH_MUJOCO_CASES"
+      }
+    ],
+    "load_model_boundary": "Aggregate torque of both screws only. Do not assume 50/50 branch torque sharing. Downstream distribution torque, losses, branch loads, imbalance, jam and synchronization are not yet determined.",
+    "duty_cycle_status": "NO_APPROVED_CYCLE_OR_REPETITION_RATE; time histories and cycles-per-hour must be established before final NCP sizing."
+  },
+  "manufacturer_questions": [
+    {
+      "id": "Q01",
+      "topic": "Exact motor adaptation",
+      "priority": "BLOCKING",
+      "question": "Can Neugart configure a PLE060 one-stage 4:1 with 19 mm input clamping system code E for the exact SM0803GSL-KCY-BNV motor? Please use the attached Rev A1 drawing and STEP model, and provide the motor-specific input flange drawing."
+    },
+    {
+      "id": "Q02",
+      "topic": "Manual motor data entry",
+      "priority": "BLOCKING",
+      "question": "If the exact motor is not in the TDF/NCP database, please confirm the values required for motor shaft diameter, shaft length, usable shaft length, centering diameter/depth, centering collar, flange type, bolt-circle diameter, hole/thread pattern and flange edge dimension. Please interpret the 40 ±1 mm and 25 mm callouts on the drawing rather than assuming which is the usable shaft length."
+    },
+    {
+      "id": "Q03",
+      "topic": "Clamp/key compatibility",
+      "priority": "BLOCKING",
+      "question": "Does the 19 mm input clamping system require a smooth, keyless motor shaft? The motor key (6 h9) is supplied separately and not installed. Confirm whether it must remain removed and state allowable shaft tolerance, insertion length and clamping torque."
+    },
+    {
+      "id": "Q04",
+      "topic": "Application sizing",
+      "priority": "BLOCKING",
+      "question": "Please run an application-specific NCP sizing for one-stage PLE060 ratio 4 using the supplied provisional torque/speed cases, and state what additional torque-time or speed-time data are required before a definitive selection. Please do not treat the provisional cases as rated loads."
+    },
+    {
+      "id": "Q05",
+      "topic": "Continuous/cyclic/maximum torque",
+      "priority": "BLOCKING",
+      "question": "Please confirm for the exact PLE060 4:1 configuration the continuous output torque, cyclic torque, maximum torque, emergency-stop torque and the applicable durations, frequencies and permitted event counts."
+    },
+    {
+      "id": "Q06",
+      "topic": "Speed and temperature",
+      "priority": "BLOCKING",
+      "question": "Please confirm continuous and maximum input/output speeds, temperature limits, permissible ambient conditions, thermal derating and suitability for the motor's 0–40 °C operating envelope."
+    },
+    {
+      "id": "Q07",
+      "topic": "Efficiency and losses",
+      "priority": "BLOCKING",
+      "question": "Please provide application-specific efficiency versus speed/load, idle drag torque, input/output inertia and expected gearbox heat loss for the proposed ratio and duty."
+    },
+    {
+      "id": "Q08",
+      "topic": "Lifetime and maintenance",
+      "priority": "BLOCKING",
+      "question": "Please confirm the 20,000 h catalogue life basis for the exact application using NCP, and the assumptions for load spectrum, input clamp, mounting position, lubricant, temperature and maintenance."
+    },
+    {
+      "id": "Q09",
+      "topic": "Output loading",
+      "priority": "BLOCKING",
+      "question": "Please verify the output shaft's radial force, axial force and tilting moment for the actual downstream distribution geometry, with the force application distance, direction, speed, cycle and required bearing life."
+    },
+    {
+      "id": "Q10",
+      "topic": "Input shaft loading",
+      "priority": "BLOCKING",
+      "question": "Please confirm the maximum permissible input bending moment and the allowable motor shaft/clamp loads. Confirm whether any pulley, belt, chain or gear side-load may be applied to this input."
+    },
+    {
+      "id": "Q11",
+      "topic": "Backlash and torsional stiffness",
+      "priority": "IMPORTANT",
+      "question": "Please confirm the backlash and torsional stiffness for the exact PLE060 4:1 product code, including tolerances and whether an alternative backlash grade is available."
+    },
+    {
+      "id": "Q12",
+      "topic": "Emergency-stop behavior",
+      "priority": "BLOCKING",
+      "question": "Please clarify the PLE060 4:1 catalogue emergency-stop torque and permitted event count, and provide the assumptions for inertia, speed, deceleration, direction and load when used. Confirm that it is not a substitute for a separately engineered service brake or mechanical lock."
+    },
+    {
+      "id": "Q13",
+      "topic": "Environmental protection",
+      "priority": "IMPORTANT",
+      "question": "Please confirm whether IP54 is adequate for the intended indoor/outdoor parking-robot environment, and identify sealing or mounting options for dust, water splash, condensation and washdown exposure."
+    },
+    {
+      "id": "Q14",
+      "topic": "Documentation and CAD",
+      "priority": "BLOCKING",
+      "question": "Please provide the exact product code, motor-adaptation assembly drawing, dimensional drawing, 3D STEP model, NCP result/report and installation instructions."
+    },
+    {
+      "id": "Q15",
+      "topic": "Commercial and delivery",
+      "priority": "IMPORTANT",
+      "question": "Please quote one prototype unit and later small-series quantities, including price, MOQ, production lead time, packaging, Incoterms, shipping cost and delivery options to Cotonou, Benin."
+    }
+  ],
+  "required_supplier_deliverables": [
+    "Exact orderable Neugart product code",
+    "Motor-adaptation technical drawing showing the exact SM0803 motor mounting geometry",
+    "3D STEP model of the complete motor-gearbox combination",
+    "NCP 5.0 application-specific calculation report with assumptions",
+    "Torque-speed and continuous/cyclic/maximum/emergency-stop ratings for exact configuration",
+    "Input/output speed, efficiency, inertia and idle-drag data",
+    "Output radial/axial/tilting load verification at the actual force application point",
+    "Shaft/clamp compatibility, allowable motor shaft loads and installation instructions",
+    "Thermal and service-life assessment with stated duty cycle",
+    "Quotation, lead time and shipping terms to Benin"
+  ],
+  "known_catalogue_reference_data_ple060_i4_one_stage": {
+    "continuous_output_torque_Nm": 23.0,
+    "cyclic_output_torque_Nm": 38.0,
+    "maximum_output_torque_Nm": 60.0,
+    "emergency_stop_output_torque_Nm": 80.0,
+    "emergency_stop_event_count_catalogue": 1000,
+    "continuous_input_speed_rpm": 4500,
+    "maximum_mechanical_input_speed_rpm": 13000,
+    "input_clamp_diameter_mm": 19,
+    "input_clamp_code": "E",
+    "efficiency_catalogue_one_stage_percent": 98,
+    "catalogue_service_life_h": 20000,
+    "service_life_requires_application_specific_NCP": true,
+    "backlash_max_arcmin": 10,
+    "torsional_stiffness_Nm_per_arcmin": [2.0, 2.7],
+    "input_inertia_kg_cm2_reference_clamp": [0.085, 0.149],
+    "average_idle_torque_Nm_reference": [0.10, 0.15],
+    "maximum_input_bending_moment_Nm": 12,
+    "maximum_output_radial_force_N": 700,
+    "maximum_output_axial_force_N": 800,
+    "maximum_output_tilting_moment_Nm": 25,
+    "output_shaft_diameter_h7_mm": 14,
+    "output_shaft_key_DIN6885_1": "5 x 5 x 25",
+    "output_centering_diameter_h7_mm": 40,
+    "housing_diameter_mm": 60,
+    "housing_mounting_threads": "4 x M5 x 8",
+    "protection_class": "IP54",
+    "temperature_range_C": [-25, 90],
+    "standard_lifetime_grease": true,
+    "installation_position": "Any",
+    "catalogue_data_note": "Values are catalogue references based on reference clamping system where stated; ratio-dependent values and lifetime suitability require Tec Data Finder/NCP exact configuration."
+  },
+  "submission_control": {
+    "supplier_contact_identified": false,
+    "documents_attached_to_outbound_request": false,
+    "request_sent": false,
+    "supplier_reply_received": false,
+    "supplier_configuration_received": false,
+    "supplier_quote_received": false,
+    "supplier_shipping_to_benin_confirmed": false
+  },
+  "decision_gates": {
+    "motor_gearbox_mounting_verified": false,
+    "exact_product_code_generated": false,
+    "application_sizing_approved": false,
+    "continuous_and_cyclic_duty_verified": false,
+    "emergency_stop_use_verified": false,
+    "gearbox_thermal_capacity_verified": false,
+    "gearbox_life_verified": false,
+    "distribution_architecture_verified": false,
+    "motor_drive_pairing_verified": false,
+    "supplier_quote_received": false,
+    "delivery_to_benin_confirmed": false,
+    "gearbox_selected": false,
+    "dimensioning_authorized": false,
+    "local_fea_authorized": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "limitations": [
+    "No supplier communication has been sent.",
+    "No TDF product code or NCP application-specific sizing report has been generated.",
+    "The provisional model cases are not measured loads, rated loads or an approved duty cycle.",
+    "The previous 85 percent combined drivetrain efficiency is unmeasured and is not the PLE gearbox efficiency; do not combine these values as if they had the same boundary.",
+    "The PLE060 input 19 mm clamp option does not establish exact motor fit. Motor shaft length, usable length, pilot and bolt pattern must be input and verified by Neugart.",
+    "Do not assume 50/50 torque sharing between two screws.",
+    "The motor brake rating has a document revision discrepancy; confirm the exact orderable variant in writing.",
+    "The motor's rated, continuous-stall and peak current requirements must be checked against the selected drive and its thermal limits.",
+    "No gearbox, motor, drive, brake or drivetrain component is selected; no design, testing, fabrication or loading release is granted."
+  ]
+}
