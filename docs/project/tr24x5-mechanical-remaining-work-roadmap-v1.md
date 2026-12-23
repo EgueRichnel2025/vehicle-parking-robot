@@ -151,3 +151,16 @@ Trois familles de fixation ont été comparées sans dimensionnement : oreilles 
 L'écran des fenêtres latérales précédentes reste limité à 40–55 mm bruts avant les distances d'arête et l'enveloppe réelle d'installation. Aucun trou, axe, épaisseur de platine ou dimension d'oreille/sabot n'est défini. Les trois concepts restent non sélectionnés ; perçage, achat, fabrication et chargement restent interdits. Cinq tests spécifiques à la comparaison et six tests de l'écran géométrique passent.
 
 **Suite logique :** compléter le relevé réel de dalle et d'atelier, puis consolider les enveloppes de réactions simultanées aux quatre appuis. Les interfaces cotées ne pourront être développées qu'après ces deux entrées et devront passer une revue indépendante.
+
+
+## Progression du 23 décembre 2026 — enveloppe simultanée des réactions aux quatre pieds
+
+Un extracteur dédié a dépouillé le balayage du portique spatial 3D existant. Il conserve les **162 états** de référence à 7 063,2 N (81 avec appuis articulés idéalisés `pinned`, 81 avec appuis encastrés idéalisés `fixed`) et les quatre vecteurs de réaction complets dans chaque état, soit **648 lignes pied/état**. L'équilibre vertical des quatre réactions avec la charge appliquée passe dans les 162 états à 10⁻⁶ N. Les états 1,5× et 2,0× restent des sensibilités et ne sont pas interprétés comme des facteurs réglementaires.
+
+Pour chacun des quatre pieds, l'enveloppe de réaction verticale du balayage principal est de 1,315–2,217 kN en `pinned` et de 1,244–2,287 kN en `fixed`. Les résultantes maximales de force par pied sont respectivement 2,246 et 2,320 kN. Le moment résultant maximal en `fixed` atteint 317,1 N·m ; il s'agit de la réaction du blocage rotationnel idéal, pas directement d'une demande d'ancrage. Les moments sont nuls par construction en `pinned`.
+
+Les 18 cas d'excentricité transversale ±50 mm sont conservés séparément : ils utilisent un seul jeu de sections de référence et un couple nodal équivalent, sans modélisation du support physique d'actionneur. Leur enveloppe verticale indicative va de 0,823 à 2,738 kN (`fixed`) et de 0,998 à 2,554 kN (`pinned`). Ils ne sont pas mélangés aux 162 états principaux.
+
+Aucun poids propre, tare, masse mobile, effort d'entraînement, frottement, transitoire, arrêt d'urgence ou blocage n'est inclus. Les profilés restent des variantes non sélectionnées ; les platines, soudures, ancrages, contacts et la dalle ne sont pas modélisés. Les extrema composante par composante ne doivent pas être recombinés en une charge fictive : les vecteurs simultanés et leur identifiant de cas sont conservés dans le JSON/CSV. La comparaison ne sélectionne ni profil, ni pied, ni ancrage et n'autorise aucune fabrication ou mise en charge. Six tests d'extraction et 31 tests ciblés (réactions, modèle portique, comparaison des pieds) passent.
+
+**Suite logique :** établir les masses réelles et les scénarios de charge approuvés avec leurs simultanéités, puis construire un modèle de pied intégrant contact, platine et ancrages sur la base d'un relevé de dalle, avant revue indépendante.
