@@ -134,3 +134,54 @@ La compilation prouve que le client C++ construit avec le SDK binaire fonctionne
 - Portail officiel de téléchargement SDK : https://docs.opendaq.com/
 - Dépôt et code source openDAQ : https://github.com/openDAQ/openDAQ
 - Documentation développeur openDAQ : https://docs.opendaq.com/manual/
+
+## 8. Nouvelle porte d'intégration : firmware et réseau SIRIUS XHS
+
+La vérification documentaire Dewesoft ajoute deux exigences distinctes au smoke test du SDK.
+
+### Firmware côté appareil
+
+Dewesoft indique dans l'annonce DewesoftX 2025.3 du 19 décembre 2025 que le firmware des plateformes DAQ récentes inclut le support natif openDAQ et que SIRIUS XHS est livré avec un firmware compatible openDAQ. La page produit confirme la conformité openDAQ du XHS et l'accès depuis des clients Linux, C++ ou Python.
+
+Cependant, le catalogue officiel Drivers and Firmware liste aussi un paquet distinct intitulé **SIRIUS XHS openDAQ firmware upgrade package** (publication affichée au 1 avril 2026). Dewesoft le décrit comme adapté à des cas d'intégration spécifiques, avertit qu'il peut ne pas convenir à toutes les configurations et recommande de contacter son support avant de l'utiliser. La page précise que tous les amplificateurs SIRIUS-XHS sortis sont couverts par cette release, avec quelques limitations mineures sur XHS-UNI. Le champ de version du catalogue est vide.
+
+Les deux informations ne sont pas contradictoires : le support natif openDAQ est annoncé comme présent sur les firmwares récents livrés d'origine, tandis que le firmware distinct répond à des usages spécialisés. Il ne faut donc **ni supposer qu'une mise à jour spéciale est toujours obligatoire, ni flasher ce paquet sans validation de Dewesoft**. Pour notre architecture à trois tranches XHS-UNI et SuperCounter, la version de firmware d'usine, le besoin éventuel du paquet spécialisé et la portée exacte des limitations XHS-UNI doivent être confirmés par écrit pour les références matérielles exactes.
+
+### Transport et pare-feu
+
+Le manuel réseau Dewesoft pour les appareils openDAQ indique le socle suivant :
+
+| Transport/service | Règle documentée | Rôle |
+|---|---|---|
+| UDP 5353 / mDNS | Multicast sortant vers 224.0.0.251 (IPv4) et FF02::FB (IPv6), réponses entrantes permises | Découverte openDAQ |
+| TCP 7420 | Sortant vers l'adresse du serveur cible | Configuration et streaming natifs openDAQ par défaut |
+| TCP 4840 | Sortant vers l'adresse du serveur OPC UA | Seulement si OPC UA est utilisé |
+| TCP 22 | Sortant vers le serveur | Configuration avancée, scripts ou transfert de fichiers, non nécessaire pour le smoke test standard |
+
+Le même manuel précise que le SIRIUS XHS connecté en USB fonctionne comme périphérique réseau **RNDIS** et utilise les mêmes protocoles que la connexion réseau. L'USB ne doit donc pas être traité comme une liaison USB DAQ conventionnelle qui contournerait la configuration IP et les règles réseau.
+
+Pour un futur essai matériel, utiliser un segment DAQ isolé et limiter les règles aux adresses du PC et de l'appareil ; ne pas ouvrir globalement ces ports sur tous les réseaux. La liste de ports provient du manuel Dewesoft et reste à confirmer par le fabricant pour le client SDK Linux précis et le firmware effectivement livré.
+
+### Ce que ces informations ne démontrent pas
+
+- Aucun SIRIUS XHS n'a été connecté au poste pendant nos tests ; aucun scan mDNS, connexion TCP 7420, test GLAN, USB/RNDIS ou streaming matériel n'a été exécuté.
+- Le fait que notre SDK client fonctionne avec le module de référence ne valide ni le firmware ni la compatibilité d'un amplificateur matériel.
+- Le fonctionnement de l'API C++ sous Ubuntu 26.04.1 ne constitue pas une déclaration de support contractuel de cette distribution par Dewesoft.
+- Les limites fonctionnelles XHS-UNI pour l'acquisition de ponts, thermocouples, compteurs et DI ne sont pas encore détaillées par le fournisseur.
+
+### Conditions avant de lever la porte fournisseur
+
+1. Identifier la référence, la révision matérielle, le numéro de série et la version firmware exacte de chaque tranche XHS-UNI et du SuperCounter proposés.
+2. Demander à Dewesoft si le firmware standard livré expose déjà l'API openDAQ nécessaire, ou si la mise à niveau spécialisée est indiquée pour cette configuration ; obtenir les notes de version et les restrictions XHS-UNI.
+3. Obtenir une confirmation écrite du support openDAQ sur Ubuntu 26.04.1 avec notre client SDK C++ 3.40.3 et le binding Python 3.40.4.
+4. Faire confirmer le transport conseillé (GLAN ou USB/RNDIS), la découverte mDNS, les ports nécessaires et la configuration IP/pare-feu.
+5. Seulement lorsqu'un appareil sera disponible et que le fournisseur aura approuvé la configuration, exécuter un essai de découverte, de lecture native continue, de perte de paquets, puis de synchronisation analogique/compteurs/DI.
+
+Aucun firmware n'a été téléchargé, installé ou modifié sur un appareil. Aucune demande n'a été envoyée au fournisseur. Le test physique reste non effectué.
+
+## 9. Sources officielles complémentaires
+
+- DewesoftX 2025.3, annoncé le 19 décembre 2025 — support openDAQ natif dans le firmware des plateformes récentes : https://dewesoft.com/blog/dewesoftx-2025-3-released
+- Catalogue Drivers and Firmware — paquet de mise à niveau spécifique SIRIUS XHS openDAQ et restrictions XHS-UNI : https://dewesoft.com/download/drivers-and-firmware
+- Manuel Dewesoft — ports réseau et pare-feu des appareils openDAQ, y compris SIRIUS XHS USB/RNDIS : https://manual.dewesoft.com/x/setupmodule/devices/network-and-firewall-rules-for-use-of-dewesoft-devices
+- Produit SIRIUS XHS — conformité openDAQ et transport GLAN/USB : https://dewesoft.com/products/sirius-xhs
