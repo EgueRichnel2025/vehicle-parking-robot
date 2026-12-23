@@ -179,13 +179,13 @@ Les masses restent théoriques : seuls les membres RHS/SHS sont comptés. Plaque
 
 ## Progression du 23 décembre 2026 — inventaire massique partiel des composants
 
-Un registre de 25 lignes consolide les masses issues des études existantes. Il distingue les masses théoriques de profilés, les hypothèses de mécanisme mobile, les masses calculées des vis et arbres, les options moteur/réducteur issues des écrans catalogue et les composants dont la masse manque encore.
+Le premier registre V1 comportait 25 lignes; il est depuis passé à 26 lignes afin de séparer le chariot de réglage du banc du sous-ensemble mobile de levage. Il distingue les masses théoriques de profilés, les hypothèses de mécanisme mobile, les masses calculées des vis et arbres, les options moteur/réducteur issues des écrans catalogue et les composants dont la masse manque encore.
 
-La masse de mécanisme de **17,1 kg** a été clarifiée : elle représente uniquement une hypothèse d'ensemble mobile composée d'un chariot de 15,0 kg, de six rouleaux de 0,20 kg et de deux suiveurs de 0,45 kg. Elle n'est pas la masse du portique ou de toute la transmission. Le registre contient aussi une masse estimée de 1,971 kg par vis TR24×5 (deux vis) et 0,991 kg pour l'arbre transversal. L'arbre d'entrée estimé à 0,345 kg reste hors du sous-total partiel en raison d'une frontière d'interface non clarifiée.
+La masse de mécanisme de **17,1 kg** a été clarifiée : elle représente uniquement le groupe mobile de levage simulé, composé du corps `lift_carriage` de 15,0 kg, de six rouleaux de 0,20 kg et de deux suiveurs de 0,45 kg. Elle n'est pas la masse du chariot horizontal de réglage du banc, ni celle du portique ou de toute la transmission. Le registre contient aussi une masse théorique de 1,971 kg par vis TR24×5 (deux vis) et 1,032 kg pour la barre principale Ø18 × 516,5 mm de l'arbre transversal V3. L'arbre d'entrée estimé à 0,370 kg par l'enveloppe V3 reste hors du sous-total partiel en raison d'une frontière d'interface non clarifiée.
 
 Les options moteur M400/M750 et quatre options de réducteur restent alternatives et non sélectionnées. Douze roulements sont identifiés mais leurs masses unitaires ne sont pas renseignées. Le planning instrument compte 13 canaux d'appareils, eux aussi sans masse fournisseur.
 
-Le sous-total partiel de 63,89–111,08 kg couvre uniquement les membres rectilignes du portique selon les variantes de sections, l'ensemble mobile supposé, les deux enveloppes de vis et l'arbre transversal. Il ne constitue pas une masse totale : l'actionneur, les moteurs/réducteurs, les engrenages, les roulements, les capteurs, les carters, les ancrages, l'outillage et les accessoires ne sont pas inclus. Douze lignes restent sans masse et aucun centre de gravité global n'est défini. Sept tests ciblés de registre passent.
+Le sous-total partiel initial V1 était de 63,89–111,08 kg. Après intégration V2 des longerons à Y=±300 mm et mise à jour de l'arbre V3, il est maintenant de 64,62–112,53 kg; il couvre uniquement les membres tubulaires selon les variantes, le groupe mobile simulé, les deux enveloppes de vis et la barre d'arbre transversale. Il ne constitue pas une masse totale : l'actionneur, les moteurs/réducteurs, les engrenages, les roulements, les capteurs, les carters, les ancrages, l'outillage et les accessoires ne sont pas inclus. Treize lignes restent sans masse et aucun centre de gravité global n'est défini. Sept tests ciblés de registre passent.
 
 **Suite logique :** figer les frontières physiques et références commandables, obtenir les masses fabricant manquantes, calculer les masses CAO des pièces conçues, puis déterminer les centres de gravité et organiser la pesée des sous-ensembles réels.
 
@@ -196,8 +196,36 @@ Le CG du groupe mobile de 17,1 kg a été extrait des inerties du modèle MuJoCo
 
 La paire de vis détaillée possède un CG géométrique d'enveloppe de `(-220 ; -27,565 ; 12) mm` dans son repère source. Le calcul pondère le noyau Ø18,5 mm et la partie filetée assimilée à un cylindre Ø24 mm. Les masses restent une approximation pleine et non une masse fabricant.
 
-L'audit met en évidence une divergence géométrique : axes de vis à 280 mm dans la CAO du portique, contre 440 mm dans le module détaillé. Une rotation d'axes Y vers Z serait possible, mais une transformation rigide ne peut pas modifier l'entraxe de 160 mm. Les enveloppes visuelles du banc (260 mm) ne correspondent pas non plus au noyau détaillé (620 mm). Le CG global n'est donc pas assemblable à ce stade.
+Cette première comparaison V1 a ensuite été corrigée : les 280 mm sont la portée des appuis métrologiques suivant X et les 440 mm sont l'écartement des vis suivant Y après rotation du module. Ils sont perpendiculaires et coexistent dans la transformation candidate V2; la maquette V2 utilise maintenant la longueur réelle d'enveloppe détaillée de 620 mm. Le CG global reste ouvert en raison des masses et interfaces manquantes.
 
 Le registre de masse a été corrigé pour distinguer le mécanisme testé et le chariot de réglage du banc; une ligne supplémentaire sans masse a été ajoutée pour ce dernier. L'estimation de l'arbre d'entrée est actualisée à 0,370 kg selon l'enveloppe 150 mm de l'écran V3, sans être intégrée au sous-total. Vingt-sept tests ciblés passent après mise à jour.
 
-**Suite logique :** décider si le portique doit tester le module détaillé à entraxe 440 mm ou si le module doit être redimensionné pour le banc à 280 mm. Avant cette décision, ne pas créer de transformation globale ni calculer de CG d'assemblage ou de réactions gravitaires additionnelles.
+**Suite logique V1 (remplacée par l'implantation V2) :** réconcilier les dimensions et repères avant calcul de CG global. Cette étape est maintenant avancée par la transformation candidate V2; le débord de plaque de 15 mm par côté et le chemin d'effort restent à résoudre.
+
+
+## Progression du 23 décembre 2026 — intégration V2 du module dans le portique
+
+La divergence apparente entre les entraxes est résolue par l'orientation réelle des sous-ensembles : les 280 mm correspondent à l'écartement des deux appuis métrologiques suivant X, alors que les 440 mm correspondent à l'écartement des deux vis suivant Y après rotation du module. Une transformation rigide candidate est définie : rotation de +90° autour de Z, puis translation `(-100, +220, +128) mm`. Les axes des vis deviennent parallèles à X, séparés de 440 mm suivant Y; l'arbre transversal devient parallèle à Y.
+
+Une nouvelle maquette V2 a été générée en Blender 5.2.6 (BLEND, GLB, rendu PNG et manifeste JSON). Les deux vis sont représentées horizontalement selon les axes du module V3; les quatre pieds de sa plaque sont aux coordonnées transformées `(±355, ±300, 68) mm`. Les longerons du portique ont été déplacés de Y=±270 à Y=±300 mm et les traverses de base passent à une portée physique de 650 mm, afin de porter les quatre pieds de 42 mm sur des longerons de 50 mm. Le modèle poutres 3D V2 a reçu le même changement de coordonnées; le poids propre est en cours de recalcul.
+
+La plaque du module transformée mesure 790×680 mm dans le plan. Elle dépasse l'enveloppe de profondeur nominale de 650 mm de 15 mm de chaque côté, même si les quatre pieds restent dans l'enveloppe des longerons. Ce débord et le chemin d'effort entre cassettes, appuis des cellules et bâti doivent être traités au fit-up; aucune liaison ou résistance n'est validée.
+
+Le CG de la paire d'enveloppes de vis devient `(-72,435 ; 0 ; 140) mm` dans le repère candidat du portique. Celui de la barre transversale V3 est `(163 ; 0 ; 140) mm`. Il s'agit de centroïdes géométriques locaux transformés, pas de la masse ou du CG de l'assemblage complet. La masse de la barre Ø18 est mise à jour à 1,032 kg pour 516,5 mm. Le CG global du banc reste inconnu.
+
+**Suite logique :** résoudre le débord de plaque de 15 mm, vérifier les portées des quatre pieds et détailler le chemin de mesure sans modifier la portée métrologique de 280 mm. Ensuite seulement, finaliser les masses manquantes et les réactions avec le bâti V2 actualisé.
+
+
+## Progression du 23 décembre 2026 — portique V2, poids propre et réactions aux quatre pieds
+
+La maquette CAO V2 du portique a été générée dans Blender 5.2.6 (BLEND, GLB, PNG et manifeste). Elle applique la transformation candidate du module V3 : rotation de +90° autour de Z, translation `(-100, +220, +128) mm`. Les 280 mm entre appuis métrologiques restent sur X; les axes des deux vis, écartés de 440 mm, sont maintenant sur Y et parallèles à X. Ces dimensions sont orthogonales et non contradictoires.
+
+Les quatre pieds de la plaque du module sont transformés en `(±355, ±300, 68) mm`. Les longerons longitudinaux du portique sont donc déplacés de Y=±270 à Y=±300 mm; les traverses de base atteignent 650 mm de portée physique. Les quatre pieds de 42 mm sont centrés sur des longerons de 50 mm. La plaque du module mesure 790×680 mm et déborde de 15 mm de chaque côté en profondeur au-delà de l'empreinte du portique. En plus, l'enveloppe du réducteur central pénètre de 4 mm dans la plaque de fondation. Ces deux interférences de packaging et le chemin d'effort restent à traiter avant toute liaison détaillée.
+
+Le modèle poutres spatial V2 a été recalculé sur 486 cas et passe les équilibres globaux. Le modèle de poids propre porte 162 cas : masse théorique des seuls tubes 42,55–90,46 kg, poids propre 417,3–887,1 N, CG Z 314,31–541,98 mm. Les sections demeurent des variantes candidates sans choix.
+
+Un nouvel extracteur V2 conserve 162 cas complets avec les réactions simultanées des quatre pieds, soit 648 lignes pied/cas. Il inclut le poids propre des seuls membres RHS/SHS. L'enveloppe verticale combinée est de 1,408 à 2,487 kN par pied; l'équilibre vertical maximal est meilleur que 10⁻⁹ N et les résidus globaux sont également très faibles. Les appuis `pinned` et `fixed` restent idéalisés. Les masses du module, carters, capteurs, actionneur, plaque de base, boulonnerie, soudures, ancrages et le support béton ne sont pas encore intégrés. Ces réactions restent des sorties préliminaires de poutres, pas des efforts d'ancrage ou des charges admissibles.
+
+Le sous-total massique partiel mis à jour est 64,62–112,53 kg (tubes, groupe mobile simulé de 17,1 kg, paire de vis et barre d'arbre V3 de 516,5 mm). Le CG global de l'assemblage reste inconnu. 67 tests ciblés couvrent la CAO V2, l'intégration, les CG locaux, l'inventaire, le poids propre, le modèle structural et l'extraction des réactions, y compris les deux interférences de packaging.
+
+**Suite logique :** résoudre le débord de la plaque de 15 mm, confirmer les surfaces et interfaces réelles des quatre appuis du module, puis intégrer la masse/CG des sous-ensembles physiques. Les assemblages, le contact de plaque, les ancrages et la dalle doivent être dimensionnés séparément et revus avant fabrication ou mise en charge.
