@@ -131,3 +131,14 @@ L'audit identifie 30 combinaisons avec interférence d'enveloppe au raccord mont
 Le rapport, le CSV et le générateur sont dans simulation/results/tr24x5_bench_integrated_fitup_v1/ et simulation/experiments/mechanical-design/audit_tr24x5_bench_integrated_fitup_v1.py. Cinq tests spécifiques passent. Aucun profilé ou assemblage n'est sélectionné ; les matériaux réels, tolérances/rayons, mesures d'atelier/dalle, détails de liaison, combinaisons de charges et revue indépendante restent manquants.
 
 **Suite logique :** reprendre d'abord l'architecture géométrique du pied et la localisation des ancrages à partir d'un relevé réel de la dalle et des membres, puis harmoniser les coupes des raccords haut et bas avec les profils réellement obtenus. Ne pas lancer la FEA locale, percer ou fabriquer tant que ces entrées ne sont pas établies.
+
+
+## Progression du 23 décembre 2026 — zones libres et exclusion des anciens repères d'ancrage
+
+La fiche atelier/dalle a été relue : le statut reste UNSURVEYED et aucun des champs géométriques, béton, armatures ou réseaux de la dalle n'est renseigné. Il n'est donc pas possible de choisir une position d'ancrage ou de redessiner une platine réelle.
+
+Un écran géométrique a été ajouté dans simulation/experiments/mechanical-design/screen_tr24x5_foot_anchor_clearance_windows_v1.py. Il soustrait les enveloppes extérieures d'une traverse transversale et de deux longerons de l'empreinte visuelle héritée de 160×650 mm. Deux couloirs latéraux centraux restent libres par section candidate : largeur brute 55/50/40 mm et longueur 490/480/460 mm pour SHS 50×50×4, SHS 60×60×4 et SHS 80×80×5. Les deux anciens marqueurs (0, ±275 mm) sont à l'intérieur des enveloppes des deux membres croisés dans les trois variantes : ils ne sont ni des trous ni des positions d'ancrage utilisables.
+
+Le rapport SVG, CSV, JSON et Markdown se trouve dans simulation/results/tr24x5_foot_anchor_clearance_windows_v1/. Six tests spécifiques passent. Ces couloirs ne prouvent pas qu'un ancrage peut y être installé : diamètre, rondelle, produit, distances minimales, épaisseur réelle de platine, béton, rives, ferraillage, réseaux et efforts combinés ne sont pas connus.
+
+**Suite logique :** comparer des architectures de pied qui déplacent les zones de fixation hors des enveloppes des profilés (oreilles/ailes extérieures, platine continue adaptée, ou appuis distincts), sans fixer de trous ni de dimensions avant le relevé de dalle et la définition du produit d'ancrage. Le choix restera suspendu à ces données et à une revue indépendante.
