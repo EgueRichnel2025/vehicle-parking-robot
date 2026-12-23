@@ -28,8 +28,8 @@ P26,motor_reference_power,500,W,GENERIC_REFERENCE_TARGET_ONLY,false,docs/mechani
 P27,motor_reference_speed,1500,rpm,GENERIC_REFERENCE_TARGET_ONLY,false,docs/mechanical/motor-gearbox-sizing-v1.md,Commercial motor specification
 P28,motor_reference_nominal_torque,3.1831,N.m,MODEL_DERIVED_REFERENCE_VALUE,false,docs/mechanical/tr24x5-motor-reduction-ratio-sensitivity-v1.md,Verified manufacturer rating
 P29,motor_supply_voltage_candidate,48 V,candidate_class,UNCONFIRMED_SYSTEM_TARGET,false,docs/mechanical/motor-gearbox-sizing-v1.md,Measured battery bus range
-P30,duty_cycle_timing,"8 lift / 8 lower / 7 non-motion",s,SIMPLIFIED_DUTY_SCENARIO,false,docs/mechanical/mechanical-loss-duty-qualification-v1.md,Real operating sequence
-P31,cycles_per_hour_sweep,"1;2;4;6;10;20;40",cycles/hour,SENSITIVITY_SWEEP_NOT_OPERATING_REQUIREMENT,false,simulation/results/mechanical_loss_duty_sweep_v1.json,Operational usage specification
+P30,duty_cycle_timing,"8 lift / 7 upper non-motion / 8 lower",s,SIMPLIFIED_DUTY_SCENARIO,false,"docs/mechanical/mechanical-loss-duty-qualification-v1.md;simulation/inputs/mechanical-design/tr24x5_operating_cycle_definition_v1.json",Approved operating sequence and measured brake/lock states
+P31,cycles_per_hour_sweep,"1;2;4;6;10;20;40",cycles/hour,SENSITIVITY_SWEEP_NOT_OPERATING_REQUIREMENT,false,"simulation/results/mechanical_loss_duty_sweep_v1.json;simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_frequency_scenarios_v1.csv",Operational throughput requirement and intended service life
 P32,moving_mechanism_subassembly_mass,17.1,kg,MODEL_MASS_ASSUMPTION,false,docs/mechanical/tr24x5-twin-screw-loadshare-and-crossshaft-impact-v1.md,Measured complete moving assembly
 P33,gearbox_belt_shaft_rotational_inertia,,kg.m2,UNKNOWN,false,simulation/results/motor_gearbox_sizing_v1.json,Component inertia data
 P34,actual_motor_torque_speed_curve,,manufacturer_curve,UNKNOWN,false,docs/mechanical/tr24x5-motor-reduction-ratio-sensitivity-v1.md,Official manufacturer curve

@@ -78,7 +78,8 @@ def test_all_four_historical_load_cases_remain_distinct_and_unapproved():
     assert len({case["id"] for case in cases}) == 4
     assert all("UNVERIFIED" in case["status"] or "UNCALIBRATED" in case["status"] or "SEPARATE" in case["status"] for case in cases)
     assert "Do not assume 50/50" in data["application_pre_screen_inputs"]["load_model_boundary"]
-    assert data["application_pre_screen_inputs"]["duty_cycle_status"].startswith("NO_APPROVED_CYCLE")
+    assert "NOT_APPROVED" in data["application_pre_screen_inputs"]["duty_cycle_status"]
+    assert data["application_pre_screen_inputs"]["kinematic_reference_profile"]["status"] == "ANALYTICAL_KINEMATICS_ONLY_NOT_NCP_LOAD_TRACE"
 
 
 def test_fifteen_manufacturer_questions_and_thirty_six_request_lines_exist():

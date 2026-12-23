@@ -58,8 +58,14 @@ def build() -> dict:
         and gearbox["input_clamping_system_diameter_mm"] == 19.0
         and gearbox["input_clamping_system_code"] == "E"
     )
-    duty_cycle_missing = data["application_pre_screen_inputs"]["duty_cycle_status"].startswith(
-        "NO_APPROVED_CYCLE"
+    duty_status = data["application_pre_screen_inputs"]["duty_cycle_status"]
+    duty_cycle_missing = (
+        "NO_APPROVED_CYCLE" in duty_status
+        or "NOT_APPROVED" in duty_status
+    )
+    kinematic_cycle_only = (
+        data["application_pre_screen_inputs"].get("kinematic_reference_profile", {}).get("status")
+        == "ANALYTICAL_KINEMATICS_ONLY_NOT_NCP_LOAD_TRACE"
     )
     doc_exists = DOC.exists()
     result = {
@@ -77,13 +83,14 @@ def build() -> dict:
         "exact_motor_corrections": exact_motor_corrections,
         "candidate_configuration_complete": candidate_configuration_complete,
         "application_duty_cycle_missing": duty_cycle_missing,
+        "kinematic_reference_cycle_exists_but_is_not_ncp_load_trace": kinematic_cycle_only,
         "request_document_exists": doc_exists,
         "all_decision_gates_closed": all_gates_closed,
         "submission_controls_confirm_no_send": no_submission_claimed,
         "submission_control": controls,
         "decision_gates": gates,
         "blockers": [
-            "No approved torque/speed/time trace or cycle repetition rate.",
+            "A kinematic-only reference trace exists, but there is no approved torque/speed/time load trace or cycle repetition requirement.",
             "No verified motor-specific Neugart adapter geometry or Tec Data Finder product code.",
             "Motor shaft axial length and usable engagement dimensions require interpretation from exact drawing and STEP.",
             "Motor key/clamp compatibility and clamping installation torque require manufacturer confirmation.",
@@ -107,6 +114,7 @@ def build() -> dict:
         and all(exact_motor_corrections.values())
         and candidate_configuration_complete
         and duty_cycle_missing
+        and kinematic_cycle_only
         and doc_exists
         and all_gates_closed
         and no_submission_claimed

@@ -42,11 +42,18 @@
     "continuous_stall_current_Arms": 21.7,
     "peak_current_Arms": 56.7,
     "torque_constant_Nm_per_Arms": 0.138,
-    "rotor_inertia_kg_m2": 0.000097,
+    "rotor_inertia_kg_m2": 9.7e-05,
     "thermal_resistance_mounted_C_per_W": 1.04,
     "thermal_time_constant_min": 22,
-    "reference_heat_sink_mm": [240, 240, 6],
-    "ambient_operating_temperature_C": [0, 40],
+    "reference_heat_sink_mm": [
+      240,
+      240,
+      6
+    ],
+    "ambient_operating_temperature_C": [
+      0,
+      40
+    ],
     "maximum_altitude_m": 1000,
     "maximum_relative_humidity_percent_non_condensing": 85,
     "insulation_class": "F (155 °C)",
@@ -64,7 +71,12 @@
       "additional_thread_callout": "M5 depth 10 shown on drawing; exact relationship to the four Ø6.5 holes must be confirmed from the drawing/CAD",
       "shaft_key": "6 h9, supplied separately and not installed",
       "shaft_seal": "supplied separately and not installed",
-      "axial_shaft_dimensions_on_drawing_mm": ["40 ±1", "25", "9.5", "3"],
+      "axial_shaft_dimensions_on_drawing_mm": [
+        "40 ±1",
+        "25",
+        "9.5",
+        "3"
+      ],
       "shaft_length_field_status": "DO_NOT_ENTER_UNVERIFIED_INTERPRETATION_IN_TDF; ask Neugart to identify motor shaft length, usable length and centering dimensions from exact drawing and STEP model"
     },
     "brake": {
@@ -83,7 +95,10 @@
   },
   "candidate_drive_context_not_selected": {
     "model_candidate": "MBDV-520AC-H01",
-    "main_bus_range_VDC": [24, 60],
+    "main_bus_range_VDC": [
+      24,
+      60
+    ],
     "continuous_current_Arms": 20,
     "peak_current_Arms": 60,
     "current_matching": {
@@ -110,7 +125,7 @@
       {
         "id": "mujoco_720kg_sf2",
         "aggregate_pair_screw_torque_Nm": 5.6167,
-        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 1.6520,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 1.652,
         "service_factor_already_included": true,
         "status": "UNVERIFIED_MODEL_SENSITIVITY_NOT_RATED_LOAD"
       },
@@ -124,13 +139,24 @@
       {
         "id": "analytical_worst_arm_pair_no_motor_sf",
         "aggregate_pair_screw_torque_Nm": 6.8458436177,
-        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 2.0134834170,
+        "required_motor_torque_at_4_to_1_Nm_with_0_85_assumption": 2.013483417,
         "service_factor_already_included": false,
         "status": "SEPARATE_ANALYTICAL_MODEL_NOT_COMBINED_WITH_MUJOCO_CASES"
       }
     ],
     "load_model_boundary": "Aggregate torque of both screws only. Do not assume 50/50 branch torque sharing. Downstream distribution torque, losses, branch loads, imbalance, jam and synchronization are not yet determined.",
-    "duty_cycle_status": "NO_APPROVED_CYCLE_OR_REPETITION_RATE; time histories and cycles-per-hour must be established before final NCP sizing."
+    "duty_cycle_status": "KINEMATIC_REFERENCE_PROFILE_GENERATED_BUT_NOT_APPROVED; 8 s lift + 7 s unallocated non-motion + 8 s lower, with cubic and quintic kinematic variants. No torque/current/temperature trace, brake/lock sequence or measured cycle exists.",
+    "kinematic_reference_profile": {
+      "definition": "simulation/inputs/mechanical-design/tr24x5_operating_cycle_definition_v1.json",
+      "trace": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_kinematic_trace_v1.csv",
+      "frequency_scenarios": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_frequency_scenarios_v1.csv",
+      "sample_period_s": 0.01,
+      "profile_variants": [
+        "legacy_cubic_smoothstep",
+        "quintic_zero_endpoint_acceleration"
+      ],
+      "status": "ANALYTICAL_KINEMATICS_ONLY_NOT_NCP_LOAD_TRACE"
+    }
   },
   "manufacturer_questions": [
     {
@@ -250,9 +276,18 @@
     "catalogue_service_life_h": 20000,
     "service_life_requires_application_specific_NCP": true,
     "backlash_max_arcmin": 10,
-    "torsional_stiffness_Nm_per_arcmin": [2.0, 2.7],
-    "input_inertia_kg_cm2_reference_clamp": [0.085, 0.149],
-    "average_idle_torque_Nm_reference": [0.10, 0.15],
+    "torsional_stiffness_Nm_per_arcmin": [
+      2.0,
+      2.7
+    ],
+    "input_inertia_kg_cm2_reference_clamp": [
+      0.085,
+      0.149
+    ],
+    "average_idle_torque_Nm_reference": [
+      0.1,
+      0.15
+    ],
     "maximum_input_bending_moment_Nm": 12,
     "maximum_output_radial_force_N": 700,
     "maximum_output_axial_force_N": 800,
@@ -263,7 +298,10 @@
     "housing_diameter_mm": 60,
     "housing_mounting_threads": "4 x M5 x 8",
     "protection_class": "IP54",
-    "temperature_range_C": [-25, 90],
+    "temperature_range_C": [
+      -25,
+      90
+    ],
     "standard_lifetime_grease": true,
     "installation_position": "Any",
     "catalogue_data_note": "Values are catalogue references based on reference clamping system where stated; ratio-dependent values and lifetime suitability require Tec Data Finder/NCP exact configuration."
@@ -304,6 +342,8 @@
     "Do not assume 50/50 torque sharing between two screws.",
     "The motor brake rating has a document revision discrepancy; confirm the exact orderable variant in writing.",
     "The motor's rated, continuous-stall and peak current requirements must be checked against the selected drive and its thermal limits.",
-    "No gearbox, motor, drive, brake or drivetrain component is selected; no design, testing, fabrication or loading release is granted."
+    "No gearbox, motor, drive, brake or drivetrain component is selected; no design, testing, fabrication or loading release is granted.",
+    "A 100 Hz analytical kinematic reference trace now exists for cubic and quintic motion profiles; it has no time-resolved torque, current, temperature or brake/lock measurements and is not a recorded NCP load trace.",
+    "For 1–40 cycles/h sensitivity schedules, additional inter-cycle waiting is included after the 23 s reference cycle; the wait-state allocation is not an operating requirement."
   ]
 }

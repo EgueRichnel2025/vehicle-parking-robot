@@ -1,0 +1,63 @@
+{
+  "schema": "tr24x5_operating_cycle_audit_v1",
+  "status": "KINEMATIC_REFERENCE_DATASET_AUDITED_NO_OPERATING_APPROVAL",
+  "audit_pass": true,
+  "checks": {
+    "expected_profiles_present": true,
+    "sample_count_per_profile": true,
+    "timestamps_strictly_increasing_and_uniform": true,
+    "all_three_segments_present": true,
+    "load_and_thermal_channels_left_blank": true,
+    "signed_speed_convention_consistent": true,
+    "frequency_scenarios_present": true,
+    "inter_cycle_wait_nonnegative": true,
+    "cubic_to_quintic_peak_speed_ratio_1_25": true,
+    "all_selection_and_release_gates_closed": true,
+    "documentation_present": true
+  },
+  "profile_count": 2,
+  "sample_count_per_profile": {
+    "quintic_zero_endpoint_acceleration": 2301,
+    "legacy_cubic_smoothstep": 2301
+  },
+  "total_trace_rows": 4602,
+  "frequency_scenario_rows": 14,
+  "segment_rows": 6,
+  "blank_load_channels": [
+    "motor_torque_Nm",
+    "gearbox_output_torque_Nm",
+    "left_screw_torque_Nm",
+    "right_screw_torque_Nm",
+    "motor_current_Arms",
+    "dc_bus_voltage_V",
+    "motor_temperature_C",
+    "gearbox_temperature_C"
+  ],
+  "decision_gates": {
+    "operating_cycle_approved": false,
+    "measured_motion_trace_available": false,
+    "time_resolved_load_trace_available": false,
+    "left_right_screw_torque_measured": false,
+    "motor_current_trace_available": false,
+    "thermal_cycle_verified": false,
+    "brake_and_lock_sequence_verified": false,
+    "neugart_ncp_import_schema_confirmed": false,
+    "ncp_sizing_completed": false,
+    "gearbox_selected": false,
+    "dimensioning_authorized": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "limitations": [
+    "A passing audit checks only dataset integrity and provenance; it does not approve an operating cycle.",
+    "No measured load-time history, current trace, thermal trace or brake/lock sequence exists.",
+    "The trace is analytical kinematics only and must not be imported as a final NCP load cycle."
+  ],
+  "outputs": {
+    "trace": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_kinematic_trace_v1.csv",
+    "frequency": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_frequency_scenarios_v1.csv",
+    "segments": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_segment_register_v1.csv",
+    "summary": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_v1.json",
+    "audit": "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_audit_v1.json"
+  }
+}
