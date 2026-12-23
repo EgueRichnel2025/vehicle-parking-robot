@@ -1,0 +1,175 @@
+{
+  "schema": "tr24x5_synchronized_acquisition_protocol_v1",
+  "revision": 1,
+  "status": "PREPARED_NO_PHYSICAL_TEST_AUTHORIZED",
+  "scope": "Metrology and data-acquisition preparation for one cassette with two TR24x5 screws. This record does not define a rated load, approve a test frame, or authorize motion or loading.",
+  "source_records": [
+    "simulation/results/tr24x5_dual_screw_bench_instrumentation_v1/tr24x5_dual_screw_bench_instrumentation_v1.json",
+    "simulation/results/tr24x5_dual_screw_loadshare_measurement_analysis_v1.json",
+    "simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v1.csv",
+    "simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_v1.json",
+    "simulation/inputs/mechanical-design/tr24x5_neugart_ple060_configuration_request_v1.json",
+    "docs/mechanical/mechanical-loss-test-protocol-v1.md",
+    "docs/mechanical/tr24x5-dual-screw-loadshare-measurement-v1.md"
+  ],
+  "measurement_status": {
+    "physical_test_performed": false,
+    "measurement_rows_available": 0,
+    "sensor_models_selected": false,
+    "daq_model_selected": false,
+    "calibration_certificates_available": false,
+    "test_frame_structurally_approved": false,
+    "test_procedure_approved": false,
+    "test_authorized": false
+  },
+  "measurement_objectives": [
+    "Measure left and right support reactions simultaneously to quantify static load sharing.",
+    "Measure left and right screw torques simultaneously without assuming equal torque sharing.",
+    "Measure left and right screw speeds and their phase/synchronization difference.",
+    "Measure actuator force and actual ram eccentricity independently of support reactions.",
+    "Capture motor/drive electrical, speed, position, brake/lock and temperature channels during an approved complete cycle.",
+    "Preserve raw synchronized samples, calibration identifiers, uncertainty, configuration revision and operating conditions."
+  ],
+  "model_envelopes_not_test_limits": {
+    "static_dual_support_model": {
+      "maximum_single_support_reaction_N": 6074.982642857143,
+      "maximum_total_support_reaction_N": 7230.951,
+      "maximum_actuator_reference_force_N": 7063.2,
+      "maximum_single_screw_torque_Nm": 2.1918899426331686,
+      "source": "tr24x5_dual_screw_bench_instrumentation_v1",
+      "classification": "STATIC_MODEL_SENSITIVITY_NOT_MEASURED_LOAD"
+    },
+    "separate_drive_sizing_models": [
+      {
+        "case_id": "mujoco_720kg_sf2",
+        "aggregate_pair_screw_torque_Nm": 5.6167,
+        "service_factor_already_included": true,
+        "branch_torque_split": "UNKNOWN_NOT_ASSUMED_EQUAL",
+        "classification": "MODEL_SENSITIVITY_NOT_MEASURED_LOAD"
+      },
+      {
+        "case_id": "mujoco_720kg_damping002_sf2",
+        "aggregate_pair_screw_torque_Nm": 10.9816,
+        "service_factor_already_included": true,
+        "branch_torque_split": "UNKNOWN_NOT_ASSUMED_EQUAL",
+        "classification": "UNCALIBRATED_DAMPING_SENSITIVITY_NOT_MEASURED_LOSS"
+      }
+    ],
+    "interpretation": "The static load-share model and the drive sizing model have different boundaries and must not be merged. The aggregate pair torque is not divided by two. Until branch torque is measured or rigorously bounded, either branch may need to be instrumented against the full aggregate sensitivity envelope."
+  },
+  "sensor_range_reconciliation": {
+    "previous_static_screen_screw_transducer_candidate_Nm": [-5.0, 5.0],
+    "previous_candidate_basis": "Static twin-screw load-share model only; maximum branch torque 2.192 Nm.",
+    "unresolved_dynamic_branch_bound_Nm": 10.9816,
+    "provisional_full_cycle_transducer_discussion_range_Nm": [-20.0, 20.0],
+    "provisional_full_cycle_range_utilization_at_known_unresolved_bound_percent": 54.908,
+    "low_torque_loss_test_range_candidate_Nm": [-5.0, 5.0],
+    "range_decision_status": "NO_SENSOR_SELECTED; ±5 Nm is not accepted as a universal full-cycle range. ±20 Nm is a discussion candidate only and does not include unknown impact or transient overshoot.",
+    "required_action": "Obtain the approved torque-time envelope, confirm transducer overload/fatigue capacity, shaft interfaces, speed rating, bandwidth, zero drift and uncertainty before ordering."
+  },
+  "acquisition_modes": {
+    "static_load_share": {
+      "purpose": "Quasi-static characterization of support reactions and torque split.",
+      "minimum_simultaneous_analog_channels": 6,
+      "required_channels": ["LC-L", "LC-R", "LC-ACT", "TC-L", "TC-R", "POS-Z"],
+      "additional_channels": ["POS-E", "ENC-L", "ENC-R", "TEMP-L-BEARING", "TEMP-R-BEARING"],
+      "analog_sample_rate_Hz": 1000,
+      "encoder_hardware_capture_Hz_minimum": 100000,
+      "minimum_repetitions_per_approved_point": 3,
+      "stable_window_selection": "Choose a stable interval only after speed and force settle; preserve the complete raw time history and record the exact start/end sample indices. The prior V1 stable-window analyzer is for quasi-static raising comparison only."
+    },
+    "complete_drive_cycle": {
+      "purpose": "Measure time-dependent motor/drive/gearbox/two-screw behavior after separate structural and safety approval.",
+      "minimum_synchronous_high_speed_analog_channels": 9,
+      "required_channels": ["LC-L", "LC-R", "LC-ACT", "TC-L", "TC-R", "VBUS", "IBUS", "POS-Z", "POS-E"],
+      "optional_direct_measurement_channels": ["TC-M", "TC-G", "I-PHASE-U", "I-PHASE-V", "I-PHASE-W"],
+      "speed_channels": ["ENC-M", "ENC-G", "ENC-L", "ENC-R"],
+      "temperature_channels": ["TEMP-MOTOR-CASE", "TEMP-MOTOR-WINDING", "TEMP-DRIVE", "TEMP-GEARBOX", "TEMP-L-BEARING", "TEMP-R-BEARING", "TEMP-L-NUT", "TEMP-R-NUT", "TEMP-AMBIENT"],
+      "digital_event_channels": ["DRIVE-ENABLE", "DRIVE-FAULT", "BRAKE-COMMAND", "BRAKE-FEEDBACK", "LOCK-FEEDBACK", "E-STOP", "GUARD-INTERLOCK", "CYCLE-MARKER"],
+      "high_speed_analog_sample_rate_Hz": 1000,
+      "temperature_sample_rate_Hz_minimum": 10,
+      "encoder_hardware_capture_Hz_minimum": 100000,
+      "maximum_analog_channel_aperture_skew_us_target": 100,
+      "digital_event_timestamp_error_ms_target": 1,
+      "analog_front_end": "Simultaneous-sampling or characterized phase-matched inputs; isolated conditioning, correct bridge excitation, anti-alias filtering and common hardware clock.",
+      "rate_note": "1000 Hz is inherited from the existing preliminary bench instrumentation screen. Confirm sensor/DAQ bandwidth and transient needs before final acquisition design; temperature channels may be slower but must use the same traceable time base."
+    }
+  },
+  "metrology_and_calibration": {
+    "force": "Calibrate each load-cell plus amplifier/channel chain in its installed load direction over the approved working range. Document zero, ascending/descending points, hysteresis, repeatability, creep, temperature effects, overload rating, side-load sensitivity and mounting stack.",
+    "torque": "Calibrate each transducer plus coupling/amplifier chain in both torque directions. Record zero, ascending/descending points, hysteresis, repeatability, speed rating, torsional stiffness, overload/fatigue limits and alignment sensitivity.",
+    "speed": "Verify encoder pulses/revolution, direction, index and measured shaft speed against an independent reference. Record counter rollover and edge timestamp behavior.",
+    "position": "Calibrate linear position against traceable length references across the complete range; define zero and positive eccentricity direction.",
+    "electrical": "Verify voltage/current sensor polarity, range, bandwidth, isolation, scaling and phase-current acquisition against calibrated references. Do not infer motor torque from current unless the exact motor/drive torque constant and control mapping are independently validated.",
+    "temperature": "Record sensor type, wiring, channel, location, response time, calibration and attachment method; identify winding temperature source (embedded sensor or indirect estimate).",
+    "uncertainty": "Prepare a per-channel uncertainty budget including calibration, DAQ resolution, amplifier gain, repeatability, alignment, cross-talk, thermal drift and bandwidth. The existing load-cell target ≤1% of reading and torque target ≤0.05% FS are preliminary metrology targets only; demonstrate the achieved uncertainty at the actual working point.",
+    "calibration_traceability": "No measurement is accepted for model calibration unless the calibration certificate ID, due date, range, uncertainty and installed channel mapping are recorded."
+  },
+  "time_base_and_raw_data": {
+    "master_clock": "One hardware DAQ clock or demonstrably synchronized hardware clocks for all analog, encoder and digital-event channels.",
+    "sample_index": "Monotonic integer sample counter retained in every exported high-speed row.",
+    "time_monotonic_s": "Seconds from a hardware acquisition start trigger; must be strictly increasing and never reconstructed from wall-clock time alone.",
+    "timestamp_iso": "UTC wall-clock timestamp for traceability, in addition to monotonic sample time.",
+    "pre_trigger_capture": "Capture and retain pre-trigger data for start, stop, drive fault, brake and E-stop events where hardware supports it.",
+    "raw_data_policy": "Keep unfiltered native acquisition files read-only. Export CSV copies for analysis. Derived filters, resampling, offsets and torque estimates must be stored separately with processing metadata.",
+    "synchronization_marker": "Record a common hardware marker at cycle start and all state transitions; preserve digital edge timestamps.",
+    "data_integrity": "Store configuration ID, sensor serial numbers, calibration IDs, DAQ clock ID, sample rates, channel scales, firmware/software versions, operator, date, ambient conditions and raw-file SHA-256."
+  },
+  "test_readiness_and_safety": {
+    "readiness_checklist_file": "simulation/inputs/mechanical-design/tr24x5_pretest_readiness_checklist_v1.csv",
+    "test_matrix_file": "simulation/inputs/mechanical-design/tr24x5_acquisition_test_matrix_v1.csv",
+    "mandatory_independent_review": true,
+    "no_person_under_or_inside_loaded_frame": true,
+    "vehicle_excluded_from_first_bench": true,
+    "independent_mechanical_load_retention_required": true,
+    "independent_travel_stops_required": true,
+    "independent_force_limit_and_emergency_stop_required": true,
+    "guards_and_exclusion_zone_required": true,
+    "energy_isolation_and_safe_release_procedure_required": true,
+    "test_authorization_status": "NOT_GRANTED",
+    "release_conditions": [
+      "Frame, supports, base, anchors, actuator and every load-path component reviewed and approved for the proposed test configuration.",
+      "Sensor ranges, overload ratings, mounting and channel uncertainty reviewed against the approved test envelope.",
+      "Independent load retention, travel stops, force limiting, guarding, exclusion zone and emergency stop function verified.",
+      "Brake, mechanical lock, power-loss response and controlled unloading procedure independently reviewed.",
+      "DAQ synchronization, calibration, interlocks, stop thresholds and remote operation validated without applied test load.",
+      "A named competent test owner and independent reviewer sign the test-specific risk assessment and authorization."
+    ]
+  },
+  "data_acceptance_rules": [
+    "Do not combine unsynchronized left/right measurements into a single sample.",
+    "Do not infer 50/50 torque sharing or replace a missing branch sensor with half the total.",
+    "Do not use a clipped, saturated, uncalibrated or out-of-range channel.",
+    "Do not remove transient samples from the raw file; mark analysis windows separately.",
+    "Do not infer direct motor or gearbox torque from current without a verified calibration and model.",
+    "Do not infer screw thread friction from total screw torque unless matching bearing-only baseline, measured geometry and lubrication evidence exist.",
+    "Do not compare lowering or transient reversal with the existing quasi-static raising-only analyzer.",
+    "A dataset integrity audit does not authorize a physical test or validate a mechanical design."
+  ],
+  "decision_gates": {
+    "sensor_models_selected": false,
+    "torque_ranges_reconciled_with_approved_load_envelope": false,
+    "daq_architecture_selected": false,
+    "channel_calibration_completed": false,
+    "measurement_uncertainty_budget_approved": false,
+    "time_synchronization_verified": false,
+    "test_frame_and_load_path_approved": false,
+    "independent_safety_layers_verified": false,
+    "test_risk_assessment_approved": false,
+    "test_procedure_signed": false,
+    "physical_test_authorized": false,
+    "physical_measurements_available": false,
+    "motor_thermal_capacity_verified": false,
+    "gearbox_ncp_sizing_completed": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "limitations": [
+    "The earlier 10 kN support-cell and ±5 N·m torque-transducer choices are range screens only, not purchased or validated sensor selections.",
+    "The static dual-support model and the separate drive sizing model have different assumptions and cannot be merged into one approved load envelope.",
+    "The 10.9816 N·m pair torque sensitivity has no measured branch split; full branch torque must not be assumed equal.",
+    "No physical measurement row exists in the current static load-share or complete-cycle templates.",
+    "The existing static measurement analyzer compares only quasi-static raising windows; it does not validate lowering, acceleration, braking or emergency stops.",
+    "No structural capacity, load rating, test frame, sensor model, DAQ product, procedure approval or permission to lift is established by this protocol."
+  ]
+}

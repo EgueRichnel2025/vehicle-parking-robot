@@ -1,0 +1,73 @@
+{
+  "schema": "tr24x5_synchronized_acquisition_protocol_audit_v1",
+  "status": "ACQUISITION_PROTOCOL_PREPARED_NO_TEST_AUTHORIZED",
+  "audit_pass": true,
+  "checks": {
+    "channel_map_has_unique_ids": true,
+    "mandatory_channels_are_mapped": true,
+    "all_25_pretest_blockers_remain_unverified": true,
+    "test_matrix_is_prepared_not_authorized": true,
+    "legacy_templates_remain_empty": true,
+    "v2_drive_template_has_hardware_time_base_fields": true,
+    "static_mode_retains_existing_6_channel_requirement": true,
+    "cycle_mode_has_at_least_9_synchronous_analog_channels": true,
+    "cycle_mode_sample_rates_are_defined": true,
+    "previous_5Nm_candidate_range_conflict_is_flagged": true,
+    "known_unresolved_pair_torque_bound_is_preserved": true,
+    "all_test_and_release_gates_remain_closed": true,
+    "no_physical_test_is_claimed": true,
+    "protocol_document_exists": true
+  },
+  "channel_count": 35,
+  "duplicate_channel_ids": [],
+  "missing_mandatory_channels": [],
+  "pretest_blocking_items": 25,
+  "test_matrix_rows": 7,
+  "legacy_drive_template_rows": 0,
+  "v2_drive_template_rows": 0,
+  "static_loadshare_template_rows": 0,
+  "high_speed_analog_sample_rate_Hz": 1000,
+  "temperature_sample_rate_Hz_minimum": 10,
+  "encoder_capture_rate_Hz_minimum": 100000,
+  "previous_5Nm_transducer_candidate": [
+    -5.0,
+    5.0
+  ],
+  "unresolved_pair_torque_sensitivity_Nm": 10.9816,
+  "full_cycle_transducer_discussion_range_Nm": [
+    -20.0,
+    20.0
+  ],
+  "decision_gates": {
+    "sensor_models_selected": false,
+    "torque_ranges_reconciled_with_approved_load_envelope": false,
+    "daq_architecture_selected": false,
+    "channel_calibration_completed": false,
+    "measurement_uncertainty_budget_approved": false,
+    "time_synchronization_verified": false,
+    "test_frame_and_load_path_approved": false,
+    "independent_safety_layers_verified": false,
+    "test_risk_assessment_approved": false,
+    "test_procedure_signed": false,
+    "physical_test_authorized": false,
+    "physical_measurements_available": false,
+    "motor_thermal_capacity_verified": false,
+    "gearbox_ncp_sizing_completed": false,
+    "fabrication_release": false,
+    "loading_release": false
+  },
+  "limitations": [
+    "Audit pass checks document, channel-map and template integrity only.",
+    "The ±20 N·m full-cycle transducer range is a discussion candidate, not a selected sensor or proof of adequate transient capacity.",
+    "The 10 kN load-cell ranges remain static model screens; structural and dynamic load capacity is not established.",
+    "No physical measurement, calibration, sensor purchase, test-frame approval or test authorization exists."
+  ],
+  "outputs": {
+    "protocol": "simulation/inputs/mechanical-design/tr24x5_synchronized_acquisition_protocol_v1.json",
+    "channel_map": "simulation/inputs/mechanical-design/tr24x5_acquisition_channel_map_v1.csv",
+    "pretest_checklist": "simulation/inputs/mechanical-design/tr24x5_pretest_readiness_checklist_v1.csv",
+    "test_matrix": "simulation/inputs/mechanical-design/tr24x5_acquisition_test_matrix_v1.csv",
+    "drive_template_v2": "simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v2.csv",
+    "audit": "simulation/results/tr24x5_synchronized_acquisition_protocol_v1/tr24x5_synchronized_acquisition_protocol_audit_v1.json"
+  }
+}
