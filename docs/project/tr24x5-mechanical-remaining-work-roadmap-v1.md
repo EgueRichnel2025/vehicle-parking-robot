@@ -120,3 +120,14 @@ La documentation officielle Dewesoft nuance la compatibilité matérielle qui su
 Le manuel réseau openDAQ Dewesoft documente UDP 5353 multicast mDNS pour la découverte, TCP 7420 pour la configuration/streaming natifs, et TCP 4840 uniquement si OPC UA est utilisé. Il indique aussi que le SIRIUS XHS sur USB travaille comme périphérique réseau RNDIS, avec les mêmes protocoles. Le futur essai devra donc valider le transport GLAN ou USB/RNDIS, l'adressage IP et le pare-feu sur un segment DAQ isolé. Aucun test réseau avec appareil physique n'est encore réalisé.
 
 Le registre fournisseur passe à 21 questions : DS-11 firmware livré / firmware spécialisé, DS-12 limitations XHS-UNI, DS-13 réseau openDAQ/Linux. Les 21 questions restent ouvertes ; aucune demande n'a été envoyée. Les tests openDAQ Python et C++ de référence sont réussis, mais aucun SIRIUS XHS physique n'est connecté et aucune sélection, acquisition réelle, étalonnage ou synchronisation cross-domain n'est validée.
+
+
+## Progression du 23 décembre 2026 — réconciliation géométrique intégrée des interfaces
+
+Les trois études géométriques indépendantes (traverse haute–montant, montant–traverse de base, pied–sol) sont maintenant réconciliées dans un même audit. La jointure exige la continuité de la section du montant entre les interfaces haute et basse et la continuité de la traverse de base jusqu'au pied. Elle produit 45 combinaisons continues à partir des 15 variantes hautes, 9 variantes montant–base et 3 variantes pied–sol.
+
+L'audit identifie 30 combinaisons avec interférence d'enveloppe au raccord montant–base, 15 où la traverse de base pénètre sous le plan de référence du sol, 45 avec recouvrement de l'enveloppe visuelle de pied et 45 où les repères d'ancrage restent dans l'enveloppe du membre longitudinal. Ces derniers exigeraient des pénétrations de paroi qui ne sont ni définies ni acceptables comme simples marqueurs CAO. Les valeurs sont des intersections de boîtes extérieures nominales, pas des contacts ou interférences de matière réelle.
+
+Le rapport, le CSV et le générateur sont dans simulation/results/tr24x5_bench_integrated_fitup_v1/ et simulation/experiments/mechanical-design/audit_tr24x5_bench_integrated_fitup_v1.py. Cinq tests spécifiques passent. Aucun profilé ou assemblage n'est sélectionné ; les matériaux réels, tolérances/rayons, mesures d'atelier/dalle, détails de liaison, combinaisons de charges et revue indépendante restent manquants.
+
+**Suite logique :** reprendre d'abord l'architecture géométrique du pied et la localisation des ancrages à partir d'un relevé réel de la dalle et des membres, puis harmoniser les coupes des raccords haut et bas avec les profils réellement obtenus. Ne pas lancer la FEA locale, percer ou fabriquer tant que ces entrées ne sont pas établies.
