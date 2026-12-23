@@ -1,0 +1,213 @@
+{
+  "case": "tr24x5_portal_module_integration_v2",
+  "status": "GEOMETRIC_PACKAGING_CANDIDATE_WITH_RELIEF_STRUCTURAL_RECALCULATION_REQUIRED",
+  "source_module": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+  "target_portal": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json",
+  "transform": {
+    "rotation_about_z_deg": 90.0,
+    "translation_xyz_mm": [
+      -100.0,
+      220.0,
+      128.0
+    ],
+    "rotation_matrix": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "equations": [
+      "X_portal=-Y_module-100",
+      "Y_portal=X_module+220",
+      "Z_portal=Z_module+128"
+    ]
+  },
+  "measurement_supports": {
+    "centres_x_mm": [
+      -140.0,
+      140.0
+    ],
+    "span_mm": 280.0,
+    "axis": "X"
+  },
+  "screw_axes": {
+    "reference_points_xyz_mm": [
+      [
+        190.0,
+        -220.0,
+        140.0
+      ],
+      [
+        190.0,
+        220.0,
+        140.0
+      ]
+    ],
+    "axis": "-X",
+    "spacing_axis": "Y",
+    "spacing_mm": 440.0,
+    "length_mm": 620.0
+  },
+  "cross_shaft": {
+    "axis_point_xyz_mm": [
+      163.0,
+      0.0,
+      140.0
+    ],
+    "axis_direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "length_mm": 516.5
+  },
+  "module_plate": {
+    "portal_bounds_mm": {
+      "x": [
+        -395.0,
+        395.0
+      ],
+      "y": [
+        -340.0,
+        340.0
+      ],
+      "z": [
+        76.0,
+        96.0
+      ]
+    },
+    "size_xy_mm": [
+      790.0,
+      680.0
+    ],
+    "base_depth_mm": 680.0,
+    "overhang_y_each_side_mm": 0.0,
+    "original_top_z_mm": 96.0
+  },
+  "central_reducer_envelope": {
+    "portal_centre_xyz_mm": [
+      345.0,
+      0.0,
+      128.0
+    ],
+    "size_xyz_mm": [
+      96.0,
+      84.0,
+      72.0
+    ],
+    "bounds_xyz_mm": [
+      [
+        297.0,
+        -42.0,
+        92.0
+      ],
+      [
+        393.0,
+        42.0,
+        164.0
+      ]
+    ],
+    "bottom_z_mm": 92.0,
+    "original_interference_mm": 4.0
+  },
+  "module_plate_relief": {
+    "bounds_xyz_mm": [
+      [
+        294.0,
+        -45.0,
+        89.9
+      ],
+      [
+        396.0,
+        45.0,
+        96.1
+      ]
+    ],
+    "open_edge": "X_positive",
+    "depth_mm": 6.1,
+    "remaining_plate_thickness_mm": 13.9,
+    "nominal_reducer_clearance_xyz_mm": [
+      3.0,
+      3.0,
+      2.1
+    ],
+    "covers_reducer_xy": true,
+    "nominal_clearance_z_mm": 2.0999999999999943,
+    "local_plate_thickness_after_relief_mm": 13.9,
+    "status": "proposed open-edge machined relief; plate strength and edge distance not checked"
+  },
+  "mounting_feet": {
+    "centres_xyz_mm": [
+      [
+        355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        -355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        355.0,
+        300.0,
+        68.0
+      ],
+      [
+        -355.0,
+        300.0,
+        68.0
+      ]
+    ],
+    "size_xy_mm": [
+      42.0,
+      42.0
+    ],
+    "rail_centres_y_mm": [
+      -300.0,
+      300.0
+    ],
+    "rail_width_y_mm": 80.0,
+    "minimum_transverse_overlap_mm": 42.0
+  },
+  "frame_geometry_change": {
+    "previous_base_depth_mm": 650.0,
+    "candidate_base_depth_mm": 680.0,
+    "previous_rail_width_y_mm": 50.0,
+    "candidate_rail_width_y_mm": 80.0,
+    "base_member_section_candidate": "RHS_80x50x4",
+    "structural_recalculation_required": true
+  },
+  "checks": {
+    "measurement_support_span_is_280mm": true,
+    "screw_spacing_is_440mm": true,
+    "support_and_screw_spacing_axes_are_perpendicular": true,
+    "screw_axes_inside_portal_x_bounds": true,
+    "module_plate_fits_680mm_base_depth": true,
+    "module_plate_has_zero_y_overhang": true,
+    "mounting_feet_fit_80mm_base_rails": true,
+    "reducer_xy_covered_by_open_edge_relief": true,
+    "reducer_vertical_clearance_at_relief_mm": 2.1,
+    "reducer_clear_of_relief_floor": true,
+    "remaining_plate_thickness_positive": true
+  },
+  "decision": "USE_AS_V3_GEOMETRIC_CANDIDATE_ONLY; the 6.1 mm edge-open relief gives about 2.1 mm vertical clearance and leaves 13.9 mm local plate thickness; 80 mm rails and 680 mm base depth remove the nominal 15 mm plate overhang. Re-run frame, plate, support, anchor and connection calculations before design release.",
+  "limitations": [
+    "The source module V3 geometry is not overwritten; the relief is a proposed interface modification in portal concept V3.",
+    "The local 13.9 mm residual plate thickness, notch corner stresses, edge distance, fatigue and reducer mounting are not checked.",
+    "The proposed RHS_80x50x4 base member and 680 mm transverse span are geometric candidates; prior space-frame V2 results used a 50 mm base section envelope and 650 mm transverse span and must not be reused as validation.",
+    "The four mounting feet remain at the transformed source datums; bolt patterns, welds, local bearing, tolerances and assembly access are not designed.",
+    "No motor/reducer exact model, structural rating, SWL, proof load, anchor design, fabrication release or physical test permission is established."
+  ]
+}

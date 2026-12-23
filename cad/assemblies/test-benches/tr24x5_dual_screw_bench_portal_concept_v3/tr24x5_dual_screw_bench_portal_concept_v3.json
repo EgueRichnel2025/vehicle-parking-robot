@@ -1,0 +1,265 @@
+{
+  "case": "tr24x5_dual_screw_bench_portal_concept_v3",
+  "status": "CONCEPT_GEOMETRY_WITH_LOCAL_REDUCER_RELIEF_AND_WIDENED_BASE_STRUCTURAL_RECALCULATION_REQUIRED",
+  "structural_rating": null,
+  "safe_working_load": null,
+  "proof_load": null,
+  "test_permission": false,
+  "units": "mm",
+  "scope": "parametric-style packaging visualization of an instrumented dual-screw bench",
+  "not_included": [
+    "structural member sizing, material grade, wall thickness, weld design",
+    "fastener, anchor, base stability, buckling, fatigue or deflection calculations",
+    "proof load, safe working load, rated capacity or permission to test",
+    "actuator selection, hydraulic/electrical circuit, safety integrity or guarding certification",
+    "thread form, gear teeth, bearing fits, tolerances or manufacturing drawings",
+    "structural verification of the locally relieved foundation plate and widened 80x50 base-member candidate"
+  ],
+  "frame": {
+    "type": "closed portal concept",
+    "nominal_visual_envelope_mm": [
+      1100.0,
+      680.0,
+      1135.0
+    ],
+    "member_envelopes_mm": {
+      "upright": [
+        60,
+        60
+      ],
+      "crosshead": [
+        80,
+        60
+      ],
+      "base_member": [
+        80,
+        50
+      ]
+    },
+    "member_envelopes_are_structural_sections": false
+  },
+  "geometry": {
+    "support_centres_mm": [
+      -140.0,
+      140.0
+    ],
+    "support_span_mm": 280.0,
+    "eccentricity_range_mm": [
+      -120.0,
+      120.0
+    ],
+    "crosshead_carriage_nominal_e_mm": 0.0,
+    "module_source_screw_axes_x_mm": [
+      -440.0,
+      0.0
+    ],
+    "screw_axis_reference_points_xyz_mm": [
+      [
+        190.0,
+        -220.0,
+        140.0
+      ],
+      [
+        190.0,
+        220.0,
+        140.0
+      ]
+    ],
+    "screw_axis_direction_portal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "screw_axis_spacing_mm": 440.0,
+    "screw_axis_length_mm": 620.0,
+    "support_span_axis": "X",
+    "screw_spacing_axis": "Y",
+    "screw_and_support_axes_orthogonal": true,
+    "cross_shaft_axis_point_xyz_mm": [
+      163.0,
+      0.0,
+      140.0
+    ],
+    "cross_shaft_axis_direction_portal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "cross_shaft_length_mm": 516.5,
+    "module_to_portal_transform": {
+      "rotation_about_portal_z_deg": 90.0,
+      "rotation_matrix": [
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "translation_xyz_mm": [
+        -100.0,
+        220.0,
+        128.0
+      ],
+      "equations": [
+        "X_portal = -Y_module - 100",
+        "Y_portal = X_module + 220",
+        "Z_portal = Z_module + 128"
+      ]
+    },
+    "module_foundation_plate_bounds_portal_mm": {
+      "x": [
+        -395.0,
+        395.0
+      ],
+      "y": [
+        -340.0,
+        340.0
+      ],
+      "z": [
+        76.0,
+        96.0
+      ]
+    },
+    "module_standoff_centres_portal_mm": [
+      [
+        -355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        -355.0,
+        300.0,
+        68.0
+      ],
+      [
+        355.0,
+        -300.0,
+        68.0
+      ],
+      [
+        355.0,
+        300.0,
+        68.0
+      ]
+    ],
+    "base_rail_centres_y_mm": [
+      -300.0,
+      300.0
+    ],
+    "base_rail_width_y_mm": 80.0,
+    "base_depth_mm": 680.0,
+    "module_plate_overhang_each_side_y_mm": 0.0,
+    "module_plate_reducer_relief_portal_mm": {
+      "bounds_xyz_mm": [
+        [
+          294.0,
+          -45.0,
+          89.9
+        ],
+        [
+          396.0,
+          45.0,
+          96.1
+        ]
+      ],
+      "open_edge": "X_positive",
+      "depth_mm": 6.1,
+      "remaining_plate_thickness_mm": 13.9,
+      "nominal_reducer_clearance_xyz_mm": [
+        3.0,
+        3.0,
+        2.1
+      ]
+    },
+    "load_cell_axes": {
+      "LC-L": "Z",
+      "LC-R": "Z",
+      "LC-ACT": "Z"
+    },
+    "torque_transducer_axes": {
+      "TC-L": "coaxial with screw L",
+      "TC-R": "coaxial with screw R"
+    }
+  },
+  "sensors": {
+    "LC-L": {
+      "type": "compression load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "LC-R": {
+      "type": "compression load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "LC-ACT": {
+      "type": "actuator reference load cell envelope",
+      "range_candidate_kN": [
+        0,
+        10
+      ]
+    },
+    "TC-L": {
+      "type": "inline torque transducer envelope",
+      "range_candidate_Nm": [
+        -5,
+        5
+      ]
+    },
+    "TC-R": {
+      "type": "inline torque transducer envelope",
+      "range_candidate_Nm": [
+        -5,
+        5
+      ]
+    },
+    "ENC-L": {
+      "minimum_pulses_per_revolution": 1024
+    },
+    "ENC-R": {
+      "minimum_pulses_per_revolution": 1024
+    },
+    "POS-E": {
+      "range_mm": [
+        -120.0,
+        120.0
+      ],
+      "resolution_target_mm": 0.1
+    },
+    "POS-Z": {
+      "range_mm": [
+        0,
+        50
+      ],
+      "resolution_target_mm": 0.01,
+      "stroke_to_verify": true
+    },
+    "TEMP": {
+      "minimum_channels": 4,
+      "range_C": [
+        0,
+        100
+      ],
+      "operating_limit": false
+    }
+  },
+  "files": {
+    "blend": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.blend",
+    "glb": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.glb",
+    "render": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/renders/tr24x5_dual_screw_bench_portal_concept_v3_isometric.png"
+  }
+}
