@@ -1,0 +1,40 @@
+# TR24×5 V3 — préparation de l'étude locale de la plaque module
+
+**Statut :** `BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS`  
+**Objet :** plaque de fondation du module double vis, avec réservation locale du réducteur.
+
+## Géométrie connue issue du CAD V3
+
+- Plaque enveloppe : 790 × 680 × 20 mm ; limites X = −395…+395, Y = −340…+340, Z = 76…96 mm.
+- Réservation ouverte au bord X positif : X = 294…396, Y = −45…+45, Z = 89,9…96,1 mm.
+- Épaisseur locale résiduelle nominale annoncée : 13,9 mm.
+- Quatre entretoises 42 × 42 × 16 mm, centres (X,Y,Z) = (±355, ±300, 68) mm.
+
+Ces valeurs décrivent l'enveloppe CAD. Elles ne définissent ni les tolérances de fabrication, ni les congés réels, ni la qualité des surfaces, ni les connexions.
+
+## Pourquoi le calcul local n'est pas encore lancé
+
+L'étude précédente du cadre V3 est un modèle poutre global. Elle ne calcule pas les contraintes de la plaque, les concentrations au fond de réservation, la flexion entre appuis, les efforts d'arrachement, le matage, le glissement ou les contraintes autour des fixations.
+
+Le CAD ne spécifie pas encore les montages du réducteur, des paliers des vis, des supports d'arbre transversal, des cellules de charge et des piédestaux. Il ne contient pas les efforts et moments simultanés appliqués à chacun de ces points. Les attaches des quatre entretoises à la plaque et au cadre ne sont pas détaillées non plus.
+
+Un modèle avec quatre encastrements arbitraires et une charge répartie inventée donnerait un résultat numérique, mais ne représenterait pas une structure démontrée. Aucun solveur local FEA n'a été exécuté.
+
+## Porte de préparation
+
+Le gabarit `simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json` recense 51 entrées requises. L'audit `simulation/experiments/mechanical-design/audit_tr24x5_v3_module_foundation_plate_fea_readiness_v1.py` vérifie ces entrées et bloque l'étude tant que les efforts, les connexions, le matériau et les conditions aux limites ne sont pas définis.
+
+Résultat initial : 51/51 entrées requises manquantes. La porte n'autorise pas encore le calcul local. Même complète, elle n'autorise qu'une revue indépendante de la formulation du modèle avant lancement du solveur.
+
+## Données à obtenir
+
+1. Plans et détails de fixation du réducteur, des deux paliers de vis, des supports d'arbre, des cellules de charge et des piédestaux.
+2. Wrenches (Fx, Fy, Fz, Mx, My, Mz) simultanés, référencés à leurs points physiques, pour les cas de charge gouvernants ; réactions du réducteur/moteur et des transmissions comprises.
+3. Nuance et certificat matière de la plaque, entretoises et pièces de liaison.
+4. Géométrie des quatre contacts, boulons/soudures, précharge, jeux, contact et rigidité réelle du cadre support.
+5. Procédé de découpe de la réservation, rayons d'angle, tolérances, états de surface et exigences de fatigue.
+6. Choix justifié d'un modèle coque ou solide, non-linéarités, maillage local et critères de convergence.
+
+## Décision
+
+Ne pas déclarer la plaque résistante, ne pas sélectionner son épaisseur sur la seule base des 13,9 mm géométriques, et ne pas lancer une FEA avec des appuis ou charges fictifs. La capacité nominale, la charge d'essai et l'autorisation de fabrication restent non définies.
