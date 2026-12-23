@@ -1,0 +1,936 @@
+{
+  "case": "tr24x5_component_mass_cg_register_v1",
+  "status": "FRAME_MEMBER_GROUP_CG_ESTABLISHED_OTHER_ASSEMBLY_CG_OPEN",
+  "units": {
+    "mass": "kg",
+    "coordinates": "mm",
+    "weight": "N"
+  },
+  "coordinate_convention": {
+    "frame": "PORTAL_GLOBAL_XYZ_MM; axes X transversal, Y profondeur, Z vertical; coordonnées issues du modèle spatial du portique.",
+    "origin": "Origine au centre du portique en plan; le plan de contact au sol est z=5 mm dans le modèle de structure.",
+    "cad_alignment": "Les enveloppes de packaging CAO utilisent les mêmes axes nominaux et les dimensions du portique, mais leurs centres restent des centres d'enveloppe, jamais des CG sans preuve de distribution de matière."
+  },
+  "sources": {
+    "mass_inventory": "simulation/results/tr24x5_component_mass_inventory_v1/tr24x5_component_mass_inventory_v1.json",
+    "self_weight_model": "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json",
+    "cad_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v1/tr24x5_dual_screw_bench_portal_concept_v1.json",
+    "frame_geometry_source": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+    "cad_geometry_source": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py"
+  },
+  "frame_member_groups": [
+    {
+      "item_id": "FRAME_BASE_X_MEMBERS",
+      "role": "base_x",
+      "mass_min_kg": 11.5552,
+      "mass_max_kg": 23.55,
+      "cg_xyz_mm": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
+      "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
+      "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+      "geometry_note": "Deux longerons de base centrés à y=±270 mm; leur centre géométrique commun est (0,0,35) mm."
+    },
+    {
+      "item_id": "FRAME_BASE_Y_MEMBERS",
+      "role": "base_y",
+      "mass_min_kg": 6.817568,
+      "mass_max_kg": 13.8945,
+      "cg_xyz_mm": [
+        0.0,
+        0.0,
+        35.0
+      ],
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
+      "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
+      "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+      "geometry_note": "Deux traverses de base centrées à x=±470 mm; leur centre géométrique commun est (0,0,35) mm."
+    },
+    {
+      "item_id": "FRAME_COLUMN_MEMBERS",
+      "role": "column",
+      "mass_min_kg": 15.192575999999999,
+      "mass_max_kg": 38.252736,
+      "cg_xyz_mm": [
+        0.0,
+        0.0,
+        600.0
+      ],
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
+      "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
+      "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+      "geometry_note": "Deux montants de z=60 à 1140 mm, centrés à x=±470 mm; centre géométrique commun z=600 mm."
+    },
+    {
+      "item_id": "FRAME_CROSSHEAD_MEMBERS",
+      "role": "crosshead",
+      "mass_min_kg": 8.289599999999998,
+      "mass_max_kg": 13.344999999999999,
+      "cg_xyz_mm": [
+        0.0,
+        0.0,
+        1100.0
+      ],
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
+      "cg_status": "GEOMETRY_DERIVED_IDEALIZED_MEMBER_GROUP",
+      "source_reference": "simulation/experiments/mechanical-design/analyze_tr24x5_bench_space_frame_v2.py",
+      "geometry_note": "Traverse supérieure centrée sur x=0 et z=1100 mm."
+    }
+  ],
+  "frame_aggregate_cg": {
+    "mass_min_kg": 41.854943999999996,
+    "mass_max_kg": 89.042236,
+    "cg_xyz_range_mm": {
+      "x": {
+        "min": -2.7162104845156654e-15,
+        "max": 2.7162104845156654e-15
+      },
+      "y": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "z": {
+        "min": 320.78991310801194,
+        "max": 547.0046132581809
+      }
+    },
+    "case_count": 162,
+    "section_combinations": 27,
+    "extreme_cg_cases": {
+      "minimum_z": {
+        "case_id": "pinned|RHS_80x60x4|SHS_60x60x4|SHS_80x80x5|ex-120",
+        "candidate_sections": {
+          "crosshead": "RHS_80x60x4",
+          "columns": "SHS_60x60x4",
+          "base": "SHS_80x80x5"
+        },
+        "cg_xyz_mm": [
+          -1.8659615981941315e-15,
+          0.0,
+          320.78991310801194
+        ]
+      },
+      "maximum_z": {
+        "case_id": "pinned|RHS_100x80x5|SHS_100x100x6|SHS_50x50x4|ex-120",
+        "candidate_sections": {
+          "crosshead": "RHS_100x80x5",
+          "columns": "SHS_100x100x6",
+          "base": "SHS_50x50x4"
+        },
+        "cg_xyz_mm": [
+          0.0,
+          0.0,
+          547.0046132581809
+        ]
+      }
+    },
+    "status": "IDEALIZED_STEEL_TUBES_ONLY_NO_PLATES_WELDS_OR_ACCESSORIES"
+  },
+  "inventory_components": [
+    {
+      "item_id": "FRAME_MEMBERS",
+      "subsystem": "Structure fixe",
+      "component": "Membres RHS/SHS du portique (traverse, montants, grille de base)",
+      "quantity": 1,
+      "unit_mass_min_kg": 41.854943999999996,
+      "unit_mass_max_kg": 89.042236,
+      "total_mass_min_kg": 41.854943999999996,
+      "total_mass_max_kg": 89.042236,
+      "evidence_status": "THEORETICAL_GEOMETRY_27_SECTION_COMBINATIONS",
+      "mass_basis": "Masses théoriques de profilés à coins vifs, densité 7850 kg/m³; plaques et assemblages exclus.",
+      "source_reference": "simulation/results/tr24x5_bench_self_weight_v1/tr24x5_bench_self_weight_v1.json",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "Une combinaison de sections seulement; les 27 variantes sont alternatives, aucune n'est sélectionnée.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": {
+        "x": {
+          "min": -2.7162104845156654e-15,
+          "max": 2.7162104845156654e-15
+        },
+        "y": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "z": {
+          "min": 320.78991310801194,
+          "max": 547.0046132581809
+        }
+      },
+      "coordinate_frame": "PORTAL_GLOBAL_XYZ_MM",
+      "cg_status": "GEOMETRY_DERIVED_RANGE_ACROSS_27_SECTION_COMBINATIONS",
+      "packaging_marker_ids": [],
+      "cg_note": "Centre de gravité calculé par le modèle de poids propre pour les membres RHS/SHS seuls; plaques, assemblages et accessoires exclus."
+    },
+    {
+      "item_id": "CARRIAGE_BODY",
+      "subsystem": "Ensemble mobile",
+      "component": "Chariot",
+      "quantity": 1,
+      "unit_mass_min_kg": 15.0,
+      "unit_mass_max_kg": 15.0,
+      "total_mass_min_kg": 15.0,
+      "total_mass_max_kg": 15.0,
+      "evidence_status": "MODEL_ASSUMPTION_NOT_MEASURED",
+      "mass_basis": "Valeur hypothétique utilisée dans le modèle de partage de charge.",
+      "source_reference": "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "À confirmer par nomenclature ou pesée; ne représente pas le portique fixe.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "carriage_neutral"
+      ],
+      "cg_note": "Le marqueur décrit seulement le centre de l'enveloppe CAO du chariot; le CG du groupe mobile de 17,1 kg reste inconnu."
+    },
+    {
+      "item_id": "CARRIAGE_ROLLERS",
+      "subsystem": "Ensemble mobile",
+      "component": "Rouleaux",
+      "quantity": 6,
+      "unit_mass_min_kg": 0.2,
+      "unit_mass_max_kg": 0.2,
+      "total_mass_min_kg": 1.2,
+      "total_mass_max_kg": 1.2,
+      "evidence_status": "MODEL_ASSUMPTION_NOT_MEASURED",
+      "mass_basis": "6 × 0,20 kg d'après la constante du modèle.",
+      "source_reference": "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "carriage_neutral"
+      ],
+      "cg_note": "Le marqueur décrit seulement le centre de l'enveloppe CAO du chariot; le CG du groupe mobile de 17,1 kg reste inconnu."
+    },
+    {
+      "item_id": "CARRIAGE_FOLLOWERS",
+      "subsystem": "Ensemble mobile",
+      "component": "Suiveurs",
+      "quantity": 2,
+      "unit_mass_min_kg": 0.45,
+      "unit_mass_max_kg": 0.45,
+      "total_mass_min_kg": 0.9,
+      "total_mass_max_kg": 0.9,
+      "evidence_status": "MODEL_ASSUMPTION_NOT_MEASURED",
+      "mass_basis": "2 × 0,45 kg d'après la constante du modèle.",
+      "source_reference": "simulation/experiments/mechanical-design/screen_tr24x5_twin_screw_loadshare_v1.py",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "carriage_neutral"
+      ],
+      "cg_note": "Le marqueur décrit seulement le centre de l'enveloppe CAO du chariot; le CG du groupe mobile de 17,1 kg reste inconnu."
+    },
+    {
+      "item_id": "SCREW_PAIR",
+      "subsystem": "Transmission mécanique",
+      "component": "Vis TR24×5",
+      "quantity": 2,
+      "unit_mass_min_kg": 1.9711938812912426,
+      "unit_mass_max_kg": 1.9711938812912426,
+      "total_mass_min_kg": 3.9423877625824852,
+      "total_mass_max_kg": 3.9423877625824852,
+      "evidence_status": "THEORETICAL_SOLID_ENVELOPE",
+      "mass_basis": "Masse calculée par enveloppe cylindrique: noyau sur longueur non filetée et diamètre majeur sur longueur filetée; acier 7850 kg/m³.",
+      "source_reference": "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "Une masse par vis; longueur de référence 620 mm dont 460 mm filetés. Pas de certificat ni pesée.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "screw_left",
+        "screw_right"
+      ],
+      "cg_note": "La CAO place des axes verticaux x=±140 mm, y=150 mm; le modèle de masse/roulements utilise un axe local Y. Transformation et datum entre ces modèles non établis: aucun CG global attribué."
+    },
+    {
+      "item_id": "CROSS_SHAFT",
+      "subsystem": "Transmission mécanique",
+      "component": "Arbre transversal de synchronisation",
+      "quantity": 1,
+      "unit_mass_min_kg": 0.9908005176373944,
+      "unit_mass_max_kg": 0.9908005176373944,
+      "total_mass_min_kg": 0.9908005176373944,
+      "total_mass_max_kg": 0.9908005176373944,
+      "evidence_status": "THEORETICAL_SOLID_SHAFT_GEOMETRY",
+      "mass_basis": "Masse géométrique de l'arbre physique de 496 mm; densité acier supposée.",
+      "source_reference": "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json",
+      "included_in_partial_subtotal": true,
+      "selection_or_overlap_note": "Ne comprend pas les engrenages, accouplements, clavettes ou paliers.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "MOTOR_INPUT_SHAFT",
+      "subsystem": "Transmission mécanique",
+      "component": "Arbre d'entrée du train central",
+      "quantity": 1,
+      "unit_mass_min_kg": 0.34526103262951835,
+      "unit_mass_max_kg": 0.34526103262951835,
+      "total_mass_min_kg": 0.34526103262951835,
+      "total_mass_max_kg": 0.34526103262951835,
+      "evidence_status": "THEORETICAL_SOLID_SHAFT_GEOMETRY_OVERLAP_REVIEW",
+      "mass_basis": "Masse géométrique du modèle de poutre source.",
+      "source_reference": "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Exclu du sous-total partiel: interface exacte avec arbre moteur/réducteur non close; risque de double comptage.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "MOTOR_M400",
+      "subsystem": "Entraînement",
+      "component": "Moteur MOONS' / Applied Motion Products SM0602GSL-KCY-BNV avec frein",
+      "quantity": 1,
+      "unit_mass_min_kg": 2.0,
+      "unit_mass_max_kg": 2.0,
+      "total_mass_min_kg": 2.0,
+      "total_mass_max_kg": 2.0,
+      "evidence_status": "MANUFACTURER_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse avec frein telle qu'enregistrée dans le dossier candidat; quantité d'architecture = un moteur pour deux vis.",
+      "source_reference": "simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; ne pas additionner M400 et M750. Couple, durée de pointe et thermique non validés.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "MOTOR_M750",
+      "subsystem": "Entraînement",
+      "component": "Moteur MOONS' / Applied Motion Products SM0803GSL-KCY-BNV avec frein",
+      "quantity": 1,
+      "unit_mass_min_kg": 3.4,
+      "unit_mass_max_kg": 3.4,
+      "total_mass_min_kg": 3.4,
+      "total_mass_max_kg": 3.4,
+      "evidence_status": "MANUFACTURER_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse avec frein telle qu'enregistrée dans le dossier candidat; quantité d'architecture = un moteur pour deux vis.",
+      "source_reference": "simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; ne pas additionner M400 et M750. Couple, durée de pointe et thermique non validés.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "REDUCER_AB090",
+      "subsystem": "Entraînement",
+      "component": "Réducteur candidat AB090",
+      "quantity": 1,
+      "unit_mass_min_kg": 6.4,
+      "unit_mass_max_kg": 6.4,
+      "total_mass_min_kg": 6.4,
+      "total_mass_max_kg": 6.4,
+      "evidence_status": "CATALOGUE_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse catalogue reportée par l'écran documentaire des réducteurs.",
+      "source_reference": "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; une seule architecture de réduction serait retenue. Le dimensionnement n'est pas libéré.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "REDUCER_PLE040",
+      "subsystem": "Entraînement",
+      "component": "Réducteur candidat PLE040",
+      "quantity": 1,
+      "unit_mass_min_kg": 0.4,
+      "unit_mass_max_kg": 0.4,
+      "total_mass_min_kg": 0.4,
+      "total_mass_max_kg": 0.4,
+      "evidence_status": "CATALOGUE_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse catalogue reportée par l'écran documentaire des réducteurs.",
+      "source_reference": "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; une seule architecture de réduction serait retenue. Le dimensionnement n'est pas libéré.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "REDUCER_PLE060",
+      "subsystem": "Entraînement",
+      "component": "Réducteur candidat PLE060",
+      "quantity": 1,
+      "unit_mass_min_kg": 0.9,
+      "unit_mass_max_kg": 0.9,
+      "total_mass_min_kg": 0.9,
+      "total_mass_max_kg": 0.9,
+      "evidence_status": "CATALOGUE_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse catalogue reportée par l'écran documentaire des réducteurs.",
+      "source_reference": "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; une seule architecture de réduction serait retenue. Le dimensionnement n'est pas libéré.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "REDUCER_PLE080",
+      "subsystem": "Entraînement",
+      "component": "Réducteur candidat PLE080",
+      "quantity": 1,
+      "unit_mass_min_kg": 2.2,
+      "unit_mass_max_kg": 2.2,
+      "total_mass_min_kg": 2.2,
+      "total_mass_max_kg": 2.2,
+      "evidence_status": "CATALOGUE_CANDIDATE_NOT_SELECTED",
+      "mass_basis": "Masse catalogue reportée par l'écran documentaire des réducteurs.",
+      "source_reference": "simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Options alternatives; une seule architecture de réduction serait retenue. Le dimensionnement n'est pas libéré.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "reduction_left",
+        "reduction_right"
+      ],
+      "cg_note": "Les boîtes sont des enveloppes de packaging bilatérales, tandis que les masses candidates décrivent des architectures alternatives; aucune correspondance masse/position/CG n'est validée."
+    },
+    {
+      "item_id": "BEARINGS_7204",
+      "subsystem": "Paliers",
+      "component": "SKF 7204 BEGAP",
+      "quantity": 6,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED",
+      "mass_basis": "Trois paires DB/O: deux vis et une paire centrale d'arbre transversal.",
+      "source_reference": "docs/mechanical/tr24x5-shaft-bearing-detail-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Masse unitaire fabricant à récupérer; ne pas assimiler capacité C/C0 à masse.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "BEARINGS_NU204",
+      "subsystem": "Paliers",
+      "component": "SKF NU 204 ECP",
+      "quantity": 5,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED",
+      "mass_basis": "Cinq roulements flottants radiaux selon la nomenclature préliminaire.",
+      "source_reference": "docs/mechanical/tr24x5-shaft-bearing-detail-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "BEARINGS_6204",
+      "subsystem": "Paliers",
+      "component": "SKF 6204",
+      "quantity": 1,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "CATALOGUE_REFERENCE_MASS_NOT_CAPTURED",
+      "mass_basis": "Un roulement de positionnement d'arbre d'entrée, architecture à confirmer avec le réducteur.",
+      "source_reference": "docs/mechanical/tr24x5-shaft-bearing-detail-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "INSTRUMENTATION",
+      "subsystem": "Instrumentation",
+      "component": "Capteurs du plan d'instrumentation (cellules, couples, codeurs, positions, températures)",
+      "quantity": 13,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "CANDIDATE_SCHEDULE_MASS_NOT_CAPTURED",
+      "mass_basis": "Nombre de canaux du planning: 3 cellules d'effort + 2 couples + 2 codeurs + 2 positions + 4 températures.",
+      "source_reference": "simulation/results/tr24x5_dual_screw_bench_instrumentation_v1/tr24x5_dual_screw_bench_instrumentation_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "Le nombre de canaux est connu; le nombre de références physiques, câbles et supports peut varier selon le fournisseur.",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [
+        "load_cell_left",
+        "load_cell_right",
+        "torque_sensor_left",
+        "torque_sensor_right"
+      ],
+      "cg_note": "Centres des enveloppes CAO seulement; références fournisseurs, masses et supports réels non enregistrés."
+    },
+    {
+      "item_id": "BEVEL_GEARS_AND_COUPLINGS",
+      "subsystem": "Transmission mécanique",
+      "component": "Engrenages coniques, moyeux, clavettes et accouplements",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "GEOMETRY_OR_PART_MASS_NOT_CAPTURED",
+      "mass_basis": "Les efforts de denture sont étudiés séparément; masses physiques des roues et interfaces non consolidées dans ce registre.",
+      "source_reference": "docs/mechanical/tr24x5-bevel-ratio-architecture-screen-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "NUTS_AND_SCREW_CARRIERS",
+      "subsystem": "Ensemble mobile",
+      "component": "Écrous TR24×5, porte-écrous et interfaces de chariot",
+      "quantity": 2,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "PART_MASS_NOT_CAPTURED",
+      "mass_basis": "Deux voies de vis dans l'architecture; masse des écrous et porte-écrous non enregistrée.",
+      "source_reference": "docs/mechanical/tr24x5-dual-screw-bench-design-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "ACTUATOR_STACK",
+      "subsystem": "Actionnement d'essai",
+      "component": "Actionneur, tige, siège sphérique et plateau de chargement",
+      "quantity": 1,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "ENVELOPE_ONLY_MASS_NOT_CAPTURED",
+      "mass_basis": "Les volumes CAO sont des enveloppes conceptuelles; aucun modèle commercial sélectionné.",
+      "source_reference": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "BEARING_HOUSINGS",
+      "subsystem": "Paliers",
+      "component": "Cartouches, carters, couvercles, supports et logements de paliers",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "PART_GEOMETRY_MASS_NOT_CAPTURED",
+      "mass_basis": "Packaging et interfaces non calculés ni nomenclaturés en masse.",
+      "source_reference": "docs/mechanical/tr24x5-shaft-bearing-detail-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "DRIVE_ELECTRONICS",
+      "subsystem": "Entraînement",
+      "component": "Variateur, alimentation, résistance de freinage et câblage puissance",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "CANDIDATE_MASS_NOT_CAPTURED",
+      "mass_basis": "Références de variateurs documentaires; masse et accessoires non enregistrés.",
+      "source_reference": "simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "LOAD_FIXTURE",
+      "subsystem": "Outillage d'essai",
+      "component": "Éprouvette, sièges, adaptateurs et outillage de réaction",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "FIXTURE_MASS_NOT_CAPTURED",
+      "mass_basis": "La pièce d'essai est une enveloppe de packaging; aucune masse réelle assignée.",
+      "source_reference": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v1.py",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "FOOT_JOINTS_AND_ANCHORS",
+      "subsystem": "Structure fixe",
+      "component": "Oreilles/platines de pied, goussets, raidisseurs, boulons et ancrages",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "NOT_DESIGNED_MASS_NOT_CAPTURED",
+      "mass_basis": "Les trois topologies de pied restent non sélectionnées; aucune pièce d'ancrage n'est dimensionnée.",
+      "source_reference": "docs/mechanical/tr24x5-foot-anchor-architecture-comparison-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    },
+    {
+      "item_id": "WELDS_GUARDS_CABLES_MISC",
+      "subsystem": "Éléments auxiliaires",
+      "component": "Métal de soudure, carters, protections, câbles, capteurs de température auxiliaires et fixations",
+      "quantity": null,
+      "unit_mass_min_kg": null,
+      "unit_mass_max_kg": null,
+      "total_mass_min_kg": null,
+      "total_mass_max_kg": null,
+      "evidence_status": "MASS_NOT_CAPTURED",
+      "mass_basis": "Aucun métré ou pesage consolidé; à détailler sur la future nomenclature d'exécution.",
+      "source_reference": "docs/mechanical/tr24x5-dual-screw-bench-design-v1.md",
+      "included_in_partial_subtotal": false,
+      "selection_or_overlap_note": "",
+      "cg_xyz_mm": null,
+      "cg_xyz_range_mm": null,
+      "coordinate_frame": null,
+      "cg_status": "NOT_ESTABLISHED",
+      "packaging_marker_ids": [],
+      "cg_note": "Aucune position de centre de gravité physique suffisamment justifiée dans les sources disponibles."
+    }
+  ],
+  "cad_packaging_markers": [
+    {
+      "marker_id": "carriage_neutral",
+      "component": "Chariot en position neutre",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        965.0
+      ],
+      "size_mm": [
+        170.0,
+        190.0,
+        64.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "actuator_body",
+      "component": "Enveloppe corps actionneur",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        865.0
+      ],
+      "size_mm": [
+        92.0,
+        92.0,
+        150.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "actuator_rod",
+      "component": "Enveloppe tige actionneur",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        735.0
+      ],
+      "size_mm": [
+        38.0,
+        38.0,
+        120.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "actuator_load_cell",
+      "component": "Enveloppe cellule d'effort actionneur",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        655.0
+      ],
+      "size_mm": [
+        64.0,
+        64.0,
+        34.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "load_platen",
+      "component": "Enveloppe plateau de chargement",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        570.0
+      ],
+      "size_mm": [
+        180.0,
+        150.0,
+        22.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "test_article",
+      "component": "Enveloppe éprouvette",
+      "center_xyz_mm": [
+        0.0,
+        0.0,
+        495.0
+      ],
+      "size_mm": [
+        420.0,
+        120.0,
+        46.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "load_cell_left",
+      "component": "Enveloppe cellule gauche",
+      "center_xyz_mm": [
+        -140.0,
+        0.0,
+        416.0
+      ],
+      "size_mm": [
+        72.0,
+        72.0,
+        58.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "load_cell_right",
+      "component": "Enveloppe cellule droite",
+      "center_xyz_mm": [
+        140.0,
+        0.0,
+        416.0
+      ],
+      "size_mm": [
+        72.0,
+        72.0,
+        58.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "screw_left",
+      "component": "Axe proxy vis gauche",
+      "center_xyz_mm": [
+        -140.0,
+        150.0,
+        220.0
+      ],
+      "size_mm": [
+        24.0,
+        24.0,
+        260.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "screw_right",
+      "component": "Axe proxy vis droite",
+      "center_xyz_mm": [
+        140.0,
+        150.0,
+        220.0
+      ],
+      "size_mm": [
+        24.0,
+        24.0,
+        260.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "reduction_left",
+      "component": "Enveloppe réducteur gauche",
+      "center_xyz_mm": [
+        -140.0,
+        260.0,
+        125.0
+      ],
+      "size_mm": [
+        100.0,
+        82.0,
+        68.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "reduction_right",
+      "component": "Enveloppe réducteur droite",
+      "center_xyz_mm": [
+        140.0,
+        260.0,
+        125.0
+      ],
+      "size_mm": [
+        100.0,
+        82.0,
+        68.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "torque_sensor_left",
+      "component": "Enveloppe couplemètre gauche",
+      "center_xyz_mm": [
+        -140.0,
+        150.0,
+        105.0
+      ],
+      "size_mm": [
+        60.0,
+        60.0,
+        48.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    },
+    {
+      "marker_id": "torque_sensor_right",
+      "component": "Enveloppe couplemètre droite",
+      "center_xyz_mm": [
+        140.0,
+        150.0,
+        105.0
+      ],
+      "size_mm": [
+        60.0,
+        60.0,
+        48.0
+      ],
+      "coordinate_frame": "CAD_CONCEPT_GLOBAL_XYZ_MM",
+      "meaning": "PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG"
+    }
+  ],
+  "assembly_cg": {
+    "xyz_mm": null,
+    "status": "NOT_ESTABLISHED",
+    "reason": "Masses et/ou CG non établis pour le chariot, la transmission complète, les paliers, l'actionneur, l'instrumentation, les platines, protections, câbles et outillages. Les centres d'enveloppes CAO ne peuvent pas être substitués aux CG physiques."
+  },
+  "decision": "USE_FRAME_MEMBER_CG_ONLY_FOR_FRAME_SELF_WEIGHT; DO_NOT_CLAIM_A_COMPLETE_RIG_CG_OR_TOTAL_MASS"
+}
