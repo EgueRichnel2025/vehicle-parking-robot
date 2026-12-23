@@ -108,7 +108,11 @@ Une consultation doit demander aux trois fabricants (NI, DEWESoft, HBK) :
 
 Aucune demande n'a été envoyée et aucune disponibilité locale n'est supposée.
 
-## 7. Frontière de sécurité
+## 7. Compatibilité du PC de travail
+
+L’hôte inspecté est Ubuntu 26.04.1 LTS avec noyau 7.0.0-48-generic. La matrice NI Linux Device Drivers 2026 Q4 répertorie Ubuntu 22.04 et 24.04, mais pas Ubuntu 26.04. L’option CompactDAQ reste donc bloquée pour la machine actuelle tant que NI n’a pas confirmé par écrit la compatibilité ou qu’un hôte officiellement pris en charge n’est pas défini.
+
+## 8. Frontière de sécurité
 
 L'acquisition est un système de mesure seulement. Le DAQ ne doit pas commander le frein, la serrure mécanique, les protections, ni l'arrêt d'urgence. Les dispositifs d'arrêt, interverrouillages, butées, retenue indépendante et circuits de sécurité doivent fonctionner sans PC, logiciel DAQ ou réseau. Les signaux de sécurité ne sont observés que par des contacts auxiliaires dont l'utilisation est validée par le responsable sécurité.
 
