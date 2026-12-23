@@ -74,3 +74,12 @@ La comparaison inclut NI CompactDAQ, DEWESoft SIRIUS XHS + openDAQ, trois LabJac
 Trois LabJack T8 offriraient 24 entrées analogiques à échantillonnage simultané par appareil. Au tarif public consulté de 1 400 USD chacun, le sous-total matériel est 4 200 USD, hors distribution d'horloge externe, excitation, accessoires, conditionneurs, câbles, étalonnage et transport/douane. La synchronisation multi-appareils est documentée en mode horloge externe mais l'écart temporel réel entre trois unités et l'allocation de quatre codeurs ABZ plus huit DI restent non validés. Le T7 à 570 USD reste un outil auxiliaire/sous-ensemble et non la DAQ complète.
 
 La configuration NI CompactDAQ actuelle n'est pas supportée de façon documentée sur le poste Ubuntu 26.04.1 : la matrice NI Linux Drivers 2026 Q4 consultée n'énumère que 22.04 et 24.04. Le nouveau registre comporte 18 questions fournisseur pour Dewesoft, LabJack et NI. Aucune demande n'a été envoyée, aucun devis reçu, aucun fournisseur ou matériel sélectionné. Le statut de sortie est `LINUX_DAQ_ALTERNATIVES_SCREEN_AUDITED_NO_SELECTION` ; 16 tests ciblés passent. Aucun achat, étalonnage ni essai physique n'est autorisé.
+
+
+## Progression du 23 décembre 2026 — prévalidation locale openDAQ / Python 3.14
+
+Sur le poste Ubuntu 26.04.1 x86_64, pip 26.3.1 sélectionne le wheel openDAQ 3.40.4 `cp314-cp314-manylinux_2_28_x86_64`. Le tag figure dans la liste des tags compatibles de Python 3.14.4 et l'hôte utilise glibc 2.43. La compatibilité du wheel est donc positive au niveau de la résolution ABI, mais le téléchargement complet a été interrompu en raison d'un transfert réseau très lent : le module n'est pas installé et aucun import n'a été exécuté.
+
+La compilation du SDK depuis les sources n'a pas démarré : le clone/archive n'a pas été récupéré complètement et Ninja est absent. Aucune dépendance système n'a été installée ; le dépôt du projet reste isolé de la prévalidation. Le rapport `tr24x5-opendaq-python314-local-preflight-v1.md` conserve les commandes, les résultats et les portes restantes.
+
+Les tests d'import, de simulateur, le build C++, la découverte matérielle SIRIUS XHS et l'acquisition analogique/compteurs/DI restent à effectuer. Cette prévalidation ne certifie pas Ubuntu 26.04.1 côté Dewesoft et ne sélectionne pas la DAQ. Aucun achat, câblage ou essai physique n'est autorisé.
