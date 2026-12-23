@@ -173,3 +173,14 @@ Le test logiciel openDAQ 3.40.4 a désormais réussi sur Ubuntu 26.04.1 / Python
 Le runtime a été obtenu par extraction sélective, contrôlée par CRC, des bibliothèques centrales et du module de référence à partir du wheel officiel. **Ce n'est pas une installation pip complète** : le wheel intégral et son SHA-256 global n'ont pas été vérifiés. Les données lues sont synthétiques, aucun matériel réel n'était connecté.
 
 Cette avancée valide le binding Python et le chemin de lecture logiciel de référence sur cet hôte. Elle ne valide pas le build du SDK C++ depuis les sources, le pilote SIRIUS XHS, Ubuntu 26.04.1 par DEWESoft, les codeurs, les entrées DI ou la synchronisation cross-domain. Le candidat SIRIUS XHS reste non sélectionné et aucune mesure du banc n'a été faite.
+
+
+### Validation C++ native openDAQ — 23 décembre 2026
+
+Une seconde validation locale a été exécutée avec le SDK C++ openDAQ 3.40.3 officiel (paquet Debian amd64, 56 058 210 octets). Son SHA-256 a été vérifié avant extraction dans `~/.cache/opendaq-validation/cpp-sdk-3.40.3/` ; aucun paquet système n'a été installé.
+
+Un client C++17 lié à la cible CMake `daq::opendaq` a été compilé avec G++ 15.2 / CMake 4.2.3. Son exécutable fonctionne sans `LD_LIBRARY_PATH` ajouté. Il a trouvé `daqref://device0` et `daqref://device1`, connecté `RefDev0`, détecté `AI0` / `AI1` et lu 86 échantillons Float64 finis sur `AI0` avec le module de référence. Le statut est `OPENDAQ_CPP_REFERENCE_STREAM_PASS`.
+
+Le code reproductible, son CMake, le lanceur et le JSON sont dans `simulation/experiments/mechanical-design/opendaq_cpp_reference_smoke_v1/` et `simulation/results/tr24x5_opendaq_cpp_smoke_v1/`. Le rapport complet est `tr24x5-opendaq-cpp-linux-local-validation-v1.md`.
+
+Cette validation concerne un client C++ construit contre le SDK binaire publié, pas une recompilation du SDK depuis ses sources. Les résultats sont des données synthétiques du module de référence ; ils ne démontrent pas la découverte du SIRIUS XHS physique, ni la prise en charge de tous ses modes sur Ubuntu 26.04.1, ni le skew analogique/compteurs/DI. Le C++ 3.40.3 et le Python 3.40.4 sont conservés dans des préfixes distincts. Aucun matériel DAQ n'est sélectionné ou acheté.
