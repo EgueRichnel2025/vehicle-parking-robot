@@ -1,11 +1,15 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # TR24×5 — criblage documentaire de réducteurs planétaires 4:1 v1
 
-**Statut :** comparaison de catalogues uniquement. Aucun réducteur, adaptateur moteur, arbre de distribution ou rapport global n'est sélectionné.
+**Statut :** comparaison de catalogues uniquement. Aucun réducteur, adaptateur moteur, arbre de distribution ou rapport global n'est sélectionné. La présente fiche a été enrichie le 23 décembre 2026 avec les données supplémentaires du catalogue Neugart PLE 05/2026 et le statut de correction de la fiche moteur.
 
 ## 1. Périmètre du criblage
 
 Cette étape prolonge l'écran du servomoteur SM0803GSL-KCY-BNV de 750 W et du rapport global candidat 4:1. Elle compare trois tailles Neugart PLE et un comparateur APEX AB090.
+
+Pour le PLE060 à un étage et rapport 4:1, le catalogue donne 23 N·m continus, 38 N·m cycliques, 60 N·m maximum et 80 N·m pour arrêt d’urgence. La limite d’arrêt d’urgence est distincte des couples cyclique et maximal ; le catalogue lui associe un nombre d’événements autorisés de 1 000 sous conditions de référence. Elle ne constitue pas une fonction de freinage de service. Le catalogue donne également 98 % de rendement à un étage, une durée de vie indicative de 20 000 h sous réserve d’une configuration d’application NCP, un jeu standard <10 arcmin, une raideur torsionnelle de 2,0 à 2,7 N·m/arcmin, une inertie d’entrée de référence de 0,085 à 0,149 kg·cm² et un couple à vide moyen de 0,10 à 0,15 N·m. Les valeurs qui dépendent du rapport et de la configuration de serrage doivent être vérifiées dans Tec Data Finder/NCP.
+
+Le PLE060 possède un arbre de sortie Ø14 h7 avec clavette 5×5×25, un centrage de sortie Ø40 h7 et quatre taraudages de fixation M5×8 ; son boîtier est Ø60 mm. À l’entrée, le catalogue offre bien un serrage Ø19 code E, mais les dimensions réelles de bride et d’arbre moteur doivent être configurées pour le SM0803 exact.
 
 Les valeurs de vitesse sont dérivées de la trajectoire historique des vis :
 
@@ -80,7 +84,9 @@ La fiche d'entrée, les résultats CSV/JSON et les tests automatisés permettent
 
 ## 7. Sources constructeur
 
-- Neugart, PLE Economy Line, catalogue technique 05/2026 : https://cdn.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/05_2026/PLE/PLE_2026_05_EN.pdf
+- Neugart, PLE Economy Line, catalogue technique 05/2026 : https://www.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/05_2026/PLE/PLE_2026_05_EN.pdf
+- Neugart, Tec Data Finder : https://www.neugart.com/en-us/gearboxes/tec-data-finder
+- Neugart, NCP 5.0 : https://www.neugart.com/en/service/tools-training/ncp
 - Neugart, page officielle PLE : https://www.neugart.com/fr-fr/reducteurs/reducteurs-economy/ple
 - Applied Motion / MOONS', dessin officiel SM0803GSL-KCY-BNV Rev A1 : https://applied-motion.s3.amazonaws.com/documents/2D-Drawing/SM0803GSL-KCY-BNV_RevA1.pdf
 - APEX Dynamics, catalogue officiel AB/ABR, version publiée le 29 juillet 2026 : https://www.apexdyna.com/uploadimages/catalog/16/Gearbox-AB-ABR-Series-tw-20260729-TV1.pdf
@@ -93,4 +99,4 @@ La fiche d'entrée, les résultats CSV/JSON et les tests automatisés permettent
 - Résultat CSV : `simulation/results/tr24x5_gearbox_candidate_screen_v1/tr24x5_gearbox_candidate_ratio_screen_v1.csv`
 - Tests : `tests/test_tr24x5_gearbox_candidate_screen_v1.py`
 
-**Conclusion : aucun réducteur n'est sélectionné.** Le PLE060 devient le premier candidat à faire configurer et vérifier par Neugart ; il reste une piste documentaire. Aucun essai physique, dimensionnement final, FEA, fabrication ou chargement n'est autorisé par ce document.
+**Conclusion : aucun réducteur n'est sélectionné.** Le PLE060 devient le premier candidat à faire configurer et vérifier par Neugart ; il reste une piste documentaire. Aucun code article TDF, dessin d’adaptation moteur, fichier STEP d’ensemble ou calcul NCP spécifique n’a encore été généré. Aucun essai physique, dimensionnement final, FEA, fabrication ou chargement n’est autorisé par ce document.

@@ -41,7 +41,12 @@
         "classification": "SEPARATE_ANALYTICAL_MODEL_NOT_COMBINED_WITH_MUJOCO_CASES"
       }
     ],
-    "reduction_ratios_to_screen": [2.0, 2.342359224210625, 3.0, 4.0],
+    "reduction_ratios_to_screen": [
+      2.0,
+      2.342359224210625,
+      3.0,
+      4.0
+    ],
     "ratio_definition": "motor speed / screw speed",
     "warning": "The four load cases are different historical models and must remain separate. Do not add their torques or their maxima."
   },
@@ -60,7 +65,7 @@
       "rated_current_Arms": 11.8,
       "peak_current_Arms": 36.2,
       "torque_constant_Nm_per_Arms": 0.122,
-      "rotor_inertia_with_brake_kg_m2": 0.000036,
+      "rotor_inertia_with_brake_kg_m2": 3.6e-05,
       "axial_shaft_load_limit_N": 70,
       "radial_shaft_load_limit_N": 240,
       "mass_with_brake_kg": 2.0,
@@ -82,18 +87,18 @@
       "rated_voltage_V": 48,
       "rated_power_W": 750,
       "rated_speed_rpm": 3000,
-      "maximum_mechanical_speed_rpm": 3600,
+      "maximum_mechanical_speed_rpm": 3900,
       "rated_continuous_torque_Nm": 2.4,
       "peak_torque_Nm": 7.2,
-      "rated_current_Arms": 18.8,
+      "rated_current_Arms": 19.2,
       "peak_current_Arms": 56.7,
       "torque_constant_Nm_per_Arms": 0.138,
-      "rotor_inertia_with_brake_kg_m2": 0.000097,
+      "rotor_inertia_with_brake_kg_m2": 9.7e-05,
       "axial_shaft_load_limit_N": 90,
       "radial_shaft_load_limit_N": 270,
       "mass_with_brake_kg": 3.4,
       "motor_length_with_brake_mm": 156.8,
-      "brake_holding_torque_Nm": 3.2,
+      "brake_holding_torque_Nm": 4.0,
       "brake_supply_voltage_VDC": 24,
       "brake_release_current_A": 0.4,
       "brake_release_power_W": 9.6,
@@ -108,13 +113,42 @@
         "curve_reading_status": "Approximate manufacturer graph reading; do not replace the exact curve or manufacturer confirmation."
       },
       "source_references": [
-        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
         "https://applied-motion.s3.amazonaws.com/documents/2D-Drawing/SM0803GSL-KCY-BNV_RevA1.pdf",
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/MBDV%20Hardware%20Manual_RevB_920-0164_.pdf",
+        "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
         "https://www.applied-motion.com/s/product/servo-motorsm0803gslkcybnv/01t5i000000y18AAAQ",
         "https://www.applied-motion.com/s/article/Product-Release-Announcement-SM-Series-Servo-Motors"
       ],
-      "evidence_status": "MANUFACTURER_MANUAL_AND_PRODUCT_PAGE",
-      "screen_note": "At ratio 4:1, the historical 720 kg case requires approximately 1.652 N.m at 2562 rpm, below the 2.4 N.m rated torque and 3000 rpm rated speed. This is a paper screen only, with about 31.2% nominal torque headroom before uncertainty and derating."
+      "evidence_status": "EXACT_MODEL_DRAWING_AND_REV_B_FAMILY_MANUAL_WITH_REV_A_BRAKE_RATING_CONFLICT",
+      "screen_note": "At ratio 4:1, the historical 720 kg case requires approximately 1.652 Nm at 2562 rpm, below the 2.4 Nm rated torque and 3000 rpm rated speed. The exact model drawing states 3900 rpm max and 19.2 Arms rated current. The MBDV manual Rev B and exact drawing state 4.0 Nm brake static friction, while Rev A manual lists 3.2 Nm for the SM0803 group; obtain written confirmation. This remains a paper screen only.",
+      "continuous_stall_torque_Nm": 3.0,
+      "continuous_stall_current_Arms": 21.7,
+      "brake_release_current_A_revB": 0.42,
+      "brake_release_power_W_revB": 10.0,
+      "brake_release_time_max_ms_revB": 25,
+      "brake_application_time_max_ms_revB": 70,
+      "brake_source_revision_conflict": {
+        "exact_model_drawing_RevA1_static_friction_torque_Nm": 4.0,
+        "MBDV_hardware_manual_RevB_frame_80_static_friction_torque_Nm": 4.0,
+        "MBDV_hardware_manual_RevA_model_group_static_friction_torque_Nm": 3.2,
+        "status": "REVISION_CONFLICT_REQUIRES_WRITTEN_CONFIRMATION_FOR_EXACT_ORDERABLE_MOTOR_VARIANT"
+      },
+      "thermal_resistance_mounted_C_per_W": 1.04,
+      "thermal_time_constant_min": 22,
+      "recommended_heat_sink_dimensions_mm": [
+        240,
+        240,
+        6
+      ],
+      "ambient_operating_temperature_min_C": 0,
+      "ambient_operating_temperature_max_C": 40,
+      "maximum_altitude_m": 1000,
+      "maximum_relative_humidity_percent_non_condensing": 85,
+      "insulation_class": "F (155 °C)",
+      "shaft_key_status": "6 h9 key supplied separately, not installed",
+      "shaft_seal_status": "seal supplied separately, not installed",
+      "motor_drawing_revision": "Rev A1, 2024-01-22",
+      "motor_datasheet_note": "Exact SM0803GSL-KCY-BNV drawing values supersede the older 18.8 Arms, 3600 rpm and 3.2 Nm assumptions in the previous screen; the brake rating still has a Rev A vs Rev B document conflict to confirm."
     }
   ],
   "drive_candidates": [
@@ -130,17 +164,33 @@
       "continuous_output_current_Arms_per_axis": 20,
       "peak_output_current_Arms_per_axis": 60,
       "motor_power_support_note": "Manufacturer release announcement states support for SM-series motors up to 750 W.",
-      "communications": ["CANopen", "RS485/Modbus RTU"],
-      "control_modes": ["CiA402 PP", "PV", "PVT", "TQ", "HM", "Modbus position", "Modbus speed", "Modbus torque"],
+      "communications": [
+        "CANopen",
+        "RS485/Modbus RTU"
+      ],
+      "control_modes": [
+        "CiA402 PP",
+        "PV",
+        "PVT",
+        "TQ",
+        "HM",
+        "Modbus position",
+        "Modbus speed",
+        "Modbus torque"
+      ],
       "sto": "Built-in STO is listed in the manual; safety performance and certification must be confirmed from the exact certificate and application assessment.",
       "regeneration": "External regenerative resistor required where needed; no built-in absorption resistor. Manual states minimum 10 ohm resistor value.",
       "environment": "Operating temperature 0–50 °C; manual requires ventilation when ambient exceeds 45 °C.",
       "motor_current_matching": {
         "M400_continuous_current_Arms": 11.8,
         "M400_peak_current_Arms": 36.2,
-        "M750_continuous_current_Arms": 18.8,
-        "M750_peak_current_Arms": 56.7,
-        "note": "M750 uses 94% of the drive's nominal 20 Arms continuous rating and 94.5% of its 60 Arms peak rating at the motor nameplate maxima; detailed drive derating and current definitions must be checked."
+        "M750_rated_current_Arms_exact_drawing": 19.2,
+        "M750_continuous_stall_current_Arms_exact_drawing": 21.7,
+        "M750_peak_current_Arms_exact_drawing": 56.7,
+        "M750_rated_current_as_percent_of_drive_continuous": 96.0,
+        "M750_continuous_stall_current_as_percent_of_drive_continuous": 108.5,
+        "M750_peak_current_as_percent_of_drive_peak": 94.5,
+        "note": "Exact SM0803 drawing rates 19.2 Arms and 21.7 Arms continuous stall current; MBDV drive candidate is rated 20 Arms continuous and 60 Arms peak. Rated current consumes 96% of the continuous drive rating, and the motor stated continuous-stall current exceeds the drive continuous rating. Peak motor current consumes 94.5% of drive peak rating. Manufacturer must confirm this pairing and allowable current limiting/thermal operating region."
       },
       "source_references": [
         "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
@@ -158,7 +208,10 @@
       "input_main_bus_max_VDC": 60,
       "continuous_output_current_Arms_per_axis": 20,
       "peak_output_current_Arms_per_axis": 60,
-      "communications": ["CANopen", "RS485/Modbus RTU"],
+      "communications": [
+        "CANopen",
+        "RS485/Modbus RTU"
+      ],
       "source_references": [
         "https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf",
         "https://www.applied-motion.com/s/article/Product-Release-Announcement-MBDV-Servo-Drives-and-Cables"
@@ -202,6 +255,8 @@
     "The motor brake is a normally-closed static holding brake; the manufacturer prohibits using it for regular deceleration. It is not a validated independent mechanical lock or emergency brake.",
     "No reducer model, output torque rating, output speed rating, inertia, efficiency map, backlash or thermal duty data has been selected.",
     "No battery voltage range, wiring, cooling, EMC, safety architecture, service life, environmental IP requirement, supply chain availability or Benin delivery quote is confirmed.",
-    "No physical test, dimensioning release, FEA release, fabrication release or loading release is established."
+    "No physical test, dimensioning release, FEA release, fabrication release or loading release is established.",
+    "The exact SM0803 drawing corrects prior screen values: 19.2 Arms rated current and 3900 rpm maximum mechanical speed. The brake rating conflicts between the exact motor drawing/Rev B manual (4.0 Nm) and the older Rev A manual table for SM0803 group (3.2 Nm); obtain written confirmation for the exact orderable variant.",
+    "The MBDV 20 Arms continuous drive candidate is below the SM0803 stated 21.7 Arms continuous-stall current; operation at high torque or stall must be limited/validated by Applied Motion and thermal analysis."
   ]
 }

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # TR24×5 — écran documentaire de candidats servo 48 V v1
 
-**Statut :** comparaison préliminaire de composants réels ; aucun moteur, variateur ou rapport n'est sélectionné.
+**Statut :** comparaison préliminaire de composants réels ; aucun moteur, variateur ou rapport n'est sélectionné. Les données du SM0803 ont été corrigées à partir du dessin exact Rev A1 et du manuel MBDV Rev B le 23 décembre 2026 ; une différence entre les manuels Rev A et Rev B demeure à faire confirmer pour le frein.
 
 ## 1. Candidats documentés
 
@@ -10,7 +10,7 @@ Les fiches officielles Applied Motion / MOONS' décrivent deux servomoteurs 48 V
 | Référence | Puissance | Couple continu | Couple de pointe | Vitesse nominale | Courant nominal |
 |---|---:|---:|---:|---:|---:|
 | SM0602GSL-KCY-BNV | 400 W | 1,27 N·m | 3,8 N·m | 3 000 tr/min | 11,8 A RMS |
-| SM0803GSL-KCY-BNV | 750 W | 2,4 N·m | 7,2 N·m | 3 000 tr/min | 18,8 A RMS |
+| SM0803GSL-KCY-BNV | 750 W | 2,4 N·m | 7,2 N·m | 3 000 tr/min | 19,2 A RMS |
 
 Les deux disposent d'un enroulement 48 V et d'un codeur incrémental magnétique 16 bits. Les variantes BNV comportent un frein électromagnétique 24 V. Les modèles et variantes doivent être confirmés par devis et documentation de commande avant toute intégration.
 
@@ -40,9 +40,9 @@ Son couple nominal continu de 1,27 N·m est inférieur au couple moteur calculé
 
 ### SM0803 — 750 W
 
-Le couple continu annoncé de 2,4 N·m permet un écran favorable du cas 720 kg à 4:1. Le manuel donne aussi un couple de pointe de 7,2 N·m, mais ne suffit pas à établir l'autorisation d'un pic répété ou sa durée admissible.
+Le couple continu annoncé de 2,4 N·m permet un écran favorable du cas 720 kg à 4:1. Le dessin exact Rev A1 indique une vitesse mécanique maximale de 3 900 tr/min, un courant nominal de 19,2 A RMS, un couple de calage continu de 3,0 N·m et un courant de calage continu de 21,7 A RMS. Le couple de pointe est de 7,2 N·m et le courant de pointe de 56,7 A RMS ; la durée admissible et la répétition des pics restent à confirmer.
 
-La version freinée pèse 3,4 kg, a une longueur de corps d'environ 156,8 mm selon le dessin, une inertie rotorique annoncée de 0,97×10⁻⁴ kg·m² et des limites de charge d'arbre de 90 N axial et 270 N radial. Les efforts de poulie, de courroie ou d'engrenage sur cet arbre devront respecter ces limites ou être repris par un support externe approprié.
+La version freinée pèse 3,4 kg, a une longueur de corps d'environ 156,8 mm selon le dessin, une inertie rotorique de 0,97×10⁻⁴ kg·m² et des limites de charge d'arbre de 90 N axial et 270 N radial (conditions de vie L10 indiquées au dessin : 20 000 h à 2 000 tr/min). Le dessin indique également une résistance thermique montée de 1,04 °C/W, une constante thermique de 22 min et un dissipateur de référence de 240×240×6 mm. Les conditions de refroidissement doivent être reproduites ou justifiées. Les efforts de poulie, de courroie ou d'engrenage sur cet arbre devront respecter ces limites ou être repris par un support externe approprié.
 
 ## 4. Variateur compatible
 
@@ -57,11 +57,11 @@ Pour l'architecture étudiée — un moteur avec une transmission mécanique com
 
 Le moteur 750 W annonce 18,8 A RMS nominaux et 56,7 A RMS de pointe, proches des limites 20 A et 60 A du variateur. Cela laisse peu de marge de courant nominal au niveau du matériel associé et impose de vérifier les déclassements, conditions thermiques, tolérances, limites de courant et conditions du bus avec le fabricant.
 
-Le MBDV demande une alimentation principale 24–60 V DC et une alimentation de boucle de commande 24 V DC selon le manuel. La batterie réelle et sa plage de tension en charge ne sont pas confirmées. Le variateur ne dispose pas de résistance de régénération intégrée ; le manuel prévoit un élément externe et donne 10 Ω comme résistance minimale. Sa puissance et son énergie doivent être calculées sur le vrai cycle de freinage.
+Le MBDV demande une alimentation principale 24–60 V DC et une alimentation de boucle de commande 24 V DC selon le manuel. Le courant nominal exact du SM0803 est 19,2 A RMS, soit 96 % du courant continu nominal de 20 A du MBDV ; son courant de calage continu annoncé (21,7 A RMS) dépasse les 20 A du variateur, alors que son courant de pointe (56,7 A RMS) représente 94,5 % des 60 A de pointe. Le variateur peut donc limiter la zone de couple élevé : le couple disponible et le comportement thermique doivent être confirmés sur la courbe exacte et les limites du variateur. La batterie réelle et sa plage de tension en charge ne sont pas confirmées. Le variateur ne dispose pas de résistance de régénération intégrée ; le manuel prévoit un élément externe et donne 10 Ω comme résistance minimale. Sa puissance et son énergie doivent être calculées sur le vrai cycle de freinage.
 
 ## 5. Frein : limite importante
 
-Le frein du SM0803 BNV est un modèle normalement fermé à manque de courant, annoncé à 3,2 N·m de couple statique de maintien, alimenté en 24 V DC, avec 0,4 A et 9,6 W en état libéré. Le manuel indique des temps de libération inférieurs à 25 ms et un temps d'application inférieur à 70 ms.
+Le dessin exact SM0803GSL-KCY-BNV Rev A1 indique 4,0 N·m de couple statique de friction et une alimentation 24 V DC. Le manuel MBDV Rev B indique également 4,0 N·m pour le bâti 80 mm, 0,42 A et 10 W en état libéré, avec un temps de libération inférieur à 25 ms et un temps d'application inférieur à 70 ms. Attention à la révision : le manuel MBDV Rev A indiquait 3,2 N·m, 0,4 A et 9,6 W pour le groupe SM0803 750 W. La valeur exacte doit donc être confirmée par écrit par Applied Motion pour la référence et la révision livrées.
 
 Le constructeur indique explicitement que ce frein sert à maintenir la position lorsque le moteur est désactivé et ne doit pas être utilisé pour décélérer le mouvement normal. Il ne remplace donc ni un frein de service dimensionné pour les arrêts dynamiques, ni un verrouillage mécanique indépendant qualifié, ni l'analyse de sécurité en perte d'alimentation. Le verrou mécanique existant demeure lui aussi à vérifier.
 
@@ -88,7 +88,8 @@ Le SM0803 750 W associé au MBDV mono-axe constitue une piste documentaire à ap
 
 ## 8. Sources officielles consultées
 
-- Applied Motion, MBDV Hardware Manual, document 920-0164 Rev. A, 1 septembre 2023 : https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf
+- Applied Motion, MBDV Hardware Manual, document 920-0164 Rev. B, 3 septembre 2025 : https://applied-motion.s3.amazonaws.com/documents/Manuals/MBDV%20Hardware%20Manual_RevB_920-0164_.pdf
+- Applied Motion, MBDV Hardware Manual, document 920-0164 Rev. A, 1 septembre 2023 (référence antérieure à la différence de valeur de frein) : https://applied-motion.s3.amazonaws.com/documents/Manuals/920-0164_RevA_MBDV%20Hardware%20Manual_interactive.pdf
 - Applied Motion, SM0803GSL-KCY-BNV drawing/specifications: https://applied-motion.s3.amazonaws.com/documents/2D-Drawing/SM0803GSL-KCY-BNV_RevA1.pdf
 - Applied Motion, SM Series product release: https://www.applied-motion.com/s/article/Product-Release-Announcement-SM-Series-Servo-Motors
 - Applied Motion, MBDV product release: https://www.applied-motion.com/s/article/Product-Release-Announcement-MBDV-Servo-Drives-and-Cables

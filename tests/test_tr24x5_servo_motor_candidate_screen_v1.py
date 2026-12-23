@@ -35,9 +35,13 @@ def test_motor_specs_include_continuous_peak_speed_and_brake_data():
     m750 = next(m for m in data["motor_candidates"] if m["id"] == "M750")
     assert m750["rated_continuous_torque_Nm"] == 2.4
     assert m750["peak_torque_Nm"] == 7.2
-    assert m750["rated_current_Arms"] == 18.8
+    assert m750["rated_current_Arms"] == 19.2
+    assert m750["maximum_mechanical_speed_rpm"] == 3900
+    assert m750["continuous_stall_current_Arms"] == 21.7
+    assert m750["continuous_stall_torque_Nm"] == 3.0
     assert m750["peak_current_Arms"] == 56.7
-    assert m750["brake_holding_torque_Nm"] == 3.2
+    assert m750["brake_holding_torque_Nm"] == 4.0
+    assert m750["brake_source_revision_conflict"]["MBDV_hardware_manual_RevA_model_group_static_friction_torque_Nm"] == 3.2
     assert m750["brake_supply_voltage_VDC"] == 24
 
 def test_drive_current_and_bus_limits_are_recorded():
@@ -46,6 +50,8 @@ def test_drive_current_and_bus_limits_are_recorded():
     assert drive["input_main_bus_min_VDC"] == 24
     assert drive["input_main_bus_max_VDC"] == 60
     assert drive["continuous_output_current_Arms_per_axis"] == 20
+    assert drive["motor_current_matching"]["M750_rated_current_Arms_exact_drawing"] == 19.2
+    assert drive["motor_current_matching"]["M750_continuous_stall_current_Arms_exact_drawing"] == 21.7
     assert drive["peak_output_current_Arms_per_axis"] == 60
 
 def test_ratio_screen_keeps_distinct_load_case_assumptions():
@@ -96,7 +102,7 @@ def test_csv_and_document_outputs_exist_and_preserve_caveats():
     rows = CSV.read_text(encoding="utf-8").splitlines()
     assert len(rows) == 1 + 32
     text = DOC.read_text(encoding="utf-8").lower()
-    for phrase in ("2,4 n·m", "3,2 n·m", "4:1", "durée de pointe", "aucun composant n'est sélectionné"):
+    for phrase in ("2,4 n·m", "4,0 n·m", "19,2 a rms", "21,7 a rms", "3,2 n·m", "4:1", "durée de pointe", "aucun composant n'est sélectionné"):
         assert phrase in text
 
 def test_builder_reproduces_the_screen():

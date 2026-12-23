@@ -74,6 +74,32 @@ def test_neugart_ple_continuous_and_cyclic_torque_are_not_confused():
     assert candidates["PLE080"]["cyclic_output_torque_Nm"] == 115.0
 
 
+
+def test_neugart_catalogue_application_data_is_preserved_for_ple060():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    ple060 = next(item for item in data["gearbox_candidates"] if item["id"] == "PLE060")
+    assert ple060["maximum_output_torque_Nm"] == 60.0
+    assert ple060["emergency_stop_output_torque_Nm"] == 80.0
+    assert ple060["emergency_stop_torque_permitted_count_catalogue"] == 1000
+    assert ple060["catalog_efficiency_one_stage_percent"] == 98.0
+    assert ple060["catalog_service_life_h"] == 20000
+    assert ple060["service_life_basis"].startswith("NCP application-specific")
+    assert ple060["input_inertia_one_stage_kg_cm2_reference_clamp_min"] == 0.085
+    assert ple060["input_inertia_one_stage_kg_cm2_reference_clamp_max"] == 0.149
+    assert ple060["maximum_input_bending_moment_Nm"] == 12.0
+    assert ple060["output_shaft_key_DIN6885_1"] == "5x5x25"
+
+
+def test_emergency_stop_torque_is_a_separate_rating_from_continuous_and_cyclic():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    ple060 = next(item for item in data["gearbox_candidates"] if item["id"] == "PLE060")
+    assert ple060["continuous_output_torque_Nm"] == 23.0
+    assert ple060["cyclic_output_torque_Nm"] == 38.0
+    assert ple060["maximum_output_torque_Nm"] == 60.0
+    assert ple060["emergency_stop_output_torque_Nm"] == 80.0
+    assert len({ple060[key] for key in ("continuous_output_torque_Nm", "cyclic_output_torque_Nm", "maximum_output_torque_Nm", "emergency_stop_output_torque_Nm")}) == 4
+
+
 def test_ple060_has_19mm_nominal_clamp_option_but_no_flange_approval():
     row = find_row(json.loads(OUT.read_text(encoding="utf-8")), "PLE060", "mujoco_720kg_sf2")
     assert "NOMINAL_19MM_CLAMP_OPTION" in row["motor_shaft_interface_status"]
