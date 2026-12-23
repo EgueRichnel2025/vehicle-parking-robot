@@ -96,7 +96,9 @@ Ces scénarios sont des sensibilités numériques historiques, pas des mesures, 
 
 Le couple transmis est un total pour les deux vis. Aucune répartition 50/50 entre branches ne doit être supposée. La cinématique de distribution aval, ses rapports, ses pertes et ses efforts de branche ne sont pas encore définis.
 
-**Il n'existe pas encore de profil temporel approuvé, de fréquence de cycles par heure, de cycles par jour ou de durée de vie d'application.** Neugart doit donc fournir le format de trace de charge accepté par NCP 5.0 et indiquer les données temporelles supplémentaires à produire avant un dimensionnement définitif.
+Un profil de référence cinématique analytique a maintenant été généré à 100 Hz : 8 s de montée, 7 s de non-mouvement placés en haut uniquement pour la trace, puis 8 s de descente. Deux variantes sont fournies : smoothstep cubique historique et profil quintique à accélération nulle aux extrémités. La variante quintique atteint environ 3 202 tr/min au moteur pour le rapport 4:1, au-dessus des 3 000 tr/min nominaux du SM0803 et en dessous de sa limite mécanique de 3 900 tr/min ; cela impose de vérifier la courbe couple-vitesse. Les colonnes de couple, courant, tension, températures et états de frein/verrou sont volontairement vides.
+
+**Il n'existe toujours pas de cycle d'exploitation approuvé, de profil temporel de charge mesuré, de fréquence exigée de cycles par heure, de cycles par jour ou de durée de vie d'application.** Neugart doit confirmer le format d'import exact de NCP 5.0 et indiquer les canaux obligatoires. Le CSV cinématique joint n'est pas un fichier de charge NCP et ne permet pas de réaliser le dimensionnement définitif.
 
 ## 5. Ce qu'il faut obtenir de Neugart
 
@@ -144,6 +146,8 @@ Cordialement,
 ## 7. Fichiers internes liés
 
 - Demande structurée : `simulation/inputs/mechanical-design/tr24x5_neugart_ple060_configuration_request_v1.json`
+- Cycle cinématique de référence : `simulation/inputs/mechanical-design/tr24x5_operating_cycle_definition_v1.json`
+- Trace kinematique 100 Hz : `simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_kinematic_trace_v1.csv`
 - Lignes de demandes : `simulation/inputs/mechanical-design/tr24x5_neugart_ple060_configuration_request_lines_v1.csv`
 - Écran réducteurs : `simulation/inputs/mechanical-design/tr24x5_gearbox_candidate_screen_v1.json`
 - Écran moteur : `simulation/inputs/mechanical-design/tr24x5_servo_motor_candidate_screen_v1.json`

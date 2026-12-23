@@ -30,6 +30,12 @@ Dans le cas historique MuJoCo à 720 kg, le couple moteur calculé à 2:1 attein
 
 Le paramètre d'amortissement vis de 0,02 N·m·s/rad est explicitement non calibré. Son effet porte l'estimation historique à environ 866 W dans un autre cas de sensibilité ; il ne doit pas être traité comme une perte de palier physique sans essai. Les deux sensibilités et le calcul analytique défavorable restent des cas distincts.
 
+## Profil cinématique de référence ajouté
+
+Un profil analytique reproductible de 23 s est maintenant disponible, à 100 Hz, en deux variantes : smoothstep cubique historique et comparaison quintique. La séquence de trace place provisoirement 7 s de non-mouvement au sommet entre une montée de 8 s et une descente de 8 s. Le jeu comporte uniquement position, vitesse, accélération et jerk cinématiques dérivés. Les couples, courants, tensions, températures et états du frein/verrou ne sont pas fournis. Il ne s’agit pas d’un cycle enregistré, d’une exigence d’exploitation ou d’un fichier de charge NCP.
+
+Les sensibilités de 1 à 40 cycles/h incluent une attente inter-cycle en plus du temps de non-mouvement de référence. Elles restent des cas d’étude.
+
 ## Données qui restent inconnues
 
 Aucune courbe couple-vitesse fournisseur n'est attachée. Restent aussi inconnus : inerties du rotor, réducteur, poulies, courroie et arbre ; couple de pointe admissible et sa durée ; limites de courant ; tension réelle du bus batterie ; rendement des étages ; refroidissement et limites thermiques ; frein, arrêt d'urgence, maintien et descente ; cycle réel (cycles/heure et temps de maintien) ; masse réelle de l'ensemble mobile ; pertes des vis, paliers, galets et guidages.
@@ -43,7 +49,8 @@ Les valeurs proviennent des études et résultats existants :
 - simulation de charge 720 kg ;
 - balayage simplifié pertes/cycle ;
 - modèle statique de partage des deux vis ;
-- gabarits et analyses de mesures de pertes et de partage synchronisé.
+- gabarits et analyses de mesures de pertes et de partage synchronisé ;
+- profil cinématique de référence et registre de cadence v1.
 
 Les chemins exacts et leurs existences sont contrôlés par l'audit. Un contrôle de provenance réussi signifie uniquement que les sources citées existent et que le registre est cohérent ; il ne constitue pas une revue technique.
 

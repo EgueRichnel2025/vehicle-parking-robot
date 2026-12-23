@@ -20,6 +20,8 @@ Un second écran compare quatre réducteurs planétaires 4:1 (Neugart PLE040/060
 
 Un dossier de configuration fournisseur Neugart PLE060 est maintenant préparé mais non envoyé. Il contient 15 questions principales et 36 lignes de demande, un brouillon de courrier, les données moteur corrigées et un audit automatisé. Le catalogue PLE 05/2026 distingue pour le PLE060 4:1 un couple continu de 23 N·m, cyclique de 38 N·m, maximal de 60 N·m et d’arrêt d’urgence de 80 N·m ; les quatre valeurs restent séparées. Le service life de 20 000 h nécessite une configuration NCP d’application. Aucun code article TDF, adaptateur moteur, CAD d’ensemble ou rapport NCP spécifique n’est généré. Le cycle temporel approuvé manque toujours.
 
+Un profil cinématique de référence a été généré à 100 Hz pour deux variantes (smoothstep cubique historique et profil quintique à accélération nulle aux extrémités), soit 4 602 échantillons. La référence reproduit 8 s de montée, 7 s sans mouvement placées en haut uniquement pour la trace, puis 8 s de descente. Le profil quintique demande environ 3 202 tr/min au moteur pour le rapport 4:1, au-dessus de 3 000 tr/min nominaux ; le profil historique reste à environ 2 562 tr/min. Le tableau de cadence 1–40 cycles/h sépare les 7 s de non-mouvement de référence des attentes inter-cycle supplémentaires. L’audit du jeu de données passe, mais tous les canaux de couple, courant, tension, température et frein/verrou restent inconnus ; aucune mesure ou charge NCP n’est produite.
+
 ## Étapes restantes
 
 | Nº | Étape | Résultat attendu | Dépendance / statut |

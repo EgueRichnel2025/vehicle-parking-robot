@@ -63,4 +63,6 @@ Ce RMS est un indicateur simplifié : charge de filetage moyenne constante, prof
 - simulation/results/mechanical_loss_duty_sweep_v1.json
 - docs/mechanical/mechanical-loss-duty-qualification-v1.md
 
+Un profil cinématique de référence à 100 Hz (smoothstep cubique historique et comparaison quintique) est disponible dans simulation/results/tr24x5_operating_cycle_v1/. Les couples, courants, états de frein/verrou et températures restent non renseignés ; il ne s’agit pas d’un cycle mesuré ou d’un fichier de charge NCP.
+
 Conclusion : la sensibilité numérique et le premier balayage de cycle sont terminés. La qualification des pertes réelles et le dimensionnement thermique restent ouverts ; aucun moteur commercial n'est sélectionné.

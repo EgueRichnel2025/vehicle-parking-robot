@@ -39,7 +39,7 @@ Le cycle doit définir, avec une même base temporelle, montée, accélération,
 
 Le couple thermique équivalent et la vitesse moyenne doivent être calculés à partir du diagramme temporel réel, puis comparés aux courbes couple-vitesse du moteur exact. Schneider Electric rappelle explicitement que le dimensionnement d'un servomoteur demande le couple thermique équivalent et la vitesse moyenne du mécanisme, dérivés du diagramme de cycle, à comparer aux courbes du moteur.
 
-Le balayage historique 1 à 40 cycles/h n'est pas une exigence d'exploitation. Le scénario 8 s montée + 8 s descente + 7 s hors mouvement est une hypothèse simplifiée. Le maintien supposé moteur désactivé n'est pas validé. Aucune classe de service S1/S2/S3/... n'est attribuée ici : demander la déclaration de service du fabricant et la confronter au cycle réel.
+Le balayage historique 1 à 40 cycles/h n'est pas une exigence d'exploitation. Le scénario temporel de référence est désormais explicité comme 8 s montée + 7 s non-mouvement (emplacement au sommet choisi uniquement pour la trace, état non défini) + 8 s descente. Les scénarios 1 à 40 cycles/h ajoutent une attente inter-cycle supplémentaire après ces 23 s ; ils restent des sensibilités. Une trace analytique cinématique à 100 Hz, en smoothstep cubique historique et profil quintique comparatif, est disponible dans simulation/results/tr24x5_operating_cycle_v1/. Ses canaux de couple, courant, tension, température, frein et verrou sont vides : elle n'est pas une mesure ni un fichier de charge NCP. Le maintien supposé moteur désactivé n'est pas validé. Aucune classe de service S1/S2/S3/... n'est attribuée ici : demander la déclaration de service du fabricant et la confronter au cycle réel.
 
 ## 4. Données d'essai physique
 
@@ -77,6 +77,9 @@ L'audit initial attend 44 champs essentiels, tous vides. Le CSV fournisseur est 
 - Intake JSON : simulation/inputs/mechanical-design/tr24x5_drive_system_supplier_and_test_intake_v1.json
 - Demande fournisseur CSV : simulation/inputs/mechanical-design/tr24x5_drive_vendor_data_request_v1.csv
 - Gabarit mesures CSV : simulation/inputs/mechanical-design/tr24x5_drive_cycle_measurements_template_v1.csv
+- Définition cycle cinématique : simulation/inputs/mechanical-design/tr24x5_operating_cycle_definition_v1.json
+- Trace de référence analytique : simulation/results/tr24x5_operating_cycle_v1/tr24x5_operating_cycle_kinematic_trace_v1.csv
+- Audit de trace : simulation/experiments/mechanical-design/audit_tr24x5_operating_cycle_v1.py
 - Audit : simulation/experiments/mechanical-design/audit_tr24x5_drive_system_supplier_and_test_intake_v1.py
 - Résultat : simulation/results/tr24x5_drive_system_supplier_and_test_intake_v1/tr24x5_drive_system_supplier_and_test_intake_audit_v1.json
 - Tests : tests/test_tr24x5_drive_system_supplier_and_test_intake_v1.py
