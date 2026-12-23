@@ -146,3 +146,12 @@ Le système DAQ est un appareil de mesure. Il ne doit pas être utilisé comme a
 - LabJack — note d'application ponts de jauges : https://support.labjack.com/docs/bridge-circuits-app-note
 - LabJack LJM — exigences Linux : https://support.labjack.com/docs/what-are-the-system-requirements-ljm-user-s-guide
 - LabJack T7 — produit et prix public : https://labjack.com/products/labjack-t7
+
+
+## 11. Prévalidation locale openDAQ / Python 3.14 — 23 décembre 2026
+
+Le test sur l'hôte Ubuntu 26.04.1 confirme que pip 26.3.1 sélectionne pour `opendaq==3.40.4` le wheel `cp314-cp314-manylinux_2_28_x86_64`. Le tag est présent dans les tags compatibles du venv Python 3.14.4 et la machine utilise glibc 2.43. C'est une preuve de compatibilité au niveau de la résolution ABI, pas une preuve d'import ou de fonctionnement.
+
+Le transfert du wheel n'a pas abouti à une récupération complète ; le binding n'a donc pas été installé et `import opendaq` n'a pas été validé. Le transfert de la source a également été interrompu avant obtention d'un arbre complet. Le build C++ depuis les sources n'a pas été lancé. Ninja n'est pas installé ; aucun paquet système n'a été ajouté. Le compte rendu complet est dans `tr24x5-opendaq-python314-local-preflight-v1.md`.
+
+**Statut :** tag CPython 3.14 résolu ; installation/import, simulateur, build source, découverte SIRIUS XHS et acquisitions cross-domain encore non vérifiés. Ubuntu 26.04.1 n'est pas déclaré officiellement pris en charge. Le candidat SIRIUS XHS n'est pas sélectionné.
