@@ -1,0 +1,24 @@
+requirement_id,subsystem,minimum_requirement,verification_evidence,priority,status
+DAQ-001,fast_analog,9 mandatory channels at 1 kS/s/channel; provision up to 14 channels,"Manufacturer channel schedule and bench demonstration",BLOCKER,OPEN
+DAQ-002,analog_synchronization,Analog inter-channel aperture skew ≤100 µs target across bridge and voltage modules,"Measured cross-module skew report with selected channel rates and filters",BLOCKER,OPEN
+DAQ-003,bridge_inputs,At least 5 simultaneous bridge channels with suitable excitation and shunt calibration,"Sensor/module compatibility statement and installed-chain calibration method",BLOCKER,OPEN
+DAQ-004,conditioned_voltage,At least 4 mandatory ±10 V-class inputs and capacity for 5 optional channels,"Input range, isolation, bandwidth and common-mode datasheets",BLOCKER,OPEN
+DAQ-005,voltage_current_sensing,Isolated transducer chain for bus voltage and current; no direct bus connection,"Transducer/conditioner isolation, range, bandwidth, overload and calibration datasheets",BLOCKER,OPEN
+DAQ-006,encoder,Four incremental encoders with A/B and Z index support,"Channel map and live count/velocity test at maximum calculated pulse rate",BLOCKER,OPEN
+DAQ-007,encoder_rate,Hardware input rate ≥100 kHz target; actual encoder input frequency calculated from PPR × rpm and decoding,"Input frequency limit and counter update specification",BLOCKER,OPEN
+DAQ-008,temperature,Nine thermal channels at ≥10 samples/s/channel,"Per-channel effective scan rate and accuracy report in selected mode",BLOCKER,OPEN
+DAQ-009,temperature_sensor,Support actual chosen sensor type (Pt100/Pt1000 or thermocouple),"Exact input module and sensor wiring/accuracy documentation",MAJOR,OPEN
+DAQ-010,digital_events,Eight digital state inputs with hardware-correlated sampling,"Module data sheet and common-clock waveform demonstration",BLOCKER,OPEN
+DAQ-011,event_timing,Digital event timestamp error ≤1 ms target,"Measured edge timing comparison against common trigger reference",BLOCKER,OPEN
+DAQ-012,clock,One hardware clock/trigger across analog, counters, temperature and events,"Vendor timing diagram and measured synchronization report",BLOCKER,OPEN
+DAQ-013,daq_software,Native data capture and open export/API for Python analysis,"Supported Linux driver matrix, API docs and sample acquisition file",BLOCKER,OPEN
+DAQ-014,linux_host,Compatibility with exact installed Ubuntu release and kernel,"Written manufacturer compatibility statement and tested installation",BLOCKER,OPEN
+DAQ-015,raw_data,Read-only native raw files and documented CSV/open export,"Example native file, CSV schema and checksum workflow",MAJOR,OPEN
+DAQ-016,storage,≥2 GB free-space allowance per 60 min test at planned configuration,"Measured storage benchmark with all channels streaming",MAJOR,OPEN
+DAQ-017,calibration,Traceable calibration of installed sensor+conditioning+DAQ chain,"Calibration certificates, intervals and uncertainty budget",BLOCKER,OPEN
+DAQ-018,protection,Isolation, wiring, cable shielding, grounding and overvoltage protection reviewed,"Wiring diagram and electrical safety review",BLOCKER,OPEN
+DAQ-019,temperature_range,Equipment operating range and enclosure/environment suitability,"Datasheets and site environmental survey",MAJOR,OPEN
+DAQ-020,commercial,Formal quote includes modules, chassis, cables, connectors, license, calibration and support,"Dated itemized quotation",MAJOR,OPEN
+DAQ-021,logistics,Shipping, customs support and delivery terms to Cotonou, Benin,"Written Incoterms and shipping quote",MAJOR,OPEN
+DAQ-022,service,Calibration, repair, warranty and regional support route,"Service and warranty statement",MAJOR,OPEN
+DAQ-023,safety_boundary,DAQ shall not be used as E-stop or safety controller,"Electrical architecture review and independent safety schematic",BLOCKER,OPEN

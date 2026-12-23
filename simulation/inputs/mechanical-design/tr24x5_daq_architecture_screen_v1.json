@@ -1,0 +1,285 @@
+{
+  "schema": "tr24x5_daq_architecture_screen_v1",
+  "study": "TR24x5 synchronized acquisition hardware architecture",
+  "date": "2026-12-23",
+  "status": "DOCUMENTARY_ARCHITECTURE_SCREEN_NO_VENDOR_SELECTION_NO_PURCHASE",
+  "scope": "One instrumented double-screw bench; one synchronized acquisition system; no control or safety function.",
+  "requirements_basis": {
+    "fast_analog_sample_rate_Hz": 1000,
+    "maximum_analog_aperture_skew_us_target": 100,
+    "temperature_sample_rate_Hz_minimum": 10,
+    "encoder_capture_rate_Hz_minimum": 100000,
+    "digital_event_timestamp_error_ms_target": 1,
+    "mandatory_fast_analog_channels": 9,
+    "maximum_fast_analog_channels_with_optional_direct_measurements": 14,
+    "bridge_channels_required": 5,
+    "voltage_conditioned_channels_required": 4,
+    "optional_voltage_conditioned_channels": 5,
+    "encoder_channels": 4,
+    "encoder_signals_per_channel": [
+      "A",
+      "B",
+      "Z_index"
+    ],
+    "temperature_channels": 9,
+    "digital_state_channels": 8,
+    "storage_free_space_target_GB_per_60min_test": 2,
+    "engineering_notes": [
+      "The 1 kHz, 100 us, 100 kHz and 1 ms values are inherited design targets and must be validated against actual sensor bandwidth and DAQ configuration.",
+      "The four encoders are motor, gearbox output, left screw and right screw; index Z is required in this preliminary channel plan.",
+      "Bus voltage/current and phase-current measurements require suitably rated isolated transducers or isolated signal conditioners; never connect a low-voltage DAQ input directly to the power bus.",
+      "Thermocouple is the NI benchmark option. Pt100/Pt1000 requires another temperature module/configuration.",
+      "DAQ digital monitoring is not a safety function and must not replace the independent E-stop, safety relay, brake or mechanical lock."
+    ]
+  },
+  "candidate_A": {
+    "name": "NI CompactDAQ modular benchmark",
+    "selection_status": "CANDIDATE_ONLY_NOT_SELECTED",
+    "chassis": {
+      "model": "NI cDAQ-9179",
+      "slots_total": 14,
+      "slots_used": 7,
+      "slots_spare": 7,
+      "host_bus": "USB 3.0",
+      "reason": "Direct connection to a local engineering PC and generous expansion margin; chassis routes timing and synchronization between C Series modules.",
+      "linux_support": "NI documents support for USB CompactDAQ on Linux; exact current Ubuntu release, NI-DAQmx version and individual module compatibility must be confirmed before procurement."
+    },
+    "modules": [
+      {
+        "model": "NI-9237",
+        "quantity": 2,
+        "slot_count": 1,
+        "capability_per_module": "4 bridge inputs, 24-bit, 50 kS/s/channel, simultaneous sampling; half/full bridge completion and sensor excitation.",
+        "aggregate_capacity": 8,
+        "planned_use": 5,
+        "spare_capacity": 3,
+        "channels": [
+          "LC-L",
+          "LC-R",
+          "LC-ACT",
+          "TC-L",
+          "TC-R"
+        ],
+        "constraints": "Confirm bridge resistance, excitation voltage, sensor connector/pinout, torque sensor bridge compatibility, shunt calibration procedure and synchronization between the two modules."
+      },
+      {
+        "model": "NI-9220",
+        "quantity": 1,
+        "slot_count": 1,
+        "candidate_part_number": "782615-02 (manufacturer page marks this variant active; other listed variants are mature)",
+        "capability_per_module": "16 differential voltage inputs, ±10 V, 16-bit, 100 kS/s/channel, simultaneous sampling.",
+        "aggregate_capacity": 16,
+        "planned_use": 9,
+        "spare_capacity": 7,
+        "channels": [
+          "VBUS_conditioned",
+          "IBUS_conditioned",
+          "POS-Z",
+          "POS-E",
+          "TC-M_optional",
+          "TC-G_optional",
+          "I-PHASE-U_optional",
+          "I-PHASE-V_optional",
+          "I-PHASE-W_optional"
+        ],
+        "constraints": "Requires output-scaled isolated transducers/conditioners for voltage and current channels. Check dynamic range, bandwidth, common-mode, isolation, polarity and connector. Do not connect bus power directly."
+      },
+      {
+        "model": "NI-9361",
+        "quantity": 2,
+        "slot_count": 1,
+        "capability_per_module": "8 digital input lines and 8 counters; maximum specified input signal rate 1 MHz. Three lines A/B/Z permit two encoders per module for position with index.",
+        "aggregate_capacity": 4,
+        "planned_use": 4,
+        "spare_capacity": 0,
+        "channels": [
+          "ENC-M",
+          "ENC-G",
+          "ENC-L",
+          "ENC-R"
+        ],
+        "constraints": "Two modules are required for four encoders with Z index. Verify the actual encoder output type and voltage level; differential/LVDS encoders need a compatible front end. Confirm counter update/sample rate and synchronization with analog acquisition."
+      },
+      {
+        "model": "NI-9213",
+        "quantity": 1,
+        "slot_count": 1,
+        "capability_per_module": "16 thermocouple inputs, 24-bit, scanned conversion; high-speed mode 75 S/s all channels, high-resolution mode 1 S/s all channels.",
+        "aggregate_capacity": 16,
+        "planned_use": 9,
+        "spare_capacity": 7,
+        "channels": [
+          "TEMP-MOTOR-CASE",
+          "TEMP-MOTOR-WINDING_if_approved_sensor",
+          "TEMP-DRIVE",
+          "TEMP-GEARBOX",
+          "TEMP-L-BEARING",
+          "TEMP-R-BEARING",
+          "TEMP-L-NUT",
+          "TEMP-R-NUT",
+          "TEMP-AMBIENT"
+        ],
+        "constraints": "Use high-speed mode to exceed the 10 Hz target; account for scanned channel timing, cold-junction compensation and terminal thermal gradients. High-resolution mode does not meet the 10 Hz target. Winding temperature only from a manufacturer-supported embedded sensor."
+      },
+      {
+        "model": "NI-9423",
+        "quantity": 1,
+        "slot_count": 1,
+        "capability_per_module": "8 correlated 24 V sinking digital inputs; manufacturer lists 1 us digital update and correlated measurement/trigger/synchronization capability.",
+        "aggregate_capacity": 8,
+        "planned_use": 8,
+        "spare_capacity": 0,
+        "channels": [
+          "DRIVE-ENABLE",
+          "DRIVE-FAULT",
+          "BRAKE-COMMAND",
+          "BRAKE-FEEDBACK",
+          "LOCK-FEEDBACK",
+          "E-STOP_STATUS_MONITOR",
+          "GUARD-INTERLOCK",
+          "CYCLE-MARKER"
+        ],
+        "constraints": "Confirm task sample-clock operation and timestamp accuracy for all eight channels on the selected chassis. Input compatibility must be verified against each signal source; never connect to safety circuits in a way that loads or compromises them."
+      }
+    ],
+    "module_slot_math": {
+      "slots_used": 7,
+      "slots_total": 14,
+      "slots_spare": 7,
+      "calculation": "2x NI-9237 + 1x NI-9220 + 2x NI-9361 + 1x NI-9213 + 1x NI-9423"
+    },
+    "measured_signal_allocation": {
+      "bridge_inputs": 5,
+      "conditioned_voltage_inputs": 4,
+      "optional_conditioned_voltage_inputs": 5,
+      "fast_analog_base_total": 9,
+      "fast_analog_full_optional_total": 14,
+      "encoder_count": 4,
+      "encoder_index_mode": "A/B/Z for position and index reload",
+      "temperature_inputs": 9,
+      "digital_state_inputs": 8
+    },
+    "critical_open_checks": [
+      "NI to confirm complete cDAQ-9179/module compatibility matrix for the exact SKUs and current NI-DAQmx Linux release.",
+      "NI to demonstrate analog aperture skew ≤100 us across NI-9237 and NI-9220 tasks on this exact mixed-module chassis.",
+      "NI to demonstrate a common hardware start trigger and aligned digital event records for NI-9423 and encoder counter data.",
+      "NI to confirm NI-9361 position/velocity update behavior for 4 quadrature encoders with Z index and intended pulse-per-revolution/rpm envelope.",
+      "NI to confirm NI-9213 high-speed mode effective per-channel rate with 9 thermocouples and required accuracy.",
+      "Sensor vendors to confirm bridge excitation, output sensitivity, electrical isolation, connector and cable requirements.",
+      "Power/current transducer vendors to provide isolated output scaling, bandwidth, overload and calibration data."
+    ]
+  },
+  "alternative_B": {
+    "name": "DEWESoft SIRIUS custom STGM-DB configuration",
+    "status": "ALTERNATIVE_FOR_FORMAL_CONFIGURATION_AND_QUOTE",
+    "evidence": "SIRIUS V26-1 manual documents 24-bit dual-core ADC at 200 kHz/channel on applicable inputs, analog/digital/CAN synchronization with microsecond accuracy, and STGM-DB with 8 STG analog connectors plus 8 counters or 24 digital inputs.",
+    "strengths": [
+      "Potentially integrates bridge, conditioned voltage, counters/encoders and digital inputs with fewer separate module families.",
+      "Manufacturer states microsecond synchronization across analog, digital and CAN channels.",
+      "Supports bridge, RTD, thermocouple, current and voltage families across SIRIUS modules."
+    ],
+    "open_checks": [
+      "DEWESoft to map the exact 14 fast analog channels, four quadrature encoders including Z, nine temperature channels and eight events.",
+      "Confirm which STGM-DB hardware/module combination is needed and whether encoder and digital channels can be recorded concurrently with all analog channels.",
+      "Confirm channel isolation, bridge excitation, sensor compatibility, sample rates, temperature scan rate, native export and software licensing.",
+      "Obtain a formal quote including hardware, cables, software, calibration, support and shipping to Benin."
+    ]
+  },
+  "alternative_C": {
+    "name": "HBK QuantumX modular configuration",
+    "status": "ALTERNATIVE_FOR_FORMAL_CONFIGURATION_AND_QUOTE",
+    "evidence": "MX840B manufacturer page documents 8 universal channels, 24-bit ADC, up to 40 kS/s per channel and multiple sensor technologies including bridges, Pt100/Pt1000, thermocouples, voltage and current. HBM system literature documents IEEE 1588 PTPv2 synchronization support.",
+    "strengths": [
+      "Broad sensor compatibility and flexible centralized/distributed layouts.",
+      "Universal channels could reduce separate signal-conditioning families."
+    ],
+    "open_checks": [
+      "HBK to size the analog channel count without consuming channels needed for encoders.",
+      "Confirm how many incremental encoders with A/B/Z can be acquired simultaneously with the full analog channel complement.",
+      "Specify digital event inputs and their timestamp accuracy; confirm external module needs.",
+      "Confirm PTP synchronization topology, uncertainty, export API, software licensing and total cost."
+    ]
+  },
+  "data_handling": {
+    "minimum_recording_modes": [
+      "static_load_share",
+      "complete_drive_cycle",
+      "thermal_endurance"
+    ],
+    "raw_native_file": "Retain original DAQ binary files read-only.",
+    "analysis_export": "CSV or documented open format with monotonic sample counter, monotonic time, clock ID, calibration IDs, configuration ID and channel scaling.",
+    "integrity": "SHA-256 each native file and export; log firmware, driver, DAQ configuration, operator and UTC date.",
+    "storage_estimate": {
+      "basis": "14 analogue channels at 1 kS/s represented as 64-bit values, four encoder snapshots at 1 kHz, nine temperature channels at 10 Hz, eight digital state bytes at 1 kHz, timestamps and metadata.",
+      "estimated_uncompressed_data_GB_per_hour": 0.58,
+      "free_space_target_GB_per_60min_test": 2.0,
+      "status": "PLANNING_ESTIMATE_TO_BE_REPLACED_BY_VENDOR_NATIVE_FORMAT_BENCHMARK"
+    }
+  },
+  "decision_gates": {
+    "daq_vendor_selected": false,
+    "exact_chassis_sku_selected": false,
+    "module_skus_finalized": false,
+    "current_ubuntu_driver_compatibility_confirmed": false,
+    "sensor_interface_compatibility_confirmed": false,
+    "cross_module_analog_skew_verified": false,
+    "encoder_input_rate_and_index_behavior_verified": false,
+    "temperature_rate_and_accuracy_verified": false,
+    "digital_event_timestamp_verified": false,
+    "isolation_and_conditioning_reviewed": false,
+    "software_license_and_open_export_confirmed": false,
+    "formal_quote_received": false,
+    "shipping_to_benin_confirmed": false,
+    "purchase_authorized": false,
+    "calibration_completed": false,
+    "physical_test_authorized": false
+  },
+  "safety_boundary": [
+    "DAQ is measurement equipment only, not a safety controller.",
+    "E-stop, guard interlock, brake/lock and mechanical retention require independent validated safety circuits and hardware.",
+    "DAQ inputs must monitor safety-state auxiliary contacts only where allowed by the safety design; no wiring may compromise the safety circuit.",
+    "No prototype movement, loading, testing or fabrication is authorized by this architecture screen."
+  ],
+  "sources": [
+    {
+      "id": "NI cDAQ-9179",
+      "url": "https://www.ni.com/en/shop/hardware/compactdaq-chassis/model-cdaq-9179"
+    },
+    {
+      "id": "NI-9237",
+      "url": "https://www.ni.com/en/shop/hardware/strain--pressure--and-force/model-ni-9237"
+    },
+    {
+      "id": "NI-9220",
+      "url": "https://www.ni.com/en/shop/hardware/voltage/model-ni-9220"
+    },
+    {
+      "id": "NI-9361 encoder capacity",
+      "url": "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z0000015CruSAE"
+    },
+    {
+      "id": "NI-9361 encoder input rate",
+      "url": "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA0VU00000022dd0AA"
+    },
+    {
+      "id": "NI-9213",
+      "url": "https://download.ni.com/support/manuals/374916a_02.pdf"
+    },
+    {
+      "id": "NI-9423",
+      "url": "https://www.ni.com/en/shop/hardware/digital-i-o/model-ni-9423"
+    },
+    {
+      "id": "NI Linux CompactDAQ support",
+      "url": "https://knowledge.ni.com/KnowledgeArticleDetails?id=kA00Z000000kJH8SAM"
+    },
+    {
+      "id": "DEWESoft SIRIUS V26-1",
+      "url": "https://downloads.dewesoft.com/manuals/dewesoft-sirius-manual-en.pdf"
+    },
+    {
+      "id": "HBK QuantumX MX840B",
+      "url": "https://www.hbm.com/en/2129/quantumx-mx840b-8-channel-universal-amplifier/"
+    }
+  ]
+}
