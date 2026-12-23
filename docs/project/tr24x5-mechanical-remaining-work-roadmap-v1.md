@@ -188,3 +188,16 @@ Les options moteur M400/M750 et quatre options de réducteur restent alternative
 Le sous-total partiel de 63,89–111,08 kg couvre uniquement les membres rectilignes du portique selon les variantes de sections, l'ensemble mobile supposé, les deux enveloppes de vis et l'arbre transversal. Il ne constitue pas une masse totale : l'actionneur, les moteurs/réducteurs, les engrenages, les roulements, les capteurs, les carters, les ancrages, l'outillage et les accessoires ne sont pas inclus. Douze lignes restent sans masse et aucun centre de gravité global n'est défini. Sept tests ciblés de registre passent.
 
 **Suite logique :** figer les frontières physiques et références commandables, obtenir les masses fabricant manquantes, calculer les masses CAO des pièces conçues, puis déterminer les centres de gravité et organiser la pesée des sous-ensembles réels.
+
+
+## Progression du 23 décembre 2026 — CG locaux et réconciliation des repères
+
+Le CG du groupe mobile de 17,1 kg a été extrait des inerties du modèle MuJoCo : à la position basse, `(-0,205 ; 0 ; 119,508) mm`, puis `Z=159,508 mm` après 40 mm de levée. Ce groupe rassemble le corps `lift_carriage`, six rouleaux et deux suiveurs du mécanisme testé. Il ne s'agit pas du chariot horizontal de réglage excentré du banc, dont la masse et le CG restent inconnus.
+
+La paire de vis détaillée possède un CG géométrique d'enveloppe de `(-220 ; -27,565 ; 12) mm` dans son repère source. Le calcul pondère le noyau Ø18,5 mm et la partie filetée assimilée à un cylindre Ø24 mm. Les masses restent une approximation pleine et non une masse fabricant.
+
+L'audit met en évidence une divergence géométrique : axes de vis à 280 mm dans la CAO du portique, contre 440 mm dans le module détaillé. Une rotation d'axes Y vers Z serait possible, mais une transformation rigide ne peut pas modifier l'entraxe de 160 mm. Les enveloppes visuelles du banc (260 mm) ne correspondent pas non plus au noyau détaillé (620 mm). Le CG global n'est donc pas assemblable à ce stade.
+
+Le registre de masse a été corrigé pour distinguer le mécanisme testé et le chariot de réglage du banc; une ligne supplémentaire sans masse a été ajoutée pour ce dernier. L'estimation de l'arbre d'entrée est actualisée à 0,370 kg selon l'enveloppe 150 mm de l'écran V3, sans être intégrée au sous-total. Vingt-sept tests ciblés passent après mise à jour.
+
+**Suite logique :** décider si le portique doit tester le module détaillé à entraxe 440 mm ou si le module doit être redimensionné pour le banc à 280 mm. Avant cette décision, ne pas créer de transformation globale ni calculer de CG d'assemblage ou de réactions gravitaires additionnelles.

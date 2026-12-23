@@ -32,11 +32,15 @@ Aucune de ces sections n'est déclarée sélectionnée par ce registre.
 
 Le chariot complet de 17,1 kg reste une hypothèse de masse (chariot 15 kg, six rouleaux 1,2 kg, deux suiveurs 0,9 kg). Son CG réel n'est pas défini. Le centre CAO `(0, 0, 965) mm` est seulement celui de l'enveloppe du chariot en position neutre.
 
-Les masses théoriques des vis et de l'arbre transversal existent, mais leurs coordonnées physiques ne sont pas encore transformées dans le repère global du portique. En particulier, le modèle de masse/roulements des vis utilise un axe local Y alors que la maquette CAO représente les axes verticaux. Aucune transformation ou origine commune n'est documentée; aucune position globale de CG n'est donc attribuée.
+Les masses et CG locaux des vis sont maintenant calculés dans le repère `SHAFT_BEARING_DETAIL_SCENE_GLOBAL_XYZ_MM`. Toutefois, les axes du module détaillé sont espacés de 440 mm, contre 280 mm dans le portique CAO; cette différence de distance interdit un raccordement par transformation rigide. Les axes Y du module et Z du portique diffèrent aussi en orientation. Aucun CG global du banc n'est donc attribué. Voir l'audit complémentaire.
 
 Les moteurs et réducteurs sont encore des candidats. Les boîtes de la CAO sont des enveloppes bilatérales de packaging, pas l'implantation validée d'une architecture entraînement unique. Les paliers, capteurs et carters ne disposent pas encore d'une masse et d'une position physique consolidées. Les engrenages, accouplements, écrous, actionneur, platines, soudures, protections, câbles, ancrages et outillages restent incomplets ou absents de la nomenclature de masse.
 
 Les 14 marqueurs CAO sont exportés à part avec le statut `PACKAGING_ENVELOPE_CENTER_NOT_COMPONENT_CG`; ils ne sont pas utilisés pour calculer le CG de pièces physiques.
+
+## Audit complémentaire des sous-ensembles et repères
+
+`tr24x5-local-cg-coordinate-audit-v1.md` établit le CG local du mécanisme de levage testé à 17,1 kg, le CG local de la paire de vis et documente l'incompatibilité géométrique d'entraxe. Le chariot de réglage horizontal du banc demeure de masse et de CG inconnus.
 
 ## Décision d'ingénierie
 
