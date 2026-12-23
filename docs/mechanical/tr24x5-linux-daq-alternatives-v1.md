@@ -155,3 +155,21 @@ Le test sur l'hôte Ubuntu 26.04.1 confirme que pip 26.3.1 sélectionne pour `op
 Le transfert du wheel n'a pas abouti à une récupération complète ; le binding n'a donc pas été installé et `import opendaq` n'a pas été validé. Le transfert de la source a également été interrompu avant obtention d'un arbre complet. Le build C++ depuis les sources n'a pas été lancé. Ninja n'est pas installé ; aucun paquet système n'a été ajouté. Le compte rendu complet est dans `tr24x5-opendaq-python314-local-preflight-v1.md`.
 
 **Statut :** tag CPython 3.14 résolu ; installation/import, simulateur, build source, découverte SIRIUS XHS et acquisitions cross-domain encore non vérifiés. Ubuntu 26.04.1 n'est pas déclaré officiellement pris en charge. Le candidat SIRIUS XHS n'est pas sélectionné.
+
+
+### Prévalidation openDAQ reprise — 23 décembre 2026
+
+La publication PyPI 3.40.4 annonce explicitement des wheels construits et testés pour Python 3.8–3.14 sur Linux x86_64 manylinux_2_28 (glibc ≥2.28). Le wheel Python 3.14 local correspond au tag attendu et notre glibc 2.43 satisfait le seuil générique. L'installation reste inachevée : le fichier fait 46 407 836 octets, et 7 516 160 octets seulement ont été téléchargés avant arrêt contrôlé pour cause de débit réseau très faible. Le partiel est conservé sous `~/.cache/opendaq-validation/` pour reprise. Le SHA-256 attendu est `6d490ed99f96bb219ed8615f0465eae0757628dafb73a7a2f1c861ce57dcb11d`; il ne sera contrôlé qu'à réception intégrale.
+
+La documentation CMake indique que les bindings Python sont désactivés par défaut ; le preset `package` les active avec de nombreux modules additionnels. Une configuration source limitée sera préférable pour le smoke test. Le README liste Ninja, lld et mono parmi ses outils Linux de build ; ils ne sont pas présents. Aucun paquet système n'a été installé. Le premier test après installation consistera à créer `opendaq.Instance()` et énumérer `available_devices`, où le guide PyPI prévoit les appareils de référence `daqref://device0` et `daqref://device1`.
+
+**Statut actualisé :** compatibilité générique Python/Linux documentée ; installation/import sur le poste, simulateur local, build source, compatibilité Ubuntu 26.04.1 confirmée par DEWESoft et acquisition réelle SIRIUS XHS toujours non validés. Le candidat DAQ n'est pas sélectionné.
+
+
+### Mise à jour après smoke test openDAQ Python 3.14 — 23 décembre 2026
+
+Le test logiciel openDAQ 3.40.4 a désormais réussi sur Ubuntu 26.04.1 / Python 3.14.4 : import du binding, création d'instance, découverte des deux appareils de référence, connexion à `daqref://device0` et lecture de 775 échantillons Float64 finis sur le signal synthétique `AI0`. Le test s'exécute sans `LD_LIBRARY_PATH` ajouté. Le script et son résultat JSON sont conservés dans le dépôt.
+
+Le runtime a été obtenu par extraction sélective, contrôlée par CRC, des bibliothèques centrales et du module de référence à partir du wheel officiel. **Ce n'est pas une installation pip complète** : le wheel intégral et son SHA-256 global n'ont pas été vérifiés. Les données lues sont synthétiques, aucun matériel réel n'était connecté.
+
+Cette avancée valide le binding Python et le chemin de lecture logiciel de référence sur cet hôte. Elle ne valide pas le build du SDK C++ depuis les sources, le pilote SIRIUS XHS, Ubuntu 26.04.1 par DEWESoft, les codeurs, les entrées DI ou la synchronisation cross-domain. Le candidat SIRIUS XHS reste non sélectionné et aucune mesure du banc n'a été faite.

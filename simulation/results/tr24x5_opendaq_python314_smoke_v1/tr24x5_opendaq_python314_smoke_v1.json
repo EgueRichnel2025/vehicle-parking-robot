@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "timestamp_local": "2026-12-23T08:19:28+01:00",
+  "status": "OPENDAQ_PYTHON_REFERENCE_STREAM_PASS",
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "architecture": "x86_64",
+    "kernel": "7.0.0-48-generic",
+    "python": "3.14.4",
+    "glibc": "2.43",
+    "gcc": "15.2.0",
+    "cmake": "4.2.3"
+  },
+  "package": {
+    "name": "opendaq",
+    "version": "3.40.4",
+    "wheel_filename": "opendaq-3.40.4-cp314-cp314-manylinux_2_28_x86_64.whl",
+    "wheel_size_bytes": 46407836,
+    "wheel_sha256_expected": "6d490ed99f96bb219ed8615f0465eae0757628dafb73a7a2f1c861ce57dcb11d",
+    "complete_wheel_downloaded": false,
+    "full_pip_install_completed": false,
+    "deployment_method": "selective extraction of core binding libraries and reference-device module from the official wheel using HTTP Range; each extracted ZIP member passed CRC validation",
+    "extracted_components": [
+      "opendaq/__init__.py",
+      "opendaq/opendaq.cpython-314-x86_64-linux-gnu.so",
+      "opendaq/libdaqcoreobjects-64-3.so",
+      "opendaq/libopendaq-64-3.so",
+      "opendaq/libdaqcoretypes-64-3.so",
+      "opendaq/libcopendaq.so",
+      "opendaq/modules/libref_device_module-64-3.module.so",
+      "opendaq-3.40.4.dist-info/METADATA"
+    ],
+    "partial_wheel_retained": {
+      "path": "~/.cache/opendaq-validation/opendaq-3.40.4-cp314-cp314-manylinux_2_28_x86_64.whl.part",
+      "bytes": 7516160
+    }
+  },
+  "python_binding_smoke": {
+    "import_pass": true,
+    "version_reported": "3.40.4",
+    "ld_library_path_required": false,
+    "instance_creation_pass": true,
+    "discovered_reference_devices": [
+      {
+        "name": "Device 0",
+        "connection_string": "daqref://device0"
+      },
+      {
+        "name": "Device 1",
+        "connection_string": "daqref://device1"
+      }
+    ]
+  },
+  "reference_stream_test": {
+    "connection_string": "daqref://device0",
+    "connected_device_name": "RefDev0",
+    "channels": [
+      "RefCh0",
+      "RefCh1"
+    ],
+    "signal_used": "AI0",
+    "sample_type": "Float64",
+    "samples_read_in_final_repeatable_script": 775,
+    "all_samples_finite": true,
+    "observed_min": -5,
+    "observed_max": 5,
+    "result": "PASS"
+  },
+  "not_validated": [
+    "complete pip wheel installation and full wheel SHA-256 verification",
+    "full SDK C++ source build",
+    "Dewesoft confirmation specific to Ubuntu 26.04.1",
+    "physical SIRIUS XHS discovery or acquisition",
+    "analog/counter/digital cross-domain synchronization",
+    "TR24x5 measurement performance or calibration"
+  ],
+  "safety_boundary": "Reference-device data are synthetic software test data. No physical DAQ is connected. The DAQ remains measurement-only and is not a safety controller."
+}
