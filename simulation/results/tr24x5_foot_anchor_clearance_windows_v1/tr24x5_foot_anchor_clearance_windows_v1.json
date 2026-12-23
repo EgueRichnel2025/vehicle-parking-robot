@@ -1,0 +1,318 @@
+{
+  "case": "tr24x5_foot_anchor_clearance_windows_v1",
+  "status": "PLAN_ENVELOPE_EXCLUSION_SCREEN_ONLY_NO_ANCHOR_DESIGN",
+  "date": "2026-12-23",
+  "units": "mm",
+  "inputs": {
+    "survey_template": "simulation/inputs/mechanical-design/tr24x5_workshop_and_slab_survey_template_v1.json",
+    "survey_status": "UNSURVEYED",
+    "populated_slab_fields": 0,
+    "total_slab_fields": 16,
+    "inherited_foot_outline_mm": [
+      160.0,
+      650.0
+    ],
+    "floor_datum_z_mm": 5.0,
+    "base_member_centreline_z_mm": 35.0,
+    "longitudinal_rail_centres_y_mm": [
+      -270.0,
+      270.0
+    ],
+    "transverse_member_y_extent_mm": [
+      -295.0,
+      295.0
+    ]
+  },
+  "method": "Subtract nominal outer plan envelopes of one transverse and two longitudinal SHS base members from the inherited 160x650 mm visual foot outline.",
+  "summary": {
+    "candidate_sections": 3,
+    "candidate_unobstructed_side_zones": 6,
+    "all_inherited_markers_overlap_both_member_envelopes": true,
+    "raw_side_window_widths_mm": {
+      "SHS_50x50x4": 55.0,
+      "SHS_60x60x4": 50.0,
+      "SHS_80x80x5": 40.0
+    },
+    "raw_central_window_lengths_mm": {
+      "SHS_50x50x4": 490.0,
+      "SHS_60x60x4": 480.0,
+      "SHS_80x80x5": 460.0
+    },
+    "anchors_located": 0,
+    "anchors_selected": 0
+  },
+  "configurations": [
+    {
+      "section": {
+        "name": "SHS_50x50x4",
+        "breadth_mm": 50.0,
+        "depth_mm": 50.0,
+        "wall_mm": 4.0
+      },
+      "foot_outline_mm": [
+        160.0,
+        650.0
+      ],
+      "central_outboard_window_each_side": {
+        "raw_width_mm": 55.0,
+        "raw_length_mm": 490.0,
+        "y_bounds_mm": [
+          -245.0,
+          245.0
+        ],
+        "area_each_side_mm2": 26950.0
+      },
+      "outer_end_band_each_end_mm": 30.0,
+      "old_marker_checks": [
+        {
+          "marker_id": "OLD-MARKER-01",
+          "position_xy_mm": [
+            0.0,
+            -275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        },
+        {
+          "marker_id": "OLD-MARKER-02",
+          "position_xy_mm": [
+            0.0,
+            275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        }
+      ],
+      "candidate_unobstructed_zones": [
+        {
+          "zone_id": "SHS_50x50x4-LEFT-CENTRAL",
+          "side": "LEFT",
+          "x_bounds_mm": [
+            -80.0,
+            -25.0
+          ],
+          "y_bounds_mm": [
+            -245.0,
+            245.0
+          ],
+          "raw_clear_width_mm": 55.0,
+          "raw_clear_length_mm": 490.0,
+          "raw_plan_area_mm2": 26950.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        },
+        {
+          "zone_id": "SHS_50x50x4-RIGHT-CENTRAL",
+          "side": "RIGHT",
+          "x_bounds_mm": [
+            25.0,
+            80.0
+          ],
+          "y_bounds_mm": [
+            -245.0,
+            245.0
+          ],
+          "raw_clear_width_mm": 55.0,
+          "raw_clear_length_mm": 490.0,
+          "raw_plan_area_mm2": 26950.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        }
+      ],
+      "anchor_hole_or_axis_positions_defined": false,
+      "selected_anchor_product": null,
+      "selection_status": "NO_ANCHOR_ZONE_SELECTED"
+    },
+    {
+      "section": {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      "foot_outline_mm": [
+        160.0,
+        650.0
+      ],
+      "central_outboard_window_each_side": {
+        "raw_width_mm": 50.0,
+        "raw_length_mm": 480.0,
+        "y_bounds_mm": [
+          -240.0,
+          240.0
+        ],
+        "area_each_side_mm2": 24000.0
+      },
+      "outer_end_band_each_end_mm": 25.0,
+      "old_marker_checks": [
+        {
+          "marker_id": "OLD-MARKER-01",
+          "position_xy_mm": [
+            0.0,
+            -275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        },
+        {
+          "marker_id": "OLD-MARKER-02",
+          "position_xy_mm": [
+            0.0,
+            275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        }
+      ],
+      "candidate_unobstructed_zones": [
+        {
+          "zone_id": "SHS_60x60x4-LEFT-CENTRAL",
+          "side": "LEFT",
+          "x_bounds_mm": [
+            -80.0,
+            -30.0
+          ],
+          "y_bounds_mm": [
+            -240.0,
+            240.0
+          ],
+          "raw_clear_width_mm": 50.0,
+          "raw_clear_length_mm": 480.0,
+          "raw_plan_area_mm2": 24000.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        },
+        {
+          "zone_id": "SHS_60x60x4-RIGHT-CENTRAL",
+          "side": "RIGHT",
+          "x_bounds_mm": [
+            30.0,
+            80.0
+          ],
+          "y_bounds_mm": [
+            -240.0,
+            240.0
+          ],
+          "raw_clear_width_mm": 50.0,
+          "raw_clear_length_mm": 480.0,
+          "raw_plan_area_mm2": 24000.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        }
+      ],
+      "anchor_hole_or_axis_positions_defined": false,
+      "selected_anchor_product": null,
+      "selection_status": "NO_ANCHOR_ZONE_SELECTED"
+    },
+    {
+      "section": {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      "foot_outline_mm": [
+        160.0,
+        650.0
+      ],
+      "central_outboard_window_each_side": {
+        "raw_width_mm": 40.0,
+        "raw_length_mm": 460.0,
+        "y_bounds_mm": [
+          -230.0,
+          230.0
+        ],
+        "area_each_side_mm2": 18400.0
+      },
+      "outer_end_band_each_end_mm": 15.0,
+      "old_marker_checks": [
+        {
+          "marker_id": "OLD-MARKER-01",
+          "position_xy_mm": [
+            0.0,
+            -275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        },
+        {
+          "marker_id": "OLD-MARKER-02",
+          "position_xy_mm": [
+            0.0,
+            275.0
+          ],
+          "visual_radius_mm": 10.0,
+          "intersects_transverse_member_envelope": true,
+          "intersects_longitudinal_member_envelope": true,
+          "usable_anchor_location": false,
+          "reason": "AXIS_LIES_INSIDE_MEMBER_ENVELOPES"
+        }
+      ],
+      "candidate_unobstructed_zones": [
+        {
+          "zone_id": "SHS_80x80x5-LEFT-CENTRAL",
+          "side": "LEFT",
+          "x_bounds_mm": [
+            -80.0,
+            -40.0
+          ],
+          "y_bounds_mm": [
+            -230.0,
+            230.0
+          ],
+          "raw_clear_width_mm": 40.0,
+          "raw_clear_length_mm": 460.0,
+          "raw_plan_area_mm2": 18400.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        },
+        {
+          "zone_id": "SHS_80x80x5-RIGHT-CENTRAL",
+          "side": "RIGHT",
+          "x_bounds_mm": [
+            40.0,
+            80.0
+          ],
+          "y_bounds_mm": [
+            -230.0,
+            230.0
+          ],
+          "raw_clear_width_mm": 40.0,
+          "raw_clear_length_mm": 460.0,
+          "raw_plan_area_mm2": 18400.0,
+          "status": "UNOBSTRUCTED_OUTER_ENVELOPE_WINDOW_ONLY",
+          "anchor_fit": "UNASSESSED_HARDWARE_AND_EDGE_DISTANCES_UNKNOWN"
+        }
+      ],
+      "anchor_hole_or_axis_positions_defined": false,
+      "selected_anchor_product": null,
+      "selection_status": "NO_ANCHOR_ZONE_SELECTED"
+    }
+  ],
+  "missing_before_anchor_design": [
+    "anchor manufacturer/product and concrete approval",
+    "anchor and hole diameter, washer/head envelope, installation clearance",
+    "minimum anchor spacing and steel plate edge distance",
+    "concrete strength, slab thickness, concrete edge distances and embedment",
+    "reinforcement and embedded-services scan",
+    "actual plate geometry, thickness, welds and load path into both base members",
+    "combined tension/shear demand, prying and local member checks",
+    "independent engineering review and site-owner drilling authorization"
+  ],
+  "decision": "DO_NOT_DRILL_OR_SELECT_ANCHORS_FROM_THIS_SCREEN"
+}
