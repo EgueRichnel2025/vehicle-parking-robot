@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "timestamp_local": "2026-12-23T08:47:00+01:00",
+  "status": "OPENDAQ_CPP_REFERENCE_STREAM_PASS",
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "architecture": "x86_64",
+    "kernel": "7.0.0-48-generic",
+    "gcc": "15.2.0",
+    "cmake": "4.2.3",
+    "glibc": "2.43"
+  },
+  "sdk_package": {
+    "name": "opendaq",
+    "version": "3.40.3",
+    "architecture": "amd64",
+    "asset": "opendaq-3.40.3-x86_64-linux-gcc-13-release.deb",
+    "size_bytes": 56058210,
+    "sha256_expected": "46c178b1bb1022646bd6f123e0a58d41726fe1c8a6fd9f439d95fd7bdf79287b",
+    "sha256_verified": true,
+    "extraction_path": "~/.cache/opendaq-validation/cpp-sdk-3.40.3/prefix/opt/opendaq",
+    "installed_with_system_package_manager": false,
+    "source_sdk_rebuilt": false
+  },
+  "build": {
+    "cmake_configure": true,
+    "imported_target": "daq::opendaq",
+    "compiler": "GCC 15.2.0",
+    "compile_standard": "C++17",
+    "executable": "opendaq_cpp_reference_smoke_v1",
+    "elf_x86_64": true,
+    "runtime_rpath": "~/.cache/opendaq-validation/cpp-sdk-3.40.3/prefix/opt/opendaq/lib",
+    "ld_library_path_required": false,
+    "build_result": "PASS"
+  },
+  "reference_discovery": {
+    "result": "PASS",
+    "total_available_devices_reported": 9,
+    "required_reference_devices": [
+      {
+        "name": "Device 0",
+        "connection_string": "daqref://device0"
+      },
+      {
+        "name": "Device 1",
+        "connection_string": "daqref://device1"
+      }
+    ],
+    "reference_device0_found": true,
+    "reference_device1_found": true
+  },
+  "reference_stream_test": {
+    "connection_string": "daqref://device0",
+    "connected_device_name": "RefDev0",
+    "signals_discovered": [
+      "AI0",
+      "AI1"
+    ],
+    "signal_read": "AI0",
+    "value_type": "Float64",
+    "domain_type": "Int64",
+    "skip_events": true,
+    "samples_read_on_reproducible_runner": 86,
+    "all_samples_finite": true,
+    "observed_min": -5,
+    "observed_max": 5,
+    "result": "PASS"
+  },
+  "repository_artifacts": {
+    "source": "simulation/experiments/mechanical-design/opendaq_cpp_reference_smoke_v1/main.cpp",
+    "cmake": "simulation/experiments/mechanical-design/opendaq_cpp_reference_smoke_v1/CMakeLists.txt",
+    "runner": "simulation/experiments/mechanical-design/opendaq_cpp_reference_smoke_v1/run_smoke.sh"
+  },
+  "not_validated": [
+    "full openDAQ SDK rebuilt from source",
+    "complete Python wheel installation from pip; the Python test used selective extraction from the official wheel",
+    "DEWESoft written confirmation specific to Ubuntu 26.04.1 and SIRIUS XHS",
+    "physical SIRIUS XHS discovery and measurement",
+    "analog/counter/digital synchronization and cross-domain skew",
+    "measurement accuracy, calibration and TR24x5 physical performance"
+  ],
+  "safety_boundary": "Only the synthetic daqref reference module was read. No physical DAQ was connected. The DAQ remains measurement-only and is not a safety controller."
+}
