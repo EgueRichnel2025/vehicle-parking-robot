@@ -33,7 +33,7 @@ Le calcul ne peut produire `AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE` que lor
 1. les deux enveloppes ont des bornes min/max valides et une autorité `MEASURED_ON_HARDWARE`, `RELEASED_CAD` ou `AS_BUILT_VERIFIED` ;
 2. chaque enveloppe possède une référence de source et un repère source explicite ;
 3. pour chaque repère non global, la matrice 4×4 est un mouvement rigide droitier (rotation orthonormale de déterminant +1 et translation), avec une référence et une autorité de transformation vérifiées ;
-4. au moins quatre points de recalage correspondants, uniques et identifiés sont renseignés en coordonnées locales et globales ; au moins trois points doivent être non colinéaires dans chacun des deux repères ;
+4. au moins quatre points de recalage correspondants, uniques et identifiés sont renseignés en coordonnées locales et globales, chacun avec sa propre référence de preuve ; au moins trois points doivent être non colinéaires dans chacun des deux repères ;
 5. la tolérance de recalage est positive, documentée et référencée ; l’autorité des points de recalage et la preuve de mesure sont renseignées ;
 6. le résidu euclidien de chaque point transformé est calculé. Le résidu maximal doit rester inférieur ou égal à la tolérance, et le résidu RMS est conservé comme indicateur complémentaire ;
 7. le réviseur, la date ISO et les références de preuve sont renseignés ;
@@ -56,7 +56,7 @@ Même une vérification AABB positive ne prouve ni soudabilité, ni inspectabili
 - Export CSV : `simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1/tr24x5_v3_base_foot_access_geometry_audit_v1.csv`
 - Tests : `tests/test_tr24x5_v3_base_foot_access_geometry_template.py` et `tests/test_tr24x5_v3_base_foot_access_geometry_audit.py`
 
-Le JSON conserve les identifiants des points de recalage, chaque résidu individuel, le résidu maximal, le résidu RMS, la tolérance et les références d’autorité/preuve. Le CSV expose ces éléments sous forme de colonnes synthétiques pour le tri et la revue.
+Le JSON conserve les identifiants des points de recalage, la référence de preuve propre à chaque point, chaque résidu individuel, le résidu maximal, le résidu RMS, la tolérance et les références d’autorité/preuve. Le CSV expose ces éléments sous forme de colonnes synthétiques pour le tri et la revue. Une référence globale de recalage ne remplace pas les références de preuve individuelles des points.
 
 ## Baseline et régénération
 
