@@ -199,6 +199,35 @@ def build_portal_base_frame_register(manifest):
             })
     if len(base_foot_interactions)!=6:
         raise ValueError(f"Expected six AABB intersections between two base-foot envelopes and four base members; got {len(base_foot_interactions)}")
+    # Keep the two physical foot-to-frame definition slots distinct from the six
+    # visual AABB overlap records above. Each foot envelope currently intersects
+    # one transverse proxy and both longitudinal proxies; none is a designed joint.
+    base_foot_interfaces=[]
+    for foot in base_feet:
+        foot_id=foot["member_id"]
+        side="left" if foot["centre_portal_xyz_mm"][0] < 0 else "right"
+        expected_member_ids={transverse_by_side[side]["member_id"], *(x["member_id"] for x in longitudinal)}
+        interactions=[x for x in base_foot_interactions if x["foot_envelope_member_id"]==foot_id]
+        actual_member_ids={x["base_member_id"] for x in interactions}
+        if len(interactions)!=3 or actual_member_ids!=expected_member_ids:
+            raise ValueError(f"Expected {foot_id} to overlap its side transverse proxy and both longitudinal proxies")
+        foot_bounds=bounds_from_centre(foot["centre_portal_xyz_mm"],foot["envelope_dimensions_xyz_mm"])
+        base_foot_interfaces.append({
+          "interface_id":f"{foot_id}__portal_base_frame",
+          "base_foot_member_id":foot_id,
+          "base_foot_builder_node":foot["builder_node"],
+          "base_foot_centre_portal_xyz_mm":foot["centre_portal_xyz_mm"],
+          "base_foot_envelope_dimensions_xyz_mm":foot["envelope_dimensions_xyz_mm"],
+          "base_foot_bounds_xyz_mm":foot_bounds,
+          "associated_base_frame_member_ids":sorted(actual_member_ids),
+          "proxy_interaction_interface_ids":sorted(x["interface_id"] for x in interactions),
+          "proxy_interaction_count":len(interactions),
+          "joint_definition":empty_frame_joint(),
+          "interpretation":"ONE_BASE_FOOT_TO_FRAME_DEFINITION_SLOT_LINKED_TO_THREE_VISUAL_AABB_INTERACTIONS_NOT_THREE_STRUCTURAL_JOINTS",
+          "status":"BASE_FOOT_ENVELOPE_REGISTERED_STRUCTURAL_INTERFACE_UNDEFINED"
+        })
+    if len(base_foot_interfaces)!=2:
+        raise ValueError(f"Expected two base-foot-to-frame definition slots, found {len(base_foot_interfaces)}")
     floor_centre=floor_spec["centre_portal_xyz_mm"]
     floor_dimensions=floor_spec["envelope_dimensions_xyz_mm"]
     floor_bounds=bounds_from_centre(floor_centre,floor_dimensions)
@@ -262,6 +291,7 @@ def build_portal_base_frame_register(manifest):
       "rail_to_transverse_member_interfaces":joints,
       "transverse_member_to_upright_interfaces":upright_joints,
       "upper_crosshead_to_upright_interfaces":upper_joints,
+      "base_foot_to_frame_interfaces":base_foot_interfaces,
       "base_member_to_foot_envelope_interactions":base_foot_interactions,
       "studio_floor_reference":studio_floor_reference,
       "base_frame_anchor_marker_references":anchors,
@@ -475,7 +505,8 @@ def main():
           "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
           "upright_base_joints=",len(result["portal_base_frame_interfaces"]["transverse_member_to_upright_interfaces"]),
           "upper_crosshead_joints=",len(result["portal_base_frame_interfaces"]["upper_crosshead_to_upright_interfaces"]),
-          "base_foot_interactions=",len(result["portal_base_frame_interfaces"]["base_member_to_foot_envelope_interactions"]),
+          "base_foot_interfaces=",len(result["portal_base_frame_interfaces"]["base_foot_to_frame_interfaces"]),
+          "base_foot_proxy_interactions=",len(result["portal_base_frame_interfaces"]["base_member_to_foot_envelope_interactions"]),
           "floor_gap_mm=",result["portal_base_frame_interfaces"]["studio_floor_reference"]["minimum_gap_to_base_foot_envelopes_mm"],
           "anchor_markers=",len(result["portal_base_frame_interfaces"]["base_frame_anchor_marker_references"]),
           "fea_authorized=",result["completion_gate"]["local_plate_fea_authorized"])

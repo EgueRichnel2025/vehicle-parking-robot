@@ -61,6 +61,9 @@ Le générateur contient enfin deux enveloppes de pied de base de 160 × 680 × 
 
 Le plan `STUDIO FLOOR` de la scène Blender est centré à Z = −16 mm et mesure 20 mm d'épaisseur ; sa face supérieure se trouve donc à Z = −6 mm. Le dessous des enveloppes de pied est à Z = +5 mm, soit un écart visuel de 11 mm. Ce plan est un décor de rendu, pas une dalle relevée ni un appui physique. Le modèle ne définit donc encore aucun contact entre le bâti et le sol.
 
+Le registre distingue maintenant les deux interfaces de pied de base vers le bâti, une fiche par enveloppe `left_base_foot_envelope_proxy` et `right_base_foot_envelope_proxy`. Chaque fiche référence les trois interactions AABB associées à son pied : une traverse transversale et les deux longerons longitudinaux. Les six interactions restent des recouvrements géométriques entre solides visuels ; elles ne sont pas six liaisons structurelles. Les champs de méthode, de fixations, de soudure, de matériaux, de tolérances et de torseurs restent volontairement vides tant que les détails réels ne sont pas fournis.
+
+
 Le générateur contient aussi quatre petits cylindres nommés `ANCHOR MARKER`, aux positions X = ±470 mm, Y = ±275 mm et Z = 27 mm. Leur boîte englobante (20 × 20 × 5 mm) est entièrement contenue dans l'enveloppe de la traverse transversale correspondante. Ils sont donc intégrés au volume proxy : ils ne se trouvent ni sur sa face supérieure, ni sur sa face inférieure, ni sur une surface de contact avec le sol. Ce sont des points graphiques internes, pas des trous traversants, des axes d'ancrage ou des interfaces réelles avec la dalle. Le type d'ancrage, la platine, le support de fondation, la profondeur d'ancrage, les distances aux bords, les efforts et la procédure de pose restent inconnus.
 
 ## Conséquence pour la modélisation

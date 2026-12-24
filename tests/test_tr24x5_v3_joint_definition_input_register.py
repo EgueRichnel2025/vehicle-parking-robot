@@ -117,6 +117,27 @@ def test_upper_crosshead_overlap_with_both_uprights_is_registered_without_joint_
         assert joint["interpretation"]=="VISUAL_PROXY_SOLID_INTERPENETRATION_NOT_A_REAL_END_PLATE_GUSSET_DIAPHRAGM_OR_WELDED_JOINT"
         assert joint["status"]=="UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
 
+def test_two_base_foot_interfaces_are_separate_from_six_proxy_interactions():
+    frame=data()["portal_base_frame_interfaces"]
+    interfaces=frame["base_foot_to_frame_interfaces"]
+    interactions=frame["base_member_to_foot_envelope_interactions"]
+    assert len(interfaces)==2
+    assert len(interactions)==6
+    for interface in interfaces:
+        assert interface["proxy_interaction_count"]==3
+        assert len(interface["proxy_interaction_interface_ids"])==3
+        linked=[x for x in interactions if x["interface_id"] in interface["proxy_interaction_interface_ids"]]
+        assert len(linked)==3
+        assert {x["foot_envelope_member_id"] for x in linked}=={interface["base_foot_member_id"]}
+        assert len(interface["associated_base_frame_member_ids"])==3
+        assert interface["joint_definition"]["connection_method"] is None
+        assert interface["joint_definition"]["weld_geometry_process_and_inspection"] is None
+        assert interface["joint_definition"]["fastener_specification_and_coordinates_portal_xyz_mm"] is None
+        assert interface["status"]=="BASE_FOOT_ENVELOPE_REGISTERED_STRUCTURAL_INTERFACE_UNDEFINED"
+        assert interface["interpretation"].startswith("ONE_BASE_FOOT_TO_FRAME_DEFINITION_SLOT_LINKED_TO_THREE_VISUAL_AABB_INTERACTIONS")
+    assert {x["base_foot_member_id"] for x in interfaces}=={"left_base_foot_envelope_proxy","right_base_foot_envelope_proxy"}
+
+
 def test_base_foot_envelopes_are_registered_as_visual_interference_not_real_joints():
     frame=data()["portal_base_frame_interfaces"]
     interactions=frame["base_member_to_foot_envelope_interactions"]
