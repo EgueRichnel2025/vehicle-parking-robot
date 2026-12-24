@@ -12,6 +12,8 @@ Le générateur crée les pieds comme des blocs pleins avec arêtes chanfreinée
 
 Les centres des 18 cylindres visuels sont conservés dans le JSON pour retrouver les objets dans la CAO. Ils ne constituent ni des centres de trous ni une spécification de vis. En particulier, il ne faut pas en déduire des vis M6.
 
+Le registre contient aussi, pour chacun des neuf pieds, la boîte englobante transformée dans le repère du portique et l'empreinte XY de la face inférieure à Z = 96 mm. Les dimensions de la face sont déduites de l'enveloppe CAO après la rotation de 90° du module ; elles décrivent une surface géométrique nominale, pas une surface réellement usinée, une pression de contact ou un partage des efforts.
+
 ## Informations à renseigner pour chacun des neuf pieds
 
 1. Méthode retenue : boulonnage, soudage ou autre liaison documentée.

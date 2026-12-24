@@ -9,6 +9,13 @@ def test_nine_bearing_foot_interfaces_have_real_geometry_and_unfilled_joint_fiel
     for foot in d["bearing_foot_joints"]:
         assert foot["foot_envelope_dimensions_xyz_mm"][2]==14.0
         assert foot["foot_bottom_and_top_z_module_mm"]==[-32.0,-18.0]
+        contact=foot["plate_contact_geometry_reference"]
+        assert foot["foot_portal_envelope_dimensions_xyz_mm"]==[foot["foot_envelope_dimensions_xyz_mm"][1],foot["foot_envelope_dimensions_xyz_mm"][0],14.0]
+        assert contact["plate_top_z_portal_mm"]==96.0
+        assert contact["foot_lower_face_z_portal_mm"]==96.0
+        assert contact["nominal_vertical_gap_mm"]==0.0
+        assert contact["nominal_geometric_contact_area_mm2"]==contact["contact_face_dimensions_xy_portal_mm"][0]*contact["contact_face_dimensions_xy_portal_mm"][1]
+        assert contact["interpretation"]=="GEOMETRIC_FOOTPRINT_ONLY_NO_FASTENER_TOPOLOGY_CONTACT_PRESSURE_OR_LOAD_SHARE"
         assert len(foot["visual_fastener_references"])==2
         assert foot["joint_definition"]["connection_method"] is None
         assert foot["joint_definition"]["hole_geometry_and_centres_module_xy_mm"] is None

@@ -250,16 +250,35 @@ def build():
               "centre_offset_from_foot_module_xyz_mm":[round(vc[i]-foot_c[i],3) for i in range(3)],
               "role":"REFERENCE_ONLY_NOT_A_HOLE_OR_FASTENER_REQUIREMENT"
             })
+        portal_c=g["portal_centre_xyz_mm"]
+        module_dims=g["module_envelope_dimensions_xyz_mm"]
+        portal_dims=[module_dims[1],module_dims[0],module_dims[2]]
+        portal_bounds=bounds_from_centre(portal_c,portal_dims)
+        plate_top=fea["geometry"]["plate_bounds_xyz_mm"]["z"][1]
+        contact_z=portal_bounds[0][2]
+        contact_bounds_xy=[[portal_bounds[0][0],portal_bounds[0][1]],
+                           [portal_bounds[1][0],portal_bounds[1][1]]]
         feet.append({
           "interface_id":item["id"],
           "component":item["component"],
           "bearing_reference":item["bearing_reference"],
           "source_glb_foot_node":g["source_glb_node_name"],
           "foot_centre_module_xyz_mm":g["module_centre_xyz_mm"],
-          "foot_centre_portal_xyz_mm":g["portal_centre_xyz_mm"],
+          "foot_centre_portal_xyz_mm":portal_c,
           "foot_module_aabb_xyz_mm":g["module_aabb_xyz_mm"],
-          "foot_envelope_dimensions_xyz_mm":g["module_envelope_dimensions_xyz_mm"],
+          "foot_envelope_dimensions_xyz_mm":module_dims,
+          "foot_portal_aabb_xyz_mm":portal_bounds,
+          "foot_portal_envelope_dimensions_xyz_mm":portal_dims,
           "foot_bottom_and_top_z_module_mm":[g["bottom_z_module_mm"],g["top_z_module_mm"]],
+          "plate_contact_geometry_reference":{
+            "plate_top_z_portal_mm":plate_top,
+            "foot_lower_face_z_portal_mm":contact_z,
+            "nominal_vertical_gap_mm":round(contact_z-plate_top,3),
+            "contact_face_bounds_xy_portal_mm":contact_bounds_xy,
+            "contact_face_dimensions_xy_portal_mm":[portal_dims[0],portal_dims[1]],
+            "nominal_geometric_contact_area_mm2":round(portal_dims[0]*portal_dims[1],3),
+            "interpretation":"GEOMETRIC_FOOTPRINT_ONLY_NO_FASTENER_TOPOLOGY_CONTACT_PRESSURE_OR_LOAD_SHARE"
+          },
           "visual_fastener_references":fasteners,
           "joint_definition":empty_joint(),
           "status":"GEOMETRY_REFERENCE_ONLY_JOINT_UNDEFINED"
