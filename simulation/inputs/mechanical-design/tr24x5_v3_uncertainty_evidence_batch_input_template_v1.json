@@ -14,7 +14,11 @@
     "Retain the evidence type, document path, page/table/paragraph locator, assessment date and reviewer. The evidence reference must resolve to the actual controlled certificate, specification, field log or reviewed engineering model.",
     "The source_model_sha256 must equal the SHA-256 digest of the exact canonical uncertainty_source_model object. Any change to a source value, unit, covariance, sensitivity, ID or reference requires a new evidence binding and review.",
     "For INDEPENDENT_SOURCE_PARAMETERS, each normalized evidence value must match the corresponding source_standard_uncertainties entry. For FULL_COVARIANCE_MATRIX, each must match sqrt(source_covariance_matrix[j][j]); off-diagonal covariance terms remain separately supported by covariance_evidence_reference and are never inferred from marginal uncertainties.",
-    "The normalizer only converts and reconciles reported numeric uncertainty statements. It does not authenticate documents, infer correlation, estimate sensitivity coefficients, correct measurements, approve a distribution, or certify a measurement process. Its output remains REVIEW_REQUIRED."
+    "The normalizer only converts and reconciles reported numeric uncertainty statements. It does not authenticate documents, infer correlation, estimate sensitivity coefficients, correct measurements, approve a distribution, or certify a measurement process. Its output remains REVIEW_REQUIRED.",
+    "For every off-diagonal entry in every FULL_COVARIANCE_MATRIX source block, supply exactly one covariance_evidence_records entry using the source block's parameter order (i < j). This includes exact zero entries: a zero covariance is a claim requiring evidence, not an omitted field.",
+    "Record the signed covariance value with compound unit unit(parameter_a)*unit(parameter_b), for example mm*rad or mm*mm. The reported value and unit must match the exact source_covariance_matrix[i][j] entry; do not use a correlation coefficient in place of covariance.",
+    "Use NONZERO_COVARIANCE_MODELLED for non-zero signed covariance terms and ZERO_COVARIANCE_SUPPORTED only for a matrix entry exactly equal to zero with a covariance_basis_reference that supports the zero relation. Supply a traceable evidence type/reference, document locator, reviewer and assessment date for every pair.",
+    "Every pair in a full covariance block must be represented exactly once. Missing, duplicate, reversed, extra, unsupported or numerically different pairs block the entire evidence batch. Covariance evidence is distinct from marginal standard uncertainty evidence and cannot be inferred from it."
   ],
   "record_shape": {
     "evidence_record_id": null,
@@ -29,6 +33,22 @@
     "coverage_factor": null,
     "distribution_model": null,
     "distribution_assumption_evidence_reference": null,
+    "assessed_by": null,
+    "assessed_on": null
+  },
+  "covariance_evidence_records": [],
+  "covariance_record_shape": {
+    "covariance_evidence_record_id": null,
+    "source_id": null,
+    "source_parameter_id_a": null,
+    "source_parameter_id_b": null,
+    "reported_covariance": null,
+    "covariance_relationship": "NONZERO_COVARIANCE_MODELLED",
+    "unit": null,
+    "evidence_type": "CALIBRATION_CERTIFICATE",
+    "evidence_reference": null,
+    "document_locator": null,
+    "covariance_basis_reference": null,
     "assessed_by": null,
     "assessed_on": null
   }
