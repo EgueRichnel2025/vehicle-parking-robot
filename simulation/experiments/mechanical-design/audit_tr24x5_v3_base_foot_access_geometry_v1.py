@@ -41,6 +41,7 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_authority": None,
         "registration_tolerance_source_reference": None,
         "registration_point_ids": [],
+        "registration_point_evidence_references": [],
         "registration_point_residuals_mm": [],
     }
 
@@ -155,6 +156,7 @@ def verify_transform_registration(
         "registration_rms_residual_mm": None,
         "registration_tolerance_mm": None,
         "registration_point_ids": [],
+        "registration_point_evidence_references": [],
         "registration_point_residuals_mm": [],
     }
     missing: list[str] = []
@@ -183,6 +185,7 @@ def verify_transform_registration(
     local_points: list[list[float]] = []
     portal_points: list[list[float]] = []
     point_ids: list[str] = []
+    point_evidence_references: list[str] = []
     for index, pair in enumerate(point_pairs):
         if not isinstance(pair, dict):
             issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
@@ -190,10 +193,14 @@ def verify_transform_registration(
         point_id = pair.get("point_id")
         local = _point3(pair.get("local_xyz_mm"))
         portal = _point3(pair.get("portal_global_xyz_mm"))
+        point_evidence = pair.get("evidence_reference")
         if not isinstance(point_id, str) or not point_id.strip() or local is None or portal is None:
             issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
             continue
+        if not isinstance(point_evidence, str) or not point_evidence.strip():
+            missing.append(f"registration_point_pairs[{index}].evidence_reference")
         point_ids.append(point_id.strip())
+        point_evidence_references.append(point_evidence.strip() if isinstance(point_evidence, str) else "")
         local_points.append(local)
         portal_points.append(portal)
     if len(set(point_ids)) != len(point_ids):
@@ -204,6 +211,7 @@ def verify_transform_registration(
         issues.append("DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
     metrics["registration_point_count"] = len(local_points)
     metrics["registration_point_ids"] = point_ids
+    metrics["registration_point_evidence_references"] = point_evidence_references
     if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
         issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
     if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
@@ -228,11 +236,13 @@ def verify_transform_registration(
         {"point_id": point_id, "residual_mm": residual}
         for point_id, residual in zip(point_ids, residuals)
     ]
-    if maximum > float(tolerance_mm):
+    if len(point_pairs) < 4:
+        metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
+    elif missing:
+        metrics["registration_status"] = "BLOCKED_MISSING_REGISTRATION_EVIDENCE"
+    elif maximum > float(tolerance_mm):
         metrics["registration_status"] = "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
         issues.append("TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE")
-    elif len(point_pairs) < 4:
-        metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
     else:
         metrics["registration_status"] = "REGISTRATION_WITHIN_TOLERANCE"
     return metrics, missing, issues
@@ -345,6 +355,7 @@ def parse_bounds(
         )
         if (transform_evidence_complete
                 and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+                and not registration_missing
                 and not registration_issues):
             if len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
                 lo <= hi for lo, hi in zip(parsed[0], parsed[1])
@@ -586,7 +597,7 @@ def build() -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "access_registration_status", "access_registration_point_count", "access_registration_max_residual_mm", "access_registration_tolerance_mm", "access_registration_evidence_reference", "access_registration_authority", "access_registration_tolerance_source_reference", "access_registration_point_ids", "access_registration_point_residuals_mm", "access_registration_rms_residual_mm", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "obstruction_registration_status", "obstruction_registration_point_count", "obstruction_registration_max_residual_mm", "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference", "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference", "obstruction_registration_point_ids", "obstruction_registration_point_residuals_mm", "obstruction_registration_rms_residual_mm", "missing_fields", "issues"]
+        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "access_registration_status", "access_registration_point_count", "access_registration_max_residual_mm", "access_registration_tolerance_mm", "access_registration_evidence_reference", "access_registration_authority", "access_registration_tolerance_source_reference", "access_registration_point_ids", "access_registration_point_evidence_references", "access_registration_point_residuals_mm", "access_registration_rms_residual_mm", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "obstruction_registration_status", "obstruction_registration_point_count", "obstruction_registration_max_residual_mm", "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference", "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference", "obstruction_registration_point_ids", "obstruction_registration_point_evidence_references", "obstruction_registration_point_residuals_mm", "obstruction_registration_rms_residual_mm", "missing_fields", "issues"]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
@@ -609,6 +620,7 @@ def build() -> dict[str, Any]:
                     "access_registration_authority": check["access_coordinate_transform"]["registration_authority"],
                     "access_registration_tolerance_source_reference": check["access_coordinate_transform"]["registration_tolerance_source_reference"],
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
+                    "access_registration_point_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_evidence_references"]),
                     "access_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["access_coordinate_transform"]["registration_point_residuals_mm"]),
                     "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
@@ -622,6 +634,7 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_authority": check["obstruction_coordinate_transform"]["registration_authority"],
                     "obstruction_registration_tolerance_source_reference": check["obstruction_coordinate_transform"]["registration_tolerance_source_reference"],
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
+                    "obstruction_registration_point_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_evidence_references"]),
                     "obstruction_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["obstruction_coordinate_transform"]["registration_point_residuals_mm"]),
                     "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
                     "missing_fields": ";".join(check["missing_fields"]),

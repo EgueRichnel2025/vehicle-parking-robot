@@ -269,10 +269,10 @@ def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated():
         "transform_reference": "cad/datum-registration/tool-to-portal-v1",
         "transform_authority": "RELEASED_CAD",
         "registration_point_pairs": [
-            {"point_id": "P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
-            {"point_id": "P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
-            {"point_id": "P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
-            {"point_id": "P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
+            {"point_id": "P1", "evidence_reference": "test-evidence/P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
+            {"point_id": "P2", "evidence_reference": "test-evidence/P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
+            {"point_id": "P3", "evidence_reference": "test-evidence/P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
+            {"point_id": "P4", "evidence_reference": "test-evidence/P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
         ],
         "registration_tolerance_mm": 0.02,
         "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
@@ -406,10 +406,10 @@ def _local_registration_region():
         "transform_reference": "cad/datum-registration/tool-to-portal-v1",
         "transform_authority": "RELEASED_CAD",
         "registration_point_pairs": [
-            {"point_id": "P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
-            {"point_id": "P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
-            {"point_id": "P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
-            {"point_id": "P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
+            {"point_id": "P1", "evidence_reference": "test-evidence/P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
+            {"point_id": "P2", "evidence_reference": "test-evidence/P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
+            {"point_id": "P3", "evidence_reference": "test-evidence/P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
+            {"point_id": "P4", "evidence_reference": "test-evidence/P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
         ],
         "registration_tolerance_mm": 0.02,
         "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
@@ -448,7 +448,7 @@ def test_collinear_datum_points_are_rejected():
     check = valid_check()
     region = _local_registration_region()
     region["registration_point_pairs"] = [
-        {"point_id": f"P{i}", "local_xyz_mm": [i, 0, 0], "portal_global_xyz_mm": [20 + i, 0, 0]}
+        {"point_id": f"P{i}", "evidence_reference": f"test-evidence/P{i}", "local_xyz_mm": [i, 0, 0], "portal_global_xyz_mm": [20 + i, 0, 0]}
         for i in range(4)
     ]
     check["access_region"] = region
@@ -564,3 +564,26 @@ def test_registration_point_pairs_must_be_a_list():
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
     assert "ACCESS_REGION_REGISTRATION_POINT_PAIRS_NOT_A_LIST" in result["issues"]
     assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_each_registration_datum_requires_its_own_evidence_reference():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"][2].pop("evidence_reference")
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert "access_region.registration_point_pairs[2].evidence_reference" in result["missing_fields"]
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+    assert result["access_coordinate_transform"]["registration_status"] == "BLOCKED_MISSING_REGISTRATION_EVIDENCE"
+
+
+def test_registration_point_evidence_references_are_preserved_in_results():
+    check = valid_check()
+    check["access_region"] = _local_registration_region()
+    result = module().audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_point_evidence_references"] == [
+        "test-evidence/P1", "test-evidence/P2", "test-evidence/P3", "test-evidence/P4"
+    ]
