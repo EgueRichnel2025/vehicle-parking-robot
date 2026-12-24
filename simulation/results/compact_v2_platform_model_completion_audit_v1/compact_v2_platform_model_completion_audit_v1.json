@@ -1,0 +1,415 @@
+{
+  "case": "compact_v2_platform_model_completion_audit_v1",
+  "status": "INVENTORY_PASS_ENGINEERING_INTEGRATION_BLOCKED",
+  "scope": "Compact V2 mobile parking-platform master scenes and their latest front-arm V5/V8 engineering gates.",
+  "units": "Blender scene units; compact master files are in metres, source part naming and report values may use millimetres.",
+  "interpretation": "This audit verifies native scene presence and inventories objects. It does not convert presentation proxies into physical components, does not certify the vehicle reference, and does not authorize load-bearing motion, FEA, manufacturing or vehicle lifting. The four-wheel TR24x5 simulation is reported separately because it is not the compact V2 arm-platform master assembly.",
+  "authoritative_released_full_platform_assembly_present": false,
+  "compact_v2_master_scenes": [
+    {
+      "scene_key": "retracted_master",
+      "source_path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_retracted_assembly_v1.blend",
+      "sha256": "44620f0310d12e265a3566046058cf094f29e0606f06e5fb7d1a4db763bd7582",
+      "scene_name": "Scene",
+      "frame_current": 1,
+      "frame_range": [
+        1,
+        250
+      ],
+      "object_count": 198,
+      "mesh_count": 176,
+      "object_type_counts": {
+        "CAMERA": 1,
+        "CURVE": 16,
+        "EMPTY": 2,
+        "LIGHT": 3,
+        "MESH": 176
+      },
+      "vehicle_tyre_mesh_names": [
+        "Front_Left_Tyre_195_65_R15",
+        "Front_Right_Tyre_195_65_R15",
+        "Rear_Left_Tyre_195_65_R15",
+        "Rear_Right_Tyre_195_65_R15"
+      ],
+      "vehicle_lower_body_mesh_names": [
+        "SE2025_Lower_Body_With_Wheel_Arches"
+      ],
+      "robot_mesh_prefix_counts": {
+        "Front_Compact_v2_retracted_": 48,
+        "Rear_Compact_v2_retracted_": 48
+      },
+      "collection_tree": [
+        {
+          "name": "Robot_Integration_RETRACTED",
+          "direct_object_count": 96,
+          "direct_mesh_count": 96,
+          "children": []
+        }
+      ],
+      "selected_scene_properties": {
+        "target_vehicle": "2025 Hyundai Elantra SE (US specification)",
+        "vehicle_reference": "2025 Hyundai Elantra SE (US specification) \u2014 simplified visual body",
+        "integration_configuration": "retracted",
+        "robot_reference": "Parking robot compact_split_frame_v2 \u2014 existing CAD export",
+        "robot_quantity_per_vehicle": 2,
+        "body_geometry_status": "Simplified visual body reference derived from published envelope; not OEM CAD or validated panel geometry.",
+        "visual_status": "First-pass stylized body reference; published length and body width enforced; not OEM CAD."
+      },
+      "focused_collection_counts": {},
+      "checks": {
+        "native_scene_object_count_matches_reference_inventory": true,
+        "native_scene_mesh_count_matches_reference_inventory": true,
+        "four_vehicle_tyre_meshes_present": true,
+        "vehicle_lower_body_visual_present": true,
+        "front_robot_mesh_group_present": true,
+        "rear_robot_mesh_group_present": true
+      },
+      "inventory_checks_passed": true
+    },
+    {
+      "scene_key": "deployed_master",
+      "source_path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_deployed_assembly_v1.blend",
+      "sha256": "4626bf6d3a143c0136ce8b618d8a9a5b45dbcfa1180ec1c13e11abd8356bebdc",
+      "scene_name": "Scene",
+      "frame_current": 1,
+      "frame_range": [
+        1,
+        250
+      ],
+      "object_count": 208,
+      "mesh_count": 184,
+      "object_type_counts": {
+        "CAMERA": 3,
+        "CURVE": 16,
+        "EMPTY": 2,
+        "LIGHT": 3,
+        "MESH": 184
+      },
+      "vehicle_tyre_mesh_names": [
+        "Front_Left_Tyre_195_65_R15",
+        "Front_Right_Tyre_195_65_R15",
+        "Rear_Left_Tyre_195_65_R15",
+        "Rear_Right_Tyre_195_65_R15"
+      ],
+      "vehicle_lower_body_mesh_names": [
+        "SE2025_Lower_Body_With_Wheel_Arches"
+      ],
+      "robot_mesh_prefix_counts": {
+        "Front_Compact_v2_deployed_": 52,
+        "Rear_Compact_v2_deployed_": 52
+      },
+      "collection_tree": [
+        {
+          "name": "Robot_Integration_DEPLOYED",
+          "direct_object_count": 104,
+          "direct_mesh_count": 104,
+          "children": []
+        }
+      ],
+      "selected_scene_properties": {
+        "target_vehicle": "2025 Hyundai Elantra SE (US specification)",
+        "vehicle_reference": "2025 Hyundai Elantra SE (US specification)",
+        "integration_configuration": "deployed",
+        "robot_reference": "parking_robot_compact_v2_deployed.gltf \u2014 current conceptual CAD export",
+        "robot_quantity_per_vehicle": 2,
+        "body_geometry_status": "Simplified visual body reference derived from published envelope; not OEM CAD or validated panel geometry.",
+        "visual_status": "First-pass stylized body reference; published length and body width enforced; not OEM CAD.",
+        "geometry_status": "Geometric assembly only; no dynamic or structural validation."
+      },
+      "focused_collection_counts": {},
+      "checks": {
+        "native_scene_object_count_matches_reference_inventory": true,
+        "native_scene_mesh_count_matches_reference_inventory": true,
+        "four_vehicle_tyre_meshes_present": true,
+        "vehicle_lower_body_visual_present": true,
+        "front_robot_mesh_group_present": true,
+        "rear_robot_mesh_group_present": true
+      },
+      "inventory_checks_passed": true
+    },
+    {
+      "scene_key": "platforms_only_presentation",
+      "source_path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_platforms_only_v1.blend",
+      "sha256": "dc58f8c5c8771c3b6f9a8398a79975cf7667e6b2162a8775f63c7db24ef8e15a",
+      "scene_name": "PRESENTATION - Robot platforms only",
+      "frame_current": 91,
+      "frame_range": [
+        1,
+        181
+      ],
+      "object_count": 233,
+      "mesh_count": 187,
+      "object_type_counts": {
+        "CAMERA": 3,
+        "CURVE": 27,
+        "EMPTY": 10,
+        "FONT": 3,
+        "LIGHT": 3,
+        "MESH": 187
+      },
+      "vehicle_tyre_mesh_names": [
+        "Front_Left_Tyre_195_65_R15",
+        "Front_Right_Tyre_195_65_R15",
+        "Rear_Left_Tyre_195_65_R15",
+        "Rear_Right_Tyre_195_65_R15"
+      ],
+      "vehicle_lower_body_mesh_names": [
+        "SE2025_Lower_Body_With_Wheel_Arches"
+      ],
+      "robot_mesh_prefix_counts": {},
+      "collection_tree": [
+        {
+          "name": "Compact_v2_Actual_Base_CAD",
+          "direct_object_count": 56,
+          "direct_mesh_count": 56,
+          "children": []
+        },
+        {
+          "name": "Compact_v2_Animated_Arm_Proxies",
+          "direct_object_count": 32,
+          "direct_mesh_count": 24,
+          "children": []
+        },
+        {
+          "name": "Underbody_AABB_Keepout_Proxies",
+          "direct_object_count": 13,
+          "direct_mesh_count": 13,
+          "children": []
+        },
+        {
+          "name": "Front_Suspension_OEM_Topology_Visual_Proxies",
+          "direct_object_count": 18,
+          "direct_mesh_count": 6,
+          "children": []
+        },
+        {
+          "name": "Front_Lower_Control_Arms_One_Piece_Visual_Proxies",
+          "direct_object_count": 10,
+          "direct_mesh_count": 8,
+          "children": []
+        }
+      ],
+      "selected_scene_properties": {
+        "target_vehicle": "2025 Hyundai Elantra SE (US specification)",
+        "vehicle_reference": "2025 Hyundai Elantra SE (US specification)",
+        "scene_purpose": "Presentation-only view: vehicle and robot platforms; suspension and underbody keep-out proxies hidden.",
+        "body_geometry_status": "Simplified visual body reference derived from published envelope; not OEM CAD or validated panel geometry.",
+        "visual_status": "First-pass stylized body reference; published length and body width enforced; not OEM CAD.",
+        "clearance_status": "Provisional: underbody geometry positions/sections are partly assumed; AABB sweep is conservative and is not a measured vehicle or continuous mesh collision proof.",
+        "robot_platforms_note": "The two rectangular base frames and their orange arms are the robot units; the grey triangular plates are vehicle lower-control-arm proxies, not additional robot platforms.",
+        "technical_source_scene": "elantra_se_2025_front_suspension_robot_clearance_v2.blend"
+      },
+      "focused_collection_counts": {
+        "Compact_v2_Actual_Base_CAD": {
+          "objects": 56,
+          "meshes": 56
+        },
+        "Compact_v2_Animated_Arm_Proxies": {
+          "objects": 32,
+          "meshes": 24
+        },
+        "Front_Lower_Control_Arms_One_Piece_Visual_Proxies": {
+          "objects": 10,
+          "meshes": 8
+        },
+        "Front_Suspension_OEM_Topology_Visual_Proxies": {
+          "objects": 18,
+          "meshes": 6
+        },
+        "Underbody_AABB_Keepout_Proxies": {
+          "objects": 13,
+          "meshes": 13
+        }
+      },
+      "checks": {
+        "native_scene_object_count_matches_reference_inventory": true,
+        "native_scene_mesh_count_matches_reference_inventory": true,
+        "four_vehicle_tyre_meshes_present": true,
+        "vehicle_lower_body_visual_present": true,
+        "two_robot_base_cad_collection_present": true,
+        "animated_arm_collection_explicitly_proxy": true
+      },
+      "inventory_checks_passed": true
+    }
+  ],
+  "latest_detailed_front_left_arm_scene": {
+    "source_path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_front_arm_v5_vertical_lift_carriage_v1.blend",
+    "sha256": "938d8bfea460bbcea894aecd6a2cccdb199fa0cd58699081cc7132c04599ca2a",
+    "object_count": 385,
+    "mesh_count": 345,
+    "collection_object_counts": {
+      "Active_Front_Left_Stored_Shoe_V5": 2,
+      "Contact_Shoes_Prototype_V1": 47,
+      "Front_Left_Four_Stage_Telescopic_Boom_V5": 109,
+      "Front_Left_Tip_Vertical_Drop_Stage_V3": 35,
+      "Front_Left_V5_Vertical_Lift_Carriage_V1": 10,
+      "Robot_Integration_DEPLOYED": 72
+    },
+    "front_left_arm_controls_present": true,
+    "vehicle_tyre_count": 4,
+    "scope": "One front-left detailed arm and the vehicle scene; not four completed arms or two completed robots."
+  },
+  "isolated_v8_joint_scene": {
+    "source_path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v8_joint_assembly_v1.blend",
+    "sha256": "6b7ac81136e051ad2b97203f663b6e4ee04f068190c0de016919f7e7cc1a6284",
+    "object_count": 8,
+    "mesh_count": 4,
+    "mesh_object_names": [
+      "RHS_76x88x4p5_R4p5_SCENARIO",
+      "SADDLE_U_R12_SQUARE_OUTER_SCENARIO",
+      "WELD_LEFT_CONTINUOUS_C",
+      "WELD_RIGHT_CONTINUOUS_C"
+    ],
+    "scope": "Isolated RHS/saddle/weld scenario; not a full arm or an accepted V5 attachment."
+  },
+  "engineering_gates": {
+    "compact_v2_basis": {
+      "configuration": "compact_split_frame_v2",
+      "robot_quantity_per_vehicle": 2,
+      "validation_status": "concept geometry and assumption-based AABB screening only; not a vehicle clearance or load-capacity validation",
+      "declared_arm_count_per_robot": 4,
+      "body_geometry_status": "2025 Hyundai Elantra SE 2.0L; global minimum clearance reference only",
+      "limitations": [
+        "All underbody component XYZ positions and sections remain assumptions from the existing concept scene.",
+        "Published Hyundai 139.7 mm minimum ground clearance is a global figure and is not a local free-corridor map.",
+        "AABB tests are conservative rectangular approximations; zero AABB intersections under assumptions is not proof of real clearance.",
+        "90 mm wheels are smaller than v1's 110 mm wheels and may reduce threshold/joint crossing and load capacity; floor tolerance and wheel sizing require study.",
+        "The 4 deployed sidewall pads and their contact heights are conceptual; tire deformation, sidewall strength and lift-force distribution are not validated.",
+        "No mass, acceleration, braking, structural stress, fatigue, motor torque, battery thermal or stability design has been completed.",
+        "The exact 2025 SE exhaust variant remains VIN/emissions dependent; the conservative union was used in this screen."
+      ]
+    },
+    "v5_mechanical_readiness": {
+      "status": "BLOCKED_PREREQUISITES_MISSING",
+      "gate_count": 6,
+      "gates_with_inputs_present": 0,
+      "gates_blocked": 6,
+      "blocked_gate_ids": [
+        "physical_chassis_interface",
+        "verified_design_loads",
+        "linear_guidance",
+        "pivot_and_axial_retention",
+        "chassis_attachment",
+        "positive_load_locks"
+      ],
+      "preliminary_mechanical_design_inputs_complete": false,
+      "manufacturing_release_authorized": false,
+      "fea_authorized": false,
+      "loaded_motion_authorized": false,
+      "vehicle_lifting_authorized": false,
+      "decision": "Do not freeze the chassis interface, size its attachment, generate a production interface or treat the assembly as load-bearing. Continue only with non-committal concept work while the listed evidence is missing."
+    },
+    "v5_load_path": {
+      "status": "screening_complete_current_v5_lift_carriage_architecture_rejected_for_service_load_path",
+      "service_load_path_accepted": false,
+      "guide_pair_accepted": false,
+      "independent_load_locks_defined": false,
+      "vehicle_lifting_authorized": false,
+      "required_architecture": "dedicated_positive_mechanical_locks_transfer_service_load_into_a_structural_subframe; actuator_positions_only_when_unloaded"
+    },
+    "v5_v8_interface_registration": {
+      "status": "measured_from_existing_cad_coordinate_registration_only_no_physical_metrology",
+      "direct_part_correspondence": false,
+      "direct_v8_to_v5_compatibility": false,
+      "existing_boss_channel_overlap_mm3": 890.542257,
+      "authorization": {
+        "physical_metrology_accepted": false,
+        "interface_fit_accepted": false,
+        "adapter_selected": false,
+        "structural_approval": false,
+        "fea_authorized": false,
+        "manufacturing_release": false,
+        "loaded_motion_authorized": false,
+        "vehicle_lifting_authorized": false
+      }
+    },
+    "v8_global_integration": {
+      "status": "blocked_without_mount_and_lift_redesign",
+      "direct_host_correspondence": false,
+      "external_ears_compatible_without_rework": false,
+      "root_shift_mm": -19.5,
+      "authorization": {
+        "architecture_selected": false,
+        "fit_accepted": false,
+        "structural_design_approved": false,
+        "FEA_authorized": false,
+        "manufacturing_release_authorized": false,
+        "vehicle_lifting_authorized": false
+      }
+    },
+    "v8_joint_assembly": {
+      "status": "assembled_but_saddle_weld_interference_detected_redesign_required",
+      "weld_to_saddle_interference_finding": "Exact Boolean INTERSECT reports 4.725329 mm3 overlap per side. An independent strict-coordinate scan identifies 62 bead vertices per side inside the saddle sidewall region. This is an actual geometric intrusion in the current tessellated scenario.",
+      "decision": "Do not restart FEA. Redesign the lower transition of the saddle/weld interface, or explicitly define and review a controlled fusion-zone concept, then regenerate and revalidate the assembly and conforming mesh.",
+      "authorization": {
+        "fit_accepted": false,
+        "weld_size_selected": false,
+        "weld_code_checked": false,
+        "structural_design_approved": false,
+        "fea_authorized": false,
+        "manufacturing_release_authorized": false,
+        "vehicle_lifting_authorized": false
+      },
+      "interface_validation_status": "boolean_screen_completed_pending_engineering_review"
+    },
+    "separate_four_wheel_tr24x5_simulation": {
+      "model": "four_wheel_vehicle_lift_v1",
+      "source": "four copies of CAD-aligned wheel_lift module V10 plus one rigid vehicle chassis",
+      "all_checks_passed": true,
+      "checks": {
+        "four_CAD_modules_instantiated": true,
+        "all_432_CAD_primitives_retained": true,
+        "all_24_tread_rollers_contact_their_tire": true,
+        "all_four_carriages_reach_at_least_38mm": true,
+        "all_four_wheels_lift_clear_of_ground": true,
+        "four_module_locks_engage": true,
+        "lock_drift_below_0_1mm": true,
+        "four_wheel_lift_synchronization_below_0_5mm": true,
+        "vehicle_roll_and_pitch_below_1deg": true,
+        "vehicle_returns_within_1mm_of_settled_height": true,
+        "no_unexpected_collision_contacts": true
+      },
+      "limitations": [
+        "Rigid vehicle body and rigid wheel attachments; real suspension articulation is not modeled.",
+        "Four module loads are not equal by assumption in a flexible vehicle; no structural compliance or load-cell validation.",
+        "Shafts, gearboxes and TR24x5 screw transmissions remain ideal equality constraints.",
+        "Mechanical lock is an ideal positional equality, not a physical pin shear/bearing model.",
+        "CAD collision proxies and 420/400 kg corner-load assumptions are provisional; no tire deformation, contact pressure, chassis stress, fatigue, tolerance, manufacturing or physical validation.",
+        "The four modules are coordinated by one synchronized numerical command; no real-time bus, communication latency or fault-tolerant controller is modeled."
+      ],
+      "classification": "SEPARATE_TR24X5_WHEEL_LIFT_SIMULATION_NOT_THE_COMPACT_V2_ARM_PLATFORM_MASTER_ASSEMBLY"
+    }
+  },
+  "completion_findings": [
+    "Retracted and deployed compact V2 vehicle/robot integration scenes exist and include both front and rear robot mesh groups.",
+    "The presentation-only platforms scene contains two compact base CAD assemblies, but its 32 arm objects are animated arm proxies, not the detailed V5 mechanisms.",
+    "The detailed V5 vertical-lift/telescopic/tip-drop scene is one front-left arm integration, not four completed load-bearing arms.",
+    "The V5 readiness gate has all six prerequisites blocked; the current V5 carriage/load path is not accepted for service load.",
+    "The V8 RHS/saddle joint remains an isolated scenario, has no direct physical correspondence with the V5 host, and its current weld-to-saddle geometry reports interference.",
+    "A separate four-wheel TR24x5 MuJoCo simulation passes its own numerical checks, but it is not the compact V2 platform master assembly and retains rigid-chassis/ideal-transmission limitations.",
+    "Therefore the full mobile parking-platform CAD model is not complete or released."
+  ],
+  "next_work": [
+    {
+      "priority": "P0",
+      "task": "Freeze the intended lifting architecture for the mobile platform: compact pivot/telescopic sidewall-arm concept or TR24x5 tread-roller concept; do not mix them by visual similarity."
+    },
+    {
+      "priority": "P1",
+      "task": "Resolve the V5 mechanical readiness gates using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."
+    },
+    {
+      "priority": "P2",
+      "task": "Resolve the V5-to-V8 host/section mismatch and correct the isolated V8 saddle/weld overlap before any adapter integration."
+    },
+    {
+      "priority": "P3",
+      "task": "After one corner assembly is reviewed, instantiate and mirror the validated mechanism to all four wheel positions, then re-run full-cycle exact collision and load-path checks."
+    },
+    {
+      "priority": "P4",
+      "task": "Complete two-platform mobility, controls, fault handling, sensing, mission simulation and physical proof testing as separate release gates."
+    }
+  ],
+  "inventory_checks_passed": true
+}

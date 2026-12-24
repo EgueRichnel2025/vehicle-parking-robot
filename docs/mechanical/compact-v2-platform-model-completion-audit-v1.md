@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Compact V2 — audit de complétude du modèle de plateforme
+
+**Statut :** `INVENTORY_PASS_ENGINEERING_INTEGRATION_BLOCKED`  
+**Date de référence :** 24 décembre 2026.  
+**Portée :** scènes maîtresses compact V2, scène de présentation, intégration du bras V5 et interface locale V8. Cet audit ne couvre pas l'approbation de résistance, de fabrication ou de levage.
+
+## Ce qui existe réellement dans la CAO
+
+| Scène native | Objets | Maillages | Périmètre observé |
+|---|---:|---:|---|
+| `elantra_se_2025_robot_compact_v2_retracted_assembly_v1.blend` | 198 | 176 | Véhicule de référence, 2 groupes robot avant/arrière, 4 pneus — pose rétractée importée depuis la génération compact V2. |
+| `elantra_se_2025_robot_compact_v2_deployed_assembly_v1.blend` | 208 | 184 | Même intégration à deux robots et quatre pneus — pose déployée issue de la géométrie conceptuelle V2. |
+| `elantra_se_2025_robot_presentation_platforms_only_v1.blend` | 233 | 187 | Deux bases compact V2, châssis véhicule et proxies animés de bras ; vue de présentation, pas assemblage détaillé de quatre bras. |
+| `elantra_se_2025_robot_compact_v2_front_arm_v5_vertical_lift_carriage_v1.blend` | 385 | 345 | Étude détaillée d'un seul bras avant gauche avec boom télescopique, chariot vertical, pointe et patin ; le reste du véhicule reste une référence d'intégration. |
+| `front_arm_v8_joint_assembly_v1.blend` | 8 | 4 | Étude locale d'une section RHS 76×88×4,5, d'une selle et de deux cordons C conceptuels. Ce n'est ni un bras complet ni une fixation V5 acceptée. |
+
+La scène de présentation contient 56 objets dans `Compact_v2_Actual_Base_CAD` et 32 dans `Compact_v2_Animated_Arm_Proxies`. Ces 32 objets représentent huit chaînes de quatre éléments (pivot, poutre, coulisseau et patin), mais restent des proxies animés. Ils ne remplacent pas les composants V5 détaillés.
+
+La scène V5 contient un seul mécanisme détaillé front-left. Les quatre pneus visibles sont ceux du véhicule de référence ; ils ne prouvent pas que quatre mécanismes de levage complets sont présents.
+
+## Blocages d'ingénierie qui empêchent la fusion
+
+- Le gate de préparation mécanique V5 est `BLOCKED_PREREQUISITES_MISSING` : **0/6** portes ont leurs entrées physiques validées. Les portes couvrent l'interface châssis, les charges, le guidage, le pivot et sa retenue axiale, la fixation structurelle et les verrous positifs indépendants.
+- Le dépistage du chemin de charge rejette l'architecture actuelle de chariot V5 comme reprise de la charge de service. La paire de tiges Ø8 à faible entraxe n'est pas acceptée pour le moment de service ; le moteur et la vis ne remplacent pas des verrous mécaniques indépendants.
+- La correspondance V5/V8 est seulement un recalage de repères CAO. Le RHS V8 hypothétique ne correspond pas directement au longeron V5 ouvert ; le rapport confirme `direct_v8_to_v5_compatibility = false`.
+- Le scénario V8 isolé révèle un volume d'interférence selle/cordon d'environ 4,725 mm³ de chaque côté. Le joint doit être repris et revalidé même comme étude locale avant d'être candidat à une intégration.
+- Un modèle MuJoCo séparé, `four_wheel_vehicle_lift_v1`, instancie quatre modules TR24×5 autour d'un châssis rigide et passe ses contrôles numériques. Il s'agit d'une autre génération de mécanisme, pas du modèle maître compact V2 ; il suppose des roues/châssis rigides, des transmissions idéales et ne valide pas le partage de charge d'un véhicule flexible.
+
+## Conclusion
+
+Les scènes rétractée et déployée prouvent qu'une **intégration visuelle à deux bases et quatre pneus** existe. Elles ne prouvent pas que le mécanisme détaillé le plus récent est assemblé quatre fois, que les attaches au châssis sont dimensionnées, ou que la plateforme peut porter et déplacer un véhicule.
+
+Il n'existe donc pas encore un assemblage CAO maître complet, homogène et libéré qui réunisse les deux plateformes, les quatre bras détaillés, les interfaces structurelles acceptées et les équipements de mobilité/commande. Il ne faut pas fusionner les V5, V8 et TR24×5 par simple copie géométrique : leurs bases, repères, profils et chemins de charge ne sont pas démontrés compatibles.
+
+## Ordre de suite
+
+1. Figer l'architecture de levage mobile retenue pour la plateforme compacte ; garder le banc de levage TR24×5 comme projet d'essai séparé tant que son transfert n'est pas étudié.
+2. Obtenir le relevé physique du châssis hôte et une base de charges vérifiée, puis redessiner le support de pivot, le guidage et les verrous V5.
+3. Résoudre la géométrie selle/cordons V8 et établir une interface mesurée au V5 avant tout adaptateur.
+4. Une fois un coin mécaniquement revu, l'intégrer dans un assemblage de référence puis le dupliquer/mirrorer aux quatre pneus avec vérifications exactes de collisions, de synchronisation et de charges.
+5. Traiter la mobilité des deux robots, les capteurs, les contrôleurs, la coordination, la mission et les arrêts sûrs comme sous-systèmes et portes de validation distincts.
+
+## Reproduction
+
+```bash
+blender -b -t 2 --python cad/robot/tools/audit_compact_v2_platform_model_completion_v1.py
+python3 -m pytest -q tests/test_compact_v2_platform_model_completion_audit.py
+```
+
+Les rapports JSON/CSV générés sont dans `simulation/results/compact_v2_platform_model_completion_audit_v1/`. Les scènes Blender sources ne sont pas modifiées.
