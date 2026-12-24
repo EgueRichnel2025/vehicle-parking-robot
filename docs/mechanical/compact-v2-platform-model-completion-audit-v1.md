@@ -49,3 +49,13 @@ python3 -m pytest -q tests/test_compact_v2_platform_model_completion_audit.py
 ```
 
 Les rapports JSON/CSV générés sont dans `simulation/results/compact_v2_platform_model_completion_audit_v1/`. Les scènes Blender sources ne sont pas modifiées.
+
+## Mise à jour — intégration Mecanum, longerons et nouveau chemin de bras (24 décembre 2026)
+
+Le candidat Mecanum a maintenant une variante de longeron creux indépendante. Après réouverture de la scène et validation des 4 longerons, 16 bagues, 8 arbres, 72 axes et 8 flasques, le contrôle statique ne relève aucune interférence non prévue. Les jeux géométriques minimaux sont de 0,82 mm entre les axes de galets et les longerons et de 1,39 mm entre flasques et longerons. Les bagues sont des douilles simples non qualifiées ; les longerons restent des proxies.
+
+L'audit dynamique a aussi découvert une omission de l'ancien balayage de déploiement : celui-ci ne vérifiait pas les bras contre les roues motrices du robot. Le chemin à faible hauteur produit 360 intersections Boolean Exact positives sur cinq poses de transition/déploiement (72 paires par pose), alors que les positions repliées de début et de fin sont libres.
+
+Une variante de trajectoire avec 47 mm de levée temporaire des pivots a été créée dans une scène séparée. Son balayage AABB sur 181 images ne montre aucune intersection avec les maillages Mecanum ou les enveloppes de sous-caisse utilisées. Les jeux minimaux restent modestes (environ 2 mm côté entraînement, 16 mm sous caisse). Le mécanisme réel de levée des pivots, les guidages, l'actionneur, le verrouillage et les efforts ne sont pas conçus.
+
+Cette avancée améliore l'intégration géométrique de la base et propose un chemin de mouvement candidat ; elle ne rend toujours pas la plateforme complète, dimensionnée ou libérée. Les 4 bras détaillés, les attaches au châssis, les roulements, les charges, le freinage, le contrôle, les sécurités et les essais physiques restent des portes de complétude.
