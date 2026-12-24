@@ -1,0 +1,4221 @@
+{
+  "study": "tr24x5_bench_space_frame_v3",
+  "status": "PRELIMINARY_3D_SPACE_FRAME_SCREEN_WITH_RIGID_OFFSETS_NO_STRUCTURAL_RELEASE",
+  "scope": "Linear elastic 3D space-frame finite-element model with Euler-Bernoulli beam elements, exact rigid-arm kinematic offsets at column/base contacts, upper column ends and floor supports. Not shell/solid FEA or connection design.",
+  "input_basis": {
+    "cad_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json",
+    "cad_manifest_sha256": "f66ea1b52402f0004ad1d316446d7aeb3d99bd96d13f239fa3973919b2631c06",
+    "cad_builder": "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py",
+    "cad_builder_sha256": "aa072f837fa4d233ebfa0db4735ca9daa865fc99336adf5fe8357d90c0ebd5bc",
+    "load_envelope": "simulation/results/tr24x5_dual_screw_bench_instrumentation_v1/tr24x5_dual_screw_bench_instrumentation_v1.json",
+    "load_envelope_sha256": "26440790f2951fd70d4289250159dabd7db12a61f10284f7174bca23e44e3fae"
+  },
+  "geometry": {
+    "portal_column_centres_x_mm": [
+      -470.0,
+      470.0
+    ],
+    "base_rail_centres_y_mm": [
+      -300.0,
+      300.0
+    ],
+    "base_member_physical_centreline_z_mm": 35.0,
+    "floor_contact_plane_z_mm": 5.0,
+    "floor_support_reference_node_z_mm": 5.0,
+    "base_member_to_floor_rigid_offset_mm": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "base_x_member_end_offsets_from_support_nodes_mm": [
+      [
+        -30.0,
+        0.0,
+        30.0
+      ],
+      [
+        30.0,
+        0.0,
+        30.0
+      ]
+    ],
+    "base_y_member_end_offsets_from_support_nodes_mm": [
+      [
+        0.0,
+        -40.0,
+        30.0
+      ],
+      [
+        0.0,
+        40.0,
+        30.0
+      ]
+    ],
+    "column_base_physical_contact_plane_z_mm": 60.0,
+    "column_base_reference_node_z_mm": 60.0,
+    "base_member_to_column_base_rigid_offset_mm": [
+      0.0,
+      0.0,
+      -25.0
+    ],
+    "crosshead_centreline_z_mm": 1100.0,
+    "column_top_physical_end_z_mm": 1140.0,
+    "column_top_reference_node_z_mm": 1100.0,
+    "column_top_rigid_offset_mm": [
+      0.0,
+      0.0,
+      40.0
+    ],
+    "crosshead_end_rigid_offsets_mm": [
+      [
+        -30.0,
+        0.0,
+        0.0
+      ],
+      [
+        30.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "portal_column_physical_length_mm": 1080.0,
+    "portal_axis_span_x_mm": 940.0,
+    "portal_axis_span_y_mm": 600.0,
+    "base_member_physical_span_x_mm": 1000.0,
+    "base_member_physical_span_y_mm": 680.0,
+    "base_member_section_envelope_mm": [
+      80.0,
+      50.0
+    ],
+    "base_geometry_source": "V3 CAD: 80x50 mm visual envelope; 680 mm physical transverse span",
+    "crosshead_physical_span_x_mm": 1000.0,
+    "four_floor_support_points": [
+      "front_left",
+      "front_right",
+      "rear_right",
+      "rear_left"
+    ],
+    "anchor_visual_markers": "markers at y=+/-275 mm are not modelled as anchors; they remain obstructed by base member envelope and are not a drilled pattern",
+    "test_article_support_span_mm": 280.0,
+    "ram_eccentricity_x_cases_mm": [
+      -120.0,
+      0.0,
+      120.0
+    ],
+    "out_of_plane_ram_eccentricity_in_main_sweep_mm": 0.0,
+    "out_of_plane_offset_sensitivity_mm": [
+      -50.0,
+      0.0,
+      50.0
+    ],
+    "out_of_plane_offset_sensitivity_status": "illustrative only; +/-50 mm lie within the concept platen half-width but are not measured tolerances or approved load positions"
+  },
+  "load_basis": {
+    "payload_force_N": 7063.200000000001,
+    "source_project_case_kg": 720.0,
+    "load_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "multipliers_are_sensitivity_values_not_code_factors": true,
+    "fixture_tare_and_self_weight": "not included; actual mass distribution and tare have not been established",
+    "dynamic_impact_or_stall_load": "not included"
+  },
+  "material_assumptions": {
+    "elastic_modulus_MPa": 210000.0,
+    "poisson_ratio": 0.3,
+    "shear_modulus_MPa": 80769.23076923077,
+    "assumed_yield_strength_MPa": 355.0,
+    "material_selected": false,
+    "allowable_stress_or_code_factor": null
+  },
+  "section_candidates": {
+    "crosshead": [
+      {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_80x80x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_100x80x5",
+        "breadth_mm": 100.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      }
+    ],
+    "columns": [
+      {
+        "name": "SHS_60x60x4",
+        "breadth_mm": 60.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "SHS_80x80x5",
+        "breadth_mm": 80.0,
+        "depth_mm": 80.0,
+        "wall_mm": 5.0
+      },
+      {
+        "name": "SHS_100x100x6",
+        "breadth_mm": 100.0,
+        "depth_mm": 100.0,
+        "wall_mm": 6.0
+      }
+    ],
+    "base_grillage": [
+      {
+        "name": "RHS_80x50x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 50.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_100x50x4",
+        "breadth_mm": 100.0,
+        "depth_mm": 50.0,
+        "wall_mm": 4.0
+      },
+      {
+        "name": "RHS_80x60x4",
+        "breadth_mm": 80.0,
+        "depth_mm": 60.0,
+        "wall_mm": 4.0
+      }
+    ],
+    "all_profiles_are_ideal_sharp_corner_hollow_rectangles": true
+  },
+  "solver": {
+    "element": "3D Euler-Bernoulli frame beam element",
+    "degrees_of_freedom_per_node": [
+      "Ux",
+      "Uy",
+      "Uz",
+      "Rx",
+      "Ry",
+      "Rz"
+    ],
+    "stiffness_terms": [
+      "EA axial",
+      "GJ torsion",
+      "EIz bending",
+      "EIy bending"
+    ],
+    "joints": "perfectly rigid reference-node compatibility with exact rigid-arm kinematic transforms at CAD/FEM end offsets",
+    "rigid_offset_method": "physical end translations equal reference-node translations plus rotation cross offset; offsets are transformed in element stiffness and end-action equilibrium",
+    "base_boundary_conditions": [
+      "fixed",
+      "pinned"
+    ],
+    "self_weight": false,
+    "shear_deformation": false,
+    "geometric_nonlinearity_and_second_order": false,
+    "local_plate_or_shell_behavior": false,
+    "weld_bolt_anchor_contact_or_joint_spring": false,
+    "stress": "member-end axial + biaxial bending normal-stress envelope and Bredt thin-wall torsional shear envelope; not local peak stress"
+  },
+  "equilibrium_verification": {
+    "case_count": 486,
+    "maximum_absolute_global_force_residual_N": 3.453806129982695e-10,
+    "maximum_absolute_global_moment_residual_Nm": 5.638867150992155e-11,
+    "all_cases_in_global_equilibrium": true
+  },
+  "out_of_plane_load_line_sensitivity": {
+    "case_count": 18,
+    "results_csv": "simulation/results/tr24x5_bench_space_frame_v3/out_of_plane_offset_sensitivity_v3.csv",
+    "interpretation": "equivalent nodal torsional couple for a vertical load line shifted in global Y; no physical bracket/seat model"
+  },
+  "mesh_subdivision_sensitivity": {
+    "case_count": 16,
+    "results_csv": "simulation/results/tr24x5_bench_space_frame_v3/mesh_refinement_v3.csv",
+    "spreads": {
+      "fixed_ecc_+0": {
+        "ram_displacement_peak_to_peak_mm": 5.968558980384842e-13,
+        "stress_envelope_peak_to_peak_MPa": 3.795719294430455e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "fixed_ecc_+120": {
+        "ram_displacement_peak_to_peak_mm": 1.433297924791077e-13,
+        "stress_envelope_peak_to_peak_MPa": 7.581490990560269e-12,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "pinned_ecc_+0": {
+        "ram_displacement_peak_to_peak_mm": 2.4724666758402236e-13,
+        "stress_envelope_peak_to_peak_MPa": 1.3436363133223495e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      },
+      "pinned_ecc_+120": {
+        "ram_displacement_peak_to_peak_mm": 3.3451019731955967e-13,
+        "stress_envelope_peak_to_peak_MPa": 1.1269207789155189e-11,
+        "subdivision_levels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "interpretation": "beam-element segmentation convergence only; no local solid stress convergence"
+      }
+    },
+    "interpretation": "The exact prismatic beam response should be invariant to subdivision. This checks implementation/segmentation only and does not establish shell/solid mesh convergence."
+  },
+  "service_envelope_findings": {
+    "maximum_member_stress_envelope_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 0.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "self_weight_density_kg_m3": null,
+      "self_weight_mass_by_role_kg": {},
+      "self_weight_total_mass_kg": 0,
+      "self_weight_centre_of_mass_xyz_mm": null,
+      "self_weight_resultant_force_global_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_resultant_moment_global_Nm_about_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_load_applied": false,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "RHS_80x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138822,
+            5304.066312852222,
+            1765.7999999999997
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            9.094947017729283e-16,
+            -1.4551915228366852e-14
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            5304.066312852232,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            -5.820766091346741e-14,
+            -1.0913936421275139e-14,
+            -1.4551915228366852e-14
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            -5304.066312852231,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            -2.7284841053187848e-15,
+            -7.275957614183426e-15
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138824,
+            -5304.066312852222,
+            1765.7999999999995
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            9.094947017729283e-15,
+            1.4551915228366852e-14
+          ]
+        }
+      },
+      "element_end_actions_global": [
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            -300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            -300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            2.1898927116126287e-14,
+            -58.06870359951245,
+            12.60923686187238
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -2.1898927116126287e-14,
+            58.068703599512375,
+            -12.609236861871814
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            4.001776687800884e-14,
+            -17.816703469716312,
+            12.6092368618724
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -4.001776687800884e-14,
+            17.816703469716224,
+            -12.609236861871796
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598715,
+            8.526512829121202e-14,
+            -6.039613253960852e-13,
+            4.001776687800884e-11,
+            12609.2368618724,
+            17816.70346971631,
+            1341.7333376598715,
+            -8.526512829121202e-14,
+            6.039613253960852e-13,
+            -4.001776687800884e-11,
+            -12609.236861871796,
+            -17816.703469716223
+          ]
+        },
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -1.3983481039758771e-14,
+            -58.06870359951246,
+            -12.609236861872391
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            1.3983481039758771e-14,
+            58.06870359951239,
+            12.609236861871803
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -3.2741809263825414e-14,
+            -17.81670346971631,
+            -12.60923686187241
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            3.2741809263825414e-14,
+            17.81670346971623,
+            12.609236861871784
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598717,
+            7.815970093361102e-14,
+            6.252776074688882e-13,
+            -3.2741809263825417e-11,
+            -12609.23686187241,
+            17816.703469716307,
+            1341.7333376598717,
+            -7.815970093361102e-14,
+            -6.252776074688882e-13,
+            3.2741809263825417e-11,
+            12609.236861871785,
+            -17816.70346971623
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            -7.275957614183426e-14,
+            58.06870359951245,
+            -12.60923686187241
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            238.01635279312796,
+            -44.88891303348304,
+            -59.28052986192438
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            229.75398938556654,
+            50.87972692713277,
+            -22.19453909171198
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            370.6180106144335,
+            -50.87972692713277,
+            -59.28052986192438
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852221,
+            1765.7999999999997,
+            239.63255574598924,
+            50879.726927132775,
+            -22194.53909171198,
+            229753.98938556653,
+            -5304.066312852221,
+            -1765.7999999999997,
+            -239.63255574598924,
+            -50879.726927132775,
+            -59280.52986192438,
+            370618.0106144335
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -238.01635279312788,
+            -44.88891303348305,
+            59.28052986192437
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            1.1641532182693482e-13,
+            58.068703599512446,
+            12.609236861872418
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -370.61801061443344,
+            -50.87972692713277,
+            59.28052986192437
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            -229.7539893855665,
+            50.87972692713277,
+            22.194539091711984
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852222,
+            -1765.7999999999993,
+            -239.63255574598915,
+            -50879.726927132775,
+            59280.52986192437,
+            -370618.01061443344,
+            -5304.066312852222,
+            1765.7999999999993,
+            239.63255574598915,
+            50879.726927132775,
+            22194.539091711984,
+            -229753.9893855665
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            -5.820766091346741e-14,
+            -58.06870359951239,
+            12.609236861871803
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            238.0163527931285,
+            44.88891303348338,
+            59.2805298619228
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            229.75398938556708,
+            -50.87972692713293,
+            22.194539091711082
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            370.6180106144343,
+            50.87972692713293,
+            59.2805298619228
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852233,
+            1765.8000000000038,
+            -239.63255574598196,
+            -50879.72692713293,
+            22194.53909171108,
+            229753.98938556708,
+            -5304.066312852233,
+            -1765.8000000000038,
+            239.63255574598196,
+            50879.72692713293,
+            59280.5298619228,
+            370618.0106144343
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -238.0163527931286,
+            44.88891303348338,
+            -59.280529861922815
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            0.0,
+            -58.06870359951239,
+            -12.609236861871821
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -370.61801061443435,
+            50.87972692713293,
+            -59.280529861922815
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            -229.7539893855671,
+            -50.87972692713293,
+            -22.194539091711103
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852232,
+            -1765.8000000000038,
+            239.63255574598205,
+            50879.72692713293,
+            -59280.52986192281,
+            -370618.0106144344,
+            -5304.066312852232,
+            1765.8000000000038,
+            -239.63255574598205,
+            -50879.72692713293,
+            -22194.539091711104,
+            -229753.9893855671
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            2.0045441766270054e-16,
+            408.6578898846885,
+            -3.090917902162561e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            1.7645188176476866e-16,
+            427.8284943443675,
+            -3.090917902162561e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            6.000633974482968e-16,
+            -479.2651114919755,
+            3.0909179021625607e-13,
+            89777.82606696614,
+            8.245203510089313e-13,
+            -3531.600000000002,
+            -6.000633974482968e-16,
+            479.2651114919755,
+            -3.0909179021625607e-13,
+            427828.49434436753,
+            -1.7645188176476867e-13
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -2.0045441766270032e-16,
+            -408.6578898846889,
+            -2.549678033851292e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -1.7645188176476943e-16,
+            -427.828494344368,
+            -2.549678033851292e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            -6.000633974482719e-16,
+            479.2651114919766,
+            2.549678033851292e-13,
+            -89777.82606696681,
+            -8.245203510089037e-13,
+            -3531.600000000002,
+            6.000633974482719e-16,
+            -479.2651114919766,
+            -2.549678033851292e-13,
+            -427828.494344368,
+            1.7645188176476943e-13
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -408.65788988468864,
+            3.0909179021625456e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -514.6058898846886,
+            3.27093692139703e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "local_end_action_N_Nmm": [
+            479.26511149197626,
+            3531.6000000000004,
+            -6.00063397448281e-16,
+            -2.004544176627001e-13,
+            3.27093692139703e-13,
+            514605.88988468866,
+            -479.26511149197626,
+            -3531.6000000000004,
+            6.00063397448281e-16,
+            2.004544176627001e-13,
+            -2.706199341556723e-14,
+            1251194.110115312
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            408.6578898846893,
+            2.549678033851395e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            514.6058898846893,
+            2.729697053085879e-16
+          ],
+          "local_end_action_N_Nmm": [
+            479.2651114919762,
+            -3531.6000000000013,
+            -6.00063397448281e-16,
+            -2.0045441766270132e-13,
+            2.7061993415573693e-14,
+            -1251194.110115312,
+            -479.2651114919762,
+            3531.6000000000013,
+            6.00063397448281e-16,
+            2.0045441766270132e-13,
+            2.729697053085879e-13,
+            -514605.88988468936
+          ]
+        }
+      ],
+      "global_force_residual_N": [
+        1.4779288903810084e-11,
+        0.0,
+        5.4569682106375694e-12
+      ],
+      "global_moment_residual_Nm": [
+        -1.1368683772161603e-13,
+        -3.751665644813329e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        1.0097146279989848e-15,
+        9.167266698105127e-18,
+        -0.7464767263027812
+      ],
+      "ram_displacement_magnitude_mm": 0.7464767263027812,
+      "maximum_top_translation_magnitude_mm": 0.7464767263027812,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 2000.0,
+          "max_axial_force_N": 1341.7333376598717,
+          "max_shear_local_y_N": 8.526512829121202e-14,
+          "max_shear_local_z_N": 6.252776074688882e-13,
+          "max_torsion_Nm": 4.001776687800884e-14,
+          "max_bending_moment_local_y_Nm": 12.60923686187241,
+          "max_bending_moment_local_z_Nm": 17.816703469716312,
+          "max_axial_stress_MPa": 1.374726780389213,
+          "max_bending_stress_y_MPa": 0.6099040118669582,
+          "max_bending_stress_z_MPa": 1.1456056503243468,
+          "max_absolute_normal_stress_envelope_MPa": 3.1302364425805176,
+          "max_torsional_shear_envelope_MPa": 1.4308412070226273e-15,
+          "max_von_mises_envelope_MPa": 3.1302364425805176
+        },
+        "base_y": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1360.0,
+          "max_axial_force_N": 5304.066312852233,
+          "max_shear_local_y_N": 1765.8000000000038,
+          "max_shear_local_z_N": 239.63255574598924,
+          "max_torsion_Nm": 50.87972692713293,
+          "max_bending_moment_local_y_Nm": 59.28052986192438,
+          "max_bending_moment_local_z_Nm": 370.61801061443435,
+          "max_axial_stress_MPa": 5.434494173004337,
+          "max_bending_stress_y_MPa": 2.867376779772681,
+          "max_bending_stress_z_MPa": 23.83056370632997,
+          "max_absolute_normal_stress_envelope_MPa": 32.13243465910692,
+          "max_torsional_shear_envelope_MPa": 1.8192122042024073,
+          "max_von_mises_envelope_MPa": 32.28655999411416
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2160.0,
+          "max_axial_force_N": 3531.600000000002,
+          "max_shear_local_y_N": 6.000633974482968e-16,
+          "max_shear_local_z_N": 479.2651114919766,
+          "max_torsion_Nm": 3.090917902162561e-16,
+          "max_bending_moment_local_y_Nm": 427.828494344368,
+          "max_bending_moment_local_z_Nm": 8.245203510089314e-16,
+          "max_axial_stress_MPa": 3.9415178571428595,
+          "max_bending_stress_y_MPa": 27.26766770176611,
+          "max_bending_stress_z_MPa": 5.2550840446261315e-17,
+          "max_absolute_normal_stress_envelope_MPa": 31.20918555890897,
+          "max_torsional_shear_envelope_MPa": 1.2320304138084187e-17,
+          "max_von_mises_envelope_MPa": 31.20918555890897
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 1000.0,
+          "max_axial_force_N": 479.26511149197626,
+          "max_shear_local_y_N": 3531.6000000000013,
+          "max_shear_local_z_N": 6.00063397448281e-16,
+          "max_torsion_Nm": 2.0045441766270133e-16,
+          "max_bending_moment_local_y_Nm": 3.27093692139703e-16,
+          "max_bending_moment_local_z_Nm": 1251.194110115312,
+          "max_axial_stress_MPa": 0.4538495373977048,
+          "max_bending_stress_y_MPa": 1.3880605485287506e-17,
+          "max_bending_stress_z_MPa": 62.942395269001125,
+          "max_absolute_normal_stress_envelope_MPa": 63.396244806398826,
+          "max_torsional_shear_envelope_MPa": 5.887406533796444e-18,
+          "max_von_mises_envelope_MPa": 63.396244806398826
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 63.396244806398826,
+      "maximum_member_envelope_over_assumed_yield": 0.1785809712856305,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_WITH_EXACT_RIGID_OFFSETS"
+    },
+    "maximum_ram_displacement_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 0.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "self_weight_density_kg_m3": null,
+      "self_weight_mass_by_role_kg": {},
+      "self_weight_total_mass_kg": 0,
+      "self_weight_centre_of_mass_xyz_mm": null,
+      "self_weight_resultant_force_global_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_resultant_moment_global_Nm_about_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_load_applied": false,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "RHS_80x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138822,
+            5304.066312852222,
+            1765.7999999999997
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            9.094947017729283e-16,
+            -1.4551915228366852e-14
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            5304.066312852232,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            -5.820766091346741e-14,
+            -1.0913936421275139e-14,
+            -1.4551915228366852e-14
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            -5304.066312852231,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            -2.7284841053187848e-15,
+            -7.275957614183426e-15
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138824,
+            -5304.066312852222,
+            1765.7999999999995
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            9.094947017729283e-15,
+            1.4551915228366852e-14
+          ]
+        }
+      },
+      "element_end_actions_global": [
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            -300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            -300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            2.1898927116126287e-14,
+            -58.06870359951245,
+            12.60923686187238
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -2.1898927116126287e-14,
+            58.068703599512375,
+            -12.609236861871814
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            4.001776687800884e-14,
+            -17.816703469716312,
+            12.6092368618724
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -4.001776687800884e-14,
+            17.816703469716224,
+            -12.609236861871796
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598715,
+            8.526512829121202e-14,
+            -6.039613253960852e-13,
+            4.001776687800884e-11,
+            12609.2368618724,
+            17816.70346971631,
+            1341.7333376598715,
+            -8.526512829121202e-14,
+            6.039613253960852e-13,
+            -4.001776687800884e-11,
+            -12609.236861871796,
+            -17816.703469716223
+          ]
+        },
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -1.3983481039758771e-14,
+            -58.06870359951246,
+            -12.609236861872391
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            1.3983481039758771e-14,
+            58.06870359951239,
+            12.609236861871803
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -3.2741809263825414e-14,
+            -17.81670346971631,
+            -12.60923686187241
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            3.2741809263825414e-14,
+            17.81670346971623,
+            12.609236861871784
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598717,
+            7.815970093361102e-14,
+            6.252776074688882e-13,
+            -3.2741809263825417e-11,
+            -12609.23686187241,
+            17816.703469716307,
+            1341.7333376598717,
+            -7.815970093361102e-14,
+            -6.252776074688882e-13,
+            3.2741809263825417e-11,
+            12609.236861871785,
+            -17816.70346971623
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            -7.275957614183426e-14,
+            58.06870359951245,
+            -12.60923686187241
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            238.01635279312796,
+            -44.88891303348304,
+            -59.28052986192438
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            229.75398938556654,
+            50.87972692713277,
+            -22.19453909171198
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            370.6180106144335,
+            -50.87972692713277,
+            -59.28052986192438
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852221,
+            1765.7999999999997,
+            239.63255574598924,
+            50879.726927132775,
+            -22194.53909171198,
+            229753.98938556653,
+            -5304.066312852221,
+            -1765.7999999999997,
+            -239.63255574598924,
+            -50879.726927132775,
+            -59280.52986192438,
+            370618.0106144335
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -238.01635279312788,
+            -44.88891303348305,
+            59.28052986192437
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            1.1641532182693482e-13,
+            58.068703599512446,
+            12.609236861872418
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -370.61801061443344,
+            -50.87972692713277,
+            59.28052986192437
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            -229.7539893855665,
+            50.87972692713277,
+            22.194539091711984
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852222,
+            -1765.7999999999993,
+            -239.63255574598915,
+            -50879.726927132775,
+            59280.52986192437,
+            -370618.01061443344,
+            -5304.066312852222,
+            1765.7999999999993,
+            239.63255574598915,
+            50879.726927132775,
+            22194.539091711984,
+            -229753.9893855665
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            -5.820766091346741e-14,
+            -58.06870359951239,
+            12.609236861871803
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            238.0163527931285,
+            44.88891303348338,
+            59.2805298619228
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            229.75398938556708,
+            -50.87972692713293,
+            22.194539091711082
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            370.6180106144343,
+            50.87972692713293,
+            59.2805298619228
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852233,
+            1765.8000000000038,
+            -239.63255574598196,
+            -50879.72692713293,
+            22194.53909171108,
+            229753.98938556708,
+            -5304.066312852233,
+            -1765.8000000000038,
+            239.63255574598196,
+            50879.72692713293,
+            59280.5298619228,
+            370618.0106144343
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -238.0163527931286,
+            44.88891303348338,
+            -59.280529861922815
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            0.0,
+            -58.06870359951239,
+            -12.609236861871821
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -370.61801061443435,
+            50.87972692713293,
+            -59.280529861922815
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            -229.7539893855671,
+            -50.87972692713293,
+            -22.194539091711103
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852232,
+            -1765.8000000000038,
+            239.63255574598205,
+            50879.72692713293,
+            -59280.52986192281,
+            -370618.0106144344,
+            -5304.066312852232,
+            1765.8000000000038,
+            -239.63255574598205,
+            -50879.72692713293,
+            -22194.539091711104,
+            -229753.9893855671
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            2.0045441766270054e-16,
+            408.6578898846885,
+            -3.090917902162561e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            1.7645188176476866e-16,
+            427.8284943443675,
+            -3.090917902162561e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            6.000633974482968e-16,
+            -479.2651114919755,
+            3.0909179021625607e-13,
+            89777.82606696614,
+            8.245203510089313e-13,
+            -3531.600000000002,
+            -6.000633974482968e-16,
+            479.2651114919755,
+            -3.0909179021625607e-13,
+            427828.49434436753,
+            -1.7645188176476867e-13
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -2.0045441766270032e-16,
+            -408.6578898846889,
+            -2.549678033851292e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -1.7645188176476943e-16,
+            -427.828494344368,
+            -2.549678033851292e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            -6.000633974482719e-16,
+            479.2651114919766,
+            2.549678033851292e-13,
+            -89777.82606696681,
+            -8.245203510089037e-13,
+            -3531.600000000002,
+            6.000633974482719e-16,
+            -479.2651114919766,
+            -2.549678033851292e-13,
+            -427828.494344368,
+            1.7645188176476943e-13
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -408.65788988468864,
+            3.0909179021625456e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -514.6058898846886,
+            3.27093692139703e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "local_end_action_N_Nmm": [
+            479.26511149197626,
+            3531.6000000000004,
+            -6.00063397448281e-16,
+            -2.004544176627001e-13,
+            3.27093692139703e-13,
+            514605.88988468866,
+            -479.26511149197626,
+            -3531.6000000000004,
+            6.00063397448281e-16,
+            2.004544176627001e-13,
+            -2.706199341556723e-14,
+            1251194.110115312
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            408.6578898846893,
+            2.549678033851395e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            514.6058898846893,
+            2.729697053085879e-16
+          ],
+          "local_end_action_N_Nmm": [
+            479.2651114919762,
+            -3531.6000000000013,
+            -6.00063397448281e-16,
+            -2.0045441766270132e-13,
+            2.7061993415573693e-14,
+            -1251194.110115312,
+            -479.2651114919762,
+            3531.6000000000013,
+            6.00063397448281e-16,
+            2.0045441766270132e-13,
+            2.729697053085879e-13,
+            -514605.88988468936
+          ]
+        }
+      ],
+      "global_force_residual_N": [
+        1.4779288903810084e-11,
+        0.0,
+        5.4569682106375694e-12
+      ],
+      "global_moment_residual_Nm": [
+        -1.1368683772161603e-13,
+        -3.751665644813329e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        1.0097146279989848e-15,
+        9.167266698105127e-18,
+        -0.7464767263027812
+      ],
+      "ram_displacement_magnitude_mm": 0.7464767263027812,
+      "maximum_top_translation_magnitude_mm": 0.7464767263027812,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 2000.0,
+          "max_axial_force_N": 1341.7333376598717,
+          "max_shear_local_y_N": 8.526512829121202e-14,
+          "max_shear_local_z_N": 6.252776074688882e-13,
+          "max_torsion_Nm": 4.001776687800884e-14,
+          "max_bending_moment_local_y_Nm": 12.60923686187241,
+          "max_bending_moment_local_z_Nm": 17.816703469716312,
+          "max_axial_stress_MPa": 1.374726780389213,
+          "max_bending_stress_y_MPa": 0.6099040118669582,
+          "max_bending_stress_z_MPa": 1.1456056503243468,
+          "max_absolute_normal_stress_envelope_MPa": 3.1302364425805176,
+          "max_torsional_shear_envelope_MPa": 1.4308412070226273e-15,
+          "max_von_mises_envelope_MPa": 3.1302364425805176
+        },
+        "base_y": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1360.0,
+          "max_axial_force_N": 5304.066312852233,
+          "max_shear_local_y_N": 1765.8000000000038,
+          "max_shear_local_z_N": 239.63255574598924,
+          "max_torsion_Nm": 50.87972692713293,
+          "max_bending_moment_local_y_Nm": 59.28052986192438,
+          "max_bending_moment_local_z_Nm": 370.61801061443435,
+          "max_axial_stress_MPa": 5.434494173004337,
+          "max_bending_stress_y_MPa": 2.867376779772681,
+          "max_bending_stress_z_MPa": 23.83056370632997,
+          "max_absolute_normal_stress_envelope_MPa": 32.13243465910692,
+          "max_torsional_shear_envelope_MPa": 1.8192122042024073,
+          "max_von_mises_envelope_MPa": 32.28655999411416
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2160.0,
+          "max_axial_force_N": 3531.600000000002,
+          "max_shear_local_y_N": 6.000633974482968e-16,
+          "max_shear_local_z_N": 479.2651114919766,
+          "max_torsion_Nm": 3.090917902162561e-16,
+          "max_bending_moment_local_y_Nm": 427.828494344368,
+          "max_bending_moment_local_z_Nm": 8.245203510089314e-16,
+          "max_axial_stress_MPa": 3.9415178571428595,
+          "max_bending_stress_y_MPa": 27.26766770176611,
+          "max_bending_stress_z_MPa": 5.2550840446261315e-17,
+          "max_absolute_normal_stress_envelope_MPa": 31.20918555890897,
+          "max_torsional_shear_envelope_MPa": 1.2320304138084187e-17,
+          "max_von_mises_envelope_MPa": 31.20918555890897
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 1000.0,
+          "max_axial_force_N": 479.26511149197626,
+          "max_shear_local_y_N": 3531.6000000000013,
+          "max_shear_local_z_N": 6.00063397448281e-16,
+          "max_torsion_Nm": 2.0045441766270133e-16,
+          "max_bending_moment_local_y_Nm": 3.27093692139703e-16,
+          "max_bending_moment_local_z_Nm": 1251.194110115312,
+          "max_axial_stress_MPa": 0.4538495373977048,
+          "max_bending_stress_y_MPa": 1.3880605485287506e-17,
+          "max_bending_stress_z_MPa": 62.942395269001125,
+          "max_absolute_normal_stress_envelope_MPa": 63.396244806398826,
+          "max_torsional_shear_envelope_MPa": 5.887406533796444e-18,
+          "max_von_mises_envelope_MPa": 63.396244806398826
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 63.396244806398826,
+      "maximum_member_envelope_over_assumed_yield": 0.1785809712856305,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_WITH_EXACT_RIGID_OFFSETS"
+    },
+    "maximum_top_translation_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 0.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "self_weight_density_kg_m3": null,
+      "self_weight_mass_by_role_kg": {},
+      "self_weight_total_mass_kg": 0,
+      "self_weight_centre_of_mass_xyz_mm": null,
+      "self_weight_resultant_force_global_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_resultant_moment_global_Nm_about_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_load_applied": false,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "RHS_80x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138822,
+            5304.066312852222,
+            1765.7999999999997
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            9.094947017729283e-16,
+            -1.4551915228366852e-14
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            5304.066312852232,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            -5.820766091346741e-14,
+            -1.0913936421275139e-14,
+            -1.4551915228366852e-14
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1102.1007819138897,
+            -5304.066312852231,
+            1765.8000000000038
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            -2.7284841053187848e-15,
+            -7.275957614183426e-15
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1102.1007819138824,
+            -5304.066312852222,
+            1765.7999999999995
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            9.094947017729283e-15,
+            1.4551915228366852e-14
+          ]
+        }
+      },
+      "element_end_actions_global": [
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            -300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            -300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            2.1898927116126287e-14,
+            -58.06870359951245,
+            12.60923686187238
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -2.1898927116126287e-14,
+            58.068703599512375,
+            -12.609236861871814
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598715,
+            6.039613253960852e-13,
+            8.526512829121202e-14,
+            4.001776687800884e-14,
+            -17.816703469716312,
+            12.6092368618724
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598715,
+            -6.039613253960852e-13,
+            -8.526512829121202e-14,
+            -4.001776687800884e-14,
+            17.816703469716224,
+            -12.609236861871796
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598715,
+            8.526512829121202e-14,
+            -6.039613253960852e-13,
+            4.001776687800884e-11,
+            12609.2368618724,
+            17816.70346971631,
+            1341.7333376598715,
+            -8.526512829121202e-14,
+            6.039613253960852e-13,
+            -4.001776687800884e-11,
+            -12609.236861871796,
+            -17816.703469716223
+          ]
+        },
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -1.3983481039758771e-14,
+            -58.06870359951246,
+            -12.609236861872391
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            1.3983481039758771e-14,
+            58.06870359951239,
+            12.609236861871803
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1341.7333376598717,
+            -6.252776074688882e-13,
+            7.815970093361102e-14,
+            -3.2741809263825414e-14,
+            -17.81670346971631,
+            -12.60923686187241
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1341.7333376598717,
+            6.252776074688882e-13,
+            -7.815970093361102e-14,
+            3.2741809263825414e-14,
+            17.81670346971623,
+            12.609236861871784
+          ],
+          "local_end_action_N_Nmm": [
+            -1341.7333376598717,
+            7.815970093361102e-14,
+            6.252776074688882e-13,
+            -3.2741809263825417e-11,
+            -12609.23686187241,
+            17816.703469716307,
+            1341.7333376598717,
+            -7.815970093361102e-14,
+            -6.252776074688882e-13,
+            3.2741809263825417e-11,
+            12609.236861871785,
+            -17816.70346971623
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            -7.275957614183426e-14,
+            58.06870359951245,
+            -12.60923686187241
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            238.01635279312796,
+            -44.88891303348304,
+            -59.28052986192438
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598924,
+            5304.066312852221,
+            1765.7999999999997,
+            229.75398938556654,
+            50.87972692713277,
+            -22.19453909171198
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598924,
+            -5304.066312852221,
+            -1765.7999999999997,
+            370.6180106144335,
+            -50.87972692713277,
+            -59.28052986192438
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852221,
+            1765.7999999999997,
+            239.63255574598924,
+            50879.726927132775,
+            -22194.53909171198,
+            229753.98938556653,
+            -5304.066312852221,
+            -1765.7999999999997,
+            -239.63255574598924,
+            -50879.726927132775,
+            -59280.52986192438,
+            370618.0106144335
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -238.01635279312788,
+            -44.88891303348305,
+            59.28052986192437
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            1.1641532182693482e-13,
+            58.068703599512446,
+            12.609236861872418
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598915,
+            5304.066312852222,
+            -1765.7999999999993,
+            -370.61801061443344,
+            -50.87972692713277,
+            59.28052986192437
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598915,
+            -5304.066312852222,
+            1765.7999999999993,
+            -229.7539893855665,
+            50.87972692713277,
+            22.194539091711984
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852222,
+            -1765.7999999999993,
+            -239.63255574598915,
+            -50879.726927132775,
+            59280.52986192437,
+            -370618.01061443344,
+            -5304.066312852222,
+            1765.7999999999993,
+            239.63255574598915,
+            50879.726927132775,
+            22194.539091711984,
+            -229753.9893855665
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            -5.820766091346741e-14,
+            -58.06870359951239,
+            12.609236861871803
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            238.0163527931285,
+            44.88891303348338,
+            59.2805298619228
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598196,
+            5304.066312852233,
+            1765.8000000000038,
+            229.75398938556708,
+            -50.87972692713293,
+            22.194539091711082
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598196,
+            -5304.066312852233,
+            -1765.8000000000038,
+            370.6180106144343,
+            50.87972692713293,
+            59.2805298619228
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852233,
+            1765.8000000000038,
+            -239.63255574598196,
+            -50879.72692713293,
+            22194.53909171108,
+            229753.98938556708,
+            -5304.066312852233,
+            -1765.8000000000038,
+            239.63255574598196,
+            50879.72692713293,
+            59280.5298619228,
+            370618.0106144343
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -238.0163527931286,
+            44.88891303348338,
+            -59.280529861922815
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            0.0,
+            -58.06870359951239,
+            -12.609236861871821
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            239.63255574598205,
+            5304.066312852232,
+            -1765.8000000000038,
+            -370.61801061443435,
+            50.87972692713293,
+            -59.280529861922815
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -239.63255574598205,
+            -5304.066312852232,
+            1765.8000000000038,
+            -229.7539893855671,
+            -50.87972692713293,
+            -22.194539091711103
+          ],
+          "local_end_action_N_Nmm": [
+            5304.066312852232,
+            -1765.8000000000038,
+            239.63255574598205,
+            50879.72692713293,
+            -59280.52986192281,
+            -370618.0106144344,
+            -5304.066312852232,
+            1765.8000000000038,
+            -239.63255574598205,
+            -50879.72692713293,
+            -22194.539091711104,
+            -229753.9893855671
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            2.0045441766270054e-16,
+            408.6578898846885,
+            -3.090917902162561e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919755,
+            6.000633974482968e-16,
+            3531.600000000002,
+            -8.245203510089314e-16,
+            89.77782606696614,
+            3.090917902162561e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919755,
+            -6.000633974482968e-16,
+            -3531.600000000002,
+            1.7645188176476866e-16,
+            427.8284943443675,
+            -3.090917902162561e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            6.000633974482968e-16,
+            -479.2651114919755,
+            3.0909179021625607e-13,
+            89777.82606696614,
+            8.245203510089313e-13,
+            -3531.600000000002,
+            -6.000633974482968e-16,
+            479.2651114919755,
+            -3.0909179021625607e-13,
+            427828.49434436753,
+            -1.7645188176476867e-13
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -2.0045441766270032e-16,
+            -408.6578898846889,
+            -2.549678033851292e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919766,
+            -6.000633974482719e-16,
+            3531.600000000002,
+            8.245203510089037e-16,
+            -89.77782606696681,
+            2.549678033851292e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919766,
+            6.000633974482719e-16,
+            -3531.600000000002,
+            -1.7645188176476943e-16,
+            -427.828494344368,
+            -2.549678033851292e-16
+          ],
+          "local_end_action_N_Nmm": [
+            3531.600000000002,
+            -6.000633974482719e-16,
+            479.2651114919766,
+            2.549678033851292e-13,
+            -89777.82606696681,
+            -8.245203510089037e-13,
+            -3531.600000000002,
+            6.000633974482719e-16,
+            -479.2651114919766,
+            -2.549678033851292e-13,
+            -427828.494344368,
+            1.7645188176476943e-13
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -408.65788988468864,
+            3.0909179021625456e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.26511149197626,
+            6.00063397448281e-16,
+            3531.6000000000004,
+            -2.004544176627001e-16,
+            -514.6058898846886,
+            3.27093692139703e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.26511149197626,
+            -6.00063397448281e-16,
+            -3531.6000000000004,
+            2.004544176627001e-16,
+            -1251.194110115312,
+            -2.706199341556723e-17
+          ],
+          "local_end_action_N_Nmm": [
+            479.26511149197626,
+            3531.6000000000004,
+            -6.00063397448281e-16,
+            -2.004544176627001e-13,
+            3.27093692139703e-13,
+            514605.88988468866,
+            -479.26511149197626,
+            -3531.6000000000004,
+            6.00063397448281e-16,
+            2.004544176627001e-13,
+            -2.706199341556723e-14,
+            1251194.110115312
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            0.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            408.6578898846893,
+            2.549678033851395e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            479.2651114919762,
+            6.00063397448281e-16,
+            -3531.6000000000013,
+            -2.0045441766270133e-16,
+            1251.194110115312,
+            2.7061993415573692e-17
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -479.2651114919762,
+            -6.00063397448281e-16,
+            3531.6000000000013,
+            2.0045441766270133e-16,
+            514.6058898846893,
+            2.729697053085879e-16
+          ],
+          "local_end_action_N_Nmm": [
+            479.2651114919762,
+            -3531.6000000000013,
+            -6.00063397448281e-16,
+            -2.0045441766270132e-13,
+            2.7061993415573693e-14,
+            -1251194.110115312,
+            -479.2651114919762,
+            3531.6000000000013,
+            6.00063397448281e-16,
+            2.0045441766270132e-13,
+            2.729697053085879e-13,
+            -514605.88988468936
+          ]
+        }
+      ],
+      "global_force_residual_N": [
+        1.4779288903810084e-11,
+        0.0,
+        5.4569682106375694e-12
+      ],
+      "global_moment_residual_Nm": [
+        -1.1368683772161603e-13,
+        -3.751665644813329e-12,
+        0.0
+      ],
+      "ram_displacement_xyz_mm": [
+        1.0097146279989848e-15,
+        9.167266698105127e-18,
+        -0.7464767263027812
+      ],
+      "ram_displacement_magnitude_mm": 0.7464767263027812,
+      "maximum_top_translation_magnitude_mm": 0.7464767263027812,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 2000.0,
+          "max_axial_force_N": 1341.7333376598717,
+          "max_shear_local_y_N": 8.526512829121202e-14,
+          "max_shear_local_z_N": 6.252776074688882e-13,
+          "max_torsion_Nm": 4.001776687800884e-14,
+          "max_bending_moment_local_y_Nm": 12.60923686187241,
+          "max_bending_moment_local_z_Nm": 17.816703469716312,
+          "max_axial_stress_MPa": 1.374726780389213,
+          "max_bending_stress_y_MPa": 0.6099040118669582,
+          "max_bending_stress_z_MPa": 1.1456056503243468,
+          "max_absolute_normal_stress_envelope_MPa": 3.1302364425805176,
+          "max_torsional_shear_envelope_MPa": 1.4308412070226273e-15,
+          "max_von_mises_envelope_MPa": 3.1302364425805176
+        },
+        "base_y": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1360.0,
+          "max_axial_force_N": 5304.066312852233,
+          "max_shear_local_y_N": 1765.8000000000038,
+          "max_shear_local_z_N": 239.63255574598924,
+          "max_torsion_Nm": 50.87972692713293,
+          "max_bending_moment_local_y_Nm": 59.28052986192438,
+          "max_bending_moment_local_z_Nm": 370.61801061443435,
+          "max_axial_stress_MPa": 5.434494173004337,
+          "max_bending_stress_y_MPa": 2.867376779772681,
+          "max_bending_stress_z_MPa": 23.83056370632997,
+          "max_absolute_normal_stress_envelope_MPa": 32.13243465910692,
+          "max_torsional_shear_envelope_MPa": 1.8192122042024073,
+          "max_von_mises_envelope_MPa": 32.28655999411416
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2160.0,
+          "max_axial_force_N": 3531.600000000002,
+          "max_shear_local_y_N": 6.000633974482968e-16,
+          "max_shear_local_z_N": 479.2651114919766,
+          "max_torsion_Nm": 3.090917902162561e-16,
+          "max_bending_moment_local_y_Nm": 427.828494344368,
+          "max_bending_moment_local_z_Nm": 8.245203510089314e-16,
+          "max_axial_stress_MPa": 3.9415178571428595,
+          "max_bending_stress_y_MPa": 27.26766770176611,
+          "max_bending_stress_z_MPa": 5.2550840446261315e-17,
+          "max_absolute_normal_stress_envelope_MPa": 31.20918555890897,
+          "max_torsional_shear_envelope_MPa": 1.2320304138084187e-17,
+          "max_von_mises_envelope_MPa": 31.20918555890897
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 1000.0,
+          "max_axial_force_N": 479.26511149197626,
+          "max_shear_local_y_N": 3531.6000000000013,
+          "max_shear_local_z_N": 6.00063397448281e-16,
+          "max_torsion_Nm": 2.0045441766270133e-16,
+          "max_bending_moment_local_y_Nm": 3.27093692139703e-16,
+          "max_bending_moment_local_z_Nm": 1251.194110115312,
+          "max_axial_stress_MPa": 0.4538495373977048,
+          "max_bending_stress_y_MPa": 1.3880605485287506e-17,
+          "max_bending_stress_z_MPa": 62.942395269001125,
+          "max_absolute_normal_stress_envelope_MPa": 63.396244806398826,
+          "max_torsional_shear_envelope_MPa": 5.887406533796444e-18,
+          "max_von_mises_envelope_MPa": 63.396244806398826
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 63.396244806398826,
+      "maximum_member_envelope_over_assumed_yield": 0.1785809712856305,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_WITH_EXACT_RIGID_OFFSETS"
+    },
+    "maximum_corner_support_reaction_case": {
+      "base_condition": "pinned",
+      "force_N": 7063.200000000001,
+      "eccentricity_x_mm": 120.0,
+      "eccentricity_y_sensitivity_mm": 0.0,
+      "self_weight_density_kg_m3": null,
+      "self_weight_mass_by_role_kg": {},
+      "self_weight_total_mass_kg": 0,
+      "self_weight_centre_of_mass_xyz_mm": null,
+      "self_weight_resultant_force_global_N": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_resultant_moment_global_Nm_about_origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "self_weight_load_applied": false,
+      "mesh_divisions_per_base_member": 1,
+      "crosshead_candidate": "RHS_80x60x4",
+      "column_candidate": "SHS_60x60x4",
+      "base_candidate": "RHS_80x50x4",
+      "support_reactions": {
+        "front_left": {
+          "position_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1029.9632761886014,
+            4111.182321280889,
+            1314.9574468084988
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            1.1823431123048067e-14,
+            7.275957614183426e-15
+          ]
+        },
+        "front_right": {
+          "position_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1029.9632761886178,
+            6496.950304423525,
+            2216.642553191491
+          ],
+          "reaction_moment_Nm": [
+            -1.1641532182693482e-13,
+            0.0,
+            7.275957614183426e-15
+          ]
+        },
+        "rear_right": {
+          "position_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            1029.963276188618,
+            -6496.950304423524,
+            2216.642553191491
+          ],
+          "reaction_moment_Nm": [
+            0.0,
+            2.7284841053187848e-15,
+            7.275957614183426e-15
+          ]
+        },
+        "rear_left": {
+          "position_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "reaction_force_N": [
+            -1029.9632761886016,
+            -4111.1823212808895,
+            1314.9574468084993
+          ],
+          "reaction_moment_Nm": [
+            1.1641532182693482e-13,
+            -1.8189894035458565e-15,
+            0.0
+          ]
+        }
+      },
+      "element_end_actions_global": [
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            -300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            -300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1253.9107919221494,
+            -2.935643510375332,
+            11.513128347116847,
+            8.606617935606572,
+            -59.67901332341716,
+            10.404152544674139
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1253.9107919221494,
+            2.935643510375332,
+            -11.513128347116847,
+            -8.606617935606572,
+            48.85667267712733,
+            -13.163657444426951
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1253.9107919221494,
+            -2.935643510375332,
+            11.513128347116847,
+            8.518548630295312,
+            -22.407083416166184,
+            10.316083239362879
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1253.9107919221494,
+            2.935643510375332,
+            -11.513128347116847,
+            -8.518548630295312,
+            10.893955069049342,
+            -13.25172674973821
+          ],
+          "local_end_action_N_Nmm": [
+            -1253.9107919221494,
+            11.513128347116847,
+            2.935643510375332,
+            8518.548630295312,
+            10316.083239362879,
+            22407.083416166184,
+            1253.9107919221494,
+            -11.513128347116847,
+            -2.935643510375332,
+            -8518.548630295312,
+            -13251.72674973821,
+            -10893.955069049342
+          ]
+        },
+        {
+          "role": "base_x",
+          "start_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            300.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            300.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1253.9107919221497,
+            2.935643510375346,
+            11.513128347116854,
+            -8.606617935606566,
+            -59.67901332341717,
+            -10.404152544674135
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1253.9107919221497,
+            -2.935643510375346,
+            -11.513128347116854,
+            8.606617935606566,
+            48.85667267712733,
+            13.163657444426958
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -1253.9107919221497,
+            2.935643510375346,
+            11.513128347116854,
+            -8.518548630295305,
+            -22.40708341616619,
+            -10.316083239362873
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            1253.9107919221497,
+            -2.935643510375346,
+            -11.513128347116854,
+            8.518548630295305,
+            10.893955069049339,
+            13.251726749738218
+          ],
+          "local_end_action_N_Nmm": [
+            -1253.9107919221497,
+            11.513128347116854,
+            -2.935643510375346,
+            -8518.548630295305,
+            -10316.083239362873,
+            22407.08341616619,
+            1253.9107919221497,
+            -11.513128347116854,
+            2.935643510375346,
+            8518.548630295305,
+            13251.726749738218,
+            -10893.955069049338
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573354796,
+            4114.117964791264,
+            1303.4443184613824,
+            -8.606617935606598,
+            59.67901332341719,
+            -10.404152544674158
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573354796,
+            -4114.117964791264,
+            -1303.4443184613824,
+            173.3634254105019,
+            -47.36189995807205,
+            -56.780102175390276
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573354796,
+            4114.117964791264,
+            1303.4443184613824,
+            166.95469374658663,
+            52.96058785141074,
+            -19.362053174016076
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573354796,
+            -4114.117964791264,
+            -1303.4443184613824,
+            276.2163745302835,
+            -52.96058785141074,
+            -56.780102175390276
+          ],
+          "local_end_action_N_Nmm": [
+            4114.117964791264,
+            1303.4443184613824,
+            223.94751573354796,
+            52960.587851410746,
+            -19362.053174016077,
+            166954.69374658662,
+            -4114.117964791264,
+            -1303.4443184613824,
+            -223.94751573354796,
+            -52960.587851410746,
+            -56780.102175390275,
+            276216.3745302835
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573354802,
+            4114.117964791266,
+            -1303.444318461382,
+            -173.36342541050183,
+            -47.361899958072044,
+            56.78010217539026
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573354802,
+            -4114.117964791266,
+            1303.444318461382,
+            8.606617935606685,
+            59.67901332341718,
+            10.404152544674167
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573354802,
+            4114.117964791266,
+            -1303.444318461382,
+            -276.2163745302835,
+            -52.960587851410736,
+            56.78010217539026
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573354802,
+            -4114.117964791266,
+            1303.444318461382,
+            -166.95469374658657,
+            52.960587851410736,
+            19.362053174016086
+          ],
+          "local_end_action_N_Nmm": [
+            4114.117964791266,
+            -1303.444318461382,
+            -223.94751573354802,
+            -52960.58785141074,
+            56780.10217539026,
+            -276216.3745302835,
+            -4114.117964791266,
+            1303.444318461382,
+            223.94751573354802,
+            52960.58785141074,
+            19362.053174016088,
+            -166954.69374658656
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            -300.0,
+            5.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            -340.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            -40.0,
+            30.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573353167,
+            6494.01466091315,
+            2228.155681538608,
+            8.606617935606453,
+            -48.85667267712732,
+            13.163657444426976
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573353167,
+            -6494.01466091315,
+            -2228.155681538608,
+            302.6692801757528,
+            36.53955931178309,
+            54.02059727563255
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573353167,
+            6494.01466091315,
+            2228.155681538608,
+            292.5532850245453,
+            -42.138247205121374,
+            22.12155807376824
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573353167,
+            -6494.01466091315,
+            -2228.155681538608,
+            465.0196466985816,
+            42.138247205121374,
+            54.02059727563255
+          ],
+          "local_end_action_N_Nmm": [
+            6494.01466091315,
+            2228.155681538608,
+            -223.94751573353167,
+            -42138.24720512138,
+            22121.558073768243,
+            292553.2850245453,
+            -6494.01466091315,
+            -2228.155681538608,
+            223.94751573353167,
+            42138.24720512138,
+            54020.59727563255,
+            465019.6466985816
+          ]
+        },
+        {
+          "role": "base_y",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            300.0,
+            5.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            35.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            340.0,
+            35.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            40.0,
+            30.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573353153,
+            6494.01466091315,
+            -2228.155681538608,
+            -302.6692801757528,
+            36.53955931178309,
+            -54.02059727563255
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573353153,
+            -6494.01466091315,
+            2228.155681538608,
+            -8.606617935606511,
+            -48.85667267712732,
+            -13.163657444426969
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            223.94751573353153,
+            6494.01466091315,
+            -2228.155681538608,
+            -465.0196466985816,
+            42.138247205121374,
+            -54.02059727563255
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -223.94751573353153,
+            -6494.01466091315,
+            2228.155681538608,
+            -292.55328502454535,
+            -42.138247205121374,
+            -22.121558073768227
+          ],
+          "local_end_action_N_Nmm": [
+            6494.01466091315,
+            -2228.155681538608,
+            223.94751573353153,
+            42138.24720512138,
+            -54020.59727563255,
+            -465019.6466985816,
+            -6494.01466091315,
+            2228.155681538608,
+            -223.94751573353153,
+            -42138.24720512138,
+            -22121.55807376823,
+            -292553.28502454533
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            -470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.895031467044,
+            3.5536289185821767e-16,
+            2606.888636922762,
+            -5.212850267240186e-16,
+            94.72379991614412,
+            1.8447321515211112e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.895031467044,
+            -3.5536289185821767e-16,
+            -2606.888636922762,
+            1.5170761919147182e-16,
+            371.0870328095818,
+            -1.8447321515211112e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.895031467044,
+            3.5536289185821767e-16,
+            2606.888636922762,
+            -5.212850267240186e-16,
+            94.72379991614412,
+            1.8447321515211112e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.895031467044,
+            -3.5536289185821767e-16,
+            -2606.888636922762,
+            1.374931035171431e-16,
+            389.00283406826355,
+            -1.8447321515211112e-16
+          ],
+          "local_end_action_N_Nmm": [
+            2606.888636922762,
+            3.5536289185821767e-16,
+            -447.895031467044,
+            1.8447321515211112e-13,
+            94723.79991614411,
+            5.212850267240185e-13,
+            -2606.888636922762,
+            -3.5536289185821767e-16,
+            447.895031467044,
+            -1.8447321515211112e-13,
+            389002.83406826353,
+            -1.374931035171431e-13
+          ]
+        },
+        {
+          "role": "column",
+          "start_node_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            60.0
+          ],
+          "end_element_end_xyz_mm": [
+            470.0,
+            0.0,
+            1140.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.8950314670479,
+            -3.553628918582362e-16,
+            4456.3113630772095,
+            5.212850267240379e-16,
+            -73.07911862356629,
+            1.4956790319464522e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.8950314670479,
+            3.553628918582362e-16,
+            -4456.3113630772095,
+            -1.5170761919147256e-16,
+            -392.73171410216355,
+            -1.4956790319464522e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.8950314670479,
+            -3.553628918582362e-16,
+            4456.3113630772095,
+            5.212850267240379e-16,
+            -73.07911862356629,
+            1.4956790319464522e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.8950314670479,
+            3.553628918582362e-16,
+            -4456.3113630772095,
+            -1.374931035171431e-16,
+            -410.6475153608455,
+            -1.4956790319464522e-16
+          ],
+          "local_end_action_N_Nmm": [
+            4456.3113630772095,
+            -3.553628918582362e-16,
+            447.8950314670479,
+            1.4956790319464522e-13,
+            -73079.11862356629,
+            -5.212850267240379e-13,
+            -4456.3113630772095,
+            3.553628918582362e-16,
+            -447.8950314670479,
+            -1.4956790319464522e-13,
+            -410647.5153608455,
+            1.374931035171431e-13
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            -470.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            120.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            -500.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            120.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            -30.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.895031467051,
+            3.553628918582705e-16,
+            2606.8886369227866,
+            -1.5170761919147192e-16,
+            -371.0870328095813,
+            1.8447321515210735e-16
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.895031467051,
+            -3.553628918582705e-16,
+            -2606.8886369227866,
+            1.5170761919147192e-16,
+            -1166.9772629748627,
+            2.5190891044262456e-17
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.895031467051,
+            3.553628918582705e-16,
+            2606.8886369227866,
+            -1.5170761919147192e-16,
+            -449.2936919172648,
+            1.9513410190785547e-16
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.895031467051,
+            -3.553628918582705e-16,
+            -2606.8886369227866,
+            1.5170761919147192e-16,
+            -1166.9772629748627,
+            2.5190891044262456e-17
+          ],
+          "local_end_action_N_Nmm": [
+            447.895031467051,
+            2606.8886369227866,
+            -3.553628918582705e-16,
+            -1.517076191914719e-13,
+            1.9513410190785547e-13,
+            449293.69191726483,
+            -447.895031467051,
+            -2606.8886369227866,
+            3.553628918582705e-16,
+            1.517076191914719e-13,
+            2.5190891044262457e-14,
+            1166977.2629748627
+          ]
+        },
+        {
+          "role": "crosshead",
+          "start_node_xyz_mm": [
+            120.0,
+            0.0,
+            1100.0
+          ],
+          "end_node_xyz_mm": [
+            470.0,
+            0.0,
+            1100.0
+          ],
+          "start_element_end_xyz_mm": [
+            120.0,
+            0.0,
+            1100.0
+          ],
+          "end_element_end_xyz_mm": [
+            500.0,
+            0.0,
+            1100.0
+          ],
+          "start_rigid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_rigid_offset_mm": [
+            30.0,
+            0.0,
+            0.0
+          ],
+          "start_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.89503146704374,
+            3.553628918582453e-16,
+            -4456.311363077219,
+            -1.5170761919147172e-16,
+            1166.977262974863,
+            -2.519089104426892e-17
+          ],
+          "end_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.89503146704374,
+            -3.553628918582453e-16,
+            4456.311363077219,
+            1.5170761919147172e-16,
+            392.73171410216366,
+            1.4956790319464043e-16
+          ],
+          "start_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            447.89503146704374,
+            3.553628918582453e-16,
+            -4456.311363077219,
+            -1.5170761919147172e-16,
+            1166.977262974863,
+            -2.519089104426892e-17
+          ],
+          "end_physical_action_global_Fx_Fy_Fz_N_Mx_My_Mz_Nm": [
+            -447.89503146704374,
+            -3.553628918582453e-16,
+            4456.311363077219,
+            1.5170761919147172e-16,
+            526.4210549944802,
+            1.6022878995038779e-16
+          ],
+          "local_end_action_N_Nmm": [
+            447.89503146704374,
+            -4456.311363077219,
+            -3.553628918582453e-16,
+            -1.517076191914717e-13,
+            -2.519089104426892e-14,
+            -1166977.262974863,
+            -447.89503146704374,
+            4456.311363077219,
+            3.553628918582453e-16,
+            1.517076191914717e-13,
+            1.6022878995038779e-13,
+            -526421.0549944802
+          ]
+        }
+      ],
+      "global_force_residual_N": [
+        3.2741809263825417e-11,
+        -9.094947017729282e-13,
+        -2.000888343900442e-11
+      ],
+      "global_moment_residual_Nm": [
+        2.2737367544323206e-13,
+        -1.2278178473934531e-11,
+        4.547473508864641e-13
+      ],
+      "ram_displacement_xyz_mm": [
+        -0.10367342903543121,
+        7.093252902138144e-18,
+        -0.6763791281472693
+      ],
+      "ram_displacement_magnitude_mm": 0.6842783825909049,
+      "maximum_top_translation_magnitude_mm": 0.6842783825909049,
+      "member_action_envelopes": {
+        "base_x": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 2,
+          "total_member_length_mm": 2000.0,
+          "max_axial_force_N": 1253.9107919221497,
+          "max_shear_local_y_N": 11.513128347116854,
+          "max_shear_local_z_N": 2.935643510375346,
+          "max_torsion_Nm": 8.518548630295312,
+          "max_bending_moment_local_y_Nm": 13.251726749738218,
+          "max_bending_moment_local_z_Nm": 22.40708341616619,
+          "max_axial_stress_MPa": 1.2847446638546616,
+          "max_bending_stress_y_MPa": 0.6409810044308936,
+          "max_bending_stress_z_MPa": 1.4407649211023035,
+          "max_absolute_normal_stress_envelope_MPa": 3.3664905893878587,
+          "max_torsional_shear_envelope_MPa": 0.304581973337218,
+          "max_von_mises_envelope_MPa": 3.4075752998111417
+        },
+        "base_y": {
+          "candidate": "RHS_80x50x4",
+          "member_count": 4,
+          "total_member_length_mm": 1360.0,
+          "max_axial_force_N": 6494.01466091315,
+          "max_shear_local_y_N": 2228.155681538608,
+          "max_shear_local_z_N": 223.94751573354802,
+          "max_torsion_Nm": 52.96058785141074,
+          "max_bending_moment_local_y_Nm": 56.780102175390276,
+          "max_bending_moment_local_z_Nm": 465.0196466985816,
+          "max_axial_stress_MPa": 6.653703546017572,
+          "max_bending_stress_y_MPa": 2.746432039491713,
+          "max_bending_stress_z_MPa": 29.90054449046791,
+          "max_absolute_normal_stress_envelope_MPa": 39.16720386900563,
+          "max_torsional_shear_envelope_MPa": 1.8936136960601668,
+          "max_von_mises_envelope_MPa": 39.254043430245964
+        },
+        "column": {
+          "candidate": "SHS_60x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 2160.0,
+          "max_axial_force_N": 4456.3113630772095,
+          "max_shear_local_y_N": 3.553628918582362e-16,
+          "max_shear_local_z_N": 447.8950314670479,
+          "max_torsion_Nm": 1.8447321515211112e-16,
+          "max_bending_moment_local_y_Nm": 410.6475153608455,
+          "max_bending_moment_local_z_Nm": 5.212850267240379e-16,
+          "max_axial_stress_MPa": 4.973561789148671,
+          "max_bending_stress_y_MPa": 26.17263725871052,
+          "max_bending_stress_z_MPa": 3.322412385925844e-17,
+          "max_absolute_normal_stress_envelope_MPa": 31.14619904785919,
+          "max_torsional_shear_envelope_MPa": 7.353045884570755e-18,
+          "max_von_mises_envelope_MPa": 31.14619904785919
+        },
+        "crosshead": {
+          "candidate": "RHS_80x60x4",
+          "member_count": 2,
+          "total_member_length_mm": 1000.0,
+          "max_axial_force_N": 447.895031467051,
+          "max_shear_local_y_N": 4456.311363077219,
+          "max_shear_local_z_N": 3.553628918582705e-16,
+          "max_torsion_Nm": 1.5170761919147192e-16,
+          "max_bending_moment_local_y_Nm": 1.9513410190785547e-16,
+          "max_bending_moment_local_z_Nm": 1166.977262974863,
+          "max_axial_stress_MPa": 0.4241430222225862,
+          "max_bending_stress_y_MPa": 8.280745090467794e-18,
+          "max_bending_stress_z_MPa": 58.70579437856482,
+          "max_absolute_normal_stress_envelope_MPa": 59.1299374007874,
+          "max_torsional_shear_envelope_MPa": 4.455698402005167e-18,
+          "max_von_mises_envelope_MPa": 59.1299374007874
+        }
+      },
+      "maximum_member_von_mises_envelope_MPa": 59.1299374007874,
+      "maximum_member_envelope_over_assumed_yield": 0.16656320394588,
+      "mesh_node_count": 9,
+      "mesh_element_count": 10,
+      "model_status": "LINEAR_3D_SPACE_FRAME_BEAM_ELEMENT_SCREEN_WITH_EXACT_RIGID_OFFSETS"
+    }
+  },
+  "results_csv": "simulation/results/tr24x5_bench_space_frame_v3/space_frame_case_sweep_v3.csv",
+  "not_modelled": [
+    "local beam-to-column joint plates, end plates, gussets, stiffeners and their welds/bolts",
+    "base plates, anchor rods, grout, concrete/floor strength, pull-out and breakout",
+    "solid/shell stress concentrations, local plate bending and local/distortional buckling",
+    "section corner radii, manufacturing tolerances, residual stress and initial imperfections",
+    "physical out-of-plane ram/bracket, actuator seat and contact details; only an equivalent nodal-couple sensitivity is included",
+    "load-cell pedestals, spherical seats, lower fixture and contact load transfer details",
+    "vehicle/fixture tare distribution, self-weight, dynamic impact, actuator jam/stall and end-stop energy",
+    "fatigue, fracture, plasticity, stability design code load combinations and machinery safety"
+  ],
+  "decision": {
+    "status": "DO_NOT_RELEASE_FOR_FABRICATION_OR_LOADING",
+    "reason": "The beam model includes explicit rigid-arm kinematic offsets at the identified CAD/FEM interfaces, but connection arms remain perfectly rigid and no local plate, weld, anchor, floor or solid stress assessment is performed.",
+    "next_gate": "Define actual joint plates/gussets/welds/bolts, base plates and anchor layout, then build and independently verify local 3D shell/solid models with contact, bolt/weld load paths and mesh convergence; separately verify floor/anchor capacity."
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "case": "tr24x5_v3_base_foot_access_review_v1",
+  "status": "QUALITATIVE_ACCESS_REVIEW_OPEN_NO_GEOMETRIC_CLEARANCE_PROOF_NO_SELECTION",
+  "purpose": "Prepare an evidence-based review of assembly, tool access, inspection, maintenance and corrosion protection for the three schematic base-foot concepts.",
+  "source_files": [
+    "simulation/results/tr24x5_v3_base_foot_connection_architecture_study_v1/tr24x5_v3_base_foot_connection_architecture_study_v1.json",
+    "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/tr24x5_v3_base_foot_architecture_mockups_v1.json"
+  ],
+  "method": "Unscored review prompts only. Zero-thickness topology markers cannot prove physical clearance, tool reach, weldability, inspectability or maintainability.",
+  "criteria": [
+    {
+      "id": "assembly_sequence",
+      "name": "Séquence d’assemblage",
+      "review_question": "L’ordre d’introduction et de positionnement des trois membres peut-il être exécuté sans collision ni démontage temporaire ?"
+    },
+    {
+      "id": "weld_torch_access",
+      "name": "Accès torche et soudage",
+      "review_question": "Les faces requises restent-elles accessibles à la torche, avec une position de soudage qualifiable ?"
+    },
+    {
+      "id": "bolt_tool_access",
+      "name": "Accès outil et contre-clé",
+      "review_question": "Les boulons, écrous et rondelles éventuels restent-ils accessibles avec les outils requis ?"
+    },
+    {
+      "id": "visual_inspection",
+      "name": "Inspection visuelle",
+      "review_question": "Les pieds de cordons, zones de contact, fixations et surfaces masquées restent-ils observables ?"
+    },
+    {
+      "id": "ndt_access",
+      "name": "Contrôle non destructif",
+      "review_question": "La méthode CND retenue peut-elle accéder aux zones critiques avec une couverture démontrable ?"
+    },
+    {
+      "id": "maintenance_access",
+      "name": "Maintenance et démontage",
+      "review_question": "Une inspection, un resserrage ou un remplacement peut-il être effectué sans déposer des composants non concernés ?"
+    },
+    {
+      "id": "corrosion_protection",
+      "name": "Protection anticorrosion",
+      "review_question": "Les recouvrements, crevasses et volumes fermés peuvent-ils être préparés, protégés et inspectés ?"
+    }
+  ],
+  "architectures": [
+    {
+      "code": "A",
+      "id": "CONTINUOUS_UNDERFRAME_SHOE",
+      "name": "Semelle continue sous le nœud de bâti",
+      "selection": "NOT_SELECTED",
+      "checks": [
+        {
+          "id": "assembly_sequence",
+          "criterion": "Séquence d’assemblage",
+          "review_question": "L’ordre d’introduction et de positionnement des trois membres peut-il être exécuté sans collision ni démontage temporaire ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉMONTRER — séquence de pose des trois membres sur une semelle commune."
+        },
+        {
+          "id": "weld_torch_access",
+          "criterion": "Accès torche et soudage",
+          "review_question": "Les faces requises restent-elles accessibles à la torche, avec une position de soudage qualifiable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — les soudures sous les membres peuvent devenir inaccessibles après fermeture."
+        },
+        {
+          "id": "bolt_tool_access",
+          "criterion": "Accès outil et contre-clé",
+          "review_question": "Les boulons, écrous et rondelles éventuels restent-ils accessibles avec les outils requis ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "NON ÉVALUABLE — aucun groupe de boulons ni enveloppe d’outil n’est modélisé."
+        },
+        {
+          "id": "visual_inspection",
+          "criterion": "Inspection visuelle",
+          "review_question": "Les pieds de cordons, zones de contact, fixations et surfaces masquées restent-ils observables ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — contrôler les faces inférieures et les zones masquées par les membres."
+        },
+        {
+          "id": "ndt_access",
+          "criterion": "Contrôle non destructif",
+          "review_question": "La méthode CND retenue peut-elle accéder aux zones critiques avec une couverture démontrable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "NON ÉVALUABLE — méthode CND, préparation et volume de contrôle non définis."
+        },
+        {
+          "id": "maintenance_access",
+          "criterion": "Maintenance et démontage",
+          "review_question": "Une inspection, un resserrage ou un remplacement peut-il être effectué sans déposer des composants non concernés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉFINIR — une semelle continue peut imposer la dépose du sous-ensemble complet."
+        },
+        {
+          "id": "corrosion_protection",
+          "criterion": "Protection anticorrosion",
+          "review_question": "Les recouvrements, crevasses et volumes fermés peuvent-ils être préparés, protégés et inspectés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — traiter les interfaces recouvertes et les pièges à humidité éventuels."
+        }
+      ],
+      "source_mockup_files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/continuous_underframe_shoe.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/continuous_underframe_shoe.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/continuous_underframe_shoe.png"
+      }
+    },
+    {
+      "code": "B",
+      "id": "THREE_LOCAL_SEATS_AND_NODE_CASSETTE",
+      "name": "Trois sièges locaux reliés par une cassette de nœud",
+      "selection": "NOT_SELECTED",
+      "checks": [
+        {
+          "id": "assembly_sequence",
+          "criterion": "Séquence d’assemblage",
+          "review_question": "L’ordre d’introduction et de positionnement des trois membres peut-il être exécuté sans collision ni démontage temporaire ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉMONTRER — gabarit et ordre de pose des trois sièges puis de la cassette."
+        },
+        {
+          "id": "weld_torch_access",
+          "criterion": "Accès torche et soudage",
+          "review_question": "Les faces requises restent-elles accessibles à la torche, avec une position de soudage qualifiable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — inspecter les soudures des sièges avant fermeture par les joues/cassette."
+        },
+        {
+          "id": "bolt_tool_access",
+          "criterion": "Accès outil et contre-clé",
+          "review_question": "Les boulons, écrous et rondelles éventuels restent-ils accessibles avec les outils requis ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "NON ÉVALUABLE — aucun groupe de boulons ni enveloppe d’outil n’est modélisé."
+        },
+        {
+          "id": "visual_inspection",
+          "criterion": "Inspection visuelle",
+          "review_question": "Les pieds de cordons, zones de contact, fixations et surfaces masquées restent-ils observables ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — les interfaces multiples peuvent créer des zones masquées."
+        },
+        {
+          "id": "ndt_access",
+          "criterion": "Contrôle non destructif",
+          "review_question": "La méthode CND retenue peut-elle accéder aux zones critiques avec une couverture démontrable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "NON ÉVALUABLE — accès CND à établir pour chaque jonction distincte."
+        },
+        {
+          "id": "maintenance_access",
+          "criterion": "Maintenance et démontage",
+          "review_question": "Une inspection, un resserrage ou un remplacement peut-il être effectué sans déposer des composants non concernés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉFINIR — identifier si un siège peut être remplacé indépendamment."
+        },
+        {
+          "id": "corrosion_protection",
+          "criterion": "Protection anticorrosion",
+          "review_question": "Les recouvrements, crevasses et volumes fermés peuvent-ils être préparés, protégés et inspectés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — protéger les recouvrements et cavités entre sièges, joues et cassette."
+        }
+      ],
+      "source_mockup_files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/three_local_seats_and_node_cassette.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/three_local_seats_and_node_cassette.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/three_local_seats_and_node_cassette.png"
+      }
+    },
+    {
+      "code": "C",
+      "id": "DEMOUNTABLE_CLAMPING_SHOE",
+      "name": "Sabot démontable à joues de serrage",
+      "selection": "NOT_SELECTED",
+      "checks": [
+        {
+          "id": "assembly_sequence",
+          "criterion": "Séquence d’assemblage",
+          "review_question": "L’ordre d’introduction et de positionnement des trois membres peut-il être exécuté sans collision ni démontage temporaire ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉMONTRER — confirmer l’introduction du cadre dans le sabot sans interférence."
+        },
+        {
+          "id": "weld_torch_access",
+          "criterion": "Accès torche et soudage",
+          "review_question": "Les faces requises restent-elles accessibles à la torche, avec une position de soudage qualifiable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — accès aux soudures du sabot avant installation des membres."
+        },
+        {
+          "id": "bolt_tool_access",
+          "criterion": "Accès outil et contre-clé",
+          "review_question": "Les boulons, écrous et rondelles éventuels restent-ils accessibles avec les outils requis ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — définir accès direct, contre-clé, course d’outil et retrait des boulons."
+        },
+        {
+          "id": "visual_inspection",
+          "criterion": "Inspection visuelle",
+          "review_question": "Les pieds de cordons, zones de contact, fixations et surfaces masquées restent-ils observables ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — les joues peuvent masquer les surfaces de contact et les parois du cadre."
+        },
+        {
+          "id": "ndt_access",
+          "criterion": "Contrôle non destructif",
+          "review_question": "La méthode CND retenue peut-elle accéder aux zones critiques avec une couverture démontrable ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "NON ÉVALUABLE — méthode CND et démontage nécessaire pour inspection non définis."
+        },
+        {
+          "id": "maintenance_access",
+          "criterion": "Maintenance et démontage",
+          "review_question": "Une inspection, un resserrage ou un remplacement peut-il être effectué sans déposer des composants non concernés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À DÉMONTRER — vérifier démontage, remontage et remplacement sans déplacer le portique complet."
+        },
+        {
+          "id": "corrosion_protection",
+          "criterion": "Protection anticorrosion",
+          "review_question": "Les recouvrements, crevasses et volumes fermés peuvent-ils être préparés, protégés et inspectés ?",
+          "status": "OPEN_NOT_VERIFIED_FROM_SCHEMATIC_MOCKUP",
+          "review_prompt": "À VÉRIFIER — maîtriser les surfaces de contact et crevasses sous les joues."
+        }
+      ],
+      "source_mockup_files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/demountable_clamping_shoe.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/demountable_clamping_shoe.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/demountable_clamping_shoe.png"
+      }
+    }
+  ],
+  "decision": "KEEP_ALL_OPTIONS_OPEN_UNTIL_REAL_SECTIONS_THICKNESSES_FASTENERS_WELD_DETAILS_TOOLS_AND_INSPECTION_METHODS_ARE_DEFINED",
+  "excluded": [
+    "No access envelope simulation",
+    "No weld or bolt design",
+    "No score or ranking",
+    "No fabrication or structural release"
+  ]
+}

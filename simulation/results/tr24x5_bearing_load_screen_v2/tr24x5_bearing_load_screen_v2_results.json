@@ -1,0 +1,292 @@
+{
+  "study": "tr24x5_bearing_load_screen_v2",
+  "status": "REPRODUCIBLE_PRELIMINARY_BEAM_AND_SKF_LOAD_SCREEN_NOT_ISO281_APPROVAL",
+  "method": {
+    "shaft_model": "Euler-Bernoulli beam FEM with multiple radial supports; vertical translation constrained at bearing stations; rotations free.",
+    "self_weight": "separate orthogonal load plane; distributed loads over screw core/thread envelope and cylindrical shaft lengths.",
+    "pair_radial_load": "algebraic resultant of the two reactions in the bearing-pair support set, vector-combined across orthogonal gear/self-weight planes; maximum individual bearing reaction is reported separately.",
+    "SKF_7204_DB_O_dynamic": "Fa/Fr <= e: P=Fr+Y1*Fa; Fa/Fr > e: P=X*Fr+Y2*Fa.",
+    "SKF_7204_DB_O_static": "P0=max(Fr,Fr+Y0*Fa).",
+    "SKF_6204": "deep-groove table factors; first published Fa/C0 row used because actual ratio is below 0.025.",
+    "L10": "basic theoretical million revolutions only; no L10h or modified SKF life without speed, duty, lubrication and contamination."
+  },
+  "inputs": {
+    "screw_thrust_each_N": 1403.865061864931,
+    "screw_torque_each_Nm": 3.422921808847863,
+    "screw_axial_worst_case_N": 1439.1035900488243,
+    "screw_bevel_mesh": {
+      "Ft_N": 136.92,
+      "Fr_N": 35.23852818389328,
+      "Fa_N": 35.23852818389327,
+      "transverse_resultant_N": 141.3818951229861
+    },
+    "cross_shaft_gear_meshes": {
+      "two_output_meshes_Ft_total_N": 273.84,
+      "central_input_mesh_Ft_N": 273.84,
+      "transverse_resultant_assumed_aligned_N": 565.5275804919444,
+      "axial_worst_aligned_N": 140.9541127355731
+    },
+    "geometry": {
+      "screw_total_length_mm": 620.0,
+      "screw_threaded_length_mm": 460.0,
+      "screw_supports_y_mm": [
+        -326.0,
+        -312.0,
+        240.0
+      ],
+      "screw_gear_station_y_mm": -290.0,
+      "cross_shaft_physical_length_mm": 496.0,
+      "cross_shaft_torque_branches_mm": [
+        220.0,
+        220.0
+      ],
+      "cross_shaft_supports_x_mm": [
+        -420.0,
+        -250.0,
+        -236.0,
+        -20.0
+      ],
+      "cross_shaft_gear_stations_x_mm": [
+        -440.0,
+        -220.0,
+        0.0
+      ],
+      "motor_input_span_mm": 140.0,
+      "motor_input_supports_y_mm": [
+        -366.0,
+        -312.0
+      ],
+      "motor_input_gear_station_y_mm": -290.0
+    }
+  },
+  "shaft_self_weight": {
+    "screw_upper_envelope_mass_kg": 1.9711938812912426,
+    "screw_weight_N": 19.33741197546709,
+    "cross_shaft_mass_kg": 0.9908005176373944,
+    "cross_shaft_weight_N": 9.71975307802284,
+    "motor_input_mass_kg": 0.34526103262951835,
+    "motor_input_weight_N": 3.387010730095575
+  },
+  "reactions": {
+    "screw": {
+      "gear_plane_N": {
+        "-326.0": 203.89476232302547,
+        "-312.0": -344.81311574278095,
+        "240.0": -0.4635417032307032
+      },
+      "weight_plane_N": {
+        "-326.0": 88.69520443830407,
+        "-312.0": -100.10870085166447,
+        "240.0": -7.923915562106594
+      },
+      "combined_radial_N": {
+        "-326.0": 222.3508790023453,
+        "-312.0": 359.0513010343403,
+        "240.0": 7.937462361865352
+      },
+      "7204_pair_external_Fr_N": 141.37980842720398,
+      "7204_pair_axial_Fa_N": 1439.1035900488243,
+      "max_individual_7204_Fr_N": 359.0513010343403
+    },
+    "cross_shaft": {
+      "gear_plane_N": {
+        "-420.0": -166.25905721528943,
+        "-250.0": 303.78932595155214,
+        "-236.0": -539.2288804681948,
+        "-20.0": -163.82896876001178
+      },
+      "weight_plane_N": {
+        "-420.0": -2.436794595124173,
+        "-250.0": 1.1563521405162103,
+        "-236.0": -5.718489675340867,
+        "-20.0": -2.7208209480740093
+      },
+      "combined_radial_N": {
+        "-420.0": 166.27691383356773,
+        "-250.0": 303.79152672905684,
+        "-236.0": 539.2592017343327,
+        "-20.0": 163.85156047960115
+      },
+      "7204_pair_external_Fr_N": 235.48375088290445,
+      "7204_pair_axial_Fa_N": 140.9541127355731,
+      "max_individual_7204_Fr_N": 539.2592017343327
+    },
+    "motor_input": {
+      "gear_plane_N": {
+        "-366.0": 115.20006269280441,
+        "-312.0": -397.9638529387771
+      },
+      "weight_plane_N": {
+        "-366.0": -1.756227785975483,
+        "-312.0": -1.6307829441200918
+      },
+      "combined_radial_N": {
+        "-366.0": 115.21344878295372,
+        "-312.0": 397.96719424958565
+      }
+    }
+  },
+  "bearing_checks": {
+    "7204_BEGA_DB_O": {
+      "catalogue": {
+        "d_mm": 20.0,
+        "D_mm": 47.0,
+        "B_mm": 14.0,
+        "C_N": 14300.0,
+        "C0_N": 8150.0,
+        "Pu_N": 345.0,
+        "e_pair": 1.1,
+        "X_pair": 0.57,
+        "Y1_pair": 0.55,
+        "Y2_pair": 0.93,
+        "Y0_pair": 0.52,
+        "X_single": 0.35,
+        "Y2_single": 0.57,
+        "Y0_single": 0.26,
+        "C_pair_factor": 1.62,
+        "C0_pair_factor": 2.0
+      },
+      "screw_pair": {
+        "Fr_N": 141.37980842720398,
+        "Fa_N": 1439.1035900488243,
+        "Fa_over_Fr": 10.1789895322274,
+        "P_dynamic_N": 1418.9528295489129,
+        "P0_static_N": 889.7136752525927,
+        "C_pair_N": 23166.0,
+        "C0_pair_N": 16300.0,
+        "s0_pair": 18.32050068846292,
+        "L10_basic_million_rev": 4351.603134108912
+      },
+      "cross_pair": {
+        "Fr_N": 235.48375088290445,
+        "Fa_N": 140.9541127355731,
+        "Fa_over_Fr": 0.598572564803689,
+        "P_dynamic_N": 313.00851288746964,
+        "P0_static_N": 308.7798895054025,
+        "C_pair_N": 23166.0,
+        "C0_pair_N": 16300.0,
+        "s0_pair": 52.788411920572344,
+        "L10_basic_million_rev": 405400.899906012
+      },
+      "individual_bearing_conservative_sensitivity_screw": [
+        {
+          "Fr_N": 359.0513010343403,
+          "Fa_N": 1439.1035900488243,
+          "P_dynamic_N": 945.957001689849,
+          "P0_static_N": 553.6925839298644,
+          "s0_single": 14.719359147191234,
+          "L10_basic_million_rev": 3454.5694189992446
+        },
+        {
+          "Fr_N": 538.5769515515105,
+          "Fa_N": 2158.6553850732366,
+          "P_dynamic_N": 1418.9355025347734,
+          "P0_static_N": 830.5388758947968,
+          "s0_single": 9.812906098127488,
+          "L10_basic_million_rev": 1023.5761241479244
+        },
+        {
+          "Fr_N": 718.1026020686807,
+          "Fa_N": 2878.2071800976487,
+          "P_dynamic_N": 1891.914003379698,
+          "P0_static_N": 1107.3851678597289,
+          "s0_single": 7.359679573595617,
+          "L10_basic_million_rev": 431.8211773749056
+        }
+      ],
+      "individual_bearing_conservative_sensitivity_cross": [
+        {
+          "Fr_N": 539.2592017343327,
+          "Fa_N": 140.9541127355731,
+          "P_dynamic_N": 539.2592017343327,
+          "P0_static_N": 539.2592017343327,
+          "s0_single": 15.113325788022653,
+          "L10_basic_million_rev": 18647.276859710408
+        },
+        {
+          "Fr_N": 808.888802601499,
+          "Fa_N": 211.43116910335965,
+          "P_dynamic_N": 808.888802601499,
+          "P0_static_N": 808.888802601499,
+          "s0_single": 10.075550525348435,
+          "L10_basic_million_rev": 5525.119069543824
+        },
+        {
+          "Fr_N": 1078.5184034686654,
+          "Fa_N": 281.9082254711462,
+          "P_dynamic_N": 1078.5184034686654,
+          "P0_static_N": 1078.5184034686654,
+          "s0_single": 7.5566628940113265,
+          "L10_basic_million_rev": 2330.909607463801
+        }
+      ],
+      "note": "The local upper-bound applies all external axial load to the bearing carrying the largest beam radial reaction. Actual sharing depends on DB/O orientation, mounted preload, internal geometry and housing stiffness."
+    },
+    "6204_motor_input": {
+      "catalogue": {
+        "d_mm": 20.0,
+        "D_mm": 47.0,
+        "B_mm": 14.0,
+        "C_N": 13500.0,
+        "C0_N": 6550.0,
+        "Pu_N": 280.0,
+        "kr": 0.025,
+        "f0": 13.0,
+        "e": 0.19,
+        "X": 0.56,
+        "Y": 2.3,
+        "Y0": 0.5,
+        "first_table_f0Fa_over_C0": 0.172
+      },
+      "load_case": {
+        "Fr_N": 115.21344878295372,
+        "Fa_N": 70.47705636778655,
+        "Fa_over_Fr": 0.611708590553136,
+        "Fa_over_C0": 0.010759855934013213,
+        "f0_Fa_over_C0": 0.13987812714217177,
+        "P_dynamic_N": 226.61676096436312,
+        "P0_static_N": 115.21344878295372,
+        "s0": 56.85100193762361,
+        "L10_basic_million_rev": 211409.85183478537,
+        "factor_note": "first published SKF normal-clearance factor row f0*Fa/C0=0.172 used as screen; actual ratio is slightly below that row"
+      }
+    },
+    "NU204_ECP": {
+      "catalogue": {
+        "d_mm": 20.0,
+        "D_mm": 47.0,
+        "B_mm": 14.0,
+        "C_N": 28500.0,
+        "C0_N": 22000.0,
+        "Pu_N": 2750.0,
+        "kr": 0.15,
+        "reference_speed_rpm": 17000.0,
+        "axial_travel_mm": 1.0
+      },
+      "radial_loads_N": {
+        "screw_far_end": 7.937462361865352,
+        "cross_left": 166.27691383356773,
+        "cross_right": 163.85156047960115,
+        "motor_input": 397.96719424958565
+      },
+      "minimum_load_sensitivity_N_by_speed": {
+        "0": 101.00250000000001,
+        "50": 101.20054411764707,
+        "100": 101.39858823529413,
+        "300": 102.19076470588237,
+        "600": 103.37902941176472,
+        "1000": 104.9633823529412
+      }
+    }
+  },
+  "limitations": [
+    "The beam model is prismatic and linear-elastic. Thread runout, stepped journals, keyways, shoulders, gear-hub flexibility and local stress concentrations are not included.",
+    "Support stiffness, bearing internal clearance, 7204 mounted preload, pressure-centre geometry and housing flexibility are not included.",
+    "The screw mass uses a solid Ø24 mm major-diameter envelope on the thread length and is an upper-envelope estimate, not manufacturer mass.",
+    "Gear force directions are aligned in the assumed worst direction on the cross shaft; the real vector directions must be taken from the completed gear geometry.",
+    "The NU204 minimum-load estimates use the SKF formula and depend on actual rpm; no operating speed has been confirmed.",
+    "The input-shaft support arrangement must be reconciled with the motor-reducer's own internal bearings before retaining the extra 6204/NU204 pair.",
+    "No ISO 281 modified life, L10h, lubrication-life, contamination, temperature, fatigue, shock or manufacturer SimPro calculation is completed.",
+    "No bearing approval, procurement release, manufacturing release or permission to lift a real vehicle."
+  ]
+}

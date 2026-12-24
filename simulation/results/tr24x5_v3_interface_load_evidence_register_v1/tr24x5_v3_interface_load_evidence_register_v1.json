@@ -1,0 +1,1079 @@
+{
+  "schema": "tr24x5_v3_interface_load_evidence_register_v1",
+  "status": "EVIDENCE_INVENTORY_COMPLETE_CONCURRENT_SIX_COMPONENT_WRENCHES_NOT_AVAILABLE",
+  "purpose": "Trace existing subsystem load evidence and geometry applicability before preparing concurrent interface wrenches for the V3 module foundation plate FEA.",
+  "units": {
+    "length": "mm",
+    "force": "N",
+    "moment": "N.m",
+    "torque": "N.m"
+  },
+  "wrench_convention": {
+    "reference_frame": "TR24x5 V3 mechanical module XYZ; right-handed convention required for future load transfer",
+    "force_vector_order": [
+      "Fx",
+      "Fy",
+      "Fz"
+    ],
+    "moment_vector_order": [
+      "Mx",
+      "My",
+      "Mz"
+    ],
+    "moment_reference": "Each physical interface centre, after an approved coordinate transform and force-line transfer",
+    "source_beam_plane_axes": "UNRESOLVED: source gear-plane and self-weight-plane reaction components are not both identified as module XYZ axes in the result schema",
+    "sign_convention": "Source signed values are preserved verbatim. No sign or axis remapping is inferred.",
+    "rule": "A scalar radial reaction, bearing equivalent load, shaft torque, or four-support portal reaction is not a six-component interface wrench."
+  },
+  "geometry_applicability_audit": {
+    "v3_cross_shaft_screen": {
+      "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+      "source_status": "V3_BEVEL_LOAD_AND_CROSS_SHAFT_BEAM_TORSION_SCREEN_ONLY_NOT_SHAFT_OR_BEARING_VALIDATION",
+      "geometry_match_to_v3_assembly": true,
+      "source_length_mm": 516.5,
+      "v3_length_mm": 516.5,
+      "source_support_stations_x_mm": [
+        -420.0,
+        -250.0,
+        -236.0,
+        -20.0
+      ],
+      "v3_support_stations_x_mm": [
+        -420.0,
+        -250.0,
+        -236.0,
+        -20.0
+      ],
+      "reuse_scope": "PRELIMINARY_SIGNED_BEAM_REACTION_EVIDENCE_ONLY",
+      "not_reusable_as": [
+        "complete bearing-foot wrench",
+        "housing contact pressure",
+        "bolt/weld load",
+        "approved concurrent load case",
+        "shaft or bearing validation"
+      ]
+    },
+    "legacy_bearing_screen": {
+      "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+      "source_status": "V2_CAD_STATION_BEAM_RESCREEN_PRELIMINARY_NOT_ISO281_OR_MANUFACTURER_APPROVAL",
+      "screw_support_geometry_matches_v3": true,
+      "motor_input_geometry_matches_v3": true,
+      "cross_shaft_geometry_matches_v3": false,
+      "source_cross_shaft_length_mm": 496.0,
+      "v3_cross_shaft_length_mm": 516.5,
+      "cross_shaft_length_difference_mm": 20.5,
+      "load_basis": {
+        "screw_thrust_each_N": 1403.865061864931,
+        "screw_torque_each_Nm": 3.422921808847863,
+        "screw_axial_worst_case_N": 1439.1035900488243,
+        "screw_bevel_mesh": {
+          "Ft_N": 136.92,
+          "Fr_N": 35.23852818389328,
+          "Fa_N": 35.23852818389327,
+          "transverse_resultant_N": 141.3818951229861
+        },
+        "central_input_bevel_mesh": {
+          "Ft_N": 273.84,
+          "Fr_N": 70.47705636778656,
+          "Fa_N": 70.47705636778655,
+          "transverse_resultant_N": 282.7637902459722
+        }
+      },
+      "reaction_inventory_by_subsystem": {
+        "screw": {
+          "gear_plane_signed_N_axis_unresolved": {
+            "-326.0": 420.23941499916384,
+            "-312.0": -559.7293516963565,
+            "240.0": -1.8919584257935185
+          },
+          "self_weight_plane_signed_N_axis_unresolved": {
+            "-326.0": 88.49003619594829,
+            "-312.0": -100.10757986522516,
+            "240.0": -7.719868306190324
+          },
+          "combined_radial_resultant_N": {
+            "-326.0": 429.45506450011703,
+            "-312.0": 568.6110047272177,
+            "240.0": 7.9483251915012225
+          },
+          "aggregate_pair_or_locating_bearing_values": {
+            "7204_pair_external_Fr_N": 139.97288937753044,
+            "7204_pair_axial_Fa_N": 1439.1035900488243,
+            "max_individual_7204_Fr_N": 568.6110047272177
+          }
+        },
+        "cross_shaft": {
+          "gear_plane_signed_N_axis_unresolved": {
+            "-420.0": -166.25905721528943,
+            "-250.0": 303.78932595155214,
+            "-236.0": -539.2288804681948,
+            "-20.0": -163.82896876001178
+          },
+          "self_weight_plane_signed_N_axis_unresolved": {
+            "-420.0": -2.436794595124173,
+            "-250.0": 1.1563521405162103,
+            "-236.0": -5.718489675340867,
+            "-20.0": -2.7208209480740093
+          },
+          "combined_radial_resultant_N": {
+            "-420.0": 166.27691383356773,
+            "-250.0": 303.79152672905684,
+            "-236.0": 539.2592017343327,
+            "-20.0": 163.85156047960115
+          },
+          "aggregate_pair_or_locating_bearing_values": {
+            "7204_pair_external_Fr_N": 235.48375088290445,
+            "7204_pair_axial_Fa_N": 140.9541127355731,
+            "max_individual_7204_Fr_N": 539.2592017343327
+          }
+        },
+        "motor_input": {
+          "gear_plane_signed_N_axis_unresolved": {
+            "-366.0": 256.58195781578956,
+            "-312.0": -539.3457480617617
+          },
+          "self_weight_plane_signed_N_axis_unresolved": {
+            "-366.0": -1.7472674401286699,
+            "-312.0": -1.8816726278308742
+          },
+          "combined_radial_resultant_N": {
+            "-366.0": 256.5879070028261,
+            "-312.0": 539.3490304470563
+          },
+          "aggregate_pair_or_locating_bearing_values": {
+            "6204_radial_Fr_N": 256.5879070028261,
+            "6204_axial_Fa_N": 70.47705636778655
+          }
+        }
+      },
+      "reuse_scope": "GEOMETRY_MATCH_FOR_SCREW_AND_MOTOR_INPUT_STATIONS_ONLY; LEGACY LOAD BASIS UNRECONCILED",
+      "cross_shaft_reuse": "EXCLUDED_GEOMETRY_SPAN_MISMATCH_AND_LEGACY_LOAD_BASIS",
+      "not_reusable_as": [
+        "current V3 concurrent loads",
+        "six-component wrench",
+        "fastener design load",
+        "FEA load case"
+      ]
+    }
+  },
+  "candidate_cross_shaft_load_cases": {
+    "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+    "case_count": 4,
+    "cases": [
+      {
+        "case_id": "mujoco_420kg_sf2",
+        "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+        "classification": "PRELIMINARY_ANALYTICAL_OR_SIMULATION_LOAD_ENVELOPE",
+        "per_screw_output_torque_Nm": 1.9305,
+        "crossshaft_branch_torque_Nm": 0.8910303166359909,
+        "crossshaft_total_at_central_input_Nm": 1.7820606332719817,
+        "motor_input_torque_Nm": 1.9329161451814767,
+        "gear_mesh_transverse_resultants_N": {
+          "left_right_lateral_pair": 57.75573238261618,
+          "central_input_mesh": 73.60534897927593
+        },
+        "support_reactions": [
+          {
+            "station_x_module_mm": -420.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -67.79247995084347,
+              "shaft_self_weight_plane_unresolved_axis": -2.728333456888958
+            },
+            "source_combined_radial_resultant_N": 67.84735913311212,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -250.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": 82.29746989787161,
+              "shaft_self_weight_plane_unresolved_axis": 1.2383200763383262
+            },
+            "source_combined_radial_resultant_N": 82.30678579681353,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -236.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -137.19809650497547,
+              "shaft_self_weight_plane_unresolved_axis": -5.637849923663991
+            },
+            "source_combined_radial_resultant_N": 137.31388508213698,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -20.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -66.42370718656093,
+              "shaft_self_weight_plane_unresolved_axis": -2.993613439331339
+            },
+            "source_combined_radial_resultant_N": 66.49113172318646,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          }
+        ],
+        "central_7204_pair_axial_thrust_bracket_N": {
+          "mirrored_side_axial_cancel_central_remains": 18.34565990387421,
+          "all_mesh_axial_thrusts_worst_aligned": 33.95553775268704
+        },
+        "central_7204_pair_external_radial_resultant_N": 55.076625393447536,
+        "concurrency_with_other_subsystems": "NOT_ESTABLISHED",
+        "load_combination_authorized": false,
+        "interface_wrench_population_authorized": false
+      },
+      {
+        "case_id": "mujoco_720kg_sf2",
+        "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+        "classification": "PRELIMINARY_ANALYTICAL_OR_SIMULATION_LOAD_ENVELOPE",
+        "per_screw_output_torque_Nm": 2.80835,
+        "crossshaft_branch_torque_Nm": 1.2962056408830276,
+        "crossshaft_total_at_central_input_Nm": 2.592411281766055,
+        "motor_input_torque_Nm": 2.811864831038798,
+        "gear_mesh_transverse_resultants_N": {
+          "left_right_lateral_pair": 84.01880913583017,
+          "central_input_mesh": 107.0756704511523
+        },
+        "support_reactions": [
+          {
+            "station_x_module_mm": -420.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -98.61953435376927,
+              "shaft_self_weight_plane_unresolved_axis": -2.728333456888958
+            },
+            "source_combined_radial_resultant_N": 98.65726714036963,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -250.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": 119.72033130675354,
+              "shaft_self_weight_plane_unresolved_axis": 1.2383200763383262
+            },
+            "source_combined_radial_resultant_N": 119.72673538024117,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -236.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -199.58574168337105,
+              "shaft_self_weight_plane_unresolved_axis": -5.637849923663991
+            },
+            "source_combined_radial_resultant_N": 199.66535411799182,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -20.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -96.62834399242593,
+              "shaft_self_weight_plane_unresolved_axis": -2.993613439331339
+            },
+            "source_combined_radial_resultant_N": 96.67470498606521,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          }
+        ],
+        "central_7204_pair_axial_thrust_bracket_N": {
+          "mirrored_side_axial_cancel_central_remains": 26.687922295283677,
+          "all_mesh_axial_thrusts_worst_aligned": 49.39602923996822
+        },
+        "central_7204_pair_external_radial_resultant_N": 79.98649659475676,
+        "concurrency_with_other_subsystems": "NOT_ESTABLISHED",
+        "load_combination_authorized": false,
+        "interface_wrench_population_authorized": false
+      },
+      {
+        "case_id": "analytical_worst_arm",
+        "case_name": "Analytique, 60 % sur chaque vis",
+        "classification": "PRELIMINARY_ANALYTICAL_OR_SIMULATION_LOAD_ENVELOPE",
+        "per_screw_output_torque_Nm": 3.422921808847863,
+        "crossshaft_branch_torque_Nm": 1.5798638192996373,
+        "crossshaft_total_at_central_input_Nm": 3.1597276385992745,
+        "motor_input_torque_Nm": 3.42720581611801,
+        "gear_mesh_transverse_resultants_N": {
+          "left_right_lateral_pair": 102.4052607917315,
+          "central_input_mesh": 130.50782401917706
+        },
+        "support_reactions": [
+          {
+            "station_x_module_mm": -420.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -120.20116969677429,
+              "shaft_self_weight_plane_unresolved_axis": -2.728333456888958
+            },
+            "source_combined_radial_resultant_N": 120.23212964896159,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -250.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": 145.9196086642969,
+              "shaft_self_weight_plane_unresolved_axis": 1.2383200763383262
+            },
+            "source_combined_radial_resultant_N": 145.92486295814368,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -236.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -243.2625520120664,
+              "shaft_self_weight_plane_unresolved_axis": -5.637849923663991
+            },
+            "source_combined_radial_resultant_N": 243.3278746119833,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -20.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -117.77423255809526,
+              "shaft_self_weight_plane_unresolved_axis": -2.993613439331339
+            },
+            "source_combined_radial_resultant_N": 117.81227260380156,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          }
+        ],
+        "central_7204_pair_axial_thrust_bracket_N": {
+          "mirrored_side_axial_cancel_central_remains": 32.52823588846248,
+          "all_mesh_axial_thrusts_worst_aligned": 60.20572427082591
+        },
+        "central_7204_pair_external_radial_resultant_N": 97.44231361418187,
+        "concurrency_with_other_subsystems": "NOT_ESTABLISHED",
+        "load_combination_authorized": false,
+        "interface_wrench_population_authorized": false
+      },
+      {
+        "case_id": "mujoco_720kg_damping002_sf2",
+        "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+        "classification": "UNCALIBRATED_SIMULATION_SENSITIVITY_NOT_DESIGN_CASE",
+        "per_screw_output_torque_Nm": 5.4908,
+        "crossshaft_branch_torque_Nm": 2.53430161232059,
+        "crossshaft_total_at_central_input_Nm": 5.06860322464118,
+        "motor_input_torque_Nm": 5.497672090112641,
+        "gear_mesh_transverse_resultants_N": {
+          "left_right_lateral_pair": 164.271005110836,
+          "central_input_mesh": 209.35107494193645
+        },
+        "support_reactions": [
+          {
+            "station_x_module_mm": -420.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -192.81789635539553,
+              "shaft_self_weight_plane_unresolved_axis": -2.728333456888958
+            },
+            "source_combined_radial_resultant_N": 192.8371980671054,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -250.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": 234.07352899002,
+              "shaft_self_weight_plane_unresolved_axis": 1.2383200763383262
+            },
+            "source_combined_radial_resultant_N": 234.07680451179522,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -236.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -390.22393591790717,
+              "shaft_self_weight_plane_unresolved_axis": -5.637849923663991
+            },
+            "source_combined_radial_resultant_N": 390.2646608585316,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          },
+          {
+            "station_x_module_mm": -20.0,
+            "source_signed_reaction_planes_N": {
+              "gear_plane_unresolved_axis": -188.9247818803251,
+              "shaft_self_weight_plane_unresolved_axis": -2.993613439331339
+            },
+            "source_combined_radial_resultant_N": 188.94849808863938,
+            "six_component_wrench": null,
+            "why_not_a_wrench": "The gear plane is not tied to a resolved module XYZ direction, the beam model supplies support reactions rather than a housing/foot contact model, and no complete moment vector is reported."
+          }
+        ],
+        "central_7204_pair_axial_thrust_bracket_N": {
+          "mirrored_side_axial_cancel_central_remains": 52.179409168708894,
+          "all_mesh_axial_thrusts_worst_aligned": 96.5776051242963
+        },
+        "central_7204_pair_external_radial_resultant_N": 156.2123728986352,
+        "concurrency_with_other_subsystems": "NOT_ESTABLISHED",
+        "load_combination_authorized": false,
+        "interface_wrench_population_authorized": false
+      }
+    ],
+    "case_concurrency": "Cases are alternatives/sensitivities in one subsystem screen. They have not been combined with screw, motor, reducer, portal, or standoff reactions."
+  },
+  "other_load_evidence": {
+    "portal_frame_support_reactions": {
+      "source": "simulation/results/tr24x5_support_reaction_envelope_v3/tr24x5_support_reaction_envelope_v3.json",
+      "source_status": "INTEGRATED_PORTAL_V3_SIMULTANEOUS_REACTIONS_WITH_MEMBER_SELF_WEIGHT_NO_ANCHOR_RELEASE",
+      "case_count": 162,
+      "support_positions_xyz_mm": {
+        "front_left": [
+          -470.0,
+          -300.0,
+          5.0
+        ],
+        "front_right": [
+          470.0,
+          -300.0,
+          5.0
+        ],
+        "rear_right": [
+          470.0,
+          300.0,
+          5.0
+        ],
+        "rear_left": [
+          -470.0,
+          300.0,
+          5.0
+        ]
+      },
+      "module_standoff_positions_portal_xyz_mm": [
+        [
+          355.0,
+          -300.0,
+          68.0
+        ],
+        [
+          -355.0,
+          -300.0,
+          68.0
+        ],
+        [
+          355.0,
+          300.0,
+          68.0
+        ],
+        [
+          -355.0,
+          300.0,
+          68.0
+        ]
+      ],
+      "support_positions_match_module_standoffs": false,
+      "sample_case_id": "pinned|RHS_80x60x4|SHS_60x60x4|RHS_80x50x4|ex-120",
+      "payload_reference_N": 7063.2,
+      "use_restriction": "These are frame-to-floor support reactions at a different physical boundary. They are not module bearing-foot or module-plate standoff loads and must not be copied into the plate FEA."
+    },
+    "load_action_governance": {
+      "source": "simulation/results/tr24x5_load_action_register_v1/tr24x5_load_action_register_audit_v1.json",
+      "intake_status": "UNDEFINED",
+      "definition_readiness": "INCOMPLETE",
+      "total_missing_items": 145,
+      "load_combinations_generated": false,
+      "connection_dimensioning_authorized": false,
+      "local_fea_authorized": false
+    },
+    "motor_and_reducer_basis": {
+      "source": "simulation/results/motor_gearbox_design_load_sizing_v1.json",
+      "source_status": "PRELIMINARY_SCREEN_ONLY_NO_COMMERCIAL_MOTOR_SELECTED",
+      "legacy_reduction_ratio": 2.0,
+      "v3_overall_motor_to_screw_ratio": 2.35,
+      "legacy_transmission_efficiency_assumption": 0.85,
+      "known_model_discrepancies": [
+        "The legacy analytical builder applies wedge friction coefficient 0.12 and actuator allowance 1.25, and evaluates both screws at the 60% worst-arm load; the MuJoCo model uses an ideal prismatic wedge joint with 5 N frictionloss and a rolling follower. They are not the same friction/load model.",
+        "The legacy builder uses a 20:1 / 80% motor-side conversion; the later motor sizing note uses a 2:1 / 85% common-drive target. Motor speed requirements differ materially.",
+        "The v3 MuJoCo model controls two screws independently at equal references; a common mechanical shaft or timing belt is not modelled.",
+        "The 225 mm lock pin activates ideal constraints; actual pin geometry, shear, bending, bearing and engagement tolerance remain unverified.",
+        "The 500 W / 1500 rpm motor target does not have a checked supplier torque-speed curve, peak-current rating, thermal cycle or braking analysis."
+      ],
+      "use_restriction": "Motor sizing is a preliminary power/torque screen; it is not a reducer or motor mounting wrench at the foundation plate."
+    }
+  },
+  "bearing_foot_interface_inventory": [
+    {
+      "interface_id": "screw_1_fixed_7204_db_o_pair",
+      "component": "TR24x5 screw locating bearing pair",
+      "foot_centre_module_xyz_mm": [
+        -440.0,
+        -319.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        219.0,
+        -220.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        44.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "screw",
+          "source_station_y_module_mm": [
+            -326.0,
+            -312.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "V3 screw support stations match, but the source load basis uses a legacy 2.5-module/20-tooth bevel screen and 3.4229 N.m screw torque; it is not reconciled to the current V3 load cases or a left/right concurrent split."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "screw_1_floating_nu204",
+      "component": "TR24x5 screw distal floating radial bearing",
+      "foot_centre_module_xyz_mm": [
+        -440.0,
+        240.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        -340.0,
+        -220.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        26.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "screw",
+          "source_station_y_module_mm": [
+            240.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "V3 screw support stations match, but the source load basis uses a legacy 2.5-module/20-tooth bevel screen and 3.4229 N.m screw torque; it is not reconciled to the current V3 load cases or a left/right concurrent split."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "screw_2_fixed_7204_db_o_pair",
+      "component": "TR24x5 screw locating bearing pair",
+      "foot_centre_module_xyz_mm": [
+        0.0,
+        -319.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        219.0,
+        220.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        44.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "screw",
+          "source_station_y_module_mm": [
+            -326.0,
+            -312.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "V3 screw support stations match, but the source load basis uses a legacy 2.5-module/20-tooth bevel screen and 3.4229 N.m screw torque; it is not reconciled to the current V3 load cases or a left/right concurrent split."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "screw_2_floating_nu204",
+      "component": "TR24x5 screw distal floating radial bearing",
+      "foot_centre_module_xyz_mm": [
+        0.0,
+        240.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        -340.0,
+        220.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        26.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "screw",
+          "source_station_y_module_mm": [
+            240.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "V3 screw support stations match, but the source load basis uses a legacy 2.5-module/20-tooth bevel screen and 3.4229 N.m screw torque; it is not reconciled to the current V3 load cases or a left/right concurrent split."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "cross_shaft_left_nu204",
+      "component": "Synchronising cross-shaft support",
+      "foot_centre_module_xyz_mm": [
+        -420.0,
+        -263.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        163.0,
+        -200.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        26.0,
+        78.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+          "source_subsystem": "cross_shaft",
+          "source_station_x_module_mm": [
+            -420.0
+          ],
+          "evidence_status": "V3_GEOMETRY_MATCHED_PRELIMINARY_BEAM_REACTIONS_ONLY",
+          "note": "Raw signed plane reactions are retained per bearing station in each case; the paired central 7204 reactions are not collapsed into a foot wrench."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "cross_shaft_central_7204_db_o",
+      "component": "Synchronising cross-shaft support",
+      "foot_centre_module_xyz_mm": [
+        -243.0,
+        -263.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        163.0,
+        -23.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        44.0,
+        78.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+          "source_subsystem": "cross_shaft",
+          "source_station_x_module_mm": [
+            -250.0,
+            -236.0
+          ],
+          "evidence_status": "V3_GEOMETRY_MATCHED_PRELIMINARY_BEAM_REACTIONS_ONLY",
+          "note": "Raw signed plane reactions are retained per bearing station in each case; the paired central 7204 reactions are not collapsed into a foot wrench."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "cross_shaft_right_nu204",
+      "component": "Synchronising cross-shaft support",
+      "foot_centre_module_xyz_mm": [
+        -20.0,
+        -263.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        163.0,
+        200.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        26.0,
+        78.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+          "source_subsystem": "cross_shaft",
+          "source_station_x_module_mm": [
+            -20.0
+          ],
+          "evidence_status": "V3_GEOMETRY_MATCHED_PRELIMINARY_BEAM_REACTIONS_ONLY",
+          "note": "Raw signed plane reactions are retained per bearing station in each case; the paired central 7204 reactions are not collapsed into a foot wrench."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "motor_input_6204_locating_support",
+      "component": "Central motor-input shaft support",
+      "foot_centre_module_xyz_mm": [
+        -220.0,
+        -366.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        266.0,
+        0.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        26.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "motor_input",
+          "source_station_y_module_mm": [
+            -366.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "Bearing stations and 150 mm shaft envelope match V3, but the source is a legacy subsystem screen and is not a concurrent six-component V3 interface load."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    },
+    {
+      "interface_id": "motor_input_nu204_floating_support",
+      "component": "Central motor-input shaft support",
+      "foot_centre_module_xyz_mm": [
+        -220.0,
+        -312.0,
+        -25.0
+      ],
+      "foot_centre_portal_xyz_mm": [
+        212.0,
+        0.0,
+        103.0
+      ],
+      "foot_envelope_dimensions_xyz_mm": [
+        78.0,
+        26.0,
+        14.0
+      ],
+      "evidence_links": [
+        {
+          "source": "simulation/results/tr24x5_bearing_load_screen_v3/tr24x5_bearing_load_screen_v3.json",
+          "source_subsystem": "motor_input",
+          "source_station_y_module_mm": [
+            -312.0
+          ],
+          "evidence_status": "GEOMETRY_MATCHED_LEGACY_LOAD_BASIS_UNRECONCILED",
+          "note": "Bearing stations and 150 mm shaft envelope match V3, but the source is a legacy subsystem screen and is not a concurrent six-component V3 interface load."
+        }
+      ],
+      "six_component_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "raw_source_results_are_not_wrench_components": true
+    }
+  ],
+  "standoff_interface_inventory": [
+    {
+      "standoff_id": "module_standoff_1",
+      "centre_portal_xyz_mm": [
+        355.0,
+        -300.0,
+        68.0
+      ],
+      "plate_to_standoff_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "standoff_to_portal_frame_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "evidence_status": "NO_INTERFACE_LOAD_EVIDENCE_OR_CONNECTION_DEFINITION"
+    },
+    {
+      "standoff_id": "module_standoff_2",
+      "centre_portal_xyz_mm": [
+        -355.0,
+        -300.0,
+        68.0
+      ],
+      "plate_to_standoff_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "standoff_to_portal_frame_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "evidence_status": "NO_INTERFACE_LOAD_EVIDENCE_OR_CONNECTION_DEFINITION"
+    },
+    {
+      "standoff_id": "module_standoff_3",
+      "centre_portal_xyz_mm": [
+        355.0,
+        300.0,
+        68.0
+      ],
+      "plate_to_standoff_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "standoff_to_portal_frame_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "evidence_status": "NO_INTERFACE_LOAD_EVIDENCE_OR_CONNECTION_DEFINITION"
+    },
+    {
+      "standoff_id": "module_standoff_4",
+      "centre_portal_xyz_mm": [
+        -355.0,
+        300.0,
+        68.0
+      ],
+      "plate_to_standoff_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "standoff_to_portal_frame_wrench": {
+        "reference_point": "bearing_foot_centre_or_standoff_joint_centre; not yet an approved load transfer reference",
+        "force_N": {
+          "Fx": null,
+          "Fy": null,
+          "Fz": null
+        },
+        "moment_Nm": {
+          "Mx": null,
+          "My": null,
+          "Mz": null
+        },
+        "status": "NOT_ESTABLISHED"
+      },
+      "evidence_status": "NO_INTERFACE_LOAD_EVIDENCE_OR_CONNECTION_DEFINITION"
+    }
+  ],
+  "completion_gate": {
+    "bearing_foot_count": 9,
+    "standoff_count": 4,
+    "bearing_foot_six_component_wrenches_available": false,
+    "standoff_six_component_wrenches_available": false,
+    "concurrent_load_cases_established": false,
+    "coordinate_axes_and_signs_resolved_for_all_sources": false,
+    "load_action_register_complete": false,
+    "load_combinations_authorized": false,
+    "connection_dimensioning_authorized": false,
+    "local_plate_fea_authorized": false,
+    "decision": "DO_NOT_POPULATE_FEA_WITH_SYNTHETIC_OR_MIXED_SOURCE_LOADS"
+  },
+  "limitations": [
+    "The cross-shaft V3 screen is an idealized beam and torsion screen. It has V3 shaft dimensions but does not define rolling-bearing stiffness, contact, preload, housing compliance, or foot attachment reactions.",
+    "The gear-plane direction, actual bevel contact orientation, rotation hand, and complete signed three-dimensional mesh-force vectors remain unresolved.",
+    "The central cross-shaft 7204 pair has two distinct support stations on one common mounting foot; their forces and the associated force-line couple cannot be collapsed into a foot wrench from the available output.",
+    "Screw and motor-input bearing reaction screens match selected support geometry, but retain a legacy load basis and are not concurrent with the current V3 cross-shaft cases.",
+    "Shaft torque is an internal transmission action and is not automatically a moment applied to a bearing foot.",
+    "Portal support reactions are at the frame-to-floor boundary, not at the module plate/standoff interfaces.",
+    "No material, fastener/weld topology, contact definition, stiffness, preload, load factor, or approved operating load has been inferred."
+  ]
+}

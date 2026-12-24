@@ -1,0 +1,73 @@
+{
+  "case": "tr24x5_v3_base_foot_architecture_mockups_v1",
+  "status": "SCHEMATIC_MOCKUP_ZERO_THICKNESS_CONNECTOR_MARKERS_NOT_FOR_FABRICATION",
+  "scope": "Three separate representative left-side base-node mockups based on current V3 proxy geometry.",
+  "source_files": [
+    "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json",
+    "simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json",
+    "simulation/results/tr24x5_v3_base_foot_connection_architecture_study_v1/tr24x5_v3_base_foot_connection_architecture_study_v1.json"
+  ],
+  "reference_geometry": "Base member and foot reference envelopes are inherited from the V3 CAD manifest. Longitudinal members are visually cropped to the left node for framing only; source member geometry is not changed and no section is inferred.",
+  "display_explode_offset_z_mm": -35.0,
+  "display_offset_note": "Connector topology markers are moved below the current frame only to expose their form. This is not a physical gap, shim, fit-up or assembly position.",
+  "connector_representation": "ZERO_THICKNESS_SURFACES_AND_GRAPHICAL_EDGES_ONLY",
+  "not_included": [
+    "Plate, gusset, cheek or seat thickness",
+    "Weld beads, weld sizes, bolts, holes, pins or anchor geometry",
+    "Material grades, preload, friction or tolerances",
+    "Concrete slab, grout, anchorage or foundation boundary conditions",
+    "Structural calculations, FEA or fabrication approval"
+  ],
+  "selection": "ALL_OPTIONS_REMAIN_UNSELECTED",
+  "architectures": [
+    {
+      "code": "A",
+      "id": "CONTINUOUS_UNDERFRAME_SHOE",
+      "name": "Semelle continue sous le nœud de bâti",
+      "status": "SCHEMATIC_ZERO_THICKNESS_NOT_FOR_FABRICATION",
+      "selection": "NOT_SELECTED",
+      "files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/continuous_underframe_shoe.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/continuous_underframe_shoe.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/continuous_underframe_shoe.png"
+      },
+      "object_count": 58,
+      "physical_connector_parts": 0,
+      "zero_thickness_topology_marker_count": 1,
+      "dimensioned_for_fabrication": false
+    },
+    {
+      "code": "B",
+      "id": "THREE_LOCAL_SEATS_AND_NODE_CASSETTE",
+      "name": "Trois sièges locaux reliés par une cassette de nœud",
+      "status": "SCHEMATIC_ZERO_THICKNESS_NOT_FOR_FABRICATION",
+      "selection": "NOT_SELECTED",
+      "files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/three_local_seats_and_node_cassette.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/three_local_seats_and_node_cassette.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/three_local_seats_and_node_cassette.png"
+      },
+      "object_count": 68,
+      "physical_connector_parts": 0,
+      "zero_thickness_topology_marker_count": 3,
+      "dimensioned_for_fabrication": false
+    },
+    {
+      "code": "C",
+      "id": "DEMOUNTABLE_CLAMPING_SHOE",
+      "name": "Sabot démontable à joues de serrage",
+      "status": "SCHEMATIC_ZERO_THICKNESS_NOT_FOR_FABRICATION",
+      "selection": "NOT_SELECTED",
+      "files": {
+        "blend": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/demountable_clamping_shoe.blend",
+        "glb": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/demountable_clamping_shoe.glb",
+        "render": "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/renders/demountable_clamping_shoe.png"
+      },
+      "object_count": 88,
+      "physical_connector_parts": 0,
+      "zero_thickness_topology_marker_count": 7,
+      "dimensioned_for_fabrication": false
+    }
+  ],
+  "decision": "USE_ONLY_FOR_VISUAL_COMPARISON_AND_REVIEW_NOT_FOR_DIMENSIONING_OR_FABRICATION"
+}

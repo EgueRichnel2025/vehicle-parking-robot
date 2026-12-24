@@ -1,0 +1,285 @@
+{
+  "schema": "tr24x5_v3_crossshaft_foot_equivalent_actions_v1",
+  "status": "PARTIAL_SIGNED_SCALAR_FOOT_ACTIONS_WITH_UNRESOLVED_AXES_AND_MISSING_OFFSETS",
+  "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+  "geometry_source": "simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json",
+  "method": {
+    "central_pair_reduction": "R = R_left + R_right; M_ref = sum((x_i - x_ref) * R_i), with x_ref at the shared foot centre.",
+    "central_pair_reference_x_module_mm": -243.0,
+    "central_pair_bearing_stations_x_module_mm": [
+      -250.0,
+      -236.0
+    ],
+    "central_pair_spacing_mm": 14.0,
+    "planes": "gear and self-weight beam planes retained separately; neither is assigned to module XYZ",
+    "sign": "beam support reactions are preserved as reported; physical housing action is equal-and-opposite",
+    "limitations": [
+      "No resolved XYZ direction for either source plane.",
+      "No full 3D bearing/housing contact or load-distribution model.",
+      "No moments from force-line offsets between shaft axis, bearing centre, foot centre and plate contact plane.",
+      "No axial thrust distribution to individual 7204 bearings.",
+      "No bolt, weld, friction, preload or material model.",
+      "Source load cases are preliminary alternatives/sensitivities, not approved design combinations."
+    ]
+  },
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+      "classification": "INHERITS_PRELIMINARY_SOURCE_CASE_CLASSIFICATION_NOT_APPROVED_DESIGN_LOAD",
+      "central_common_foot": {
+        "reference_x_module_mm": -243.0,
+        "bearing_stations_x_module_mm": [
+          -250.0,
+          -236.0
+        ],
+        "bearing_spacing_mm": 14.0,
+        "equivalent_actions_by_unresolved_plane": {
+          "gear_plane_N": {
+            "signed_resultant_N": -54.90062660710386,
+            "signed_moment_about_common_foot_Nm": -1.5364689648199297,
+            "station_reactions_N": {
+              "-250.0": 82.29746989787161,
+              "-236.0": -137.19809650497547
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          },
+          "weight_plane_N": {
+            "signed_resultant_N": -4.399529847325665,
+            "signed_moment_about_common_foot_Nm": -0.048133190000016216,
+            "station_reactions_N": {
+              "-250.0": 1.2383200763383262,
+              "-236.0": -5.637849923663991
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          }
+        }
+      },
+      "end_NU204_feet": {
+        "left_x_minus420": {
+          "gear_plane_N": {
+            "signed_force_N": -67.79247995084347,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.728333456888958,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        },
+        "right_x_minus20": {
+          "gear_plane_N": {
+            "signed_force_N": -66.42370718656093,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.993613439331339,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        }
+      },
+      "housing_action_sign": "OPPOSITE_OF_REPORTED_BEAM_SUPPORT_REACTION; source reaction sign is retained and not silently reversed",
+      "wrench_status": "NOT_A_6_COMPONENT_WRENCH"
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+      "classification": "INHERITS_PRELIMINARY_SOURCE_CASE_CLASSIFICATION_NOT_APPROVED_DESIGN_LOAD",
+      "central_common_foot": {
+        "reference_x_module_mm": -243.0,
+        "bearing_stations_x_module_mm": [
+          -250.0,
+          -236.0
+        ],
+        "bearing_spacing_mm": 14.0,
+        "equivalent_actions_by_unresolved_plane": {
+          "gear_plane_N": {
+            "signed_resultant_N": -79.86541037661752,
+            "signed_moment_about_common_foot_Nm": -2.235142510930872,
+            "station_reactions_N": {
+              "-250.0": 119.72033130675354,
+              "-236.0": -199.58574168337105
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          },
+          "weight_plane_N": {
+            "signed_resultant_N": -4.399529847325665,
+            "signed_moment_about_common_foot_Nm": -0.048133190000016216,
+            "station_reactions_N": {
+              "-250.0": 1.2383200763383262,
+              "-236.0": -5.637849923663991
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          }
+        }
+      },
+      "end_NU204_feet": {
+        "left_x_minus420": {
+          "gear_plane_N": {
+            "signed_force_N": -98.61953435376927,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.728333456888958,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        },
+        "right_x_minus20": {
+          "gear_plane_N": {
+            "signed_force_N": -96.62834399242593,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.993613439331339,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        }
+      },
+      "housing_action_sign": "OPPOSITE_OF_REPORTED_BEAM_SUPPORT_REACTION; source reaction sign is retained and not silently reversed",
+      "wrench_status": "NOT_A_6_COMPONENT_WRENCH"
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "case_name": "Analytique, 60 % sur chaque vis",
+      "classification": "INHERITS_PRELIMINARY_SOURCE_CASE_CLASSIFICATION_NOT_APPROVED_DESIGN_LOAD",
+      "central_common_foot": {
+        "reference_x_module_mm": -243.0,
+        "bearing_stations_x_module_mm": [
+          -250.0,
+          -236.0
+        ],
+        "bearing_spacing_mm": 14.0,
+        "equivalent_actions_by_unresolved_plane": {
+          "gear_plane_N": {
+            "signed_resultant_N": -97.3429433477695,
+            "signed_moment_about_common_foot_Nm": -2.724275124734543,
+            "station_reactions_N": {
+              "-250.0": 145.9196086642969,
+              "-236.0": -243.2625520120664
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          },
+          "weight_plane_N": {
+            "signed_resultant_N": -4.399529847325665,
+            "signed_moment_about_common_foot_Nm": -0.048133190000016216,
+            "station_reactions_N": {
+              "-250.0": 1.2383200763383262,
+              "-236.0": -5.637849923663991
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          }
+        }
+      },
+      "end_NU204_feet": {
+        "left_x_minus420": {
+          "gear_plane_N": {
+            "signed_force_N": -120.20116969677429,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.728333456888958,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        },
+        "right_x_minus20": {
+          "gear_plane_N": {
+            "signed_force_N": -117.77423255809526,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.993613439331339,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        }
+      },
+      "housing_action_sign": "OPPOSITE_OF_REPORTED_BEAM_SUPPORT_REACTION; source reaction sign is retained and not silently reversed",
+      "wrench_status": "NOT_A_6_COMPONENT_WRENCH"
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+      "classification": "INHERITS_PRELIMINARY_SOURCE_CASE_CLASSIFICATION_NOT_APPROVED_DESIGN_LOAD",
+      "central_common_foot": {
+        "reference_x_module_mm": -243.0,
+        "bearing_stations_x_module_mm": [
+          -250.0,
+          -236.0
+        ],
+        "bearing_spacing_mm": 14.0,
+        "equivalent_actions_by_unresolved_plane": {
+          "gear_plane_N": {
+            "signed_resultant_N": -156.15040692788716,
+            "signed_moment_about_common_foot_Nm": -4.3700822543554905,
+            "station_reactions_N": {
+              "-250.0": 234.07352899002,
+              "-236.0": -390.22393591790717
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          },
+          "weight_plane_N": {
+            "signed_resultant_N": -4.399529847325665,
+            "signed_moment_about_common_foot_Nm": -0.048133190000016216,
+            "station_reactions_N": {
+              "-250.0": 1.2383200763383262,
+              "-236.0": -5.637849923663991
+            },
+            "reference_x_module_mm": -243.0,
+            "equilibrium_check_force_residual_N": 0.0
+          }
+        }
+      },
+      "end_NU204_feet": {
+        "left_x_minus420": {
+          "gear_plane_N": {
+            "signed_force_N": -192.81789635539553,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.728333456888958,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        },
+        "right_x_minus20": {
+          "gear_plane_N": {
+            "signed_force_N": -188.9247818803251,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          },
+          "weight_plane_N": {
+            "signed_force_N": -2.993613439331339,
+            "signed_moment_about_foot_Nm": 0.0,
+            "axis": "UNRESOLVED"
+          }
+        }
+      },
+      "housing_action_sign": "OPPOSITE_OF_REPORTED_BEAM_SUPPORT_REACTION; source reaction sign is retained and not silently reversed",
+      "wrench_status": "NOT_A_6_COMPONENT_WRENCH"
+    }
+  ],
+  "authorization": {
+    "populate_joint_wrenches": false,
+    "dimension_connections": false,
+    "run_plate_fea": false
+  }
+}

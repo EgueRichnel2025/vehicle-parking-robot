@@ -1,0 +1,178 @@
+{
+  "case": "tr24x5_v3_module_foundation_plate_fea_readiness_v1",
+  "status": "BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS",
+  "solver_execution_performed": false,
+  "known_geometry": {
+    "plate_nominal_thickness_mm": 20.0,
+    "remaining_local_thickness_mm": 13.9,
+    "relief_open_edge": "X_positive",
+    "standoff_count": 4,
+    "base_frame_support_path": {
+      "bearing_foot_count": 9,
+      "bearing_foot_contact_planes_z_portal_mm": [
+        96.0
+      ],
+      "minimum_bearing_foot_to_reducer_relief_planar_clearance_mm": 15.0,
+      "minimum_bearing_foot_to_plate_outer_edge_clearance_mm": 42.0,
+      "base_proxy_member_count": 9,
+      "rail_to_transverse_proxy_overlap_count": 4,
+      "transverse_to_upright_geometric_contact_count": 2,
+      "upper_crosshead_to_upright_proxy_overlap_count": 2,
+      "upper_crosshead_to_upright_proxy_overlap_dimensions_xyz_mm": [
+        [
+          60.0,
+          60.0,
+          80.0
+        ],
+        [
+          60.0,
+          60.0,
+          80.0
+        ]
+      ],
+      "base_foot_interface_definition_slot_count": 2,
+      "base_foot_proxy_interference_count": 6,
+      "base_foot_proxy_interference_dimensions_xyz_mm": [
+        [
+          80.0,
+          680.0,
+          15.0
+        ],
+        [
+          80.0,
+          680.0,
+          15.0
+        ],
+        [
+          110.0,
+          80.0,
+          15.0
+        ],
+        [
+          110.0,
+          80.0,
+          15.0
+        ],
+        [
+          110.0,
+          80.0,
+          15.0
+        ],
+        [
+          110.0,
+          80.0,
+          15.0
+        ]
+      ],
+      "base_foot_proxy_interference_member_groups": {
+        "longitudinal_base": 4,
+        "transverse_base": 2
+      },
+      "studio_floor_geometry_status": "DECORATIVE_SCENE_FLOOR_NOT_A_SURVEYED_WORKSHOP_SLAB",
+      "studio_floor_gap_to_base_foot_proxy_mm": 11.0,
+      "anchor_marker_count": 4,
+      "anchor_markers_embedded_inside_transverse_proxy": true,
+      "interpretation": "CAD_PROXY_GEOMETRY_ONLY_NOT_A_PHYSICAL_SUPPORT_OR_ANCHOR_MODEL"
+    }
+  },
+  "interface_definition_status": {
+    "bearing_foot_to_plate": {
+      "interface_count": 9,
+      "connection_method_missing_count": 9
+    },
+    "standoff_to_plate_and_frame": {
+      "interface_count": 8,
+      "connection_method_missing_count": 8
+    },
+    "longitudinal_to_transverse_base": {
+      "interface_count": 4,
+      "connection_method_missing_count": 4
+    },
+    "base_transverse_to_upright": {
+      "interface_count": 2,
+      "connection_method_missing_count": 2
+    },
+    "upper_crosshead_to_upright": {
+      "interface_count": 2,
+      "connection_method_missing_count": 2
+    },
+    "base_foot_to_frame": {
+      "interface_count": 2,
+      "connection_method_missing_count": 2,
+      "proxy_interaction_count": 6,
+      "structural_joint_design_count": 0
+    },
+    "foundation_anchor_marker_references": {
+      "visual_marker_count": 4,
+      "actual_anchor_definitions_present_count": 0
+    },
+    "member_section_register": {
+      "proxy_member_count": 9,
+      "selected_structural_section_count": 0
+    },
+    "status": "GEOMETRY_REGISTERED_STRUCTURAL_CONNECTION_DEFINITIONS_MISSING"
+  },
+  "required_field_count": 57,
+  "missing_field_count": 57,
+  "missing_fields": [
+    "material.specification_and_grade",
+    "material.certificate_or_source",
+    "material.young_modulus_mpa",
+    "material.poisson_ratio",
+    "material.yield_strength_mpa",
+    "material.ultimate_strength_mpa",
+    "connected_components.reducer_mount.mounting_topology",
+    "connected_components.reducer_mount.bolt_or_weld_specification",
+    "connected_components.reducer_mount.bolt_coordinates_mm",
+    "connected_components.reducer_mount.contact_or_bearing_footprint_mm",
+    "connected_components.reducer_mount.load_wrench_file_and_case_ids",
+    "connected_components.screw_bearing_housings.mounting_topology",
+    "connected_components.screw_bearing_housings.fastener_specification_and_coordinates",
+    "connected_components.screw_bearing_housings.load_wrench_file_and_case_ids",
+    "connected_components.cross_shaft_supports.mounting_topology",
+    "connected_components.cross_shaft_supports.fastener_specification_and_coordinates",
+    "connected_components.cross_shaft_supports.load_wrench_file_and_case_ids",
+    "connected_components.load_cell_and_support_pedestals.mounting_topology",
+    "connected_components.load_cell_and_support_pedestals.fastener_specification_and_coordinates",
+    "connected_components.load_cell_and_support_pedestals.load_wrench_file_and_case_ids",
+    "connected_components.other_attached_components.complete_mass_and_cg_register",
+    "connected_components.other_attached_components.load_wrench_file_and_case_ids",
+    "connected_components.portal_base_frame.member_section_and_material_register",
+    "connected_components.portal_base_frame.rail_to_transverse_joint_definition_reference",
+    "connected_components.portal_base_frame.transverse_to_upright_joint_definition_reference",
+    "connected_components.portal_base_frame.upper_crosshead_to_upright_joint_definition_reference",
+    "connected_components.portal_base_frame.base_foot_interface_definition_reference",
+    "connected_components.portal_base_frame.physical_floor_slab_anchor_and_support_load_path_reference",
+    "support_interface.four_standoff_contact_geometry_reference",
+    "support_interface.standoff_to_plate_connection",
+    "support_interface.standoff_to_frame_connection",
+    "support_interface.contact_or_bolt_preload_definition",
+    "support_interface.friction_coefficient_and_source",
+    "support_interface.support_stiffness_or_boundary_condition_reference",
+    "load_cases.governing_load_register_and_case_ids",
+    "load_cases.concurrent_force_and_moment_vectors_at_each_physical_interface",
+    "load_cases.reducer_and_motor_reaction_wrenches",
+    "load_cases.screw_and_bearing_reaction_wrenches",
+    "load_cases.cross_shaft_reaction_wrenches",
+    "load_cases.load_cell_and_actuator_support_wrenches",
+    "load_cases.component_self_weights_and_cg",
+    "load_cases.load_combinations_and_factors",
+    "load_cases.coordinate_system_and_sign_convention",
+    "analysis_definition.solver_and_version",
+    "analysis_definition.shell_or_solid_model_and_element_order",
+    "analysis_definition.contact_and_fastener_representation",
+    "analysis_definition.boundary_conditions_reference",
+    "analysis_definition.global_and_local_mesh_sizes_mm",
+    "analysis_definition.mesh_refinement_levels_mm",
+    "analysis_definition.convergence_acceptance_criteria",
+    "analysis_definition.geometric_and_material_nonlinearity",
+    "analysis_definition.local_notch_and_edge_stress_treatment",
+    "analysis_definition.fatigue_duty_and_assessment_method",
+    "fabrication_and_quality.plate_process_and_tolerances",
+    "fabrication_and_quality.hole_and_cutout_process",
+    "fabrication_and_quality.weld_procedure_and_inspection",
+    "fabrication_and_quality.surface_protection"
+  ],
+  "decision": "DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH",
+  "warning": "Geometry is only a CAD envelope. The base-foot proxies interpenetrate the transverse-member proxies and remain 11 mm above the decorative studio floor; neither defines a physical floor support or anchor. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."
+}

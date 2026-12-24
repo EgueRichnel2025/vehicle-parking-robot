@@ -1,0 +1,586 @@
+{
+  "study": "tr24x5_dual_support_module_v3",
+  "status": "V3_TWIN_20_47_SIDE_REDUCTIONS_WITH_TOOTHLESS_PITCH_CONE_ENVELOPES_NOT_GEAR_RATING",
+  "source_blends": {
+    "kinematic_module": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v1/tr24x5_dual_support_module_v1.blend",
+    "shaft_and_bearing_detail": "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/tr24x5_shaft_bearing_detail_v1.blend"
+  },
+  "blender_version": "5.2.6 LTS",
+  "units": "mm",
+  "architecture": {
+    "support_arms_per_tyre": 2,
+    "independent_lift_cassettes": 2,
+    "rollers_per_arm": 3,
+    "total_segmented_tread_rollers": 6,
+    "safety_rack_pawl_sets": 2,
+    "common_transverse_frame_ties": 2,
+    "shared_synchronising_shaft_axis": "X",
+    "right_angle_gearbox_envelopes": 2,
+    "central_motor_gearbox_envelope": 1,
+    "single_reference_tyre": true
+  },
+  "kinematics": {
+    "frames": 120,
+    "fps": 24,
+    "wedge_horizontal_travel_mm": 284.61478889536835,
+    "wedge_vertical_lift_mm": 40.0,
+    "screw_turns": 56.92295777907367,
+    "screw_rotation_frame_1_rad": 0.0,
+    "screw_rotation_frame_36_rad": 357.6574919586796,
+    "paired_screw_rotation_is_opposite": true,
+    "screw_roots_keep_v1_prescribed_animation": true,
+    "cross_shaft_and_motor_gear_animation": "not animated: gear ratio and motion law have not been selected"
+  },
+  "updated_drive_geometry": {
+    "screw_axes_x_mm": [
+      -440.0,
+      0.0
+    ],
+    "screw_root_core_length_mm": 620.0,
+    "screw_root_diameter_assumed_mm": 18.5,
+    "threaded_section_y_mm": [
+      -235.0,
+      225.0
+    ],
+    "fixed_7204_pair_centres_y_mm": [
+      -326.0,
+      -312.0
+    ],
+    "distal_NU204_centre_y_mm": 240.0,
+    "cross_shaft_length_mm": 516.5,
+    "cross_shaft_support_stations_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "gear_plane_y_mm": -263.0,
+    "input_shaft_bearing_centres_y_mm": [
+      -366.0,
+      -312.0
+    ],
+    "input_shaft_extension_length_mm": 27.0,
+    "input_shaft_envelope_y_bounds_mm": [
+      -413.0,
+      -263.0
+    ],
+    "input_shaft_envelope_length_mm": 150.0,
+    "cross_shaft_bounds_x_mm": [
+      -478.25,
+      38.25
+    ],
+    "cross_shaft_gear_stations_x_mm": [
+      -440.0,
+      -220.0,
+      0.0
+    ],
+    "cross_shaft_extension_each_end_vs_V2_mm": 7.25,
+    "overall_motor_to_screw_ratio": 2.35,
+    "lateral_reduction_module_mm": 1.5,
+    "lateral_reduction_teeth": [
+      20,
+      47
+    ]
+  },
+  "bearing_selection": {
+    "manufacturer": "SKF",
+    "status": "PRELIMINARY_CATALOGUE_CANDIDATES_NOT_PURCHASE_OR_MANUFACTURING_RELEASE",
+    "provisional_axial_load_per_screw_kN": 1.403865061864931,
+    "provisional_axial_load_source": "wheel_lift_mechanism_sizing_v1.json horizontal_force_per_wedge_N; not a measured load or complete bearing-equivalent load",
+    "items": [
+      {
+        "designation": "7204 BEGAP",
+        "manufacturer": "SKF",
+        "quantity": 6,
+        "function": "six individual bearings forming three DB/O pairs",
+        "notes": "40 degree contact; two adjacent universal-matchable bearings per DB/O pair; light preload condition to confirm at procurement",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "contact_angle_deg": 40,
+        "basic_dynamic_load_rating_kN": 14.3,
+        "basic_static_load_rating_kN": 8.15,
+        "universal_matching": true,
+        "published_matched_condition": "light preload",
+        "pair_arrangement": "DB/O back-to-back"
+      },
+      {
+        "designation": "NU 204 ECP",
+        "manufacturer": "SKF",
+        "quantity": 5,
+        "function": "floating radial supports",
+        "notes": "allows internal axial displacement both directions; published maximum 1 mm",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "basic_dynamic_load_rating_kN": 28.5,
+        "basic_static_load_rating_kN": 22.0,
+        "axial_displacement_both_directions": true,
+        "permissible_internal_axial_displacement_mm": 1.0
+      },
+      {
+        "designation": "6204",
+        "manufacturer": "SKF",
+        "quantity": 1,
+        "function": "motor-input locating deep-groove support",
+        "notes": "open deep-groove variant; seal and grease choice pending",
+        "bore_mm": 20,
+        "outer_diameter_mm": 47,
+        "width_mm": 14,
+        "basic_dynamic_load_rating_kN": 13.5,
+        "basic_static_load_rating_kN": 6.55,
+        "axial_load_both_directions": true
+      }
+    ],
+    "positions": {
+      "screw_shafts": "2 x (2 x 7204 BEGAP DB/O + 1 x NU 204 ECP)",
+      "cross_shaft": "2 x 7204 BEGAP DB/O central + 2 x NU 204 ECP at ends",
+      "motor_input": "1 x 6204 locating + 1 x NU 204 ECP floating"
+    },
+    "installation_envelopes_mm": {
+      "7204_BEGAP": {
+        "shaft_abutment_diameter_min": 25.6,
+        "housing_abutment_Da_max": 41.4,
+        "housing_abutment_Db_max": 42.8,
+        "fillet_ra_max": 1.0,
+        "fillet_rb_max": 0.6
+      },
+      "NU_204_ECP": {
+        "spacer_sleeve_diameter_min": 24.0,
+        "spacer_sleeve_diameter_max": 25.4,
+        "shaft_abutment_diameter_min": 28.0,
+        "housing_abutment_Da_max": 41.7,
+        "fillet_ra_max": 1.0,
+        "fillet_rb_max": 0.6
+      },
+      "6204": {
+        "shaft_abutment_diameter_min": 25.6,
+        "housing_abutment_Da_max": 41.4,
+        "fillet_ra_max": 1.0
+      }
+    },
+    "manufacturer_sources": {
+      "7204 BEGAP": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings/productid-7204%20BEGAP?failover=true",
+      "NU 204 ECP": "https://www.skf.com/uk/products/rolling-bearings/roller-bearings/cylindrical-roller-bearings/single-row-cylindrical-roller-bearings/productid-NU%20204%20ECP",
+      "6204": "https://www.skf.com/hr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6204"
+    }
+  },
+  "foundation": {
+    "plate_dimensions_mm": [
+      680.0,
+      790.0,
+      20.0
+    ],
+    "plate_centre_mm": [
+      -220.0,
+      -100.0,
+      -42.0
+    ],
+    "standoff_centres_x_mm": [
+      -520.0,
+      80.0
+    ],
+    "standoff_centres_y_mm": [
+      -455.0,
+      255.0
+    ],
+    "standoff_centre_z_mm": -60.0,
+    "status": "revised package envelope to place bearing mounting feet and the motor-input reducer on a common concept plate; no structural sizing"
+  },
+  "integration_actions": {
+    "removed_legacy_objects": [
+      "Synchronising drive | centre gearbox envelope",
+      "Synchronising drive | geared motor envelope",
+      "Synchronising drive | motor input coupling",
+      "Synchronising drive | transverse shaft schematic",
+      "TR24x5 drive | gearbox envelope",
+      "TR24x5 drive | gearbox envelope | paired",
+      "TR24x5 screw | 5 mm lead visual helix",
+      "TR24x5 screw | 5 mm lead visual helix | paired",
+      "TR24x5 screw | bearing block inner",
+      "TR24x5 screw | bearing block inner | paired",
+      "TR24x5 screw | bearing block outer",
+      "TR24x5 screw | bearing block outer | paired",
+      "TR24x5 screw | smooth axis envelope",
+      "TR24x5 screw | smooth axis envelope | paired"
+    ],
+    "appended_detail_object_count": 255,
+    "rotating_shaft_parts_attached_to_existing_v1_roots": {
+      "primary_x0": 17,
+      "paired_x_minus440": 17
+    },
+    "rotating_component_origin_policy": "each imported screw/rotating-part origin is moved onto its screw axis before parenting; Blender read-back confirms the saved screw roots and root cores remain coaxial through frame 36",
+    "screw_root_axis_pivots_mm": {
+      "primary_x0": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "paired_x_minus440": [
+        -440.0,
+        0.0,
+        12.0
+      ]
+    },
+    "legacy_right_angle_cases_retained_and_repositioned_mm": -3.0,
+    "legacy_520mm_screw_and_generic_bearing_blocks_removed": true,
+    "legacy_motor_and_centre_drive_envelopes_removed": true,
+    "motor_input_shaft_extension_added_mm": 27.0
+  },
+  "geometry_audit": {
+    "drive_gear_plane_y_mm": -263.0,
+    "cross_shaft_axis_y_mm": -263.0,
+    "right_angle_gearbox_centre_y_mm": -263.0,
+    "clearance_checks_y_mm": {
+      "screw_1_cartridge_to_crossshaft_left_bearing_housing_y_mm": 4.0,
+      "screw_2_cartridge_to_crossshaft_right_bearing_housing_y_mm": 4.0,
+      "crossshaft_centre_housing_to_motor_input_nu_housing_y_mm": 4.0,
+      "screw_1_cartridge_to_left_output_bevel_blank_y_mm": 13.30029296875,
+      "screw_2_cartridge_to_right_output_bevel_blank_y_mm": 13.30029296875,
+      "screw_1_cartridge_to_left_right_angle_case_y_mm": 9.0,
+      "screw_2_cartridge_to_right_right_angle_case_y_mm": 9.0
+    },
+    "minimum_reported_clearance_mm": 4.0,
+    "foundation_plate_bounds_mm": {
+      "x": [
+        -560.0,
+        120.0
+      ],
+      "y": [
+        -495.0,
+        295.0
+      ],
+      "z": [
+        -52.0,
+        -32.0
+      ]
+    },
+    "bearing_mounting_foot_count": 9,
+    "bearing_mounting_foot_checks": [
+      {
+        "name": "Cross shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Cross shaft | left SKF NU 204 ECP floating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Cross shaft | right SKF NU 204 ECP floating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Motor input | SKF 6204 locating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Motor input | SKF NU 204 ECP floating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      },
+      {
+        "name": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | mounting foot",
+        "bottom_z_mm": -32.0,
+        "inside_plate_xy": true,
+        "foot_to_plate_top_gap_mm": 0.0
+      }
+    ],
+    "foundation_standoff_count": 4,
+    "foundation_standoff_checks": [
+      {
+        "name": "Foundation standoff | X+80 Y+255",
+        "top_z_mm": -52.0,
+        "standoff_to_plate_bottom_gap_mm": 0.0
+      },
+      {
+        "name": "Foundation standoff | X+80 Y-455",
+        "top_z_mm": -52.0,
+        "standoff_to_plate_bottom_gap_mm": 0.0
+      },
+      {
+        "name": "Foundation standoff | X-520 Y+255",
+        "top_z_mm": -52.0,
+        "standoff_to_plate_bottom_gap_mm": 0.0
+      },
+      {
+        "name": "Foundation standoff | X-520 Y-455",
+        "top_z_mm": -52.0,
+        "standoff_to_plate_bottom_gap_mm": 0.0
+      }
+    ],
+    "foundation_seating_geometry": "all mounting feet meet the plate top; all four standoffs meet the plate underside; this is geometric contact only, not a structural joint design"
+  },
+  "limitations": [
+    "V2 combines the V1 paired-module motion scene and the separate V1 shaft/bearing detail scene; the integration is still a packaging concept.",
+    "The 2.5-module/20-tooth bevel blanks are smooth visual envelopes, not manufacturable gear teeth. No contact pattern, tooth root bending, backlash, ratio, efficiency or lubrication is established.",
+    "The cross shaft and central motor input are not animated because their ratios, phase and drive law have not been selected. Only the two screw roots preserve the prescribed V1 rotation.",
+    "The 4 mm minimum AABB clearance is an envelope check, not a tolerance analysis or proof of non-interference between detailed solids. Manufacturing tolerances, fasteners, deflections and assembly access remain open.",
+    "The foundation plate and feet have been brought into geometric contact only. Plate strength, standoff strength, bolt pattern, welds, chassis interfaces and fatigue have not been sized.",
+    "The SKF bearing references remain preliminary catalogue candidates. Fit, preload, internal contact, lubrication, life, static safety and supplier confirmation are unresolved.",
+    "Screw root diameter, thread profile and axial load remain assumptions. No combined bending/compression, shaft critical speed, fatigue or finite-element analysis is included.",
+    "The prescribed animation does not model torque transmission, elastic shaft twist, backlash, gear tooth contact, bearing deflection, lift force or physical safety interlocks.",
+    "No hardware has been fabricated, no vehicle has been lifted and no manufacturing or vehicle-lifting release follows from this V2 model.",
+    "The V3 lateral output gears are smooth, toothless pitch-cone annuli and outside-diameter marker rings. They do not contain involute/straight-bevel tooth profiles, root fillets, backlash or a manufacturable contact pattern.",
+    "The 20/47 integer ratio is 2.35:1, 0.326% above the target 2.34236; at a 1500 rpm motor speed limit the ideal lift time is about 8.026 s.",
+    "The cross-shaft span is increased from 496 to 516.5 mm to reach the new bevel pinion face planes. Its torsion, bending, critical speed, fatigue and support reactions must be recalculated for this new span.",
+    "The two right-angle gearbox enclosures are shown as wireframe envelopes only; no case walls, seal design, fasteners, retention details or structural attachments are provided.",
+    "Lewis values imported from the architecture screen are first-pass comparative screens, not ISO 10300/AGMA ratings or allowable-stress checks.",
+    "The motor, braking, thermal duty and gear mesh efficiency remain unvalidated. No physical gear train has been manufactured or tested."
+  ],
+  "files": {
+    "blend": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.blend",
+    "glb": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.glb",
+    "metadata": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+    "renders": [
+      "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/renders/retracted.png",
+      "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/renders/full_lift.png"
+    ]
+  },
+  "parent_assembly": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v2/tr24x5_dual_support_module_v2.blend",
+  "gear_architecture": {
+    "overall_motor_to_screw_ratio": 2.35,
+    "target_ratio": 2.342359224210625,
+    "ratio_error_percent": 0.3262,
+    "actual_integer_tooth_ratio": "47/20",
+    "reduction_location": "two lateral output bevel meshes, one per screw",
+    "lateral_output_pairs": {
+      "pinion_teeth": 20,
+      "gear_teeth": 47,
+      "module_mm": 1.5,
+      "face_width_mm": 8.0,
+      "pitch_diameter_pinion_mm": 30.0,
+      "pitch_diameter_gear_mm": 70.5,
+      "approx_outside_diameter_gear_mm": 71.6746654923,
+      "pitch_cone_pinion_deg": 23.052,
+      "pitch_cone_gear_deg": 66.948,
+      "cone_distance_mm": 38.279
+    },
+    "central_input_pair": {
+      "pinion_teeth": 20,
+      "gear_teeth": 20,
+      "module_mm": 2.5,
+      "face_width_mm": 10.0,
+      "ratio": 1.0
+    },
+    "motor_peak_speed_rpm_at_8s_trajectory": 1504.893,
+    "lift_time_at_1500rpm_limit_s": 8.026096,
+    "gear_toothed_geometry": "not modelled; imported mesh objects are smooth annular pitch-cone envelopes"
+  },
+  "gear_integration": {
+    "removed_legacy_bevel_blanks": [
+      "Screw 1 | TR24x5 stepped shaft | bevel gear blank m2.5 z20 schematic",
+      "Screw 2 | TR24x5 stepped shaft | bevel gear blank m2.5 z20 schematic",
+      "Cross shaft | left output bevel blank m2.5 z20",
+      "Cross shaft | central input bevel blank m2.5 z20",
+      "Cross shaft | right output bevel blank m2.5 z20",
+      "Motor input | mating bevel gear blank m2.5 z20"
+    ],
+    "new_gear_object_count": 12,
+    "new_gear_objects": [
+      "V3 Screw 1 | output bevel wheel 47T m1.5 | toothless pitch cone",
+      "V3 Screw 1 | 47T approximate outside-diameter rim",
+      "V3 Cross shaft | left output pinion 20T m1.5 | toothless pitch cone",
+      "V3 Cross shaft | left 20T approximate outside-diameter rim",
+      "V3 Screw 2 | output bevel wheel 47T m1.5 | toothless pitch cone",
+      "V3 Screw 2 | 47T approximate outside-diameter rim",
+      "V3 Cross shaft | right output pinion 20T m1.5 | toothless pitch cone",
+      "V3 Cross shaft | right 20T approximate outside-diameter rim",
+      "V3 Cross shaft | central input bevel gear 20T m2.5 | 1to1 toothless pitch cone",
+      "V3 Cross shaft | central 20T approximate outside-diameter rim",
+      "V3 Motor input | mating bevel pinion 20T m2.5 | 1to1 toothless pitch cone",
+      "V3 Motor input | 20T approximate outside-diameter rim"
+    ],
+    "lateral_reduction_pairs": [
+      {
+        "pair": "left",
+        "ratio": 2.35,
+        "small_pinion": "V3 Cross shaft | left output pinion 20T m1.5 | toothless pitch cone",
+        "large_wheel": "V3 Screw 1 | output bevel wheel 47T m1.5 | toothless pitch cone",
+        "axis_intersection_mm": [
+          -440.0,
+          -263.0,
+          12.0
+        ],
+        "pinion_outward_sign": -1,
+        "wheel_outward_sign": -1
+      },
+      {
+        "pair": "right",
+        "ratio": 2.35,
+        "small_pinion": "V3 Cross shaft | right output pinion 20T m1.5 | toothless pitch cone",
+        "large_wheel": "V3 Screw 2 | output bevel wheel 47T m1.5 | toothless pitch cone",
+        "axis_intersection_mm": [
+          0.0,
+          -263.0,
+          12.0
+        ],
+        "pinion_outward_sign": 1,
+        "wheel_outward_sign": -1
+      }
+    ],
+    "central_input_pair": {
+      "ratio": 1.0,
+      "pinion_teeth": 20,
+      "gear_teeth": 20,
+      "module_mm": 2.5,
+      "face_width_mm": 10.0,
+      "axis_intersection_mm": [
+        -220.0,
+        -263.0,
+        12.0
+      ]
+    },
+    "tooth_model": "all gear bodies are smooth, toothless annular pitch-cone envelopes; outside-diameter rims are approximate markers only"
+  },
+  "cross_shaft_extension": {
+    "old_crossshaft_span_mm": 496.0,
+    "new_crossshaft_span_mm": 516.5,
+    "new_crossshaft_bounds_x_mm": [
+      -478.25,
+      38.25
+    ],
+    "end_retainers_x_mm": [
+      -476.75,
+      36.75
+    ],
+    "extension_each_end_mm": 7.25,
+    "bearing_stations_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ]
+  },
+  "geometry_audit_v3": {
+    "cross_shaft_world_bounds_mm": {
+      "x": [
+        -478.25,
+        38.25
+      ],
+      "y": [
+        -272.0,
+        -254.0
+      ],
+      "z": [
+        3.0,
+        21.0
+      ]
+    },
+    "cross_shaft_dimensions_mm": [
+      516.5,
+      18.0,
+      18.0
+    ],
+    "end_retainer_centres_x_mm": [
+      -476.75,
+      36.75
+    ],
+    "end_retainer_x_bounds_mm": [
+      [
+        -478.25,
+        -475.25
+      ],
+      [
+        35.25,
+        38.25
+      ]
+    ],
+    "cross_shaft_support_stations_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "lateral_gear_axis_intersections_mm": [
+      [
+        -440.0,
+        -263.0,
+        12.0
+      ],
+      [
+        0.0,
+        -263.0,
+        12.0
+      ]
+    ],
+    "central_gear_axis_intersection_mm": [
+      -220.0,
+      -263.0,
+      12.0
+    ],
+    "lateral_gear_case_radial_size_mm": 79.67471844502322,
+    "lateral_gear_case_y_length_mm": 58.0,
+    "lateral_gear_case_to_foundation_top_gap_mm": 4.162667253854096,
+    "audit_scope": "Blender mesh world-space bounds and first-pass pitch-cone envelope checks; not tolerance, contact, or structural validation"
+  },
+  "gear_guard_envelopes": {
+    "side_cases": [
+      {
+        "side": "left",
+        "centre_mm": [
+          -440.0,
+          -263.0,
+          12.0
+        ],
+        "outer_dimensions_mm": [
+          79.67471844502322,
+          58.0,
+          79.67471844502322
+        ],
+        "wireframe_rod_count": 12
+      },
+      {
+        "side": "right",
+        "centre_mm": [
+          0.0,
+          -263.0,
+          12.0
+        ],
+        "outer_dimensions_mm": [
+          79.67471844502322,
+          58.0,
+          79.67471844502322
+        ],
+        "wireframe_rod_count": 12
+      }
+    ],
+    "radial_size_mm": 79.67471844502322,
+    "radial_clearance_each_side_mm": 4.0,
+    "case_to_foundation_top_gap_mm": 4.162667253854096,
+    "construction": "12-edge wireframe guard envelope only; no solid housing walls, seals, fasteners or structural mounts are designed"
+  },
+  "gear_architecture_screen": {
+    "source": "simulation/results/tr24x5_bevel_ratio_architectures_v1/tr24x5_bevel_ratio_architectures_v1.json",
+    "selected_candidate": "reduction_at_two_lateral_outputs / module 1.5",
+    "analytical_worst_arm_Lewis_MPa_reduction_mesh": 99.53276423740293,
+    "analytical_worst_arm_Lewis_MPa_central_1to1_mesh": 46.63804632618855,
+    "screen_status": "comparative Lewis/package screen only"
+  }
+}
