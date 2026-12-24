@@ -1,0 +1,128 @@
+{
+  "title": "Front arm V8 \u2014 matched saddle relief for separate C-weld scenario solids",
+  "status": "GEOMETRIC_RELIEF_SCENARIO_CREATED_PENDING_INDEPENDENT_REOPEN_VALIDATION",
+  "baseline_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v8_joint_assembly_v1.blend",
+  "baseline_scene_sha256": "6b7ac81136e051ad2b97203f663b6e4ee04f068190c0de016919f7e7cc1a6284",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v8_joint_assembly_fusion_relief_v1.blend",
+  "output_scene_sha256": "9726a0d6aefe594b5810bf46675fe82263ded6aadecaef929e07c4f051335d40",
+  "output_render": "assets/renders/front_arm_v8_joint_assembly_fusion_relief_v1/joint_assembly_fusion_relief.png",
+  "scenario": {
+    "rhs_outer_width_mm": 76.0,
+    "rhs_outer_height_mm": 88.0,
+    "rhs_wall_mm": 4.5,
+    "rhs_outer_corner_radius_mm": 4.5,
+    "saddle_plate_mm": 12.0,
+    "interface_gap_mm": 0.0,
+    "saddle_x_mm": [
+      3.0,
+      25.0
+    ],
+    "weld_leg_mm_assumed_not_selected": 3.0,
+    "junction_radius_mm_scenario": 2.0,
+    "runout_mm_scenario": 3.0
+  },
+  "relief_operation": {
+    "method": "Two sequential Blender Exact Boolean DIFFERENCE operations, one for each assumed bead solid.",
+    "target_component": "SADDLE_U_R12_MATCHED_FUSION_RELIEF_SCENARIO",
+    "cutter_components": [
+      "WELD_LEFT_CONTINUOUS_C",
+      "WELD_RIGHT_CONTINUOUS_C"
+    ],
+    "baseline_saddle_volume_mm3": 40321.21452713779,
+    "relieved_saddle_volume_mm3": 40311.76386828005,
+    "removed_saddle_volume_mm3": 9.450658857735107,
+    "removed_volume_per_side_mm3": 4.725329428867553,
+    "expected_effect": "Remove the exact volume occupied by each bead proxy so separate saddle and bead solids no longer volumetrically overlap."
+  },
+  "mesh_statistics": {
+    "baseline_saddle": {
+      "vertices": 64,
+      "edges": 96,
+      "faces": 34,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 40321.21452713779,
+      "euler_characteristic": 2,
+      "bvh_nonadjacent_overlap_pairs": 0,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "relieved_saddle": {
+      "vertices": 1197,
+      "edges": 1897,
+      "faces": 702,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 40311.76386828005,
+      "euler_characteristic": 2,
+      "bvh_nonadjacent_overlap_pairs": 0,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "welds": {
+      "WELD_LEFT_CONTINUOUS_C": {
+        "vertices": 683,
+        "edges": 1365,
+        "faces": 684,
+        "boundary_edges": 0,
+        "loose_edges": 0,
+        "non_manifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 289.6891420678183,
+        "euler_characteristic": 2,
+        "bvh_nonadjacent_overlap_pairs": 0,
+        "closed_manifold": true,
+        "positive_volume": true
+      },
+      "WELD_RIGHT_CONTINUOUS_C": {
+        "vertices": 683,
+        "edges": 1365,
+        "faces": 684,
+        "boundary_edges": 0,
+        "loose_edges": 0,
+        "non_manifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 289.68914210808487,
+        "euler_characteristic": 2,
+        "bvh_nonadjacent_overlap_pairs": 0,
+        "closed_manifold": true,
+        "positive_volume": true
+      }
+    },
+    "rhs": {
+      "vertices": 512,
+      "edges": 1024,
+      "faces": 512,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "connected_components": 1,
+      "signed_volume_mm3": 137542.83042963204,
+      "euler_characteristic": 0,
+      "bvh_nonadjacent_overlap_pairs": 520,
+      "closed_manifold": true,
+      "positive_volume": true
+    }
+  },
+  "scope": {
+    "physical_measurement": false,
+    "weld_size_selected": false,
+    "weld_profile_qualified": false,
+    "fit_acceptance": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "limitations": [
+    "The relief is a Boolean packaging/fusion-zone geometry scenario, not an approved weld preparation or machining drawing.",
+    "The assumed 3 mm equal-leg bead, run-out, junction radius, RHS section and saddle thickness are not selected or physically measured.",
+    "Exact geometric complementarity does not establish weld penetration, metallurgy, WPS/PQR, inspection, strength, fatigue or distortion.",
+    "The RHS/saddle nominal zero-gap interface still requires a real fit/tolerance and conforming interface formulation.",
+    "No V5 host compatibility, vehicle load path, FEA, manufacturing or vehicle lifting is authorized."
+  ]
+}

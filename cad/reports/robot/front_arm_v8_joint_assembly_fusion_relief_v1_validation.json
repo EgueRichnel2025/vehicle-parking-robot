@@ -1,0 +1,123 @@
+{
+  "study": "front_arm_v8_joint_assembly_fusion_relief_v1_validation",
+  "status": "INDEPENDENT_REOPEN_GEOMETRY_SCREEN_PASSED_NOT_ENGINEERING_RELEASE",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/front_arm_v8_joint_assembly_fusion_relief_v1.blend",
+  "source_geometry_report": "cad/reports/robot/front_arm_v8_joint_assembly_fusion_relief_v1.json",
+  "mesh_statistics": {
+    "RHS_76x88x4p5_R4p5_SCENARIO": {
+      "vertices": 512,
+      "edges": 1024,
+      "faces": 512,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "signed_volume_mm3": 137542.83042963207,
+      "connected_components": 1,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "SADDLE_U_R12_MATCHED_FUSION_RELIEF_SCENARIO": {
+      "vertices": 1197,
+      "edges": 1897,
+      "faces": 702,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "signed_volume_mm3": 40311.76386828006,
+      "connected_components": 1,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "WELD_LEFT_CONTINUOUS_C": {
+      "vertices": 683,
+      "edges": 1365,
+      "faces": 684,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "signed_volume_mm3": 289.68914206781835,
+      "connected_components": 1,
+      "closed_manifold": true,
+      "positive_volume": true
+    },
+    "WELD_RIGHT_CONTINUOUS_C": {
+      "vertices": 683,
+      "edges": 1365,
+      "faces": 684,
+      "boundary_edges": 0,
+      "loose_edges": 0,
+      "non_manifold_edges": 0,
+      "signed_volume_mm3": 289.6891421080849,
+      "connected_components": 1,
+      "closed_manifold": true,
+      "positive_volume": true
+    }
+  },
+  "pair_intersection_results": {
+    "rhs_to_saddle": {
+      "intersection_vertices": 24,
+      "intersection_faces": 20,
+      "intersection_volume_mm3": 1.5095400832812122e-10
+    },
+    "saddle_to_left_weld": {
+      "intersection_vertices": 162,
+      "intersection_faces": 126,
+      "intersection_volume_mm3": 1.0772185266095776e-08
+    },
+    "saddle_to_right_weld": {
+      "intersection_vertices": 160,
+      "intersection_faces": 126,
+      "intersection_volume_mm3": 2.7169525250121062e-08
+    },
+    "left_weld_to_right_weld": {
+      "intersection_vertices": 0,
+      "intersection_faces": 0,
+      "intersection_volume_mm3": 0.0
+    }
+  },
+  "rhs_side_plane_checks": {
+    "LEFT": {
+      "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+      "minimum_outward_clearance_mm": -1.2218952178955078e-06
+    },
+    "RIGHT": {
+      "all_bead_vertices_on_or_outside_rhs_outer_side_plane": true,
+      "minimum_outward_clearance_mm": -1.2218952178955078e-06
+    }
+  },
+  "checks": {
+    "RHS_76x88x4p5_R4p5_SCENARIO_closed_manifold": true,
+    "SADDLE_U_R12_MATCHED_FUSION_RELIEF_SCENARIO_closed_manifold": true,
+    "WELD_LEFT_CONTINUOUS_C_closed_manifold": true,
+    "WELD_RIGHT_CONTINUOUS_C_closed_manifold": true,
+    "RHS_76x88x4p5_R4p5_SCENARIO_positive_volume": true,
+    "SADDLE_U_R12_MATCHED_FUSION_RELIEF_SCENARIO_positive_volume": true,
+    "WELD_LEFT_CONTINUOUS_C_positive_volume": true,
+    "WELD_RIGHT_CONTINUOUS_C_positive_volume": true,
+    "relieved_saddle_is_single_component": true,
+    "relief_volume_matches_builder_report_within_0p02mm3": true,
+    "rhs_to_saddle_below_1e-6_mm3": true,
+    "saddle_to_left_weld_below_1e-6_mm3": true,
+    "saddle_to_right_weld_below_1e-6_mm3": true,
+    "left_weld_to_right_weld_below_1e-6_mm3": true,
+    "left_bead_rhs_side_plane_screen_passes": true,
+    "right_bead_rhs_side_plane_screen_passes": true,
+    "all_engineering_authorizations_false": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "Exact Boolean complementarity verifies only the generated tessellated scenario; it does not define a real weld preparation or fusion boundary.",
+    "The RHS/bead contact uses an analytic side-plane half-space screen because the interface is coplanar; Boolean contact volume alone is ambiguous.",
+    "No physical dimensions, section certificates, weld procedure, weld size, material properties, structural calculation, fatigue, FEA or fabrication release is established.",
+    "No V5 attachment compatibility or vehicle lifting authorization is implied."
+  ],
+  "authorization": {
+    "fit_accepted": false,
+    "weld_size_selected": false,
+    "weld_code_checked": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  }
+}
