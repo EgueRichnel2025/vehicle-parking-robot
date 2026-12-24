@@ -26,6 +26,8 @@ Le gabarit `simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plat
 
 Résultat actualisé : 56/56 entrées requises manquantes. La porte n'autorise pas encore le calcul local. Même complète, elle n'autorise qu'une revue indépendante de la formulation du modèle avant lancement du solveur.
 
+Le rapport expose également les constats géométriques du registre des interfaces : neuf empreintes de pieds, un dégagement plan minimal de 15 mm autour de la réservation du réducteur, deux interpénétrations de 80 × 680 × 15 mm entre pieds inférieurs visuels et traverses, ainsi qu'un écart de 11 mm entre ces pieds et le plan décoratif `STUDIO FLOOR`. Ces valeurs décrivent des enveloppes de CAO ; elles ne définissent aucun appui physique au sol.
+
 ## Données à obtenir
 
 1. Plans et détails de fixation du réducteur, des deux paliers de vis, des supports d'arbre, des cellules de charge et des piédestaux.

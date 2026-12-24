@@ -63,3 +63,21 @@ def test_base_frame_inputs_missing_prevent_readiness_even_when_other_fields_are_
     assert result['missing_field_count']==5
     assert all(item.startswith('connected_components.portal_base_frame.') for item in result['missing_fields'])
     assert result['solver_execution_performed'] is False
+
+
+def test_readiness_report_exposes_base_frame_proxy_interference_and_floor_gap():
+    register=json.loads((ROOT/'simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json').read_text())
+    result=AUDIT['audit'](TEMPLATE, register)
+    geometry=result['known_geometry']['base_frame_support_path']
+    assert geometry['bearing_foot_count']==9
+    assert geometry['minimum_bearing_foot_to_reducer_relief_planar_clearance_mm']==15.0
+    assert geometry['minimum_bearing_foot_to_plate_outer_edge_clearance_mm']==42.0
+    assert geometry['rail_to_transverse_proxy_overlap_count']==4
+    assert geometry['transverse_to_upright_geometric_contact_count']==2
+    assert geometry['base_foot_proxy_interference_count']==2
+    assert geometry['base_foot_proxy_interference_dimensions_xyz_mm']==[[80.0,680.0,15.0],[80.0,680.0,15.0]]
+    assert geometry['studio_floor_gap_to_base_foot_proxy_mm']==11.0
+    assert geometry['anchor_marker_count']==4
+    assert geometry['anchor_markers_embedded_inside_transverse_proxy'] is True
+    assert geometry['interpretation']=='CAD_PROXY_GEOMETRY_ONLY_NOT_A_PHYSICAL_SUPPORT_OR_ANCHOR_MODEL'
+    assert result['status']=='BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS'

@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT_INPUT=ROOT/"simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json"
 DEFAULT_OUTPUT=ROOT/"simulation/results/tr24x5_v3_module_foundation_plate_fea_readiness_v1/tr24x5_v3_module_foundation_plate_fea_readiness_v1.json"
+DEFAULT_JOINT_REGISTER=ROOT/"simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json"
 REQUIRED={
  "material":["specification_and_grade","certificate_or_source","young_modulus_mpa","poisson_ratio","yield_strength_mpa","ultimate_strength_mpa"],
  "connected_components.reducer_mount":["mounting_topology","bolt_or_weld_specification","bolt_coordinates_mm","contact_or_bearing_footprint_mm","load_wrench_file_and_case_ids"],
@@ -20,7 +21,31 @@ REQUIRED={
  "fabrication_and_quality":["plate_process_and_tolerances","hole_and_cutout_process","weld_procedure_and_inspection","surface_protection"]
 }
 def missing(v): return v is None or v=="" or v==[] or v=={}
-def audit(d):
+def geometry_summary(register):
+ frame=register["portal_base_frame_interfaces"]
+ feet=register["bearing_foot_joints"]
+ relief_clearances=[f["plate_contact_geometry_reference"]["plate_planform_inclusion_check"]["reducer_relief_planar_clearance_mm"] for f in feet]
+ edge_clearances=[value for f in feet for value in f["plate_contact_geometry_reference"]["plate_planform_inclusion_check"]["outer_edge_clearance_xy_mm"].values()]
+ foot_overlaps=frame["base_member_to_foot_envelope_interactions"]
+ floor=frame["studio_floor_reference"]
+ markers=frame["base_frame_anchor_marker_references"]
+ return {
+  "bearing_foot_count":len(feet),
+  "bearing_foot_contact_planes_z_portal_mm":sorted({f["plate_contact_geometry_reference"]["foot_lower_face_z_portal_mm"] for f in feet}),
+  "minimum_bearing_foot_to_reducer_relief_planar_clearance_mm":min(relief_clearances),
+  "minimum_bearing_foot_to_plate_outer_edge_clearance_mm":min(edge_clearances),
+  "base_proxy_member_count":len(frame["members"]),
+  "rail_to_transverse_proxy_overlap_count":len(frame["rail_to_transverse_member_interfaces"]),
+  "transverse_to_upright_geometric_contact_count":len(frame["transverse_member_to_upright_interfaces"]),
+  "base_foot_proxy_interference_count":len(foot_overlaps),
+  "base_foot_proxy_interference_dimensions_xyz_mm":[x["proxy_overlap_dimensions_xyz_mm"] for x in foot_overlaps],
+  "studio_floor_geometry_status":floor["geometry_status"],
+  "studio_floor_gap_to_base_foot_proxy_mm":floor["minimum_gap_to_base_foot_envelopes_mm"],
+  "anchor_marker_count":len(markers),
+  "anchor_markers_embedded_inside_transverse_proxy":all(x["marker_to_member_geometry"]["marker_aabb_contained_by_transverse_proxy"] for x in markers),
+  "interpretation":"CAD_PROXY_GEOMETRY_ONLY_NOT_A_PHYSICAL_SUPPORT_OR_ANCHOR_MODEL"
+ }
+def audit(d, register=None):
  out=[]
  for group,fields in REQUIRED.items():
   node=d
@@ -28,7 +53,11 @@ def audit(d):
    node=node.get(part,{}) if isinstance(node,dict) else {}
   for field in fields:
    if missing(node.get(field) if isinstance(node,dict) else None): out.append(f"{group}.{field}")
- return {"case":"tr24x5_v3_module_foundation_plate_fea_readiness_v1","status":"BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS" if out else "READY_FOR_INDEPENDENT_MODEL_FORMULATION_REVIEW","solver_execution_performed":False,"known_geometry":{"plate_nominal_thickness_mm":20.0,"remaining_local_thickness_mm":13.9,"relief_open_edge":"X_positive","standoff_count":4},"required_field_count":sum(map(len,REQUIRED.values())),"missing_field_count":len(out),"missing_fields":out,"decision":"DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH" if out else "REVIEW_MODEL_FORMULATION_AND_BOUNDARY_CONDITIONS_BEFORE_SOLVER_RUN","warning":"Geometry is only a CAD envelope. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."}
+ if register is None:
+  register=json.loads(DEFAULT_JOINT_REGISTER.read_text())
+ geom=geometry_summary(register)
+ return {"case":"tr24x5_v3_module_foundation_plate_fea_readiness_v1","status":"BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS" if out else "READY_FOR_INDEPENDENT_MODEL_FORMULATION_REVIEW","solver_execution_performed":False,"known_geometry":{"plate_nominal_thickness_mm":20.0,"remaining_local_thickness_mm":13.9,"relief_open_edge":"X_positive","standoff_count":4,"base_frame_support_path":geom},"required_field_count":sum(map(len,REQUIRED.values())),"missing_field_count":len(out),"missing_fields":out,"decision":"DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH" if out else "REVIEW_MODEL_FORMULATION_AND_BOUNDARY_CONDITIONS_BEFORE_SOLVER_RUN","warning":"Geometry is only a CAD envelope. The base-foot proxies interpenetrate the transverse-member proxies and remain 11 mm above the decorative studio floor; neither defines a physical floor support or anchor. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."}
+
 def main():
  p=argparse.ArgumentParser();p.add_argument('--input',type=Path,default=DEFAULT_INPUT);p.add_argument('--output',type=Path,default=DEFAULT_OUTPUT);a=p.parse_args();r=audit(json.loads(a.input.read_text()));a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n');print(json.dumps(r,indent=2,ensure_ascii=False))
 if __name__=='__main__':main()

@@ -6,7 +6,36 @@
     "plate_nominal_thickness_mm": 20.0,
     "remaining_local_thickness_mm": 13.9,
     "relief_open_edge": "X_positive",
-    "standoff_count": 4
+    "standoff_count": 4,
+    "base_frame_support_path": {
+      "bearing_foot_count": 9,
+      "bearing_foot_contact_planes_z_portal_mm": [
+        96.0
+      ],
+      "minimum_bearing_foot_to_reducer_relief_planar_clearance_mm": 15.0,
+      "minimum_bearing_foot_to_plate_outer_edge_clearance_mm": 42.0,
+      "base_proxy_member_count": 8,
+      "rail_to_transverse_proxy_overlap_count": 4,
+      "transverse_to_upright_geometric_contact_count": 2,
+      "base_foot_proxy_interference_count": 2,
+      "base_foot_proxy_interference_dimensions_xyz_mm": [
+        [
+          80.0,
+          680.0,
+          15.0
+        ],
+        [
+          80.0,
+          680.0,
+          15.0
+        ]
+      ],
+      "studio_floor_geometry_status": "DECORATIVE_SCENE_FLOOR_NOT_A_SURVEYED_WORKSHOP_SLAB",
+      "studio_floor_gap_to_base_foot_proxy_mm": 11.0,
+      "anchor_marker_count": 4,
+      "anchor_markers_embedded_inside_transverse_proxy": true,
+      "interpretation": "CAD_PROXY_GEOMETRY_ONLY_NOT_A_PHYSICAL_SUPPORT_OR_ANCHOR_MODEL"
+    }
   },
   "required_field_count": 56,
   "missing_field_count": 56,
@@ -69,5 +98,5 @@
     "fabrication_and_quality.surface_protection"
   ],
   "decision": "DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH",
-  "warning": "Geometry is only a CAD envelope. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."
+  "warning": "Geometry is only a CAD envelope. The base-foot proxies interpenetrate the transverse-member proxies and remain 11 mm above the decorative studio floor; neither defines a physical floor support or anchor. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."
 }
