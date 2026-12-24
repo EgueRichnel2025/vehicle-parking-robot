@@ -582,6 +582,40 @@ def test_audit_reports_non_list_input_architectures_without_crashing():
     assert result["missing_architectures"] == ["A", "B", "C"]
 
 
+def test_input_criterion_region_types_must_match_the_required_contract():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["criteria"][0]["required_access_region_type"] = "STATIC_BOX"
+    result = audit.audit(data, review)
+    assert "INPUT_CRITERION_REGION_TYPE_MISMATCH_assembly_sequence" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_each_check_access_region_type_must_match_its_criterion():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"][0]["access_region_type"] = "STATIC_BOX"
+    result = audit.audit(data, review)
+    check = result["architecture_results"][0]["checks"][0]
+    assert check["declared_access_region_type"] == "STATIC_BOX"
+    assert check["expected_access_region_type"] == "SWEPT_ASSEMBLY_ENVELOPE"
+    assert "ACCESS_REGION_TYPE_DOES_NOT_MATCH_CRITERION" in check["issues"]
+    assert check["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_TYPE_MISMATCH_A_INDEX_0_assembly_sequence" in result["schema_issues"]
+
+
+def test_missing_input_criteria_list_is_a_schema_error():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["criteria"] = None
+    result = audit.audit(data, review)
+    assert "INPUT_CRITERIA_NOT_A_LIST" in result["schema_issues"]
+    assert "MISSING_INPUT_CRITERIA:assembly_sequence,bolt_tool_access,corrosion_protection,maintenance_access,ndt_access,visual_inspection,weld_torch_access" in result["schema_issues"]
+
+
 def test_input_schema_and_case_must_match_the_audit_contract():
     audit = module()
     review = json.loads(REVIEW.read_text(encoding="utf-8"))

@@ -22,6 +22,15 @@ TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
 INPUT_SCHEMA = "tr24x5_v3_base_foot_access_geometry_input_template_v1"
 INPUT_CASE = "tr24x5_v3_base_foot_access_geometry_v1"
 INPUT_UNITS = "mm"
+REQUIRED_ACCESS_REGION_TYPES = {
+    "assembly_sequence": "SWEPT_ASSEMBLY_ENVELOPE",
+    "weld_torch_access": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE",
+    "bolt_tool_access": "TOOL_AND_COUNTERHOLD_ENVELOPE",
+    "visual_inspection": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE",
+    "ndt_access": "NDT_PROBE_AND_OPERATOR_ENVELOPE",
+    "maintenance_access": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE",
+    "corrosion_protection": "PREPARATION_AND_COATING_ACCESS_ENVELOPE",
+}
 TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 
@@ -684,6 +693,42 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
     declared_frame = data.get("coordinate_frame") if isinstance(data.get("coordinate_frame"), dict) else {}
     if declared_frame.get("name") != TARGET_COORDINATE_FRAME:
         schema_issues_frame.append("TARGET_COORDINATE_FRAME_MISMATCH")
+
+    input_criteria = data.get("criteria")
+    if not isinstance(input_criteria, list):
+        schema_issues_frame.append("INPUT_CRITERIA_NOT_A_LIST")
+        input_criteria = []
+    input_criterion_ids: list[str] = []
+    for criterion_index, criterion in enumerate(input_criteria):
+        if not isinstance(criterion, dict):
+            schema_issues_frame.append(f"INPUT_CRITERION_NOT_AN_OBJECT_INDEX_{criterion_index}")
+            continue
+        criterion_id = criterion.get("id")
+        if not isinstance(criterion_id, str) or not criterion_id.strip():
+            schema_issues_frame.append(f"INVALID_INPUT_CRITERION_ID_INDEX_{criterion_index}")
+            continue
+        criterion_id = criterion_id.strip()
+        input_criterion_ids.append(criterion_id)
+        expected_region_type = REQUIRED_ACCESS_REGION_TYPES.get(criterion_id)
+        if expected_region_type is None:
+            schema_issues_frame.append(f"UNEXPECTED_INPUT_CRITERION_{criterion_id}")
+        elif criterion.get("required_access_region_type") != expected_region_type:
+            schema_issues_frame.append(f"INPUT_CRITERION_REGION_TYPE_MISMATCH_{criterion_id}")
+    input_criterion_counts: dict[str, int] = {}
+    for criterion_id in input_criterion_ids:
+        input_criterion_counts[criterion_id] = input_criterion_counts.get(criterion_id, 0) + 1
+    duplicate_input_criteria = sorted(
+        criterion_id for criterion_id, count in input_criterion_counts.items() if count > 1
+    )
+    if duplicate_input_criteria:
+        schema_issues_frame.append(f"DUPLICATE_INPUT_CRITERIA:{','.join(duplicate_input_criteria)}")
+    missing_input_criteria = sorted(set(REQUIRED_ACCESS_REGION_TYPES) - set(input_criterion_ids))
+    unexpected_input_criteria = sorted(set(input_criterion_ids) - set(REQUIRED_ACCESS_REGION_TYPES))
+    if missing_input_criteria:
+        schema_issues_frame.append(f"MISSING_INPUT_CRITERIA:{','.join(missing_input_criteria)}")
+    if unexpected_input_criteria:
+        schema_issues_frame.append(f"UNEXPECTED_INPUT_CRITERIA:{','.join(unexpected_input_criteria)}")
+
     raw_architectures = data.get("architectures")
     if not isinstance(raw_architectures, list):
         root_schema_issues.append("INPUT_ARCHITECTURES_NOT_A_LIST")
@@ -716,6 +761,22 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         else:
             checks = raw_checks
         check_results = [audit_check(check, code, i) for i, check in enumerate(checks)]
+        for check_index, (check, check_result) in enumerate(zip(checks, check_results)):
+            if not isinstance(check, dict):
+                continue
+            raw_criterion_id = check.get("criterion_id")
+            criterion_id = raw_criterion_id.strip() if isinstance(raw_criterion_id, str) else None
+            expected_region_type = REQUIRED_ACCESS_REGION_TYPES.get(criterion_id)
+            declared_region_type = check.get("access_region_type")
+            check_result["declared_access_region_type"] = declared_region_type
+            check_result["expected_access_region_type"] = expected_region_type
+            if expected_region_type is not None and declared_region_type != expected_region_type:
+                issue = "ACCESS_REGION_TYPE_DOES_NOT_MATCH_CRITERION"
+                check_result["issues"].append(issue)
+                check_result["geometry_result"] = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+                schema_issues.append(
+                    f"ACCESS_REGION_TYPE_MISMATCH_{code}_INDEX_{check_index}_{criterion_id}"
+                )
         all_checks.extend(check_results)
 
         criterion_ids: list[str] = []
