@@ -675,6 +675,32 @@ def test_registration_residual_and_rms_remain_finite_for_large_finite_coordinate
     assert abs(metrics["registration_rms_residual_mm"] - expected) / expected < 1e-12
 
 
+def test_registration_extreme_finite_coordinates_are_not_mislabeled_as_collinear():
+    audit = module()
+    transform = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    points = [
+        [-1e308, 0, 0],
+        [1e308, 0, 0],
+        [0, 1e308, 0],
+        [0, 0, 1e308],
+    ]
+    pairs = [
+        {
+            "point_id": f"P{index + 1}",
+            "local_xyz_mm": point,
+            "portal_global_xyz_mm": point,
+        }
+        for index, point in enumerate(points)
+    ]
+    metrics, missing, issues = audit.verify_transform_registration(transform, pairs, 1e308)
+    assert missing == []
+    assert "LOCAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE" in issues
+    assert "PORTAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE" in issues
+    assert "LOCAL_REGISTRATION_POINTS_COLLINEAR" not in issues
+    assert "PORTAL_REGISTRATION_POINTS_COLLINEAR" not in issues
+    assert metrics["registration_status"] == "INVALID_REGISTRATION_EVIDENCE"
+
+
 def test_registration_point_pairs_must_be_a_list():
     check = valid_check()
     region = _local_registration_region()

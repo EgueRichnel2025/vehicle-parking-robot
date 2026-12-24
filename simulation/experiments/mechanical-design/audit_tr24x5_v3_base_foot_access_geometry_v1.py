@@ -275,14 +275,16 @@ def verify_transform_registration(
     metrics["registration_portal_minimum_spacing_mm"] = portal_diagnostics["minimum_spacing_mm"]
     local_spread = local_diagnostics["spread_index"]
     portal_spread = portal_diagnostics["spread_index"]
-    if 3 <= len(local_points) and (
-        local_spread is None or local_spread <= 64.0 * math.ulp(1.0)
-    ):
-        issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
-    if 3 <= len(portal_points) and (
-        portal_spread is None or portal_spread <= 64.0 * math.ulp(1.0)
-    ):
-        issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
+    if len(local_points) >= 3:
+        if local_spread is None:
+            issues.append("LOCAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE")
+        elif local_spread <= 64.0 * math.ulp(1.0):
+            issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
+    if len(portal_points) >= 3:
+        if portal_spread is None:
+            issues.append("PORTAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE")
+        elif portal_spread <= 64.0 * math.ulp(1.0):
+            issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
     if len(local_points) < 3 or len(portal_points) < 3:
         missing.append("at_least_three_valid_non_collinear_registration_point_pairs")
     if issues:
