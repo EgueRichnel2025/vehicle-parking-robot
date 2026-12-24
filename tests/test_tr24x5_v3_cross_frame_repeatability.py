@@ -862,12 +862,149 @@ def test_constant_environmental_context_does_not_create_covariance_sensitivity()
     assert temperature["covariance_comparison"] is None
 
 
+
+def _combined_context_input(pair_count=24):
+    pair_ids = tuple(f"P{index + 1}" for index in range(pair_count))
+    data = _input()
+    data["local_campaign"] = _campaign("LOCAL-COMBINED", MODEL.LOCAL_FRAME, "P1", (0.0, 0.0, 0.0), pair_ids)
+    data["portal_global_campaign"] = _campaign("PORTAL-COMBINED", MODEL.PORTAL_FRAME, "P1", (0.0, 0.0, 0.0), tuple(reversed(pair_ids)))
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["acquisition_sequence"] = int(record["pair_id"][1:])
+    for index, pair_id in enumerate(pair_ids):
+        t = float(index)
+        env = {
+            "local": {
+                "ambient_temperature_c": 22.0 + np.sin(2.0 * np.pi * t / 7.0) + 0.15 * np.cos(2.0 * np.pi * t / 5.0),
+                "relative_humidity_percent": 48.0 + 4.0 * np.sin(2.0 * np.pi * t / 5.0 + 0.3),
+                "ambient_pressure_kpa": 100.0 + 0.25 * np.cos(2.0 * np.pi * t / 9.0 + 0.5),
+                "instrument_temperature_c": 24.0 + 0.5 * np.sin(2.0 * np.pi * t / 6.0 + 0.7),
+            },
+            "portal_global": {
+                "ambient_temperature_c": 23.0 + np.cos(2.0 * np.pi * t / 8.0 + 0.2),
+                "relative_humidity_percent": 51.0 + 3.0 * np.cos(2.0 * np.pi * t / 7.0 + 0.6),
+                "ambient_pressure_kpa": 100.4 + 0.2 * np.sin(2.0 * np.pi * t / 10.0 + 0.4),
+                "instrument_temperature_c": 25.0 + 0.4 * np.cos(2.0 * np.pi * t / 5.5 + 0.8),
+            },
+        }
+        state_local = "SETUP-A" if index < 12 else "SETUP-B"
+        mount_local = "MOUNT-1" if index % 4 < 2 else "MOUNT-2"
+        state_portal = f"PORTAL-SETUP-{index % 3}"
+        mount_portal = "PORTAL-MOUNT-A" if index % 5 < 3 else "PORTAL-MOUNT-B"
+        for frame_label, campaign, frame in (
+            ("local", data["local_campaign"], MODEL.LOCAL_FRAME),
+            ("portal_global", data["portal_global_campaign"], MODEL.PORTAL_FRAME),
+        ):
+            record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == pair_id)
+            sequence = index + 1
+            context = {
+                **env[frame_label],
+                "environmental_sensor_reference": f"sensor-register/{frame}/ENV-01",
+                "environmental_evidence_reference": f"environment-log/{frame}/pair-{sequence}",
+                "environmental_recorded_at": f"2026-12-24T09:{sequence:02d}:00Z",
+                "setup_state_id": state_local if frame_label == "local" else state_portal,
+                "mounting_state_id": mount_local if frame_label == "local" else mount_portal,
+                "setup_state_evidence_reference": f"setup-log/{frame}/pair-{sequence}",
+                "intervention_since_previous_pair": (
+                    sequence in {5, 13, 21} if frame_label == "local" else sequence in {8, 16, 24}
+                ),
+            }
+            if context["intervention_since_previous_pair"]:
+                context["intervention_evidence_reference"] = f"intervention-log/{frame}/pair-{sequence}"
+            record["acquisition_context"] = context
+            # Context and state effects enter the coordinates alongside
+            # repeatability noise; no synthetic result is treated as field data.
+            values = list(env[frame_label].values())
+            setup_effect = 1.2 if context["setup_state_id"] != sorted({state_local, state_portal})[0] else 0.0
+            noise = np.asarray([
+                0.08 * np.sin(1.7 * t + 0.2),
+                0.06 * np.cos(1.3 * t + 0.5),
+                0.05 * np.sin(2.1 * t + 0.8),
+            ])
+            xyz = np.asarray([10.0, 20.0, 30.0]) + 0.12 * np.asarray(values[:3]) + setup_effect + noise
+            if frame_label == "portal_global":
+                xyz += np.asarray([80.0, 150.0, 170.0])
+            record["points"]["P1"] = xyz.tolist()
+    return data
+
+
+def test_combined_condition_covariance_sensitivity_fits_joint_additive_context_model():
+    data = _combined_context_input()
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    assert diagnostics["status"] == "COMBINED_CONDITION_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert diagnostics["available"] is True
+    assert diagnostics["paired_round_count"] == 24
+    assert diagnostics["design_rank"] == diagnostics["design_column_count_including_intercept"]
+    assert diagnostics["residual_degrees_of_freedom"] >= 3
+    assert "local:ambient_temperature_c" in diagnostics["predictor_names"]
+    assert "portal_global:instrument_temperature_c" in diagnostics["predictor_names"]
+    assert any(name.startswith("local:setup_state_id=") for name in diagnostics["predictor_names"])
+    assert any(name.startswith("portal_global:mounting_state_id=") for name in diagnostics["predictor_names"])
+    assert "local:declared_intervention_boundary" in diagnostics["predictor_names"]
+    assert diagnostics["covariance_comparison"]["joint_covariance_frobenius_change_mm2"] > 0.0
+    assert diagnostics["covariance_comparison"]["cross_frame_covariance_frobenius_change_mm2"] > 0.0
+    residual_covariance = np.asarray(diagnostics["residual_covariance_mm2"])
+    assert np.linalg.eigvalsh(residual_covariance).min() >= -1e-10
+    assert diagnostics["interaction_terms_included"] is False
+    assert "NO_CAUSAL_CLAIM" in diagnostics["interpretation"]
+
+
+def test_combined_condition_covariance_sensitivity_blocks_small_sample_overfit():
+    data = _add_acquisition_context(_input())
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    assert diagnostics["status"] == "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RESIDUAL_DEGREES_OF_FREEDOM"
+    assert diagnostics["available"] is False
+    assert diagnostics["paired_round_count"] == 4
+    assert diagnostics["covariance_comparison"] is None
+
+
+def test_combined_condition_covariance_sensitivity_reports_collinear_predictors():
+    data = _combined_context_input(8)
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            context = record["acquisition_context"]
+            for field in MODEL.ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+                context[field] = 20.0 + float(sequence)
+            context["setup_state_id"] = "ONLY-STATE"
+            context["mounting_state_id"] = "ONLY-MOUNT"
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    assert diagnostics["status"] == "NOT_COMPUTABLE_RANK_DEFICIENT_COMBINED_CONTEXT_DESIGN"
+    assert diagnostics["available"] is False
+    assert diagnostics["design_rank"] < diagnostics["design_column_count_including_intercept"]
+    assert diagnostics["covariance_comparison"] is None
+
+
+def test_combined_condition_covariance_sensitivity_omits_partial_predictors_without_imputation():
+    data = _combined_context_input()
+    next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == "P3")["acquisition_context"].pop("ambient_pressure_kpa")
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    assert diagnostics["status"] == "COMBINED_CONDITION_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    omitted = next(item for item in diagnostics["predictor_coverage"] if item["candidate_predictor"] == "local:ambient_pressure_kpa")
+    assert omitted["status"] == "OMITTED_INCOMPLETE_CONTEXT_COVERAGE"
+    assert omitted["recorded_pair_count"] == 23
+    assert "local:ambient_pressure_kpa" not in diagnostics["predictor_names"]
+
+
+def test_combined_condition_covariance_sensitivity_is_independent_of_json_row_order():
+    data = _combined_context_input()
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    assert actual == expected
+
+
 def test_acquisition_context_is_optional_and_reports_not_provided():
     candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
     diagnostics = candidate["acquisition_context_sensitivity"]
     assert diagnostics["status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
     assert diagnostics["available"] is False
     assert diagnostics["campaign_summaries"]["local"]["pair_count_with_any_context"] == 0
+    combined = diagnostics["combined_condition_covariance_sensitivity"]
+    assert combined["status"] == "NOT_COMPUTABLE_NO_ELIGIBLE_CONTEXT_PREDICTORS"
+    assert combined["available"] is False
+    assert combined["covariance_comparison"] is None
 
 
 def test_empty_acquisition_context_object_is_not_counted_as_recorded_context():
@@ -879,6 +1016,10 @@ def test_empty_acquisition_context_object_is_not_counted_as_recorded_context():
     assert diagnostics["status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
     assert diagnostics["available"] is False
     assert diagnostics["campaign_summaries"]["local"]["pair_count_with_any_context"] == 0
+    combined = diagnostics["combined_condition_covariance_sensitivity"]
+    assert combined["status"] == "NOT_COMPUTABLE_NO_ELIGIBLE_CONTEXT_PREDICTORS"
+    assert combined["available"] is False
+    assert combined["covariance_comparison"] is None
 
 
 def test_acquisition_context_partial_coverage_is_reported_without_imputation():

@@ -611,6 +611,205 @@ def _acquisition_context_diagnostics(
                 })
             categorical_covariance_sensitivity.append(diagnostic)
 
+    # Joint additive model: assess how the combination of sequence trend,
+    # fully observed environmental covariates, configuration states and
+    # documented intervention boundaries changes the joint/cross-frame
+    # covariance. All coordinates and predictors use the same complete pairs.
+    combined_pair_count = len(pair_order)
+    combined_features: list[np.ndarray] = []
+    combined_feature_names: list[str] = []
+    combined_feature_specs: list[dict[str, Any]] = []
+    predictor_coverage: list[dict[str, Any]] = []
+
+    sequences = np.asarray(
+        [local_campaign["pair_sequences"][pair_id] for pair_id in pair_order],
+        dtype=float,
+    )
+    sequence_scale = float(np.std(sequences))
+    if sequence_scale > 0.0:
+        combined_features.append((sequences - float(np.mean(sequences))) / sequence_scale)
+        combined_feature_names.append("acquisition_sequence_linear_trend")
+        combined_feature_specs.append({
+            "feature": "acquisition_sequence_linear_trend",
+            "kind": "STANDARDIZED_CONTINUOUS",
+            "mean": float(np.mean(sequences)),
+            "scale": sequence_scale,
+        })
+
+    for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign)):
+        contexts = campaign.get("pair_contexts", {})
+        for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+            values_present = [contexts.get(pair_id, {}).get(field) for pair_id in pair_order]
+            if any(value is None for value in values_present):
+                predictor_coverage.append({
+                    "candidate_predictor": f"{frame_label}:{field}",
+                    "status": "OMITTED_INCOMPLETE_CONTEXT_COVERAGE",
+                    "recorded_pair_count": sum(value is not None for value in values_present),
+                    "expected_pair_count": combined_pair_count,
+                })
+                continue
+            values = np.asarray(values_present, dtype=float)
+            unique_count = int(len(np.unique(values)))
+            if unique_count < 3:
+                predictor_coverage.append({
+                    "candidate_predictor": f"{frame_label}:{field}",
+                    "status": "OMITTED_INSUFFICIENT_CONTEXT_VARIATION",
+                    "recorded_pair_count": combined_pair_count,
+                    "distinct_value_count": unique_count,
+                })
+                continue
+            center = float(np.mean(values))
+            scale = float(np.std(values))
+            if scale <= 0.0:
+                continue
+            feature_name = f"{frame_label}:{field}"
+            combined_features.append((values - center) / scale)
+            combined_feature_names.append(feature_name)
+            combined_feature_specs.append({
+                "feature": feature_name,
+                "kind": "STANDARDIZED_CONTINUOUS",
+                "mean": center,
+                "scale": scale,
+                "distinct_value_count": unique_count,
+            })
+            predictor_coverage.append({
+                "candidate_predictor": feature_name,
+                "status": "INCLUDED_FULL_COVERAGE_AND_VARIATION",
+                "recorded_pair_count": combined_pair_count,
+                "distinct_value_count": unique_count,
+            })
+
+        for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+            states = [contexts.get(pair_id, {}).get(state_field) for pair_id in pair_order]
+            if any(state is None for state in states):
+                predictor_coverage.append({
+                    "candidate_predictor": f"{frame_label}:{state_field}",
+                    "status": "OMITTED_INCOMPLETE_STATE_COVERAGE",
+                    "recorded_pair_count": sum(state is not None for state in states),
+                    "expected_pair_count": combined_pair_count,
+                })
+                continue
+            counts = {state: states.count(state) for state in set(states)}
+            if len(counts) < 2 or any(count < 2 for count in counts.values()):
+                predictor_coverage.append({
+                    "candidate_predictor": f"{frame_label}:{state_field}",
+                    "status": "OMITTED_REQUIRES_TWO_STATES_WITH_TWO_PAIRS_EACH",
+                    "state_group_sizes": counts,
+                })
+                continue
+            baseline_state = sorted(counts)[0]
+            for state in sorted(counts):
+                if state == baseline_state:
+                    continue
+                feature_name = f"{frame_label}:{state_field}={state}"
+                indicator = np.asarray([1.0 if value == state else 0.0 for value in states])
+                combined_features.append(indicator)
+                combined_feature_names.append(feature_name)
+                combined_feature_specs.append({
+                    "feature": feature_name,
+                    "kind": "CATEGORICAL_REFERENCE_DUMMY",
+                    "reference_state": baseline_state,
+                    "state": state,
+                    "group_sizes": counts,
+                })
+            predictor_coverage.append({
+                "candidate_predictor": f"{frame_label}:{state_field}",
+                "status": "INCLUDED_CATEGORICAL_FIXED_EFFECTS",
+                "state_group_sizes": counts,
+                "reference_state": baseline_state,
+            })
+
+        intervention_values = [
+            contexts.get(pair_id, {}).get("intervention_since_previous_pair")
+            for pair_id in pair_order
+        ]
+        if all(isinstance(value, bool) for value in intervention_values) and len(set(intervention_values)) > 1:
+            feature_name = f"{frame_label}:declared_intervention_boundary"
+            combined_features.append(np.asarray([1.0 if value else 0.0 for value in intervention_values]))
+            combined_feature_names.append(feature_name)
+            combined_feature_specs.append({
+                "feature": feature_name,
+                "kind": "DECLARED_EVENT_INDICATOR",
+                "true_pair_ids": [pair_id for pair_id, value in zip(pair_order, intervention_values) if value],
+            })
+            predictor_coverage.append({
+                "candidate_predictor": feature_name,
+                "status": "INCLUDED_DOCUMENTED_INTERVENTION_BOUNDARY",
+                "true_pair_count": sum(intervention_values),
+            })
+        elif any(value is not None for value in intervention_values):
+            predictor_coverage.append({
+                "candidate_predictor": f"{frame_label}:declared_intervention_boundary",
+                "status": "OMITTED_INCOMPLETE_OR_CONSTANT_EVENT_FLAG",
+                "recorded_pair_count": sum(value is not None for value in intervention_values),
+                "expected_pair_count": combined_pair_count,
+            })
+
+    # The intercept is always present. Acquisition sequence is included when
+    # it varies; at least one context/event predictor must also be available.
+    combined_design = np.column_stack([np.ones(combined_pair_count), *combined_features]) if combined_features else np.ones((combined_pair_count, 1))
+    design_rank = int(np.linalg.matrix_rank(combined_design)) if combined_pair_count else 0
+    predictor_count = int(combined_design.shape[1] - 1)
+    residual_df = combined_pair_count - design_rank
+    combined_diagnostic: dict[str, Any] = {
+        "method": "JOINT_ADDITIVE_OLS_RESIDUAL_COVARIANCE_WITH_DOCUMENTED_CONTEXT_AND_SEQUENCE",
+        "status": "NOT_COMPUTABLE_NO_ELIGIBLE_CONTEXT_PREDICTORS",
+        "available": False,
+        "paired_round_count": combined_pair_count,
+        "minimum_pair_count": 8,
+        "minimum_residual_degrees_of_freedom": 3,
+        "predictor_count_excluding_intercept": predictor_count,
+        "design_column_count_including_intercept": int(combined_design.shape[1]),
+        "design_rank": design_rank,
+        "residual_degrees_of_freedom": residual_df,
+        "predictor_names": combined_feature_names,
+        "predictor_specifications": combined_feature_specs,
+        "predictor_coverage": predictor_coverage,
+        "interaction_terms_included": False,
+        "covariance_comparison": None,
+        "coordinate_fit_r_squared": [],
+        "interpretation": (
+            "DESCRIPTIVE_ADDITIVE_MODEL_ONLY; NO_CAUSAL_CLAIM; NO_NONLINEAR_OR_INTERACTION_EFFECTS; "
+            "NO_AUTOMATIC_CORRECTION_OR_POINT_EXCLUSION"
+        ),
+    }
+    context_predictor_count = sum(
+        name != "acquisition_sequence_linear_trend" for name in combined_feature_names
+    )
+    if context_predictor_count == 0:
+        combined_diagnostic["status"] = "NOT_COMPUTABLE_NO_ELIGIBLE_CONTEXT_PREDICTORS"
+    elif combined_pair_count < 8 or residual_df < 3:
+        combined_diagnostic["status"] = "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RESIDUAL_DEGREES_OF_FREEDOM"
+    elif design_rank < combined_design.shape[1]:
+        combined_diagnostic["status"] = "NOT_COMPUTABLE_RANK_DEFICIENT_COMBINED_CONTEXT_DESIGN"
+    else:
+        coefficients, _, _, _ = np.linalg.lstsq(combined_design, joint_observations, rcond=None)
+        residuals = joint_observations - combined_design @ coefficients
+        residual_covariance = (residuals.T @ residuals) / residual_df
+        residual_covariance = (residual_covariance + residual_covariance.T) / 2.0
+        raw_covariance = np.atleast_2d(np.cov(joint_observations, rowvar=False, ddof=1))
+        total_ss = np.sum((joint_observations - joint_observations.mean(axis=0)) ** 2, axis=0)
+        residual_ss = np.sum(residuals ** 2, axis=0)
+        parameter_names = local_parameter_order + portal_parameter_order
+        coordinate_r_squared = [
+            {"parameter": name, "r_squared": None if total_ss[index] <= 0.0 else float(1.0 - residual_ss[index] / total_ss[index])}
+            for index, name in enumerate(parameter_names)
+        ]
+        combined_diagnostic.update({
+            "status": "COMBINED_CONDITION_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+            "available": True,
+            "covariance_comparison": covariance_change_summary(raw_covariance, residual_covariance),
+            "coordinate_fit_r_squared": coordinate_r_squared,
+            "median_coordinate_r_squared": float(np.median([item["r_squared"] for item in coordinate_r_squared if item["r_squared"] is not None])) if any(item["r_squared"] is not None for item in coordinate_r_squared) else None,
+            "residual_covariance_mm2": residual_covariance.tolist(),
+            "interpretation": (
+                "DESCRIPTIVE_ADDITIVE_RESIDUAL_COVARIANCE_ON_IDENTICAL_COMPLETE_PAIRS; "
+                "CONDITIONAL_MODEL_SENSITIVITY_NOT_PRIMARY_ESTIMATE; NO_CAUSAL_CLAIM; "
+                "NO_NONLINEAR_OR_INTERACTION_EFFECTS; NO_AUTOMATIC_CORRECTION_OR_POINT_EXCLUSION"
+            ),
+        })
+        combined_diagnostic["available"] = True
+
     return {
         "status": (
             "ACQUISITION_CONTEXT_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
@@ -624,6 +823,7 @@ def _acquisition_context_diagnostics(
         "paired_environment_differences": paired_environment_differences,
         "environmental_covariance_sensitivity": covariance_context_sensitivity,
         "configuration_state_covariance_sensitivity": categorical_covariance_sensitivity,
+        "combined_condition_covariance_sensitivity": combined_diagnostic,
         "interpretation": (
             "DESCRIPTIVE_ONLY_NO_TEMPERATURE_CORRECTION_NO_AUTOMATIC_POINT_EXCLUSION; "
             "ASSOCIATION_DOES_NOT_ESTABLISH_CAUSALITY_AND_MAY_BE_CONFOUNDED"
