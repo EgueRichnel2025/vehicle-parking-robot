@@ -1,5 +1,6 @@
-import json
+import copy, json, runpy
 from pathlib import Path
+import pytest
 ROOT=Path(__file__).resolve().parents[1]
 RESULT=ROOT/"simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json"
 def data(): return json.loads(RESULT.read_text())
@@ -166,3 +167,26 @@ def test_frame_register_geometry_is_sourced_from_the_cad_manifest():
         if member['member_id'] in source_feet:
             assert member['centre_portal_xyz_mm']==source_feet[member['member_id']]['centre_portal_xyz_mm']
             assert member['envelope_dimensions_xyz_mm']==source_feet[member['member_id']]['envelope_dimensions_xyz_mm']
+
+
+def test_frame_register_fails_closed_when_manifest_loses_a_required_proxy():
+    manifest_path=ROOT/'cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json'
+    manifest=json.loads(manifest_path.read_text())
+    build_frame=runpy.run_path(str(ROOT/'simulation/experiments/mechanical-design/build_tr24x5_v3_joint_definition_input_register_v1.py'))['build_portal_base_frame_register']
+    broken=copy.deepcopy(manifest)
+    broken['geometry']['base_foot_envelope_proxies'].pop()
+    with pytest.raises(ValueError,match='2 longitudinal rails'):
+        build_frame(broken)
+
+def test_frame_register_fails_closed_on_invalid_proxy_dimensions_and_markers():
+    manifest_path=ROOT/'cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json'
+    manifest=json.loads(manifest_path.read_text())
+    build_frame=runpy.run_path(str(ROOT/'simulation/experiments/mechanical-design/build_tr24x5_v3_joint_definition_input_register_v1.py'))['build_portal_base_frame_register']
+    broken=copy.deepcopy(manifest)
+    broken['geometry']['base_frame_proxy_members'][0]['envelope_dimensions_xyz_mm'][0]=0
+    with pytest.raises(ValueError,match='Invalid proxy geometry'):
+        build_frame(broken)
+    broken=copy.deepcopy(manifest)
+    broken['geometry']['base_anchor_marker_references'].pop()
+    with pytest.raises(ValueError,match='exactly four'):
+        build_frame(broken)

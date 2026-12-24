@@ -55,8 +55,43 @@ def build_portal_base_frame_register(manifest):
     transverse=[dict(x) for x in member_specs if x["member_group"]=="transverse_base"]
     uprights=[dict(x) for x in member_specs if x["member_group"]=="upright"]
     base_feet=[dict(x) for x in g["base_foot_envelope_proxies"]]
+    markers=g.get("base_anchor_marker_references")
+    floor_spec=g.get("studio_floor_reference")
     if (len(longitudinal),len(transverse),len(uprights),len(base_feet)) != (2,2,2,2):
         raise ValueError("CAD manifest must define 2 longitudinal rails, 2 transverse members, 2 uprights and 2 base-foot envelopes")
+    if not isinstance(markers,list) or len(markers)!=4:
+        raise ValueError("CAD manifest must define exactly four visual anchor-marker references")
+    if not isinstance(floor_spec,dict):
+        raise ValueError("CAD manifest must define a separate studio-floor scene reference")
+    proxy_specs=longitudinal+transverse+uprights+base_feet
+    ids=[x.get("member_id") for x in proxy_specs]
+    if len(set(ids))!=len(ids) or any(not isinstance(x,str) or not x for x in ids):
+        raise ValueError("CAD manifest proxy member IDs must be unique and non-empty")
+    for spec in proxy_specs:
+        centre=spec.get("centre_portal_xyz_mm")
+        dims=spec.get("envelope_dimensions_xyz_mm")
+        if (not isinstance(centre,list) or len(centre)!=3 or
+            not isinstance(dims,list) or len(dims)!=3 or
+            any(not isinstance(v,(int,float)) or not math.isfinite(v) for v in centre+dims) or
+            any(v<=0 for v in dims)):
+            raise ValueError(f"Invalid proxy geometry in CAD manifest: {spec.get('member_id')}")
+    for marker in markers:
+        centre=marker.get("centre_portal_xyz_mm") if isinstance(marker,dict) else None
+        radius=marker.get("radius_mm") if isinstance(marker,dict) else None
+        depth=marker.get("depth_mm") if isinstance(marker,dict) else None
+        if (not marker.get("marker_id") or not marker.get("builder_node") or
+            not isinstance(centre,list) or len(centre)!=3 or
+            any(not isinstance(v,(int,float)) or not math.isfinite(v) for v in centre) or
+            not isinstance(radius,(int,float)) or not math.isfinite(radius) or radius<=0 or
+            not isinstance(depth,(int,float)) or not math.isfinite(depth) or depth<=0):
+            raise ValueError("CAD manifest contains an invalid visual anchor-marker reference")
+    floor_centre=floor_spec.get("centre_portal_xyz_mm")
+    floor_dims=floor_spec.get("envelope_dimensions_xyz_mm")
+    if (not floor_spec.get("builder_node") or not isinstance(floor_centre,list) or len(floor_centre)!=3 or
+        not isinstance(floor_dims,list) or len(floor_dims)!=3 or
+        any(not isinstance(v,(int,float)) or not math.isfinite(v) for v in floor_centre+floor_dims) or
+        any(v<=0 for v in floor_dims)):
+        raise ValueError("CAD manifest studio-floor scene geometry is invalid")
     members = []
     for member in longitudinal + transverse + uprights + base_feet:
         members.append({**member,
@@ -140,7 +175,6 @@ def build_portal_base_frame_register(manifest):
           "joint_definition":empty_frame_joint(),
           "status":"GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
         })
-    floor_spec=g["studio_floor_reference"]
     floor_centre=floor_spec["centre_portal_xyz_mm"]
     floor_dimensions=floor_spec["envelope_dimensions_xyz_mm"]
     floor_bounds=bounds_from_centre(floor_centre,floor_dimensions)
@@ -158,7 +192,7 @@ def build_portal_base_frame_register(manifest):
       "interpretation":"SCENE_BACKGROUND_ONLY_NO_PHYSICAL_FLOOR_CONTACT_OR_FOUNDATION_BOUNDARY_CONDITION"
     }
     anchors=[]
-    for marker in g["base_anchor_marker_references"]:
+    for marker in markers:
         x,y,_=marker["centre_portal_xyz_mm"]
         side="left" if x < 0 else "right"
         member=transverse_by_side[side]
