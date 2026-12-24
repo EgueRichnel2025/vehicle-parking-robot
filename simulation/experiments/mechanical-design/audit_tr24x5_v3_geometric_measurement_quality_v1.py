@@ -1,0 +1,814 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Fail-closed quality and traceability audit for TR24x5 V3 coordinate measurements."""
+from __future__ import annotations
+
+import csv
+import json
+import math
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = (
+    ROOT / "simulation/inputs/mechanical-design/"
+    "tr24x5_v3_geometric_measurement_quality_input_template_v1.json"
+)
+OUT_DIR = ROOT / "simulation/results/tr24x5_v3_geometric_measurement_quality_v1"
+OUT_JSON = OUT_DIR / "tr24x5_v3_geometric_measurement_quality_audit_v1.json"
+OUT_CSV = OUT_DIR / "tr24x5_v3_geometric_measurement_quality_records_v1.csv"
+UNCERTAINTY_TYPES = {"STANDARD_UNCERTAINTY", "EXPANDED_UNCERTAINTY"}
+UNCERTAINTY_BASES = {
+    "CALIBRATION_CERTIFICATE",
+    "INSTRUMENT_SPECIFICATION",
+    "REPEATABILITY_STUDY",
+    "ENGINEERING_ESTIMATE",
+}
+
+
+def _filled(value: Any) -> bool:
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, tuple, set)):
+        return bool(value) and any(_filled(item) for item in value)
+    if isinstance(value, dict):
+        return bool(value) and any(_filled(key) and _filled(item) for key, item in value.items())
+    return True
+
+
+def _json_safe(value: Any) -> Any:
+    """Replace non-finite numbers recursively so invalid input remains reportable as strict JSON."""
+    if isinstance(value, float):
+        return value if math.isfinite(value) else None
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
+
+
+def _required_text_fields(
+    item: dict[str, Any],
+    fields: tuple[str, ...],
+    prefix: str,
+    missing: list[str],
+    issues: list[str],
+) -> None:
+    for field in fields:
+        value = item.get(field)
+        if value is None or (isinstance(value, str) and not value.strip()):
+            missing.append(f"{prefix}.{field}" if prefix else field)
+        elif not isinstance(value, str):
+            issue = (
+                f"{prefix.upper()}_INVALID_{field.upper()}_TYPE"
+                if prefix else f"INVALID_{field.upper()}_TYPE"
+            )
+            issues.append(issue)
+
+
+def _iso_date(value: Any) -> date | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        return None
+    return parsed if parsed.isoformat() == value else None
+
+
+def _finite_number(
+    value: Any, *, positive: bool = False, nonnegative: bool = False
+) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not math.isfinite(parsed):
+        return None
+    if positive and parsed <= 0.0:
+        return None
+    if nonnegative and parsed < 0.0:
+        return None
+    return parsed
+
+
+def _point3(value: Any) -> list[float] | None:
+    if not isinstance(value, list) or len(value) != 3:
+        return None
+    parsed = [_finite_number(item) for item in value]
+    if any(item is None for item in parsed):
+        return None
+    return [float(item) for item in parsed]
+
+
+def _instrument_audit(instruments: Any) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    by_id: dict[str, dict[str, Any]] = {}
+    issues: list[dict[str, Any]] = []
+    if not isinstance(instruments, list):
+        return {}, [{
+            "index": None,
+            "status": "INVALID_INSTRUMENT_REGISTER",
+            "issues": ["INSTRUMENT_REGISTER_NOT_A_LIST"],
+            "missing_fields": [],
+        }]
+    serial_owners: dict[str, str] = {}
+    for index, item in enumerate(instruments):
+        if not isinstance(item, dict):
+            issues.append({
+                "index": index,
+                "status": "INVALID_INSTRUMENT_RECORD",
+                "issues": ["INSTRUMENT_NOT_AN_OBJECT"],
+                "missing_fields": [],
+            })
+            continue
+        instrument_id = item.get("instrument_id")
+        if not isinstance(instrument_id, str) or not instrument_id.strip():
+            invalid_id = not (instrument_id is None or isinstance(instrument_id, str))
+            issues.append({
+                "index": index,
+                "status": (
+                    "INVALID_INSTRUMENT_RECORD" if invalid_id
+                    else "INCOMPLETE_INSTRUMENT_RECORD"
+                ),
+                "issues": ["INVALID_INSTRUMENT_ID_TYPE"] if invalid_id else [],
+                "missing_fields": [] if invalid_id else ["instrument_id"],
+            })
+            continue
+        instrument_id = instrument_id.strip()
+        missing: list[str] = []
+        record_issues: list[str] = []
+        _required_text_fields(
+            item,
+            (
+                "instrument_type", "manufacturer", "model", "serial_number",
+                "calibration_certificate_reference", "resolution_source_reference",
+            ),
+            "instrument", missing, record_issues,
+        )
+        for field in ("calibration_date", "calibration_valid_until", "resolution_mm"):
+            if not _filled(item.get(field)):
+                missing.append(field)
+        calibration_date = _iso_date(item.get("calibration_date"))
+        valid_until = _iso_date(item.get("calibration_valid_until"))
+        if _filled(item.get("calibration_date")) and calibration_date is None:
+            record_issues.append("INVALID_CALIBRATION_DATE")
+        if _filled(item.get("calibration_valid_until")) and valid_until is None:
+            record_issues.append("INVALID_CALIBRATION_VALID_UNTIL")
+        if calibration_date and valid_until and calibration_date > valid_until:
+            record_issues.append("CALIBRATION_VALIDITY_INTERVAL_INVERTED")
+        resolution = _finite_number(item.get("resolution_mm"), positive=True)
+        if _filled(item.get("resolution_mm")) and resolution is None:
+            record_issues.append("INVALID_INSTRUMENT_RESOLUTION_MM")
+        serial = item.get("serial_number")
+        if isinstance(serial, str) and serial.strip():
+            serial = serial.strip()
+            if serial in serial_owners:
+                record_issues.append("DUPLICATE_INSTRUMENT_SERIAL_NUMBER")
+            else:
+                serial_owners[serial] = instrument_id
+        if instrument_id in by_id:
+            record_issues.append("DUPLICATE_INSTRUMENT_ID")
+        if record_issues:
+            status = "INVALID_INSTRUMENT_RECORD"
+        elif missing:
+            status = "INCOMPLETE_INSTRUMENT_RECORD"
+        else:
+            status = "INSTRUMENT_REGISTERED_CALIBRATION_REVIEW_REQUIRED"
+        normalized = {
+            **item,
+            "instrument_id": instrument_id,
+            "calibration_date_parsed": calibration_date,
+            "calibration_valid_until_parsed": valid_until,
+            "resolution_mm_parsed": resolution,
+            "instrument_record_status": status,
+            "instrument_missing_fields": missing,
+            "instrument_issues": record_issues,
+        }
+        if instrument_id not in by_id:
+            by_id[instrument_id] = normalized
+        if missing or record_issues:
+            issues.append({
+                "index": index, "instrument_id": instrument_id, "status": status,
+                "issues": record_issues, "missing_fields": missing,
+            })
+    return by_id, issues
+
+
+def _audit_acceptance_criteria(criteria: Any) -> tuple[dict[str, Any], list[str], list[str]]:
+    if not isinstance(criteria, dict):
+        return {}, [], ["ACCEPTANCE_CRITERIA_NOT_AN_OBJECT"]
+    normalized: dict[str, Any] = {}
+    missing: list[str] = []
+    issues: list[str] = []
+    minimum = criteria.get("minimum_repetitions_per_point")
+    if minimum is None:
+        missing.append("minimum_repetitions_per_point")
+    elif isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1:
+        issues.append("INVALID_MINIMUM_REPETITIONS_PER_POINT")
+    else:
+        normalized["minimum_repetitions_per_point"] = minimum
+    normalized["maximum_estimated_uncertainty_type"] = None
+    for key, reference_key in (
+        ("maximum_estimated_uncertainty_mm", "uncertainty_limit_source_reference"),
+        ("maximum_repeatability_range_mm", "repeatability_limit_source_reference"),
+    ):
+        raw = criteria.get(key)
+        if raw is None:
+            normalized[key] = None
+            if _filled(criteria.get(reference_key)):
+                issues.append(f"{reference_key.upper()}_WITHOUT_NUMERIC_LIMIT")
+            continue
+        parsed = _finite_number(raw, nonnegative=True)
+        if parsed is None:
+            issues.append(f"INVALID_{key.upper()}")
+            continue
+        normalized[key] = parsed
+        if not _filled(criteria.get(reference_key)):
+            missing.append(reference_key)
+        elif not isinstance(criteria.get(reference_key), str):
+            issues.append(f"INVALID_{reference_key.upper()}_TYPE")
+        if key == "maximum_estimated_uncertainty_mm":
+            uncertainty_type = criteria.get("maximum_estimated_uncertainty_type")
+            if not _filled(uncertainty_type):
+                missing.append("maximum_estimated_uncertainty_type")
+            elif not isinstance(uncertainty_type, str) or uncertainty_type not in UNCERTAINTY_TYPES:
+                issues.append("INVALID_MAXIMUM_ESTIMATED_UNCERTAINTY_TYPE")
+            else:
+                normalized["maximum_estimated_uncertainty_type"] = uncertainty_type
+    if (
+        criteria.get("maximum_estimated_uncertainty_mm") is None
+        and _filled(criteria.get("maximum_estimated_uncertainty_type"))
+    ):
+        issues.append("UNCERTAINTY_LIMIT_TYPE_WITHOUT_NUMERIC_LIMIT")
+    if (
+        normalized.get("maximum_repeatability_range_mm") is not None
+        and normalized.get("minimum_repetitions_per_point") is not None
+        and normalized["minimum_repetitions_per_point"] < 2
+    ):
+        issues.append("REPEATABILITY_LIMIT_REQUIRES_AT_LEAST_TWO_REPETITIONS")
+    return normalized, missing, issues
+
+
+
+def _audit_coordinate_bounds(value: Any) -> tuple[dict[str, Any] | None, list[str], list[str]]:
+    if value is None:
+        return None, [], []
+    if not isinstance(value, dict):
+        return None, [], ["COORDINATE_BOUNDS_NOT_AN_OBJECT"]
+    raw_min = value.get("bounds_min_xyz_mm")
+    raw_max = value.get("bounds_max_xyz_mm")
+    reference = value.get("source_reference")
+    if raw_min is None and raw_max is None and not _filled(reference):
+        return None, [], []
+    missing: list[str] = []
+    issues: list[str] = []
+    minimum = _point3(raw_min)
+    maximum = _point3(raw_max)
+    if minimum is None:
+        if raw_min is None:
+            missing.append("coordinate_bounds.bounds_min_xyz_mm")
+        else:
+            issues.append("INVALID_COORDINATE_BOUNDS_MIN")
+    if maximum is None:
+        if raw_max is None:
+            missing.append("coordinate_bounds.bounds_max_xyz_mm")
+        else:
+            issues.append("INVALID_COORDINATE_BOUNDS_MAX")
+    if not _filled(reference):
+        missing.append("coordinate_bounds.source_reference")
+    elif not isinstance(reference, str):
+        issues.append("INVALID_COORDINATE_BOUNDS_SOURCE_REFERENCE_TYPE")
+    if minimum is not None and maximum is not None:
+        if any(low > high for low, high in zip(minimum, maximum)):
+            issues.append("COORDINATE_BOUNDS_MIN_EXCEEDS_MAX")
+    if missing or issues:
+        return None, missing, issues
+    normalized = {
+        "bounds_min_xyz_mm": minimum,
+        "bounds_max_xyz_mm": maximum,
+        "source_reference": reference,
+    }
+    return normalized, missing, issues
+
+
+def audit(data: Any) -> dict[str, Any]:
+    if not isinstance(data, dict):
+        return {
+            "schema": "tr24x5_v3_geometric_measurement_quality_audit_v1",
+            "batch_status": "INVALID_MEASUREMENT_BATCH",
+            "batch_issues": ["MEASUREMENT_BATCH_NOT_AN_OBJECT"],
+            "batch_missing_fields": [],
+            "measurement_count": 0,
+            "complete_measurement_count": 0,
+            "blocked_measurement_count": 0,
+            "invalid_measurement_count": 0,
+            "instrument_count": 0,
+            "instrument_results": [],
+            "instrument_issue_count": 0,
+            "invalid_instrument_count": 0,
+            "incomplete_instrument_count": 0,
+            "invalid_repeatability_point_count": 0,
+            "point_count": 0,
+            "points_below_minimum_repetitions": 0,
+            "records_exceeding_uncertainty_limit": 0,
+            "records_outside_declared_coordinate_bounds": 0,
+            "points_exceeding_repeatability_limit": 0,
+            "measurement_results": [],
+            "point_results": [],
+            "metrology_certification": False,
+            "engineering_release_authorized": False,
+            "limitations": [
+                "This audit checks record quality and declared limits; it is not metrology "
+                "certification or engineering approval."
+            ],
+        }
+
+    metadata_value = data.get("survey_metadata")
+    metadata = metadata_value if isinstance(metadata_value, dict) else {}
+    batch_missing: list[str] = []
+    batch_issues: list[str] = []
+    if metadata_value is None:
+        batch_missing.extend(
+            f"survey_metadata.{field}"
+            for field in ("surveyed_by", "site_name", "coordinate_frame", "survey_method")
+        )
+    elif not isinstance(metadata_value, dict):
+        batch_issues.append("SURVEY_METADATA_NOT_AN_OBJECT")
+    _required_text_fields(data, ("measurement_batch_id",), "", batch_missing, batch_issues)
+    _required_text_fields(
+        metadata,
+        ("surveyed_by", "site_name", "coordinate_frame", "survey_method"),
+        "survey_metadata", batch_missing, batch_issues,
+    )
+    if not _filled(metadata.get("survey_date")):
+        batch_missing.append("survey_date")
+    elif not isinstance(metadata.get("survey_date"), str):
+        batch_issues.append("INVALID_SURVEY_DATE_TYPE")
+    if data.get("unit") != "mm":
+        batch_issues.append("UNSUPPORTED_OR_UNDECLARED_COORDINATE_UNIT")
+    if (
+        isinstance(metadata.get("survey_date"), str)
+        and _filled(metadata.get("survey_date"))
+        and _iso_date(metadata.get("survey_date")) is None
+    ):
+        batch_issues.append("INVALID_SURVEY_DATE")
+    if data.get("schema") != "tr24x5_v3_geometric_measurement_batch_v1":
+        batch_issues.append("UNKNOWN_MEASUREMENT_BATCH_SCHEMA")
+
+    coordinate_bounds, bounds_missing, bounds_issues = _audit_coordinate_bounds(
+        data.get("coordinate_bounds")
+    )
+    batch_missing.extend(bounds_missing)
+    batch_issues.extend(bounds_issues)
+    instruments, instrument_issues = _instrument_audit(data.get("instruments", []))
+    criteria, criteria_missing, criteria_issues = _audit_acceptance_criteria(
+        data.get("acceptance_criteria", {})
+    )
+    batch_missing.extend(f"acceptance_criteria.{field}" for field in criteria_missing)
+    batch_issues.extend(criteria_issues)
+
+    measurements = data.get("measurements")
+    if measurements is None:
+        batch_missing.append("measurements")
+        measurements = []
+    elif not isinstance(measurements, list):
+        batch_issues.append("MEASUREMENTS_NOT_A_LIST")
+        measurements = []
+    seen_ids: set[str] = set()
+    records: list[dict[str, Any]] = []
+    point_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for index, item in enumerate(measurements):
+        record_missing: list[str] = []
+        record_issues: list[str] = []
+        quality_limit_failures: list[str] = []
+        if not isinstance(item, dict):
+            records.append({
+                "record_index": index, "measurement_id": None, "point_id": None,
+                "feature_id": None, "measured_at": None, "instrument_id": None,
+                "calibration_status": "NOT_ASSESSED",
+                "instrument_resolution_mm": None,
+                "instrument_resolution_source_reference": None,
+                "calibration_certificate_reference": None,
+                "xyz_mm": None,
+                "estimated_uncertainty_mm": None, "uncertainty_basis": None,
+                "uncertainty_type": None, "uncertainty_coverage_factor": None,
+                "evidence_reference": None, "uncertainty_evidence_reference": None,
+                "record_status": "INVALID_MEASUREMENT_RECORD", "missing_fields": [],
+                "issues": ["MEASUREMENT_NOT_AN_OBJECT"], "quality_limit_failures": [],
+            })
+            continue
+        measurement_id = item.get("measurement_id")
+        point_id = item.get("point_id")
+        feature_id = item.get("feature_id")
+        _required_text_fields(
+            item,
+            (
+                "measurement_id", "point_id", "feature_id", "measured_by",
+                "instrument_id", "measurement_method", "evidence_reference",
+                "uncertainty_basis", "uncertainty_type", "uncertainty_evidence_reference",
+            ),
+            "", record_missing, record_issues,
+        )
+        if not _filled(item.get("measured_at")):
+            record_missing.append("measured_at")
+        if not _filled(item.get("estimated_uncertainty_mm")):
+            record_missing.append("estimated_uncertainty_mm")
+        if (
+            measurement_id is None
+            or (isinstance(measurement_id, str) and not measurement_id.strip())
+        ):
+            measurement_id_norm = None
+        elif not isinstance(measurement_id, str):
+            record_issues.append("INVALID_MEASUREMENT_ID")
+            measurement_id_norm = None
+        else:
+            measurement_id_norm = measurement_id.strip()
+            if measurement_id_norm in seen_ids:
+                record_issues.append("DUPLICATE_MEASUREMENT_ID")
+            seen_ids.add(measurement_id_norm)
+        if _filled(item.get("measured_at")) and _iso_date(item.get("measured_at")) is None:
+            record_issues.append("INVALID_MEASUREMENT_DATE")
+        measured_date = _iso_date(item.get("measured_at"))
+        xyz = _point3(item.get("xyz_mm"))
+        if xyz is None:
+            if item.get("xyz_mm") is None:
+                record_missing.append("xyz_mm")
+            else:
+                record_issues.append("INVALID_XYZ_MM")
+        elif coordinate_bounds is not None:
+            lower = coordinate_bounds["bounds_min_xyz_mm"]
+            upper = coordinate_bounds["bounds_max_xyz_mm"]
+            if any(value < lower[axis] or value > upper[axis] for axis, value in enumerate(xyz)):
+                quality_limit_failures.append("COORDINATE_OUTSIDE_DECLARED_BOUNDS")
+        uncertainty = _finite_number(item.get("estimated_uncertainty_mm"), nonnegative=True)
+        if _filled(item.get("estimated_uncertainty_mm")) and uncertainty is None:
+            record_issues.append("INVALID_ESTIMATED_UNCERTAINTY_MM")
+        basis = item.get("uncertainty_basis")
+        if _filled(basis) and (not isinstance(basis, str) or basis not in UNCERTAINTY_BASES):
+            record_issues.append("UNKNOWN_UNCERTAINTY_BASIS")
+        uncertainty_type = item.get("uncertainty_type")
+        if _filled(uncertainty_type) and (
+            not isinstance(uncertainty_type, str) or uncertainty_type not in UNCERTAINTY_TYPES
+        ):
+            record_issues.append("UNKNOWN_UNCERTAINTY_TYPE")
+        coverage_factor = item.get("uncertainty_coverage_factor")
+        if uncertainty_type == "EXPANDED_UNCERTAINTY":
+            if not _filled(coverage_factor):
+                record_missing.append("uncertainty_coverage_factor")
+            elif _finite_number(coverage_factor, positive=True) is None:
+                record_issues.append("INVALID_UNCERTAINTY_COVERAGE_FACTOR")
+        elif _filled(coverage_factor):
+            record_issues.append("COVERAGE_FACTOR_ONLY_ALLOWED_FOR_EXPANDED_UNCERTAINTY")
+        limit_uncertainty_type = criteria.get("maximum_estimated_uncertainty_type")
+        uncertainty_limit = criteria.get("maximum_estimated_uncertainty_mm")
+        uncertainty_limit_comparable = (
+            uncertainty_limit is not None
+            and isinstance(uncertainty_type, str)
+            and uncertainty_type in UNCERTAINTY_TYPES
+            and isinstance(limit_uncertainty_type, str)
+            and limit_uncertainty_type in UNCERTAINTY_TYPES
+            and uncertainty_type == limit_uncertainty_type
+        )
+        if (
+            uncertainty_limit is not None
+            and isinstance(uncertainty_type, str)
+            and uncertainty_type in UNCERTAINTY_TYPES
+            and isinstance(limit_uncertainty_type, str)
+            and limit_uncertainty_type in UNCERTAINTY_TYPES
+            and uncertainty_type != limit_uncertainty_type
+        ):
+            record_missing.append("uncertainty_type_comparable_to_declared_limit")
+        if (
+            isinstance(point_id, str) and point_id.strip()
+            and isinstance(feature_id, str) and feature_id.strip()
+        ):
+            point_key = (point_id.strip(), feature_id.strip())
+        else:
+            point_key = None
+
+        instrument_id = item.get("instrument_id")
+        instrument = (
+            instruments.get(instrument_id.strip())
+            if isinstance(instrument_id, str) else None
+        )
+        calibration_status = "BLOCKED_INSTRUMENT_NOT_REGISTERED"
+        if instrument is not None:
+            if instrument["instrument_record_status"] == "INVALID_INSTRUMENT_RECORD":
+                calibration_status = "INVALID_INSTRUMENT_RECORD"
+                record_issues.extend(instrument["instrument_issues"])
+            elif instrument["instrument_missing_fields"]:
+                calibration_status = "BLOCKED_INCOMPLETE_INSTRUMENT_RECORD"
+                record_missing.extend(
+                    f"instrument.{field}" for field in instrument["instrument_missing_fields"]
+                )
+            elif measured_date is not None:
+                cal_start = instrument["calibration_date_parsed"]
+                cal_end = instrument["calibration_valid_until_parsed"]
+                if (
+                    cal_start and cal_end and cal_start <= measured_date <= cal_end
+                    and _filled(instrument.get("calibration_certificate_reference"))
+                ):
+                    calibration_status = "DOCUMENTED_CALIBRATION_INTERVAL_COVERS_MEASUREMENT_DATE"
+                elif cal_start and measured_date < cal_start:
+                    calibration_status = "MEASUREMENT_PRECEDES_CALIBRATION"
+                    record_issues.append("MEASUREMENT_PRECEDES_CALIBRATION_DATE")
+                elif cal_end and measured_date > cal_end:
+                    calibration_status = "CALIBRATION_EXPIRED_ON_MEASUREMENT_DATE"
+                    record_issues.append("INSTRUMENT_CALIBRATION_EXPIRED_ON_MEASUREMENT_DATE")
+                else:
+                    calibration_status = "BLOCKED_CALIBRATION_DATE_UNVERIFIED"
+                    record_missing.append("instrument.calibration_validity_for_measurement_date")
+            else:
+                calibration_status = "BLOCKED_MEASUREMENT_DATE_UNVERIFIED"
+        else:
+            record_missing.append("registered_instrument")
+
+        if uncertainty is not None and uncertainty_limit_comparable:
+            if uncertainty > uncertainty_limit:
+                quality_limit_failures.append("ESTIMATED_UNCERTAINTY_EXCEEDS_DECLARED_LIMIT")
+        if record_issues:
+            status = "INVALID_MEASUREMENT_RECORD"
+        elif record_missing:
+            status = "BLOCKED_INCOMPLETE_MEASUREMENT_RECORD"
+        else:
+            status = "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED"
+        record = {
+            "record_index": index,
+            "measurement_id": measurement_id_norm,
+            "point_id": point_id.strip() if isinstance(point_id, str) else point_id,
+            "feature_id": feature_id.strip() if isinstance(feature_id, str) else feature_id,
+            "measured_at": item.get("measured_at"),
+            "instrument_id": instrument_id,
+            "calibration_status": calibration_status,
+            "instrument_resolution_mm": (
+                instrument.get("resolution_mm_parsed") if instrument else None
+            ),
+            "instrument_resolution_source_reference": (
+                instrument.get("resolution_source_reference") if instrument else None
+            ),
+            "calibration_certificate_reference": (
+                instrument.get("calibration_certificate_reference") if instrument else None
+            ),
+            "xyz_mm": xyz,
+            "estimated_uncertainty_mm": uncertainty,
+            "uncertainty_basis": basis,
+            "uncertainty_type": uncertainty_type,
+            "uncertainty_coverage_factor": (
+                _finite_number(coverage_factor, positive=True)
+                if uncertainty_type == "EXPANDED_UNCERTAINTY" else None
+            ),
+            "evidence_reference": item.get("evidence_reference"),
+            "uncertainty_evidence_reference": item.get("uncertainty_evidence_reference"),
+            "record_status": status,
+            "missing_fields": record_missing,
+            "issues": record_issues,
+            "quality_limit_failures": quality_limit_failures,
+        }
+        records.append(record)
+        if point_key is not None:
+            point_groups[point_key].append(record)
+
+    point_results: list[dict[str, Any]] = []
+    repeatability_failures = 0
+    repetition_shortfalls = 0
+    for (point_id, feature_id), group in sorted(point_groups.items()):
+        valid_records = [
+            record for record in group
+            if record["record_status"] == "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED"
+            and record["xyz_mm"] is not None
+        ]
+        valid_points = [record["xyz_mm"] for record in valid_records]
+        repeatability = None
+        pair_count = 0
+        if len(valid_points) >= 2:
+            pair_distances = [
+                math.hypot(*(a[axis] - b[axis] for axis in range(3)))
+                for index, a in enumerate(valid_points)
+                for b in valid_points[index + 1:]
+            ]
+            if any(not math.isfinite(value) for value in pair_distances):
+                repeatability_status = "INVALID_NONFINITE_REPEATABILITY_RESULT"
+            else:
+                repeatability = max(pair_distances)
+                pair_count = len(pair_distances)
+                repeatability_status = "REPEATABILITY_COMPUTED"
+        else:
+            repeatability_status = "NOT_COMPUTABLE_SINGLE_MEASUREMENT"
+        minimum_repetitions = criteria.get("minimum_repetitions_per_point", 1)
+        if len(valid_points) < minimum_repetitions:
+            repetition_shortfalls += 1
+        if repeatability is not None and criteria.get("maximum_repeatability_range_mm") is not None:
+            if repeatability > criteria["maximum_repeatability_range_mm"]:
+                repeatability_failures += 1
+                repeatability_status = "REPEATABILITY_EXCEEDS_DECLARED_LIMIT"
+        point_results.append({
+            "point_id": point_id,
+            "feature_id": feature_id,
+            "measurement_count": len(group),
+            "complete_coordinate_count": len(valid_points),
+            "pairwise_comparison_count": pair_count,
+            "repeatability_range_mm": repeatability,
+            "uncertainty_types": sorted({
+                record["uncertainty_type"] for record in valid_records
+                if record["uncertainty_type"] in UNCERTAINTY_TYPES
+            }),
+            "maximum_estimated_uncertainty_mm": (
+                max(
+                    (record["estimated_uncertainty_mm"] for record in valid_records
+                     if record["estimated_uncertainty_mm"] is not None),
+                    default=None,
+                )
+                if len({record["uncertainty_type"] for record in valid_records}) == 1
+                else None
+            ),
+            "minimum_repetitions_required": minimum_repetitions,
+            "repeatability_status": repeatability_status,
+            "repetition_requirement_met": len(valid_points) >= minimum_repetitions,
+        })
+
+    invalid_count = sum(
+        record["record_status"] == "INVALID_MEASUREMENT_RECORD" for record in records
+    )
+    invalid_instrument_count = sum(
+        item["status"] in {"INVALID_INSTRUMENT_RECORD", "INVALID_INSTRUMENT_REGISTER"}
+        for item in instrument_issues
+    )
+    incomplete_instrument_count = sum(
+        item["status"] == "INCOMPLETE_INSTRUMENT_RECORD" for item in instrument_issues
+    )
+    invalid_repeatability_count = sum(
+        item["repeatability_status"] == "INVALID_NONFINITE_REPEATABILITY_RESULT"
+        for item in point_results
+    )
+    blocked_count = sum(
+        record["record_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_RECORD"
+        for record in records
+    )
+    complete_count = sum(
+        record["record_status"] == "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED"
+        for record in records
+    )
+    failed_uncertainty = sum(
+        "ESTIMATED_UNCERTAINTY_EXCEEDS_DECLARED_LIMIT" in record["quality_limit_failures"]
+        for record in records
+    )
+    failed_coordinate_bounds = sum(
+        "COORDINATE_OUTSIDE_DECLARED_BOUNDS" in record["quality_limit_failures"]
+        for record in records
+    )
+    criteria_declared = (
+        coordinate_bounds is not None
+        or any(
+            criteria.get(key) is not None
+            for key in ("maximum_estimated_uncertainty_mm", "maximum_repeatability_range_mm")
+        )
+    )
+    if batch_issues or invalid_count or invalid_instrument_count or invalid_repeatability_count:
+        batch_status = "INVALID_MEASUREMENT_DATA"
+    elif not records:
+        batch_status = "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+    elif batch_missing or blocked_count or incomplete_instrument_count or repetition_shortfalls:
+        batch_status = "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+    elif failed_uncertainty or repeatability_failures:
+        batch_status = "FAILS_DECLARED_QUALITY_LIMITS"
+    elif criteria_declared:
+        batch_status = "MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED"
+    else:
+        batch_status = "COMPLETE_RECORDS_REVIEW_REQUIRED_NO_ACCEPTANCE_LIMITS"
+
+    result = {
+        "schema": "tr24x5_v3_geometric_measurement_quality_audit_v1",
+        "source_schema": data.get("schema"),
+        "measurement_batch_id": data.get("measurement_batch_id"),
+        "site_name": metadata.get("site_name"),
+        "survey_date": metadata.get("survey_date"),
+        "surveyor": metadata.get("surveyed_by"),
+        "coordinate_frame": metadata.get("coordinate_frame"),
+        "unit": data.get("unit"),
+        "batch_status": batch_status,
+        "batch_missing_fields": sorted(set(batch_missing)),
+        "batch_issues": sorted(set(batch_issues)),
+        "measurement_count": len(records),
+        "complete_measurement_count": complete_count,
+        "blocked_measurement_count": blocked_count,
+        "invalid_measurement_count": invalid_count,
+        "instrument_count": len(instruments),
+        "instrument_results": [
+            {
+                "instrument_id": instrument_id,
+                "instrument_type": instrument.get("instrument_type"),
+                "manufacturer": instrument.get("manufacturer"),
+                "model": instrument.get("model"),
+                "serial_number": instrument.get("serial_number"),
+                "resolution_mm": instrument.get("resolution_mm_parsed"),
+                "resolution_source_reference": instrument.get("resolution_source_reference"),
+                "calibration_date": instrument.get("calibration_date"),
+                "calibration_valid_until": instrument.get("calibration_valid_until"),
+                "calibration_certificate_reference": (
+                    instrument.get("calibration_certificate_reference")
+                ),
+                "status": instrument.get("instrument_record_status"),
+                "missing_fields": instrument.get("instrument_missing_fields", []),
+                "issues": instrument.get("instrument_issues", []),
+            }
+            for instrument_id, instrument in sorted(instruments.items())
+        ],
+        "instrument_issue_count": len(instrument_issues),
+        "invalid_instrument_count": invalid_instrument_count,
+        "incomplete_instrument_count": incomplete_instrument_count,
+        "invalid_repeatability_point_count": invalid_repeatability_count,
+        "instrument_issues": instrument_issues,
+        "point_count": len(point_results),
+        "points_below_minimum_repetitions": repetition_shortfalls,
+        "records_exceeding_uncertainty_limit": failed_uncertainty,
+        "records_outside_declared_coordinate_bounds": failed_coordinate_bounds,
+        "coordinate_bounds": coordinate_bounds,
+        "points_exceeding_repeatability_limit": repeatability_failures,
+        "acceptance_criteria": criteria,
+        "acceptance_criteria_declared": criteria_declared,
+        "measurement_results": records,
+        "point_results": point_results,
+        "metrology_certification": False,
+        "engineering_release_authorized": False,
+        "limitations": [
+            "This audit checks record completeness, instrument calibration dates, numerical "
+            "validity, and only the quality limits explicitly declared in the input.",
+            "A calibration date within its stated validity interval does not independently verify "
+            "the certificate, instrument condition, operator competence, method suitability, "
+            "or measurement traceability.",
+            "Estimated uncertainty is accepted as supplied with its basis and evidence; "
+            "this script does not derive a metrological uncertainty budget.",
+            "Repeated-coordinate spread is a descriptive repeatability range, not a substitute for "
+            "a measurement-system analysis or uncertainty evaluation.",
+            "Meeting declared data-quality limits is not metrology certification, geometric "
+            "acceptance, structural validation, or engineering release.",
+        ],
+    }
+    return _json_safe(result)
+
+
+def build() -> dict[str, Any]:
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    result = audit(data)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    fields = [
+        "record_index", "measurement_id", "point_id", "feature_id", "measured_at",
+        "instrument_id", "calibration_status", "instrument_resolution_mm",
+        "instrument_resolution_source_reference", "calibration_certificate_reference",
+        "x_mm", "y_mm", "z_mm",
+        "estimated_uncertainty_mm", "uncertainty_basis", "uncertainty_type",
+        "uncertainty_coverage_factor", "evidence_reference",
+        "uncertainty_evidence_reference", "record_status", "missing_fields", "issues",
+        "quality_limit_failures",
+    ]
+    with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for record in result["measurement_results"]:
+            xyz = record["xyz_mm"] or [None, None, None]
+            writer.writerow({
+                "record_index": record["record_index"], "measurement_id": record["measurement_id"],
+                "point_id": record["point_id"], "feature_id": record["feature_id"],
+                "measured_at": record["measured_at"], "instrument_id": record["instrument_id"],
+                "calibration_status": record["calibration_status"],
+                "instrument_resolution_mm": record["instrument_resolution_mm"],
+                "instrument_resolution_source_reference": (
+                    record["instrument_resolution_source_reference"]
+                ),
+                "calibration_certificate_reference": (
+                    record["calibration_certificate_reference"]
+                ),
+                "x_mm": xyz[0],
+                "y_mm": xyz[1],
+                "z_mm": xyz[2],
+                "estimated_uncertainty_mm": record["estimated_uncertainty_mm"],
+                "uncertainty_basis": record["uncertainty_basis"],
+                "uncertainty_type": record["uncertainty_type"],
+                "uncertainty_coverage_factor": record["uncertainty_coverage_factor"],
+                "evidence_reference": record["evidence_reference"],
+                "uncertainty_evidence_reference": record["uncertainty_evidence_reference"],
+                "record_status": record["record_status"],
+                "missing_fields": ";".join(record["missing_fields"]),
+                "issues": ";".join(record["issues"]),
+                "quality_limit_failures": ";".join(record["quality_limit_failures"]),
+            })
+    print(
+        f"{result['batch_status']}: "
+        f"{result['complete_measurement_count']}/{result['measurement_count']} "
+        f"complete measurement records; {result['point_count']} points"
+    )
+    return result
+
+
+if __name__ == "__main__":
+    build()
