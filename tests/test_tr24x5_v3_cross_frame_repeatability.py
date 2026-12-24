@@ -864,3 +864,99 @@ def test_ambient_pressure_must_be_strictly_positive():
     result = MODEL.estimate_paired_cross_frame_repeatability(data)
     assert result["candidate"] is None
     assert "ACQUISITION_CONTEXT_OUT_OF_RANGE:local_campaign:P1:ambient_pressure_kpa" in result["issues"]
+
+
+def _eight_pair_change_point_input():
+    pair_ids = tuple(f"P{index}" for index in range(1, 9))
+    data = _input()
+    data["local_campaign"] = _campaign("LOCAL-CHANGE-POINT", MODEL.LOCAL_FRAME, "P1", (1, 2, 3), pair_ids)
+    data["portal_global_campaign"] = _campaign("PORTAL-CHANGE-POINT", MODEL.PORTAL_FRAME, "P1", (3, 2, 1), pair_ids)
+    local_x = [0.0, 0.2, -0.1, 0.1, 5.0, 5.2, 4.9, 5.1]
+    portal_x = [100.0, 100.1, 99.9, 100.2, 103.0, 103.1, 102.9, 103.2]
+    for index, pair_id in enumerate(pair_ids):
+        local = next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == pair_id)
+        portal = next(item for item in data["portal_global_campaign"]["survey_rounds"] if item["pair_id"] == pair_id)
+        local["points"]["P1"] = [local_x[index], 2.0 * index + (0.1 if index % 2 else -0.1), float(index % 3)]
+        portal["points"]["P1"] = [portal_x[index], 150.0 + 0.3 * index + (0.1 if index % 2 else -0.1), 200.0 + float((index * 2) % 5)]
+    return data
+
+
+def test_change_point_screen_finds_abrupt_level_shift_and_aligns_declared_event():
+    data = _eight_pair_change_point_input()
+    data = _add_acquisition_context(data)
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        frame = campaign["survey_rounds"][0]["conditions"]["coordinate_frame"]
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            context = record["acquisition_context"]
+            context["setup_state_id"] = "SETUP-A" if sequence <= 4 else "SETUP-B"
+            context["setup_state_evidence_reference"] = f"setup-log/{frame}/pair-{sequence}"
+            context["intervention_since_previous_pair"] = sequence == 5
+            context["intervention_evidence_reference"] = (
+                f"evidence/{frame}/level-shift-intervention-P5" if sequence == 5 else None
+            )
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["change_point_sensitivity"]
+    assert diagnostics["status"] == "CHANGE_POINT_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert diagnostics["available"] is True
+    assert diagnostics["paired_round_count"] == 8
+    local_x = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "local:P1:X")
+    assert local_x["status"] == "SINGLE_BREAKPOINT_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert local_x["candidate_breakpoint"]["last_pair_before_break_id"] == "P4"
+    assert local_x["candidate_breakpoint"]["first_pair_after_break_id"] == "P5"
+    assert local_x["candidate_breakpoint"]["post_minus_pre_level_shift_mm"] == pytest.approx(5.0)
+    assert local_x["step_model_sse_reduction_fraction_vs_constant"] > 0.95
+    assert local_x["lower_residual_sse_model_description"] == "PIECEWISE_CONSTANT_STEP_MODEL"
+    assert local_x["candidate_breakpoint"]["declared_event_at_boundary"] is True
+    assert local_x["candidate_breakpoint"]["event_alignment_interpretation"] == (
+        "DECLARED_EVENT_AT_CANDIDATE_BOUNDARY_REVIEW_REQUIRED"
+    )
+    assert diagnostics["coordinate_with_declared_event_at_candidate_boundary_count"] > 0
+    assert "NO_AUTOMATIC_SEGMENTATION" in diagnostics["interpretation"]
+
+
+def test_change_point_screen_distinguishes_linear_trend_from_step_model():
+    data = _eight_pair_change_point_input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            if campaign["campaign_id"].startswith("LOCAL"):
+                record["points"]["P1"][0] = 2.5 * sequence
+            else:
+                record["points"]["P1"][0] = 100.0 + 1.5 * sequence
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["change_point_sensitivity"]
+    local_x = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "local:P1:X")
+    assert local_x["lower_residual_sse_model_description"] == "LINEAR_TREND_MODEL"
+    assert local_x["linear_trend_residual_sum_squares_mm2"] == pytest.approx(0.0, abs=1e-20)
+    assert local_x["piecewise_constant_step_residual_sum_squares_mm2"] > local_x["linear_trend_residual_sum_squares_mm2"]
+
+
+def test_change_point_screen_is_unavailable_below_six_pairs():
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
+    diagnostics = candidate["change_point_sensitivity"]
+    assert diagnostics["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
+    assert diagnostics["available"] is False
+    assert diagnostics["minimum_total_pair_count"] == 6
+    assert diagnostics["coordinate_diagnostics"] == []
+
+
+def test_change_point_screen_reports_constant_coordinate_without_fake_breakpoint():
+    data = _eight_pair_change_point_input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["points"]["P1"][2] = 1.25
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["change_point_sensitivity"]
+    local_z = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "local:P1:Z")
+    assert local_z["status"] == "NOT_COMPUTABLE_NO_OBSERVED_VARIATION"
+    assert local_z["candidate_breakpoint"] is None
+
+
+def test_change_point_screen_uses_acquisition_sequence_not_json_array_order():
+    data = _eight_pair_change_point_input()
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["change_point_sensitivity"]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["change_point_sensitivity"]
+    assert actual == expected

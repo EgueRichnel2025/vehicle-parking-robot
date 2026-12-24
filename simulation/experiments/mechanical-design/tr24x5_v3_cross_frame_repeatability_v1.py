@@ -477,6 +477,190 @@ def _acquisition_context_diagnostics(
     }
 
 
+def _change_point_diagnostics(
+    joint_observations: np.ndarray,
+    acquisition_sequences: np.ndarray,
+    local_campaign: dict[str, Any],
+    portal_campaign: dict[str, Any],
+    pair_order: list[str],
+    parameter_order: list[str],
+    minimum_segment_pair_count: int = 3,
+) -> dict[str, Any]:
+    """Screen each coordinate for a single abrupt mean-level change.
+
+    The method compares the full-sample constant model with every admissible
+    two-segment constant-mean model. It is a descriptive screen only: it does
+    not report significance, choose a segment automatically, or remove data.
+    """
+    sample_count, dimension = joint_observations.shape
+    if sample_count < 2 * minimum_segment_pair_count:
+        return {
+            "status": "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS",
+            "available": False,
+            "method": "MAXIMUM_SINGLE_BREAK_PIECEWISE_CONSTANT_MEAN_SSE_REDUCTION",
+            "minimum_segment_pair_count": minimum_segment_pair_count,
+            "minimum_total_pair_count": 2 * minimum_segment_pair_count,
+            "paired_round_count": sample_count,
+            "coordinate_diagnostics": [],
+            "interpretation": "DESCRIPTIVE_ONLY_NO_SIGNIFICANCE_TEST_NO_AUTOMATIC_SEGMENTATION",
+        }
+
+    event_map: dict[str, list[dict[str, Any]]] = {pair_id: [] for pair_id in pair_order}
+    for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign)):
+        contexts = campaign.get("pair_contexts", {})
+        previous_states: dict[str, str] = {}
+        for pair_id in pair_order:
+            context = contexts.get(pair_id, {})
+            if context.get("intervention_since_previous_pair") is True:
+                event_map[pair_id].append({
+                    "campaign": frame_label,
+                    "event_type": "DECLARED_INTERVENTION",
+                    "evidence_reference": context.get("intervention_evidence_reference"),
+                })
+            for state_field, event_type in (
+                ("setup_state_id", "SETUP_STATE_TRANSITION"),
+                ("mounting_state_id", "MOUNTING_STATE_TRANSITION"),
+            ):
+                state_value = context.get(state_field)
+                if state_value is None:
+                    continue
+                if state_field in previous_states and previous_states[state_field] != state_value:
+                    event_map[pair_id].append({
+                        "campaign": frame_label,
+                        "event_type": event_type,
+                        "previous_state_id": previous_states[state_field],
+                        "new_state_id": state_value,
+                        "evidence_reference": context.get("setup_state_evidence_reference"),
+                    })
+                previous_states[state_field] = state_value
+
+    coordinate_diagnostics: list[dict[str, Any]] = []
+    for column_index, parameter_name in enumerate(parameter_order):
+        values = joint_observations[:, column_index]
+        overall_mean = float(np.mean(values))
+        total_sse = float(np.sum((values - overall_mean) ** 2))
+        centered_sequence = acquisition_sequences - acquisition_sequences.mean()
+        centered_values = values - overall_mean
+        sequence_ss = float(np.dot(centered_sequence, centered_sequence))
+        slope = float(np.dot(centered_sequence, centered_values) / sequence_ss) if sequence_ss > 0.0 else 0.0
+        linear_fitted = overall_mean + slope * centered_sequence
+        linear_sse = float(np.sum((values - linear_fitted) ** 2))
+
+        if total_sse <= 0.0:
+            coordinate_diagnostics.append({
+                "parameter": parameter_name,
+                "status": "NOT_COMPUTABLE_NO_OBSERVED_VARIATION",
+                "paired_round_count": sample_count,
+                "constant_model_residual_sum_squares_mm2": total_sse,
+                "linear_trend_residual_sum_squares_mm2": linear_sse,
+                "candidate_breakpoint": None,
+                "interpretation": "NO_OBSERVED_COORDINATE_VARIATION",
+            })
+            continue
+
+        best_split: int | None = None
+        best_step_sse = math.inf
+        best_pre_mean = None
+        best_post_mean = None
+        for split_index in range(minimum_segment_pair_count, sample_count - minimum_segment_pair_count + 1):
+            pre = values[:split_index]
+            post = values[split_index:]
+            pre_mean = float(np.mean(pre))
+            post_mean = float(np.mean(post))
+            step_sse = float(np.sum((pre - pre_mean) ** 2) + np.sum((post - post_mean) ** 2))
+            if step_sse < best_step_sse:
+                best_split = split_index
+                best_step_sse = step_sse
+                best_pre_mean = pre_mean
+                best_post_mean = post_mean
+
+        if best_split is None or best_pre_mean is None or best_post_mean is None:
+            coordinate_diagnostics.append({
+                "parameter": parameter_name,
+                "status": "NOT_COMPUTABLE_NO_ADMISSIBLE_BREAKPOINT",
+                "paired_round_count": sample_count,
+                "candidate_breakpoint": None,
+                "interpretation": "DESCRIPTIVE_ONLY_NO_SIGNIFICANCE_TEST_NO_AUTOMATIC_SEGMENTATION",
+            })
+            continue
+
+        first_post_pair_id = pair_order[best_split]
+        boundary_events = event_map[first_post_pair_id]
+        step_sse_reduction = max(0.0, total_sse - best_step_sse)
+        step_sse_reduction_fraction = step_sse_reduction / total_sse
+        cusum_level_shift = math.sqrt(best_split * (sample_count - best_split) / sample_count) * (
+            best_pre_mean - best_post_mean
+        )
+        coordinate_diagnostics.append({
+            "parameter": parameter_name,
+            "status": "SINGLE_BREAKPOINT_SCREEN_AVAILABLE_REVIEW_REQUIRED",
+            "paired_round_count": sample_count,
+            "minimum_segment_pair_count": minimum_segment_pair_count,
+            "constant_model_residual_sum_squares_mm2": total_sse,
+            "linear_trend_slope_mm_per_sequence_step": slope,
+            "linear_trend_residual_sum_squares_mm2": linear_sse,
+            "piecewise_constant_step_residual_sum_squares_mm2": best_step_sse,
+            "step_model_sse_reduction_vs_constant_mm2": step_sse_reduction,
+            "step_model_sse_reduction_fraction_vs_constant": step_sse_reduction_fraction,
+            "step_model_vs_linear_model_sse_difference_mm2": best_step_sse - linear_sse,
+            "lower_residual_sse_model_description": (
+                "PIECEWISE_CONSTANT_STEP_MODEL"
+                if best_step_sse < linear_sse
+                else "LINEAR_TREND_MODEL"
+                if linear_sse < best_step_sse
+                else "EQUAL_RESIDUAL_SSE"
+            ),
+            "candidate_breakpoint": {
+                "pair_count_before_break": best_split,
+                "pair_count_after_break": sample_count - best_split,
+                "last_pair_before_break_id": pair_order[best_split - 1],
+                "last_pair_before_break_sequence": int(acquisition_sequences[best_split - 1]),
+                "first_pair_after_break_id": first_post_pair_id,
+                "first_pair_after_break_sequence": int(acquisition_sequences[best_split]),
+                "pre_break_mean_mm": best_pre_mean,
+                "post_break_mean_mm": best_post_mean,
+                "post_minus_pre_level_shift_mm": best_post_mean - best_pre_mean,
+                "cusum_level_shift_statistic_mm": float(cusum_level_shift),
+                "declared_events_at_boundary": boundary_events,
+                "declared_event_at_boundary": bool(boundary_events),
+                "event_alignment_interpretation": (
+                    "DECLARED_EVENT_AT_CANDIDATE_BOUNDARY_REVIEW_REQUIRED"
+                    if boundary_events
+                    else "NO_DECLARED_EVENT_AT_CANDIDATE_BOUNDARY"
+                ),
+            },
+            "interpretation": "DESCRIPTIVE_ONLY_NO_SIGNIFICANCE_TEST_NO_AUTOMATIC_SEGMENTATION",
+        })
+
+    available_breaks = [
+        item for item in coordinate_diagnostics
+        if item.get("candidate_breakpoint") is not None
+    ]
+    return {
+        "status": "CHANGE_POINT_SCREEN_AVAILABLE_REVIEW_REQUIRED",
+        "available": True,
+        "method": "MAXIMUM_SINGLE_BREAK_PIECEWISE_CONSTANT_MEAN_SSE_REDUCTION",
+        "paired_round_count": sample_count,
+        "minimum_segment_pair_count": minimum_segment_pair_count,
+        "admissible_breakpoint_count": sample_count - 2 * minimum_segment_pair_count + 1,
+        "coordinate_count": dimension,
+        "coordinate_with_nonzero_variation_count": len(available_breaks),
+        "coordinate_with_step_model_lower_sse_than_linear_count": sum(
+            item.get("lower_residual_sse_model_description") == "PIECEWISE_CONSTANT_STEP_MODEL"
+            for item in available_breaks
+        ),
+        "coordinate_with_declared_event_at_candidate_boundary_count": sum(
+            item.get("candidate_breakpoint", {}).get("declared_event_at_boundary", False)
+            for item in available_breaks
+        ),
+        "coordinate_diagnostics": coordinate_diagnostics,
+        "interpretation": (
+            "DESCRIPTIVE_ONLY_NO_SIGNIFICANCE_TEST_NO_AUTOMATIC_SEGMENTATION; "
+            "CANDIDATE_BREAKS_ARE_NOT_PROOF_OF_PHYSICAL_CAUSALITY"
+        ),
+    }
+
+
 def _bootstrap_cross_frame_covariance(
     joint_observations: np.ndarray,
     local_dimension: int,
@@ -1027,6 +1211,14 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         local_order,
         portal_order,
     )
+    change_point_sensitivity = _change_point_diagnostics(
+        joint_observations,
+        sequence_values,
+        local,
+        portal,
+        pair_order,
+        local_order + portal_order,
+    )
     bootstrap_sensitivity = _bootstrap_cross_frame_covariance(
         joint_observations,
         local_dimension,
@@ -1073,6 +1265,7 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "leave_one_pair_out_sensitivity": loo_sensitivity,
         "sample_count_sensitivity": sample_count_sensitivity,
         "acquisition_context_sensitivity": acquisition_context_sensitivity,
+        "change_point_sensitivity": change_point_sensitivity,
         "bootstrap_cross_frame_covariance_uncertainty": bootstrap_sensitivity,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,
