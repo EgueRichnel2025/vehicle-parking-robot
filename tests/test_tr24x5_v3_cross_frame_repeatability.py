@@ -989,6 +989,29 @@ def test_sequential_dependence_reports_raw_and_linear_detrended_lag_one_correlat
     assert "NEAR_ZERO_CORRELATION_DOES_NOT_PROVE_INDEPENDENCE" in diagnostics["interpretation"]
 
 
+def test_sequential_dependence_reports_bidirectional_cross_frame_lagged_correlation():
+    data = _eight_pair_change_point_input()
+    local_pattern = [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+    portal_pattern = [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            sequence_index = record["acquisition_sequence"] - 1
+            pattern = local_pattern if campaign["campaign_id"].startswith("LOCAL") else portal_pattern
+            record["points"]["P1"][0] = pattern[sequence_index]
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sequential_dependence_sensitivity"]
+    assert diagnostics["cross_frame_lagged_pair_count"] == 3
+    p1_x = next(
+        item for item in diagnostics["cross_frame_coordinate_diagnostics"]
+        if item["target_parameter_id"] == "P1" and item["axis"] == "X"
+    )
+    assert p1_x["local_previous_to_portal_next_raw_pearson_correlation"] == pytest.approx(1.0)
+    assert p1_x["portal_previous_to_local_next_raw_pearson_correlation"] == pytest.approx(1.0)
+    assert p1_x["local_previous_to_portal_next_detrended_pearson_correlation"] is not None
+    assert p1_x["portal_previous_to_local_next_detrended_pearson_correlation"] is not None
+    assert p1_x["interpretation"].startswith("DESCRIPTIVE_ONLY")
+    assert diagnostics["independence_conclusion"] == "NOT_ASSESSED"
+
+
 def test_sequential_dependence_does_not_bridge_missing_acquisition_sequences():
     data = _eight_pair_change_point_input()
     sequence_by_pair = {pair_id: sequence for pair_id, sequence in zip(

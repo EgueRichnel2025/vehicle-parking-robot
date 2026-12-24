@@ -725,6 +725,7 @@ def _sequential_dependence_diagnostics(
             "status": "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS",
             "available": False,
             "coordinate_diagnostics": [],
+            "cross_frame_coordinate_diagnostics": [],
             "raw_lag_1_correlation_summary": None,
             "detrended_lag_1_correlation_summary": None,
             "independence_conclusion": "NOT_ASSESSED",
@@ -736,6 +737,7 @@ def _sequential_dependence_diagnostics(
             "status": "NOT_COMPUTABLE_REQUIRES_FIVE_ADJACENT_SEQUENCE_LINKS",
             "available": False,
             "coordinate_diagnostics": [],
+            "cross_frame_coordinate_diagnostics": [],
             "raw_lag_1_correlation_summary": None,
             "detrended_lag_1_correlation_summary": None,
             "independence_conclusion": "NOT_ASSESSED",
@@ -747,6 +749,8 @@ def _sequential_dependence_diagnostics(
     coordinate_diagnostics: list[dict[str, Any]] = []
     raw_correlations: list[float] = []
     detrended_correlations: list[float] = []
+    detrended_residuals_by_parameter: dict[str, np.ndarray] = {}
+    values_by_parameter: dict[str, np.ndarray] = {}
 
     def pearson(
         left: np.ndarray,
@@ -771,6 +775,7 @@ def _sequential_dependence_diagnostics(
 
     for column_index, parameter_name in enumerate(parameter_order):
         values = ordered_observations[:, column_index]
+        values_by_parameter[parameter_name] = values
         previous_values = values[adjacent_source_indices]
         next_values = values[adjacent_source_indices + 1]
         raw_correlation = pearson(previous_values, next_values)
@@ -781,6 +786,7 @@ def _sequential_dependence_diagnostics(
             if sequence_ss > 0.0 else 0.0
         )
         residuals = values - (overall_mean + slope * centered_sequence)
+        detrended_residuals_by_parameter[parameter_name] = residuals
         residual_sse = float(np.dot(residuals, residuals))
         detrended_correlation = pearson(
             residuals[adjacent_source_indices],
@@ -809,6 +815,54 @@ def _sequential_dependence_diagnostics(
             "interpretation": "DESCRIPTIVE_ONLY_NOT_AN_INDEPENDENCE_TEST",
         })
 
+    # Same-target/same-axis cross-frame lagged correlations catch temporal
+    # coupling that coordinate-wise autocorrelations alone cannot reveal.
+    # Both directions are reported because local(k)->portal(k+1) need not equal
+    # portal(k)->local(k+1). No high-dimensional matrix is estimated.
+    cross_frame_coordinate_diagnostics: list[dict[str, Any]] = []
+    for local_name in parameter_order:
+        if not local_name.startswith("local:"):
+            continue
+        parts = local_name.split(":")
+        if len(parts) != 3:
+            continue
+        _, target_id, axis = parts
+        portal_name = f"portal_global:{target_id}:{axis}"
+        if portal_name not in values_by_parameter:
+            continue
+        local_values = values_by_parameter[local_name]
+        portal_values = values_by_parameter[portal_name]
+        local_residuals = detrended_residuals_by_parameter[local_name]
+        portal_residuals = detrended_residuals_by_parameter[portal_name]
+        local_to_portal = pearson(
+            local_values[adjacent_source_indices],
+            portal_values[adjacent_source_indices + 1],
+        )
+        portal_to_local = pearson(
+            portal_values[adjacent_source_indices],
+            local_values[adjacent_source_indices + 1],
+        )
+        local_to_portal_detrended = pearson(
+            local_residuals[adjacent_source_indices],
+            portal_residuals[adjacent_source_indices + 1],
+            reference_scale=max(1.0, float(np.linalg.norm(np.concatenate((local_values, portal_values))))),
+        )
+        portal_to_local_detrended = pearson(
+            portal_residuals[adjacent_source_indices],
+            local_residuals[adjacent_source_indices + 1],
+            reference_scale=max(1.0, float(np.linalg.norm(np.concatenate((local_values, portal_values))))),
+        )
+        cross_frame_coordinate_diagnostics.append({
+            "target_parameter_id": target_id,
+            "axis": axis,
+            "adjacent_pair_link_count": int(len(adjacent_source_indices)),
+            "local_previous_to_portal_next_raw_pearson_correlation": local_to_portal,
+            "portal_previous_to_local_next_raw_pearson_correlation": portal_to_local,
+            "local_previous_to_portal_next_detrended_pearson_correlation": local_to_portal_detrended,
+            "portal_previous_to_local_next_detrended_pearson_correlation": portal_to_local_detrended,
+            "interpretation": "DESCRIPTIVE_ONLY_CROSS_FRAME_LAGGED_ASSOCIATION_NOT_INDEPENDENCE_TEST",
+        })
+
     def correlation_summary(values: list[float]) -> dict[str, float | int] | None:
         if not values:
             return None
@@ -828,6 +882,8 @@ def _sequential_dependence_diagnostics(
         "coordinate_with_raw_correlation_count": len(raw_correlations),
         "coordinate_with_detrended_correlation_count": len(detrended_correlations),
         "coordinate_diagnostics": coordinate_diagnostics,
+        "cross_frame_coordinate_diagnostics": cross_frame_coordinate_diagnostics,
+        "cross_frame_lagged_pair_count": len(cross_frame_coordinate_diagnostics),
         "independence_conclusion": "NOT_ASSESSED",
         "interpretation": (
             "DESCRIPTIVE_ONLY_NO_INDEPENDENCE_CERTIFICATION_NO_SIGNIFICANCE_TEST; "
