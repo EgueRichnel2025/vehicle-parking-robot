@@ -428,6 +428,18 @@ def audit(data: Any) -> dict[str, Any]:
         and _iso_date(metadata.get("survey_date")) is None
     ):
         batch_issues.append("INVALID_SURVEY_DATE")
+    station_or_setup_id = metadata.get("station_or_setup_id")
+    station_or_setup_evidence_reference = metadata.get("station_or_setup_evidence_reference")
+    if _filled(station_or_setup_id):
+        if not isinstance(station_or_setup_id, str):
+            batch_issues.append("INVALID_STATION_OR_SETUP_ID_TYPE")
+        if not isinstance(station_or_setup_evidence_reference, str) or not station_or_setup_evidence_reference.strip():
+            batch_missing.append("survey_metadata.station_or_setup_evidence_reference")
+    elif _filled(station_or_setup_evidence_reference):
+        if not isinstance(station_or_setup_evidence_reference, str):
+            batch_issues.append("INVALID_STATION_OR_SETUP_EVIDENCE_REFERENCE_TYPE")
+        else:
+            batch_issues.append("STATION_OR_SETUP_EVIDENCE_WITHOUT_ID")
     coordinate_estimator = metadata.get("coordinate_estimator")
     coordinate_estimator_evidence = metadata.get("coordinate_estimator_evidence_reference")
     supported_coordinate_estimators = {"SINGLE_OBSERVATION", "ARITHMETIC_MEAN"}
@@ -906,6 +918,8 @@ def audit(data: Any) -> dict[str, Any]:
         "source_schema": data.get("schema"),
         "measurement_batch_id": data.get("measurement_batch_id"),
         "site_name": metadata.get("site_name"),
+        "station_or_setup_id": station_or_setup_id.strip() if isinstance(station_or_setup_id, str) and station_or_setup_id.strip() else None,
+        "station_or_setup_evidence_reference": station_or_setup_evidence_reference.strip() if isinstance(station_or_setup_evidence_reference, str) and station_or_setup_evidence_reference.strip() else None,
         "survey_date": metadata.get("survey_date"),
         "surveyor": metadata.get("surveyed_by"),
         "coordinate_frame": metadata.get("coordinate_frame"),

@@ -28,7 +28,7 @@
     "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
     "A geometric PASS does not establish weldability, inspection coverage, ergonomics, structural adequacy or fabrication readiness.",
     "For every local-frame registration, systematic_source_register is mandatory alongside uncertainty_source_model. Screen instrument calibration, instrument scale, datum realization, repositioning/setup, thermal/environmental and other systematic effects. Each category must be MODELLED with source-block linkage or ASSESSED_NO_MATERIAL_CONTRIBUTION with evidence and reviewer; NOT_ASSESSED blocks registration. Every source-model block must either be linked to a systematic effect or explicitly excluded from systematic scope with rationale, evidence and reviewer. Bind the register to the exact covariance model using source_model_sha256. Do not invent values, sensitivities or a no-contribution conclusion.",
-    "For each local-frame registration, attach uncertainty_evidence_batch using the dedicated template. Supply one traceable numeric evidence record per source parameter. Expanded uncertainty U is divided by its documented coverage factor k; a maximum error half-width is converted only with an explicitly evidenced rectangular or triangular distribution. A manufacturer limit or resolution is never converted automatically. The batch is SHA-256-bound to the exact uncertainty_source_model, and all normalized values must match its standard-uncertainty vector or covariance diagonal. When a joint datum-repeatability campaign candidate is attached as joint_datum_repeatability_candidate, every uncertainty source block must also provide source_parameter_random_component_ids: one nonempty list of stable random-component IDs per source_parameter_id. This provenance is mandatory for overlap screening. A campaign marked VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION is not added to Monte Carlo, even when it overlaps existing components; the overlap is reported as a validation comparison. A campaign marked PROPAGATED_AS_SOURCE_BLOCK must be represented exactly once by its declared promoted_source_block_id; its component IDs must not occur in any other independent block. A random component may span multiple parameters only inside one FULL_COVARIANCE_MATRIX block, never across INDEPENDENT_SOURCE_PARAMETERS or separate independent source blocks."
+    "For each local-frame registration, attach uncertainty_evidence_batch using the dedicated template. Supply one traceable numeric evidence record per source parameter. Expanded uncertainty U is divided by its documented coverage factor k; a maximum error half-width is converted only with an explicitly evidenced rectangular or triangular distribution. A manufacturer limit or resolution is never converted automatically. The batch is SHA-256-bound to the exact uncertainty_source_model, and all normalized values must match its standard-uncertainty vector or covariance diagonal. When a joint datum-repeatability campaign candidate is attached as joint_datum_repeatability_candidate, every uncertainty source block must also provide source_parameter_random_component_ids: one nonempty list of stable random-component IDs per source_parameter_id. This provenance is mandatory for overlap screening. A campaign marked VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION is not added to Monte Carlo, even when it overlaps existing components; the overlap is reported as a validation comparison. A campaign marked PROPAGATED_AS_SOURCE_BLOCK must be represented exactly once by its declared promoted_source_block_id; its component IDs must not occur in any other independent block. Each source_parameter_id is one primitive random variable and maps to exactly one random-component ID. A random component must never be duplicated across source parameters, even inside one FULL_COVARIANCE_MATRIX block; one source parameter may instead have sensitivities to multiple target coordinates. A source_parameter_id is a primitive random variable and must map to exactly one random-component ID. If the same component affects local and portal-global coordinates, model it once as one parameter with nonzero sensitivities to both frames; do not duplicate it as two parameters. If local and portal components are distinct but correlated, put both parameters in the same FULL_COVARIANCE_MATRIX block and provide the cross-covariance terms and evidence. If they are independent, provide a cross_frame_repeatability_assessments record with relationship=INDEPENDENT_COMPONENTS_JUSTIFIED and evidence; the source block structure must also support that independence. Each cross_frame_repeatability_assessments record must also carry source_model_sha256 copied from registration_uncertainty_source_model_sha256 in the audit output. Any source-model change invalidates the old assessment and requires a new review. Assessment records must cover every component ID from both repeated batches exactly once, with no omissions or duplicate assignments. The relationship enum is one of SAME_RANDOM_COMPONENT_MODELLED_ONCE, CORRELATED_DISTINCT_COMPONENTS_IN_JOINT_COVARIANCE, INDEPENDENT_COMPONENTS_JUSTIFIED, or OVERLAP_UNKNOWN_BLOCKED. A shared instrument/session/setup is not automatically classified as correlated or independent; the reviewer must justify the selected relationship."
   ],
   "criteria": [
     {
@@ -117,7 +117,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -160,7 +161,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -214,7 +216,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -257,7 +260,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -311,7 +315,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -354,7 +359,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -408,7 +414,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -451,7 +458,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -505,7 +513,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -548,7 +557,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -602,7 +612,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -645,7 +656,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -699,7 +711,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -742,7 +755,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -803,7 +817,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -846,7 +861,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -900,7 +916,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -943,7 +960,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -997,7 +1015,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1040,7 +1059,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1094,7 +1114,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1137,7 +1158,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1191,7 +1213,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1234,7 +1257,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1288,7 +1312,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1331,7 +1356,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1385,7 +1411,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1428,7 +1455,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1489,7 +1517,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1532,7 +1561,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1586,7 +1616,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1629,7 +1660,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1683,7 +1715,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1726,7 +1759,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1780,7 +1814,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1823,7 +1858,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1877,7 +1913,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -1920,7 +1957,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -1974,7 +2012,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -2017,7 +2056,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -2071,7 +2111,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "obstruction_region": {
@@ -2114,7 +2155,8 @@
               },
               "systematic_source_register": null,
               "uncertainty_evidence_batch": null,
-              "joint_datum_repeatability_candidate": null
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
             }
           },
           "required_clearance_mm": null,
@@ -2134,5 +2176,16 @@
     "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
     "promoted_source_block_id": null,
     "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"
+  },
+  "cross_frame_repeatability_assessment_shape": {
+    "assessment_id": null,
+    "local_component_ids": [],
+    "portal_global_component_ids": [],
+    "relationship": "OVERLAP_UNKNOWN_BLOCKED",
+    "source_block_id": null,
+    "evidence_reference": null,
+    "review_authority": null,
+    "assessed_on": null,
+    "source_model_sha256": null
   }
 }

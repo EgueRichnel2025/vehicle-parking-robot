@@ -1014,6 +1014,9 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_point_repeatability_covariance_candidates",
         "access_registration_repeatability_covariance_candidate_count",
         "access_registration_repeatability_covariance_source_model_status",
+        "access_registration_cross_frame_repeatability_status",
+        "access_registration_cross_frame_repeatability_source_model_sha256",
+        "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
         "access_registration_repeatability_component_overlap_count",
         "access_registration_repeatability_component_overlap_ids",
@@ -1529,7 +1532,7 @@ def test_repeatability_component_duplicate_in_independent_blocks_blocks_registra
     result = audit.audit_check(check | {"access_region": region}, "A", 0)
     info = result["access_coordinate_transform"]
     assert info["registration_repeatability_component_accounting_status"] == "INVALID_REPEATABILITY_COMPONENT_ACCOUNTING"
-    assert any("RANDOM_COMPONENT_SPLIT_ACROSS_INDEPENDENT_SOURCE_BLOCKS" in item for item in result["issues"])
+    assert any("RANDOM_COMPONENT_MAPPED_TO_MULTIPLE_SOURCE_PARAMETERS" in item for item in result["issues"])
     assert info["transform_applied"] is False
 
 
@@ -1765,6 +1768,7 @@ def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tm
     check = valid_check()
     region = _local_registration_region(audit, tmp_path)
     offsets = ([0.0, 0.0, 0.0], [0.01, 0.02, 0.03], [-0.01, -0.02, -0.03])
+    repeatability_components_by_frame = {}
     for frame in ("local", "portal"):
         batch, path = _read_batch(audit, region, frame)
         original_records = list(batch["measurements"])
@@ -1786,11 +1790,26 @@ def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tm
         batch["repeatability_component_scope_evidence_reference"] = (
             f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{frame}-repeatability-component-scope"
         )
+        batch["survey_metadata"]["station_or_setup_id"] = "SYNTHETIC-TRACKER-STATION-01"
+        batch["survey_metadata"]["station_or_setup_evidence_reference"] = (
+            "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#shared-tracker-station"
+        )
+        repeatability_components_by_frame[frame] = list(batch["repeatability_component_ids"])
         batch["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
         batch["survey_metadata"]["coordinate_estimator_evidence_reference"] = (
             "metrology/procedure/coordinate-arithmetic-mean-v1"
         )
         _write_batch(path, batch)
+    region["registration_residual_uncertainty_evaluation"]["cross_frame_repeatability_assessments"] = [{
+        "assessment_id": "SYNTHETIC-LOCAL-PORTAL-INDEPENDENCE-001",
+        "local_component_ids": repeatability_components_by_frame["local"],
+        "portal_global_component_ids": repeatability_components_by_frame["portal"],
+        "relationship": "INDEPENDENT_COMPONENTS_JUSTIFIED",
+        "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#local-portal-repeatability-independence",
+        "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        "assessed_on": "2026-12-24",
+        "source_model_sha256": _source_model_sha256(region["registration_residual_uncertainty_evaluation"]["uncertainty_source_model"]),
+    }]
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
@@ -1813,9 +1832,50 @@ def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tm
     assert len(info["registration_repeatability_component_ids"]) == 24
     assert info["registration_repeatability_component_scope_evidence_reference"] is not None
     assert info["registration_repeatability_component_candidate_use"] == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION"
+    assert info["registration_cross_frame_repeatability_status"] == "CROSS_FRAME_REPEATABILITY_RELATIONSHIP_REVIEW_REQUIRED"
+    assert info["registration_cross_frame_repeatability_assessment_count"] == 1
+    assert info["registration_cross_frame_repeatability_independent_component_pair_count"] == 144
+    assert info["registration_cross_frame_repeatability_shared_context_count"] >= 4
+    assert any(item["context_type"] == "INSTRUMENT_SERIAL_NUMBER" for item in info["registration_cross_frame_repeatability_shared_contexts"])
+    assert any(item["context_type"] == "STATION_OR_SETUP" and item["context_id"] == "SYNTHETIC-TRACKER-STATION-01" for item in info["registration_cross_frame_repeatability_shared_contexts"])
     assert info["registration_repeatability_covariance_source_model_status"] == (
         "CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW"
     )
+
+
+def test_repeated_local_and_portal_batches_require_explicit_cross_frame_relationship(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    offsets = ([0.0, 0.0, 0.0], [0.01, 0.02, 0.03], [-0.01, -0.02, -0.03])
+    for frame in ("local", "portal"):
+        batch, path = _read_batch(audit, region, frame)
+        original_records = list(batch["measurements"])
+        batch["measurements"] = [
+            {
+                **original,
+                "measurement_id": f"{original['measurement_id']}-R{repeat_index}",
+                "xyz_mm": [original["xyz_mm"][axis] + offset[axis] for axis in range(3)],
+            }
+            for original in original_records for repeat_index, offset in enumerate(offsets, start=1)
+        ]
+        batch["acceptance_criteria"]["minimum_repetitions_per_point"] = 3
+        batch["repeatability_component_ids"] = [
+            f"OBSERVED-REPEATABILITY:{'LOCAL' if frame == 'local' else 'PORTAL_GLOBAL'}:{'local' if frame == 'local' else 'global'}_noise_{point_id}_{axis}"
+            for point_id in ("P1", "P2", "P3", "P4") for axis in ("X", "Y", "Z")
+        ]
+        batch["repeatability_component_scope_evidence_reference"] = f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{frame}-repeatability-scope"
+        batch["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+        batch["survey_metadata"]["coordinate_estimator_evidence_reference"] = "metrology/procedure/mean-v1"
+        _write_batch(path, batch)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert info["registration_cross_frame_repeatability_status"] == "BLOCKED_INCOMPLETE_CROSS_FRAME_REPEATABILITY_RELATIONSHIP"
+    assert "access_region.registration_residual_uncertainty_evaluation.cross_frame_repeatability_assessments" in result["missing_fields"]
+    assert any(item["context_type"] == "INSTRUMENT_SERIAL_NUMBER" for item in info["registration_cross_frame_repeatability_shared_contexts"])
+    assert info["transform_applied"] is False
 
 
 def test_repeated_registration_measurements_require_component_scope_provenance(tmp_path):

@@ -10,7 +10,9 @@
     "survey_method": null,
     "general_evidence_reference": null,
     "coordinate_estimator": null,
-    "coordinate_estimator_evidence_reference": null
+    "coordinate_estimator_evidence_reference": null,
+    "station_or_setup_id": null,
+    "station_or_setup_evidence_reference": null
   },
   "coordinate_bounds": {
     "bounds_min_xyz_mm": null,
@@ -49,7 +51,7 @@
     "The estimated covariance does not establish a multivariate-normal distribution. A source model using MULTIVARIATE_NORMAL requires a separate distribution choice and evidence approved by the responsible metrologist; this audit never makes that choice automatically.",
     "For field capture, retain the instrument's native measurement export, the full calibration certificate, the applicable manufacturer specification and its measurement range/accuracy statement, and all correction/configuration records. Record where each item is stored in the evidence references.",
     "For each session, document actual temperature and relevant environmental readings, pressure/humidity when material to the method, vibration, fixture and target setup, instrument station/orientation, software and correction settings, and any configuration change. A conditions reference alone does not prove conditions were stable.",
-    "Treat shared effects as common sources: do not declare instrument calibration, a common datum, a scale factor, a shared setup or a common thermal correction independent merely because they appear in separate documents. Their cross-coordinate effects and covariance must be modelled together or explicitly reviewed."
+    "When applicable, declare survey_metadata.station_or_setup_id and its evidence reference. If local and portal-global batches share an instrument, calibration certificate, station/setup, session or another measurement context, disclose that context. A shared context does not prove correlation; the separate cross-frame repeatability assessment must determine whether the components are the same, correlated, or demonstrably independent. Treat shared effects as common sources: do not declare instrument calibration, a common datum, a scale factor, a shared setup or a common thermal correction independent merely because they appear in separate documents. Their cross-coordinate effects and covariance must be modelled together or explicitly reviewed."
   ],
   "repeatability_component_ids": [],
   "repeatability_component_scope_evidence_reference": null

@@ -945,6 +945,8 @@ def test_template_requires_session_and_operating_conditions_for_each_record():
     template = json.loads(SOURCE.read_text(encoding="utf-8"))
     assert template["repeatability_component_ids"] == []
     assert template["repeatability_component_scope_evidence_reference"] is None
+    assert template["survey_metadata"]["station_or_setup_id"] is None
+    assert template["survey_metadata"]["station_or_setup_evidence_reference"] is None
 
 
 
@@ -994,3 +996,29 @@ def test_session_and_operating_condition_fields_reject_non_text_values():
         result = module().audit(data)
         assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
         assert any(issue.endswith(f"{field.upper()}_TYPE") for issue in result["measurement_results"][0]["issues"])
+
+
+def test_station_or_setup_identity_requires_traceable_evidence_reference():
+    data = valid_batch()
+    data["survey_metadata"]["station_or_setup_id"] = "TRACKER-STATION-01"
+    data["survey_metadata"]["station_or_setup_evidence_reference"] = None
+    result = module().audit(data)
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+    assert "survey_metadata.station_or_setup_evidence_reference" in result["batch_missing_fields"]
+
+
+def test_station_or_setup_evidence_cannot_be_supplied_without_identity():
+    data = valid_batch()
+    data["survey_metadata"]["station_or_setup_evidence_reference"] = "survey/station-log"
+    result = module().audit(data)
+    assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
+    assert "STATION_OR_SETUP_EVIDENCE_WITHOUT_ID" in result["batch_issues"]
+
+
+def test_station_or_setup_identity_and_reference_are_exported():
+    data = valid_batch()
+    data["survey_metadata"]["station_or_setup_id"] = "TRACKER-STATION-01"
+    data["survey_metadata"]["station_or_setup_evidence_reference"] = "survey/station-log"
+    result = module().audit(data)
+    assert result["station_or_setup_id"] == "TRACKER-STATION-01"
+    assert result["station_or_setup_evidence_reference"] == "survey/station-log"
