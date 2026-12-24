@@ -13,6 +13,8 @@ def _source_model():
         "schema": MODEL.SOURCE_MODEL_SCHEMA,
         "source_blocks": [{
             "source_id": "shared-calibration-and-scale",
+            "source_parameter_ids": ["bias_x"],
+            "source_mean_vector": [0.015],
             "effects": [
                 {"target_parameter": "local:P1:X_mm"},
                 {"target_parameter": "local:P2:X_mm"},
@@ -52,6 +54,7 @@ def _register():
         "source_covariance_evidence_reference": "certificates/tracker-001.pdf#uncertainty",
         "correction_status": "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY",
         "correction_status_evidence_reference": "evidence#correction-log",
+        "correction_source_parameter_ids": ["bias_x"],
     }
     return {
         "schema": MODEL.SCHEMA,
@@ -134,3 +137,85 @@ def test_blank_field_template_keeps_all_systematic_categories_unassessed():
     assert data["source_model_sha256"] is None
     assert data["systematic_effects"] == []
     assert data["source_blocks_outside_systematic_scope"] == []
+    assert data["systematic_effect_correction_mapping_shape"]["correction_source_parameter_ids"] == []
+    assert any("correction_source_parameter_ids" in item for item in data["instructions"])
+
+
+def _mean_record(mean, semantics, applied, correction_reference=None):
+    return {
+        "mean_evidence_record_id": "mean-bias-x",
+        "source_id": "shared-calibration-and-scale",
+        "source_parameter_id": "bias_x",
+        "reported_source_mean": mean,
+        "unit": "mm",
+        "mean_semantics": semantics,
+        "correction_applied": applied,
+        "correction_record_reference": correction_reference,
+    }
+
+
+def test_correction_effect_must_explicitly_map_to_source_parameter_ids():
+    register, source = _register()
+    register["systematic_effects"][0].pop("correction_source_parameter_ids")
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "systematic_effects[0].correction_source_parameter_ids" in result["missing"]
+
+
+def test_correction_parameter_mapping_rejects_unknown_source_parameter():
+    register, source = _register()
+    register["systematic_effects"][0]["correction_source_parameter_ids"] = ["not-in-source-block"]
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "SYSTEMATIC_CORRECTION_REFERENCES_UNKNOWN_SOURCE_PARAMETER:calibration-bias-x:not-in-source-block" in result["issues"]
+
+
+def test_correction_applied_status_matches_signed_residual_mean_evidence():
+    register, source = _register()
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [_mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#record-1")],
+    )
+    assert result["status"] == "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
+    assert result["link_count"] == 1
+
+
+def test_applied_correction_conflicts_with_unapplied_mean_record():
+    register, source = _register()
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [_mean_record(0.015, "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL", False)],
+    )
+    assert "SYSTEMATIC_CORRECTION_APPLIED_STATE_MISMATCH:calibration-bias-x:shared-calibration-and-scale:bias_x" in result["issues"]
+    assert "SYSTEMATIC_CORRECTION_MEAN_SEMANTICS_MISMATCH:calibration-bias-x:shared-calibration-and-scale:bias_x" in result["issues"]
+
+
+def test_zero_residual_mean_can_be_linked_to_applied_correction():
+    register, source = _register()
+    source["source_blocks"][0]["source_mean_vector"] = [0.0]
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [_mean_record(0.0, "ZERO_MEAN_SUPPORTED", True, "corrections/log.csv#record-1")],
+    )
+    assert result["status"] == "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
+
+
+def test_not_applicable_correction_has_distinct_nonzero_mean_semantics():
+    register, source = _register()
+    register["systematic_effects"][0]["correction_status"] = "CORRECTION_NOT_APPLICABLE"
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [_mean_record(0.015, "NO_APPLICABLE_CORRECTION_BIAS_MODELLED", False)],
+    )
+    assert result["status"] == "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
+
+
+def test_conflicting_effect_correction_statuses_for_same_parameter_are_rejected():
+    register, source = _register()
+    second = dict(register["systematic_effects"][0])
+    second.update({"effect_id": "calibration-bias-x-second", "correction_status": "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"})
+    register["systematic_effects"].append(second)
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [_mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#record-1")],
+    )
+    assert "CONFLICTING_SYSTEMATIC_CORRECTION_STATUSES_FOR_SOURCE_PARAMETER:shared-calibration-and-scale:bias_x" in result["issues"]

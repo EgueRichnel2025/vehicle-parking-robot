@@ -67,6 +67,7 @@ def audit_systematic_source_register(
         "category_count": len(CATEGORIES),
         "category_statuses": {},
         "effect_count": 0,
+        "correction_parameter_mapping_count": 0,
         "registered_source_block_ids": [],
         "excluded_source_block_ids": [],
         "physical_source_count": 0,
@@ -239,7 +240,22 @@ def audit_systematic_source_register(
             issues.append(f"CROSS_FRAME_EFFECT_MUST_COVER_LOCAL_AND_PORTAL_GLOBAL:{effect_id}")
 
         source_block = block_by_id.get(block_id.strip()) if _text(block_id) else None
+        correction_parameter_ids = effect.get("correction_source_parameter_ids")
+        if not isinstance(correction_parameter_ids, list) or not correction_parameter_ids or any(not _text(item) for item in correction_parameter_ids):
+            missing.append(f"{prefix}.correction_source_parameter_ids")
+            correction_parameter_ids = []
+        elif len(set(correction_parameter_ids)) != len(correction_parameter_ids):
+            issues.append(f"DUPLICATE_CORRECTION_SOURCE_PARAMETER_IDS:{effect_id}")
         if source_block is not None:
+            source_parameter_ids = source_block.get("source_parameter_ids")
+            if not isinstance(source_parameter_ids, list) or any(not _text(item) for item in source_parameter_ids):
+                missing.append(f"source_blocks[{block_id}].source_parameter_ids_for_correction_mapping")
+                source_parameter_ids = []
+            for parameter_id in correction_parameter_ids:
+                if parameter_id not in source_parameter_ids:
+                    issues.append(f"SYSTEMATIC_CORRECTION_REFERENCES_UNKNOWN_SOURCE_PARAMETER:{effect_id}:{parameter_id}")
+                else:
+                    summary["correction_parameter_mapping_count"] += 1
             block_effects = source_block.get("effects") if isinstance(source_block.get("effects"), list) else []
             block_targets = {
                 item.get("target_parameter") for item in block_effects
@@ -314,3 +330,138 @@ def audit_systematic_source_register(
         else "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
     )
     return summary
+
+
+def audit_systematic_correction_mean_consistency(
+    register: Any,
+    source_model: Any,
+    normalized_mean_evidence_records: Any,
+) -> dict[str, Any]:
+    """Cross-check systematic correction states against normalized source means.
+
+    Effects explicitly map to source parameters through
+    ``correction_source_parameter_ids``. The mean record is the independent
+    evidence for the signed source mean and applied/unapplied correction state.
+    """
+    result: dict[str, Any] = {
+        "status": "BLOCKED_MISSING_CORRECTION_MEAN_LINK_EVIDENCE",
+        "link_count": 0,
+        "links": [],
+        "missing": [],
+        "issues": [],
+    }
+    missing: list[str] = []
+    issues: list[str] = []
+    if not isinstance(register, dict):
+        missing.append("systematic_source_register")
+        result["missing"] = missing
+        return result
+    blocks_value = source_model.get("source_blocks") if isinstance(source_model, dict) else None
+    blocks = {
+        block.get("source_id"): block for block in blocks_value or []
+        if isinstance(block, dict) and _text(block.get("source_id"))
+    } if isinstance(blocks_value, list) else {}
+    if not isinstance(normalized_mean_evidence_records, list):
+        missing.append("normalized_mean_correction_evidence_records")
+        normalized_mean_evidence_records = []
+    mean_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    for index, record in enumerate(normalized_mean_evidence_records):
+        if not isinstance(record, dict) or not _text(record.get("source_id")) or not _text(record.get("source_parameter_id")):
+            issues.append(f"NORMALIZED_MEAN_EVIDENCE_RECORD_INVALID:{index}")
+            continue
+        key = (record["source_id"].strip(), record["source_parameter_id"].strip())
+        if key in mean_by_key:
+            issues.append(f"DUPLICATE_NORMALIZED_MEAN_EVIDENCE:{key[0]}:{key[1]}")
+            continue
+        mean_by_key[key] = record
+
+    effects = register.get("systematic_effects")
+    if not isinstance(effects, list):
+        missing.append("systematic_source_register.systematic_effects")
+        effects = []
+    parameter_statuses: dict[tuple[str, str], set[str]] = {}
+    links: list[dict[str, Any]] = []
+    for index, effect in enumerate(effects):
+        if not isinstance(effect, dict):
+            issues.append(f"SYSTEMATIC_EFFECT_NOT_AN_OBJECT_FOR_CORRECTION_LINK:{index}")
+            continue
+        effect_id = effect.get("effect_id")
+        source_id = effect.get("source_block_id")
+        state = effect.get("correction_status")
+        parameter_ids = effect.get("correction_source_parameter_ids")
+        if not _text(effect_id) or not _text(source_id):
+            missing.append(f"systematic_effects[{index}].effect_id_or_source_block_id_for_correction_link")
+            continue
+        if not isinstance(parameter_ids, list) or not parameter_ids:
+            missing.append(f"systematic_effects[{index}].correction_source_parameter_ids")
+            continue
+        block = blocks.get(source_id.strip())
+        if block is None:
+            issues.append(f"CORRECTION_MEAN_LINK_UNKNOWN_SOURCE_BLOCK:{effect_id}:{source_id}")
+            continue
+        block_parameter_ids = block.get("source_parameter_ids")
+        if not isinstance(block_parameter_ids, list):
+            missing.append(f"source_blocks[{source_id}].source_parameter_ids")
+            continue
+        means = block.get("source_mean_vector")
+        if not isinstance(means, list) or len(means) != len(block_parameter_ids):
+            missing.append(f"source_blocks[{source_id}].source_mean_vector")
+            continue
+        for parameter_id in parameter_ids:
+            if not _text(parameter_id) or parameter_id not in block_parameter_ids:
+                issues.append(f"CORRECTION_MEAN_LINK_UNKNOWN_SOURCE_PARAMETER:{effect_id}:{parameter_id}")
+                continue
+            key = (source_id.strip(), parameter_id.strip())
+            parameter_statuses.setdefault(key, set()).add(state if isinstance(state, str) else "<INVALID>")
+            record = mean_by_key.get(key)
+            if record is None:
+                missing.append(f"mean_evidence_for_systematic_effect_parameter[{effect_id}:{source_id}:{parameter_id}]")
+                continue
+            mean_index = block_parameter_ids.index(parameter_id)
+            source_mean = means[mean_index]
+            if isinstance(source_mean, bool) or not isinstance(source_mean, (int, float)):
+                issues.append(f"SOURCE_MODEL_MEAN_INVALID_FOR_CORRECTION_LINK:{source_id}:{parameter_id}")
+                continue
+            is_zero = float(source_mean) == 0.0
+            expected_applied = state == "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY"
+            expected_semantics = (
+                "ZERO_MEAN_SUPPORTED" if is_zero else
+                "RESIDUAL_BIAS_AFTER_CORRECTION" if state == "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY" else
+                "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL" if state == "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL" else
+                "NO_APPLICABLE_CORRECTION_BIAS_MODELLED" if state == "CORRECTION_NOT_APPLICABLE" else
+                "<INVALID>"
+            )
+            if record.get("correction_applied") is not expected_applied:
+                issues.append(f"SYSTEMATIC_CORRECTION_APPLIED_STATE_MISMATCH:{effect_id}:{source_id}:{parameter_id}")
+            if record.get("mean_semantics") != expected_semantics:
+                issues.append(f"SYSTEMATIC_CORRECTION_MEAN_SEMANTICS_MISMATCH:{effect_id}:{source_id}:{parameter_id}")
+            if expected_applied and not _text(record.get("correction_record_reference")):
+                missing.append(f"mean_evidence_for_systematic_effect_parameter[{effect_id}:{source_id}:{parameter_id}].correction_record_reference")
+            links.append({
+                "effect_id": effect_id.strip(),
+                "source_id": source_id.strip(),
+                "source_parameter_id": parameter_id.strip(),
+                "correction_status": state,
+                "reported_source_mean": float(record.get("reported_source_mean", source_mean)),
+                "mean_semantics": record.get("mean_semantics"),
+                "correction_applied": record.get("correction_applied"),
+                "correction_record_reference": record.get("correction_record_reference"),
+                "mean_model_reference": record.get("mean_model_reference"),
+                "double_counting_assessment_reference": record.get("double_counting_assessment_reference"),
+                "mean_evidence_record_id": record.get("mean_evidence_record_id"),
+                "mean_evidence_reference": record.get("evidence_reference"),
+                "mean_evidence_document_locator": record.get("document_locator"),
+            })
+    for (source_id, parameter_id), states in parameter_statuses.items():
+        if len(states) > 1:
+            issues.append(f"CONFLICTING_SYSTEMATIC_CORRECTION_STATUSES_FOR_SOURCE_PARAMETER:{source_id}:{parameter_id}")
+    result["links"] = links
+    result["link_count"] = len(links)
+    result["missing"] = sorted(set(missing))
+    result["issues"] = sorted(set(issues))
+    result["status"] = (
+        "INVALID_SYSTEMATIC_CORRECTION_MEAN_LINK" if issues
+        else "BLOCKED_INCOMPLETE_SYSTEMATIC_CORRECTION_MEAN_LINK" if missing
+        else "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
+    )
+    return result
