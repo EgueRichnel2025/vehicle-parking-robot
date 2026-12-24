@@ -495,6 +495,39 @@ def test_audit_reports_non_list_checks_without_crashing():
     assert result["all_access_checks_geometrically_closed"] is False
 
 
+def test_audit_reports_non_object_input_root_without_crashing():
+    result = module().audit([], json.loads(REVIEW.read_text(encoding="utf-8")))
+    assert "INPUT_ROOT_NOT_AN_OBJECT" in result["schema_issues"]
+    assert "TARGET_COORDINATE_FRAME_MISMATCH" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_object_reference_root_without_crashing():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    result = module().audit(data, [])
+    assert "REVIEW_REFERENCE_ROOT_NOT_AN_OBJECT" in result["schema_issues"]
+    assert "REFERENCE_ARCHITECTURES_NOT_A_NONEMPTY_LIST" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_malformed_reference_architecture_and_criteria():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    review["architectures"][0]["checks"] = [{"id": ["not-a-string"]}]
+    result = module().audit(data, review)
+    assert "INVALID_REFERENCE_CRITERION_ID_A_INDEX_0" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_list_input_architectures_without_crashing():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"] = {"code": "A"}
+    result = module().audit(data, review)
+    assert "INPUT_ARCHITECTURES_NOT_A_LIST" in result["schema_issues"]
+    assert result["missing_architectures"] == ["A", "B", "C"]
+
+
 def test_target_coordinate_frame_mismatch_blocks_the_whole_audit():
     audit = module()
     data = json.loads(SOURCE.read_text(encoding="utf-8"))

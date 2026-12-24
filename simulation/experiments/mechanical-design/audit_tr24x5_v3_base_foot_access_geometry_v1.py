@@ -604,19 +604,72 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
 
 
 def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
-    expected = {
-        a["code"]: {"id": a["id"], "criteria": {c["id"] for c in a["checks"]}}
-        for a in review.get("architectures", [])
-    }
+    root_schema_issues: list[str] = []
+    if not isinstance(data, dict):
+        root_schema_issues.append("INPUT_ROOT_NOT_AN_OBJECT")
+        data = {}
+    if not isinstance(review, dict):
+        root_schema_issues.append("REVIEW_REFERENCE_ROOT_NOT_AN_OBJECT")
+        review = {}
+
+    expected: dict[str, dict[str, Any]] = {}
+    reference_architectures = review.get("architectures", [])
+    if not isinstance(reference_architectures, list) or not reference_architectures:
+        root_schema_issues.append("REFERENCE_ARCHITECTURES_NOT_A_NONEMPTY_LIST")
+        reference_architectures = []
+    for reference_index, reference_architecture in enumerate(reference_architectures):
+        if not isinstance(reference_architecture, dict):
+            root_schema_issues.append(f"REFERENCE_ARCHITECTURE_NOT_AN_OBJECT_INDEX_{reference_index}")
+            continue
+        reference_code = reference_architecture.get("code")
+        if not isinstance(reference_code, str) or not reference_code.strip():
+            root_schema_issues.append(f"INVALID_REFERENCE_ARCHITECTURE_CODE_INDEX_{reference_index}")
+            continue
+        reference_code = reference_code.strip()
+        if reference_code in expected:
+            root_schema_issues.append(f"DUPLICATE_REFERENCE_ARCHITECTURE_CODE_{reference_code}")
+            continue
+        reference_checks = reference_architecture.get("checks")
+        if not isinstance(reference_checks, list):
+            root_schema_issues.append(f"REFERENCE_CHECKS_NOT_A_LIST_{reference_code}")
+            reference_checks = []
+        reference_criteria: set[str] = set()
+        for criterion_index, reference_check in enumerate(reference_checks):
+            if not isinstance(reference_check, dict):
+                root_schema_issues.append(
+                    f"REFERENCE_CHECK_NOT_AN_OBJECT_{reference_code}_INDEX_{criterion_index}"
+                )
+                continue
+            criterion_id = reference_check.get("id")
+            if not isinstance(criterion_id, str) or not criterion_id.strip():
+                root_schema_issues.append(
+                    f"INVALID_REFERENCE_CRITERION_ID_{reference_code}_INDEX_{criterion_index}"
+                )
+                continue
+            normalized_criterion_id = criterion_id.strip()
+            if normalized_criterion_id in reference_criteria:
+                root_schema_issues.append(
+                    f"DUPLICATE_REFERENCE_CRITERION_ID_{reference_code}_{normalized_criterion_id}"
+                )
+            reference_criteria.add(normalized_criterion_id)
+        expected[reference_code] = {
+            "id": reference_architecture.get("id"),
+            "criteria": reference_criteria,
+        }
     declared_frame = data.get("coordinate_frame") if isinstance(data.get("coordinate_frame"), dict) else {}
     if declared_frame.get("name") != TARGET_COORDINATE_FRAME:
         schema_issues_frame = ["TARGET_COORDINATE_FRAME_MISMATCH"]
     else:
         schema_issues_frame = []
-    architectures = data.get("architectures") if isinstance(data.get("architectures"), list) else []
+    raw_architectures = data.get("architectures")
+    if not isinstance(raw_architectures, list):
+        root_schema_issues.append("INPUT_ARCHITECTURES_NOT_A_LIST")
+        architectures = []
+    else:
+        architectures = raw_architectures
     seen_codes: list[str] = []
     results: list[dict[str, Any]] = []
-    schema_issues: list[str] = list(schema_issues_frame)
+    schema_issues: list[str] = [*root_schema_issues, *schema_issues_frame]
     all_checks: list[dict[str, Any]] = []
     for architecture_index, architecture in enumerate(architectures):
         if not isinstance(architecture, dict):
