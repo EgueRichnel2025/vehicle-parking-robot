@@ -462,6 +462,39 @@ def test_missing_coordinate_frame_is_not_assumed_to_be_global():
     assert "access_region.coordinate_frame" in result["missing_fields"]
 
 
+def test_audit_rejects_non_string_architecture_codes_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["code"] = {"unexpected": "object"}
+    result = audit.audit(data, review)
+    assert "INVALID_ARCHITECTURE_CODE_INDEX_0" in result["schema_issues"]
+    assert "UNEXPECTED_ARCHITECTURE_INVALID_INDEX_0" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_rejects_non_string_criterion_ids_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"][0]["criterion_id"] = ["assembly_sequence"]
+    result = audit.audit(data, review)
+    assert "INVALID_CRITERION_ID_A_INDEX_0" in result["schema_issues"]
+    assert any(item.startswith("MISSING_CRITERIA_A:") for item in result["schema_issues"])
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_list_checks_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"] = {"criterion_id": "assembly_sequence"}
+    result = audit.audit(data, review)
+    assert "CHECKS_NOT_A_LIST_A" in result["schema_issues"]
+    assert any(item.startswith("MISSING_CRITERIA_A:") for item in result["schema_issues"])
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
 def test_target_coordinate_frame_mismatch_blocks_the_whole_audit():
     audit = module()
     data = json.loads(SOURCE.read_text(encoding="utf-8"))

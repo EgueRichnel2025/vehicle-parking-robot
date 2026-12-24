@@ -618,27 +618,49 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
     results: list[dict[str, Any]] = []
     schema_issues: list[str] = list(schema_issues_frame)
     all_checks: list[dict[str, Any]] = []
-    for architecture in architectures:
+    for architecture_index, architecture in enumerate(architectures):
         if not isinstance(architecture, dict):
-            schema_issues.append("ARCHITECTURE_NOT_AN_OBJECT")
+            schema_issues.append(f"ARCHITECTURE_NOT_AN_OBJECT_INDEX_{architecture_index}")
             continue
-        code = architecture.get("code", "UNKNOWN")
+        raw_code = architecture.get("code")
+        if not isinstance(raw_code, str) or not raw_code.strip():
+            schema_issues.append(f"INVALID_ARCHITECTURE_CODE_INDEX_{architecture_index}")
+            code = f"INVALID_INDEX_{architecture_index}"
+        else:
+            code = raw_code.strip()
         seen_codes.append(code)
         if code not in expected:
             schema_issues.append(f"UNEXPECTED_ARCHITECTURE_{code}")
         elif architecture.get("id") != expected[code]["id"]:
             schema_issues.append(f"ARCHITECTURE_ID_MISMATCH_{code}")
-        checks = architecture.get("checks") if isinstance(architecture.get("checks"), list) else []
+        raw_checks = architecture.get("checks")
+        if not isinstance(raw_checks, list):
+            schema_issues.append(f"CHECKS_NOT_A_LIST_{code}")
+            checks = []
+        else:
+            checks = raw_checks
         check_results = [audit_check(check, code, i) for i, check in enumerate(checks)]
         all_checks.extend(check_results)
-        ids = [x.get("criterion_id") for x in checks if isinstance(x, dict)]
-        actual = set(ids)
+
+        criterion_ids: list[str] = []
+        for check_index, check in enumerate(checks):
+            if not isinstance(check, dict):
+                continue
+            criterion_id = check.get("criterion_id")
+            if not isinstance(criterion_id, str) or not criterion_id.strip():
+                schema_issues.append(f"INVALID_CRITERION_ID_{code}_INDEX_{check_index}")
+                continue
+            criterion_ids.append(criterion_id.strip())
+        actual = set(criterion_ids)
         if code in expected:
             missing = sorted(expected[code]["criteria"] - actual)
             unexpected = sorted(actual - expected[code]["criteria"])
         else:
             missing, unexpected = [], sorted(actual)
-        duplicate = sorted({item for item in ids if ids.count(item) > 1})
+        criterion_counts: dict[str, int] = {}
+        for criterion_id in criterion_ids:
+            criterion_counts[criterion_id] = criterion_counts.get(criterion_id, 0) + 1
+        duplicate = sorted(item for item, count in criterion_counts.items() if count > 1)
         if missing:
             schema_issues.append(f"MISSING_CRITERIA_{code}:{','.join(missing)}")
         if unexpected:
