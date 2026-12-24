@@ -139,6 +139,7 @@ def test_blank_field_template_keeps_all_systematic_categories_unassessed():
     assert data["source_blocks_outside_systematic_scope"] == []
     assert data["systematic_effect_correction_mapping_shape"]["correction_source_parameter_ids"] == []
     assert any("correction_source_parameter_ids" in item for item in data["instructions"])
+    assert any("source_mean_vector" in item and "nonzero" in item.lower() for item in data["instructions"])
 
 
 def _mean_record(mean, semantics, applied, correction_reference=None):
@@ -219,3 +220,21 @@ def test_conflicting_effect_correction_statuses_for_same_parameter_are_rejected(
         register, source, [_mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#record-1")],
     )
     assert "CONFLICTING_SYSTEMATIC_CORRECTION_STATUSES_FOR_SOURCE_PARAMETER:shared-calibration-and-scale:bias_x" in result["issues"]
+
+
+def test_nonzero_source_mean_outside_all_systematic_effect_mappings_is_rejected():
+    register, source = _register()
+    block = source["source_blocks"][0]
+    block["source_parameter_ids"] = ["bias_x", "bias_y"]
+    block["source_mean_vector"] = [0.015, -0.002]
+    second_record = _mean_record(-0.002, "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL", False)
+    second_record["source_parameter_id"] = "bias_y"
+    second_record["mean_evidence_record_id"] = "mean-bias-y"
+    result = MODEL.audit_systematic_correction_mean_consistency(
+        register, source, [
+            _mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#record-1"),
+            second_record,
+        ],
+    )
+    assert result["unlinked_nonzero_mean_count"] == 1
+    assert "NONZERO_SOURCE_MEAN_NOT_LINKED_TO_SYSTEMATIC_EFFECT:shared-calibration-and-scale:bias_y" in result["issues"]

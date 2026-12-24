@@ -346,6 +346,7 @@ def audit_systematic_correction_mean_consistency(
     result: dict[str, Any] = {
         "status": "BLOCKED_MISSING_CORRECTION_MEAN_LINK_EVIDENCE",
         "link_count": 0,
+        "unlinked_nonzero_mean_count": 0,
         "links": [],
         "missing": [],
         "issues": [],
@@ -455,8 +456,27 @@ def audit_systematic_correction_mean_consistency(
     for (source_id, parameter_id), states in parameter_statuses.items():
         if len(states) > 1:
             issues.append(f"CONFLICTING_SYSTEMATIC_CORRECTION_STATUSES_FOR_SOURCE_PARAMETER:{source_id}:{parameter_id}")
+
+    unlinked_nonzero_mean_count = 0
+    mapped_parameter_keys = set(parameter_statuses)
+    for block_index, block in enumerate(blocks_value or []):
+        if not isinstance(block, dict) or not _text(block.get("source_id")):
+            continue
+        source_id = block["source_id"].strip()
+        parameter_ids = block.get("source_parameter_ids")
+        means = block.get("source_mean_vector")
+        if not isinstance(parameter_ids, list) or not isinstance(means, list) or len(parameter_ids) != len(means):
+            continue
+        for parameter_id, mean_value in zip(parameter_ids, means):
+            if not _text(parameter_id) or isinstance(mean_value, bool) or not isinstance(mean_value, (int, float)):
+                continue
+            if float(mean_value) != 0.0 and (source_id, parameter_id.strip()) not in mapped_parameter_keys:
+                unlinked_nonzero_mean_count += 1
+                issues.append(f"NONZERO_SOURCE_MEAN_NOT_LINKED_TO_SYSTEMATIC_EFFECT:{source_id}:{parameter_id}")
+
     result["links"] = links
     result["link_count"] = len(links)
+    result["unlinked_nonzero_mean_count"] = unlinked_nonzero_mean_count
     result["missing"] = sorted(set(missing))
     result["issues"] = sorted(set(issues))
     result["status"] = (

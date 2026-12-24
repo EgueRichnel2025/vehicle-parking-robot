@@ -1362,8 +1362,11 @@ def test_nonzero_input_corrections_are_propagated_into_the_residual_distribution
     baseline = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
         "registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"
     ]
-    local_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
-    local_block["source_mean_vector"][0] = 0.006
+    transform_block = next(
+        block for block in evaluation["uncertainty_source_model"]["source_blocks"]
+        if block["source_id"] == "rigid-transform-parameters"
+    )
+    transform_block["source_mean_vector"][3] = 0.006  # translation_X, in mm
     _refresh_systematic_register_hash(evaluation)
     _refresh_uncertainty_evidence_batch(evaluation)
     corrected = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
@@ -1502,6 +1505,7 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_systematic_source_register_status"] == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
     assert info["registration_systematic_correction_mean_link_status"] == "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
     assert info["registration_systematic_correction_mean_link_count"] == 10
+    assert info["registration_systematic_unlinked_nonzero_mean_count"] == 0
     assert info["registration_systematic_correction_mean_links"][0]["correction_record_reference"].endswith("#synthetic-correction-record")
     assert info["registration_systematic_correction_mean_links"][0]["double_counting_assessment_reference"].endswith("#synthetic-double-counting-assessment")
     assert info["registration_uncertainty_evidence_batch_status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
