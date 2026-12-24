@@ -1022,6 +1022,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
         "access_registration_paired_cross_frame_repeatability_shared_component_ids",
         "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
+        "access_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
+        "access_registration_paired_cross_frame_repeatability_trend_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_status",
         "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
         "obstruction_registration_paired_cross_frame_repeatability_pair_count",
@@ -1029,6 +1031,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
         "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids",
         "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
+        "obstruction_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
+        "obstruction_registration_paired_cross_frame_repeatability_trend_diagnostics",
         "access_registration_cross_frame_repeatability_source_model_sha256",
         "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
@@ -1071,6 +1075,7 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_repeatability_covariance_source_model_status"] == "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA"
     assert rows[0]["access_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
     assert rows[0]["access_registration_paired_cross_frame_repeatability_pair_count"] == "0"
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_trend_diagnostics"] == "[]"
     assert rows[0]["obstruction_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
     stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     stored_info = stored["architecture_results"][0]["checks"][0]["access_coordinate_transform"]
@@ -2161,6 +2166,7 @@ def _paired_cross_frame_campaign_input():
             rounds.append({
                 "round_id": f"{campaign_id}-ROUND-{index + 1}",
                 "pair_id": pair_id,
+                "acquisition_sequence": index + 1,
                 "conditions": dict(conditions),
                 "points": {"P1": [base + delta, base + 2 * delta, base - delta]},
             })
@@ -2195,6 +2201,8 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert metrics["registration_paired_cross_frame_repeatability_pair_count"] == 4
     assert metrics["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"] == 3
     assert len(metrics["registration_paired_cross_frame_repeatability_cross_covariance_mm2"]) == 3
+    assert metrics["registration_paired_cross_frame_repeatability_stationarity_diagnostic_status"] == "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION"
+    assert len(metrics["registration_paired_cross_frame_repeatability_trend_diagnostics"]) == 6
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["propagation_status"] == "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL"
     assert missing == []
     assert issues == []
