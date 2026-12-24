@@ -20,7 +20,7 @@ Ne pas percer, carotter ou installer d'ancrage avant localisation des réseaux e
 ## Règles de traitement des données
 
 - Utiliser `null` ou une liste vide quand l'information est inconnue ; ne jamais remplacer une inconnue par une valeur supposée.
-- Chaque preuve doit avoir un identifiant, une date, un auteur/organisme, une méthode et un chemin de fichier.
+- Chaque preuve doit avoir un identifiant (`evidence_id`), une date (`date`), un auteur/organisme (`author_or_organization`), une méthode (`method`) et un chemin de fichier (`file_path`). Une entrée vide ou partielle est signalée comme preuve incomplète.
 - Distinguer une mesure sur site, un document d'origine, une déclaration d'atelier et une hypothèse.
 - Signaler les contradictions entre plans, mesures et déclarations ; ne pas choisir silencieusement une valeur.
 - Faire examiner les pièces par une personne compétente avant de les utiliser dans un calcul.

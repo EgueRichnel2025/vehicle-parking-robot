@@ -11,6 +11,14 @@ SOURCE = ROOT / "simulation/inputs/mechanical-design/tr24x5_workshop_and_slab_su
 OUT_DIR = ROOT / "simulation/results/tr24x5_workshop_and_slab_survey_v1"
 OUT = OUT_DIR / "tr24x5_workshop_and_slab_survey_audit_v1.json"
 
+EVIDENCE_REQUIRED_FIELDS = {
+    "evidence_id": "evidence identifier",
+    "date": "evidence date",
+    "author_or_organization": "author or issuing organization",
+    "method": "measurement or document method",
+    "file_path": "evidence file path",
+}
+
 REQUIRED = {
     "survey_metadata.survey_date": "survey date",
     "survey_metadata.surveyed_by": "surveyor identity",
@@ -42,7 +50,42 @@ def value_at(data: dict, dotted: str):
     return value
 
 def is_filled(value) -> bool:
-    return value is not None and value != "" and value != []
+    """Reject blank strings and containers that only contain blank values."""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, dict):
+        return any(is_filled(key) and is_filled(item) for key, item in value.items())
+    if isinstance(value, (list, tuple, set)):
+        return any(is_filled(item) for item in value)
+    return True
+
+def audit_evidence_register(evidence) -> dict:
+    if not isinstance(evidence, list):
+        return {
+            "evidence_item_count": 0,
+            "valid_evidence_item_count": 0,
+            "invalid_evidence_items": [{"index": None, "missing_fields": list(EVIDENCE_REQUIRED_FIELDS), "reason": "REGISTER_NOT_A_LIST"}],
+            "status": "INVALID_REGISTER_STRUCTURE",
+        }
+    invalid = []
+    valid_count = 0
+    for index, item in enumerate(evidence):
+        if not isinstance(item, dict):
+            invalid.append({"index": index, "missing_fields": list(EVIDENCE_REQUIRED_FIELDS), "reason": "ITEM_NOT_AN_OBJECT"})
+            continue
+        missing = [field for field in EVIDENCE_REQUIRED_FIELDS if not is_filled(item.get(field))]
+        if missing:
+            invalid.append({"index": index, "missing_fields": missing, "reason": "REQUIRED_EVIDENCE_METADATA_MISSING"})
+        else:
+            valid_count += 1
+    return {
+        "evidence_item_count": len(evidence),
+        "valid_evidence_item_count": valid_count,
+        "invalid_evidence_items": invalid,
+        "status": "NO_EVIDENCE_ITEMS_SUPPLIED" if not evidence else "RECORDS_COMPLETE_REVIEW_REQUIRED" if not invalid else "INCOMPLETE_EVIDENCE_RECORDS",
+    }
 
 def build() -> dict:
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -51,7 +94,7 @@ def build() -> dict:
         for path, label in REQUIRED.items()
         if not is_filled(value_at(data, path))
     ]
-    evidence = data.get("evidence_register", [])
+    evidence_audit = audit_evidence_register(data.get("evidence_register", []))
     result = {
         "schema": "tr24x5_workshop_and_slab_survey_audit_v1",
         "source": str(SOURCE.relative_to(ROOT)),
@@ -59,7 +102,7 @@ def build() -> dict:
         "required_field_count": len(REQUIRED),
         "completed_required_field_count": len(REQUIRED) - len(missing),
         "missing_required_fields": missing,
-        "evidence_item_count": len(evidence) if isinstance(evidence, list) else 0,
+        **evidence_audit,
         "survey_completeness": "INCOMPLETE" if missing else "FIELDS_POPULATED_EVIDENCE_REVIEW_REQUIRED",
         "engineering_selection_gate": "BLOCKED_PENDING_EVIDENCE_AND_INDEPENDENT_REVIEW",
         "topology_selection_authorized": False,

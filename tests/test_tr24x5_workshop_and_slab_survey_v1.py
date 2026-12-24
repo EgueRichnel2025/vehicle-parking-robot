@@ -60,3 +60,37 @@ def test_builder_reproduces_audit():
     data = json.loads(OUT.read_text(encoding="utf-8"))
     assert data["required_field_count"] > 15
     assert data["fabrication_release"] is False
+
+
+def test_blank_strings_and_empty_or_blank_containers_are_not_treated_as_filled():
+    audit=load_module()
+    for value in (None, "", "   ", [], {}, {"file_path":"   "}, [None, " ", {}]):
+        assert audit.is_filled(value) is False
+    for value in (0, 0.0, False, "report.pdf", {"file_path":"report.pdf"}, ["evidence.pdf"]):
+        assert audit.is_filled(value) is True
+
+def test_evidence_register_requires_identifier_date_author_method_and_file_path():
+    audit=load_module()
+    result=audit.audit_evidence_register([{}])
+    assert result['status']=='INCOMPLETE_EVIDENCE_RECORDS'
+    assert result['evidence_item_count']==1
+    assert result['valid_evidence_item_count']==0
+    assert result['invalid_evidence_items'][0]['missing_fields']==list(audit.EVIDENCE_REQUIRED_FIELDS)
+    complete={
+        'evidence_id':'SLAB-001',
+        'date':'2026-12-24',
+        'author_or_organization':'Survey team',
+        'method':'Measured survey',
+        'file_path':'evidence/slab-survey.pdf'
+    }
+    valid=audit.audit_evidence_register([complete])
+    assert valid['status']=='RECORDS_COMPLETE_REVIEW_REQUIRED'
+    assert valid['valid_evidence_item_count']==1
+    assert valid['invalid_evidence_items']==[]
+
+def test_evidence_register_rejects_non_list_and_non_object_records():
+    audit=load_module()
+    assert audit.audit_evidence_register({})['status']=='INVALID_REGISTER_STRUCTURE'
+    result=audit.audit_evidence_register(['not-an-object'])
+    assert result['status']=='INCOMPLETE_EVIDENCE_RECORDS'
+    assert result['invalid_evidence_items'][0]['reason']=='ITEM_NOT_AN_OBJECT'
