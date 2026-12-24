@@ -1,4 +1,5 @@
 import copy
+import csv
 import importlib.util
 import json
 import math
@@ -53,7 +54,10 @@ def valid_batch():
         "measurements": [
             {
                 "measurement_id": "M-001", "point_id": "DATUM-A", "feature_id": "LEFT-FOOT-DATUM",
-                "measured_at": "2026-12-24", "measured_by": "Operator A", "instrument_id": "INSTR-001",
+                "measured_at": "2026-12-24", "measured_by": "Operator A",
+                "measurement_session_id": "SESSION-001",
+                "operating_conditions_reference": "conditions/session-001",
+                "instrument_id": "INSTR-001",
                 "measurement_method": "Target-centre observation", "xyz_mm": [100.0, 200.0, 300.0],
                 "estimated_uncertainty_mm": 0.1, "uncertainty_basis": "CALIBRATION_CERTIFICATE",
                 "uncertainty_type": "STANDARD_UNCERTAINTY", "uncertainty_coverage_factor": None,
@@ -62,7 +66,10 @@ def valid_batch():
             },
             {
                 "measurement_id": "M-002", "point_id": "DATUM-A", "feature_id": "LEFT-FOOT-DATUM",
-                "measured_at": "2026-12-24", "measured_by": "Operator A", "instrument_id": "INSTR-001",
+                "measured_at": "2026-12-24", "measured_by": "Operator A",
+                "measurement_session_id": "SESSION-001",
+                "operating_conditions_reference": "conditions/session-001",
+                "instrument_id": "INSTR-001",
                 "measurement_method": "Target-centre observation", "xyz_mm": [100.1, 200.0, 300.0],
                 "estimated_uncertainty_mm": 0.1, "uncertainty_basis": "CALIBRATION_CERTIFICATE",
                 "uncertainty_type": "STANDARD_UNCERTAINTY", "uncertainty_coverage_factor": None,
@@ -88,6 +95,9 @@ def test_complete_measurements_meeting_declared_limits_remain_review_required():
     assert result["point_count"] == 1
     assert math.isclose(result["point_results"][0]["repeatability_range_mm"], 0.1)
     assert result["point_results"][0]["pairwise_comparison_count"] == 1
+    assert result["point_results"][0]["repeatability_group_count"] == 1
+    assert result["point_results"][0]["repeatability_assessed_group_count"] == 1
+    assert result["point_results"][0]["repeatability_group_results"][0]["measurement_session_id"] == "SESSION-001"
     assert result["metrology_certification"] is False
 
 
@@ -291,11 +301,13 @@ def test_json_export_is_strict_and_csv_has_traceability_columns(tmp_path, monkey
     source = tmp_path / "input.json"
     output_json = tmp_path / "audit.json"
     output_csv = tmp_path / "audit.csv"
+    output_repeatability_csv = tmp_path / "repeatability.csv"
     source.write_text(json.dumps(valid_batch()), encoding="utf-8")
     monkeypatch.setattr(audit, "SOURCE", source)
     monkeypatch.setattr(audit, "OUT_DIR", tmp_path)
     monkeypatch.setattr(audit, "OUT_JSON", output_json)
     monkeypatch.setattr(audit, "OUT_CSV", output_csv)
+    monkeypatch.setattr(audit, "OUT_REPEATABILITY_CSV", output_repeatability_csv)
     result = audit.build()
     exported = json.loads(output_json.read_text(encoding="utf-8"))
     assert exported["batch_status"] == result["batch_status"]
@@ -307,6 +319,14 @@ def test_json_export_is_strict_and_csv_has_traceability_columns(tmp_path, monkey
     assert "calibration_certificate_reference" in header
     assert "instrument_resolution_mm" in header
     assert "record_status" in header
+    assert "measurement_session_id" in header
+    assert "operating_conditions_reference" in header
+    assert output_repeatability_csv.exists()
+    with output_repeatability_csv.open(encoding="utf-8", newline="") as handle:
+        repeatability_rows = list(csv.DictReader(handle))
+    assert len(repeatability_rows) == 1
+    assert repeatability_rows[0]["measurement_session_id"] == "SESSION-001"
+    assert repeatability_rows[0]["repeatability_status"] == "REPEATABILITY_COMPUTED"
 
 
 
@@ -429,15 +449,18 @@ def test_non_object_measurement_record_is_reported_and_exportable(tmp_path, monk
     source = tmp_path / "input.json"
     output_json = tmp_path / "audit.json"
     output_csv = tmp_path / "audit.csv"
+    output_repeatability_csv = tmp_path / "repeatability.csv"
     source.write_text(json.dumps(data), encoding="utf-8")
     monkeypatch.setattr(audit, "SOURCE", source)
     monkeypatch.setattr(audit, "OUT_DIR", tmp_path)
     monkeypatch.setattr(audit, "OUT_JSON", output_json)
     monkeypatch.setattr(audit, "OUT_CSV", output_csv)
+    monkeypatch.setattr(audit, "OUT_REPEATABILITY_CSV", output_repeatability_csv)
     result = audit.build()
     assert result["invalid_measurement_count"] == 1
     assert "MEASUREMENT_NOT_AN_OBJECT" in result["measurement_results"][0]["issues"]
     assert output_csv.exists()
+    assert output_repeatability_csv.exists()
 
 
 def test_coordinate_bounds_count_as_declared_quality_gate_without_other_limits():
@@ -691,3 +714,144 @@ def test_nonfinite_values_in_invalid_metadata_and_references_still_export_strict
     assert decoded["site_name"] is None
     assert decoded["measurement_results"][0]["evidence_reference"] is None
     assert decoded["instrument_results"][0]["manufacturer"] is None
+
+
+
+def test_different_measurement_sessions_are_not_combined_as_repeatability():
+    data = valid_batch()
+    data["measurements"][1]["measurement_session_id"] = "SESSION-002"
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 2
+    assert point["repeatability_assessed_group_count"] == 0
+    assert point["repeatability_range_mm"] is None
+    assert point["repeatability_status"] == "NOT_COMPUTABLE_NO_REPEATED_CONDITIONS"
+    assert point["repetition_requirement_met"] is False
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_different_operators_are_not_combined_as_repeatability():
+    data = valid_batch()
+    data["measurements"][1]["measured_by"] = "Operator B"
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 2
+    assert point["repeatability_range_mm"] is None
+    assert point["repeatability_status"] == "NOT_COMPUTABLE_NO_REPEATED_CONDITIONS"
+    assert point["repetition_requirement_met"] is False
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_different_instruments_are_not_combined_as_repeatability():
+    data = valid_batch()
+    second = copy.deepcopy(data["instruments"][0])
+    second.update({"instrument_id": "INSTR-002", "serial_number": "LT-0002"})
+    data["instruments"].append(second)
+    data["measurements"][1]["instrument_id"] = "INSTR-002"
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 2
+    assert point["repeatability_assessed_group_count"] == 0
+    assert point["repeatability_range_mm"] is None
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_different_operating_condition_references_are_not_combined_as_repeatability():
+    data = valid_batch()
+    data["measurements"][1]["operating_conditions_reference"] = "conditions/session-002"
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 2
+    assert point["repeatability_range_mm"] is None
+    assert point["repeatability_status"] == "NOT_COMPUTABLE_NO_REPEATED_CONDITIONS"
+    assert point["repetition_requirement_met"] is False
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_measurement_session_and_operating_conditions_reference_are_required():
+    for field in ("measurement_session_id", "operating_conditions_reference"):
+        data = valid_batch()
+        data["measurements"][0][field] = None
+        result = module().audit(data)
+        assert field in result["measurement_results"][0]["missing_fields"]
+        assert result["measurement_results"][0]["record_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_RECORD"
+        assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_different_methods_are_not_combined_as_repeatability():
+    data = valid_batch()
+    data["measurements"][1]["measurement_method"] = "Alternative target-centre procedure"
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 2
+    assert point["repeatability_range_mm"] is None
+    assert point["repetition_requirement_met"] is False
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_repeated_measurements_with_same_declared_conditions_still_compute_repeatability():
+    data = valid_batch()
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 1
+    assert point["repeatability_assessed_group_count"] == 1
+    assert math.isclose(point["repeatability_range_mm"], 0.1, rel_tol=0.0, abs_tol=1e-12)
+    assert point["repeatability_group_results"][0]["pairwise_comparison_count"] == 1
+
+
+
+def test_template_requires_session_and_operating_conditions_for_each_record():
+    template = json.loads(SOURCE.read_text(encoding="utf-8"))
+    instructions = " ".join(template["instructions"]).lower()
+    assert "measurement_session_id" in instructions
+    assert "operating_conditions_reference" in instructions
+    assert "conditions change" in instructions
+
+
+
+def test_repeatability_group_csv_preserves_the_complete_condition_signature(tmp_path, monkeypatch):
+    audit = module()
+    source = tmp_path / "input.json"
+    source.write_text(json.dumps(valid_batch()), encoding="utf-8")
+    monkeypatch.setattr(audit, "SOURCE", source)
+    monkeypatch.setattr(audit, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(audit, "OUT_JSON", tmp_path / "audit.json")
+    monkeypatch.setattr(audit, "OUT_CSV", tmp_path / "records.csv")
+    monkeypatch.setattr(audit, "OUT_REPEATABILITY_CSV", tmp_path / "repeatability.csv")
+    audit.build()
+    with (tmp_path / "repeatability.csv").open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["point_id"] == "DATUM-A"
+    assert row["measurement_session_id"] == "SESSION-001"
+    assert row["measured_by"] == "Operator A"
+    assert row["instrument_id"] == "INSTR-001"
+    assert row["measurement_method"] == "Target-centre observation"
+    assert row["operating_conditions_reference"] == "conditions/session-001"
+    assert row["pairwise_comparison_count"] == "1"
+    assert row["repeatability_status"] == "REPEATABILITY_COMPUTED"
+
+
+
+def test_repeatability_group_keys_trim_surrounding_whitespace_consistently():
+    data = valid_batch()
+    for record in data["measurements"]:
+        record["measurement_session_id"] = f' {record["measurement_session_id"]} '
+        record["operating_conditions_reference"] = f' {record["operating_conditions_reference"]} '
+        record["measured_by"] = f' {record["measured_by"]} '
+        record["measurement_method"] = f' {record["measurement_method"]} '
+    result = module().audit(data)
+    point = result["point_results"][0]
+    assert point["repeatability_group_count"] == 1
+    assert point["repeatability_range_mm"] is not None
+    assert result["measurement_results"][0]["measurement_session_id"] == "SESSION-001"
+
+
+def test_session_and_operating_condition_fields_reject_non_text_values():
+    for field, value in (("measurement_session_id", 17), ("operating_conditions_reference", {"id": "x"})):
+        data = valid_batch()
+        data["measurements"][0][field] = value
+        result = module().audit(data)
+        assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
+        assert any(issue.endswith(f"{field.upper()}_TYPE") for issue in result["measurement_results"][0]["issues"])

@@ -20,3 +20,7 @@ Limite de test fictive de 0,2 mm pour l’incertitude-type. Elle sert uniquement
 - `#test-portal-001-p1` à `#test-portal-001-p4` : coordonnées globales fictives correspondantes.
 
 Ces points ne représentent aucun datum réel du banc TR24×5 V3.
+
+## `#synthetic-operating-conditions`
+
+Conditions de mesure fictives et immuables pour les tests logiciels uniquement. Elles ne décrivent pas un environnement réel.

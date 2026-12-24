@@ -19,6 +19,7 @@ SOURCE = (
 OUT_DIR = ROOT / "simulation/results/tr24x5_v3_geometric_measurement_quality_v1"
 OUT_JSON = OUT_DIR / "tr24x5_v3_geometric_measurement_quality_audit_v1.json"
 OUT_CSV = OUT_DIR / "tr24x5_v3_geometric_measurement_quality_records_v1.csv"
+OUT_REPEATABILITY_CSV = OUT_DIR / "tr24x5_v3_geometric_measurement_quality_repeatability_groups_v1.csv"
 UNCERTAINTY_TYPES = {"STANDARD_UNCERTAINTY", "EXPANDED_UNCERTAINTY"}
 UNCERTAINTY_BASES = {
     "CALIBRATION_CERTIFICATE",
@@ -390,7 +391,11 @@ def audit(data: Any) -> dict[str, Any]:
         if not isinstance(item, dict):
             records.append({
                 "record_index": index, "measurement_id": None, "point_id": None,
-                "feature_id": None, "measured_at": None, "instrument_id": None,
+                "feature_id": None, "measured_at": None,
+                "measurement_session_id": None,
+                "operating_conditions_reference": None,
+                "measured_by": None, "measurement_method": None,
+                "instrument_id": None,
                 "calibration_status": "NOT_ASSESSED",
                 "instrument_resolution_mm": None,
                 "instrument_resolution_source_reference": None,
@@ -410,6 +415,7 @@ def audit(data: Any) -> dict[str, Any]:
             item,
             (
                 "measurement_id", "point_id", "feature_id", "measured_by",
+                "measurement_session_id", "operating_conditions_reference",
                 "instrument_id", "measurement_method", "evidence_reference",
                 "uncertainty_basis", "uncertainty_type", "uncertainty_evidence_reference",
             ),
@@ -544,7 +550,25 @@ def audit(data: Any) -> dict[str, Any]:
             "point_id": point_id.strip() if isinstance(point_id, str) else point_id,
             "feature_id": feature_id.strip() if isinstance(feature_id, str) else feature_id,
             "measured_at": item.get("measured_at"),
-            "instrument_id": instrument_id,
+            "measurement_session_id": (
+                item["measurement_session_id"].strip()
+                if isinstance(item.get("measurement_session_id"), str)
+                else item.get("measurement_session_id")
+            ),
+            "operating_conditions_reference": (
+                item["operating_conditions_reference"].strip()
+                if isinstance(item.get("operating_conditions_reference"), str)
+                else item.get("operating_conditions_reference")
+            ),
+            "measured_by": (
+                item["measured_by"].strip()
+                if isinstance(item.get("measured_by"), str) else item.get("measured_by")
+            ),
+            "measurement_method": (
+                item["measurement_method"].strip()
+                if isinstance(item.get("measurement_method"), str) else item.get("measurement_method")
+            ),
+            "instrument_id": instrument_id.strip() if isinstance(instrument_id, str) else instrument_id,
             "calibration_status": calibration_status,
             "instrument_resolution_mm": (
                 instrument.get("resolution_mm_parsed") if instrument else None
@@ -583,25 +607,71 @@ def audit(data: Any) -> dict[str, Any]:
             if record["record_status"] == "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED"
             and record["xyz_mm"] is not None
         ]
-        valid_points = [record["xyz_mm"] for record in valid_records]
-        repeatability = None
-        pair_count = 0
-        if len(valid_points) >= 2:
-            pair_distances = [
-                math.hypot(*(a[axis] - b[axis] for axis in range(3)))
-                for index, a in enumerate(valid_points)
-                for b in valid_points[index + 1:]
-            ]
-            if any(not math.isfinite(value) for value in pair_distances):
-                repeatability_status = "INVALID_NONFINITE_REPEATABILITY_RESULT"
+
+        # A repeatability group holds the specified conditions fixed. The batch
+        # site is common to all records; the remaining VIM conditions are explicit.
+        condition_groups: dict[tuple[str, str, str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+        for record in valid_records:
+            condition_key = (
+                record["measured_at"],
+                record["measurement_session_id"],
+                record["measured_by"],
+                record["instrument_id"],
+                record["measurement_method"],
+                record["operating_conditions_reference"],
+            )
+            condition_groups[condition_key].append(record)
+
+        repeatability_group_results: list[dict[str, Any]] = []
+        repeatability_ranges: list[float] = []
+        total_pairwise_comparisons = 0
+        invalid_repeatability_group = False
+        maximum_group_measurement_count = 0
+        for condition_key, condition_records in sorted(condition_groups.items()):
+            points = [record["xyz_mm"] for record in condition_records]
+            group_range = None
+            comparisons = 0
+            if len(points) >= 2:
+                distances = [
+                    math.hypot(*(a[axis] - b[axis] for axis in range(3)))
+                    for index, a in enumerate(points)
+                    for b in points[index + 1:]
+                ]
+                if any(not math.isfinite(value) for value in distances):
+                    group_status = "INVALID_NONFINITE_REPEATABILITY_RESULT"
+                    invalid_repeatability_group = True
+                else:
+                    group_range = max(distances)
+                    comparisons = len(distances)
+                    group_status = "REPEATABILITY_COMPUTED"
+                    repeatability_ranges.append(group_range)
+                    total_pairwise_comparisons += comparisons
             else:
-                repeatability = max(pair_distances)
-                pair_count = len(pair_distances)
-                repeatability_status = "REPEATABILITY_COMPUTED"
-        else:
-            repeatability_status = "NOT_COMPUTABLE_SINGLE_MEASUREMENT"
+                group_status = "NOT_COMPUTABLE_SINGLE_MEASUREMENT"
+            maximum_group_measurement_count = max(maximum_group_measurement_count, len(points))
+            repeatability_group_results.append({
+                "measured_at": condition_key[0],
+                "measurement_session_id": condition_key[1],
+                "measured_by": condition_key[2],
+                "instrument_id": condition_key[3],
+                "measurement_method": condition_key[4],
+                "operating_conditions_reference": condition_key[5],
+                "measurement_count": len(condition_records),
+                "pairwise_comparison_count": comparisons,
+                "repeatability_range_mm": group_range,
+                "repeatability_status": group_status,
+            })
+
+        repeatability = max(repeatability_ranges, default=None)
+        repeatability_status = (
+            "INVALID_NONFINITE_REPEATABILITY_RESULT" if invalid_repeatability_group
+            else "REPEATABILITY_COMPUTED" if repeatability_ranges
+            else "NOT_COMPUTABLE_NO_REPEATED_CONDITIONS"
+            if len(valid_records) >= 2
+            else "NOT_COMPUTABLE_SINGLE_MEASUREMENT"
+        )
         minimum_repetitions = criteria.get("minimum_repetitions_per_point", 1)
-        if len(valid_points) < minimum_repetitions:
+        if maximum_group_measurement_count < minimum_repetitions:
             repetition_shortfalls += 1
         if repeatability is not None and criteria.get("maximum_repeatability_range_mm") is not None:
             if repeatability > criteria["maximum_repeatability_range_mm"]:
@@ -611,9 +681,13 @@ def audit(data: Any) -> dict[str, Any]:
             "point_id": point_id,
             "feature_id": feature_id,
             "measurement_count": len(group),
-            "complete_coordinate_count": len(valid_points),
-            "pairwise_comparison_count": pair_count,
+            "complete_coordinate_count": len(valid_records),
+            "repeatability_group_count": len(condition_groups),
+            "repeatability_assessed_group_count": len(repeatability_ranges),
+            "max_measurements_in_one_repeatability_group": maximum_group_measurement_count,
+            "pairwise_comparison_count": total_pairwise_comparisons,
             "repeatability_range_mm": repeatability,
+            "repeatability_group_results": repeatability_group_results,
             "uncertainty_types": sorted({
                 record["uncertainty_type"] for record in valid_records
                 if record["uncertainty_type"] in UNCERTAINTY_TYPES
@@ -629,7 +703,7 @@ def audit(data: Any) -> dict[str, Any]:
             ),
             "minimum_repetitions_required": minimum_repetitions,
             "repeatability_status": repeatability_status,
-            "repetition_requirement_met": len(valid_points) >= minimum_repetitions,
+            "repetition_requirement_met": maximum_group_measurement_count >= minimum_repetitions,
         })
 
     invalid_count = sum(
@@ -744,8 +818,13 @@ def audit(data: Any) -> dict[str, Any]:
             "or measurement traceability.",
             "Estimated uncertainty is accepted as supplied with its basis and evidence; "
             "this script does not derive a metrological uncertainty budget.",
-            "Repeated-coordinate spread is a descriptive repeatability range, not a substitute for "
-            "a measurement-system analysis or uncertainty evaluation.",
+            "Repeatability groups require the same declared date, session, operator, instrument, "
+            "method, operating-conditions reference and batch site. The audit cannot independently "
+            "verify that those conditions were physically held constant or that the session was short.",
+            "Measurements under changed conditions are not pooled as repeatability; this audit does "
+            "not calculate intermediate precision or reproducibility.",
+            "Within-group coordinate spread is descriptive and is not a substitute for a "
+            "measurement-system analysis or uncertainty evaluation.",
             "Meeting declared data-quality limits is not metrology certification, geometric "
             "acceptance, structural validation, or engineering release.",
         ],
@@ -763,6 +842,8 @@ def build() -> dict[str, Any]:
     )
     fields = [
         "record_index", "measurement_id", "point_id", "feature_id", "measured_at",
+        "measurement_session_id", "operating_conditions_reference",
+        "measured_by", "measurement_method",
         "instrument_id", "calibration_status", "instrument_resolution_mm",
         "instrument_resolution_source_reference", "calibration_certificate_reference",
         "x_mm", "y_mm", "z_mm",
@@ -779,7 +860,12 @@ def build() -> dict[str, Any]:
             writer.writerow({
                 "record_index": record["record_index"], "measurement_id": record["measurement_id"],
                 "point_id": record["point_id"], "feature_id": record["feature_id"],
-                "measured_at": record["measured_at"], "instrument_id": record["instrument_id"],
+                "measured_at": record["measured_at"],
+                "measurement_session_id": record["measurement_session_id"],
+                "operating_conditions_reference": record["operating_conditions_reference"],
+                "measured_by": record["measured_by"],
+                "measurement_method": record["measurement_method"],
+                "instrument_id": record["instrument_id"],
                 "calibration_status": record["calibration_status"],
                 "instrument_resolution_mm": record["instrument_resolution_mm"],
                 "instrument_resolution_source_reference": (
@@ -802,6 +888,22 @@ def build() -> dict[str, Any]:
                 "issues": ";".join(record["issues"]),
                 "quality_limit_failures": ";".join(record["quality_limit_failures"]),
             })
+    repeatability_fields = [
+        "point_id", "feature_id", "measured_at", "measurement_session_id",
+        "measured_by", "instrument_id", "measurement_method",
+        "operating_conditions_reference", "measurement_count",
+        "pairwise_comparison_count", "repeatability_range_mm", "repeatability_status",
+    ]
+    with OUT_REPEATABILITY_CSV.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=repeatability_fields, lineterminator="\n")
+        writer.writeheader()
+        for point in result["point_results"]:
+            for group in point["repeatability_group_results"]:
+                writer.writerow({
+                    "point_id": point["point_id"],
+                    "feature_id": point["feature_id"],
+                    **group,
+                })
     print(
         f"{result['batch_status']}: "
         f"{result['complete_measurement_count']}/{result['measurement_count']} "
