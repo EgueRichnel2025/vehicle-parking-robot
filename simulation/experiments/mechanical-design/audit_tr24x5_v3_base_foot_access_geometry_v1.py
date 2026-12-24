@@ -278,7 +278,7 @@ def build() -> dict[str, Any]:
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
         fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "missing_fields", "issues"]
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
             for check in architecture["checks"]:

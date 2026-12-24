@@ -207,3 +207,10 @@ def test_review_date_must_be_iso_8601_calendar_date():
     check["review_date"] = "24/12/2026"
     result = module().audit_check(check, "A", 0)
     assert "INVALID_REVIEW_DATE" in result["issues"]
+
+
+def test_csv_export_uses_repository_lf_line_endings():
+    module().build()
+    payload = OUT_CSV.read_bytes()
+    assert b"\r\n" not in payload
+    assert payload.endswith(b"\n")
