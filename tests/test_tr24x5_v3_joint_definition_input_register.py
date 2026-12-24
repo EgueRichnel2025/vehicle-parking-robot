@@ -16,11 +16,29 @@ def test_nine_bearing_foot_interfaces_have_real_geometry_and_unfilled_joint_fiel
         assert contact["nominal_vertical_gap_mm"]==0.0
         assert contact["nominal_geometric_contact_area_mm2"]==contact["contact_face_dimensions_xy_portal_mm"][0]*contact["contact_face_dimensions_xy_portal_mm"][1]
         assert contact["interpretation"]=="GEOMETRIC_FOOTPRINT_ONLY_NO_FASTENER_TOPOLOGY_CONTACT_PRESSURE_OR_LOAD_SHARE"
+        planform=contact["plate_planform_inclusion_check"]
+        assert planform["footprint_within_plate_outer_bounds"]
+        assert all(value >= 0 for value in planform["outer_edge_clearance_xy_mm"].values())
+        assert not planform["reducer_relief_planar_overlap"]
+        assert planform["reducer_relief_planar_clearance_mm"] > 0
+        assert planform["calculation"]=="AABB_PLAN_VIEW_ONLY_NO_TOLERANCE_OR_STRESS_CHECK"
         assert len(foot["visual_fastener_references"])==2
         assert foot["joint_definition"]["connection_method"] is None
         assert foot["joint_definition"]["hole_geometry_and_centres_module_xy_mm"] is None
         assert foot["joint_definition"]["fastener_specification"] is None
         assert foot["joint_definition"]["six_component_wrench_file_and_case_ids"] is None
+def test_footprints_clear_the_reducer_relief_with_minimum_15_mm_planar_gap():
+    d=data()
+    clearances=[f["plate_contact_geometry_reference"]["plate_planform_inclusion_check"]["reducer_relief_planar_clearance_mm"] for f in d["bearing_foot_joints"]]
+    assert min(clearances)==15.0
+    assert all(not f["plate_contact_geometry_reference"]["plate_planform_inclusion_check"]["reducer_relief_planar_overlap"] for f in d["bearing_foot_joints"])
+
+def test_all_bearing_foot_contact_footprints_remain_inside_plate_outer_planform():
+    for foot in data()["bearing_foot_joints"]:
+        check=foot["plate_contact_geometry_reference"]["plate_planform_inclusion_check"]
+        assert check["footprint_within_plate_outer_bounds"]
+        assert min(check["outer_edge_clearance_xy_mm"].values()) >= 0.0
+
 def test_four_standoffs_have_eight_separate_joint_definitions():
     d=data()
     assert len(d["module_standoff_joints"])==4

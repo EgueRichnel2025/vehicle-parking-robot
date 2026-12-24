@@ -12,7 +12,7 @@ Le générateur crée les pieds comme des blocs pleins avec arêtes chanfreinée
 
 Les centres des 18 cylindres visuels sont conservés dans le JSON pour retrouver les objets dans la CAO. Ils ne constituent ni des centres de trous ni une spécification de vis. En particulier, il ne faut pas en déduire des vis M6.
 
-Le registre contient aussi, pour chacun des neuf pieds, la boîte englobante transformée dans le repère du portique et l'empreinte XY de la face inférieure à Z = 96 mm. Les dimensions de la face sont déduites de l'enveloppe CAO après la rotation de 90° du module ; elles décrivent une surface géométrique nominale, pas une surface réellement usinée, une pression de contact ou un partage des efforts.
+Le registre contient aussi, pour chacun des neuf pieds, la boîte englobante transformée dans le repère du portique et l'empreinte XY de la face inférieure à Z = 96 mm. Les dimensions de la face sont déduites de l'enveloppe CAO après la rotation de 90° du module ; elles décrivent une surface géométrique nominale, pas une surface réellement usinée, une pression de contact ou un partage des efforts. Un contrôle AABB en vue de dessus confirme que chaque empreinte reste dans le contour extérieur de la plaque et ne recoupe pas la réservation du réducteur. La distance plane minimale au contour de cette réservation est de 15 mm pour le pied du support moteur 6204. Ces distances ne comprennent aucune tolérance de fabrication ou de montage.
 
 ## Informations à renseigner pour chacun des neuf pieds
 

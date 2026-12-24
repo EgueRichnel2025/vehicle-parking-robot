@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build fill-in joint-definition register from the corrected V3 geometry audits."""
 from __future__ import annotations
-import argparse,json
+import argparse,json,math
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -258,6 +258,17 @@ def build():
         contact_z=portal_bounds[0][2]
         contact_bounds_xy=[[portal_bounds[0][0],portal_bounds[0][1]],
                            [portal_bounds[1][0],portal_bounds[1][1]]]
+        plate_bounds=fea["geometry"]["plate_bounds_xyz_mm"]
+        edge_clearance={
+          "x_negative":round(portal_bounds[0][0]-plate_bounds["x"][0],3),
+          "x_positive":round(plate_bounds["x"][1]-portal_bounds[1][0],3),
+          "y_negative":round(portal_bounds[0][1]-plate_bounds["y"][0],3),
+          "y_positive":round(plate_bounds["y"][1]-portal_bounds[1][1],3)
+        }
+        relief=fea["geometry"]["reducer_relief_bounds_xyz_mm"]
+        relief_dx=max(relief[0][0]-portal_bounds[1][0],portal_bounds[0][0]-relief[1][0],0.0)
+        relief_dy=max(relief[0][1]-portal_bounds[1][1],portal_bounds[0][1]-relief[1][1],0.0)
+        relief_overlap=(relief_dx==0.0 and relief_dy==0.0)
         feet.append({
           "interface_id":item["id"],
           "component":item["component"],
@@ -277,6 +288,13 @@ def build():
             "contact_face_bounds_xy_portal_mm":contact_bounds_xy,
             "contact_face_dimensions_xy_portal_mm":[portal_dims[0],portal_dims[1]],
             "nominal_geometric_contact_area_mm2":round(portal_dims[0]*portal_dims[1],3),
+            "plate_planform_inclusion_check":{
+              "footprint_within_plate_outer_bounds":all(v>=0 for v in edge_clearance.values()),
+              "outer_edge_clearance_xy_mm":edge_clearance,
+              "reducer_relief_planar_overlap":relief_overlap,
+              "reducer_relief_planar_clearance_mm":round(math.hypot(relief_dx,relief_dy),3),
+              "calculation":"AABB_PLAN_VIEW_ONLY_NO_TOLERANCE_OR_STRESS_CHECK"
+            },
             "interpretation":"GEOMETRIC_FOOTPRINT_ONLY_NO_FASTENER_TOPOLOGY_CONTACT_PRESSURE_OR_LOAD_SHARE"
           },
           "visual_fastener_references":fasteners,
