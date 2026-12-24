@@ -1458,6 +1458,157 @@ def _acquisition_context_diagnostics(
         })
         combined_diagnostic["available"] = True
 
+        # Paired-row influence review: keep the full-sample feature encoding fixed,
+        # remove one complete local/portal pair at a time, and refit the response.
+        # No row is deleted from the primary estimate and no threshold is applied.
+        def combined_pair_influence_diagnostics() -> dict[str, Any]:
+            design_columns = int(combined_design.shape[1])
+            observation_dimension = int(joint_observations.shape[1])
+            design_pseudoinverse = np.linalg.pinv(combined_design)
+            hat_diagonal = np.sum(combined_design * design_pseudoinverse.T, axis=1)
+            residual_precision = np.linalg.pinv(residual_covariance, hermitian=True)
+            residual_covariance_rank = int(np.linalg.matrix_rank(residual_covariance))
+            pair_results: list[dict[str, Any]] = []
+            full_fitted_values = combined_design @ coefficients
+            for omitted_index, pair_id in enumerate(pair_order):
+                keep = np.arange(combined_pair_count) != omitted_index
+                reduced_design = combined_design[keep, :]
+                reduced_targets = joint_observations[keep, :]
+                reduced_rank = int(np.linalg.matrix_rank(reduced_design))
+                reduced_df = int(np.sum(keep)) - reduced_rank
+                leverage = float(hat_diagonal[omitted_index])
+                residual_vector = residuals[omitted_index]
+                mahalanobis_squared = float(residual_vector @ residual_precision @ residual_vector)
+                mahalanobis_distance = float(math.sqrt(max(0.0, mahalanobis_squared)))
+                cook_distance = (
+                    float((mahalanobis_squared / max(1, observation_dimension)) * leverage / ((1.0 - leverage) ** 2))
+                    if leverage < 1.0 - 1e-12 else None
+                )
+                item: dict[str, Any] = {
+                    "pair_id": pair_id,
+                    "status": "NOT_COMPUTABLE_INSUFFICIENT_TRAINING_RESIDUAL_DF",
+                    "leverage": leverage,
+                    "leverage_adjusted_residual_mahalanobis_distance": (
+                        float(mahalanobis_distance / math.sqrt(max(1e-12, 1.0 - leverage)))
+                        if leverage < 1.0 else None
+                    ),
+                    "residual_mahalanobis_distance": mahalanobis_distance,
+                    "generalized_cook_distance": cook_distance,
+                    "reduced_design_rank": reduced_rank,
+                    "reduced_residual_degrees_of_freedom": reduced_df,
+                    "relative_coefficient_frobenius_change": None,
+                    "maximum_absolute_coefficient_change": None,
+                    "mean_retained_pair_fitted_value_shift_mm": None,
+                    "maximum_retained_pair_fitted_value_shift_mm": None,
+                    "residual_covariance_change": None,
+                }
+                if reduced_rank < design_columns:
+                    item["status"] = "NOT_COMPUTABLE_RANK_DEFICIENT_AFTER_PAIR_OMISSION"
+                    pair_results.append(item)
+                    continue
+                if reduced_df < 3:
+                    pair_results.append(item)
+                    continue
+                reduced_coefficients, _, _, _ = np.linalg.lstsq(reduced_design, reduced_targets, rcond=None)
+                reduced_residuals = reduced_targets - reduced_design @ reduced_coefficients
+                reduced_covariance = (reduced_residuals.T @ reduced_residuals) / reduced_df
+                reduced_covariance = (reduced_covariance + reduced_covariance.T) / 2.0
+                coefficient_delta = reduced_coefficients - coefficients
+                coefficient_norm = float(np.linalg.norm(coefficients, ord="fro"))
+                retained_full_fits = full_fitted_values[keep, :]
+                retained_reduced_fits = reduced_design @ reduced_coefficients
+                fitted_value_shifts = np.linalg.norm(retained_reduced_fits - retained_full_fits, axis=1)
+                item.update({
+                    "status": "PAIR_OMISSION_INFLUENCE_AVAILABLE_REVIEW_REQUIRED",
+                    "relative_coefficient_frobenius_change": float(
+                        np.linalg.norm(coefficient_delta, ord="fro") / coefficient_norm
+                    ) if coefficient_norm > 0.0 else None,
+                    "maximum_absolute_coefficient_change": float(np.max(np.abs(coefficient_delta))),
+                    "maximum_absolute_coefficient_change_by_coordinate": [
+                        {"parameter": parameter_names[index], "maximum_absolute_change": float(np.max(np.abs(coefficient_delta[:, index])))}
+                        for index in range(observation_dimension)
+                    ],
+                    "mean_retained_pair_fitted_value_shift_mm": float(np.sqrt(np.mean((retained_reduced_fits - retained_full_fits) ** 2))),
+                    "maximum_retained_pair_fitted_value_shift_mm": float(np.max(fitted_value_shifts)),
+                    "most_shifted_retained_pair_id": pair_order[np.flatnonzero(keep)[int(np.argmax(fitted_value_shifts))]],
+                    "residual_covariance_change": {
+                        "reference_full_model_joint_covariance_rank": int(np.linalg.matrix_rank(residual_covariance)),
+                        "pair_omitted_joint_covariance_rank": int(np.linalg.matrix_rank(reduced_covariance)),
+                        "joint_covariance_relative_frobenius_change": (
+                            float(np.linalg.norm(reduced_covariance - residual_covariance, ord="fro") / np.linalg.norm(residual_covariance, ord="fro"))
+                            if np.linalg.norm(residual_covariance, ord="fro") > 0.0 else None
+                        ),
+                        "joint_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(reduced_covariance - residual_covariance))),
+                        "cross_frame_covariance_relative_frobenius_change": (
+                            float(np.linalg.norm(reduced_covariance[:local_dimension, local_dimension:] - residual_covariance[:local_dimension, local_dimension:], ord="fro")
+                                  / np.linalg.norm(residual_covariance[:local_dimension, local_dimension:], ord="fro"))
+                            if np.linalg.norm(residual_covariance[:local_dimension, local_dimension:], ord="fro") > 0.0 else None
+                        ),
+                        "cross_frame_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(
+                            reduced_covariance[:local_dimension, local_dimension:] - residual_covariance[:local_dimension, local_dimension:]
+                        ))),
+                    },
+                })
+                pair_results.append(item)
+
+            available = [item for item in pair_results if item["status"] == "PAIR_OMISSION_INFLUENCE_AVAILABLE_REVIEW_REQUIRED"]
+            def highest(field: str) -> str | None:
+                eligible = [item for item in available if item.get(field) is not None]
+                return max(eligible, key=lambda item: item[field])["pair_id"] if eligible else None
+            cook_order = sorted(
+                [item for item in available if item.get("generalized_cook_distance") is not None],
+                key=lambda item: item["generalized_cook_distance"],
+                reverse=True,
+            )
+            coefficient_order = sorted(
+                [item for item in available if item.get("relative_coefficient_frobenius_change") is not None],
+                key=lambda item: item["relative_coefficient_frobenius_change"],
+                reverse=True,
+            )
+            covariance_order = sorted(
+                [item for item in available if item.get("residual_covariance_change") is not None],
+                key=lambda item: item["residual_covariance_change"].get("cross_frame_covariance_relative_frobenius_change") or -1.0,
+                reverse=True,
+            )
+            return {
+                "status": "COMBINED_MODEL_PAIR_INFLUENCE_AVAILABLE_REVIEW_REQUIRED" if available else "NOT_COMPUTABLE_NO_ELIGIBLE_PAIR_OMISSIONS",
+                "available": bool(available),
+                "method": "FIXED_FULL_SAMPLE_DESIGN_MULTIVARIATE_OLS_LEAVE_ONE_PAIRED_ROW_OUT",
+                "paired_round_count": combined_pair_count,
+                "design_column_count_including_intercept": design_columns,
+                "full_model_residual_degrees_of_freedom": residual_df,
+                "full_model_residual_covariance_rank": residual_covariance_rank,
+                "design_columns_per_pair": float(design_columns / combined_pair_count) if combined_pair_count else None,
+                "maximum_leverage_pair_id": max(pair_results, key=lambda item: item["leverage"])["pair_id"] if pair_results else None,
+                "maximum_leverage": max((item["leverage"] for item in pair_results), default=None),
+                "available_pair_omission_count": len(available),
+                "unavailable_pair_omission_count": len(pair_results) - len(available),
+                "maximum_generalized_cook_distance_pair_id": cook_order[0]["pair_id"] if cook_order else None,
+                "maximum_relative_coefficient_change_pair_id": coefficient_order[0]["pair_id"] if coefficient_order else None,
+                "maximum_cross_frame_residual_covariance_change_pair_id": covariance_order[0]["pair_id"] if covariance_order else None,
+                "top_pairs_by_generalized_cook_distance": [
+                    {"pair_id": item["pair_id"], "generalized_cook_distance": item["generalized_cook_distance"], "leverage": item["leverage"], "residual_mahalanobis_distance": item["residual_mahalanobis_distance"]}
+                    for item in cook_order[:5]
+                ],
+                "top_pairs_by_relative_coefficient_change": [
+                    {"pair_id": item["pair_id"], "relative_coefficient_frobenius_change": item["relative_coefficient_frobenius_change"]}
+                    for item in coefficient_order[:5]
+                ],
+                "top_pairs_by_cross_frame_residual_covariance_change": [
+                    {"pair_id": item["pair_id"], "relative_cross_frame_covariance_change": item["residual_covariance_change"]["cross_frame_covariance_relative_frobenius_change"]}
+                    for item in covariance_order[:5]
+                ],
+                "pair_diagnostics": pair_results,
+                "generalized_cook_distance_definition": "(RESIDUAL_MAHALANOBIS_SQUARED / RESPONSE_DIMENSION) * LEVERAGE / (1 - LEVERAGE)^2; DESCRIPTIVE_MULTIVARIATE_INFLUENCE_INDEX",
+                "interpretation": (
+                    "COMPLETE_PAIRED_ROW_OMISSION_REVIEW_ONLY; FULL_SAMPLE_FEATURE_ENCODING_HELD_FIXED; "
+                    "NO_COOK_DISTANCE_CUTOFF_NO_AUTOMATIC_OUTLIER_LABEL_NO_PAIR_DELETION; "
+                    "A_HIGH_INFLUENCE_PAIR_MAY_BE_VALID_PHYSICAL_INFORMATION"
+                ),
+            }
+
+        combined_diagnostic["pair_influence_diagnostics"] = combined_pair_influence_diagnostics()
+
         # Residual diagnostics are conditional screens on this fitted model.
         # They deliberately avoid p-values and automatic acceptance thresholds.
         def average_ranks(values: np.ndarray) -> np.ndarray:
@@ -1716,6 +1867,15 @@ def _acquisition_context_diagnostics(
             "folds": [],
             "pooled_metrics": None,
             "interpretation": "NO_ROLLING_ORIGIN_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
+        }
+        combined_diagnostic["pair_influence_diagnostics"] = {
+            "method": "FIXED_FULL_SAMPLE_DESIGN_MULTIVARIATE_OLS_LEAVE_ONE_PAIRED_ROW_OUT",
+            "status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE",
+            "available": False,
+            "paired_round_count": combined_pair_count,
+            "available_pair_omission_count": 0,
+            "pair_diagnostics": [],
+            "interpretation": "NO_PAIR_INFLUENCE_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
         }
 
     return {

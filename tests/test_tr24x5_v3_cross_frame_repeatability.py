@@ -1047,6 +1047,52 @@ def test_blocked_holdout_validation_reports_training_degrees_of_freedom_limit():
 
 
 
+
+def test_combined_model_pair_influence_reports_complete_pair_omission_diagnostics():
+    data = _combined_context_input(32)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    influence = combined["pair_influence_diagnostics"]
+    assert influence["status"] == "COMBINED_MODEL_PAIR_INFLUENCE_AVAILABLE_REVIEW_REQUIRED"
+    assert influence["available"] is True
+    assert influence["paired_round_count"] == 32
+    assert influence["available_pair_omission_count"] == 32
+    assert influence["unavailable_pair_omission_count"] == 0
+    assert influence["maximum_leverage"] is not None
+    assert influence["maximum_generalized_cook_distance_pair_id"] in {f"P{index}" for index in range(1, 33)}
+    assert influence["maximum_relative_coefficient_change_pair_id"] in {f"P{index}" for index in range(1, 33)}
+    assert influence["maximum_cross_frame_residual_covariance_change_pair_id"] in {f"P{index}" for index in range(1, 33)}
+    assert len(influence["pair_diagnostics"]) == 32
+    row = next(item for item in influence["pair_diagnostics"] if item["pair_id"] == "P14")
+    assert row["status"] == "PAIR_OMISSION_INFLUENCE_AVAILABLE_REVIEW_REQUIRED"
+    assert 0.0 <= row["leverage"] < 1.0
+    assert row["generalized_cook_distance"] >= 0.0
+    assert row["relative_coefficient_frobenius_change"] >= 0.0
+    assert row["residual_covariance_change"]["cross_frame_covariance_relative_frobenius_change"] >= 0.0
+    assert "NO_AUTOMATIC_OUTLIER_LABEL" in influence["interpretation"]
+    # Omission diagnostics do not replace the primary full-pair residual covariance.
+    assert combined["available"] is True
+    assert len(combined["residual_covariance_mm2"]) == 6
+
+
+def test_combined_model_pair_influence_moves_to_a_synthetic_influential_pair():
+    baseline_data = _combined_context_input(32)
+    baseline = MODEL.estimate_paired_cross_frame_repeatability(baseline_data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["pair_influence_diagnostics"]
+    assert baseline["maximum_cross_frame_residual_covariance_change_pair_id"] != "P14"
+
+    perturbed_data = copy.deepcopy(baseline_data)
+    for campaign, shifts in (
+        (perturbed_data["local_campaign"], (5.0, -3.0, 2.0)),
+        (perturbed_data["portal_global_campaign"], (-4.0, 2.0, -1.0)),
+    ):
+        record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == "P14")
+        record["points"]["P1"] = [value + shift for value, shift in zip(record["points"]["P1"], shifts)]
+    perturbed = MODEL.estimate_paired_cross_frame_repeatability(perturbed_data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["pair_influence_diagnostics"]
+    assert perturbed["maximum_cross_frame_residual_covariance_change_pair_id"] == "P14"
+    p14 = next(item for item in perturbed["pair_diagnostics"] if item["pair_id"] == "P14")
+    assert p14["residual_covariance_change"]["cross_frame_covariance_relative_frobenius_change"] > 0.5
+    assert p14["maximum_retained_pair_fitted_value_shift_mm"] > 0.5
+
+
 def test_rolling_origin_validation_uses_three_expanding_chronological_folds():
     data = _combined_context_input(32)
     combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
