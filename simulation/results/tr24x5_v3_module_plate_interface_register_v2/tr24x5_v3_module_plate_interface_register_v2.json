@@ -1,0 +1,1379 @@
+{
+  "study": "tr24x5_v3_module_plate_interface_register_v2",
+  "status": "GEOMETRY_ENRICHED_CONNECTIONS_AND_WRENCHES_OPEN",
+  "purpose": "Register known module-to-plate and plate-to-portal interfaces before local plate FEA input formulation.",
+  "coordinate_transform": {
+    "rotation_about_z_deg": 90.0,
+    "translation_xyz_mm": [
+      -100.0,
+      220.0,
+      128.0
+    ],
+    "rotation_matrix": [
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "equations": [
+      "X_portal=-Y_module-100",
+      "Y_portal=X_module+220",
+      "Z_portal=Z_module+128"
+    ]
+  },
+  "coordinate_convention": "Module: X across screws, Y along TR24x5 screw axes, Z vertical. Portal points use the exact +90 degree Z rotation and translation recorded by the integration audit.",
+  "source_files": [
+    "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+    "simulation/results/tr24x5_portal_module_integration_v2/tr24x5_portal_module_integration_v2.json",
+    "cad/assemblies/vehicle-robot/tr24x5_shaft_bearing_detail_v1/tr24x5_shaft_bearing_detail_v1.json",
+    "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+    "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json"
+  ],
+  "interfaces": [
+    {
+      "id": "screw_1_fixed_7204_db_o_pair",
+      "component": "TR24x5 screw locating bearing pair",
+      "bearing_reference": "2 x SKF 7204 BEGAP DB/O; catalogue candidate only",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -440.0,
+            -326.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            226.0,
+            -220.0,
+            140.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            -440.0,
+            -312.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            212.0,
+            -220.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Common geometric mounting foot for the pair; seating contact only.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "module_centre_xyz_mm": [
+          -440.0,
+          -319.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          219.0,
+          -220.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -479.0,
+            -341.0,
+            -32.0
+          ],
+          [
+            -401.0,
+            -297.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          44.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "glb_world_centre_mm": [
+              -468.0,
+              -19.0,
+              319.0
+            ],
+            "module_centre_mm": [
+              -468.0,
+              -319.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              219.0,
+              -248.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "glb_world_centre_mm": [
+              -412.0,
+              -19.0,
+              319.0
+            ],
+            "module_centre_mm": [
+              -412.0,
+              -319.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              219.0,
+              -192.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              19.0
+            ]
+          },
+          {
+            "fastener": "Screw 1 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              19.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "screw_1_floating_nu204",
+      "component": "TR24x5 screw distal floating radial bearing",
+      "bearing_reference": "SKF NU 204 ECP; catalogue candidate only",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -440.0,
+            240.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            -340.0,
+            -220.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Geometric mounting foot; seating contact only.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          -440.0,
+          240.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          -340.0,
+          -220.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -479.0,
+            227.0,
+            -32.0
+          ],
+          [
+            -401.0,
+            253.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          26.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -468.0,
+              -19.0,
+              -240.0
+            ],
+            "module_centre_mm": [
+              -468.0,
+              240.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              -340.0,
+              -248.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              -412.0,
+              -19.0,
+              -240.0
+            ],
+            "module_centre_mm": [
+              -412.0,
+              240.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              -340.0,
+              -192.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          },
+          {
+            "fastener": "Screw 1 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "screw_2_fixed_7204_db_o_pair",
+      "component": "TR24x5 screw locating bearing pair",
+      "bearing_reference": "2 x SKF 7204 BEGAP DB/O; catalogue candidate only",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            0.0,
+            -326.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            226.0,
+            220.0,
+            140.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            0.0,
+            -312.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            212.0,
+            220.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Common geometric mounting foot for the pair; seating contact only.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "module_centre_xyz_mm": [
+          0.0,
+          -319.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          219.0,
+          220.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -39.0,
+            -341.0,
+            -32.0
+          ],
+          [
+            39.0,
+            -297.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          44.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "glb_world_centre_mm": [
+              -28.0,
+              -19.0,
+              319.0
+            ],
+            "module_centre_mm": [
+              -28.0,
+              -319.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              219.0,
+              192.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "glb_world_centre_mm": [
+              28.0,
+              -19.0,
+              319.0
+            ],
+            "module_centre_mm": [
+              28.0,
+              -319.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              219.0,
+              248.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              19.0
+            ]
+          },
+          {
+            "fastener": "Screw 2 | TR24x5 stepped shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              19.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "screw_2_floating_nu204",
+      "component": "TR24x5 screw distal floating radial bearing",
+      "bearing_reference": "SKF NU 204 ECP; catalogue candidate only",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            0.0,
+            240.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            -340.0,
+            220.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Geometric mounting foot; seating contact only.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          0.0,
+          240.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          -340.0,
+          220.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -39.0,
+            227.0,
+            -32.0
+          ],
+          [
+            39.0,
+            253.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          26.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -28.0,
+              -19.0,
+              -240.0
+            ],
+            "module_centre_mm": [
+              -28.0,
+              240.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              -340.0,
+              192.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              28.0,
+              -19.0,
+              -240.0
+            ],
+            "module_centre_mm": [
+              28.0,
+              240.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              -340.0,
+              248.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          },
+          {
+            "fastener": "Screw 2 | TR24x5 stepped shaft | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "cross_shaft_left_nu204",
+      "component": "Synchronising cross-shaft support",
+      "bearing_reference": "SKF NU 204 ECP floating radial support; candidate only",
+      "shaft_axis": "module X",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -420.0,
+            -263.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            163.0,
+            -200.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Geometric support foot seated on the common plate; housing stiffness and attachment are undefined.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Cross shaft | left SKF NU 204 ECP floating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          -420.0,
+          -263.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          163.0,
+          -200.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -433.0,
+            -302.0,
+            -32.0
+          ],
+          [
+            -407.0,
+            -224.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          26.0,
+          78.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Cross shaft | left SKF NU 204 ECP floating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -420.0,
+              -19.0,
+              291.0
+            ],
+            "module_centre_mm": [
+              -420.0,
+              -291.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              191.0,
+              -200.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Cross shaft | left SKF NU 204 ECP floating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              -420.0,
+              -19.0,
+              235.0
+            ],
+            "module_centre_mm": [
+              -420.0,
+              -235.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              135.0,
+              -200.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Cross shaft | left SKF NU 204 ECP floating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              10.0,
+              8.0
+            ]
+          },
+          {
+            "fastener": "Cross shaft | left SKF NU 204 ECP floating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              10.0,
+              8.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "cross_shaft_central_7204_db_o",
+      "component": "Synchronising cross-shaft support",
+      "bearing_reference": "2 x SKF 7204 BEGAP DB/O locating pair; candidate only",
+      "shaft_axis": "module X",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -250.0,
+            -263.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            163.0,
+            -30.0,
+            140.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            -236.0,
+            -263.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            163.0,
+            -16.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Geometric support foot seated on the common plate; housing stiffness and attachment are undefined.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Cross shaft | 7204 BEGAP DB/O cartridge | common mounting foot",
+        "module_centre_xyz_mm": [
+          -243.0,
+          -263.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          163.0,
+          -23.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -265.0,
+            -302.0,
+            -32.0
+          ],
+          [
+            -221.0,
+            -224.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          44.0,
+          78.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Cross shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "glb_world_centre_mm": [
+              -243.0,
+              -19.0,
+              291.0
+            ],
+            "module_centre_mm": [
+              -243.0,
+              -291.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              191.0,
+              -23.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Cross shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "glb_world_centre_mm": [
+              -243.0,
+              -19.0,
+              235.0
+            ],
+            "module_centre_mm": [
+              -243.0,
+              -235.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              135.0,
+              -23.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Cross shaft | 7204 BEGAP DB/O cartridge | common foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              19.0,
+              8.0
+            ]
+          },
+          {
+            "fastener": "Cross shaft | 7204 BEGAP DB/O cartridge | common foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              19.0,
+              8.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "cross_shaft_right_nu204",
+      "component": "Synchronising cross-shaft support",
+      "bearing_reference": "SKF NU 204 ECP floating radial support; candidate only",
+      "shaft_axis": "module X",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -20.0,
+            -263.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            163.0,
+            200.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Geometric support foot seated on the common plate; housing stiffness and attachment are undefined.",
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Cross shaft | right SKF NU 204 ECP floating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          -20.0,
+          -263.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          163.0,
+          200.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -33.0,
+            -302.0,
+            -32.0
+          ],
+          [
+            -7.0,
+            -224.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          26.0,
+          78.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Cross shaft | right SKF NU 204 ECP floating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -20.0,
+              -19.0,
+              291.0
+            ],
+            "module_centre_mm": [
+              -20.0,
+              -291.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              191.0,
+              200.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Cross shaft | right SKF NU 204 ECP floating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              -20.0,
+              -19.0,
+              235.0
+            ],
+            "module_centre_mm": [
+              -20.0,
+              -235.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              135.0,
+              200.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Cross shaft | right SKF NU 204 ECP floating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              10.0,
+              8.0
+            ]
+          },
+          {
+            "fastener": "Cross shaft | right SKF NU 204 ECP floating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              10.0,
+              8.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      }
+    },
+    {
+      "id": "motor_input_6204_locating_support",
+      "component": "Central motor-input shaft support",
+      "bearing_reference": "SKF 6204 locating deep-groove bearing; V3 GLB object label associates this foot with the -366 mm station; candidate only.",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -220.0,
+            -366.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            266.0,
+            0.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Individual geometric mounting foot; exact label/station association is present in the V3 GLB.",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Motor input | SKF 6204 locating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          -220.0,
+          -366.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          266.0,
+          0.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -259.0,
+            -379.0,
+            -32.0
+          ],
+          [
+            -181.0,
+            -353.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          26.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Motor input | SKF 6204 locating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -248.0,
+              -19.0,
+              366.0
+            ],
+            "module_centre_mm": [
+              -248.0,
+              -366.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              266.0,
+              -28.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Motor input | SKF 6204 locating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              -192.0,
+              -19.0,
+              366.0
+            ],
+            "module_centre_mm": [
+              -192.0,
+              -366.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              266.0,
+              28.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Motor input | SKF 6204 locating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          },
+          {
+            "fastener": "Motor input | SKF 6204 locating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      },
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN"
+    },
+    {
+      "id": "motor_input_nu204_floating_support",
+      "component": "Central motor-input shaft support",
+      "bearing_reference": "SKF NU 204 ECP floating bearing; V3 GLB object label associates this foot with the -312 mm station; candidate only.",
+      "shaft_axis": "module Y",
+      "bearing_station_points": [
+        {
+          "module_xyz_mm": [
+            -220.0,
+            -312.0,
+            12.0
+          ],
+          "portal_xyz_mm": [
+            212.0,
+            0.0,
+            140.0
+          ]
+        }
+      ],
+      "cad_foot_count": 1,
+      "cad_foot_description": "Individual geometric mounting foot; exact label/station association is present in the V3 GLB.",
+      "cad_mounting_foot_geometry": {
+        "source_glb_node_name": "Motor input | SKF NU 204 ECP floating bearing | mounting foot",
+        "module_centre_xyz_mm": [
+          -220.0,
+          -312.0,
+          -25.0
+        ],
+        "portal_centre_xyz_mm": [
+          212.0,
+          0.0,
+          103.0
+        ],
+        "module_aabb_xyz_mm": [
+          [
+            -259.0,
+            -325.0,
+            -32.0
+          ],
+          [
+            -181.0,
+            -299.0,
+            -18.0
+          ]
+        ],
+        "module_envelope_dimensions_xyz_mm": [
+          78.0,
+          26.0,
+          14.0
+        ],
+        "bottom_z_module_mm": -32.0,
+        "top_z_module_mm": -18.0,
+        "visual_fastener_objects": [
+          {
+            "node_name": "Motor input | SKF NU 204 ECP floating bearing | foot bolt",
+            "glb_world_centre_mm": [
+              -248.0,
+              -19.0,
+              312.0
+            ],
+            "module_centre_mm": [
+              -248.0,
+              -312.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              212.0,
+              -28.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          },
+          {
+            "node_name": "Motor input | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "glb_world_centre_mm": [
+              -192.0,
+              -19.0,
+              312.0
+            ],
+            "module_centre_mm": [
+              -192.0,
+              -312.0,
+              -19.0
+            ],
+            "portal_centre_mm": [
+              212.0,
+              28.0,
+              109.0
+            ],
+            "module_mesh_envelope_dimensions_mm": [
+              6.0,
+              6.0,
+              6.0
+            ]
+          }
+        ],
+        "visual_edge_margin_checks": [
+          {
+            "fastener": "Motor input | SKF NU 204 ECP floating bearing | foot bolt",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          },
+          {
+            "fastener": "Motor input | SKF NU 204 ECP floating bearing | foot bolt.001",
+            "visual_envelope_margin_to_module_xy_foot_edges_mm": [
+              8.0,
+              10.0
+            ]
+          }
+        ],
+        "geometry_scope": "GLB mesh envelope and separate visual objects only; no validated hole or connection geometry"
+      },
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "POSITION_AND_FOOT_ENVELOPE_KNOWN_CONNECTION_AND_WRENCH_UNKNOWN"
+    },
+    {
+      "id": "central_motor_reducer_mount",
+      "component": "Central motor/reducer envelope",
+      "envelope_portal_centre_xyz_mm": [
+        345.0,
+        0.0,
+        128.0
+      ],
+      "envelope_size_xyz_mm": [
+        96.0,
+        84.0,
+        72.0
+      ],
+      "mounting_pattern": null,
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "ENVELOPE_ONLY_MOUNTING_INTERFACE_UNKNOWN"
+    },
+    {
+      "id": "two_measurement_supports_load_cells",
+      "component": "Measurement/load-cell support interfaces",
+      "portal_centres_x_mm": [
+        -140.0,
+        140.0
+      ],
+      "separation_mm": 280.0,
+      "axis": "X",
+      "vertical_datum_and_footprint": null,
+      "attachment_topology": null,
+      "six_component_interface_wrench": null,
+      "status": "PLAN_DATUM_ONLY_VERTICAL_INTERFACE_AND_WRENCH_UNKNOWN"
+    },
+    {
+      "id": "four_module_foundation_standoffs",
+      "component": "Module plate to portal frame supports",
+      "station_points": [
+        {
+          "module_xyz_mm": [
+            -520.0,
+            -455.0,
+            -60.0
+          ],
+          "portal_xyz_mm": [
+            355.0,
+            -300.0,
+            68.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            -520.0,
+            255.0,
+            -60.0
+          ],
+          "portal_xyz_mm": [
+            -355.0,
+            -300.0,
+            68.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            80.0,
+            -455.0,
+            -60.0
+          ],
+          "portal_xyz_mm": [
+            355.0,
+            300.0,
+            68.0
+          ]
+        },
+        {
+          "module_xyz_mm": [
+            80.0,
+            255.0,
+            -60.0
+          ],
+          "portal_xyz_mm": [
+            -355.0,
+            300.0,
+            68.0
+          ]
+        }
+      ],
+      "cad_footprint_xy_mm": [
+        42.0,
+        42.0
+      ],
+      "cad_contact": "Four geometric standoffs meet the plate underside; the portal integration shows 42 x 42 mm envelopes.",
+      "plate_to_standoff_connection": null,
+      "standoff_to_frame_connection": null,
+      "six_component_interface_wrench_per_support": null,
+      "status": "DATUM_AND_ENVELOPE_KNOWN_CONNECTION_AND_REACTION_UNKNOWN"
+    }
+  ],
+  "bearing_mounting_foot_count_from_cad": 9,
+  "registered_bearing_mounting_foot_count": 9,
+  "cross_shaft_load_evidence": {
+    "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+    "geometry_crossshaft_length_mm": 516.5,
+    "geometry_support_stations_module_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "geometry_matches_module_v3": true,
+    "load_cases": [
+      {
+        "case_id": "mujoco_420kg_sf2",
+        "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+        "per_screw_output_torque_Nm": 1.9305,
+        "crossshaft_branch_torque_Nm": 0.8910303166359909,
+        "crossshaft_total_at_central_input_Nm": 1.7820606332719817,
+        "crossshaft_support_radial_reactions_N": {
+          "-420.0": 67.84735913311212,
+          "-250.0": 82.30678579681353,
+          "-236.0": 137.31388508213698,
+          "-20.0": 66.49113172318646
+        },
+        "source_status": "PRELIMINARY_BEAM_SCREEN_ONLY_NOT_INTERFACE_WRENCH"
+      },
+      {
+        "case_id": "mujoco_720kg_sf2",
+        "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+        "per_screw_output_torque_Nm": 2.80835,
+        "crossshaft_branch_torque_Nm": 1.2962056408830276,
+        "crossshaft_total_at_central_input_Nm": 2.592411281766055,
+        "crossshaft_support_radial_reactions_N": {
+          "-420.0": 98.65726714036963,
+          "-250.0": 119.72673538024117,
+          "-236.0": 199.66535411799182,
+          "-20.0": 96.67470498606521
+        },
+        "source_status": "PRELIMINARY_BEAM_SCREEN_ONLY_NOT_INTERFACE_WRENCH"
+      },
+      {
+        "case_id": "analytical_worst_arm",
+        "case_name": "Analytique, 60 % sur chaque vis",
+        "per_screw_output_torque_Nm": 3.422921808847863,
+        "crossshaft_branch_torque_Nm": 1.5798638192996373,
+        "crossshaft_total_at_central_input_Nm": 3.1597276385992745,
+        "crossshaft_support_radial_reactions_N": {
+          "-420.0": 120.23212964896159,
+          "-250.0": 145.92486295814368,
+          "-236.0": 243.3278746119833,
+          "-20.0": 117.81227260380156
+        },
+        "source_status": "PRELIMINARY_BEAM_SCREEN_ONLY_NOT_INTERFACE_WRENCH"
+      },
+      {
+        "case_id": "mujoco_720kg_damping002_sf2",
+        "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+        "per_screw_output_torque_Nm": 5.4908,
+        "crossshaft_branch_torque_Nm": 2.53430161232059,
+        "crossshaft_total_at_central_input_Nm": 5.06860322464118,
+        "crossshaft_support_radial_reactions_N": {
+          "-420.0": 192.8371980671054,
+          "-250.0": 234.07680451179522,
+          "-236.0": 390.2646608585316,
+          "-20.0": 188.94849808863938
+        },
+        "source_status": "PRELIMINARY_BEAM_SCREEN_ONLY_NOT_INTERFACE_WRENCH"
+      }
+    ],
+    "limitations": [
+      "Preliminary beam/torsion screen only, not a housing/foot/plate interface analysis.",
+      "Gear-mesh transverse resultants are simplified; physical tooth-force vectors and bevel hand are not established.",
+      "Bearing reactions are not full six-component wrenches at housing-to-plate interfaces; lever arms, housing stiffness and attachment topology are unresolved.",
+      "420 kg and 720 kg labels identify analysis scenarios, not an approved SWL, rated load or proof load."
+    ]
+  },
+  "legacy_bearing_screen": {
+    "source": "simulation/results/tr24x5_bearing_load_screen_v2/tr24x5_bearing_load_screen_v2_results.json",
+    "source_crossshaft_physical_length_mm": 496.0,
+    "current_crossshaft_physical_length_mm": 516.5,
+    "transfer_to_v3_plate_fea": false,
+    "reason": "The old screen uses a 496 mm physical cross-shaft, whereas module V3 uses 516.5 mm. Its screw and motor results also lack complete support-to-plate interface wrenches."
+  },
+  "not_established": [
+    "Material grade, certificate and allowable properties.",
+    "Bolt-hole coordinates, fastener sizes/grades, preload, weld sizes/procedure and other attachment topology.",
+    "Exact bearing housing/cap geometry, foot footprints, local contact pressure and support stiffness.",
+    "Six-component concurrent interface wrenches at every physical interface for governing load cases.",
+    "Reducer/motor mass, centre of gravity, torque reaction and mounting details.",
+    "Load-cell/pedestal geometry, sensor orientation, preload and applied load vectors.",
+    "Standoff-to-plate and standoff-to-frame connections, anchors and foundation stiffness."
+  ],
+  "decision": "Use V2 for the current geometric interface register. Do not infer holes, bolt specifications or load wrenches from visual meshes. Local plate FEA remains blocked.",
+  "supersedes": "tr24x5_v3_module_plate_interface_register_v1",
+  "source_mounting_foot_geometry_audit": "simulation/results/tr24x5_v3_mounting_foot_geometry_audit_v2/tr24x5_v3_mounting_foot_geometry_audit_v2.json",
+  "interface_method_note": "Mounting-foot centres and envelopes are sourced from the axis-corrected V2 GLB audit. GLB-to-module rotation is cross-checked against all six module foundation plate bounds. Fastener items are visual meshes only.",
+  "geometry_completion": {
+    "bearing_mounting_feet_with_axis_corrected_mesh_envelopes": 9,
+    "visual_fastener_objects": 18,
+    "holes_verified": false,
+    "attachment_topology_defined": false,
+    "six_component_interface_wrenches_available": false,
+    "motor_input_bearing_type_to_station_association": "The V3 GLB labels the 6204 foot at module Y=-366 mm and the NU204 foot at module Y=-312 mm; physical arrangement still requires drawing/procurement confirmation."
+  }
+}
