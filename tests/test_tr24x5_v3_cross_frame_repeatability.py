@@ -543,3 +543,102 @@ def test_sample_count_prefix_sensitivity_relative_change_is_undefined_for_zero_c
     assert sensitivity["available"] is True
     assert all(item["joint_covariance_relative_frobenius_change_vs_full"] is None for item in sensitivity["prefix_diagnostics"])
     assert all(item["cross_frame_covariance_relative_frobenius_change_vs_full"] is None for item in sensitivity["prefix_diagnostics"])
+
+
+def _bootstrap_config():
+    return {
+        "enabled": True,
+        "replicate_count": 400,
+        "random_seed": 20261224,
+        "confidence_level": 0.95,
+        "resampling_unit": "COMPLETE_PAIRED_ROUND",
+        "exchangeability_review_approved": True,
+        "exchangeability_approval_evidence_reference": "evidence/bootstrap/exchangeability-review",
+    }
+
+
+def _six_pair_bootstrap_input():
+    data = _input()
+    pair_ids = tuple(f"P{index}" for index in range(1, 7))
+    data["local_campaign"] = _campaign("LOCAL-BOOTSTRAP", MODEL.LOCAL_FRAME, "P1", (1, 2, 3), pair_ids)
+    data["portal_global_campaign"] = _campaign("PORTAL-BOOTSTRAP", MODEL.PORTAL_FRAME, "P1", (3, 2, 1), pair_ids)
+    observations = np.random.default_rng(4122026).normal(loc=0.0, scale=2.0, size=(6, 6))
+    for index, pair_id in enumerate(pair_ids):
+        local_round = next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == pair_id)
+        portal_round = next(item for item in data["portal_global_campaign"]["survey_rounds"] if item["pair_id"] == pair_id)
+        local_round["points"]["P1"] = observations[index, :3].tolist()
+        portal_round["points"]["P1"] = observations[index, 3:].tolist()
+    data["portal_global_campaign"]["survey_rounds"].reverse()
+    data["bootstrap"] = _bootstrap_config()
+    return data, observations
+
+
+def test_bootstrap_cross_covariance_resamples_complete_paired_rows_reproducibly():
+    data, observations = _six_pair_bootstrap_input()
+    first = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    second = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    assert first == second
+    assert first["status"] == "PAIRED_ROW_BOOTSTRAP_PERCENTILE_INTERVALS_AVAILABLE_REVIEW_REQUIRED"
+    assert first["available"] is True
+    assert first["resampling_unit"] == "COMPLETE_PAIRED_ROUND"
+    assert first["replicate_count"] == 400
+    assert first["confidence_level"] == pytest.approx(0.95)
+    assert first["interval_scope"] == "ENTRYWISE_NOT_SIMULTANEOUS"
+    assert first["exchangeability_approval_evidence_reference"] == "evidence/bootstrap/exchangeability-review"
+    assert first["interpretation"].startswith("DESCRIPTIVE_VALIDATION_ONLY")
+
+    expected_samples = []
+    rng = np.random.default_rng(data["bootstrap"]["random_seed"])
+    for _ in range(data["bootstrap"]["replicate_count"]):
+        sampled = observations[rng.integers(0, len(observations), size=len(observations))]
+        centered = sampled - sampled.mean(axis=0)
+        expected_samples.append(centered[:, :3].T @ centered[:, 3:] / (len(observations) - 1))
+    expected_samples = np.asarray(expected_samples)
+    alpha = 1.0 - data["bootstrap"]["confidence_level"]
+    assert np.asarray(first["lower_percentile_bound_mm2"]) == pytest.approx(
+        np.quantile(expected_samples, alpha / 2.0, axis=0, method="linear")
+    )
+    assert np.asarray(first["upper_percentile_bound_mm2"]) == pytest.approx(
+        np.quantile(expected_samples, 1.0 - alpha / 2.0, axis=0, method="linear")
+    )
+    expected_point = np.cov(observations, rowvar=False, ddof=1)[:3, 3:]
+    assert np.asarray(first["point_estimate_mm2"]) == pytest.approx(expected_point)
+
+
+def test_bootstrap_is_not_requested_or_run_by_default():
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
+    bootstrap = candidate["bootstrap_cross_frame_covariance_uncertainty"]
+    assert bootstrap["status"] == "NOT_REQUESTED"
+    assert bootstrap["available"] is False
+    assert bootstrap["confidence_intervals"] is None
+
+    data, _ = _six_pair_bootstrap_input()
+    data["bootstrap"]["enabled"] = False
+    disabled = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    assert disabled["status"] == "DISABLED_BY_CONFIGURATION"
+    assert disabled["available"] is False
+
+
+def test_bootstrap_requires_explicit_exchangeability_review_and_evidence():
+    data, _ = _six_pair_bootstrap_input()
+    data["bootstrap"]["exchangeability_review_approved"] = False
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["status"] == "CANDIDATE_COMPUTED"
+    bootstrap = result["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    assert bootstrap["status"] == "BLOCKED_INVALID_BOOTSTRAP_CONFIGURATION"
+    assert "BOOTSTRAP_EXCHANGEABILITY_REVIEW_NOT_APPROVED" in bootstrap["issues"]
+    assert bootstrap["confidence_intervals"] is None
+
+    data, _ = _six_pair_bootstrap_input()
+    data["bootstrap"]["exchangeability_approval_evidence_reference"] = None
+    bootstrap = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    assert "BOOTSTRAP_EXCHANGEABILITY_APPROVAL_EVIDENCE_REFERENCE_REQUIRED" in bootstrap["issues"]
+
+
+def test_bootstrap_requires_five_complete_pairs_as_analysis_guardrail():
+    data = _input()
+    data["bootstrap"] = _bootstrap_config()
+    bootstrap = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["bootstrap_cross_frame_covariance_uncertainty"]
+    assert bootstrap["status"] == "NOT_COMPUTABLE_REQUIRES_AT_LEAST_FIVE_COMPLETE_PAIRS"
+    assert bootstrap["paired_round_count"] == 4
+    assert bootstrap["minimum_pair_count_is_analysis_guardrail_not_acceptance_criterion"] is True

@@ -176,6 +176,168 @@ def _read_campaign(
     }
 
 
+def _bootstrap_cross_frame_covariance(
+    joint_observations: np.ndarray,
+    local_dimension: int,
+    config: Any,
+    independence_evidence_reference: str,
+    local_parameter_order: list[str],
+    portal_parameter_order: list[str],
+) -> dict[str, Any]:
+    """Return opt-in paired-row percentile intervals for the cross-frame block.
+
+    The resampling unit is one complete local/portal paired cycle. This routine
+    deliberately requires an explicit exchangeability review: independence
+    alone does not establish identically distributed or exchangeable cycles.
+    """
+    if config is None:
+        return {
+            "status": "NOT_REQUESTED",
+            "available": False,
+            "method": "NONPARAMETRIC_IID_COMPLETE_PAIR_ROW_RESAMPLING_PERCENTILE_INTERVAL",
+            "confidence_intervals": None,
+        }
+    if not isinstance(config, dict):
+        return {
+            "status": "BLOCKED_INVALID_BOOTSTRAP_CONFIGURATION",
+            "available": False,
+            "issues": ["BOOTSTRAP_CONFIGURATION_MUST_BE_AN_OBJECT"],
+            "confidence_intervals": None,
+        }
+    enabled = config.get("enabled")
+    if not isinstance(enabled, bool):
+        return {
+            "status": "BLOCKED_INVALID_BOOTSTRAP_CONFIGURATION",
+            "available": False,
+            "issues": ["BOOTSTRAP_ENABLED_MUST_BE_BOOLEAN"],
+            "confidence_intervals": None,
+        }
+    if not enabled:
+        return {
+            "status": "DISABLED_BY_CONFIGURATION",
+            "available": False,
+            "method": "NONPARAMETRIC_IID_COMPLETE_PAIR_ROW_RESAMPLING_PERCENTILE_INTERVAL",
+            "confidence_intervals": None,
+        }
+
+    issues: list[str] = []
+    replicates = config.get("replicate_count")
+    if isinstance(replicates, bool) or not isinstance(replicates, int) or not 200 <= replicates <= 10000:
+        issues.append("BOOTSTRAP_REPLICATE_COUNT_MUST_BE_INTEGER_200_TO_10000")
+    seed = config.get("random_seed")
+    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**32 - 1:
+        issues.append("BOOTSTRAP_RANDOM_SEED_MUST_BE_UINT32")
+    confidence_level = config.get("confidence_level")
+    if (
+        isinstance(confidence_level, bool)
+        or not isinstance(confidence_level, (int, float))
+        or not math.isfinite(float(confidence_level))
+        or not 0.5 < float(confidence_level) < 1.0
+    ):
+        issues.append("BOOTSTRAP_CONFIDENCE_LEVEL_MUST_BE_BETWEEN_0_5_AND_1_EXCLUSIVE")
+    if config.get("resampling_unit") != "COMPLETE_PAIRED_ROUND":
+        issues.append("BOOTSTRAP_RESAMPLING_UNIT_MUST_BE_COMPLETE_PAIRED_ROUND")
+    if config.get("exchangeability_review_approved") is not True:
+        issues.append("BOOTSTRAP_EXCHANGEABILITY_REVIEW_NOT_APPROVED")
+    if not _nonempty_string(config.get("exchangeability_approval_evidence_reference")):
+        issues.append("BOOTSTRAP_EXCHANGEABILITY_APPROVAL_EVIDENCE_REFERENCE_REQUIRED")
+    if not _nonempty_string(independence_evidence_reference):
+        issues.append("PAIRED_ROUND_INDEPENDENCE_EVIDENCE_REFERENCE_REQUIRED")
+    if issues:
+        return {
+            "status": "BLOCKED_INVALID_BOOTSTRAP_CONFIGURATION",
+            "available": False,
+            "issues": issues,
+            "confidence_intervals": None,
+        }
+
+    sample_count, dimension = joint_observations.shape
+    if sample_count < 5:
+        return {
+            "status": "NOT_COMPUTABLE_REQUIRES_AT_LEAST_FIVE_COMPLETE_PAIRS",
+            "available": False,
+            "minimum_pair_count": 5,
+            "paired_round_count": sample_count,
+            "requested_replicate_count": replicates,
+            "requested_random_seed": seed,
+            "requested_confidence_level": float(confidence_level),
+            "resampling_unit": "COMPLETE_PAIRED_ROUND",
+            "exchangeability_approval_evidence_reference": config["exchangeability_approval_evidence_reference"].strip(),
+            "minimum_pair_count_is_analysis_guardrail_not_acceptance_criterion": True,
+            "confidence_intervals": None,
+        }
+
+    portal_dimension = dimension - local_dimension
+    bootstrap_value_count = replicates * local_dimension * portal_dimension
+    if bootstrap_value_count > 20_000_000:
+        return {
+            "status": "BLOCKED_BOOTSTRAP_RESOURCE_LIMIT",
+            "available": False,
+            "bootstrap_matrix_value_count": bootstrap_value_count,
+            "maximum_bootstrap_matrix_value_count": 20_000_000,
+            "confidence_intervals": None,
+        }
+
+    rng = np.random.default_rng(seed)
+    cross_covariance_samples = np.empty((replicates, local_dimension, portal_dimension), dtype=float)
+    distinct_pair_counts = np.empty(replicates, dtype=int)
+    zero_cross_covariance_replicate_count = 0
+    for replicate_index in range(replicates):
+        sampled_indices = rng.integers(0, sample_count, size=sample_count)
+        sampled = joint_observations[sampled_indices]
+        centered = sampled - sampled.mean(axis=0)
+        cross_covariance = (
+            centered[:, :local_dimension].T @ centered[:, local_dimension:] / (sample_count - 1)
+        )
+        if not np.isfinite(cross_covariance).all():
+            return {
+                "status": "INVALID_NUMERICAL_RESULT",
+                "available": False,
+                "issues": [f"NONFINITE_BOOTSTRAP_CROSS_COVARIANCE:{replicate_index}"],
+                "confidence_intervals": None,
+            }
+        cross_covariance_samples[replicate_index] = cross_covariance
+        distinct_pair_counts[replicate_index] = len(np.unique(sampled_indices))
+        if not np.any(cross_covariance):
+            zero_cross_covariance_replicate_count += 1
+
+    alpha = 1.0 - float(confidence_level)
+    lower = np.quantile(cross_covariance_samples, alpha / 2.0, axis=0, method="linear")
+    upper = np.quantile(cross_covariance_samples, 1.0 - alpha / 2.0, axis=0, method="linear")
+    return {
+        "status": "PAIRED_ROW_BOOTSTRAP_PERCENTILE_INTERVALS_AVAILABLE_REVIEW_REQUIRED",
+        "available": True,
+        "method": "NONPARAMETRIC_IID_COMPLETE_PAIR_ROW_RESAMPLING_PERCENTILE_INTERVAL",
+        "resampling_unit": "COMPLETE_PAIRED_ROUND",
+        "paired_round_count": sample_count,
+        "replicate_count": replicates,
+        "random_seed": seed,
+        "confidence_level": float(confidence_level),
+        "percentile_method": "LINEAR",
+        "interval_scope": "ENTRYWISE_NOT_SIMULTANEOUS",
+        "exchangeability_review_approved": True,
+        "exchangeability_approval_evidence_reference": config["exchangeability_approval_evidence_reference"].strip(),
+        "paired_round_independence_evidence_reference": independence_evidence_reference.strip(),
+        "distinct_pair_count_in_resamples_minimum": int(np.min(distinct_pair_counts)),
+        "distinct_pair_count_in_resamples_median": float(np.median(distinct_pair_counts)),
+        "zero_cross_covariance_replicate_count": zero_cross_covariance_replicate_count,
+        "local_parameter_order": local_parameter_order,
+        "portal_global_parameter_order": portal_parameter_order,
+        "point_estimate_mm2": (
+            (joint_observations[:, :local_dimension] - joint_observations[:, :local_dimension].mean(axis=0)).T
+            @ (joint_observations[:, local_dimension:] - joint_observations[:, local_dimension:].mean(axis=0))
+            / (sample_count - 1)
+        ).tolist(),
+        "lower_percentile_bound_mm2": lower.tolist(),
+        "upper_percentile_bound_mm2": upper.tolist(),
+        "interval_contains_zero_entrywise": ((lower <= 0.0) & (upper >= 0.0)).tolist(),
+        "interpretation": (
+            "DESCRIPTIVE_VALIDATION_ONLY_IID_EXCHANGEABILITY_ASSUMPTION_REQUIRED; "
+            "ENTRYWISE_INTERVALS_ARE_NOT_SIMULTANEOUS_AND_DO_NOT_ESTABLISH_PHYSICAL_COVERAGE"
+        ),
+    }
+
+
 def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str, Any]:
     """Estimate a joint sample covariance from matching local/global pair IDs.
 
@@ -518,6 +680,14 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
 
     local_order = [f"local:{target}:{axis}" for target in local["target_ids"] for axis in "XYZ"]
     portal_order = [f"portal_global:{target}:{axis}" for target in portal["target_ids"] for axis in "XYZ"]
+    bootstrap_sensitivity = _bootstrap_cross_frame_covariance(
+        joint_observations,
+        local_dimension,
+        data.get("bootstrap"),
+        pairing.get("paired_round_independence_evidence_reference"),
+        local_order,
+        portal_order,
+    )
     candidate = {
         "campaign_id": campaign_id.strip(),
         "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
@@ -555,6 +725,7 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "stationarity_trend_diagnostics": trend_diagnostics,
         "leave_one_pair_out_sensitivity": loo_sensitivity,
         "sample_count_sensitivity": sample_count_sensitivity,
+        "bootstrap_cross_frame_covariance_uncertainty": bootstrap_sensitivity,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,
         "local_mean_vector_mm": mean[:local_dimension].tolist(),
