@@ -154,16 +154,17 @@ def _point_set_spread_index(points: list[list[float]]) -> float | None:
         for point in points
     ]
     maximum_double_area = 0.0
-    for index_a in range(1, len(normalized) - 1):
-        a = [normalized[index_a][axis] - normalized[0][axis] for axis in range(3)]
-        for index_b in range(index_a + 1, len(normalized)):
-            b = [normalized[index_b][axis] - normalized[0][axis] for axis in range(3)]
-            cross = [
-                a[1] * b[2] - a[2] * b[1],
-                a[2] * b[0] - a[0] * b[2],
-                a[0] * b[1] - a[1] * b[0],
-            ]
-            maximum_double_area = max(maximum_double_area, math.hypot(*cross))
+    for index_a in range(len(normalized) - 2):
+        for index_b in range(index_a + 1, len(normalized) - 1):
+            for index_c in range(index_b + 1, len(normalized)):
+                a = [normalized[index_b][axis] - normalized[index_a][axis] for axis in range(3)]
+                b = [normalized[index_c][axis] - normalized[index_a][axis] for axis in range(3)]
+                cross = [
+                    a[1] * b[2] - a[2] * b[1],
+                    a[2] * b[0] - a[0] * b[2],
+                    a[0] * b[1] - a[1] * b[0],
+                ]
+                maximum_double_area = max(maximum_double_area, math.hypot(*cross))
     return maximum_double_area
 
 

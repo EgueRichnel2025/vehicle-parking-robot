@@ -566,9 +566,11 @@ def test_registration_datum_spread_index_is_scale_and_translation_invariant():
                          for x, y, z in points]
     original_index = audit._point_set_spread_index(points)
     transformed_index = audit._point_set_spread_index(translated_scaled)
+    reordered_index = audit._point_set_spread_index([points[2], points[0], points[3], points[1]])
     assert original_index is not None and 0.0 < original_index <= 1.0
-    assert transformed_index is not None
+    assert transformed_index is not None and reordered_index is not None
     assert abs(original_index - transformed_index) < 1e-12
+    assert abs(original_index - reordered_index) < 1e-12
 
 
 def test_registration_spread_diagnostic_is_reported_for_both_coordinate_frames():
