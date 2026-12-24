@@ -53,6 +53,7 @@ def _batch(source, records):
         "review_authority": "Metrology reviewer",
         "evidence_records": records,
         "covariance_evidence_records": [],
+        "sensitivity_evidence_records": [],
     }
 
 
@@ -220,10 +221,16 @@ def test_blank_evidence_batch_template_is_intentionally_non_passing():
     assert data["schema"] == MODEL.SCHEMA
     assert data["source_model_sha256"] is None
     assert data["evidence_records"] == []
+    assert data["covariance_evidence_records"] == []
+    assert data["sensitivity_evidence_records"] == []
     instructions = " ".join(data["instructions"]).lower()
     assert "u = a/sqrt(3)" in instructions
     assert "u = a/sqrt(6)" in instructions
     assert "off-diagonal covariance" in instructions
+    assert "every sensitivity coefficient" in instructions
+    assert "zero sensitivity" in instructions
+    assert "sensitivity_evidence_records" in instructions
+    assert "covariance_evidence_records" in instructions
 
 
 def test_unhashable_distribution_declaration_is_rejected_without_crashing():
@@ -379,3 +386,92 @@ def test_invalid_source_matrix_covariance_value_is_reported_without_crashing():
     batch["source_model_sha256"] = MODEL.canonical_sha256(source)
     result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert "SOURCE_MODEL_COVARIANCE_VALUE_INVALID:calibration-shared:offset_x:scale_factor" in result["issues"]
+
+
+def _model_with_effect():
+    source = _model()
+    source["source_blocks"][0]["effects"] = [{
+        "target_parameter": "local:P1:X_mm",
+        "sensitivity_coefficients": [1.0, -0.25],
+        "sensitivity_coefficient_units": ["mm/mm", "mm/ppm"],
+    }]
+    return source
+
+
+def _sensitivity_record(source_id, target, parameter_id, coefficient, unit, relationship=None):
+    if relationship is None:
+        relationship = "ZERO_SENSITIVITY_SUPPORTED" if coefficient == 0 else "NONZERO_SENSITIVITY_MODELLED"
+    return {
+        "sensitivity_evidence_record_id": f"sensitivity-{target}-{parameter_id}",
+        "source_id": source_id,
+        "target_parameter": target,
+        "source_parameter_id": parameter_id,
+        "reported_sensitivity_coefficient": coefficient,
+        "coefficient_relationship": relationship,
+        "unit": unit,
+        "evidence_type": "ENGINEERING_MODEL",
+        "evidence_reference": "models/calibration-sensitivity.pdf",
+        "document_locator": "page 7, equation 12",
+        "sensitivity_basis_reference": "models/calibration-sensitivity.pdf#equation-12",
+        "assessed_by": "Metrology reviewer",
+        "assessed_on": "2026-12-24",
+    }
+
+
+def test_sensitivity_coefficients_are_reconciled_to_model_and_units():
+    source = _model_with_effect()
+    batch = _batch(source, [
+        _record("offset_x", "mm", 0.2),
+        _record("scale_factor", "ppm", 0.5),
+    ])
+    batch["sensitivity_evidence_records"] = [
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "offset_x", 1.0, "mm/mm"),
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "scale_factor", -0.25, "mm/ppm"),
+    ]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["normalized_sensitivity_evidence_record_count"] == 2
+    assert result["nonzero_sensitivity_evidence_count"] == 2
+
+
+def test_missing_sensitivity_coefficient_evidence_blocks_batch():
+    source = _model_with_effect()
+    batch = _batch(source, [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)])
+    batch["sensitivity_evidence_records"] = [
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "offset_x", 1.0, "mm/mm"),
+    ]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "sensitivity_evidence_for_target_source_pair[calibration-shared:local:P1:X_mm:scale_factor]" in result["missing"]
+
+
+def test_zero_sensitivity_requires_evidence_and_exact_zero_value():
+    source = _model_with_effect()
+    source["source_blocks"][0]["effects"][0]["sensitivity_coefficients"][1] = 0.0
+    batch = _batch(source, [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)])
+    batch["sensitivity_evidence_records"] = [
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "offset_x", 1.0, "mm/mm"),
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "scale_factor", 0.0, "mm/ppm"),
+    ]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["zero_sensitivity_evidence_count"] == 1
+
+
+def test_sensitivity_unit_and_numeric_value_must_match_model():
+    source = _model_with_effect()
+    batch = _batch(source, [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)])
+    batch["sensitivity_evidence_records"] = [
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "offset_x", 1.1, "mm/mm"),
+        _sensitivity_record("calibration-shared", "local:P1:X_mm", "scale_factor", -0.25, "mm/rad"),
+    ]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "REPORTED_SENSITIVITY_DOES_NOT_MATCH_SOURCE_MODEL:calibration-shared:local:P1:X_mm:offset_x" in result["issues"]
+    assert "SENSITIVITY_UNIT_MISMATCH:calibration-shared:local:P1:X_mm:scale_factor" in result["issues"]
+
+
+def test_missing_sensitivity_record_array_is_not_treated_as_empty_success():
+    source = _model_with_effect()
+    batch = _batch(source, [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)])
+    batch.pop("sensitivity_evidence_records")
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "uncertainty_evidence_batch.sensitivity_evidence_records" in result["missing"]

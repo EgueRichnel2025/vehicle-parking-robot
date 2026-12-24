@@ -20,6 +20,7 @@ EVIDENCE_TYPES = {
 }
 DISTRIBUTIONS = {"RECTANGULAR", "TRIANGULAR"}
 COVARIANCE_RELATIONSHIPS = {"NONZERO_COVARIANCE_MODELLED", "ZERO_COVARIANCE_SUPPORTED"}
+SENSITIVITY_RELATIONSHIPS = {"NONZERO_SENSITIVITY_MODELLED", "ZERO_SENSITIVITY_SUPPORTED"}
 
 
 def _text(value: Any) -> bool:
@@ -118,6 +119,11 @@ def normalize_uncertainty_evidence_batch(
         "zero_covariance_evidence_count": 0,
         "nonzero_covariance_evidence_count": 0,
         "normalized_covariance_records": [],
+        "sensitivity_evidence_record_count": 0,
+        "normalized_sensitivity_evidence_record_count": 0,
+        "zero_sensitivity_evidence_count": 0,
+        "nonzero_sensitivity_evidence_count": 0,
+        "normalized_sensitivity_evidence_records": [],
         "normalized_records": [],
         "missing": [],
         "issues": [],
@@ -224,6 +230,39 @@ def normalize_uncertainty_evidence_batch(
                     "block": block,
                     "row_index": i,
                     "column_index": j,
+                }
+
+    expected_sensitivities: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for block in blocks:
+        if not isinstance(block, dict) or not _text(block.get("source_id")):
+            continue
+        source_id = block["source_id"].strip()
+        parameter_ids = block.get("source_parameter_ids")
+        effects = block.get("effects")
+        if not isinstance(parameter_ids, list) or any(not _text(item) for item in parameter_ids):
+            continue
+        if not isinstance(effects, list):
+            continue
+        for effect_index, effect in enumerate(effects):
+            if not isinstance(effect, dict) or not _text(effect.get("target_parameter")):
+                continue
+            target = effect["target_parameter"].strip()
+            coefficients = effect.get("sensitivity_coefficients")
+            units = effect.get("sensitivity_coefficient_units")
+            if not isinstance(coefficients, list) or len(coefficients) != len(parameter_ids):
+                missing.append(f"source_blocks[{source_id}].effects[{effect_index}].sensitivity_coefficients")
+                continue
+            if not isinstance(units, list) or len(units) != len(parameter_ids) or any(not _text(item) for item in units):
+                missing.append(f"source_blocks[{source_id}].effects[{effect_index}].sensitivity_coefficient_units")
+                continue
+            for parameter_id, coefficient, unit in zip(parameter_ids, coefficients, units):
+                key = (source_id, target, parameter_id)
+                if key in expected_sensitivities:
+                    issues.append(f"DUPLICATE_EXPECTED_SENSITIVITY_COEFFICIENT:{source_id}:{target}:{parameter_id}")
+                expected_sensitivities[key] = {
+                    "value": coefficient,
+                    "unit": unit,
+                    "effect": effect,
                 }
 
     records = batch.get("evidence_records")
@@ -456,6 +495,106 @@ def normalize_uncertainty_evidence_batch(
 
     result["normalized_covariance_records"] = normalized_covariance_records
     result["normalized_covariance_record_count"] = len(normalized_covariance_records)
+
+    sensitivity_records = batch.get("sensitivity_evidence_records")
+    if not isinstance(sensitivity_records, list):
+        missing.append("uncertainty_evidence_batch.sensitivity_evidence_records")
+        sensitivity_records = []
+    result["sensitivity_evidence_record_count"] = len(sensitivity_records)
+    seen_sensitivity_ids: set[str] = set()
+    seen_sensitivity_terms: set[tuple[str, str, str]] = set()
+    normalized_sensitivity_records: list[dict[str, Any]] = []
+    for index, record in enumerate(sensitivity_records):
+        prefix = f"sensitivity_evidence_records[{index}]"
+        if not isinstance(record, dict):
+            issues.append(f"{prefix}_NOT_AN_OBJECT")
+            continue
+        record_id = record.get("sensitivity_evidence_record_id")
+        source_id = record.get("source_id")
+        target = record.get("target_parameter")
+        parameter_id = record.get("source_parameter_id")
+        if not _text(record_id):
+            missing.append(f"{prefix}.sensitivity_evidence_record_id")
+        elif record_id.strip() in seen_sensitivity_ids:
+            issues.append(f"DUPLICATE_SENSITIVITY_EVIDENCE_RECORD_ID:{record_id}")
+        else:
+            seen_sensitivity_ids.add(record_id.strip())
+        if not _text(source_id) or not _text(target) or not _text(parameter_id):
+            missing.append(f"{prefix}.source_id_or_target_or_parameter_id")
+            continue
+        key = (source_id.strip(), target.strip(), parameter_id.strip())
+        if key in seen_sensitivity_terms:
+            issues.append(f"DUPLICATE_SENSITIVITY_EVIDENCE:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        seen_sensitivity_terms.add(key)
+        expected_term = expected_sensitivities.get(key)
+        if expected_term is None:
+            issues.append(f"SENSITIVITY_EVIDENCE_REFERENCES_UNKNOWN_OR_UNEXPECTED_TERM:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        value = record.get("reported_sensitivity_coefficient")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            issues.append(f"INVALID_REPORTED_SENSITIVITY_COEFFICIENT:{record_id}")
+            continue
+        relationship = record.get("coefficient_relationship")
+        if not isinstance(relationship, str) or relationship not in SENSITIVITY_RELATIONSHIPS:
+            issues.append(f"INVALID_SENSITIVITY_COEFFICIENT_RELATIONSHIP:{record_id}")
+        elif relationship == "ZERO_SENSITIVITY_SUPPORTED" and float(value) != 0.0:
+            issues.append(f"ZERO_SENSITIVITY_DECLARATION_HAS_NONZERO_VALUE:{record_id}")
+        elif relationship == "NONZERO_SENSITIVITY_MODELLED" and float(value) == 0.0:
+            issues.append(f"NONZERO_SENSITIVITY_DECLARATION_HAS_ZERO_VALUE:{record_id}")
+        if not _text(record.get("unit")):
+            missing.append(f"{prefix}.unit")
+        elif record["unit"].strip() != expected_term["unit"].strip():
+            issues.append(f"SENSITIVITY_UNIT_MISMATCH:{key[0]}:{key[1]}:{key[2]}")
+        for field in ("evidence_type", "evidence_reference", "document_locator", "sensitivity_basis_reference", "assessed_by", "assessed_on"):
+            if field == "evidence_type":
+                evidence_type = record.get(field)
+                if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
+                    issues.append(f"INVALID_SENSITIVITY_EVIDENCE_TYPE:{record_id}")
+            elif not _text(record.get(field)):
+                missing.append(f"{prefix}.{field}")
+        if _text(record.get("assessed_on")):
+            import datetime
+            try:
+                parsed_date = datetime.date.fromisoformat(record["assessed_on"])
+                if parsed_date.isoformat() != record["assessed_on"]:
+                    raise ValueError
+            except ValueError:
+                issues.append(f"INVALID_SENSITIVITY_EVIDENCE_ASSESSMENT_DATE:{record_id}")
+        expected_value = expected_term["value"]
+        if isinstance(expected_value, bool) or not isinstance(expected_value, (int, float)) or not math.isfinite(float(expected_value)):
+            issues.append(f"SOURCE_MODEL_SENSITIVITY_VALUE_INVALID:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        if not math.isclose(float(value), float(expected_value), rel_tol=1e-9, abs_tol=1e-15):
+            issues.append(f"REPORTED_SENSITIVITY_DOES_NOT_MATCH_SOURCE_MODEL:{key[0]}:{key[1]}:{key[2]}")
+        if float(expected_value) == 0.0:
+            if relationship != "ZERO_SENSITIVITY_SUPPORTED":
+                issues.append(f"ZERO_SENSITIVITY_REQUIRES_EXPLICIT_SUPPORT:{key[0]}:{key[1]}:{key[2]}")
+            result["zero_sensitivity_evidence_count"] += 1
+        else:
+            if relationship != "NONZERO_SENSITIVITY_MODELLED":
+                issues.append(f"NONZERO_SENSITIVITY_REQUIRES_MODELLED_RELATIONSHIP:{key[0]}:{key[1]}:{key[2]}")
+            result["nonzero_sensitivity_evidence_count"] += 1
+        normalized_sensitivity_records.append({
+            "sensitivity_evidence_record_id": record_id.strip() if _text(record_id) else None,
+            "source_id": key[0],
+            "target_parameter": key[1],
+            "source_parameter_id": key[2],
+            "reported_sensitivity_coefficient": float(value),
+            "unit": expected_term["unit"],
+            "coefficient_relationship": relationship,
+            "evidence_type": record.get("evidence_type"),
+            "evidence_reference": record.get("evidence_reference"),
+            "document_locator": record.get("document_locator"),
+            "sensitivity_basis_reference": record.get("sensitivity_basis_reference"),
+            "assessed_by": record.get("assessed_by"),
+            "assessed_on": record.get("assessed_on"),
+        })
+
+    for key in sorted(set(expected_sensitivities) - seen_sensitivity_terms):
+        missing.append(f"sensitivity_evidence_for_target_source_pair[{key[0]}:{key[1]}:{key[2]}]")
+    result["normalized_sensitivity_evidence_records"] = normalized_sensitivity_records
+    result["normalized_sensitivity_evidence_record_count"] = len(normalized_sensitivity_records)
     result["normalized_records"] = normalized_records
     result["normalized_record_count"] = len(normalized_records)
     result["missing"] = sorted(set(missing))
