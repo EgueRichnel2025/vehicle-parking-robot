@@ -32,6 +32,11 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                 assert region["transform_to_v3_portal_global"] is None
                 assert region["transform_reference"] is None
                 assert region["transform_authority"] is None
+                assert region["registration_point_pairs"] == []
+                assert region["registration_tolerance_mm"] is None
+                assert region["registration_tolerance_source_reference"] is None
+                assert region["registration_evidence_reference"] is None
+                assert region["registration_authority"] is None
             assert check["required_clearance_mm"] is None
             assert check["evidence_references"] == []
 
@@ -42,5 +47,7 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "swept envelope" in instructions
     assert "coordinate_frame" in instructions
     assert "row-major 4x4 homogeneous matrix" in instructions
+    assert "at least four uniquely identified corresponding registration_point_pairs" in instructions
+    assert "maximum residual above tolerance" in instructions
     assert "requirement_source_reference" in json.dumps(data)
     assert "false positive" in instructions
