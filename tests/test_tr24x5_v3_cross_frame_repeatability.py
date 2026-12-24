@@ -1,3 +1,4 @@
+import copy
 import importlib.util
 from pathlib import Path
 
@@ -972,6 +973,77 @@ def test_combined_model_residual_diagnostics_expose_scale_nonlinearity_and_inter
         for item in interaction["candidates"]
     )
     assert "NO_PASS_FAIL_THRESHOLDS" in residuals["interpretation"]
+
+
+
+def test_blocked_holdout_validation_uses_chronological_suffix_and_training_only_features():
+    data = _combined_context_input(32)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    holdout = combined["blocked_holdout_validation"]
+    assert holdout["status"] == "CHRONOLOGICAL_HOLDOUT_PREDICTION_AVAILABLE_REVIEW_REQUIRED"
+    assert holdout["available"] is True
+    assert holdout["training_pair_count"] == 24
+    assert holdout["holdout_pair_count"] == 8
+    assert holdout["training_pair_ids"] == [f"P{index}" for index in range(1, 25)]
+    assert holdout["holdout_pair_ids"] == [f"P{index}" for index in range(25, 33)]
+    assert holdout["training_design_rank"] == holdout["training_design_column_count"]
+    assert holdout["training_residual_degrees_of_freedom"] >= 3
+    assert len(holdout["coordinate_metrics"]) == 6
+    assert len(holdout["pair_predictions"]) == 8
+    assert len(holdout["holdout_cross_frame_residual_covariance_mm2"]) == 3
+    assert holdout["holdout_cross_frame_residual_covariance_rank"] <= 3
+    assert holdout["pooled_metrics"]["rmse_mm"] >= 0.0
+    assert holdout["pooled_metrics"]["training_mean_baseline_rmse_mm"] >= 0.0
+    temperature = next(
+        item for item in holdout["predictor_coverage"]
+        if item["candidate_predictor"] == "local:ambient_temperature_c"
+    )
+    train_temperatures = np.asarray([
+        next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == f"P{index}")["acquisition_context"]["ambient_temperature_c"]
+        for index in range(1, 25)
+    ])
+    assert temperature["training_mean"] == pytest.approx(float(train_temperatures.mean()))
+    assert temperature["training_scale"] == pytest.approx(float(train_temperatures.std()))
+    assert temperature["training_minimum"] == pytest.approx(float(train_temperatures.min()))
+    assert temperature["training_maximum"] == pytest.approx(float(train_temperatures.max()))
+    assert temperature["holdout_values_outside_training_range_count"] >= 0
+
+
+def test_blocked_holdout_predictions_do_not_leak_holdout_coordinates_into_fit():
+    data = _combined_context_input(32)
+    original = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["blocked_holdout_validation"]
+    perturbed_data = copy.deepcopy(data)
+    for campaign in (perturbed_data["local_campaign"], perturbed_data["portal_global_campaign"]):
+        record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == "P32")
+        record["points"]["P1"] = [value + shift for value, shift in zip(record["points"]["P1"], (100.0, -80.0, 60.0))]
+    perturbed = MODEL.estimate_paired_cross_frame_repeatability(perturbed_data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["blocked_holdout_validation"]
+    original_predictions = {item["pair_id"]: item["predicted_mm"] for item in original["pair_predictions"]}
+    perturbed_predictions = {item["pair_id"]: item["predicted_mm"] for item in perturbed["pair_predictions"]}
+    for pair_id in original_predictions:
+        assert np.allclose(original_predictions[pair_id], perturbed_predictions[pair_id], rtol=0.0, atol=1e-10)
+    assert perturbed["pooled_metrics"]["rmse_mm"] > original["pooled_metrics"]["rmse_mm"]
+
+
+def test_blocked_holdout_validation_refuses_unseen_holdout_state():
+    data = _combined_context_input(32)
+    record = next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == "P32")
+    record["acquisition_context"]["setup_state_id"] = "UNSEEN-SETUP"
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    holdout = combined["blocked_holdout_validation"]
+    assert holdout["status"] == "NOT_COMPUTABLE_UNSEEN_HOLDOUT_CONFIGURATION_STATE"
+    assert holdout["available"] is False
+    assert holdout["unseen_holdout_states"]["local:setup_state_id"] == ["UNSEEN-SETUP"]
+
+
+def test_blocked_holdout_validation_reports_training_degrees_of_freedom_limit():
+    data = _combined_context_input(24)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    holdout = combined["blocked_holdout_validation"]
+    assert holdout["status"] == "NOT_COMPUTABLE_INSUFFICIENT_TRAINING_RESIDUAL_DEGREES_OF_FREEDOM"
+    assert holdout["training_pair_count"] == 18
+    assert holdout["holdout_pair_count"] == 6
+    assert holdout["training_residual_degrees_of_freedom"] == 1
+    assert holdout["available"] is False
 
 
 def test_quadratic_residual_screen_detects_injected_context_curvature_descriptively():

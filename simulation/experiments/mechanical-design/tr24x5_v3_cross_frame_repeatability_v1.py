@@ -286,6 +286,293 @@ def _read_campaign(
     }
 
 
+def _blocked_holdout_prediction_diagnostics(
+    joint_observations: np.ndarray,
+    local_dimension: int,
+    local_campaign: dict[str, Any],
+    portal_campaign: dict[str, Any],
+    pair_order: list[str],
+    parameter_names: list[str],
+) -> dict[str, Any]:
+    """Evaluate the additive context model on a chronological pair holdout.
+
+    Predictor eligibility and scaling are learned from the training prefix only.
+    The final acquisition block is never used to fit coefficients.
+    """
+    pair_count = len(pair_order)
+    holdout_count = max(6, int(math.ceil(pair_count * 0.25)))
+    train_count = pair_count - holdout_count
+    result: dict[str, Any] = {
+        "method": "CHRONOLOGICAL_BLOCKED_HOLDOUT_ADDITIVE_OLS",
+        "status": "NOT_COMPUTABLE_REQUIRES_SIX_HOLDOUT_PAIRS_AND_TRAINING_RESIDUAL_DF",
+        "available": False,
+        "paired_round_count": pair_count,
+        "training_pair_count": train_count,
+        "holdout_pair_count": holdout_count,
+        "minimum_holdout_pair_count": 6,
+        "minimum_training_residual_degrees_of_freedom": 3,
+        "training_pair_ids": pair_order[:train_count],
+        "holdout_pair_ids": pair_order[train_count:],
+        "predictor_names": [],
+        "predictor_coverage": [],
+        "training_design_rank": None,
+        "training_design_column_count": None,
+        "training_residual_degrees_of_freedom": None,
+        "coordinate_metrics": [],
+        "pooled_metrics": None,
+        "holdout_cross_frame_residual_covariance_mm2": None,
+        "holdout_cross_frame_residual_covariance_rank": None,
+        "pair_predictions": [],
+        "interpretation": (
+            "OUT_OF_SAMPLE_CONDITIONAL_MEAN_CHECK_ONLY; CHRONOLOGICAL_SUFFIX_HOLDOUT; "
+            "TRAINING_ONLY_SCALING_AND_COEFFICIENTS; NOT_A_COVARIANCE_ACCEPTANCE_TEST"
+        ),
+    }
+    if train_count < 8 or holdout_count < 6:
+        return result
+
+    training_indices = np.arange(train_count, dtype=int)
+    holdout_indices = np.arange(train_count, pair_count, dtype=int)
+    features_train: list[np.ndarray] = []
+    features_holdout: list[np.ndarray] = []
+    feature_names: list[str] = []
+    coverage: list[dict[str, Any]] = []
+    context_predictor_count = 0
+
+    sequences = np.asarray(
+        [local_campaign["pair_sequences"][pair_id] for pair_id in pair_order], dtype=float
+    )
+    sequence_center = float(np.mean(sequences[training_indices]))
+    sequence_scale = float(np.std(sequences[training_indices]))
+    if sequence_scale > 0.0:
+        features_train.append((sequences[training_indices] - sequence_center) / sequence_scale)
+        features_holdout.append((sequences[holdout_indices] - sequence_center) / sequence_scale)
+        feature_names.append("acquisition_sequence_linear_trend")
+        coverage.append({
+            "candidate_predictor": "acquisition_sequence_linear_trend",
+            "status": "INCLUDED_TRAINING_PREFIX_STANDARDIZATION",
+            "training_mean": sequence_center,
+            "training_scale": sequence_scale,
+        })
+
+    for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign)):
+        contexts = campaign.get("pair_contexts", {})
+        for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+            values = [contexts.get(pair_id, {}).get(field) for pair_id in pair_order]
+            train_values = values[:train_count]
+            holdout_values = values[train_count:]
+            feature_name = f"{frame_label}:{field}"
+            if any(value is None for value in train_values):
+                coverage.append({"candidate_predictor": feature_name, "status": "OMITTED_INCOMPLETE_TRAINING_COVERAGE"})
+                continue
+            if any(value is None for value in holdout_values):
+                result.update({
+                    "status": "NOT_COMPUTABLE_INCOMPLETE_HOLDOUT_PREDICTOR",
+                    "unavailable_holdout_predictor": feature_name,
+                    "predictor_coverage": coverage,
+                })
+                return result
+            train_array = np.asarray(train_values, dtype=float)
+            holdout_array = np.asarray(holdout_values, dtype=float)
+            unique_count = int(np.unique(train_array).size)
+            scale = float(np.std(train_array))
+            if unique_count < 3 or scale <= 0.0:
+                coverage.append({
+                    "candidate_predictor": feature_name,
+                    "status": "OMITTED_INSUFFICIENT_TRAINING_VARIATION",
+                    "training_distinct_value_count": unique_count,
+                })
+                continue
+            center = float(np.mean(train_array))
+            features_train.append((train_array - center) / scale)
+            features_holdout.append((holdout_array - center) / scale)
+            feature_names.append(feature_name)
+            context_predictor_count += 1
+            coverage.append({
+                "candidate_predictor": feature_name,
+                "status": "INCLUDED_TRAINING_PREFIX_STANDARDIZATION",
+                "training_distinct_value_count": unique_count,
+                "training_mean": center,
+                "training_scale": scale,
+                "training_minimum": float(np.min(train_array)),
+                "training_maximum": float(np.max(train_array)),
+                "holdout_minimum": float(np.min(holdout_array)),
+                "holdout_maximum": float(np.max(holdout_array)),
+                "holdout_values_outside_training_range_count": int(np.sum(
+                    (holdout_array < np.min(train_array)) | (holdout_array > np.max(train_array))
+                )),
+            })
+
+        for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+            states = [contexts.get(pair_id, {}).get(state_field) for pair_id in pair_order]
+            train_states = states[:train_count]
+            holdout_states = states[train_count:]
+            feature_name = f"{frame_label}:{state_field}"
+            if any(state is None for state in train_states):
+                coverage.append({"candidate_predictor": feature_name, "status": "OMITTED_INCOMPLETE_TRAINING_COVERAGE"})
+                continue
+            if any(state is None for state in holdout_states):
+                result.update({
+                    "status": "NOT_COMPUTABLE_INCOMPLETE_HOLDOUT_PREDICTOR",
+                    "unavailable_holdout_predictor": feature_name,
+                    "predictor_coverage": coverage,
+                })
+                return result
+            counts = {state: train_states.count(state) for state in set(train_states)}
+            if len(counts) < 2 or any(count < 2 for count in counts.values()):
+                unseen = sorted(set(holdout_states) - set(counts))
+                if unseen:
+                    result.update({
+                        "status": "NOT_COMPUTABLE_UNSEEN_HOLDOUT_CONFIGURATION_STATE",
+                        "unseen_holdout_states": {feature_name: unseen},
+                        "predictor_coverage": coverage,
+                    })
+                    return result
+                coverage.append({
+                    "candidate_predictor": feature_name,
+                    "status": "OMITTED_INSUFFICIENT_TRAINING_STATE_REPLICATION",
+                    "training_state_group_sizes": counts,
+                })
+                continue
+            unseen = sorted(set(holdout_states) - set(counts))
+            if unseen:
+                result.update({
+                    "status": "NOT_COMPUTABLE_UNSEEN_HOLDOUT_CONFIGURATION_STATE",
+                    "unseen_holdout_states": {feature_name: unseen},
+                    "predictor_coverage": coverage,
+                })
+                return result
+            baseline_state = sorted(counts)[0]
+            for state in sorted(counts):
+                if state == baseline_state:
+                    continue
+                features_train.append(np.asarray([1.0 if value == state else 0.0 for value in train_states]))
+                features_holdout.append(np.asarray([1.0 if value == state else 0.0 for value in holdout_states]))
+                feature_names.append(f"{frame_label}:{state_field}={state}")
+                context_predictor_count += 1
+            coverage.append({
+                "candidate_predictor": feature_name,
+                "status": "INCLUDED_TRAINING_REFERENCE_STATE_DUMMIES",
+                "training_state_group_sizes": counts,
+                "reference_state": baseline_state,
+            })
+
+        intervention_values = [
+            contexts.get(pair_id, {}).get("intervention_since_previous_pair") for pair_id in pair_order
+        ]
+        feature_name = f"{frame_label}:declared_intervention_boundary"
+        train_events = intervention_values[:train_count]
+        holdout_events = intervention_values[train_count:]
+        if all(isinstance(value, bool) for value in train_events) and len(set(train_events)) > 1:
+            if not all(isinstance(value, bool) for value in holdout_events):
+                result.update({
+                    "status": "NOT_COMPUTABLE_INCOMPLETE_HOLDOUT_PREDICTOR",
+                    "unavailable_holdout_predictor": feature_name,
+                    "predictor_coverage": coverage,
+                })
+                return result
+            features_train.append(np.asarray([1.0 if value else 0.0 for value in train_events]))
+            features_holdout.append(np.asarray([1.0 if value else 0.0 for value in holdout_events]))
+            feature_names.append(feature_name)
+            context_predictor_count += 1
+            coverage.append({"candidate_predictor": feature_name, "status": "INCLUDED_DOCUMENTED_EVENT_FLAG"})
+        elif any(value is not None for value in train_events + holdout_events):
+            if all(isinstance(value, bool) for value in train_events) and any(value != train_events[0] for value in holdout_events):
+                result.update({
+                    "status": "NOT_COMPUTABLE_UNSEEN_HOLDOUT_EVENT_FLAG",
+                    "unseen_holdout_event_values": sorted(set(holdout_events) - set(train_events)),
+                    "predictor_coverage": coverage,
+                })
+                return result
+            coverage.append({
+                "candidate_predictor": feature_name,
+                "status": "OMITTED_INCOMPLETE_OR_CONSTANT_TRAINING_EVENT_FLAG",
+            })
+
+    if context_predictor_count == 0:
+        result.update({
+            "status": "NOT_COMPUTABLE_NO_ELIGIBLE_CONTEXT_PREDICTORS",
+            "predictor_names": feature_names,
+            "predictor_coverage": coverage,
+        })
+        return result
+
+    train_design = np.column_stack([np.ones(train_count), *features_train])
+    holdout_design = np.column_stack([np.ones(holdout_count), *features_holdout])
+    design_rank = int(np.linalg.matrix_rank(train_design))
+    residual_df = train_count - design_rank
+    result.update({
+        "predictor_names": feature_names,
+        "predictor_coverage": coverage,
+        "training_design_rank": design_rank,
+        "training_design_column_count": int(train_design.shape[1]),
+        "training_residual_degrees_of_freedom": residual_df,
+    })
+    if design_rank < train_design.shape[1]:
+        result["status"] = "NOT_COMPUTABLE_RANK_DEFICIENT_TRAINING_DESIGN"
+        return result
+    if residual_df < 3:
+        result["status"] = "NOT_COMPUTABLE_INSUFFICIENT_TRAINING_RESIDUAL_DEGREES_OF_FREEDOM"
+        return result
+
+    train_targets = joint_observations[training_indices, :]
+    holdout_targets = joint_observations[holdout_indices, :]
+    coefficients, _, _, _ = np.linalg.lstsq(train_design, train_targets, rcond=None)
+    predictions = holdout_design @ coefficients
+    residuals = holdout_targets - predictions
+    baseline_predictions = np.repeat(train_targets.mean(axis=0, keepdims=True), holdout_count, axis=0)
+    baseline_errors = holdout_targets - baseline_predictions
+    coordinate_metrics: list[dict[str, Any]] = []
+    for index, parameter_name in enumerate(parameter_names):
+        mse = float(np.mean(residuals[:, index] ** 2))
+        baseline_mse = float(np.mean(baseline_errors[:, index] ** 2))
+        coordinate_metrics.append({
+            "parameter": parameter_name,
+            "rmse_mm": float(math.sqrt(mse)),
+            "mae_mm": float(np.mean(np.abs(residuals[:, index]))),
+            "baseline_training_mean_rmse_mm": float(math.sqrt(baseline_mse)),
+            "rmse_skill_vs_training_mean_baseline": (
+                None if baseline_mse <= 0.0 else float(1.0 - mse / baseline_mse)
+            ),
+        })
+    pooled_mse = float(np.mean(residuals ** 2))
+    pooled_baseline_mse = float(np.mean(baseline_errors ** 2))
+    centered_residuals = residuals - residuals.mean(axis=0, keepdims=True)
+    cross_residuals = centered_residuals[:, :local_dimension].T @ centered_residuals[:, local_dimension:] / (holdout_count - 1)
+    cross_rank = int(np.linalg.matrix_rank(cross_residuals))
+    per_pair_predictions = []
+    for row_index, pair_id in enumerate(pair_order[train_count:]):
+        per_pair_predictions.append({
+            "pair_id": pair_id,
+            "observed_mm": holdout_targets[row_index].tolist(),
+            "predicted_mm": predictions[row_index].tolist(),
+            "residual_mm": residuals[row_index].tolist(),
+        })
+    result.update({
+        "status": "CHRONOLOGICAL_HOLDOUT_PREDICTION_AVAILABLE_REVIEW_REQUIRED",
+        "available": True,
+        "pooled_metrics": {
+            "rmse_mm": float(math.sqrt(pooled_mse)),
+            "mae_mm": float(np.mean(np.abs(residuals))),
+            "training_mean_baseline_rmse_mm": float(math.sqrt(pooled_baseline_mse)),
+            "rmse_skill_vs_training_mean_baseline": (
+                None if pooled_baseline_mse <= 0.0 else float(1.0 - pooled_mse / pooled_baseline_mse)
+            ),
+        },
+        "coordinate_metrics": coordinate_metrics,
+        "holdout_cross_frame_residual_covariance_mm2": cross_residuals.tolist(),
+        "holdout_cross_frame_residual_covariance_rank": cross_rank,
+        "pair_predictions": per_pair_predictions,
+        "interpretation": (
+            "OUT_OF_SAMPLE_CONDITIONAL_MEAN_CHECK_ONLY; CHRONOLOGICAL_SUFFIX_HOLDOUT; "
+            "TRAINING_ONLY_FEATURE_SELECTION_SCALING_AND_COEFFICIENTS; BASELINE_IS_TRAINING_COORDINATE_MEAN; "
+            "HOLDOUT_CROSS_FRAME_RESIDUAL_COVARIANCE_IS_DESCRIPTIVE_AND_SAMPLE_LIMITED; "
+            "NO_P_VALUES_NO_ACCEPTANCE_THRESHOLDS_NO_AUTOMATIC_MODEL_SELECTION"
+        ),
+    })
+    return result
+
+
 def _acquisition_context_diagnostics(
     joint_observations: np.ndarray,
     local_dimension: int,
@@ -1038,6 +1325,25 @@ def _acquisition_context_diagnostics(
             ),
         }
         combined_diagnostic["residual_diagnostics"] = residual_diagnostics
+
+    parameter_names = local_parameter_order + portal_parameter_order
+    if combined_diagnostic["available"]:
+        combined_diagnostic["blocked_holdout_validation"] = _blocked_holdout_prediction_diagnostics(
+            joint_observations,
+            local_dimension,
+            local_campaign,
+            portal_campaign,
+            pair_order,
+            parameter_names,
+        )
+    else:
+        combined_diagnostic["blocked_holdout_validation"] = {
+            "method": "CHRONOLOGICAL_BLOCKED_HOLDOUT_ADDITIVE_OLS",
+            "status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE",
+            "available": False,
+            "paired_round_count": combined_pair_count,
+            "interpretation": "NO_HOLDOUT_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
+        }
 
     return {
         "status": (
