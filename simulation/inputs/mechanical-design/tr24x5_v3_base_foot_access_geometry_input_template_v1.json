@@ -22,6 +22,7 @@
     "The transform must be a right-handed rigid rotation plus translation. Scale, shear, reflection and projective transforms are rejected. The audit transforms all eight AABB corners and rebuilds the enclosing global AABB.",
     "For a non-global source frame, populate registration_measurement_batch_inputs with local and V3_PORTAL_GLOBAL measurement-batch file references. Do not populate registration_point_pairs manually; the audit derives those pairs only after both batches pass the shared quality audit.",
     "Document a positive registration_tolerance_mm and its registration_tolerance_source_reference, plus registration_evidence_reference and a verified registration_authority. The audit reports per-point residuals, maximum residual and RMS residual; any maximum residual above tolerance blocks clearance calculation.",
+    "For a non-global frame, provide registration_residual_uncertainty_evaluation after the residuals are computed. Use evaluation_method GUM_FIRST_ORDER, MONTE_CARLO or OTHER_DOCUMENTED; cite the uncertainty model and evaluation evidence; declare the joint coverage_probability for all registration residuals using coverage_scope JOINT_ALL_REGISTRATION_POINT_RESIDUALS, and the sourced decision rule UPPER_COVERAGE_LIMIT_WITHIN_TOLERANCE. Provide one point_results entry per registration point_id with residual_upper_coverage_limit_mm and an evidence_reference. Every upper coverage limit must be no greater than registration_tolerance_mm; otherwise the transform is blocked. The evaluation must include both measurement batches, transform-parameter uncertainty and relevant correlations/common references. The audit validates this external evaluation; it does not calculate an uncertainty budget from scalar point uncertainties.",
     "Bounds must fully enclose the real access/swept region and obstruction. For moving tools, assembly, maintenance or removal, enter a swept envelope that encloses the full motion path, not only a convenient start pose.",
     "AABB separation is a conservative broad-phase lower bound only when both boxes truly enclose their geometry. Overlap can be a false positive; use exact CAD solid checks for final verification.",
     "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
@@ -92,6 +93,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -112,6 +124,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -143,6 +166,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -163,6 +197,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -194,6 +239,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -214,6 +270,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -245,6 +312,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -265,6 +343,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -296,6 +385,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -316,6 +416,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -347,6 +458,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -367,6 +489,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -398,6 +531,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -418,6 +562,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -456,6 +611,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -476,6 +642,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -507,6 +684,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -527,6 +715,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -558,6 +757,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -578,6 +788,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -609,6 +830,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -629,6 +861,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -660,6 +903,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -680,6 +934,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -711,6 +976,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -731,6 +1007,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -762,6 +1049,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -782,6 +1080,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -820,6 +1129,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -840,6 +1160,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -871,6 +1202,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -891,6 +1233,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -922,6 +1275,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -942,6 +1306,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -973,6 +1348,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -993,6 +1379,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -1024,6 +1421,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -1044,6 +1452,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -1075,6 +1494,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -1095,6 +1525,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,
@@ -1126,6 +1567,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "obstruction_region": {
@@ -1146,6 +1598,17 @@
             "registration_measurement_batch_inputs": {
               "local_batch_input_reference": null,
               "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "model_reference": null,
+              "evaluation_evidence_reference": null,
+              "review_authority": null,
+              "coverage_probability": null,
+              "decision_rule": null,
+              "decision_rule_source_reference": null,
+              "point_results": [],
+              "coverage_scope": null
             }
           },
           "required_clearance_mm": null,

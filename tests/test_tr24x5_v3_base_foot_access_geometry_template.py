@@ -41,6 +41,17 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                 assert region["registration_tolerance_source_reference"] is None
                 assert region["registration_evidence_reference"] is None
                 assert region["registration_authority"] is None
+                assert region["registration_residual_uncertainty_evaluation"] == {
+                    "evaluation_method": None,
+                    "model_reference": None,
+                    "evaluation_evidence_reference": None,
+                    "review_authority": None,
+                    "coverage_probability": None,
+                    "coverage_scope": None,
+                    "decision_rule": None,
+                    "decision_rule_source_reference": None,
+                    "point_results": [],
+                }
             assert check["required_clearance_mm"] is None
             assert check["evidence_references"] == []
 
@@ -53,6 +64,11 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "row-major 4x4 homogeneous matrix" in instructions
     assert "at least four shared pairs" in instructions
     assert "maximum residual above tolerance" in instructions
+    assert "registration_residual_uncertainty_evaluation" in instructions
+    assert "transform-parameter uncertainty" in instructions
+    assert "correlations/common references" in instructions
+    assert "does not calculate an uncertainty budget from scalar point uncertainties" in instructions
+    assert "joint coverage_probability" in instructions.lower() and "coverage_scope joint_all_registration_point_residuals" in instructions.lower()
     assert "registration_measurement_batch_inputs" in instructions
     assert "quality audit" in instructions
     assert "homogeneous across its registration datums" in instructions
