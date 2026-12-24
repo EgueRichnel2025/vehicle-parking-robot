@@ -60,3 +60,7 @@ Le modèle initial contient 3 architectures et 21 vérifications. Les 21 lignes 
 python3 simulation/experiments/mechanical-design/audit_tr24x5_v3_base_foot_access_geometry_v1.py
 python3 -m pytest -q tests/test_tr24x5_v3_base_foot_access_geometry_template.py tests/test_tr24x5_v3_base_foot_access_geometry_audit.py
 ```
+
+## Catalogue de départ des obstacles proxy
+
+Un catalogue distinct des 7 membres du bâti proxy et des 2 enveloppes proxy de pieds est disponible dans `docs/mechanical/tr24x5-v3-base-foot-proxy-obstacle-catalogue-v1.md`. Ses 9 enregistrements sont uniquement des enveloppes schématiques provenant du manifeste V3 ; l’audit refuse explicitement de les traiter comme une géométrie physique vérifiée.
