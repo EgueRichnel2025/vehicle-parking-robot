@@ -19,6 +19,9 @@ OUT_CSV = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.csv"
 
 VERIFIED_AUTHORITIES = {"MEASURED_ON_HARDWARE", "RELEASED_CAD", "AS_BUILT_VERIFIED"}
 TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
+INPUT_SCHEMA = "tr24x5_v3_base_foot_access_geometry_input_template_v1"
+INPUT_CASE = "tr24x5_v3_base_foot_access_geometry_v1"
+INPUT_UNITS = "mm"
 TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 
@@ -671,11 +674,16 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             "id": reference_architecture.get("id"),
             "criteria": reference_criteria,
         }
+    schema_issues_frame: list[str] = []
+    if data.get("schema") != INPUT_SCHEMA:
+        schema_issues_frame.append("INPUT_SCHEMA_MISMATCH")
+    if data.get("case") != INPUT_CASE:
+        schema_issues_frame.append("INPUT_CASE_MISMATCH")
+    if data.get("units") != INPUT_UNITS:
+        schema_issues_frame.append("INPUT_UNITS_NOT_MM")
     declared_frame = data.get("coordinate_frame") if isinstance(data.get("coordinate_frame"), dict) else {}
     if declared_frame.get("name") != TARGET_COORDINATE_FRAME:
-        schema_issues_frame = ["TARGET_COORDINATE_FRAME_MISMATCH"]
-    else:
-        schema_issues_frame = []
+        schema_issues_frame.append("TARGET_COORDINATE_FRAME_MISMATCH")
     raw_architectures = data.get("architectures")
     if not isinstance(raw_architectures, list):
         root_schema_issues.append("INPUT_ARCHITECTURES_NOT_A_LIST")
@@ -753,6 +761,9 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
     status = "GEOMETRY_ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if geometrically_closed else "BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY"
     return {
         "schema": "tr24x5_v3_base_foot_access_geometry_audit_v1",
+        "input_schema": data.get("schema"),
+        "input_case": data.get("case"),
+        "input_units": data.get("units"),
         "target_coordinate_frame": TARGET_COORDINATE_FRAME,
         "source": str(SOURCE.relative_to(ROOT)),
         "intake_status": data.get("status", "UNKNOWN"),

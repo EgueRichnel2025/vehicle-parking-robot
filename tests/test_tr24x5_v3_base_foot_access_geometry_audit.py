@@ -582,6 +582,41 @@ def test_audit_reports_non_list_input_architectures_without_crashing():
     assert result["missing_architectures"] == ["A", "B", "C"]
 
 
+def test_input_schema_and_case_must_match_the_audit_contract():
+    audit = module()
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    for field, value, issue in (
+        ("schema", "another_schema_v1", "INPUT_SCHEMA_MISMATCH"),
+        ("case", "another_case_v1", "INPUT_CASE_MISMATCH"),
+    ):
+        data = json.loads(SOURCE.read_text(encoding="utf-8"))
+        data[field] = value
+        result = audit.audit(data, review)
+        assert issue in result["schema_issues"]
+        assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_input_units_must_be_millimetres():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["units"] = "inch"
+    result = audit.audit(data, review)
+    assert "INPUT_UNITS_NOT_MM" in result["schema_issues"]
+    assert result["input_units"] == "inch"
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_output_echoes_input_schema_case_and_units():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    result = audit.audit(data, review)
+    assert result["input_schema"] == data["schema"]
+    assert result["input_case"] == data["case"]
+    assert result["input_units"] == "mm"
+
+
 def test_target_coordinate_frame_mismatch_blocks_the_whole_audit():
     audit = module()
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
