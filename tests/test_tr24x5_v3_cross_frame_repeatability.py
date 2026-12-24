@@ -588,12 +588,19 @@ def test_bootstrap_cross_covariance_resamples_complete_paired_rows_reproducibly(
     assert first["interpretation"].startswith("DESCRIPTIVE_VALIDATION_ONLY")
 
     expected_samples = []
+    expected_distinct_counts = []
+    expected_joint_ranks = []
     rng = np.random.default_rng(data["bootstrap"]["random_seed"])
     for _ in range(data["bootstrap"]["replicate_count"]):
-        sampled = observations[rng.integers(0, len(observations), size=len(observations))]
+        sampled_indices = rng.integers(0, len(observations), size=len(observations))
+        sampled = observations[sampled_indices]
         centered = sampled - sampled.mean(axis=0)
         expected_samples.append(centered[:, :3].T @ centered[:, 3:] / (len(observations) - 1))
+        expected_distinct_counts.append(len(np.unique(sampled_indices)))
+        expected_joint_ranks.append(np.linalg.matrix_rank(centered))
     expected_samples = np.asarray(expected_samples)
+    expected_distinct_counts = np.asarray(expected_distinct_counts)
+    expected_joint_ranks = np.asarray(expected_joint_ranks)
     alpha = 1.0 - data["bootstrap"]["confidence_level"]
     assert np.asarray(first["lower_percentile_bound_mm2"]) == pytest.approx(
         np.quantile(expected_samples, alpha / 2.0, axis=0, method="linear")
@@ -603,6 +610,36 @@ def test_bootstrap_cross_covariance_resamples_complete_paired_rows_reproducibly(
     )
     expected_point = np.cov(observations, rowvar=False, ddof=1)[:3, 3:]
     assert np.asarray(first["point_estimate_mm2"]) == pytest.approx(expected_point)
+    expected_lower = np.quantile(expected_samples, alpha / 2.0, axis=0, method="linear")
+    expected_upper = np.quantile(expected_samples, 1.0 - alpha / 2.0, axis=0, method="linear")
+    expected_width = expected_upper - expected_lower
+    assert np.asarray(first["interval_width_mm2"]) == pytest.approx(expected_width)
+    assert first["zero_width_interval_entry_count"] == int(np.count_nonzero(expected_width == 0.0))
+    assert first["maximum_interval_width_mm2"] == pytest.approx(float(np.max(expected_width)))
+    assert first["distinct_pair_count_in_resamples_minimum"] == int(np.min(expected_distinct_counts))
+    assert first["distinct_pair_count_in_resamples_median"] == pytest.approx(float(np.median(expected_distinct_counts)))
+    expected_degenerate_count = int(np.count_nonzero(expected_distinct_counts < 2))
+    assert first["single_unique_pair_resample_count"] == expected_degenerate_count
+    assert first["single_unique_pair_resample_fraction"] == pytest.approx(expected_degenerate_count / 400)
+    assert first["bootstrap_resample_diversity_status"] == (
+        "SINGLE_UNIQUE_PAIR_RESAMPLES_PRESENT_REVIEW_REQUIRED"
+        if expected_degenerate_count
+        else "NO_SINGLE_UNIQUE_PAIR_RESAMPLES_OBSERVED_REVIEW_REQUIRED"
+    )
+    original_rank = int(np.linalg.matrix_rank(observations - observations.mean(axis=0)))
+    expected_rank_reduced_count = int(np.count_nonzero(expected_joint_ranks < original_rank))
+    assert first["full_sample_centered_observation_matrix_rank"] == original_rank
+    assert first["bootstrap_centered_observation_matrix_rank_minimum"] == int(np.min(expected_joint_ranks))
+    assert first["bootstrap_centered_observation_matrix_rank_median"] == pytest.approx(float(np.median(expected_joint_ranks)))
+    assert first["bootstrap_centered_observation_matrix_rank_maximum"] == int(np.max(expected_joint_ranks))
+    assert first["bootstrap_replicate_count_with_rank_below_full_sample"] == expected_rank_reduced_count
+    assert first["bootstrap_replicate_fraction_with_rank_below_full_sample"] == pytest.approx(expected_rank_reduced_count / 400)
+    assert first["zero_rank_bootstrap_replicate_count"] == int(np.count_nonzero(expected_joint_ranks == 0))
+    assert first["bootstrap_rank_stability_status"] == (
+        "RANK_REDUCTION_IN_BOOTSTRAP_REPLICATES_REVIEW_REQUIRED"
+        if expected_rank_reduced_count
+        else "NO_RANK_REDUCTION_OBSERVED_IN_BOOTSTRAP_REPLICATES_REVIEW_REQUIRED"
+    )
 
 
 def test_bootstrap_is_not_requested_or_run_by_default():
@@ -642,3 +679,22 @@ def test_bootstrap_requires_five_complete_pairs_as_analysis_guardrail():
     assert bootstrap["status"] == "NOT_COMPUTABLE_REQUIRES_AT_LEAST_FIVE_COMPLETE_PAIRS"
     assert bootstrap["paired_round_count"] == 4
     assert bootstrap["minimum_pair_count_is_analysis_guardrail_not_acceptance_criterion"] is True
+
+
+def test_bootstrap_rank_diagnostics_resource_guard_blocks_expensive_svd_work():
+    observations = np.zeros((400, 400), dtype=float)
+    result = MODEL._bootstrap_cross_frame_covariance(
+        observations,
+        200,
+        {
+            **_bootstrap_config(),
+            "replicate_count": 200,
+        },
+        "test-evidence/independent-cycles",
+        [f"local:{index}" for index in range(200)],
+        [f"portal:{index}" for index in range(200)],
+    )
+    assert result["status"] == "BLOCKED_BOOTSTRAP_RANK_DIAGNOSTIC_RESOURCE_LIMIT"
+    assert result["available"] is False
+    assert result["rank_diagnostic_work_unit_estimate"] > result["maximum_rank_diagnostic_work_unit_estimate"]
+    assert result["confidence_intervals"] is None

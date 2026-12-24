@@ -277,10 +277,20 @@ def _bootstrap_cross_frame_covariance(
             "maximum_bootstrap_matrix_value_count": 20_000_000,
             "confidence_intervals": None,
         }
+    rank_work_units = replicates * min(sample_count, dimension) ** 2 * max(sample_count, dimension)
+    if rank_work_units > 250_000_000:
+        return {
+            "status": "BLOCKED_BOOTSTRAP_RANK_DIAGNOSTIC_RESOURCE_LIMIT",
+            "available": False,
+            "rank_diagnostic_work_unit_estimate": rank_work_units,
+            "maximum_rank_diagnostic_work_unit_estimate": 250_000_000,
+            "confidence_intervals": None,
+        }
 
     rng = np.random.default_rng(seed)
     cross_covariance_samples = np.empty((replicates, local_dimension, portal_dimension), dtype=float)
     distinct_pair_counts = np.empty(replicates, dtype=int)
+    joint_rank_values = np.empty(replicates, dtype=int)
     zero_cross_covariance_replicate_count = 0
     for replicate_index in range(replicates):
         sampled_indices = rng.integers(0, sample_count, size=sample_count)
@@ -298,12 +308,17 @@ def _bootstrap_cross_frame_covariance(
             }
         cross_covariance_samples[replicate_index] = cross_covariance
         distinct_pair_counts[replicate_index] = len(np.unique(sampled_indices))
+        joint_rank_values[replicate_index] = int(np.linalg.matrix_rank(centered))
         if not np.any(cross_covariance):
             zero_cross_covariance_replicate_count += 1
 
     alpha = 1.0 - float(confidence_level)
     lower = np.quantile(cross_covariance_samples, alpha / 2.0, axis=0, method="linear")
     upper = np.quantile(cross_covariance_samples, 1.0 - alpha / 2.0, axis=0, method="linear")
+    interval_width = upper - lower
+    original_centered_rank = int(np.linalg.matrix_rank(joint_observations - joint_observations.mean(axis=0)))
+    degenerate_resample_count = int(np.count_nonzero(distinct_pair_counts < 2))
+    rank_reduced_replicate_count = int(np.count_nonzero(joint_rank_values < original_centered_rank))
     return {
         "status": "PAIRED_ROW_BOOTSTRAP_PERCENTILE_INTERVALS_AVAILABLE_REVIEW_REQUIRED",
         "available": True,
@@ -320,6 +335,25 @@ def _bootstrap_cross_frame_covariance(
         "paired_round_independence_evidence_reference": independence_evidence_reference.strip(),
         "distinct_pair_count_in_resamples_minimum": int(np.min(distinct_pair_counts)),
         "distinct_pair_count_in_resamples_median": float(np.median(distinct_pair_counts)),
+        "single_unique_pair_resample_count": degenerate_resample_count,
+        "single_unique_pair_resample_fraction": float(degenerate_resample_count / replicates),
+        "bootstrap_resample_diversity_status": (
+            "SINGLE_UNIQUE_PAIR_RESAMPLES_PRESENT_REVIEW_REQUIRED"
+            if degenerate_resample_count
+            else "NO_SINGLE_UNIQUE_PAIR_RESAMPLES_OBSERVED_REVIEW_REQUIRED"
+        ),
+        "full_sample_centered_observation_matrix_rank": original_centered_rank,
+        "bootstrap_centered_observation_matrix_rank_minimum": int(np.min(joint_rank_values)),
+        "bootstrap_centered_observation_matrix_rank_median": float(np.median(joint_rank_values)),
+        "bootstrap_centered_observation_matrix_rank_maximum": int(np.max(joint_rank_values)),
+        "bootstrap_replicate_count_with_rank_below_full_sample": rank_reduced_replicate_count,
+        "bootstrap_replicate_fraction_with_rank_below_full_sample": float(rank_reduced_replicate_count / replicates),
+        "bootstrap_rank_stability_status": (
+            "RANK_REDUCTION_IN_BOOTSTRAP_REPLICATES_REVIEW_REQUIRED"
+            if rank_reduced_replicate_count
+            else "NO_RANK_REDUCTION_OBSERVED_IN_BOOTSTRAP_REPLICATES_REVIEW_REQUIRED"
+        ),
+        "zero_rank_bootstrap_replicate_count": int(np.count_nonzero(joint_rank_values == 0)),
         "zero_cross_covariance_replicate_count": zero_cross_covariance_replicate_count,
         "local_parameter_order": local_parameter_order,
         "portal_global_parameter_order": portal_parameter_order,
@@ -330,6 +364,9 @@ def _bootstrap_cross_frame_covariance(
         ).tolist(),
         "lower_percentile_bound_mm2": lower.tolist(),
         "upper_percentile_bound_mm2": upper.tolist(),
+        "interval_width_mm2": interval_width.tolist(),
+        "zero_width_interval_entry_count": int(np.count_nonzero(interval_width == 0.0)),
+        "maximum_interval_width_mm2": float(np.max(interval_width)),
         "interval_contains_zero_entrywise": ((lower <= 0.0) & (upper >= 0.0)).tolist(),
         "interpretation": (
             "DESCRIPTIVE_VALIDATION_ONLY_IID_EXCHANGEABILITY_ASSUMPTION_REQUIRED; "
