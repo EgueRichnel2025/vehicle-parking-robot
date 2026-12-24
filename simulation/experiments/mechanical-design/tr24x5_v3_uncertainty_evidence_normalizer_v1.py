@@ -455,8 +455,15 @@ def normalize_uncertainty_evidence_batch(
         if not isinstance(semantics, str) or semantics not in MEAN_SEMANTICS:
             issues.append(f"INVALID_SOURCE_MEAN_SEMANTICS:{record_id}")
         correction_applied = record.get("correction_applied")
+        correction_event_id = record.get("correction_event_id")
         if not isinstance(correction_applied, bool):
             missing.append(f"{prefix}.correction_applied")
+        if correction_applied is True and not _text(correction_event_id):
+            missing.append(f"{prefix}.correction_event_id")
+        elif semantics == "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL" and not _text(correction_event_id):
+            missing.append(f"{prefix}.correction_event_id")
+        elif semantics == "NO_APPLICABLE_CORRECTION_BIAS_MODELLED" and correction_event_id is not None:
+            issues.append(f"NON_APPLICABLE_CORRECTION_MUST_NOT_HAVE_EVENT_ID:{key[0]}:{key[1]}")
         elif semantics == "RESIDUAL_BIAS_AFTER_CORRECTION" and not correction_applied:
             issues.append(f"RESIDUAL_BIAS_REQUIRES_APPLIED_CORRECTION:{key[0]}:{key[1]}")
         elif semantics in {"CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL", "NO_APPLICABLE_CORRECTION_BIAS_MODELLED"} and correction_applied:
@@ -472,6 +479,8 @@ def normalize_uncertainty_evidence_batch(
         correction_reference = record.get("correction_record_reference")
         if correction_applied is True and not _text(correction_reference):
             missing.append(f"{prefix}.correction_record_reference")
+        elif correction_applied is False and correction_reference is not None:
+            issues.append(f"UNAPPLIED_CORRECTION_MUST_NOT_HAVE_APPLIED_RECORD_REFERENCE:{record_id}")
         elif correction_reference is not None and not _text(correction_reference):
             issues.append(f"INVALID_CORRECTION_RECORD_REFERENCE:{record_id}")
         for field in ("mean_model_reference", "double_counting_assessment_reference", "evidence_type", "evidence_reference", "document_locator", "assessed_by", "assessed_on"):
@@ -497,6 +506,7 @@ def normalize_uncertainty_evidence_batch(
             "unit": expected_parameter["unit"],
             "mean_semantics": semantics,
             "correction_applied": correction_applied,
+            "correction_event_id": correction_event_id.strip() if _text(correction_event_id) else None,
             "correction_record_reference": correction_reference,
             "mean_model_reference": record.get("mean_model_reference"),
             "double_counting_assessment_reference": record.get("double_counting_assessment_reference"),

@@ -61,6 +61,7 @@ def _batch(source, records):
                 "unit": unit,
                 "mean_semantics": "ZERO_MEAN_SUPPORTED" if is_zero else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
                 "correction_applied": False,
+                "correction_event_id": None if is_zero else f"PLANNED-CORRECTION-{block['source_id']}-{parameter_id}",
                 "correction_record_reference": None,
                 "mean_model_reference": "models/registration-uncertainty.json#source-mean-model",
                 "double_counting_assessment_reference": "reviews/mean-correction-review.md#double-counting-assessment",
@@ -250,6 +251,7 @@ def test_blank_evidence_batch_template_is_intentionally_non_passing():
     assert data["covariance_evidence_records"] == []
     assert data["sensitivity_evidence_records"] == []
     assert data["mean_correction_evidence_records"] == []
+    assert "correction_event_id" in data["mean_correction_record_shape"]
     instructions = " ".join(data["instructions"]).lower()
     assert "u = a/sqrt(3)" in instructions
     assert "u = a/sqrt(6)" in instructions
@@ -599,5 +601,36 @@ def test_non_applicable_correction_mean_semantics_are_supported_for_nonzero_bias
     record = batch["mean_correction_evidence_records"][0]
     record["mean_semantics"] = "NO_APPLICABLE_CORRECTION_BIAS_MODELLED"
     record["correction_applied"] = False
+    record["correction_event_id"] = None
     result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+
+
+def test_applied_correction_mean_requires_unique_event_identity():
+    source, batch = _valid()
+    source["source_blocks"][0]["source_mean_vector"][0] = 0.004
+    batch = _batch(source, batch["evidence_records"])
+    record = batch["mean_correction_evidence_records"][0]
+    record["mean_semantics"] = "RESIDUAL_BIAS_AFTER_CORRECTION"
+    record["correction_applied"] = True
+    record["correction_record_reference"] = "calibration/correction-log.csv#record-17"
+    record["correction_event_id"] = None
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "mean_correction_evidence_records[0].correction_event_id" in result["missing"]
+
+
+def test_unapplied_planned_correction_requires_event_identity_and_no_applied_record():
+    source, batch = _valid()
+    source["source_blocks"][0]["source_mean_vector"][0] = -0.006
+    batch = _batch(source, batch["evidence_records"])
+    record = batch["mean_correction_evidence_records"][0]
+    record["mean_semantics"] = "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"
+    record["correction_event_id"] = None
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "mean_correction_evidence_records[0].correction_event_id" in result["missing"]
+    record["correction_event_id"] = "PLANNED-CORRECTION-001"
+    record["correction_record_reference"] = "calibration/correction-log.csv#not-applied"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "UNAPPLIED_CORRECTION_MUST_NOT_HAVE_APPLIED_RECORD_REFERENCE" in " ".join(result["issues"])

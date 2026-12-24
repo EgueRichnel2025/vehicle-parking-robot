@@ -54,6 +54,7 @@ def _register():
         "source_covariance_evidence_reference": "certificates/tracker-001.pdf#uncertainty",
         "correction_status": "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY",
         "correction_status_evidence_reference": "evidence#correction-log",
+        "correction_event_id": "CORRECTION-EVENT-001",
         "correction_source_parameter_ids": ["bias_x"],
     }
     return {
@@ -138,6 +139,8 @@ def test_blank_field_template_keeps_all_systematic_categories_unassessed():
     assert data["systematic_effects"] == []
     assert data["source_blocks_outside_systematic_scope"] == []
     assert data["systematic_effect_correction_mapping_shape"]["correction_source_parameter_ids"] == []
+    assert data["source_block_outside_systematic_scope_shape"]["physical_source_ids"] == []
+    assert "correction_event_id" in data["systematic_effect_correction_mapping_shape"]
     assert any("correction_source_parameter_ids" in item for item in data["instructions"])
     assert any("source_mean_vector" in item and "nonzero" in item.lower() for item in data["instructions"])
     assert any("nonzero sensitivity coefficient" in item for item in data["instructions"])
@@ -152,6 +155,7 @@ def _mean_record(mean, semantics, applied, correction_reference=None):
         "unit": "mm",
         "mean_semantics": semantics,
         "correction_applied": applied,
+        "correction_event_id": None if semantics == "NO_APPLICABLE_CORRECTION_BIAS_MODELLED" else "CORRECTION-EVENT-001",
         "correction_record_reference": correction_reference,
     }
 
@@ -218,6 +222,7 @@ def test_zero_residual_mean_can_be_linked_to_applied_correction():
 def test_not_applicable_correction_has_distinct_nonzero_mean_semantics():
     register, source = _register()
     register["systematic_effects"][0]["correction_status"] = "CORRECTION_NOT_APPLICABLE"
+    register["systematic_effects"][0]["correction_event_id"] = None
     result = MODEL.audit_systematic_correction_mean_consistency(
         register, source, [_mean_record(0.015, "NO_APPLICABLE_CORRECTION_BIAS_MODELLED", False)],
     )
@@ -251,3 +256,160 @@ def test_nonzero_source_mean_outside_all_systematic_effect_mappings_is_rejected(
     )
     assert result["unlinked_nonzero_mean_count"] == 1
     assert "NONZERO_SOURCE_MEAN_NOT_LINKED_TO_SYSTEMATIC_EFFECT:shared-calibration-and-scale:bias_y" in result["issues"]
+
+
+def test_same_correction_event_cannot_be_registered_as_two_effects():
+    register, source = _register()
+    second = dict(register["systematic_effects"][0])
+    second.update({"effect_id": "calibration-bias-x-duplicate", "physical_source_id": "tracker-calibration-serial-001"})
+    register["systematic_effects"].append(second)
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "DUPLICATE_CORRECTION_EVENT_ID_ACROSS_EFFECTS:CORRECTION-EVENT-001" in result["issues"]
+
+
+def test_parameter_cannot_be_mapped_to_multiple_distinct_correction_events():
+    register, source = _register()
+    second = dict(register["systematic_effects"][0])
+    second.update({
+        "effect_id": "calibration-bias-x-second-event",
+        "physical_source_id": "tracker-calibration-serial-002",
+        "correction_event_id": "CORRECTION-EVENT-002",
+    })
+    register["systematic_effects"].append(second)
+    mean = _mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#record-1")
+    result = MODEL.audit_systematic_correction_mean_consistency(register, source, [mean])
+    assert "SOURCE_PARAMETER_MAPPED_TO_MULTIPLE_CORRECTION_EVENTS:shared-calibration-and-scale:bias_x" in result["issues"]
+
+
+def test_same_applied_correction_record_cannot_identify_two_events():
+    register, source = _register()
+    source["source_blocks"][0]["source_parameter_ids"] = ["bias_x", "bias_y"]
+    source["source_blocks"][0]["source_mean_vector"] = [0.015, 0.02]
+    source["source_blocks"][0]["effects"].append({
+        "target_parameter": "local:P1:X_mm", "sensitivity_coefficients": [1.0, 1.0],
+    })
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    register["systematic_effects"][0]["correction_source_parameter_ids"] = ["bias_x"]
+    second = dict(register["systematic_effects"][0])
+    second.update({
+        "effect_id": "calibration-bias-y",
+        "physical_source_id": "tracker-calibration-serial-002",
+        "correction_event_id": "CORRECTION-EVENT-002",
+        "correction_source_parameter_ids": ["bias_y"],
+    })
+    register["systematic_effects"].append(second)
+    means = [
+        _mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#shared-record"),
+        dict(_mean_record(0.02, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#shared-record"),
+             source_parameter_id="bias_y", correction_event_id="CORRECTION-EVENT-002", mean_evidence_record_id="mean-bias-y"),
+    ]
+    result = MODEL.audit_systematic_correction_mean_consistency(register, source, means)
+    assert "CORRECTION_RECORD_REFERENCE_REUSED_ACROSS_EVENTS_OR_BLOCKS:corrections/log.csv#shared-record" in result["issues"]
+
+
+def test_same_correction_event_cannot_be_split_across_two_covariance_blocks():
+    register, source = _register()
+    source["source_blocks"].append({
+        "source_id": "second-covariance-block",
+        "source_parameter_ids": ["bias_y"],
+        "source_mean_vector": [0.02],
+    })
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    second = dict(register["systematic_effects"][0])
+    second.update({
+        "effect_id": "same-correction-event-second-block",
+        "source_block_id": "second-covariance-block",
+        "physical_source_id": "tracker-calibration-serial-002",
+        "correction_source_parameter_ids": ["bias_y"],
+    })
+    register["systematic_effects"].append(second)
+    means = [
+        _mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#event-1"),
+        dict(_mean_record(0.02, "RESIDUAL_BIAS_AFTER_CORRECTION", True, "corrections/log.csv#event-1"),
+             source_id="second-covariance-block", source_parameter_id="bias_y", mean_evidence_record_id="mean-bias-y"),
+    ]
+    result = MODEL.audit_systematic_correction_mean_consistency(register, source, means)
+    assert "DUPLICATE_CORRECTION_EVENT_ID_ACROSS_EFFECTS:CORRECTION-EVENT-001" in result["issues"]
+    assert result["status"] == "INVALID_SYSTEMATIC_CORRECTION_MEAN_LINK"
+
+
+def test_same_applied_record_reference_is_rejected_when_reused_in_another_covariance_block():
+    register, source = _register()
+    source["source_blocks"].append({
+        "source_id": "second-covariance-block",
+        "source_parameter_ids": ["bias_y"],
+        "source_mean_vector": [0.02],
+    })
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    second = dict(register["systematic_effects"][0])
+    second.update({
+        "effect_id": "different-correction-in-second-block",
+        "source_block_id": "second-covariance-block",
+        "physical_source_id": "tracker-calibration-serial-002",
+        "correction_source_parameter_ids": ["bias_y"],
+        "correction_event_id": "CORRECTION-EVENT-002",
+    })
+    register["systematic_effects"].append(second)
+    shared_reference = "corrections/log.csv#same-record"
+    means = [
+        _mean_record(0.015, "RESIDUAL_BIAS_AFTER_CORRECTION", True, shared_reference),
+        dict(_mean_record(0.02, "RESIDUAL_BIAS_AFTER_CORRECTION", True, shared_reference),
+             source_id="second-covariance-block", source_parameter_id="bias_y",
+             correction_event_id="CORRECTION-EVENT-002", mean_evidence_record_id="mean-bias-y"),
+    ]
+    result = MODEL.audit_systematic_correction_mean_consistency(register, source, means)
+    assert result["correction_record_reuse_count"] == 1
+    assert "CORRECTION_RECORD_REFERENCE_REUSED_ACROSS_EVENTS_OR_BLOCKS:corrections/log.csv#same-record" in result["issues"]
+
+
+def test_same_physical_source_parameter_cannot_be_repeated_in_two_effect_records():
+    register, source = _register()
+    second = dict(register["systematic_effects"][0])
+    second.update({
+        "effect_id": "same-physical-correction-duplicate",
+        "correction_event_id": "CORRECTION-EVENT-002",
+    })
+    register["systematic_effects"].append(second)
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "PHYSICAL_CORRECTION_PARAMETER_MAPPED_BY_MULTIPLE_EFFECTS:tracker-calibration-serial-001:shared-calibration-and-scale:bias_x" in result["issues"]
+
+
+def test_physical_source_cannot_be_split_between_registered_and_excluded_covariance_blocks():
+    register, source = _register()
+    source["source_blocks"].append({"source_id": "excluded-duplicate-source"})
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    register["source_blocks_outside_systematic_scope"] = [{
+        "source_block_id": "excluded-duplicate-source",
+        "physical_source_ids": ["tracker-calibration-serial-001"],
+        "rationale": "Synthetic exclusion test.",
+        "evidence_reference": "evidence#excluded-source",
+        "review_authority": "METROLOGY REVIEWER",
+    }]
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "CORRELATED_PHYSICAL_SOURCE_SPLIT_ACROSS_BLOCKS:tracker-calibration-serial-001" in result["issues"]
+
+
+def test_two_excluded_covariance_blocks_cannot_claim_same_physical_source():
+    register, source = _register()
+    source["source_blocks"].extend([{"source_id": "excluded-noise-a"}, {"source_id": "excluded-noise-b"}])
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    register["source_blocks_outside_systematic_scope"] = [
+        {"source_block_id": source_id, "physical_source_ids": ["shared-physical-cause"],
+         "rationale": "Synthetic exclusion test.", "evidence_reference": f"evidence#{source_id}",
+         "review_authority": "METROLOGY REVIEWER"}
+        for source_id in ("excluded-noise-a", "excluded-noise-b")
+    ]
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "CORRELATED_PHYSICAL_SOURCE_SPLIT_ACROSS_BLOCKS:shared-physical-cause" in result["issues"]

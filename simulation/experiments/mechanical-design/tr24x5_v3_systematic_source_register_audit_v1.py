@@ -68,6 +68,7 @@ def audit_systematic_source_register(
         "category_count": len(CATEGORIES),
         "category_statuses": {},
         "effect_count": 0,
+        "correction_event_count": 0,
         "correction_parameter_mapping_count": 0,
         "registered_source_block_ids": [],
         "excluded_source_block_ids": [],
@@ -163,7 +164,9 @@ def audit_systematic_source_register(
         missing.append("systematic_source_register.systematic_effects")
         effects = []
     effect_ids: set[str] = set()
+    correction_event_ids: set[str] = set()
     physical_source_to_block: dict[str, str] = {}
+    correction_parameter_effects: set[tuple[str, str, str]] = set()
     registered_blocks: set[str] = set()
     effects_by_category: dict[str, int] = {category: 0 for category in CATEGORIES}
     for index, effect in enumerate(effects):
@@ -211,8 +214,19 @@ def audit_systematic_source_register(
         correction_status = effect.get("correction_status")
         if not isinstance(correction_status, str) or correction_status not in CORRECTION_STATES:
             issues.append(f"INVALID_SYSTEMATIC_CORRECTION_STATUS:{effect_id}")
-        if correction_status == "CORRECTION_NOT_APPLICABLE" and not _text(effect.get("correction_not_applicable_rationale")):
-            missing.append(f"{prefix}.correction_not_applicable_rationale")
+        correction_event_id = effect.get("correction_event_id")
+        if correction_status in {"CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY", "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"}:
+            if not _text(correction_event_id):
+                missing.append(f"{prefix}.correction_event_id")
+            elif correction_event_id.strip() in correction_event_ids:
+                issues.append(f"DUPLICATE_CORRECTION_EVENT_ID_ACROSS_EFFECTS:{correction_event_id}")
+            else:
+                correction_event_ids.add(correction_event_id.strip())
+        elif correction_status == "CORRECTION_NOT_APPLICABLE":
+            if correction_event_id is not None:
+                issues.append(f"NOT_APPLICABLE_CORRECTION_MUST_NOT_HAVE_EVENT_ID:{effect_id}")
+            if not _text(effect.get("correction_not_applicable_rationale")):
+                missing.append(f"{prefix}.correction_not_applicable_rationale")
 
         scope = effect.get("effect_scope")
         datum_ids = effect.get("affected_datum_ids")
@@ -257,6 +271,13 @@ def audit_systematic_source_register(
                     issues.append(f"SYSTEMATIC_CORRECTION_REFERENCES_UNKNOWN_SOURCE_PARAMETER:{effect_id}:{parameter_id}")
                 else:
                     summary["correction_parameter_mapping_count"] += 1
+                    if _text(physical_id):
+                        mapping_key = (physical_id.strip(), block_id.strip(), parameter_id.strip())
+                        if mapping_key in correction_parameter_effects:
+                            issues.append(
+                                f"PHYSICAL_CORRECTION_PARAMETER_MAPPED_BY_MULTIPLE_EFFECTS:{physical_id}:{block_id}:{parameter_id}"
+                            )
+                        correction_parameter_effects.add(mapping_key)
             block_effects = source_block.get("effects") if isinstance(source_block.get("effects"), list) else []
             block_targets = {
                 item.get("target_parameter") for item in block_effects
@@ -350,6 +371,23 @@ def audit_systematic_source_register(
         for field in ("rationale", "evidence_reference", "review_authority"):
             if not _text(item.get(field)):
                 missing.append(f"source_blocks_outside_systematic_scope[{normalized_id}].{field}")
+        excluded_physical_ids = item.get("physical_source_ids")
+        if (
+            not isinstance(excluded_physical_ids, list)
+            or not excluded_physical_ids
+            or any(not _text(physical_source_id) for physical_source_id in excluded_physical_ids)
+        ):
+            missing.append(f"source_blocks_outside_systematic_scope[{normalized_id}].physical_source_ids")
+            excluded_physical_ids = []
+        elif len({physical_source_id.strip() for physical_source_id in excluded_physical_ids}) != len(excluded_physical_ids):
+            issues.append(f"DUPLICATE_EXCLUDED_PHYSICAL_SOURCE_IDS:{normalized_id}")
+        for physical_source_id in excluded_physical_ids:
+            normalized_physical_id = physical_source_id.strip()
+            previous_block = physical_source_to_block.get(normalized_physical_id)
+            if previous_block is not None and previous_block != normalized_id:
+                issues.append(f"CORRELATED_PHYSICAL_SOURCE_SPLIT_ACROSS_BLOCKS:{normalized_physical_id}")
+            else:
+                physical_source_to_block[normalized_physical_id] = normalized_id
 
     overlap = registered_blocks & excluded_blocks
     for block_id in sorted(overlap):
@@ -359,6 +397,7 @@ def audit_systematic_source_register(
         missing.append(f"source_block_accounting[{block_id}]")
 
     summary["effect_count"] = len(effect_ids)
+    summary["correction_event_count"] = len(correction_event_ids)
     summary["registered_source_block_ids"] = sorted(registered_blocks)
     summary["excluded_source_block_ids"] = sorted(excluded_blocks)
     summary["physical_source_count"] = len(physical_source_to_block)
@@ -386,6 +425,9 @@ def audit_systematic_correction_mean_consistency(
     result: dict[str, Any] = {
         "status": "BLOCKED_MISSING_CORRECTION_MEAN_LINK_EVIDENCE",
         "link_count": 0,
+        "correction_event_count": 0,
+        "applied_correction_record_count": 0,
+        "correction_record_reuse_count": 0,
         "unlinked_nonzero_mean_count": 0,
         "links": [],
         "missing": [],
@@ -421,6 +463,11 @@ def audit_systematic_correction_mean_consistency(
         missing.append("systematic_source_register.systematic_effects")
         effects = []
     parameter_statuses: dict[tuple[str, str], set[str]] = {}
+    parameter_event_ids: dict[tuple[str, str], set[str]] = {}
+    correction_record_identity: dict[str, tuple[str, str, str]] = {}
+    correction_event_ids_seen: set[str] = set()
+    correction_event_effects: dict[str, tuple[str, str, str]] = {}
+    correction_record_reuse_count = 0
     links: list[dict[str, Any]] = []
     for index, effect in enumerate(effects):
         if not isinstance(effect, dict):
@@ -429,10 +476,30 @@ def audit_systematic_correction_mean_consistency(
         effect_id = effect.get("effect_id")
         source_id = effect.get("source_block_id")
         state = effect.get("correction_status")
+        correction_event_id = effect.get("correction_event_id")
+        physical_source_id = effect.get("physical_source_id")
         parameter_ids = effect.get("correction_source_parameter_ids")
         if not _text(effect_id) or not _text(source_id):
             missing.append(f"systematic_effects[{index}].effect_id_or_source_block_id_for_correction_link")
             continue
+        if state in {"CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY", "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"}:
+            if not _text(correction_event_id):
+                missing.append(f"systematic_effects[{index}].correction_event_id")
+            else:
+                normalized_event_id = correction_event_id.strip()
+                correction_event_ids_seen.add(normalized_event_id)
+                event_identity = (
+                    effect_id.strip(),
+                    source_id.strip(),
+                    physical_source_id.strip() if _text(physical_source_id) else "<MISSING_PHYSICAL_SOURCE>",
+                )
+                previous_event_identity = correction_event_effects.get(normalized_event_id)
+                if previous_event_identity is not None and previous_event_identity != event_identity:
+                    issues.append(f"DUPLICATE_CORRECTION_EVENT_ID_ACROSS_EFFECTS:{normalized_event_id}")
+                else:
+                    correction_event_effects[normalized_event_id] = event_identity
+        elif state == "CORRECTION_NOT_APPLICABLE" and correction_event_id is not None:
+            issues.append(f"NOT_APPLICABLE_CORRECTION_HAS_EVENT_ID:{effect_id}")
         if not isinstance(parameter_ids, list) or not parameter_ids:
             missing.append(f"systematic_effects[{index}].correction_source_parameter_ids")
             continue
@@ -454,6 +521,8 @@ def audit_systematic_correction_mean_consistency(
                 continue
             key = (source_id.strip(), parameter_id.strip())
             parameter_statuses.setdefault(key, set()).add(state if isinstance(state, str) else "<INVALID>")
+            if _text(correction_event_id):
+                parameter_event_ids.setdefault(key, set()).add(correction_event_id.strip())
             record = mean_by_key.get(key)
             if record is None:
                 missing.append(f"mean_evidence_for_systematic_effect_parameter[{effect_id}:{source_id}:{parameter_id}]")
@@ -476,8 +545,21 @@ def audit_systematic_correction_mean_consistency(
                 issues.append(f"SYSTEMATIC_CORRECTION_APPLIED_STATE_MISMATCH:{effect_id}:{source_id}:{parameter_id}")
             if record.get("mean_semantics") != expected_semantics:
                 issues.append(f"SYSTEMATIC_CORRECTION_MEAN_SEMANTICS_MISMATCH:{effect_id}:{source_id}:{parameter_id}")
+            record_event_id = record.get("correction_event_id")
+            expected_event_id = correction_event_id.strip() if _text(correction_event_id) else None
+            if record_event_id != expected_event_id:
+                issues.append(f"SYSTEMATIC_CORRECTION_EVENT_ID_MISMATCH:{effect_id}:{source_id}:{parameter_id}")
             if expected_applied and not _text(record.get("correction_record_reference")):
                 missing.append(f"mean_evidence_for_systematic_effect_parameter[{effect_id}:{source_id}:{parameter_id}].correction_record_reference")
+            correction_reference = record.get("correction_record_reference")
+            if _text(correction_reference) and _text(record_event_id):
+                identity = (record_event_id.strip(), source_id.strip(), physical_source_id.strip() if _text(physical_source_id) else "<MISSING>")
+                previous_identity = correction_record_identity.get(correction_reference.strip())
+                if previous_identity is not None and previous_identity != identity:
+                    correction_record_reuse_count += 1
+                    issues.append(f"CORRECTION_RECORD_REFERENCE_REUSED_ACROSS_EVENTS_OR_BLOCKS:{correction_reference}")
+                else:
+                    correction_record_identity[correction_reference.strip()] = identity
             links.append({
                 "effect_id": effect_id.strip(),
                 "source_id": source_id.strip(),
@@ -486,6 +568,7 @@ def audit_systematic_correction_mean_consistency(
                 "reported_source_mean": float(record.get("reported_source_mean", source_mean)),
                 "mean_semantics": record.get("mean_semantics"),
                 "correction_applied": record.get("correction_applied"),
+                "correction_event_id": record_event_id,
                 "correction_record_reference": record.get("correction_record_reference"),
                 "mean_model_reference": record.get("mean_model_reference"),
                 "double_counting_assessment_reference": record.get("double_counting_assessment_reference"),
@@ -496,6 +579,9 @@ def audit_systematic_correction_mean_consistency(
     for (source_id, parameter_id), states in parameter_statuses.items():
         if len(states) > 1:
             issues.append(f"CONFLICTING_SYSTEMATIC_CORRECTION_STATUSES_FOR_SOURCE_PARAMETER:{source_id}:{parameter_id}")
+    for (source_id, parameter_id), event_ids in parameter_event_ids.items():
+        if len(event_ids) > 1:
+            issues.append(f"SOURCE_PARAMETER_MAPPED_TO_MULTIPLE_CORRECTION_EVENTS:{source_id}:{parameter_id}")
 
     unlinked_nonzero_mean_count = 0
     mapped_parameter_keys = set(parameter_statuses)
@@ -516,6 +602,9 @@ def audit_systematic_correction_mean_consistency(
 
     result["links"] = links
     result["link_count"] = len(links)
+    result["correction_event_count"] = len(correction_event_ids_seen)
+    result["applied_correction_record_count"] = len(correction_record_identity)
+    result["correction_record_reuse_count"] = correction_record_reuse_count
     result["unlinked_nonzero_mean_count"] = unlinked_nonzero_mean_count
     result["missing"] = sorted(set(missing))
     result["issues"] = sorted(set(issues))
