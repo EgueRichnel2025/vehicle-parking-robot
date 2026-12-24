@@ -52,7 +52,7 @@ def test_standoffs_are_explicitly_mapped_to_the_correct_base_member_proxy():
 
 def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joints():
     frame=data()["portal_base_frame_interfaces"]
-    assert len(frame["members"])==4
+    assert len(frame["members"])==6
     assert "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py" in data()["source_files"]
     assert len(frame["rail_to_transverse_member_interfaces"])==4
     for joint in frame["rail_to_transverse_member_interfaces"]:
@@ -61,6 +61,18 @@ def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joint
         assert joint["joint_definition"]["weld_geometry_process_and_inspection"] is None
         assert joint["joint_definition"]["fastener_specification_and_coordinates_portal_xyz_mm"] is None
         assert joint["status"]=="GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+
+def test_two_base_transverse_members_contact_the_upright_proxy_faces_without_joint_design():
+    frame=data()["portal_base_frame_interfaces"]
+    joints=frame["transverse_member_to_upright_interfaces"]
+    assert len(joints)==2
+    for joint in joints:
+        assert joint["contact_plane_z_portal_mm"]==60.0
+        assert joint["face_contact_dimensions_xy_mm"]==[60.0,60.0]
+        assert joint["nominal_geometric_contact_area_mm2"]==3600.0
+        assert joint["nominal_vertical_gap_mm"]==0.0
+        assert joint["joint_definition"]["connection_method"] is None
+        assert joint["status"]=="GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
 
 def test_foundation_anchor_markers_are_not_treated_as_anchor_designs():
     frame=data()["portal_base_frame_interfaces"]
@@ -81,8 +93,9 @@ def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
     d=data()
     gate=d["completion_gate"]
     assert not gate["all_four_base_rail_to_transverse_joints_defined"]
+    assert not gate["all_two_base_transverse_to_upright_joints_defined"]
     assert not gate["foundation_slab_and_anchor_design_defined"]
     assert not gate["base_frame_structural_sections_and_materials_defined"]
     assert not gate["continuous_plate_to_foundation_support_path_defined"]
     assert not gate["local_plate_fea_authorized"]
-    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==5
+    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==6

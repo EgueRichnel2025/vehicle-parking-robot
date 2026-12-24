@@ -60,8 +60,14 @@ def build_portal_base_frame_register():
       {"member_id":"right_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=+470",
        "centre_portal_xyz_mm":[470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0]},
     ]
+    uprights = [
+      {"member_id":"left_portal_upright_proxy", "builder_node":"FRAME_PROXY | left upright",
+       "centre_portal_xyz_mm":[-470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0]},
+      {"member_id":"right_portal_upright_proxy", "builder_node":"FRAME_PROXY | right upright",
+       "centre_portal_xyz_mm":[470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0]},
+    ]
     members = []
-    for member in longitudinal + transverse:
+    for member in longitudinal + transverse + uprights:
         members.append({**member,
           "bounds_xyz_mm":bounds_from_centre(member["centre_portal_xyz_mm"], member["envelope_dimensions_xyz_mm"]),
           "geometry_status":"VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"})
@@ -86,8 +92,35 @@ def build_portal_base_frame_register():
               "joint_definition":empty_frame_joint(),
               "status":"GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
             })
-    anchors=[]
+    upright_joints=[]
+    upright_by_side={"left":uprights[0],"right":uprights[1]}
     transverse_by_side={"left":transverse[0],"right":transverse[1]}
+    for side in ("left","right"):
+        base_member=transverse_by_side[side]
+        upright=upright_by_side[side]
+        base_bounds=bounds_from_centre(base_member["centre_portal_xyz_mm"],base_member["envelope_dimensions_xyz_mm"])
+        upright_bounds=bounds_from_centre(upright["centre_portal_xyz_mm"],upright["envelope_dimensions_xyz_mm"])
+        contact_z=base_bounds[1][2]
+        if abs(contact_z-upright_bounds[0][2]) > 1e-9:
+            raise ValueError(f"Expected base-face contact for {side} upright")
+        lo=[max(base_bounds[0][i],upright_bounds[0][i]) for i in range(2)]
+        hi=[min(base_bounds[1][i],upright_bounds[1][i]) for i in range(2)]
+        dims=[round(hi[i]-lo[i],3) for i in range(2)]
+        if any(v <= 0 for v in dims):
+            raise ValueError(f"Expected positive face-contact patch for {side} upright")
+        upright_joints.append({
+          "interface_id":f"{base_member['member_id']}__{upright['member_id']}",
+          "base_transverse_member_id":base_member["member_id"],
+          "portal_upright_member_id":upright["member_id"],
+          "contact_plane_z_portal_mm":contact_z,
+          "face_contact_bounds_xy_portal_mm":[lo,hi],
+          "face_contact_dimensions_xy_mm":dims,
+          "nominal_geometric_contact_area_mm2":round(dims[0]*dims[1],3),
+          "nominal_vertical_gap_mm":round(upright_bounds[0][2]-contact_z,3),
+          "joint_definition":empty_frame_joint(),
+          "status":"GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+        })
+    anchors=[]
     for x in (-470.0,470.0):
         for y in (-275.0,275.0):
             side="left" if x < 0 else "right"
@@ -130,10 +163,12 @@ def build_portal_base_frame_register():
       "member_geometry_classification":"PROXY_AABB_ONLY_NOT_A_STRUCTURAL_SECTION_OR_FABRICATION_MODEL",
       "members":members,
       "rail_to_transverse_member_interfaces":joints,
+      "transverse_member_to_upright_interfaces":upright_joints,
       "base_frame_anchor_marker_references":anchors,
       "required_structural_inputs":[
         "selected_standard_or_built_up_section_and_grade_for_each_member",
-        "member_end_preparation_and_connection_geometry_at_all_four_intersections",
+        "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
+        "base_transverse_to_upright_connection_geometry_and_inspection",
         "weld_or_fastener_specification_and_inspection",
         "foundation_substrate_and_anchor_design_at_all_four_markers",
         "concurrent_six_component_reaction_wrenches_and_support_stiffness"
@@ -250,7 +285,8 @@ def build():
         "The 6 mm diameter x 6 mm long cylinders are separate visual primitives overlapping the solid foot. They are not inserted fasteners and are not hole geometry.",
         "Visual cylinder centres are recorded only to help locate the presentation detail; do not copy them into hole_geometry_and_centres_module_xy_mm without an actual engineering decision.",
         "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
-        "The 1000x80x50 longitudinal and 80x680x50 transverse base members are visual proxy envelopes, not selected steel sections or fabrication details.",
+        "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
+        "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
         "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
         "The four anchor-marker cylinders are visual location markers only; no anchor, foundation substrate, embedment or base-member hole is defined.",
         "Each standoff is geometrically located above a longitudinal base-member proxy with zero nominal vertical gap; this is not proof of fastening, contact pressure or support stiffness."
@@ -259,6 +295,7 @@ def build():
         "all_nine_bearing_foot_joint_definitions_complete":False,
         "all_eight_standoff_connection_definitions_complete":False,
         "all_four_base_rail_to_transverse_joints_defined":False,
+        "all_two_base_transverse_to_upright_joints_defined":False,
         "foundation_slab_and_anchor_design_defined":False,
         "base_frame_structural_sections_and_materials_defined":False,
         "continuous_plate_to_foundation_support_path_defined":False,
@@ -279,6 +316,7 @@ def main():
     print("bearing_feet=",len(result["bearing_foot_joints"]),
           "standoffs=",len(result["module_standoff_joints"]),
           "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
+          "upright_base_joints=",len(result["portal_base_frame_interfaces"]["transverse_member_to_upright_interfaces"]),
           "anchor_markers=",len(result["portal_base_frame_interfaces"]["base_frame_anchor_marker_references"]),
           "fea_authorized=",result["completion_gate"]["local_plate_fea_authorized"])
 if __name__=="__main__":main()

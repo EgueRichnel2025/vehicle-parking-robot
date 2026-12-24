@@ -1530,6 +1530,60 @@
           ]
         ],
         "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+      },
+      {
+        "member_id": "left_portal_upright_proxy",
+        "builder_node": "FRAME_PROXY | left upright",
+        "centre_portal_xyz_mm": [
+          -470.0,
+          0.0,
+          600.0
+        ],
+        "envelope_dimensions_xyz_mm": [
+          60.0,
+          60.0,
+          1080.0
+        ],
+        "bounds_xyz_mm": [
+          [
+            -500.0,
+            -30.0,
+            60.0
+          ],
+          [
+            -440.0,
+            30.0,
+            1140.0
+          ]
+        ],
+        "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+      },
+      {
+        "member_id": "right_portal_upright_proxy",
+        "builder_node": "FRAME_PROXY | right upright",
+        "centre_portal_xyz_mm": [
+          470.0,
+          0.0,
+          600.0
+        ],
+        "envelope_dimensions_xyz_mm": [
+          60.0,
+          60.0,
+          1080.0
+        ],
+        "bounds_xyz_mm": [
+          [
+            440.0,
+            -30.0,
+            60.0
+          ],
+          [
+            500.0,
+            30.0,
+            1140.0
+          ]
+        ],
+        "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
       }
     ],
     "rail_to_transverse_member_interfaces": [
@@ -1688,6 +1742,76 @@
           "installation_access_and_inspection_notes": null
         },
         "status": "GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+      }
+    ],
+    "transverse_member_to_upright_interfaces": [
+      {
+        "interface_id": "left_base_transverse_proxy__left_portal_upright_proxy",
+        "base_transverse_member_id": "left_base_transverse_proxy",
+        "portal_upright_member_id": "left_portal_upright_proxy",
+        "contact_plane_z_portal_mm": 60.0,
+        "face_contact_bounds_xy_portal_mm": [
+          [
+            -500.0,
+            -30.0
+          ],
+          [
+            -440.0,
+            30.0
+          ]
+        ],
+        "face_contact_dimensions_xy_mm": [
+          60.0,
+          60.0
+        ],
+        "nominal_geometric_contact_area_mm2": 3600.0,
+        "nominal_vertical_gap_mm": 0.0,
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "status": "GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+      },
+      {
+        "interface_id": "right_base_transverse_proxy__right_portal_upright_proxy",
+        "base_transverse_member_id": "right_base_transverse_proxy",
+        "portal_upright_member_id": "right_portal_upright_proxy",
+        "contact_plane_z_portal_mm": 60.0,
+        "face_contact_bounds_xy_portal_mm": [
+          [
+            440.0,
+            -30.0
+          ],
+          [
+            500.0,
+            30.0
+          ]
+        ],
+        "face_contact_dimensions_xy_mm": [
+          60.0,
+          60.0
+        ],
+        "nominal_geometric_contact_area_mm2": 3600.0,
+        "nominal_vertical_gap_mm": 0.0,
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "status": "GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
       }
     ],
     "base_frame_anchor_marker_references": [
@@ -1914,7 +2038,8 @@
     ],
     "required_structural_inputs": [
       "selected_standard_or_built_up_section_and_grade_for_each_member",
-      "member_end_preparation_and_connection_geometry_at_all_four_intersections",
+      "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
+      "base_transverse_to_upright_connection_geometry_and_inspection",
       "weld_or_fastener_specification_and_inspection",
       "foundation_substrate_and_anchor_design_at_all_four_markers",
       "concurrent_six_component_reaction_wrenches_and_support_stiffness"
@@ -1933,7 +2058,8 @@
     "The 6 mm diameter x 6 mm long cylinders are separate visual primitives overlapping the solid foot. They are not inserted fasteners and are not hole geometry.",
     "Visual cylinder centres are recorded only to help locate the presentation detail; do not copy them into hole_geometry_and_centres_module_xy_mm without an actual engineering decision.",
     "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
-    "The 1000x80x50 longitudinal and 80x680x50 transverse base members are visual proxy envelopes, not selected steel sections or fabrication details.",
+    "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
+    "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
     "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
     "The four anchor-marker cylinders are visual location markers only; no anchor, foundation substrate, embedment or base-member hole is defined.",
     "Each standoff is geometrically located above a longitudinal base-member proxy with zero nominal vertical gap; this is not proof of fastening, contact pressure or support stiffness."
@@ -1942,6 +2068,7 @@
     "all_nine_bearing_foot_joint_definitions_complete": false,
     "all_eight_standoff_connection_definitions_complete": false,
     "all_four_base_rail_to_transverse_joints_defined": false,
+    "all_two_base_transverse_to_upright_joints_defined": false,
     "foundation_slab_and_anchor_design_defined": false,
     "base_frame_structural_sections_and_materials_defined": false,
     "continuous_plate_to_foundation_support_path_defined": false,
