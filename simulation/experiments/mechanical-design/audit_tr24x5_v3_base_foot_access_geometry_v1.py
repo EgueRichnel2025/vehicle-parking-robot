@@ -72,6 +72,14 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_systematic_source_register_physical_source_count": 0,
         "registration_systematic_source_register_registered_block_ids": [],
         "registration_systematic_source_register_excluded_block_ids": [],
+        "registration_uncertainty_evidence_batch_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_uncertainty_evidence_batch_sha256": None,
+        "registration_uncertainty_evidence_source_model_sha256": None,
+        "registration_uncertainty_evidence_record_count": 0,
+        "registration_uncertainty_evidence_normalized_record_count": 0,
+        "registration_uncertainty_evidence_expanded_conversion_count": 0,
+        "registration_uncertainty_evidence_bound_conversion_count": 0,
+        "registration_uncertainty_normalized_evidence_records": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -695,6 +703,17 @@ def build_quality_gated_registration_pairs(
     return pairs, quality_info, missing, issues
 
 
+def _uncertainty_evidence_normalizer():
+    """Load uncertainty evidence normalizer next to this audit."""
+    script = Path(__file__).resolve().with_name("tr24x5_v3_uncertainty_evidence_normalizer_v1.py")
+    spec = importlib.util.spec_from_file_location("tr24x5_uncertainty_evidence_normalizer", script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Cannot load uncertainty evidence normalizer")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _systematic_source_register_auditor():
     """Load the systematic-effect preflight audit next to this script."""
     script = Path(__file__).resolve().with_name("tr24x5_v3_systematic_source_register_audit_v1.py")
@@ -799,6 +818,14 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_systematic_source_register_physical_source_count": 0,
         "registration_systematic_source_register_registered_block_ids": [],
         "registration_systematic_source_register_excluded_block_ids": [],
+        "registration_uncertainty_evidence_batch_status": "BLOCKED_MISSING_UNCERTAINTY_EVIDENCE_BATCH",
+        "registration_uncertainty_evidence_batch_sha256": None,
+        "registration_uncertainty_evidence_source_model_sha256": None,
+        "registration_uncertainty_evidence_record_count": 0,
+        "registration_uncertainty_evidence_normalized_record_count": 0,
+        "registration_uncertainty_evidence_expanded_conversion_count": 0,
+        "registration_uncertainty_evidence_bound_conversion_count": 0,
+        "registration_uncertainty_normalized_evidence_records": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -835,7 +862,7 @@ def validate_registration_residual_uncertainty_evaluation(
         mean_vector, covariance, source_summary, source_missing, source_issues = (
             source_builder.build_joint_input_distribution(source_model, target_parameter_order)
         )
-    except (RuntimeError, ImportError, AttributeError) as exc:
+    except (RuntimeError, ImportError, AttributeError, OSError) as exc:
         mean_vector, covariance = None, None
         source_summary = {
             "source_model_status": "INVALID_SOURCE_MODEL",
@@ -878,7 +905,7 @@ def validate_registration_residual_uncertainty_evaluation(
         register_summary = register_auditor.audit_systematic_source_register(
             evaluation.get("systematic_source_register"), source_model, target_parameter_order,
         )
-    except (RuntimeError, ImportError, AttributeError) as exc:
+    except (RuntimeError, ImportError, AttributeError, OSError) as exc:
         register_summary = {
             "status": "INVALID_SYSTEMATIC_SOURCE_REGISTER",
             "register_sha256": None,
@@ -904,6 +931,40 @@ def validate_registration_residual_uncertainty_evaluation(
         for item in register_summary.get("missing", [])
     )
     issues.extend(register_summary.get("issues", []))
+
+    try:
+        evidence_normalizer = _uncertainty_evidence_normalizer()
+        evidence_summary = evidence_normalizer.normalize_uncertainty_evidence_batch(
+            evaluation.get("uncertainty_evidence_batch"), source_model,
+        )
+    except (RuntimeError, ImportError, AttributeError, OSError) as exc:
+        evidence_summary = {
+            "status": "INVALID_UNCERTAINTY_EVIDENCE_BATCH",
+            "batch_sha256": None,
+            "source_model_sha256": None,
+            "evidence_record_count": 0,
+            "normalized_record_count": 0,
+            "expanded_uncertainty_conversion_count": 0,
+            "maximum_error_bound_conversion_count": 0,
+            "normalized_records": [],
+            "missing": [],
+            "issues": [f"UNCERTAINTY_EVIDENCE_NORMALIZER_UNAVAILABLE:{type(exc).__name__}"],
+        }
+    metrics.update({
+        "registration_uncertainty_evidence_batch_status": evidence_summary.get("status"),
+        "registration_uncertainty_evidence_batch_sha256": evidence_summary.get("batch_sha256"),
+        "registration_uncertainty_evidence_source_model_sha256": evidence_summary.get("source_model_sha256"),
+        "registration_uncertainty_evidence_record_count": evidence_summary.get("evidence_record_count", 0),
+        "registration_uncertainty_evidence_normalized_record_count": evidence_summary.get("normalized_record_count", 0),
+        "registration_uncertainty_evidence_expanded_conversion_count": evidence_summary.get("expanded_uncertainty_conversion_count", 0),
+        "registration_uncertainty_evidence_bound_conversion_count": evidence_summary.get("maximum_error_bound_conversion_count", 0),
+        "registration_uncertainty_normalized_evidence_records": evidence_summary.get("normalized_records", []),
+    })
+    missing.extend(
+        f"registration_residual_uncertainty_evaluation.{item}"
+        for item in evidence_summary.get("missing", [])
+    )
+    issues.extend(evidence_summary.get("issues", []))
 
     decision_rule_source = evaluation.get("decision_rule_source_reference")
     if not isinstance(decision_rule_source, str) or not decision_rule_source.strip():
@@ -1839,6 +1900,11 @@ def build() -> dict[str, Any]:
             "access_registration_systematic_source_register_effect_count", "access_registration_systematic_source_register_physical_source_count",
             "access_registration_systematic_source_register_registered_block_ids",
             "access_registration_systematic_source_register_excluded_block_ids",
+            "access_registration_uncertainty_evidence_batch_status", "access_registration_uncertainty_evidence_batch_sha256",
+            "access_registration_uncertainty_evidence_source_model_sha256",
+            "access_registration_uncertainty_evidence_record_count", "access_registration_uncertainty_evidence_normalized_record_count",
+            "access_registration_uncertainty_evidence_expanded_conversion_count", "access_registration_uncertainty_evidence_bound_conversion_count",
+            "access_registration_uncertainty_normalized_evidence_records",
             "access_registration_uncertainty_coverage_probability",
             "access_registration_uncertainty_coverage_scope",
             "access_registration_uncertainty_decision_rule",
@@ -1904,6 +1970,11 @@ def build() -> dict[str, Any]:
             "obstruction_registration_systematic_source_register_effect_count", "obstruction_registration_systematic_source_register_physical_source_count",
             "obstruction_registration_systematic_source_register_registered_block_ids",
             "obstruction_registration_systematic_source_register_excluded_block_ids",
+            "obstruction_registration_uncertainty_evidence_batch_status", "obstruction_registration_uncertainty_evidence_batch_sha256",
+            "obstruction_registration_uncertainty_evidence_source_model_sha256",
+            "obstruction_registration_uncertainty_evidence_record_count", "obstruction_registration_uncertainty_evidence_normalized_record_count",
+            "obstruction_registration_uncertainty_evidence_expanded_conversion_count", "obstruction_registration_uncertainty_evidence_bound_conversion_count",
+            "obstruction_registration_uncertainty_normalized_evidence_records",
             "obstruction_registration_uncertainty_coverage_probability",
             "obstruction_registration_uncertainty_coverage_scope",
             "obstruction_registration_uncertainty_decision_rule",
@@ -1995,6 +2066,14 @@ def build() -> dict[str, Any]:
                     "access_registration_systematic_source_register_physical_source_count": check["access_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
                     "access_registration_systematic_source_register_registered_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_systematic_source_register_excluded_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_uncertainty_evidence_batch_status": check["access_coordinate_transform"]["registration_uncertainty_evidence_batch_status"],
+                    "access_registration_uncertainty_evidence_batch_sha256": check["access_coordinate_transform"]["registration_uncertainty_evidence_batch_sha256"],
+                    "access_registration_uncertainty_evidence_source_model_sha256": check["access_coordinate_transform"]["registration_uncertainty_evidence_source_model_sha256"],
+                    "access_registration_uncertainty_evidence_record_count": check["access_coordinate_transform"]["registration_uncertainty_evidence_record_count"],
+                    "access_registration_uncertainty_evidence_normalized_record_count": check["access_coordinate_transform"]["registration_uncertainty_evidence_normalized_record_count"],
+                    "access_registration_uncertainty_evidence_expanded_conversion_count": check["access_coordinate_transform"]["registration_uncertainty_evidence_expanded_conversion_count"],
+                    "access_registration_uncertainty_evidence_bound_conversion_count": check["access_coordinate_transform"]["registration_uncertainty_evidence_bound_conversion_count"],
+                    "access_registration_uncertainty_normalized_evidence_records": json.dumps(check["access_coordinate_transform"]["registration_uncertainty_normalized_evidence_records"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_uncertainty_coverage_probability": check["access_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "access_registration_uncertainty_coverage_scope": check["access_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "access_registration_uncertainty_decision_rule": check["access_coordinate_transform"]["registration_uncertainty_decision_rule"],
@@ -2080,6 +2159,14 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_systematic_source_register_physical_source_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
                     "obstruction_registration_systematic_source_register_registered_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_systematic_source_register_excluded_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_uncertainty_evidence_batch_status": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_batch_status"],
+                    "obstruction_registration_uncertainty_evidence_batch_sha256": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_batch_sha256"],
+                    "obstruction_registration_uncertainty_evidence_source_model_sha256": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_source_model_sha256"],
+                    "obstruction_registration_uncertainty_evidence_record_count": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_record_count"],
+                    "obstruction_registration_uncertainty_evidence_normalized_record_count": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_normalized_record_count"],
+                    "obstruction_registration_uncertainty_evidence_expanded_conversion_count": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_expanded_conversion_count"],
+                    "obstruction_registration_uncertainty_evidence_bound_conversion_count": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_bound_conversion_count"],
+                    "obstruction_registration_uncertainty_normalized_evidence_records": json.dumps(check["obstruction_coordinate_transform"]["registration_uncertainty_normalized_evidence_records"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_uncertainty_coverage_probability": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "obstruction_registration_uncertainty_coverage_scope": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "obstruction_registration_uncertainty_decision_rule": check["obstruction_coordinate_transform"]["registration_uncertainty_decision_rule"],

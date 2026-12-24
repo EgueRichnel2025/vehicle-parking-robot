@@ -2,6 +2,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -490,6 +491,71 @@ def _synthetic_systematic_register(source_model, point_ids):
     }
 
 
+def _synthetic_uncertainty_evidence_batch(source_model):
+    evidence_records = []
+    for block in source_model["source_blocks"]:
+        if block["within_block_relationship"] == "INDEPENDENT_SOURCE_PARAMETERS":
+            uncertainties = block["source_standard_uncertainties"]
+        else:
+            uncertainties = [
+                math.sqrt(block["source_covariance_matrix"][index][index])
+                for index in range(len(block["source_parameter_ids"]))
+            ]
+        for parameter_id, unit, uncertainty in zip(
+            block["source_parameter_ids"], block["source_parameter_units"], uncertainties,
+        ):
+            evidence_records.append({
+                "evidence_record_id": f"SYNTHETIC-{block['source_id']}-{parameter_id}",
+                "source_id": block["source_id"],
+                "source_parameter_id": parameter_id,
+                "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-uncertainty-evidence",
+                "document_locator": f"synthetic-record:{block['source_id']}:{parameter_id}",
+                "unit": unit,
+                "reported_uncertainty": uncertainty,
+                "reported_uncertainty_kind": "STANDARD_UNCERTAINTY",
+                "coverage_factor": None,
+                "distribution_model": None,
+                "distribution_assumption_evidence_reference": None,
+                "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                "assessed_on": "2026-12-24",
+            })
+    return {
+        "schema": "tr24x5_v3_uncertainty_evidence_batch_v1",
+        "source_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-joint-source-model",
+        "source_model_sha256": _source_model_sha256(source_model),
+        "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        "evidence_records": evidence_records,
+    }
+
+
+def _refresh_uncertainty_evidence_batch(evaluation):
+    source_model = evaluation["uncertainty_source_model"]
+    batch = evaluation["uncertainty_evidence_batch"]
+    batch["source_model_sha256"] = _source_model_sha256(source_model)
+    records = {
+        (record["source_id"], record["source_parameter_id"]): record
+        for record in batch["evidence_records"]
+    }
+    for block in source_model["source_blocks"]:
+        if block["within_block_relationship"] == "INDEPENDENT_SOURCE_PARAMETERS":
+            values = block.get("source_standard_uncertainties")
+            if not isinstance(values, list) or len(values) != len(block["source_parameter_ids"]):
+                continue
+        elif block["within_block_relationship"] == "FULL_COVARIANCE_MATRIX":
+            matrix = block.get("source_covariance_matrix")
+            if not isinstance(matrix, list) or len(matrix) != len(block["source_parameter_ids"]):
+                continue
+            values = [math.sqrt(matrix[i][i]) if isinstance(matrix[i][i], (int, float)) and matrix[i][i] > 0 else None for i in range(len(matrix))]
+        else:
+            continue
+        for parameter_id, value in zip(block["source_parameter_ids"], values):
+            record = records.get((block["source_id"], parameter_id))
+            if record is not None and value is not None:
+                record["reported_uncertainty"] = value
+                record["unit"] = block["source_parameter_units"][block["source_parameter_ids"].index(parameter_id)]
+
+
 def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_uncertainty_mm=0.0015):
     sigma = coordinate_standard_uncertainty_mm
     target_order = audit._registration_covariance_parameter_order(point_ids)
@@ -588,6 +654,7 @@ def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_unce
         "quantile_confidence_level": 0.95,
         "uncertainty_source_model": source_model,
         "systematic_source_register": _synthetic_systematic_register(source_model, point_ids),
+        "uncertainty_evidence_batch": _synthetic_uncertainty_evidence_batch(source_model),
     }
 
 
@@ -881,6 +948,46 @@ def test_systematic_register_digest_must_match_the_uncertainty_source_model(tmp_
     assert info["transform_applied"] is False
 
 
+def test_local_registration_requires_uncertainty_evidence_for_each_source_parameter(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"].pop("uncertainty_evidence_batch")
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_uncertainty_evidence_batch_status"] == "BLOCKED_MISSING_UNCERTAINTY_EVIDENCE_BATCH"
+    assert info["transform_applied"] is False
+    assert any("uncertainty_evidence_batch" in item for item in result["missing_fields"])
+
+
+def test_evidence_batch_hash_must_match_exact_source_model(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"]["uncertainty_evidence_batch"]["source_model_sha256"] = "0" * 64
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_uncertainty_evidence_batch_status"] == "INVALID_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "ACCESS_REGION_UNCERTAINTY_EVIDENCE_SOURCE_MODEL_HASH_MISMATCH" in result["issues"]
+    assert info["transform_applied"] is False
+
+
+def test_registration_blocks_when_evidence_uncertainty_disagrees_with_model(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    evaluation["uncertainty_evidence_batch"]["evidence_records"][0]["reported_uncertainty"] *= 1.1
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_uncertainty_evidence_batch_status"] == "INVALID_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "ACCESS_REGION_NORMALIZED_EVIDENCE_DOES_NOT_MATCH_SOURCE_MODEL:local-point-noise:local_noise_P1_X" in result["issues"]
+    assert info["transform_applied"] is False
+
+
 def test_joint_monte_carlo_upper_coverage_limit_above_tolerance_blocks_registration(tmp_path):
     audit = module()
     check = valid_check()
@@ -929,6 +1036,7 @@ def test_joint_covariance_correlation_changes_propagated_residual_bound(tmp_path
     for point_index in range(4):
         shared_block["source_standard_uncertainties"][point_index] = 0.85 * 0.0015
     _refresh_systematic_register_hash(correlated_eval)
+    _refresh_uncertainty_evidence_batch(correlated_eval)
     region["registration_residual_uncertainty_evaluation"] = independent_eval
     check["access_region"] = region
     independent_bound = audit.audit_check(check, "A", 0)["access_coordinate_transform"][
@@ -959,6 +1067,7 @@ def test_non_positive_semidefinite_source_covariance_is_rejected(tmp_path):
     local_block["source_covariance_matrix"][0][1] = 1.0
     local_block["source_covariance_matrix"][1][0] = 1.0
     _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -973,6 +1082,7 @@ def test_unknown_source_effect_target_is_rejected(tmp_path):
     block = region["registration_residual_uncertainty_evaluation"]["uncertainty_source_model"]["source_blocks"][0]
     block["effects"][0]["target_parameter"] = "local:P1:UNKNOWN_mm"
     _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
+    _refresh_uncertainty_evidence_batch(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -1005,6 +1115,7 @@ def test_missing_source_uncertainty_input_blocks_transform(tmp_path):
     region = _local_registration_region(audit, tmp_path)
     region["registration_residual_uncertainty_evaluation"]["uncertainty_source_model"]["source_blocks"][0]["source_standard_uncertainties"] = None
     _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
+    _refresh_uncertainty_evidence_batch(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
@@ -1023,6 +1134,7 @@ def test_nonzero_input_corrections_are_propagated_into_the_residual_distribution
     local_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
     local_block["source_mean_vector"][0] = 0.006
     _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
     corrected = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
         "registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"
     ]
@@ -1044,6 +1156,7 @@ def test_singular_positive_semidefinite_source_covariance_is_accepted(tmp_path):
     local_block["source_standard_uncertainties"] = None
     local_block["source_covariance_matrix"] = covariance
     _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
+    _refresh_uncertainty_evidence_batch(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["access_coordinate_transform"]["registration_uncertainty_evaluation_status"] == "EVALUATED_REVIEW_REQUIRED"
@@ -1057,6 +1170,7 @@ def test_zero_source_variance_is_rejected(tmp_path):
     local_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
     local_block["source_standard_uncertainties"] = [0.0] * len(local_block["source_standard_uncertainties"])
     _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -1077,6 +1191,7 @@ def test_rotation_parameter_uncertainty_contributes_to_residual_coverage(tmp_pat
     )
     transform_block["source_standard_uncertainties"][0] = 5e-4
     _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
     high_rotation = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
         "registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"
     ]
@@ -1148,6 +1263,11 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_covariance_dimension"] == 30
     assert info["registration_uncertainty_source_model_status"] == "BUILT_REVIEW_REQUIRED"
     assert info["registration_systematic_source_register_status"] == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
+    assert info["registration_uncertainty_evidence_batch_status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert info["registration_uncertainty_evidence_record_count"] == info["registration_uncertainty_source_parameter_count"]
+    assert info["registration_uncertainty_evidence_normalized_record_count"] == info["registration_uncertainty_source_parameter_count"]
+    assert len(info["registration_uncertainty_evidence_batch_sha256"]) == 64
+    assert info["registration_uncertainty_evidence_expanded_conversion_count"] == 0
     assert info["registration_systematic_source_register_effect_count"] == 2
     assert info["registration_systematic_source_register_physical_source_count"] == 2
     assert len(info["registration_systematic_source_register_sha256"]) == 64
