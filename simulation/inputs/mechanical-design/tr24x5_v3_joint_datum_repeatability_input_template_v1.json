@@ -1,0 +1,16 @@
+{
+  "schema": "tr24x5_v3_joint_datum_repeatability_v1",
+  "target_parameter_ids": [],
+  "round_independence_evidence_reference": null,
+  "survey_rounds": [],
+  "instructions": [
+    "This optional campaign estimates the full cross-datum XYZ sample covariance from repeated complete survey rounds. It is a candidate only and is never inserted automatically into the registration uncertainty source model.",
+    "List each physical datum once in target_parameter_ids. Each survey_round must contain exactly one newly acquired XYZ observation for every target datum; no missing points, duplicates, interpolation or reuse of earlier coordinates.",
+    "A round is a complete re-observation of the entire datum network. Use a unique round_id. Every round must share the same survey_date, measurement_session_id, measured_by, instrument_id, measurement_method, operating_conditions_reference and coordinate_frame. If conditions change, start a new campaign and do not pool it with this one.",
+    "Document why rounds can be treated as independent reacquisitions in round_independence_evidence_reference. Repeatedly reading a stationary target without reinitializing/reacquiring the setup may not constitute independent rounds.",
+    "Coordinates are finite XYZ millimetres in the declared coordinate frame. Keep native observations and evidence for each round outside this summary and cite them in the campaign evidence.",
+    "At least two rounds are mathematically required, but the estimated covariance rank cannot exceed round_count - 1. More rounds are needed to estimate a full-rank covariance for a large datum network; report and review rank before use.",
+    "An observed zero variance component is flagged and blocks promotion. It is not evidence of zero uncertainty. The sample covariance does not identify calibration, datum, scale, thermal or other systematic components, and does not establish a multivariate-normal distribution.",
+    "The covariance matrix order is target_parameter_ids in listed order, with XYZ for each target. The mean vector and full matrix are exported in that canonical order. A metrologist must review the evidence, rank, independence, stationarity and suitability before modelling it as a source block."
+  ]
+}
