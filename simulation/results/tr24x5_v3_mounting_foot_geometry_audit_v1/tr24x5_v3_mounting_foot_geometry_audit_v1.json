@@ -1,6 +1,6 @@
 {
   "study": "tr24x5_v3_mounting_foot_geometry_audit_v1",
-  "status": "NINE_FOOT_ENVELOPES_AND_GRAPHIC_FASTENER_OBJECTS_EXTRACTED_NO_ENGINEERED_JOINT_DEFINED",
+  "status": "SUPERSEDED_COORDINATE_FRAME_MISINTERPRETED",
   "source_glb": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.glb",
   "source_metadata": [
     "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
@@ -645,5 +645,7 @@
     "Specify bolt size, grade, engagement, washers and preload, or selected weld design.",
     "Provide material/thickness details and six-component design wrenches at every foot."
   ],
-  "decision": "Geometry audit only. Keep local plate FEA blocked until attachment topology, material data and concurrent interface wrenches are available."
+  "decision": "Geometry audit only. Keep local plate FEA blocked until attachment topology, material data and concurrent interface wrenches are available.",
+  "superseded_by": "simulation/results/tr24x5_v3_mounting_foot_geometry_audit_v2/tr24x5_v3_mounting_foot_geometry_audit_v2.json",
+  "supersession_reason": "V1 treated GLB export-frame coordinates as mechanical module coordinates. V2 applies and cross-checks the GLB-to-module axis rotation against the source plate bounds."
 }

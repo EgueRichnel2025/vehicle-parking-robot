@@ -14,5 +14,6 @@ def test_visual_fastener_envelope_is_not_a_bolt_specification():
     assert any("not labelled M6" in x for x in d["not_inferred"])
 def test_no_engineered_connection_or_capacity_is_claimed():
     d=data()
-    assert d["status"]=="NINE_FOOT_ENVELOPES_AND_GRAPHIC_FASTENER_OBJECTS_EXTRACTED_NO_ENGINEERED_JOINT_DEFINED"
+    assert d["status"]=="SUPERSEDED_COORDINATE_FRAME_MISINTERPRETED"
+    assert d["superseded_by"].endswith("tr24x5_v3_mounting_foot_geometry_audit_v2.json")
     assert "Specify bolt size, grade, engagement, washers and preload, or selected weld design." in d["next_required_inputs"]

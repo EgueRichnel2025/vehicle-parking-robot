@@ -21,3 +21,6 @@ La présence d'objets graphiques de boulon ne prouve pas l'existence de trous tr
 Il faut confirmer si ces objets représentent une intention de fixation réelle ou seulement un détail de présentation, puis fournir les coordonnées et dimensions des trous et la spécification de liaison retenue.
 
 **Décision :** audit géométrique terminé, mais liaison structurale non définie. La FEA locale de la plaque reste bloquée.
+
+
+> Avis de remplacement : cet audit V1 est supersédé. Il interprétait les axes d’export GLB comme le repère mécanique du module. Utiliser exclusivement la documentation V2 et son résultat, dont la transformation d’axes est vérifiée sur les limites de la plaque.
