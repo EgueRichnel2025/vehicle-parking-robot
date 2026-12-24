@@ -1,0 +1,39 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATE = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_base_foot_access_geometry_input_template_v1.json"
+MOCKUPS = ROOT / "cad/assemblies/test-benches/tr24x5_v3_base_foot_architecture_mockups_v1/tr24x5_v3_base_foot_architecture_mockups_v1.json"
+
+
+def test_geometry_template_tracks_all_three_base_foot_architectures():
+    data = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+    manifest = json.loads(MOCKUPS.read_text(encoding="utf-8"))
+    assert {x["id"] for x in data["architectures"]} == {x["id"] for x in manifest["architectures"]}
+    assert data["status"] == "NOT_SURVEYED"
+
+
+def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
+    data = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+    expected = {x["id"] for x in data["criteria"]}
+    assert len(expected) == 7
+    assert sum(len(x["checks"]) for x in data["architectures"]) == 21
+    for architecture in data["architectures"]:
+        assert {x["criterion_id"] for x in architecture["checks"]} == expected
+        for check in architecture["checks"]:
+            assert check["review_status"] == "NOT_ASSESSED"
+            assert check["access_region"]["bounds_min_xyz_mm"] is None
+            assert check["access_region"]["bounds_max_xyz_mm"] is None
+            assert check["obstruction_region"]["bounds_min_xyz_mm"] is None
+            assert check["obstruction_region"]["bounds_max_xyz_mm"] is None
+            assert check["required_clearance_mm"] is None
+            assert check["evidence_references"] == []
+
+
+def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement():
+    data = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+    instructions = " ".join(data["instructions"]).lower()
+    assert "swept envelope" in instructions
+    assert "same coordinate frame" in instructions
+    assert "requirement_source_reference" in json.dumps(data)
+    assert "false positive" in instructions

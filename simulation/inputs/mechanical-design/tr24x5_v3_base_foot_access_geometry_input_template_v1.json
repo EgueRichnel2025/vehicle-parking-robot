@@ -1,0 +1,604 @@
+{
+  "schema": "tr24x5_v3_base_foot_access_geometry_input_template_v1",
+  "case": "tr24x5_v3_base_foot_access_geometry_v1",
+  "status": "NOT_SURVEYED",
+  "units": "mm",
+  "coordinate_frame": {
+    "name": "V3_PORTAL_GLOBAL",
+    "definition_reference": "CAD manifest coordinate convention; verify the source model and transform before entering bounds."
+  },
+  "purpose": "Record enclosing axis-aligned access-region and obstruction bounds for a conservative broad-phase clearance screen.",
+  "instructions": [
+    "Use measured or released solid geometry and the real tool, fixture, probe, operator or removed-part envelope; do not infer physical dimensions from zero-thickness mockup markers.",
+    "Bounds must be global V3 portal coordinates in millimetres and must fully enclose the real access/swept region and obstruction in the same coordinate frame.",
+    "For moving tools, assembly, maintenance or removal, enter a swept envelope that encloses the full motion path, not only a convenient start pose.",
+    "AABB separation is a conservative broad-phase lower bound only when both boxes truly enclose their geometry. Overlap can be a false positive; use exact CAD solid checks for final verification.",
+    "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
+    "A geometric PASS does not establish weldability, inspection coverage, ergonomics, structural adequacy or fabrication readiness."
+  ],
+  "criteria": [
+    {
+      "id": "assembly_sequence",
+      "name": "Séquence d’assemblage",
+      "required_access_region_type": "SWEPT_ASSEMBLY_ENVELOPE"
+    },
+    {
+      "id": "weld_torch_access",
+      "name": "Accès torche et soudage",
+      "required_access_region_type": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE"
+    },
+    {
+      "id": "bolt_tool_access",
+      "name": "Accès outil et contre-clé",
+      "required_access_region_type": "TOOL_AND_COUNTERHOLD_ENVELOPE"
+    },
+    {
+      "id": "visual_inspection",
+      "name": "Inspection visuelle",
+      "required_access_region_type": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE"
+    },
+    {
+      "id": "ndt_access",
+      "name": "Contrôle non destructif",
+      "required_access_region_type": "NDT_PROBE_AND_OPERATOR_ENVELOPE"
+    },
+    {
+      "id": "maintenance_access",
+      "name": "Maintenance et démontage",
+      "required_access_region_type": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE"
+    },
+    {
+      "id": "corrosion_protection",
+      "name": "Protection anticorrosion",
+      "required_access_region_type": "PREPARATION_AND_COATING_ACCESS_ENVELOPE"
+    }
+  ],
+  "architectures": [
+    {
+      "code": "A",
+      "id": "CONTINUOUS_UNDERFRAME_SHOE",
+      "name": "Semelle continue sous le nœud de bâti",
+      "checks": [
+        {
+          "criterion_id": "assembly_sequence",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "SWEPT_ASSEMBLY_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "weld_torch_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "bolt_tool_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TOOL_AND_COUNTERHOLD_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "visual_inspection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "ndt_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "NDT_PROBE_AND_OPERATOR_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "maintenance_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "corrosion_protection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "PREPARATION_AND_COATING_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        }
+      ]
+    },
+    {
+      "code": "B",
+      "id": "THREE_LOCAL_SEATS_AND_NODE_CASSETTE",
+      "name": "Trois sièges locaux reliés par une cassette de nœud",
+      "checks": [
+        {
+          "criterion_id": "assembly_sequence",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "SWEPT_ASSEMBLY_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "weld_torch_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "bolt_tool_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TOOL_AND_COUNTERHOLD_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "visual_inspection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "ndt_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "NDT_PROBE_AND_OPERATOR_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "maintenance_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "corrosion_protection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "PREPARATION_AND_COATING_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        }
+      ]
+    },
+    {
+      "code": "C",
+      "id": "DEMOUNTABLE_CLAMPING_SHOE",
+      "name": "Sabot démontable à joues de serrage",
+      "checks": [
+        {
+          "criterion_id": "assembly_sequence",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "SWEPT_ASSEMBLY_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "weld_torch_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "bolt_tool_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "TOOL_AND_COUNTERHOLD_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "visual_inspection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "ndt_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "NDT_PROBE_AND_OPERATOR_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "maintenance_access",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        },
+        {
+          "criterion_id": "corrosion_protection",
+          "review_status": "NOT_ASSESSED",
+          "access_region_type": "PREPARATION_AND_COATING_ACCESS_ENVELOPE",
+          "access_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "obstruction_region": {
+            "id": null,
+            "geometry_authority": "NOT_VERIFIED",
+            "bounds_min_xyz_mm": null,
+            "bounds_max_xyz_mm": null,
+            "source_reference": null
+          },
+          "required_clearance_mm": null,
+          "requirement_source_reference": null,
+          "evidence_references": [],
+          "reviewer": null,
+          "review_date": null,
+          "not_applicable_reason": null
+        }
+      ]
+    }
+  ]
+}
