@@ -1,23 +1,13 @@
-# Synthetic residual uncertainty evaluation — tests only
+# Synthetic joint covariance model — tests only
 
-This file exists only to provide stable evidence references for automated software tests. It is not a real measurement model, covariance budget, Monte Carlo study, calibration result, metrology procedure, or engineering acceptance decision. All values are invented and must never be used for the TR24×5 V3 design.
+This fixture documents only the shape and meaning of the software test data. It is not a real survey, uncertainty budget, instrument specification, covariance study, Monte Carlo result, calibration record or engineering acceptance. Every number in automated tests is invented.
 
-## synthetic-evaluation
+## synthetic-joint-covariance-model
 
-Fictional 95% joint coverage evaluation across all four toy rigid-transform residuals (not four separate marginal 95% claims). The test fixture assumes a complete external evaluation; no actual uncertainty propagation is performed by this repository test.
+The tests build a zero-mean multivariate-normal perturbation vector in the canonical order: all local point XYZ perturbations (mm), all portal-global point XYZ perturbations (mm), global-frame rotation-vector perturbations (rad), then global-frame translation perturbations (mm). The matrix is a synthetic positive-semidefinite joint covariance with a few deliberately correlated local/global X-coordinate terms.
 
-## P1
+The nonlinear model applies the nominal rigid transform to perturbed local coordinates, applies a global-frame rotation-vector perturbation about the portal origin using Rodrigues' formula, adds a global translation perturbation, and subtracts perturbed portal-global coordinates. The scalar output is the maximum Euclidean residual over the complete datum set.
 
-Synthetic upper coverage limit: 0.015 mm.
+## synthetic-covariance-evidence
 
-## P2
-
-Synthetic upper coverage limit: 0.015 mm.
-
-## P3
-
-Synthetic upper coverage limit: 0.015 mm.
-
-## P4
-
-Synthetic upper coverage limit: 0.015 mm.
+Fictional evidence pointer used by tests to check that the covariance model has a traceable reference. It does not certify the covariance values or their physical relevance.
