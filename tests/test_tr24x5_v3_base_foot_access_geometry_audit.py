@@ -79,6 +79,22 @@ def test_blank_template_is_blocked_not_misclassified_as_invalid():
     assert result["all_access_checks_geometrically_closed"] is False
 
 
+def test_aabb_transform_rejects_nonfinite_transformed_corners():
+    audit = module()
+    transform = [
+        [1, 0, 0, 1e308],
+        [0, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ]
+    portal_min, portal_max, issues = audit.transform_aabb_to_portal_frame(
+        [1e308, 0, 0], [1e308, 1, 1], transform
+    )
+    assert portal_min is None
+    assert portal_max is None
+    assert issues == ["TRANSFORMED_AABB_COORDINATE_NONFINITE"]
+
+
 def test_aabb_clearance_is_five_mm_for_parallel_separated_boxes():
     audit = module()
     result = audit.aabb_clearance([0, 0, 0], [10, 10, 10], [15, 0, 0], [25, 10, 10])

@@ -122,6 +122,8 @@ def transform_aabb_to_portal_frame(
         [sum(rotation[i][j] * point[j] for j in range(3)) + matrix[i][3] for i in range(3)]
         for point in corners
     ]
+    if not all(math.isfinite(value) for point in transformed for value in point):
+        return None, None, ["TRANSFORMED_AABB_COORDINATE_NONFINITE"]
     portal_min = [min(point[axis] for point in transformed) for axis in range(3)]
     portal_max = [max(point[axis] for point in transformed) for axis in range(3)]
     return portal_min, portal_max, []
