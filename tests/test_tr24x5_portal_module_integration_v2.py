@@ -1,3 +1,4 @@
+import ast
 import json
 from pathlib import Path
 import pytest
@@ -85,3 +86,25 @@ def test_blender_scene_and_manifest_share_canonical_base_proxy_definitions():
     assert 'STUDIO_FLOOR_REFERENCE["builder_node"]' in builder
     assert '"base_frame_proxy_members": [' in builder
     assert '"base_foot_envelope_proxies": [' in builder
+
+
+def test_cad_manifest_base_proxy_geometry_matches_builder_source_constants():
+    builder_path=ROOT/'cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py'
+    tree=ast.parse(builder_path.read_text())
+    names={'BASE_FRAME_PROXY_MEMBERS','BASE_FOOT_ENVELOPE_PROXIES','BASE_ANCHOR_MARKER_REFERENCES','STUDIO_FLOOR_REFERENCE'}
+    constants={}
+    for node in tree.body:
+        if isinstance(node,ast.Assign):
+            for target in node.targets:
+                if isinstance(target,ast.Name) and target.id in names:
+                    constants[target.id]=ast.literal_eval(node.value)
+    assert set(constants)==names
+    g=manifest()['geometry']
+    fields=('member_id','builder_node','member_group','centre_portal_xyz_mm','envelope_dimensions_xyz_mm')
+    assert g['base_frame_proxy_members']==[{k:m[k] for k in fields} for m in constants['BASE_FRAME_PROXY_MEMBERS']]
+    foot_fields=('member_id','builder_node','centre_portal_xyz_mm','envelope_dimensions_xyz_mm')
+    assert g['base_foot_envelope_proxies']==[{k:m[k] for k in foot_fields} for m in constants['BASE_FOOT_ENVELOPE_PROXIES']]
+    marker_fields=('marker_id','builder_node','centre_portal_xyz_mm','radius_mm','depth_mm','meaning')
+    assert g['base_anchor_marker_references']==[{k:m[k] for k in marker_fields} for m in constants['BASE_ANCHOR_MARKER_REFERENCES']]
+    floor_fields=('builder_node','centre_portal_xyz_mm','envelope_dimensions_xyz_mm')
+    assert g['studio_floor_reference']=={k:constants['STUDIO_FLOOR_REFERENCE'][k] for k in floor_fields}

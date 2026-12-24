@@ -55,8 +55,10 @@ BASE_FOOT_ENVELOPE_PROXIES = [
     {"member_id":"right_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=+470", "centre_portal_xyz_mm":[470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0], "material_role":"frame", "bevel_mm":2.0, "properties":{"anchor_interface":"schematic marker only; anchor design absent"}},
 ]
 BASE_ANCHOR_MARKER_REFERENCES = [
-    {"marker_id":f"base_anchor_marker_x_{int(x):+d}_y_{int(y):+d}", "builder_node":f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}", "centre_portal_xyz_mm":[x,y,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"}
-    for x in (-470.0,470.0) for y in (-275.0,275.0)
+    {"marker_id":"base_anchor_marker_x_-470_y_-275", "builder_node":"ANCHOR MARKER | x=-470 y=-275", "centre_portal_xyz_mm":[-470.0,-275.0,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"},
+    {"marker_id":"base_anchor_marker_x_-470_y_+275", "builder_node":"ANCHOR MARKER | x=-470 y=+275", "centre_portal_xyz_mm":[-470.0,275.0,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"},
+    {"marker_id":"base_anchor_marker_x_+470_y_-275", "builder_node":"ANCHOR MARKER | x=+470 y=-275", "centre_portal_xyz_mm":[470.0,-275.0,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"},
+    {"marker_id":"base_anchor_marker_x_+470_y_+275", "builder_node":"ANCHOR MARKER | x=+470 y=+275", "centre_portal_xyz_mm":[470.0,275.0,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"},
 ]
 STUDIO_FLOOR_REFERENCE = {"builder_node":"STUDIO FLOOR", "centre_portal_xyz_mm":[0.0,0.0,-16.0], "envelope_dimensions_xyz_mm":[5000.0,5000.0,20.0]}
 
