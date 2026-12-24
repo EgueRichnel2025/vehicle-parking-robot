@@ -2422,6 +2422,11 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"] is None
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"] is None
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_regime_status"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
