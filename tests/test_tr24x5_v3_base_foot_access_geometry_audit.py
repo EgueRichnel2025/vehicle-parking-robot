@@ -520,12 +520,38 @@ def _synthetic_uncertainty_evidence_batch(source_model):
                 "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
                 "assessed_on": "2026-12-24",
             })
+    covariance_evidence_records = []
+    for block in source_model["source_blocks"]:
+        if block["within_block_relationship"] != "FULL_COVARIANCE_MATRIX":
+            continue
+        matrix = block["source_covariance_matrix"]
+        parameter_ids = block["source_parameter_ids"]
+        parameter_units = block["source_parameter_units"]
+        for row in range(len(parameter_ids)):
+            for column in range(row + 1, len(parameter_ids)):
+                value = float(matrix[row][column])
+                covariance_evidence_records.append({
+                    "covariance_evidence_record_id": f"SYNTHETIC-COV-{block['source_id']}-{parameter_ids[row]}-{parameter_ids[column]}",
+                    "source_id": block["source_id"],
+                    "source_parameter_id_a": parameter_ids[row],
+                    "source_parameter_id_b": parameter_ids[column],
+                    "reported_covariance": value,
+                    "covariance_relationship": "ZERO_COVARIANCE_SUPPORTED" if value == 0.0 else "NONZERO_COVARIANCE_MODELLED",
+                    "unit": f"{parameter_units[row]}*{parameter_units[column]}",
+                    "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                    "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-covariance-evidence",
+                    "document_locator": f"synthetic-covariance:{block['source_id']}:{row}:{column}",
+                    "covariance_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{block['source_id']}-covariance-basis",
+                    "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                    "assessed_on": "2026-12-24",
+                })
     return {
         "schema": "tr24x5_v3_uncertainty_evidence_batch_v1",
         "source_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-joint-source-model",
         "source_model_sha256": _source_model_sha256(source_model),
         "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
         "evidence_records": evidence_records,
+        "covariance_evidence_records": covariance_evidence_records,
     }
 
 
@@ -554,6 +580,35 @@ def _refresh_uncertainty_evidence_batch(evaluation):
             if record is not None and value is not None:
                 record["reported_uncertainty"] = value
                 record["unit"] = block["source_parameter_units"][block["source_parameter_ids"].index(parameter_id)]
+    batch["covariance_evidence_records"] = []
+    for block in source_model["source_blocks"]:
+        if block["within_block_relationship"] != "FULL_COVARIANCE_MATRIX":
+            continue
+        matrix = block.get("source_covariance_matrix")
+        if not isinstance(matrix, list) or len(matrix) != len(block["source_parameter_ids"]):
+            continue
+        parameter_ids = block["source_parameter_ids"]
+        parameter_units = block["source_parameter_units"]
+        for row in range(len(parameter_ids)):
+            for column in range(row + 1, len(parameter_ids)):
+                value = matrix[row][column]
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                    continue
+                batch["covariance_evidence_records"].append({
+                    "covariance_evidence_record_id": f"SYNTHETIC-COV-{block['source_id']}-{parameter_ids[row]}-{parameter_ids[column]}",
+                    "source_id": block["source_id"],
+                    "source_parameter_id_a": parameter_ids[row],
+                    "source_parameter_id_b": parameter_ids[column],
+                    "reported_covariance": float(value),
+                    "covariance_relationship": "ZERO_COVARIANCE_SUPPORTED" if float(value) == 0.0 else "NONZERO_COVARIANCE_MODELLED",
+                    "unit": f"{parameter_units[row]}*{parameter_units[column]}",
+                    "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                    "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-covariance-evidence",
+                    "document_locator": f"synthetic-covariance:{block['source_id']}:{row}:{column}",
+                    "covariance_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{block['source_id']}-covariance-basis",
+                    "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                    "assessed_on": "2026-12-24",
+                })
 
 
 def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_uncertainty_mm=0.0015):
@@ -988,6 +1043,32 @@ def test_registration_blocks_when_evidence_uncertainty_disagrees_with_model(tmp_
     assert info["transform_applied"] is False
 
 
+def test_local_registration_requires_evidence_for_every_full_covariance_pair(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    block = evaluation["uncertainty_source_model"]["source_blocks"][0]
+    standard = block["source_standard_uncertainties"]
+    block["within_block_relationship"] = "FULL_COVARIANCE_MATRIX"
+    block["within_block_independence_evidence_reference"] = None
+    block["source_covariance_matrix"] = [
+        [standard[row] ** 2 if row == column else 0.0 for column in range(len(standard))]
+        for row in range(len(standard))
+    ]
+    block["source_standard_uncertainties"] = None
+    _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
+    assert evaluation["uncertainty_evidence_batch"]["covariance_evidence_records"]
+    evaluation["uncertainty_evidence_batch"]["covariance_evidence_records"].pop()
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_uncertainty_evidence_batch_status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert any("covariance_evidence_for_source_parameter_pair" in item for item in result["missing_fields"])
+    assert info["transform_applied"] is False
+
+
 def test_joint_monte_carlo_upper_coverage_limit_above_tolerance_blocks_registration(tmp_path):
     audit = module()
     check = valid_check()
@@ -1160,6 +1241,12 @@ def test_singular_positive_semidefinite_source_covariance_is_accepted(tmp_path):
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["access_coordinate_transform"]["registration_uncertainty_evaluation_status"] == "EVALUATED_REVIEW_REQUIRED"
+    info = result["access_coordinate_transform"]
+    expected_covariance_terms = len(local_block["source_parameter_ids"]) * (len(local_block["source_parameter_ids"]) - 1) // 2
+    assert info["registration_uncertainty_evidence_covariance_record_count"] == expected_covariance_terms
+    assert info["registration_uncertainty_evidence_normalized_covariance_record_count"] == expected_covariance_terms
+    assert info["registration_uncertainty_evidence_zero_covariance_count"] == expected_covariance_terms - 1
+    assert info["registration_uncertainty_evidence_nonzero_covariance_count"] == 1
 
 
 def test_zero_source_variance_is_rejected(tmp_path):
@@ -1268,6 +1355,9 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_evidence_normalized_record_count"] == info["registration_uncertainty_source_parameter_count"]
     assert len(info["registration_uncertainty_evidence_batch_sha256"]) == 64
     assert info["registration_uncertainty_evidence_expanded_conversion_count"] == 0
+    assert info["registration_uncertainty_evidence_covariance_record_count"] == 0
+    assert info["registration_uncertainty_evidence_normalized_covariance_record_count"] == 0
+    assert info["registration_uncertainty_normalized_covariance_records"] == []
     assert info["registration_systematic_source_register_effect_count"] == 2
     assert info["registration_systematic_source_register_physical_source_count"] == 2
     assert len(info["registration_systematic_source_register_sha256"]) == 64
