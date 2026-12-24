@@ -32,6 +32,16 @@ def empty_frame_info() -> dict[str, Any]:
         "transform_authority": None,
         "bounds_min_xyz_mm_in_portal_frame": None,
         "bounds_max_xyz_mm_in_portal_frame": None,
+        "registration_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_point_count": 0,
+        "registration_max_residual_mm": None,
+        "registration_rms_residual_mm": None,
+        "registration_tolerance_mm": None,
+        "registration_evidence_reference": None,
+        "registration_authority": None,
+        "registration_tolerance_source_reference": None,
+        "registration_point_ids": [],
+        "registration_point_residuals_mm": [],
     }
 
 
@@ -111,6 +121,123 @@ def transform_aabb_to_portal_frame(
     return portal_min, portal_max, []
 
 
+def _point3(value: Any) -> list[float] | None:
+    if not isinstance(value, list) or len(value) != 3:
+        return None
+    if any(isinstance(item, bool) or not isinstance(item, (int, float)) or not math.isfinite(float(item))
+           for item in value):
+        return None
+    return [float(item) for item in value]
+
+
+def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
+    if len(points) < 3:
+        return False
+    origin = points[0]
+    for index_a in range(1, len(points) - 1):
+        a = [points[index_a][axis] - origin[axis] for axis in range(3)]
+        for index_b in range(index_a + 1, len(points)):
+            b = [points[index_b][axis] - origin[axis] for axis in range(3)]
+            cross = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+            if math.sqrt(sum(item * item for item in cross)) > 1e-9:
+                return True
+    return False
+
+
+def verify_transform_registration(
+    transform: Any, point_pairs: Any, tolerance_mm: Any,
+) -> tuple[dict[str, Any], list[str], list[str]]:
+    """Verify a local-to-portal rigid transform against independent corresponding datum points."""
+    metrics = {
+        "registration_status": "BLOCKED_MISSING_REGISTRATION_EVIDENCE",
+        "registration_point_count": 0,
+        "registration_max_residual_mm": None,
+        "registration_rms_residual_mm": None,
+        "registration_tolerance_mm": None,
+        "registration_point_ids": [],
+        "registration_point_residuals_mm": [],
+    }
+    missing: list[str] = []
+    issues: list[str] = []
+    matrix_min, matrix_max, matrix_issues = transform_aabb_to_portal_frame([0.0, 0.0, 0.0], [0.0, 0.0, 0.0], transform)
+    if matrix_issues or matrix_min is None or matrix_max is None:
+        issues.extend(matrix_issues or ["INVALID_TRANSFORM_FOR_REGISTRATION"])
+        metrics["registration_status"] = "INVALID_REGISTRATION_TRANSFORM"
+        return metrics, missing, sorted(set(issues))
+    if isinstance(tolerance_mm, bool) or not isinstance(tolerance_mm, (int, float)) or not math.isfinite(float(tolerance_mm)) or float(tolerance_mm) <= 0:
+        issues.append("INVALID_REGISTRATION_TOLERANCE_MM")
+    else:
+        metrics["registration_tolerance_mm"] = float(tolerance_mm)
+    if point_pairs is None or point_pairs == []:
+        missing.append("registration_point_pairs")
+        if issues:
+            metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+        return metrics, missing, issues
+    if not isinstance(point_pairs, list):
+        issues.append("REGISTRATION_POINT_PAIRS_NOT_A_LIST")
+        metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+        return metrics, missing, issues
+    if len(point_pairs) < 4:
+        missing.append("registration_point_pairs_at_least_four_required")
+
+    local_points: list[list[float]] = []
+    portal_points: list[list[float]] = []
+    point_ids: list[str] = []
+    for index, pair in enumerate(point_pairs):
+        if not isinstance(pair, dict):
+            issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
+            continue
+        point_id = pair.get("point_id")
+        local = _point3(pair.get("local_xyz_mm"))
+        portal = _point3(pair.get("portal_global_xyz_mm"))
+        if not isinstance(point_id, str) or not point_id.strip() or local is None or portal is None:
+            issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
+            continue
+        point_ids.append(point_id.strip())
+        local_points.append(local)
+        portal_points.append(portal)
+    if len(set(point_ids)) != len(point_ids):
+        issues.append("DUPLICATE_REGISTRATION_POINT_IDS")
+    if len({tuple(point) for point in local_points}) != len(local_points):
+        issues.append("DUPLICATE_LOCAL_REGISTRATION_COORDINATES")
+    if len({tuple(point) for point in portal_points}) != len(portal_points):
+        issues.append("DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
+    metrics["registration_point_count"] = len(local_points)
+    metrics["registration_point_ids"] = point_ids
+    if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
+        issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
+    if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
+        issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
+    if len(local_points) < 3 or len(portal_points) < 3:
+        missing.append("at_least_three_valid_non_collinear_registration_point_pairs")
+    if issues:
+        metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+        return metrics, missing, sorted(set(issues))
+
+    matrix = [[float(value) for value in row] for row in transform]
+    residuals: list[float] = []
+    for local, portal in zip(local_points, portal_points):
+        mapped = [sum(matrix[row][column] * local[column] for column in range(3)) + matrix[row][3]
+                  for row in range(3)]
+        residuals.append(math.sqrt(sum((mapped[axis] - portal[axis]) ** 2 for axis in range(3))))
+    maximum = max(residuals)
+    rms = math.sqrt(sum(value * value for value in residuals) / len(residuals))
+    metrics["registration_max_residual_mm"] = maximum
+    metrics["registration_rms_residual_mm"] = rms
+    metrics["registration_point_residuals_mm"] = [
+        {"point_id": point_id, "residual_mm": residual}
+        for point_id, residual in zip(point_ids, residuals)
+    ]
+    if maximum > float(tolerance_mm):
+        metrics["registration_status"] = "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
+        issues.append("TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE")
+    elif len(point_pairs) < 4:
+        metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
+    else:
+        metrics["registration_status"] = "REGISTRATION_WITHIN_TOLERANCE"
+    return metrics, missing, issues
+
+
 def parse_bounds(
     region: Any, label: str,
 ) -> tuple[list[float] | None, list[float] | None, list[str], list[str], dict[str, Any]]:
@@ -156,12 +283,23 @@ def parse_bounds(
     transform = region.get("transform_to_v3_portal_global")
     transform_reference = region.get("transform_reference")
     transform_authority = region.get("transform_authority")
+    registration_point_pairs = region.get("registration_point_pairs")
+    registration_tolerance = region.get("registration_tolerance_mm")
+    registration_tolerance_source = region.get("registration_tolerance_source_reference")
+    registration_evidence = region.get("registration_evidence_reference")
+    registration_authority = region.get("registration_authority")
     frame_info["transform_reference"] = transform_reference
     frame_info["transform_authority"] = transform_authority
+    frame_info["registration_evidence_reference"] = registration_evidence
+    frame_info["registration_authority"] = registration_authority
+    frame_info["registration_tolerance_source_reference"] = registration_tolerance_source
 
     if isinstance(coordinate_frame, str) and coordinate_frame == TARGET_COORDINATE_FRAME:
-        if is_filled(transform) or is_filled(transform_reference) or is_filled(transform_authority):
-            issues.append(f"{label.upper()}_UNEXPECTED_TRANSFORM_FOR_PORTAL_GLOBAL_FRAME")
+        unexpected = (transform, transform_reference, transform_authority, registration_point_pairs,
+                      registration_tolerance, registration_tolerance_source, registration_evidence,
+                      registration_authority)
+        if any(is_filled(item) for item in unexpected):
+            issues.append(f"{label.upper()}_UNEXPECTED_TRANSFORM_OR_REGISTRATION_FOR_PORTAL_GLOBAL_FRAME")
     elif isinstance(coordinate_frame, str) and coordinate_frame.strip():
         if not is_filled(transform):
             missing.append(f"{label}.transform_to_v3_portal_global")
@@ -171,16 +309,53 @@ def parse_bounds(
             missing.append(f"{label}.transform_authority")
         elif transform_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_TRANSFORM_AUTHORITY_NOT_VERIFIED")
-        if transform is not None and len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
-            lo <= hi for lo, hi in zip(parsed[0], parsed[1])
-        ):
-            transformed_min, transformed_max, transform_issues = transform_aabb_to_portal_frame(
-                parsed[0], parsed[1], transform
+        if not is_filled(registration_evidence):
+            missing.append(f"{label}.registration_evidence_reference")
+        if registration_authority in (None, "", "NOT_VERIFIED"):
+            missing.append(f"{label}.registration_authority")
+        elif registration_authority not in VERIFIED_AUTHORITIES:
+            issues.append(f"{label.upper()}_REGISTRATION_AUTHORITY_NOT_VERIFIED")
+        if not is_filled(registration_tolerance_source):
+            missing.append(f"{label}.registration_tolerance_source_reference")
+        if is_filled(transform):
+            registration_metrics, registration_missing, registration_issues = verify_transform_registration(
+                transform, registration_point_pairs, registration_tolerance
             )
-            issues.extend(f"{label.upper()}_{item}" for item in transform_issues)
-            if transformed_min is not None and transformed_max is not None:
-                parsed = [transformed_min, transformed_max]
-                frame_info["transform_applied"] = True
+        else:
+            registration_metrics = {
+                "registration_status": "BLOCKED_MISSING_REGISTRATION_EVIDENCE",
+                "registration_point_count": 0,
+                "registration_max_residual_mm": None,
+                "registration_rms_residual_mm": None,
+                "registration_tolerance_mm": None,
+                "registration_point_ids": [],
+                "registration_point_residuals_mm": [],
+            }
+            registration_missing, registration_issues = [], []
+        missing.extend(f"{label}.{item}" for item in registration_missing)
+        issues.extend(f"{label.upper()}_{item}" for item in registration_issues)
+        for key, value in registration_metrics.items():
+            frame_info[key] = value
+        transform_evidence_complete = (
+            is_filled(transform_reference)
+            and transform_authority in VERIFIED_AUTHORITIES
+            and is_filled(registration_evidence)
+            and registration_authority in VERIFIED_AUTHORITIES
+            and is_filled(registration_tolerance_source)
+        )
+        if (transform_evidence_complete
+                and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+                and not registration_issues):
+            if len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
+                lo <= hi for lo, hi in zip(parsed[0], parsed[1])
+            ):
+                transformed_min, transformed_max, transform_issues = transform_aabb_to_portal_frame(
+                    parsed[0], parsed[1], transform
+                )
+                issues.extend(f"{label.upper()}_{item}" for item in transform_issues)
+                if transformed_min is not None and transformed_max is not None:
+                    parsed = [transformed_min, transformed_max]
+                    frame_info["transform_applied"] = True
 
     if len(parsed[0]) == 3 and len(parsed[1]) == 3 and not issues:
         frame_info["bounds_min_xyz_mm_in_portal_frame"] = parsed[0]
@@ -394,8 +569,9 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         "loading_release": False,
         "limitations": [
             "This is an axis-aligned bounding-box broad-phase screen, not an exact CAD solid collision or ray/visibility analysis.",
-            "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform.",
-            "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. All eight AABB corners are transformed before recomputing the enclosing portal-frame AABB.",
+            "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform and four or more corresponding registration-point pairs.",
+            "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. Registration point residuals are checked against a sourced tolerance before all eight AABB corners are transformed.",
+            "The audit reports maximum and RMS registration residuals but cannot independently certify datum identity, calibration or the provenance of physical measurements.",
             "AABB overlap can be a conservative false positive. An AABB clearance pass is only a lower-bound geometry result and still needs an exact CAD/process review.",
             "The audit checks evidence metadata and arithmetic consistency, but does not independently verify source drawings, measurements, tools or process qualifications.",
             "No geometry pass authorizes structural design, welding, lifting, fabrication or loading.",
@@ -410,7 +586,7 @@ def build() -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "missing_fields", "issues"]
+        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "access_registration_status", "access_registration_point_count", "access_registration_max_residual_mm", "access_registration_tolerance_mm", "access_registration_evidence_reference", "access_registration_authority", "access_registration_tolerance_source_reference", "access_registration_point_ids", "access_registration_point_residuals_mm", "access_registration_rms_residual_mm", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "obstruction_registration_status", "obstruction_registration_point_count", "obstruction_registration_max_residual_mm", "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference", "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference", "obstruction_registration_point_ids", "obstruction_registration_point_residuals_mm", "obstruction_registration_rms_residual_mm", "missing_fields", "issues"]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
@@ -425,9 +601,29 @@ def build() -> dict[str, Any]:
                     "access_source_coordinate_frame": check["access_coordinate_transform"]["source_coordinate_frame"],
                     "access_transform_applied": check["access_coordinate_transform"]["transform_applied"],
                     "access_transform_reference": check["access_coordinate_transform"]["transform_reference"],
+                    "access_registration_status": check["access_coordinate_transform"]["registration_status"],
+                    "access_registration_point_count": check["access_coordinate_transform"]["registration_point_count"],
+                    "access_registration_max_residual_mm": check["access_coordinate_transform"]["registration_max_residual_mm"],
+                    "access_registration_tolerance_mm": check["access_coordinate_transform"]["registration_tolerance_mm"],
+                    "access_registration_evidence_reference": check["access_coordinate_transform"]["registration_evidence_reference"],
+                    "access_registration_authority": check["access_coordinate_transform"]["registration_authority"],
+                    "access_registration_tolerance_source_reference": check["access_coordinate_transform"]["registration_tolerance_source_reference"],
+                    "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
+                    "access_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["access_coordinate_transform"]["registration_point_residuals_mm"]),
+                    "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
                     "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
                     "obstruction_transform_reference": check["obstruction_coordinate_transform"]["transform_reference"],
+                    "obstruction_registration_status": check["obstruction_coordinate_transform"]["registration_status"],
+                    "obstruction_registration_point_count": check["obstruction_coordinate_transform"]["registration_point_count"],
+                    "obstruction_registration_max_residual_mm": check["obstruction_coordinate_transform"]["registration_max_residual_mm"],
+                    "obstruction_registration_tolerance_mm": check["obstruction_coordinate_transform"]["registration_tolerance_mm"],
+                    "obstruction_registration_evidence_reference": check["obstruction_coordinate_transform"]["registration_evidence_reference"],
+                    "obstruction_registration_authority": check["obstruction_coordinate_transform"]["registration_authority"],
+                    "obstruction_registration_tolerance_source_reference": check["obstruction_coordinate_transform"]["registration_tolerance_source_reference"],
+                    "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
+                    "obstruction_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["obstruction_coordinate_transform"]["registration_point_residuals_mm"]),
+                    "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
                     "missing_fields": ";".join(check["missing_fields"]),
                     "issues": ";".join(check["issues"]),
                 })

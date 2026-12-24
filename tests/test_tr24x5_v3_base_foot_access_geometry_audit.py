@@ -35,6 +35,11 @@ def valid_check():
             "transform_to_v3_portal_global": None,
             "transform_reference": None,
             "transform_authority": None,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": None,
+            "registration_tolerance_source_reference": None,
+            "registration_evidence_reference": None,
+            "registration_authority": None,
         },
         "obstruction_region": {
             "id": "frame_member",
@@ -46,6 +51,11 @@ def valid_check():
             "transform_to_v3_portal_global": None,
             "transform_reference": None,
             "transform_authority": None,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": None,
+            "registration_tolerance_source_reference": None,
+            "registration_evidence_reference": None,
+            "registration_authority": None,
         },
         "required_clearance_mm": 4.0,
         "requirement_source_reference": "tool-manual/clearance-rule-4mm",
@@ -258,6 +268,16 @@ def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated():
         ],
         "transform_reference": "cad/datum-registration/tool-to-portal-v1",
         "transform_authority": "RELEASED_CAD",
+        "registration_point_pairs": [
+            {"point_id": "P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
+            {"point_id": "P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
+            {"point_id": "P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
+            {"point_id": "P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
+        ],
+        "registration_tolerance_mm": 0.02,
+        "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
+        "registration_evidence_reference": "metrology/tool-datum-registration-001",
+        "registration_authority": "MEASURED_ON_HARDWARE",
     })
     check["obstruction_region"]["bounds_min_xyz_mm"] = [35, 0, 0]
     check["obstruction_region"]["bounds_max_xyz_mm"] = [45, 10, 10]
@@ -270,6 +290,13 @@ def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated():
     assert info["transform_applied"] is True
     assert info["bounds_min_xyz_mm_in_portal_frame"] == [20.0, 0.0, 0.0]
     assert info["bounds_max_xyz_mm_in_portal_frame"] == [30.0, 10.0, 10.0]
+    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_point_count"] == 4
+    assert info["registration_max_residual_mm"] == 0.0
+    assert info["registration_rms_residual_mm"] == 0.0
+    assert info["registration_tolerance_mm"] == 0.02
+    assert info["registration_point_ids"] == ["P1", "P2", "P3", "P4"]
+    assert len(info["registration_point_residuals_mm"]) == 4
 
 
 def test_non_global_frame_requires_transform_and_traceable_transform_evidence():
@@ -348,7 +375,7 @@ def test_global_frame_rejects_an_unexpected_transform_to_prevent_double_transfor
     ]
     result = module().audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
-    assert "ACCESS_REGION_UNEXPECTED_TRANSFORM_FOR_PORTAL_GLOBAL_FRAME" in result["issues"]
+    assert "ACCESS_REGION_UNEXPECTED_TRANSFORM_OR_REGISTRATION_FOR_PORTAL_GLOBAL_FRAME" in result["issues"]
 
 
 def test_missing_coordinate_frame_is_not_assumed_to_be_global():
@@ -367,3 +394,173 @@ def test_target_coordinate_frame_mismatch_blocks_the_whole_audit():
     result = audit.audit(data, review)
     assert "TARGET_COORDINATE_FRAME_MISMATCH" in result["schema_issues"]
     assert result["all_access_checks_geometrically_closed"] is False
+
+
+def _local_registration_region():
+    region = valid_check()["access_region"]
+    region.update({
+        "coordinate_frame": "TOOL_CAD_LOCAL",
+        "transform_to_v3_portal_global": [
+            [1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]
+        ],
+        "transform_reference": "cad/datum-registration/tool-to-portal-v1",
+        "transform_authority": "RELEASED_CAD",
+        "registration_point_pairs": [
+            {"point_id": "P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
+            {"point_id": "P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
+            {"point_id": "P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
+            {"point_id": "P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
+        ],
+        "registration_tolerance_mm": 0.02,
+        "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
+        "registration_evidence_reference": "metrology/tool-datum-registration-001",
+        "registration_authority": "MEASURED_ON_HARDWARE",
+    })
+    return region
+
+
+def test_registration_residual_above_tolerance_blocks_the_clearance_result():
+    check = valid_check()
+    check["access_region"] = _local_registration_region()
+    check["access_region"]["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20, 0, 10.1]
+    result = module().audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_status"] == "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
+    assert info["registration_max_residual_mm"] > 0.02
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert result["minimum_aabb_separation_mm"] is None
+    assert "ACCESS_REGION_TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE" in result["issues"]
+
+
+def test_three_valid_non_collinear_pairs_are_blocked_for_lack_of_redundancy():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"] = region["registration_point_pairs"][:3]
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert "access_region.registration_point_pairs_at_least_four_required" in result["missing_fields"]
+    assert result["access_coordinate_transform"]["registration_status"] == "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
+    assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_collinear_datum_points_are_rejected():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"] = [
+        {"point_id": f"P{i}", "local_xyz_mm": [i, 0, 0], "portal_global_xyz_mm": [20 + i, 0, 0]}
+        for i in range(4)
+    ]
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_LOCAL_REGISTRATION_POINTS_COLLINEAR" in result["issues"]
+    assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_duplicate_registration_point_ids_are_rejected():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"][3]["point_id"] = "P1"
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_DUPLICATE_REGISTRATION_POINT_IDS" in result["issues"]
+
+
+def test_registration_points_reject_boolean_nonfinite_and_wrong_shape_values():
+    for invalid_point in ([True, 0, 0], [0, float("inf"), 0], [0, 0], "0,0,0"):
+        check = valid_check()
+        region = _local_registration_region()
+        region["registration_point_pairs"][0]["local_xyz_mm"] = invalid_point
+        check["access_region"] = region
+        result = module().audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert "ACCESS_REGION_INVALID_REGISTRATION_POINT_PAIR_0" in result["issues"]
+
+
+def test_registration_tolerance_requires_positive_finite_value_and_source():
+    for tolerance in (0, -0.1, float("nan"), True):
+        check = valid_check()
+        region = _local_registration_region()
+        region["registration_tolerance_mm"] = tolerance
+        check["access_region"] = region
+        result = module().audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert "ACCESS_REGION_INVALID_REGISTRATION_TOLERANCE_MM" in result["issues"]
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_tolerance_source_reference"] = None
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert "access_region.registration_tolerance_source_reference" in result["missing_fields"]
+
+
+def test_registration_evidence_authority_must_be_verified():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_authority"] = "SCHEMATIC_PROXY_ONLY"
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_REGISTRATION_AUTHORITY_NOT_VERIFIED" in result["issues"]
+
+
+def test_csv_exports_registration_residual_and_evidence_fields():
+    audit = module()
+    result = audit.build()
+    assert result["check_count"] == 21
+    with OUT_CSV.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 21
+    for name in (
+        "access_registration_status", "access_registration_point_count",
+        "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
+        "access_registration_tolerance_mm", "access_registration_evidence_reference",
+        "access_registration_authority", "access_registration_tolerance_source_reference",
+        "access_registration_point_ids", "access_registration_point_residuals_mm",
+    ):
+        assert name in rows[0]
+    assert rows[0]["access_registration_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
+    assert rows[0]["access_registration_point_count"] == "0"
+
+
+def test_duplicate_registration_coordinates_are_rejected_even_with_unique_ids():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"][3]["local_xyz_mm"] = [0, 10, 0]
+    region["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20, 10, 0]
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_DUPLICATE_LOCAL_REGISTRATION_COORDINATES" in result["issues"]
+    assert "ACCESS_REGION_DUPLICATE_PORTAL_REGISTRATION_COORDINATES" in result["issues"]
+
+
+def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidden():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20.005, 0, 10]
+    check["access_region"] = region
+    check["obstruction_region"]["bounds_min_xyz_mm"] = [35, 0, 0]
+    check["obstruction_region"]["bounds_max_xyz_mm"] = [45, 10, 10]
+    result = module().audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
+    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert abs(info["registration_max_residual_mm"] - 0.005) < 1e-12
+    assert abs(info["registration_rms_residual_mm"] - 0.0025) < 1e-12
+    assert info["registration_point_residuals_mm"][-1]["point_id"] == "P4"
+    assert abs(info["registration_point_residuals_mm"][-1]["residual_mm"] - 0.005) < 1e-12
+
+
+def test_registration_point_pairs_must_be_a_list():
+    check = valid_check()
+    region = _local_registration_region()
+    region["registration_point_pairs"] = "P1;P2;P3;P4"
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_REGISTRATION_POINT_PAIRS_NOT_A_LIST" in result["issues"]
+    assert result["minimum_aabb_separation_mm"] is None

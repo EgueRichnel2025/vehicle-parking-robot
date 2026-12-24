@@ -24,7 +24,7 @@ Pour chaque axe, l’audit calcule le jeu positif entre deux boîtes. La sépara
 
 Le résultat est une présélection conservatrice à condition que chaque boîte englobe réellement son objet ou son volume balayé et que les deux boîtes soient correctement exprimées dans le repère cible. Une boîte déjà globale utilise `coordinate_frame: V3_PORTAL_GLOBAL` et laisse la matrice à `null`. Une boîte issue d’un repère CAO local fournit une matrice homogène 4×4 `transform_to_v3_portal_global`, sa référence et son autorité de transformation. Un déplacement d’outil ou une dépose doit être renseigné par son enveloppe balayée complète, et non par une seule position.
 
-Les huit sommets de chaque boîte locale sont transformés, puis les bornes min/max globales englobantes sont recalculées. La convention de matrice est row-major, vecteurs colonnes, avec `p_global = R × p_local + t`, translation en millimètres. Les échelles, cisaillements, réflexions et transformations projectives sont rejetés. Les relations sont distinguées : recouvrement volumique, contact/jeu nul et séparation. Un recouvrement ou un contact ne peut pas être déclaré PASS, même lorsque le seuil entré est nul. Une séparation sans exigence documentée donne seulement `GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD`.
+Avant d’appliquer la matrice à l’enveloppe, l’audit vérifie quatre paires de points de recalage au minimum. Chaque paire associe un `point_id`, `local_xyz_mm` et `portal_global_xyz_mm`. Les résidus sont calculés en millimètres ; un écart maximal supérieur à la tolérance bloque la transformation et donc le calcul de dégagement. Trois points non colinéaires suffisent à définir l’orientation théorique, mais un quatrième point est imposé pour ajouter une vérification redondante. Les huit sommets de chaque boîte locale sont ensuite transformés, puis les bornes min/max globales englobantes sont recalculées. La convention de matrice est row-major, vecteurs colonnes, avec `p_global = R × p_local + t`, translation en millimètres. Les échelles, cisaillements, réflexions et transformations projectives sont rejetés. Les relations sont distinguées : recouvrement volumique, contact/jeu nul et séparation. Un recouvrement ou un contact ne peut pas être déclaré PASS, même lorsque le seuil entré est nul. Une séparation sans exigence documentée donne seulement `GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD`.
 
 ## Conditions d’un résultat géométrique PASS
 
@@ -33,15 +33,18 @@ Le calcul ne peut produire `AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE` que lor
 1. les deux enveloppes ont des bornes min/max valides et une autorité `MEASURED_ON_HARDWARE`, `RELEASED_CAD` ou `AS_BUILT_VERIFIED` ;
 2. chaque enveloppe possède une référence de source et un repère source explicite ;
 3. pour chaque repère non global, la matrice 4×4 est un mouvement rigide droitier (rotation orthonormale de déterminant +1 et translation), avec une référence et une autorité de transformation vérifiées ;
-4. le réviseur, la date ISO et les références de preuve sont renseignés ;
-5. le seuil de dégagement est numérique, non négatif et référencé ;
-6. les boîtes transformées sont séparées et leur distance minimale est au moins égale au seuil.
+4. au moins quatre points de recalage correspondants, uniques et identifiés sont renseignés en coordonnées locales et globales ; au moins trois points doivent être non colinéaires dans chacun des deux repères ;
+5. la tolérance de recalage est positive, documentée et référencée ; l’autorité des points de recalage et la preuve de mesure sont renseignées ;
+6. le résidu euclidien de chaque point transformé est calculé. Le résidu maximal doit rester inférieur ou égal à la tolérance, et le résidu RMS est conservé comme indicateur complémentaire ;
+7. le réviseur, la date ISO et les références de preuve sont renseignés ;
+8. le seuil de dégagement est numérique, non négatif et référencé ;
+9. les boîtes transformées sont séparées et leur distance minimale est au moins égale au seuil.
 
 Une déclaration `NOT_APPLICABLE` doit avoir une justification, un réviseur, une date et une preuve. Les champs non applicables ne requièrent pas de géométrie.
 
 ## Limites
 
-Cette opération est un contrôle AABB large, pas une détection exacte de collision entre solides CAO, un contrôle de visibilité, une validation de couverture CND ou une étude d’ergonomie. La conversion suppose que la matrice fournie représente bien le datum et l’orientation réels de la pièce ou de l’outil ; l’audit vérifie sa forme mathématique et sa traçabilité déclarée, mais ne peut pas certifier indépendamment le recalage physique. Les boîtes peuvent se recouvrir alors que les solides réels ne se touchent pas ; c’est un faux positif conservateur possible. Une marge AABB suffisante n’est exploitable que si les enveloppes sont de vrais volumes englobants.
+Cette opération est un contrôle AABB large, pas une détection exacte de collision entre solides CAO, un contrôle de visibilité, une validation de couverture CND ou une étude d’ergonomie. La conversion suppose que les points correspondants proviennent bien des mêmes datums physiques et d’une mesure indépendante. L’audit vérifie la cohérence numérique des correspondances, mais ne peut pas certifier indépendamment l’identification des datums, l’étalonnage du moyen de mesure ou l’exactitude du relevé physique. Les boîtes peuvent se recouvrir alors que les solides réels ne se touchent pas ; c’est un faux positif conservateur possible. Une marge AABB suffisante n’est exploitable que si les enveloppes sont de vrais volumes englobants.
 
 Même une vérification AABB positive ne prouve ni soudabilité, ni inspectabilité réelle, ni résistance structurelle, ni aptitude à la fabrication ou au levage. La sélection d’une architecture et la FEA restent interdites par cet audit.
 
@@ -53,7 +56,7 @@ Même une vérification AABB positive ne prouve ni soudabilité, ni inspectabili
 - Export CSV : `simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1/tr24x5_v3_base_foot_access_geometry_audit_v1.csv`
 - Tests : `tests/test_tr24x5_v3_base_foot_access_geometry_template.py` et `tests/test_tr24x5_v3_base_foot_access_geometry_audit.py`
 
-Le CSV expose aussi le repère source de chaque enveloppe, l’indicateur de transformation appliquée et la référence du recalage utilisé.
+Le JSON conserve les identifiants des points de recalage, chaque résidu individuel, le résidu maximal, le résidu RMS, la tolérance et les références d’autorité/preuve. Le CSV expose ces éléments sous forme de colonnes synthétiques pour le tri et la revue.
 
 ## Baseline et régénération
 

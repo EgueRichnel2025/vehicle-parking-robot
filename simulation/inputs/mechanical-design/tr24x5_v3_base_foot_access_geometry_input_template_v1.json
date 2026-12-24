@@ -7,12 +7,14 @@
     "name": "V3_PORTAL_GLOBAL",
     "definition_reference": "Target frame for the audit; each region must declare its own source frame and provide a verified local-to-global transform when the source frame differs."
   },
-  "purpose": "Record enclosing access-region and obstruction bounds in their declared source frames, then normalize them to V3_PORTAL_GLOBAL for a conservative broad-phase clearance screen.",
+  "purpose": "Record access and obstruction AABBs in their declared source frames, validate any local-to-portal transform against independent datum-point correspondences, then normalize to V3_PORTAL_GLOBAL for a conservative broad-phase clearance screen.",
   "instructions": [
     "Use measured or released solid geometry and the real tool, fixture, probe, operator or removed-part envelope; do not infer physical dimensions from zero-thickness mockup markers.",
     "Declare the coordinate_frame independently for each access_region and obstruction_region. Use V3_PORTAL_GLOBAL only when the entered bounds already use the portal global datum.",
     "For a non-global source frame, provide transform_to_v3_portal_global as a row-major 4x4 homogeneous matrix in millimetres, mapping column-vector points by p_global = R * p_local + t. Cite transform_reference and a verified transform_authority.",
     "The transform must be a right-handed rigid rotation plus translation. Scale, shear, reflection and projective transforms are rejected. The audit transforms all eight AABB corners and rebuilds the enclosing global AABB.",
+    "For every non-global source frame, provide at least four uniquely identified corresponding registration_point_pairs. Each pair contains local_xyz_mm and portal_global_xyz_mm for the same physical datum point; at least three points must be non-collinear in both frames.",
+    "Document a positive registration_tolerance_mm and its registration_tolerance_source_reference, plus registration_evidence_reference and a verified registration_authority. The audit reports per-point residuals, maximum residual and RMS residual; any maximum residual above tolerance blocks clearance calculation.",
     "Bounds must fully enclose the real access/swept region and obstruction. For moving tools, assembly, maintenance or removal, enter a swept envelope that encloses the full motion path, not only a convenient start pose.",
     "AABB separation is a conservative broad-phase lower bound only when both boxes truly enclose their geometry. Overlap can be a false positive; use exact CAD solid checks for final verification.",
     "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
@@ -74,7 +76,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -85,7 +92,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -107,7 +119,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -118,7 +135,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -140,7 +162,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -151,7 +178,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -173,7 +205,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -184,7 +221,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -206,7 +248,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -217,7 +264,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -239,7 +291,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -250,7 +307,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -272,7 +334,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -283,7 +350,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -312,7 +384,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -323,7 +400,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -345,7 +427,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -356,7 +443,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -378,7 +470,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -389,7 +486,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -411,7 +513,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -422,7 +529,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -444,7 +556,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -455,7 +572,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -477,7 +599,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -488,7 +615,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -510,7 +642,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -521,7 +658,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -550,7 +692,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -561,7 +708,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -583,7 +735,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -594,7 +751,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -616,7 +778,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -627,7 +794,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -649,7 +821,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -660,7 +837,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -682,7 +864,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -693,7 +880,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -715,7 +907,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -726,7 +923,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -748,7 +950,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "obstruction_region": {
             "id": null,
@@ -759,7 +966,12 @@
             "coordinate_frame": "V3_PORTAL_GLOBAL",
             "transform_to_v3_portal_global": null,
             "transform_reference": null,
-            "transform_authority": null
+            "transform_authority": null,
+            "registration_point_pairs": [],
+            "registration_tolerance_mm": null,
+            "registration_tolerance_source_reference": null,
+            "registration_evidence_reference": null,
+            "registration_authority": null
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
