@@ -87,13 +87,31 @@ def build_portal_base_frame_register():
               "status":"GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
             })
     anchors=[]
+    transverse_by_side={"left":transverse[0],"right":transverse[1]}
     for x in (-470.0,470.0):
         for y in (-275.0,275.0):
+            side="left" if x < 0 else "right"
+            member=transverse_by_side[side]
+            member_bounds=bounds_from_centre(member["centre_portal_xyz_mm"],member["envelope_dimensions_xyz_mm"])
+            marker_centre=[x,y,27.0]
+            marker_bounds=bounds_from_centre(marker_centre,[20.0,20.0,5.0])
+            contained=all(marker_bounds[0][i] >= member_bounds[0][i] and marker_bounds[1][i] <= member_bounds[1][i] for i in range(3))
+            if not contained:
+                raise ValueError(f"Anchor marker proxy is unexpectedly outside {member['member_id']}")
             anchors.append({
               "interface_id":f"base_anchor_marker_x_{int(x):+d}_y_{int(y):+d}",
               "builder_node":f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}",
-              "visual_marker_centre_portal_xyz_mm":[x,y,27.0],
+              "visual_marker_centre_portal_xyz_mm":marker_centre,
               "visual_marker_diameter_height_mm":[20.0,5.0],
+              "marker_to_member_geometry":{
+                "transverse_member_id":member["member_id"],
+                "transverse_member_bounds_xyz_mm":member_bounds,
+                "visual_marker_bounds_xyz_mm":marker_bounds,
+                "marker_aabb_contained_by_transverse_proxy":contained,
+                "clearance_from_proxy_bottom_face_mm":round(marker_bounds[0][2]-member_bounds[0][2],3),
+                "clearance_from_proxy_top_face_mm":round(member_bounds[1][2]-marker_bounds[1][2],3),
+                "interpretation":"VISUAL_DOT_EMBEDDED_INSIDE_TRANSVERSE_PROXY_NOT_A_PLATE_OR_FLOOR_ANCHOR_SURFACE"
+              },
               "anchor_definition":{
                 "anchor_type_and_specification":None,
                 "fastener_or_rod_grade_and_diameter":None,
@@ -104,7 +122,7 @@ def build_portal_base_frame_register():
                 "edge_distance_and_spacing_verification":None,
                 "inspection_and_certificate_reference":None
               },
-              "status":"VISUAL_MARKER_ONLY_FOUNDATION_ANCHOR_UNDEFINED"
+              "status":"VISUAL_MARKER_EMBEDDED_IN_PROXY_FOUNDATION_INTERFACE_UNDEFINED"
             })
     return {
       "status":"VISUAL_FRAME_ENVELOPES_REGISTERED_STRUCTURAL_SECTIONS_AND_JOINTS_UNDEFINED",
@@ -112,7 +130,7 @@ def build_portal_base_frame_register():
       "member_geometry_classification":"PROXY_AABB_ONLY_NOT_A_STRUCTURAL_SECTION_OR_FABRICATION_MODEL",
       "members":members,
       "rail_to_transverse_member_interfaces":joints,
-      "foundation_anchor_marker_interfaces":anchors,
+      "base_frame_anchor_marker_references":anchors,
       "required_structural_inputs":[
         "selected_standard_or_built_up_section_and_grade_for_each_member",
         "member_end_preparation_and_connection_geometry_at_all_four_intersections",
@@ -241,7 +259,7 @@ def build():
         "all_nine_bearing_foot_joint_definitions_complete":False,
         "all_eight_standoff_connection_definitions_complete":False,
         "all_four_base_rail_to_transverse_joints_defined":False,
-        "all_four_foundation_anchor_interfaces_defined":False,
+        "foundation_slab_and_anchor_design_defined":False,
         "base_frame_structural_sections_and_materials_defined":False,
         "continuous_plate_to_foundation_support_path_defined":False,
         "material_certificates_available":False,
@@ -261,6 +279,6 @@ def main():
     print("bearing_feet=",len(result["bearing_foot_joints"]),
           "standoffs=",len(result["module_standoff_joints"]),
           "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
-          "anchor_markers=",len(result["portal_base_frame_interfaces"]["foundation_anchor_marker_interfaces"]),
+          "anchor_markers=",len(result["portal_base_frame_interfaces"]["base_frame_anchor_marker_references"]),
           "fea_authorized=",result["completion_gate"]["local_plate_fea_authorized"])
 if __name__=="__main__":main()

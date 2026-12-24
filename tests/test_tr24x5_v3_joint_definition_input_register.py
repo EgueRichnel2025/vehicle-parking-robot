@@ -64,19 +64,24 @@ def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joint
 
 def test_foundation_anchor_markers_are_not_treated_as_anchor_designs():
     frame=data()["portal_base_frame_interfaces"]
-    assert len(frame["foundation_anchor_marker_interfaces"])==4
-    for marker in frame["foundation_anchor_marker_interfaces"]:
+    assert len(frame["base_frame_anchor_marker_references"])==4
+    for marker in frame["base_frame_anchor_marker_references"]:
         assert marker["visual_marker_diameter_height_mm"]==[20.0,5.0]
+        relation=marker["marker_to_member_geometry"]
+        assert relation["marker_aabb_contained_by_transverse_proxy"]
+        assert relation["clearance_from_proxy_bottom_face_mm"]==14.5
+        assert relation["clearance_from_proxy_top_face_mm"]==30.5
+        assert relation["interpretation"]=="VISUAL_DOT_EMBEDDED_INSIDE_TRANSVERSE_PROXY_NOT_A_PLATE_OR_FLOOR_ANCHOR_SURFACE"
         assert marker["anchor_definition"]["anchor_type_and_specification"] is None
         assert marker["anchor_definition"]["embedment_and_substrate_definition"] is None
         assert marker["anchor_definition"]["six_component_reaction_wrench_file_and_case_ids"] is None
-        assert marker["status"]=="VISUAL_MARKER_ONLY_FOUNDATION_ANCHOR_UNDEFINED"
+        assert marker["status"]=="VISUAL_MARKER_EMBEDDED_IN_PROXY_FOUNDATION_INTERFACE_UNDEFINED"
 
 def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
     d=data()
     gate=d["completion_gate"]
     assert not gate["all_four_base_rail_to_transverse_joints_defined"]
-    assert not gate["all_four_foundation_anchor_interfaces_defined"]
+    assert not gate["foundation_slab_and_anchor_design_defined"]
     assert not gate["base_frame_structural_sections_and_materials_defined"]
     assert not gate["continuous_plate_to_foundation_support_path_defined"]
     assert not gate["local_plate_fea_authorized"]
