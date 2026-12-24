@@ -23,6 +23,17 @@ TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 
 
+def _finite_float(value: Any) -> float | None:
+    """Convert a JSON numeric value to a finite float without leaking overflow errors."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        converted = float(value)
+    except (OverflowError, ValueError):
+        return None
+    return converted if math.isfinite(converted) else None
+
+
 def empty_frame_info() -> dict[str, Any]:
     return {
         "source_coordinate_frame": None,
@@ -88,9 +99,10 @@ def transform_aabb_to_portal_frame(
     for row in transform:
         values: list[float] = []
         for value in row:
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            converted = _finite_float(value)
+            if converted is None:
                 return None, None, ["INVALID_LOCAL_TO_PORTAL_TRANSFORM_VALUE"]
-            values.append(float(value))
+            values.append(converted)
         matrix.append(values)
     if any(not math.isclose(matrix[3][i], expected, rel_tol=0.0, abs_tol=1e-12)
            for i, expected in enumerate((0.0, 0.0, 0.0, 1.0))):
@@ -132,10 +144,10 @@ def transform_aabb_to_portal_frame(
 def _point3(value: Any) -> list[float] | None:
     if not isinstance(value, list) or len(value) != 3:
         return None
-    if any(isinstance(item, bool) or not isinstance(item, (int, float)) or not math.isfinite(float(item))
-           for item in value):
+    converted = [_finite_float(item) for item in value]
+    if any(item is None for item in converted):
         return None
-    return [float(item) for item in value]
+    return [item for item in converted if item is not None]
 
 
 def _point_set_diagnostics(points: list[list[float]]) -> dict[str, float | None]:
@@ -230,10 +242,11 @@ def verify_transform_registration(
         issues.extend(matrix_issues or ["INVALID_TRANSFORM_FOR_REGISTRATION"])
         metrics["registration_status"] = "INVALID_REGISTRATION_TRANSFORM"
         return metrics, missing, sorted(set(issues))
-    if isinstance(tolerance_mm, bool) or not isinstance(tolerance_mm, (int, float)) or not math.isfinite(float(tolerance_mm)) or float(tolerance_mm) <= 0:
+    tolerance_value = _finite_float(tolerance_mm)
+    if tolerance_value is None or tolerance_value <= 0.0:
         issues.append("INVALID_REGISTRATION_TOLERANCE_MM")
     else:
-        metrics["registration_tolerance_mm"] = float(tolerance_mm)
+        metrics["registration_tolerance_mm"] = tolerance_value
     if point_pairs is None or point_pairs == []:
         missing.append("registration_point_pairs")
         if issues:
@@ -322,7 +335,7 @@ def verify_transform_registration(
         {"point_id": point_id, "residual_mm": residual}
         for point_id, residual in zip(point_ids, residuals)
     ]
-    if maximum > float(tolerance_mm):
+    if tolerance_value is None or maximum > tolerance_value:
         metrics["registration_status"] = "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
         issues.append("TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE")
     elif len(point_pairs) < 4:
@@ -357,11 +370,12 @@ def parse_bounds(
             continue
         values: list[float] = []
         for value in raw:
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            converted = _finite_float(value)
+            if converted is None:
                 issues.append(f"{label.upper()}_INVALID_{field.upper()}")
                 values = []
                 break
-            values.append(float(value))
+            values.append(converted)
         parsed.append(values)
     if len(parsed[0]) == 3 and len(parsed[1]) == 3:
         for axis, (lo, hi) in enumerate(zip(parsed[0], parsed[1])):
@@ -557,8 +571,9 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     issues.extend(access_issues + obstacle_issues)
     required = check.get("required_clearance_mm")
     requirement_source = check.get("requirement_source_reference")
+    required_value = _finite_float(required) if required is not None else None
     if required is not None:
-        if isinstance(required, bool) or not isinstance(required, (int, float)) or not math.isfinite(float(required)) or float(required) < 0:
+        if required_value is None or required_value < 0.0:
             issues.append("INVALID_REQUIRED_CLEARANCE_MM")
         if not is_filled(requirement_source):
             missing.append("requirement_source_reference")
@@ -580,7 +595,7 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
                 result = "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD"
             elif metrics["relation"] != "AABB_SEPARATED":
                 result = "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
-            elif clearance + 1e-9 < float(required):
+            elif required_value is None or clearance + 1e-9 < required_value:
                 result = "AABB_CLEARANCE_BELOW_REQUIREMENT"
             else:
                 result = "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
@@ -596,7 +611,7 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         "missing_fields": missing,
         "issues": issues,
         "minimum_aabb_separation_mm": metrics["minimum_aabb_separation_mm"] if metrics else None,
-        "required_clearance_mm": float(required) if isinstance(required, (int, float)) and not isinstance(required, bool) else None,
+        "required_clearance_mm": required_value,
         "aabb_metrics": metrics,
         "access_coordinate_transform": access_frame,
         "obstruction_coordinate_transform": obstacle_frame,

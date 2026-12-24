@@ -207,6 +207,60 @@ def test_proxy_or_unverified_geometry_cannot_pass():
     assert "ACCESS_REGION_GEOMETRY_AUTHORITY_NOT_VERIFIED" in result["issues"]
 
 
+def test_extremely_large_json_integers_are_rejected_without_overflow_exceptions():
+    huge_integer = 10 ** 1000
+    audit = module()
+
+    check = valid_check()
+    check["access_region"]["bounds_min_xyz_mm"] = [huge_integer, 0, 0]
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_INVALID_BOUNDS_MIN_XYZ_MM" in result["issues"]
+
+    check = valid_check()
+    check["required_clearance_mm"] = huge_integer
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "INVALID_REQUIRED_CLEARANCE_MM" in result["issues"]
+    assert result["required_clearance_mm"] is None
+
+    transform = [[1, 0, 0, huge_integer], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    minimum, maximum, issues = audit.transform_aabb_to_portal_frame(
+        [0, 0, 0], [1, 1, 1], transform
+    )
+    assert minimum is None and maximum is None
+    assert issues == ["INVALID_LOCAL_TO_PORTAL_TRANSFORM_VALUE"]
+
+
+def test_extremely_large_registration_coordinate_integers_are_rejected():
+    audit = module()
+    region = _local_registration_region()
+    region["registration_point_pairs"][0]["local_xyz_mm"] = [10 ** 1000, 0, 0]
+    check = valid_check()
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_INVALID_REGISTRATION_POINT_PAIR_0" in result["issues"]
+    assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_extremely_large_registration_tolerance_integer_is_rejected():
+    audit = module()
+    metrics, missing, issues = audit.verify_transform_registration(
+        [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+        [
+            {"point_id": "P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [0, 0, 0]},
+            {"point_id": "P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [10, 0, 0]},
+            {"point_id": "P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [0, 10, 0]},
+            {"point_id": "P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [0, 0, 10]},
+        ],
+        10 ** 1000,
+    )
+    assert missing == []
+    assert "INVALID_REGISTRATION_TOLERANCE_MM" in issues
+    assert metrics["registration_status"] == "INVALID_REGISTRATION_EVIDENCE"
+
+
 def test_inverted_nonfinite_and_boolean_bounds_are_rejected():
     audit = module()
     variants = []
