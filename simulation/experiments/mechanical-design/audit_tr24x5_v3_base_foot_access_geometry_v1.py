@@ -117,6 +117,8 @@ def transform_aabb_to_portal_frame(
         [sum(rotation[i][j] * point[j] for j in range(3)) + matrix[i][3] for i in range(3)]
         for point in corners
     ]
+    if any(not math.isfinite(value) for point in transformed for value in point):
+        return None, None, ["LOCAL_TO_PORTAL_TRANSFORM_NONFINITE_RESULT"]
     portal_min = [min(point[axis] for point in transformed) for axis in range(3)]
     portal_max = [max(point[axis] for point in transformed) for axis in range(3)]
     return portal_min, portal_max, []
@@ -227,9 +229,13 @@ def verify_transform_registration(
     for local, portal in zip(local_points, portal_points):
         mapped = [sum(matrix[row][column] * local[column] for column in range(3)) + matrix[row][3]
                   for row in range(3)]
-        residuals.append(math.sqrt(sum((mapped[axis] - portal[axis]) ** 2 for axis in range(3))))
+        residuals.append(math.hypot(*(mapped[axis] - portal[axis] for axis in range(3))))
+    if any(not math.isfinite(value) for value in residuals):
+        metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+        issues.append("NONFINITE_REGISTRATION_RESIDUAL")
+        return metrics, missing, issues
     maximum = max(residuals)
-    rms = math.sqrt(sum(value * value for value in residuals) / len(residuals))
+    rms = math.hypot(*residuals) / math.sqrt(len(residuals))
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     metrics["registration_point_residuals_mm"] = [
@@ -383,7 +389,7 @@ def aabb_clearance(
         max(0.0, obstacle_min[i] - access_max[i], access_min[i] - obstacle_max[i])
         for i in range(3)
     ]
-    clearance = math.sqrt(sum(gap * gap for gap in axis_gaps))
+    clearance = math.hypot(*axis_gaps)
     intersection_lengths = [
         min(access_max[i], obstacle_max[i]) - max(access_min[i], obstacle_min[i])
         for i in range(3)

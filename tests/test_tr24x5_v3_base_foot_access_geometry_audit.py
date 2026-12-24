@@ -590,3 +590,28 @@ def test_registration_point_evidence_references_are_preserved_in_results():
     assert info["registration_point_residuals_mm"][0] == {
         "point_id": "P1", "evidence_reference": "test-evidence/P1", "residual_mm": 0.0
     }
+
+
+
+def test_aabb_clearance_uses_overflow_safe_euclidean_norm():
+    result = module().aabb_clearance(
+        [0.0, 0.0, 0.0], [0.0, 0.0, 0.0],
+        [1.0e308, 1.0e308, 1.0e308], [1.0e308, 1.0e308, 1.0e308],
+    )
+    assert result["minimum_aabb_separation_mm"] == module().math.hypot(1.0e308, 1.0e308, 1.0e308)
+    assert result["minimum_aabb_separation_mm"] < float("inf")
+
+
+def test_overflowing_transformed_aabb_is_rejected_instead_of_emitting_infinity():
+    root_half = 2 ** -0.5
+    rotation = [
+        [root_half, -root_half, 0.0, 0.0],
+        [root_half, root_half, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+    ]
+    minimum, maximum, issues = module().transform_aabb_to_portal_frame(
+        [1.7e308, 1.7e308, 0.0], [1.7e308, 1.7e308, 0.0], rotation
+    )
+    assert minimum is None and maximum is None
+    assert issues == ["LOCAL_TO_PORTAL_TRANSFORM_NONFINITE_RESULT"]
