@@ -26,6 +26,7 @@ def _campaign(campaign_id, frame, target_id, scale, pair_ids=("P1", "P2", "P3", 
     rounds = []
     for index, pair_id in enumerate(pair_ids):
         delta = pair_offsets.get(pair_id, float(index))
+        acquisition_sequence = int(delta) + 1
         if frame == MODEL.LOCAL_FRAME:
             xyz = [10.0 + scale[0] * delta, 20.0 + scale[1] * delta, 30.0 + scale[2] * delta]
         else:
@@ -33,6 +34,7 @@ def _campaign(campaign_id, frame, target_id, scale, pair_ids=("P1", "P2", "P3", 
         rounds.append({
             "round_id": f"{campaign_id}-round-{index + 1}",
             "pair_id": pair_id,
+            "acquisition_sequence": acquisition_sequence,
             "conditions": dict(conditions),
             "points": {target_id: xyz},
         })
@@ -71,6 +73,7 @@ def test_paired_campaign_estimates_cross_frame_covariance_by_pair_id_not_list_or
     assert candidate["pair_ids"] == ["P1", "P2", "P3", "P4"]
     assert candidate["paired_rounds"][0] == {
         "pair_id": "P1",
+        "acquisition_sequence": 1,
         "local_round_id": "LOCAL-001-round-1",
         "portal_global_round_id": "PORTAL-001-round-2",
     }
@@ -86,6 +89,9 @@ def test_paired_campaign_estimates_cross_frame_covariance_by_pair_id_not_list_or
     assert np.allclose(joint[3:, :3], cross.T)
     assert candidate["propagation_status"] == "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL"
     assert candidate["distribution_status"] == "NOT_ASSESSED"
+    assert candidate["stationarity_diagnostic_status"] == "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION"
+    assert len(candidate["stationarity_trend_diagnostics"]) == 6
+    assert candidate["stationarity_trend_diagnostics"][0]["fitted_total_drift_mm"] == pytest.approx(3.0)
 
 
 def test_paired_candidate_preserves_shared_component_identity_across_frames():
@@ -241,3 +247,61 @@ def test_missing_round_id_blocks_without_raising():
     result = MODEL.estimate_paired_cross_frame_repeatability(data)
     assert result["candidate"] is None
     assert "local_campaign.survey_rounds[1].round_id" in result["missing"]
+
+
+
+def test_acquisition_sequence_must_be_present_and_positive_integer():
+    for invalid in (None, 0, -1, 1.5, True, "2"):
+        data = _input()
+        data["local_campaign"]["survey_rounds"][1]["acquisition_sequence"] = invalid
+        result = MODEL.estimate_paired_cross_frame_repeatability(data)
+        assert result["candidate"] is None
+        assert "local_campaign.survey_rounds[1].acquisition_sequence_positive_integer" in result["missing"]
+
+
+def test_duplicate_acquisition_sequence_is_rejected_within_campaign():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][1]["acquisition_sequence"] = 1
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "DUPLICATE_ACQUISITION_SEQUENCE:local_campaign:1" in result["issues"]
+
+
+def test_pair_sequence_must_match_between_frames():
+    data = _input()
+    data["portal_global_campaign"]["survey_rounds"][1]["acquisition_sequence"] = 4
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.startswith("PAIRED_ACQUISITION_SEQUENCE_MISMATCH:") for item in result["issues"])
+
+
+def test_pair_order_comes_from_acquisition_sequence_not_array_position():
+    data = _input()
+    # Reverse only the local array. Explicit cycle sequence must retain the same
+    # paired order and covariance as the original input.
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    data["local_campaign"]["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    assert actual["pair_ids"] == expected["pair_ids"]
+    assert actual["paired_rounds"] == expected["paired_rounds"]
+    assert np.allclose(actual["joint_sample_covariance_mm2"], expected["joint_sample_covariance_mm2"])
+
+
+def test_trend_diagnostics_report_drift_without_automatically_rejecting_campaign():
+    data = _input()
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    first = candidate["stationarity_trend_diagnostics"][0]
+    assert first["linear_slope_mm_per_sequence_step"] == pytest.approx(1.0)
+    assert first["fitted_total_drift_mm"] == pytest.approx(3.0)
+    assert first["linear_fit_r_squared"] == pytest.approx(1.0)
+    assert candidate["stationarity_diagnostic_status"] == "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION"
+    assert candidate["promotion_status"] == "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"
+
+
+
+def test_acquisition_sequence_beyond_exact_float_integer_range_is_rejected():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][1]["acquisition_sequence"] = 2**53 + 1
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.startswith("ACQUISITION_SEQUENCE_EXCEEDS_EXACT_FLOAT_INTEGER_RANGE:") for item in result["issues"])

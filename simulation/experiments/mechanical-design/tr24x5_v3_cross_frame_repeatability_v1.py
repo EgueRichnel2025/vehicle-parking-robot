@@ -76,7 +76,9 @@ def _read_campaign(
 
     pair_rows: dict[str, list[float]] = {}
     pair_round_ids: dict[str, str] = {}
+    pair_sequences: dict[str, int] = {}
     round_ids: list[str] = []
+    sequence_ids: list[int] = []
     common_conditions: dict[str, str] | None = None
     for index, record in enumerate(rounds):
         prefix = f"{label}.survey_rounds[{index}]"
@@ -85,6 +87,17 @@ def _read_campaign(
             continue
         round_id = record.get("round_id")
         pair_id = record.get("pair_id")
+        sequence = record.get("acquisition_sequence")
+        if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 1:
+            missing.append(f"{prefix}.acquisition_sequence_positive_integer")
+            sequence = None
+        elif sequence > 2**53:
+            issues.append(f"ACQUISITION_SEQUENCE_EXCEEDS_EXACT_FLOAT_INTEGER_RANGE:{label}:{sequence}")
+            sequence = None
+        elif sequence in sequence_ids:
+            issues.append(f"DUPLICATE_ACQUISITION_SEQUENCE:{label}:{sequence}")
+        else:
+            sequence_ids.append(sequence)
         if not _nonempty_string(round_id):
             missing.append(f"{prefix}.round_id")
             round_id = None
@@ -141,9 +154,10 @@ def _read_campaign(
                     valid = False
                 else:
                     vector.append(float(value))
-        if valid and len(vector) == 3 * len(target_ids) and isinstance(round_id, str):
+        if valid and len(vector) == 3 * len(target_ids) and isinstance(round_id, str) and isinstance(sequence, int):
             pair_rows[pair_id] = vector
             pair_round_ids[pair_id] = round_id
+            pair_sequences[pair_id] = sequence
 
     return {
         "campaign_id": campaign_id.strip() if isinstance(campaign_id, str) and campaign_id.strip() else None,
@@ -151,7 +165,9 @@ def _read_campaign(
         "component_ids": component_ids,
         "pair_rows": pair_rows,
         "pair_round_ids": pair_round_ids,
+        "pair_sequences": pair_sequences,
         "round_ids": round_ids,
+        "sequence_ids": sequence_ids,
         "conditions": common_conditions,
         "coordinate_frame_definition_reference": campaign.get("coordinate_frame_definition_reference"),
         "component_scope_evidence_reference": campaign.get("component_scope_evidence_reference"),
@@ -199,14 +215,15 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         missing.append("matching_complete_pair_id_set_between_local_and_portal_campaigns")
     if len(local_pair_ids) < 2 or len(portal_pair_ids) < 2:
         missing.append("at_least_two_complete_paired_reacquisitions")
+    for pair_id in sorted(local_pair_ids & portal_pair_ids):
+        if local["pair_sequences"].get(pair_id) != portal["pair_sequences"].get(pair_id):
+            issues.append(f"PAIRED_ACQUISITION_SEQUENCE_MISMATCH:{pair_id}")
     if missing or issues:
         return {"status": "BLOCKED_INCOMPLETE_OR_INVALID_INPUT", "issues": sorted(set(issues)), "missing": sorted(set(missing)), "candidate": None}
 
-    # Preserve local campaign acquisition order as the canonical paired order;
-    # require pair identifiers to be complete in both campaigns.
-    pair_order = [record["pair_id"].strip() for record in data["local_campaign"]["survey_rounds"]]
-    if len(pair_order) != len(local_pair_ids) or set(pair_order) != local_pair_ids:
-        return {"status": "BLOCKED_INCOMPLETE_OR_INVALID_INPUT", "issues": ["LOCAL_PAIR_ORDER_INCOMPLETE_OR_DUPLICATED"], "missing": [], "candidate": None}
+    # Acquisition sequence is explicit and must agree for each matched pair in
+    # both frames. Never infer temporal order from JSON list position.
+    pair_order = sorted(local_pair_ids, key=lambda pair_id: local["pair_sequences"][pair_id])
     local_matrix = np.asarray([local["pair_rows"][pair_id] for pair_id in pair_order], dtype=float)
     portal_matrix = np.asarray([portal["pair_rows"][pair_id] for pair_id in pair_order], dtype=float)
     joint_observations = np.concatenate((local_matrix, portal_matrix), axis=1)
@@ -234,6 +251,38 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
     cross_correlation = correlation[:local_dimension, local_dimension:]
     rank = int(np.linalg.matrix_rank(covariance))
 
+    # Descriptive trend diagnostics help a reviewer assess stationarity. They do
+    # not remove observations or apply an arbitrary pass/fail threshold.
+    sequence_values = np.asarray([local["pair_sequences"][pair_id] for pair_id in pair_order], dtype=float)
+    trend_diagnostics: list[dict[str, Any]] = []
+    sequence_span = float(sequence_values[-1] - sequence_values[0])
+    for parameter_index in range(dimension):
+        observations = joint_observations[:, parameter_index]
+        centered_sequence = sequence_values - sequence_values.mean()
+        centered_observations = observations - observations.mean()
+        sequence_sum_squares = float(np.dot(centered_sequence, centered_sequence))
+        slope = float(np.dot(centered_sequence, centered_observations) / sequence_sum_squares)
+        intercept = float(observations.mean() - slope * sequence_values.mean())
+        fitted = intercept + slope * sequence_values
+        total_sum_squares = float(np.sum((observations - observations.mean()) ** 2))
+        residual_sum_squares = float(np.sum((observations - fitted) ** 2))
+        r_squared = None if total_sum_squares <= 0.0 else 1.0 - residual_sum_squares / total_sum_squares
+        trend_diagnostics.append({
+            "parameter": (
+                [f"local:{target}:{axis}" for target in local["target_ids"] for axis in "XYZ"]
+                + [f"portal_global:{target}:{axis}" for target in portal["target_ids"] for axis in "XYZ"]
+            )[parameter_index],
+            "observation_count": sample_count,
+            "acquisition_sequence_start": int(sequence_values[0]),
+            "acquisition_sequence_end": int(sequence_values[-1]),
+            "observed_range_mm": float(np.max(observations) - np.min(observations)),
+            "first_to_last_delta_mm": float(observations[-1] - observations[0]),
+            "linear_slope_mm_per_sequence_step": float(slope),
+            "fitted_total_drift_mm": float(slope * sequence_span),
+            "linear_fit_r_squared": None if r_squared is None else float(r_squared),
+            "fit_residual_standard_deviation_mm": float(np.sqrt(residual_sum_squares / max(sample_count - 2, 1))),
+        })
+
     local_order = [f"local:{target}:{axis}" for target in local["target_ids"] for axis in "XYZ"]
     portal_order = [f"portal_global:{target}:{axis}" for target in portal["target_ids"] for axis in "XYZ"]
     candidate = {
@@ -256,12 +305,16 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "paired_rounds": [
             {
                 "pair_id": pair_id,
+                "acquisition_sequence": local["pair_sequences"][pair_id],
                 "local_round_id": local["pair_round_ids"][pair_id],
                 "portal_global_round_id": portal["pair_round_ids"][pair_id],
             }
             for pair_id in pair_order
         ],
         "paired_round_count": sample_count,
+        "stationarity_diagnostic_status": "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION",
+        "stationarity_diagnostics_method": "ORDINARY_LEAST_SQUARES_VS_EXPLICIT_ACQUISITION_SEQUENCE",
+        "stationarity_trend_diagnostics": trend_diagnostics,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,
         "local_mean_vector_mm": mean[:local_dimension].tolist(),
