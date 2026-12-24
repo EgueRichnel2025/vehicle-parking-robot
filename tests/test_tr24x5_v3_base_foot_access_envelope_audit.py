@@ -1,3 +1,4 @@
+import csv
 import importlib.util
 import json
 from pathlib import Path
@@ -7,6 +8,7 @@ SCRIPT = ROOT / "simulation/experiments/mechanical-design/audit_tr24x5_v3_base_f
 SOURCE = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_base_foot_access_envelope_input_template_v1.json"
 ACCESS_REVIEW = ROOT / "simulation/results/tr24x5_v3_base_foot_access_review_v1/tr24x5_v3_base_foot_access_review_v1.json"
 OUT = ROOT / "simulation/results/tr24x5_v3_base_foot_access_envelope_audit_v1/tr24x5_v3_base_foot_access_envelope_audit_v1.json"
+CSV_OUT = ROOT / "simulation/results/tr24x5_v3_base_foot_access_envelope_audit_v1/tr24x5_v3_base_foot_access_envelope_audit_v1.csv"
 
 
 def module():
@@ -131,3 +133,14 @@ def test_audit_output_documents_limits_and_rebuilds_from_template():
     stored = json.loads(OUT.read_text(encoding="utf-8"))
     assert stored["schema"] == "tr24x5_v3_base_foot_access_envelope_audit_v1"
     assert any("does not independently verify" in x for x in stored["limitations"])
+
+
+def test_build_writes_flat_csv_register_for_spreadsheet_review():
+    module().build()
+    with CSV_OUT.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 21
+    assert {row["architecture_code"] for row in rows} == {"A", "B", "C"}
+    assert all(row["review_status"] == "NOT_ASSESSED" for row in rows)
+    assert all(row["evidence_complete"] == "false" for row in rows)
+    assert "source_geometry_reference" in rows[0]["missing_fields"]

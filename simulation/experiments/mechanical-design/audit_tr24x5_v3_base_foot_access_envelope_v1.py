@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Fail-closed evidence audit for V3 base-foot access-envelope reviews."""
 from __future__ import annotations
+import csv
 import json
 from pathlib import Path
 
@@ -10,6 +11,7 @@ SOURCE = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_base_foot_access_
 ACCESS_REVIEW = ROOT / "simulation/results/tr24x5_v3_base_foot_access_review_v1/tr24x5_v3_base_foot_access_review_v1.json"
 OUT_DIR = ROOT / "simulation/results/tr24x5_v3_base_foot_access_envelope_audit_v1"
 OUT = OUT_DIR / "tr24x5_v3_base_foot_access_envelope_audit_v1.json"
+CSV_OUT = OUT_DIR / "tr24x5_v3_base_foot_access_envelope_audit_v1.csv"
 
 CHECK_FIELDS = {
     "verification_method": "verification method",
@@ -158,7 +160,23 @@ def build() -> dict:
     result = audit(data, review)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with CSV_OUT.open("w", encoding="utf-8", newline="") as handle:
+        fields = ["architecture_code", "architecture_id", "criterion_id", "review_status", "evidence_complete", "missing_fields", "issues"]
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for architecture in result["architecture_results"]:
+            for check in architecture["checks"]:
+                writer.writerow({
+                    "architecture_code": architecture["code"],
+                    "architecture_id": architecture["id"],
+                    "criterion_id": check["criterion_id"],
+                    "review_status": check["review_status"],
+                    "evidence_complete": str(check["evidence_complete"]).lower(),
+                    "missing_fields": ";".join(check["missing_fields"]),
+                    "issues": ";".join(check["issues"]),
+                })
     print(f"{result['access_review_status']}: {result['complete_evidence_record_count']}/{result['check_count']} checks have complete evidence records")
+    print(f"Wrote CSV summary: {CSV_OUT.relative_to(ROOT)}")
     return result
 
 
