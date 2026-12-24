@@ -341,3 +341,14 @@ def test_full_rank_pair_set_reports_covariance_condition_number():
     assert candidate["sample_covariance_condition_number"] is not None
     assert candidate["sample_covariance_condition_number"] >= 1.0
     assert candidate["promotion_status"] == "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"
+
+
+
+def test_local_and_portal_campaigns_must_measure_same_physical_target_ids():
+    data = _input()
+    data["portal_global_campaign"]["target_parameter_ids"] = ["P2"]
+    for record in data["portal_global_campaign"]["survey_rounds"]:
+        record["points"] = {"P2": [value + 10.0 for value in record["points"]["P1"]]}
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "LOCAL_PORTAL_TARGET_ID_SET_MISMATCH" in result["issues"]

@@ -206,6 +206,8 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
     portal = _read_campaign(data.get("portal_global_campaign"), "portal_global_campaign", PORTAL_FRAME, missing, issues)
     if local and portal and local["campaign_id"] and portal["campaign_id"] and local["campaign_id"] == portal["campaign_id"]:
         issues.append("LOCAL_AND_PORTAL_CAMPAIGN_IDS_MUST_BE_DISTINCT")
+    if local and portal and set(local["target_ids"]) != set(portal["target_ids"]):
+        issues.append("LOCAL_PORTAL_TARGET_ID_SET_MISMATCH")
     if local is None or portal is None:
         return {"status": "BLOCKED_INCOMPLETE_OR_INVALID_INPUT", "issues": sorted(set(issues)), "missing": sorted(set(missing)), "candidate": None}
 
