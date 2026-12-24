@@ -459,6 +459,158 @@ def _acquisition_context_diagnostics(
             "local_minus_portal_values": differences,
         }
 
+    # Compare the full paired covariance with a context-residual covariance
+    # computed on exactly the same complete pairs. This is a sensitivity view,
+    # not a corrected estimate: every coordinate is regressed on one recorded
+    # context variable (or categorical state), then residual cross-products are
+    # scaled by their residual degrees of freedom.
+    covariance_context_sensitivity: list[dict[str, Any]] = []
+    categorical_covariance_sensitivity: list[dict[str, Any]] = []
+
+    def covariance_change_summary(
+        raw_matrix: np.ndarray,
+        comparison_matrix: np.ndarray,
+    ) -> dict[str, Any]:
+        raw_cross = raw_matrix[:local_dimension, local_dimension:]
+        comparison_cross = comparison_matrix[:local_dimension, local_dimension:]
+        joint_delta = comparison_matrix - raw_matrix
+        cross_delta = comparison_cross - raw_cross
+        raw_joint_norm = float(np.linalg.norm(raw_matrix, ord="fro"))
+        raw_cross_norm = float(np.linalg.norm(raw_cross, ord="fro"))
+        joint_delta_norm = float(np.linalg.norm(joint_delta, ord="fro"))
+        cross_delta_norm = float(np.linalg.norm(cross_delta, ord="fro"))
+        return {
+            "raw_joint_covariance_rank": int(np.linalg.matrix_rank(raw_matrix)),
+            "comparison_joint_covariance_rank": int(np.linalg.matrix_rank(comparison_matrix)),
+            "joint_covariance_frobenius_change_mm2": joint_delta_norm,
+            "joint_covariance_relative_frobenius_change": (
+                joint_delta_norm / raw_joint_norm if raw_joint_norm > 0.0 else None
+            ),
+            "joint_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(joint_delta))),
+            "raw_cross_frame_covariance_frobenius_norm_mm2": raw_cross_norm,
+            "cross_frame_covariance_frobenius_change_mm2": cross_delta_norm,
+            "cross_frame_covariance_relative_frobenius_change": (
+                cross_delta_norm / raw_cross_norm if raw_cross_norm > 0.0 else None
+            ),
+            "cross_frame_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(cross_delta))),
+        }
+
+    for frame_label, campaign, _, _, _ in campaign_specs:
+        contexts = campaign.get("pair_contexts", {})
+        for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+            selected = [
+                (index, pair_id, float(contexts[pair_id][field]))
+                for index, pair_id in enumerate(pair_order)
+                if field in contexts.get(pair_id, {})
+            ]
+            context_values = np.asarray([item[2] for item in selected], dtype=float)
+            pair_count = len(selected)
+            unique_count = int(len(np.unique(context_values))) if pair_count else 0
+            diagnostic: dict[str, Any] = {
+                "campaign": frame_label,
+                "context_parameter": field,
+                "status": "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_THREE_DISTINCT_CONTEXT_VALUES",
+                "paired_observation_count": pair_count,
+                "expected_pair_count": len(pair_order),
+                "context_distinct_value_count": unique_count,
+                "context_range": float(np.ptp(context_values)) if pair_count else None,
+                "pair_ids": [item[1] for item in selected],
+                "coordinate_slopes_mm_per_context_unit": [],
+                "coordinate_linear_fit_r_squared": [],
+                "covariance_comparison": None,
+                "interpretation": "DESCRIPTIVE_ONLY_NOT_A_COVARIANCE_CORRECTION",
+            }
+            if pair_count >= 6 and unique_count >= 3:
+                indices = np.asarray([item[0] for item in selected], dtype=int)
+                observations = joint_observations[indices, :]
+                centered_context = context_values - float(np.mean(context_values))
+                design = np.column_stack((np.ones(pair_count, dtype=float), centered_context))
+                coefficients, _, _, _ = np.linalg.lstsq(design, observations, rcond=None)
+                fitted = design @ coefficients
+                residuals = observations - fitted
+                residual_df = pair_count - int(np.linalg.matrix_rank(design))
+                raw_covariance = np.atleast_2d(np.cov(observations, rowvar=False, ddof=1))
+                residual_covariance = (residuals.T @ residuals) / residual_df
+                residual_covariance = (residual_covariance + residual_covariance.T) / 2.0
+                total_ss = np.sum((observations - observations.mean(axis=0)) ** 2, axis=0)
+                residual_ss = np.sum(residuals ** 2, axis=0)
+                r_squared = [
+                    None if total_ss[column] <= 0.0 else float(1.0 - residual_ss[column] / total_ss[column])
+                    for column in range(observations.shape[1])
+                ]
+                parameter_names = local_parameter_order + portal_parameter_order
+                diagnostic.update({
+                    "status": "LINEAR_CONTEXT_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+                    "residual_degrees_of_freedom": int(residual_df),
+                    "coordinate_slopes_mm_per_context_unit": [
+                        {"parameter": name, "slope": float(coefficients[1, index])}
+                        for index, name in enumerate(parameter_names)
+                    ],
+                    "coordinate_linear_fit_r_squared": [
+                        {"parameter": name, "r_squared": r_squared[index]}
+                        for index, name in enumerate(parameter_names)
+                    ],
+                    "median_coordinate_r_squared": float(np.median([value for value in r_squared if value is not None])) if any(value is not None for value in r_squared) else None,
+                    "covariance_comparison": covariance_change_summary(raw_covariance, residual_covariance),
+                    "interpretation": (
+                        "DESCRIPTIVE_LINEAR_RESIDUAL_COVARIANCE_ON_IDENTICAL_PAIRS; "
+                        "NOT_A_PHYSICAL_CORRECTION_OR_ALTERNATIVE_PRIMARY_ESTIMATE"
+                    ),
+                })
+            covariance_context_sensitivity.append(diagnostic)
+
+        for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+            selected = [
+                (index, pair_id, contexts[pair_id][state_field])
+                for index, pair_id in enumerate(pair_order)
+                if contexts.get(pair_id, {}).get(state_field) is not None
+            ]
+            groups: dict[str, list[int]] = {}
+            for row_index, _, state_id in selected:
+                groups.setdefault(state_id, []).append(row_index)
+            group_sizes = {state_id: len(indices) for state_id, indices in groups.items()}
+            pair_count = len(selected)
+            state_count = len(groups)
+            diagnostic = {
+                "campaign": frame_label,
+                "state_field": state_field,
+                "status": "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_TWO_STATES_WITH_TWO_PAIRS_EACH",
+                "paired_observation_count": pair_count,
+                "state_count": state_count,
+                "state_group_sizes": group_sizes,
+                "pair_ids_by_state": {
+                    state_id: [pair_id for _, pair_id, observed_state in selected if observed_state == state_id]
+                    for state_id in sorted(groups)
+                },
+                "covariance_comparison": None,
+                "interpretation": "DESCRIPTIVE_ONLY_WITHIN_STATE_COVARIANCE_NOT_A_CORRECTION",
+            }
+            if pair_count >= 6 and state_count >= 2 and all(size >= 2 for size in group_sizes.values()):
+                indices = np.asarray([item[0] for item in selected], dtype=int)
+                observations = joint_observations[indices, :]
+                states = [item[2] for item in selected]
+                residuals = observations.copy()
+                for state_id in groups:
+                    group_positions = np.asarray(
+                        [position for position, value in enumerate(states) if value == state_id],
+                        dtype=int,
+                    )
+                    residuals[group_positions] -= observations[group_positions].mean(axis=0)
+                residual_df = pair_count - state_count
+                raw_covariance = np.atleast_2d(np.cov(observations, rowvar=False, ddof=1))
+                within_state_covariance = (residuals.T @ residuals) / residual_df
+                within_state_covariance = (within_state_covariance + within_state_covariance.T) / 2.0
+                diagnostic.update({
+                    "status": "WITHIN_STATE_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+                    "residual_degrees_of_freedom": int(residual_df),
+                    "covariance_comparison": covariance_change_summary(raw_covariance, within_state_covariance),
+                    "interpretation": (
+                        "DESCRIPTIVE_POOLED_WITHIN_STATE_COVARIANCE_ON_IDENTICAL_PAIRS; "
+                        "STATE_MEAN_OFFSETS_REMOVED_FOR_SENSITIVITY_ONLY; NOT_A_CORRECTION"
+                    ),
+                })
+            categorical_covariance_sensitivity.append(diagnostic)
+
     return {
         "status": (
             "ACQUISITION_CONTEXT_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
@@ -470,6 +622,8 @@ def _acquisition_context_diagnostics(
         "coordinate_environment_associations": coordinate_associations,
         "setup_state_group_summaries": setup_state_group_summaries,
         "paired_environment_differences": paired_environment_differences,
+        "environmental_covariance_sensitivity": covariance_context_sensitivity,
+        "configuration_state_covariance_sensitivity": categorical_covariance_sensitivity,
         "interpretation": (
             "DESCRIPTIVE_ONLY_NO_TEMPERATURE_CORRECTION_NO_AUTOMATIC_POINT_EXCLUSION; "
             "ASSOCIATION_DOES_NOT_ESTABLISH_CAUSALITY_AND_MAY_BE_CONFOUNDED"

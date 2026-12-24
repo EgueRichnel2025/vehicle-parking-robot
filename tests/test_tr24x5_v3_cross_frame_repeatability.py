@@ -774,6 +774,94 @@ def test_acquisition_context_reports_environment_associations_and_setup_transiti
     assert "NO_TEMPERATURE_CORRECTION" in diagnostics["interpretation"]
 
 
+
+def test_environmental_context_residual_covariance_sensitivity_uses_same_complete_pairs():
+    data = _add_acquisition_context(_eight_pair_change_point_input())
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            value = sequence - 1
+            base = 0.25 * ((-1) ** sequence)
+            if campaign["campaign_id"].startswith("LOCAL"):
+                record["points"]["P1"][0] = 1.7 * value + base
+            else:
+                record["points"]["P1"][0] = 100.0 + 1.1 * value - base
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    local_temperature = next(
+        item for item in diagnostics["environmental_covariance_sensitivity"]
+        if item["campaign"] == "local" and item["context_parameter"] == "ambient_temperature_c"
+    )
+    assert local_temperature["status"] == "LINEAR_CONTEXT_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert local_temperature["paired_observation_count"] == 8
+    assert local_temperature["context_distinct_value_count"] == 8
+    assert local_temperature["residual_degrees_of_freedom"] == 6
+    coordinate_fit = next(
+        item for item in local_temperature["coordinate_linear_fit_r_squared"]
+        if item["parameter"] == "local:P1:X"
+    )
+    assert coordinate_fit["r_squared"] > 0.95
+    comparison = local_temperature["covariance_comparison"]
+    assert comparison["joint_covariance_frobenius_change_mm2"] > 0.0
+    assert comparison["cross_frame_covariance_frobenius_change_mm2"] > 0.0
+    assert comparison["cross_frame_covariance_relative_frobenius_change"] > 0.25
+    assert "NOT_A_PHYSICAL_CORRECTION" in local_temperature["interpretation"]
+
+
+def test_configuration_state_covariance_sensitivity_compares_pooled_within_state_matrix():
+    data = _add_acquisition_context(_eight_pair_change_point_input())
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        frame = campaign["survey_rounds"][0]["conditions"]["coordinate_frame"]
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            context = record["acquisition_context"]
+            context["setup_state_id"] = "SETUP-A" if sequence <= 4 else "SETUP-B"
+            context["setup_state_evidence_reference"] = f"setup-log/{frame}/pair-{sequence}"
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    local_setup = next(
+        item for item in diagnostics["configuration_state_covariance_sensitivity"]
+        if item["campaign"] == "local" and item["state_field"] == "setup_state_id"
+    )
+    assert local_setup["status"] == "WITHIN_STATE_COVARIANCE_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert local_setup["paired_observation_count"] == 8
+    assert local_setup["state_count"] == 2
+    assert local_setup["state_group_sizes"] == {"SETUP-A": 4, "SETUP-B": 4}
+    assert local_setup["residual_degrees_of_freedom"] == 6
+    assert local_setup["covariance_comparison"]["joint_covariance_frobenius_change_mm2"] > 0.0
+    assert local_setup["covariance_comparison"]["cross_frame_covariance_frobenius_change_mm2"] > 0.0
+    assert "NOT_A_CORRECTION" in local_setup["interpretation"]
+
+
+def test_context_covariance_sensitivity_requires_six_pairs_and_three_context_values():
+    data = _add_acquisition_context(_input())
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    temperature = next(
+        item for item in diagnostics["environmental_covariance_sensitivity"]
+        if item["campaign"] == "local" and item["context_parameter"] == "ambient_temperature_c"
+    )
+    assert temperature["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_THREE_DISTINCT_CONTEXT_VALUES"
+    assert temperature["paired_observation_count"] == 4
+    assert temperature["covariance_comparison"] is None
+    setup = next(
+        item for item in diagnostics["configuration_state_covariance_sensitivity"]
+        if item["campaign"] == "local" and item["state_field"] == "setup_state_id"
+    )
+    assert setup["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_TWO_STATES_WITH_TWO_PAIRS_EACH"
+
+
+def test_constant_environmental_context_does_not_create_covariance_sensitivity():
+    data = _add_acquisition_context(_eight_pair_change_point_input())
+    for record in data["local_campaign"]["survey_rounds"]:
+        record["acquisition_context"]["ambient_temperature_c"] = 24.0
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    temperature = next(
+        item for item in diagnostics["environmental_covariance_sensitivity"]
+        if item["campaign"] == "local" and item["context_parameter"] == "ambient_temperature_c"
+    )
+    assert temperature["context_distinct_value_count"] == 1
+    assert temperature["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_THREE_DISTINCT_CONTEXT_VALUES"
+    assert temperature["covariance_comparison"] is None
+
+
 def test_acquisition_context_is_optional_and_reports_not_provided():
     candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
     diagnostics = candidate["acquisition_context_sensitivity"]

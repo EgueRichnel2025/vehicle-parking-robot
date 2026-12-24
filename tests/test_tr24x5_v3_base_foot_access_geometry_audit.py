@@ -2392,6 +2392,16 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     diagnostics = metrics["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"]
     assert diagnostics["campaign_summaries"]["local"]["declared_intervention_count"] == 1
     assert diagnostics["paired_environment_differences"]["ambient_temperature_c"]["local_minus_portal_mean"] == -1.0
+    assert len(diagnostics["environmental_covariance_sensitivity"]) == 8
+    assert all(
+        item["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_THREE_DISTINCT_CONTEXT_VALUES"
+        for item in diagnostics["environmental_covariance_sensitivity"]
+    )
+    assert len(diagnostics["configuration_state_covariance_sensitivity"]) == 4
+    assert all(
+        item["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_TWO_STATES_WITH_TWO_PAIRS_EACH"
+        for item in diagnostics["configuration_state_covariance_sensitivity"]
+    )
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
     assert not missing
     assert not issues
