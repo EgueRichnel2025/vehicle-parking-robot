@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# TR24×5 V3 — qualification des relevés géométriques v1
+
+## Objectif et périmètre
+
+Le registre `simulation/inputs/mechanical-design/tr24x5_v3_geometric_measurement_quality_input_template_v1.json` et son audit vérifient la complétude et la cohérence des relevés de coordonnées avant leur réutilisation dans les contrôles géométriques du banc TR24×5 V3.
+
+Le lot contient un seul repère de coordonnées explicite et utilise exclusivement le millimètre (`mm`). Les coordonnées locales et portail-global doivent être traitées dans des lots distincts. Chaque mesure identifie le point, l'élément géométrique, l'opérateur, la date, la méthode, l'instrument et les références de preuve.
+
+## Registre des instruments
+
+Chaque instrument doit posséder un identifiant, un type, un fabricant, un modèle, un numéro de série, une résolution positive et finie, la référence documentaire de cette résolution, une date d'étalonnage, une date de fin de validité et une référence de certificat. Les identifiants et numéros de série sont contrôlés contre les doublons.
+
+Pour chaque mesure, l'audit vérifie que la date du relevé appartient à l'intervalle documenté `[calibration_date, calibration_valid_until]`, bornes incluses. Il signale les relevés antérieurs à l'étalonnage ou postérieurs à sa validité. Le statut indique uniquement que l'intervalle déclaré couvre la date du relevé ; il ne certifie pas l'étalonnage. L'audit ne vérifie ni l'authenticité du certificat, ni l'état physique de l'instrument, ni la compétence de l'opérateur.
+
+## Données de mesure
+
+Chaque observation doit comporter :
+
+- un `measurement_id` unique, un `point_id` et un `feature_id` ;
+- une date ISO `YYYY-MM-DD`, un opérateur, une méthode et un `instrument_id` enregistré ;
+- trois coordonnées numériques finies `xyz_mm` ;
+- une `estimated_uncertainty_mm` finie et non négative, son type (`uncertainty_type`), sa base (`uncertainty_basis`) et une référence documentaire dédiée ;
+- pour une `EXPANDED_UNCERTAINTY`, un facteur de couverture positif `uncertainty_coverage_factor` ; ce champ doit rester nul pour une `STANDARD_UNCERTAINTY` ;
+- une référence de preuve propre à l'observation (`evidence_reference`).
+
+Les enregistrements dont les métadonnées et références obligatoires sont présentes reçoivent le statut `MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED`. Ce statut n'affirme pas que les documents cités ont été authentifiés ou que les mesures sont exactes. Les types d'incertitude acceptés sont `STANDARD_UNCERTAINTY` et `EXPANDED_UNCERTAINTY`. Un seuil maximal d'incertitude doit préciser le même type ; une mesure d'un type différent est bloquée au lieu d'être comparée numériquement. Les bases d'incertitude acceptées sont `CALIBRATION_CERTIFICATE`, `INSTRUMENT_SPECIFICATION`, `REPEATABILITY_STUDY` et `ENGINEERING_ESTIMATE`. Elles classent la provenance déclarée ; elles ne calculent pas l'incertitude et ne prouvent pas que l'estimation est correcte.
+
+## Limites et répétabilité
+
+Les seuils restent facultatifs. `maximum_estimated_uncertainty_mm` et `maximum_repeatability_range_mm` ne sont appliqués que lorsqu'ils sont renseignés avec leur référence de source. Le seuil d'incertitude exige aussi `maximum_estimated_uncertainty_type`. Aucune tolérance arbitraire n'est ajoutée par le script.
+
+Une enveloppe de coordonnées `coordinate_bounds` peut également être fournie. Elle doit contenir les deux coins XYZ et une référence. Elle sert uniquement de filtre contre les coordonnées hors du domaine explicitement documenté ; aucune plage physique n'est déduite automatiquement.
+
+Les répétitions sont regroupées par couple `(point_id, feature_id)`. Pour les observations dont les références et la calibration documentaire sont complètes, la répétabilité est la distance 3D maximale entre toutes les paires de coordonnées du groupe. Le minimum de répétitions porte uniquement sur les observations dont les coordonnées, les références et les contrôles de l'instrument sont complets. Si un seuil de répétabilité est défini, au moins deux répétitions doivent être exigées.
+
+## Statuts produits
+
+- `BLOCKED_INCOMPLETE_MEASUREMENT_DATA` : champs, instruments, références ou répétitions requis absents ; aucun résultat d'acceptation n'est produit.
+- `INVALID_MEASUREMENT_DATA` : unité, schéma, date, coordonnées, identifiant, registre d'instruments ou calcul invalide.
+- `FAILS_DECLARED_QUALITY_LIMITS` : les données sont analysables, mais au moins une limite explicitement sourcée est dépassée.
+- `COMPLETE_RECORDS_REVIEW_REQUIRED_NO_ACCEPTANCE_LIMITS` : les références obligatoires des enregistrements sont présentes, mais aucun seuil numérique de qualité n'est déclaré.
+- `MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED` : les seuils fournis sont respectés ; une revue compétente reste nécessaire.
+
+Même le dernier statut n'est ni une certification métrologique, ni une acceptation géométrique, ni une validation structurelle, ni une autorisation de fabrication ou de chargement. `metrology_certification` et `engineering_release_authorized` restent toujours à `false`.
+
+## Exécution et sorties
+
+Depuis la racine du dépôt :
+
+```bash
+python3 simulation/experiments/mechanical-design/audit_tr24x5_v3_geometric_measurement_quality_v1.py
+python3 -m pytest -q tests/test_tr24x5_v3_geometric_measurement_quality.py
+```
+
+Le script produit :
+
+- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_audit_v1.json` : synthèse du lot, états instrumentaux, résultats par observation, répétabilité par point et limites ;
+- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_records_v1.csv` : export tabulaire des observations, coordonnées, calibration, incertitude et éventuels échecs de limites.
+
+Le formulaire fourni est volontairement vierge. Il ne contient aucune mesure, aucun instrument et aucun seuil physique supposé.
