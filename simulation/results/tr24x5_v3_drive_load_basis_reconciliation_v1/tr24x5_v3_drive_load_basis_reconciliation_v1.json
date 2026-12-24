@@ -1,0 +1,258 @@
+{
+  "schema": "tr24x5_v3_drive_load_basis_reconciliation_v1",
+  "status": "TORQUE_CASES_RECONCILED_AS_SEPARATE_CANDIDATE_ENVELOPES_GOVERNING_CASE_NOT_SELECTED",
+  "purpose": "Trace each inherited screw torque case through the current V3 2.35:1 drive and identify model/basis conflicts before constructing concurrent interface wrenches.",
+  "units": {
+    "torque": "N.m",
+    "speed": "rpm",
+    "power": "W",
+    "force": "N",
+    "mass": "kg"
+  },
+  "current_v3_drive": {
+    "overall_motor_to_screw_ratio": 2.35,
+    "lateral_bevel_pair_teeth": [
+      20,
+      47
+    ],
+    "lateral_reduction_ratio": 2.35,
+    "central_input_bevel_ratio": 1.0,
+    "per_mesh_efficiency_assumption": 0.9219544457292888,
+    "two_mesh_path_efficiency_assumption": 0.85,
+    "cross_shaft_length_mm": 516.5,
+    "cross_shaft_support_stations_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "screw_peak_speed_rpm": 640.38,
+    "motor_peak_speed_rpm": 1504.893,
+    "motor_speed_excess_over_1500rpm_percent": 0.3262,
+    "torque_translation": {
+      "one_lateral_branch_from_screw_output": "T_branch = T_screw / (2.35 * eta_mesh)",
+      "cross_shaft_central_input": "T_cross_shaft = T_left_branch + T_right_branch; equal branches only for balanced torque share",
+      "motor_input_through_central_1to1_mesh": "T_motor = T_cross_shaft / eta_mesh",
+      "efficiency_identity": "eta_mesh^2 = eta_total = 0.85 (assumed)"
+    }
+  },
+  "separate_candidate_torque_cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+      "classification": "LOWER_NOMINAL_MUJOCO_ENVELOPE_SERVICE_FACTOR_2_ALREADY_INCLUDED",
+      "pair_screw_output_torque_Nm": 3.861,
+      "per_screw_output_torque_Nm": 1.9305,
+      "cross_shaft_branch_torque_each_side_Nm": 0.8910303166359909,
+      "cross_shaft_central_input_torque_Nm": 1.7820606332719817,
+      "motor_input_torque_at_peak_Nm": 1.9329161451814767,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 304.61217226023587,
+      "arithmetic_margin_vs_unverified_500W_1500rpm_nominal_torque_percent": 64.679,
+      "limitations": [
+        "Not the 720 kg design-front sensitivity.",
+        "Single rigid-corner simulation-derived load case."
+      ],
+      "selection_status": "NOT_SELECTED_AS_GOVERNING_CASE"
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+      "classification": "720KG_RIGID_CORNER_MUJOCO_SENSITIVITY_SERVICE_FACTOR_2_ALREADY_INCLUDED",
+      "pair_screw_output_torque_Nm": 5.6167,
+      "per_screw_output_torque_Nm": 2.80835,
+      "cross_shaft_branch_torque_each_side_Nm": 1.2962056408830276,
+      "cross_shaft_central_input_torque_Nm": 2.592411281766055,
+      "motor_input_torque_at_peak_Nm": 2.811864831038798,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 443.12747680240017,
+      "arithmetic_margin_vs_unverified_500W_1500rpm_nominal_torque_percent": 13.202,
+      "limitations": [
+        "Based on 1600 kg vehicle, 60% front share and 1.5 dynamic factor to create one 720 kg rigid corner.",
+        "Both screws were independently position-controlled at equal references in the source MuJoCo model; the common V3 shaft is not dynamically represented there."
+      ],
+      "selection_status": "NOT_SELECTED_AS_GOVERNING_CASE"
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "case_name": "Analytique, 60 % sur chaque vis",
+      "classification": "ANALYTICAL_WORST_ARM_ACTUATOR_ALLOWANCE_INCLUDED_NO_EXTRA_MOTOR_SERVICE_FACTOR",
+      "pair_screw_output_torque_Nm": 6.845843617695726,
+      "per_screw_output_torque_Nm": 3.422921808847863,
+      "cross_shaft_branch_torque_each_side_Nm": 1.5798638192996373,
+      "cross_shaft_central_input_torque_Nm": 3.1597276385992745,
+      "motor_input_torque_at_peak_Nm": 3.42720581611801,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 540.1003095934128,
+      "arithmetic_margin_vs_unverified_500W_1500rpm_nominal_torque_percent": -7.123,
+      "limitations": [
+        "Uses the assumed 60% load imbalance on each arm and assumed wedge/thread friction.",
+        "The 1.25 actuator allowance is already included in the source pair torque; no additional motor service factor is included."
+      ],
+      "selection_status": "NOT_SELECTED_AS_GOVERNING_CASE"
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+      "classification": "UNCALIBRATED_DAMPING_SENSITIVITY_NOT_A_DESIGN_CASE",
+      "pair_screw_output_torque_Nm": 10.9816,
+      "per_screw_output_torque_Nm": 5.4908,
+      "cross_shaft_branch_torque_each_side_Nm": 2.53430161232059,
+      "cross_shaft_central_input_torque_Nm": 5.06860322464118,
+      "motor_input_torque_at_peak_Nm": 5.497672090112641,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 866.3892853905743,
+      "arithmetic_margin_vs_unverified_500W_1500rpm_nominal_torque_percent": -42.101,
+      "limitations": [
+        "Uses the 0.02 N.m.s/rad MJCF screw damping value as an uncalibrated sensitivity.",
+        "Service factor 2 is already included; do not use as a governing hardware load without damping measurement/calibration."
+      ],
+      "selection_status": "NOT_SELECTED_AS_GOVERNING_CASE"
+    }
+  ],
+  "legacy_motor_sizing_comparison": {
+    "source": "simulation/results/motor_gearbox_design_load_sizing_v1.json",
+    "source_reduction_ratio": 2.0,
+    "source_motor_peak_speed_rpm": 1280.76,
+    "source_motor_required_peak_torque_Nm_for_720kg_case": 3.304,
+    "current_v3_reduction_ratio": 2.35,
+    "current_v3_720kg_motor_peak_speed_rpm": 1504.893,
+    "current_v3_720kg_motor_input_torque_Nm": 2.811864831038798,
+    "same_mechanical_power_with_different_speed_torque_pair": true,
+    "nominal_motor_reference": {
+      "power_W": 500.0,
+      "speed_rpm": 1500.0,
+      "nominal_torque_Nm": 3.1831,
+      "supplier_and_torque_speed_curve_verified": false
+    },
+    "decision": "The old 2:1 motor torque result must not be copied into the V3 2.35:1 architecture. The V3 translation reduces required motor torque but raises peak speed to 1504.893 rpm. No motor adequacy or selection is established without a supplier torque-speed curve, thermal/duty and braking checks."
+  },
+  "force_model_provenance": {
+    "legacy_v3_cross_shaft_screen": {
+      "source": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+      "gear_architecture_input": "simulation/results/tr24x5_bevel_ratio_architectures_v1/tr24x5_bevel_ratio_architectures_v1.json",
+      "geometry_status": "matches current V3 516.5 mm cross-shaft length and support stations",
+      "method": {
+        "beam_model": "Euler-Bernoulli 1D multi-support beam FEM; radial translation constrained at the bearing stations, rotations free.",
+        "gear_force_direction": "All three transverse mesh resultants are conservatively aligned in one bending plane; shaft self-weight is treated in an orthogonal plane.",
+        "bearing_pair_radial_resultant": "Algebraic resultant of central 7204 support reactions, vector-combined across gear-force and self-weight planes.",
+        "bearing_axial_signs": "Actual bevel hand/rotation direction is not fixed by this toothless envelope; mirrored side-pinion axial thrust is bracketed as cancelling or fully aligned with the central thrust.",
+        "torsion": "Pure Saint-Venant torsion of solid Ø18 mm round branches, 220 mm each, with the sum torque only on the short 16 mm central input segment."
+      },
+      "limitation": "This simplified screen takes gear-force magnitudes from bevel architecture V1 and aligns all transverse mesh resultants in one bending plane. Keep as historic first-pass screen, not the preferred signed-force source."
+    },
+    "signed_loadshare_v4": {
+      "source": "simulation/results/tr24x5_nu202_loadshare_bevel_loads_v4/tr24x5_nu202_loadshare_bevel_loads_v4.json",
+      "source_status": "ECCENTRICITY_AND_THREAD_FRICTION_DERIVED_LOAD_SPLITS_WITH_SIGNED_BEVEL_FORCE_ENVELOPE_RECALCULATED_NOT_DESIGN_RELEASE",
+      "input_bevel_architecture": "simulation/results/tr24x5_bevel_ratio_architectures_v2/tr24x5_bevel_ratio_architectures_v2.json",
+      "scenario_count": 384,
+      "force_method": {
+        "gear_type_assumption": "straight bevel gears with zero spiral angle, as represented by the toothless pitch-cone geometry; actual tooth geometry is not modelled",
+        "manufacturer_direction_rule": "Timken states that straight-bevel separating and thrust directions do not change with rotation direction, while tangential force reverses",
+        "tangential_sign_convention": "The two output meshes resist shaft rotation and act with a common global tangential sign; the central input mesh acts with the opposite sign to drive the shaft. Global sign is reversed for the opposite motor direction. Confirm against final gear hand and contact orientation.",
+        "lateral_pinion_axial_signs": "Signed by V3 pinion_outward_sign metadata: left -X, right +X; this follows the straight-bevel positive thrust-away-from-apex convention",
+        "remaining_sign_uncertainty": "The lateral radial force direction in Y, central gear radial direction in Y and central gear axial direction in X are enumerated rather than selected because toothless CAD does not encode the final contact side/tooth hand",
+        "load_split": "Each output branch is scaled by the torque share computed by the reduced static two-support eccentricity model, including independent left/right TR24 thread-friction coefficients; all 12 selected cases are evaluated at 420 kg and 720 kg references.",
+        "beam_model": "Three independent Euler-Bernoulli variable-section beam planes (radial Y, tangential Z and shaft self-weight), vector-combined at supports and step roots",
+        "shaft_profile": "Same monobloc NU202/7204 turned-shaft concept as the preceding screening study; no CAD edit",
+        "axial_bearing_model": "Signed external axial thrust is reported as a two-sign bracket for the central bevel gear thrust; not an internal DB/O row-load or preload calculation",
+        "notch_stress": "Bending shoulder Kt plus Kts=1..3 torsion sensitivity; Kts=3 used only as the comparative envelope"
+      },
+      "loadshare_source_status": "REDUCED_STATIC_LOAD_ECCENTRICITY_AND_THREAD_FRICTION_SENSITIVITY_NOT_MEASURED_LOAD_SHARING",
+      "loadshare_case_count": 24,
+      "preferred_scope": "Current preliminary source for cross-shaft signed Y/Z support reaction scenarios, retaining separate sign and load-share alternatives.",
+      "remaining_gaps": [
+        "The 12 per-case torque splits come from a reduced static eccentricity/thread-friction model; they are not measured load sharing.",
+        "Radial Y signs, central radial Y sign and motor drive sense remain enumerated; the toothless CAD does not select the real contact directions.",
+        "Central 7204 pair axial load is only bracketed as a pair total; axial distribution between the two rows is not established.",
+        "The beam support reactions are not housing-to-foot contact loads or six-component foot wrenches; the foot/housing force-transfer geometry and compliance remain unresolved."
+      ]
+    }
+  },
+  "dynamic_architecture_consistency": {
+    "720kg_mujoco_source": {
+      "two_screws_position_controlled_with_equal_reference": true,
+      "mechanically_coupled_by_common_shaft": false,
+      "interpretation": "The torque source is a two-actuator equal-reference simulation, not a dynamically coupled 516.5 mm V3 shaft model."
+    },
+    "separate_common_shaft_service_lock_simulation": {
+      "architecture": "one motor on left screw; ideal 1:1 bevel-gear constraints to common cross-shaft and right screw",
+      "shaft_length_mm": 290.0,
+      "v3_cross_shaft_length_mm": 516.5,
+      "limitations": [
+        "The shaft is a rigid kinematic body with ideal equalities; bevel-gear tooth contact, ratio error, backlash, shaft torsional stiffness, stress, bearing loads and failure are not modelled.",
+        "The right actuator is retained only as a zero-gain measurement channel for test compatibility; it is not a second motor."
+      ],
+      "interpretation": "This validates only a simplified ideal kinematic coupling/service-lock concept. Its 290 mm rigid shaft and ideal 1:1 constraints do not reproduce the present V3 516.5 mm shaft, flexible shaft, 20/47 side bevels, or real tooth contact."
+    }
+  },
+  "decision_gate": {
+    "governing_torque_case_selected": false,
+    "service_factor_policy_approved": false,
+    "vehicle_mass_and_axle_share_verified": false,
+    "dynamic_and_arm_imbalance_basis_verified": false,
+    "thread_and_wedge_friction_measured_or_qualified": false,
+    "common_shaft_drive_model_reconciled_to_v3": false,
+    "supplier_motor_torque_speed_and_braking_verified": false,
+    "cross_shaft_force_signs_selected_from_actual_gear_contact": false,
+    "central_7204_axial_row_load_distribution_defined": false,
+    "six_component_bearing_foot_wrenches_available": false,
+    "connection_dimensioning_authorized": false,
+    "local_plate_fea_authorized": false,
+    "decision": "DO_NOT_MIX_THE_CANDIDATE_CASES_OR_PROMOTE_THEM_TO_APPROVED_DESIGN_LOADS"
+  },
+  "next_required_engineering_inputs": [
+    "Approve one vehicle/corner design basis: mass, axle share, dynamic factor, support-arm load distribution and lift operating state.",
+    "Resolve whether the analytical 1.25 actuator allowance or the MuJoCo service factor 2.0 is the intended design policy; avoid double-counting either.",
+    "Measure or substantiate thread friction, wedge/guide resistance, screw inertia, common-shaft torsional compliance and transmission losses.",
+    "Model or test the current V3 516.5 mm common-shaft architecture with its 1:1 centre input and two 20/47 output stages.",
+    "Obtain the actual motor/reducer supplier torque-speed curve, rated/peak duty, thermal limits, braking and control limits at 1504.893 rpm peak requirement.",
+    "Select a physical V4 force-sign/load-share scenario from final bevel tooth hand, contact side, rotation direction and measured/approved screw torque sharing.",
+    "Resolve load transfer through all bearing housings and the two-row central bearing foot, including axial row split and force-line offsets to each mounting-foot reference point."
+  ],
+  "source_manifest": {
+    "assembly_v3": {
+      "path": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+      "sha256": "23c6c9ae77fdb984041d731a54f41b8fe7a90287ea8c531c3d92b0a2fd4199c4"
+    },
+    "mechanism_sizing": {
+      "path": "cad/reports/robot/wheel_lift_mechanism_sizing_v1.json",
+      "sha256": "ea6764f768858df5edb655bd56715f148581ed6e3a0b6f00653fdf754e3c0ec4"
+    },
+    "mujoco_720_summary": {
+      "path": "simulation/results/tr24x5_front_design_load_720kg_v1/tr24x5_wedge_lift_physics_summary_v3.json",
+      "sha256": "c111fede46b5e888a9ae92f6c74eeff40765c18e92f97e8d5fbf9c1117f68bd3"
+    },
+    "motor_sizing_legacy_ratio": {
+      "path": "simulation/results/motor_gearbox_design_load_sizing_v1.json",
+      "sha256": "1efcd5c22a98060f84c6af8c6f2e04ad3922bcfdc2854525656f660d6e65c63a"
+    },
+    "bevel_architecture_v2": {
+      "path": "simulation/results/tr24x5_bevel_ratio_architectures_v2/tr24x5_bevel_ratio_architectures_v2.json",
+      "sha256": "34160c3130f3efcea97d1942dd457870da33f910c7b24a97616ded8194759b73"
+    },
+    "cross_shaft_screen_v1": {
+      "path": "simulation/results/tr24x5_reduced_cross_shaft_v1/tr24x5_reduced_cross_shaft_v1.json",
+      "sha256": "3cd159f48506e0335cfdcd6a56a2f5ae5836650f4d0920c7c88b8f2e940021c8"
+    },
+    "signed_loadshare_v4": {
+      "path": "simulation/results/tr24x5_nu202_loadshare_bevel_loads_v4/tr24x5_nu202_loadshare_bevel_loads_v4.json",
+      "sha256": "f781df9699641f47c50f73facedd2be0d45b4dfb43bf3b68f2e9aed6cee02435"
+    },
+    "twin_screw_loadshare": {
+      "path": "simulation/results/tr24x5_twin_screw_loadshare_v1/tr24x5_twin_screw_loadshare_v1.json",
+      "sha256": "71595b3fbc3d3f382dabe96399d2442beb816e992ba43c8b4db505e7b2396ec6"
+    },
+    "sync_drive_simulation": {
+      "path": "simulation/results/tr24x5_synchronized_drive_service_lock_v1/tr24x5_synchronized_drive_service_lock_v1.json",
+      "sha256": "e9600b68de2a800f1c87ceaafddae97a5411e1cc4008a381c8c46c043a7255d2"
+    }
+  },
+  "limitations": [
+    "This audit reconciles and translates existing candidate torques only; it is not a new physical simulation or load measurement.",
+    "The 500 W / 1500 rpm motor is only a reference point without a verified supplier datasheet or torque-speed curve.",
+    "All load cases retain the assumptions and limitations of their source files.",
+    "No concurrent force/moment set at a foundation-plate interface is produced.",
+    "No bearing, connection, plate strength, fabrication, or vehicle-lifting release is authorized."
+  ]
+}

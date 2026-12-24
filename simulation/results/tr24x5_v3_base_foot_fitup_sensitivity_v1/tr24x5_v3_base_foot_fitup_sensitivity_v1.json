@@ -1,0 +1,470 @@
+{
+  "case": "tr24x5_v3_base_foot_fitup_sensitivity_v1",
+  "status": "DIAGNOSTIC_ONLY_NO_CAD_CHANGE_NO_GEOMETRY_OR_JOINT_SELECTION",
+  "source_manifest": "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json",
+  "coordinate_system": "PORTAL_XYZ_MM",
+  "scope": "AABB-only vertical fit-up sensitivity for the two base-foot visual envelopes against the four base-frame visual envelopes.",
+  "current_geometry_summary": {
+    "base_foot_count": 2,
+    "base_support_member_count": 4,
+    "positive_volume_proxy_interference_count": 6,
+    "base_member_pairwise_proxy_interference_count": 4,
+    "base_member_pairwise_proxy_interferences": [
+      {
+        "member_ids": [
+          "front_base_longitudinal_proxy",
+          "left_base_transverse_proxy"
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          70.0,
+          80.0,
+          50.0
+        ],
+        "proxy_overlap_volume_mm3": 280000.0
+      },
+      {
+        "member_ids": [
+          "front_base_longitudinal_proxy",
+          "right_base_transverse_proxy"
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          70.0,
+          80.0,
+          50.0
+        ],
+        "proxy_overlap_volume_mm3": 280000.0
+      },
+      {
+        "member_ids": [
+          "rear_base_longitudinal_proxy",
+          "left_base_transverse_proxy"
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          70.0,
+          80.0,
+          50.0
+        ],
+        "proxy_overlap_volume_mm3": 280000.0
+      },
+      {
+        "member_ids": [
+          "rear_base_longitudinal_proxy",
+          "right_base_transverse_proxy"
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          70.0,
+          80.0,
+          50.0
+        ],
+        "proxy_overlap_volume_mm3": 280000.0
+      }
+    ],
+    "current_foot_vertical_bounds_z_mm": [
+      [
+        5.0,
+        25.0
+      ]
+    ],
+    "base_support_member_underside_z_mm": [
+      10.0
+    ]
+  },
+  "candidate_seating_scenario": {
+    "scenario": "FOOT_ENVELOPE_TOP_FACE_COPLANAR_WITH_UNDERSIDES_OF_ASSOCIATED_BASE_MEMBER_PROXIES",
+    "common_vertical_translation_z_mm": -15.0,
+    "candidate_top_face_z_mm": 10.0,
+    "selection_status": "NOT_SELECTED_NOT_A_PROPOSED_PLATE_DESIGN",
+    "purpose": "Quantify one purely geometric way to remove the current 15 mm vertical AABB interpenetration by moving the envelopes until nominal face coincidence.",
+    "feet": [
+      {
+        "foot_member_id": "left_base_foot_envelope_proxy",
+        "current_bounds_xyz_mm": [
+          [
+            -550.0,
+            -340.0,
+            5.0
+          ],
+          [
+            -390.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "current_interference_count": 3,
+        "current_interferences": [
+          {
+            "member_id": "front_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              110.0,
+              80.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                -500.0,
+                -340.0,
+                10.0
+              ],
+              [
+                -390.0,
+                -260.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 132000.0
+          },
+          {
+            "member_id": "rear_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              110.0,
+              80.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                -500.0,
+                260.0,
+                10.0
+              ],
+              [
+                -390.0,
+                340.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 132000.0
+          },
+          {
+            "member_id": "left_base_transverse_proxy",
+            "member_group": "transverse_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              80.0,
+              680.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                -510.0,
+                -340.0,
+                10.0
+              ],
+              [
+                -430.0,
+                340.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 816000.0
+          }
+        ],
+        "candidate_vertical_translation_z_mm": -15.0,
+        "candidate_bounds_xyz_mm": [
+          [
+            -550.0,
+            -340.0,
+            -10.0
+          ],
+          [
+            -390.0,
+            340.0,
+            10.0
+          ]
+        ],
+        "candidate_top_face_z_mm": 10.0,
+        "support_member_underside_z_mm": 10.0,
+        "candidate_planar_contact_envelopes": [
+          {
+            "member_id": "front_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "bounds_xy_mm": [
+              [
+                -500.0,
+                -340.0
+              ],
+              [
+                -390.0,
+                -260.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              110.0,
+              80.0
+            ],
+            "area_mm2": 8800.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          },
+          {
+            "member_id": "rear_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "bounds_xy_mm": [
+              [
+                -500.0,
+                260.0
+              ],
+              [
+                -390.0,
+                340.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              110.0,
+              80.0
+            ],
+            "area_mm2": 8800.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          },
+          {
+            "member_id": "left_base_transverse_proxy",
+            "member_group": "transverse_base",
+            "bounds_xy_mm": [
+              [
+                -510.0,
+                -340.0
+              ],
+              [
+                -430.0,
+                340.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              80.0,
+              680.0
+            ],
+            "area_mm2": 54400.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          }
+        ],
+        "candidate_contact_patch_area_sum_mm2_not_additive": 72000.0,
+        "visual_anchor_marker_checks": [
+          {
+            "marker_id": "base_anchor_marker_x_-470_y_-275",
+            "marker_vertical_bounds_z_mm": [
+              24.5,
+              29.5
+            ],
+            "clearance_above_candidate_foot_top_mm": 14.5,
+            "interpretation": "VISUAL_MARKER_REMAINS_AT_ITS_EXISTING_Z_AND_IS_NOT_RELOCATED_TO_THE_CANDIDATE_PLATE"
+          },
+          {
+            "marker_id": "base_anchor_marker_x_-470_y_+275",
+            "marker_vertical_bounds_z_mm": [
+              24.5,
+              29.5
+            ],
+            "clearance_above_candidate_foot_top_mm": 14.5,
+            "interpretation": "VISUAL_MARKER_REMAINS_AT_ITS_EXISTING_Z_AND_IS_NOT_RELOCATED_TO_THE_CANDIDATE_PLATE"
+          }
+        ],
+        "decorative_floor_check": {
+          "floor_top_z_mm": -6.0,
+          "candidate_foot_bottom_z_mm": -10.0,
+          "signed_clearance_mm": -4.0,
+          "vertical_overlap_mm": 4.0,
+          "proxy_overlap_volume_mm3": 435200.0,
+          "interpretation": "DECORATIVE_SCENE_FLOOR_ONLY_NOT_A_PHYSICAL_SLAB_OR_SUPPORT_BOUNDARY"
+        }
+      },
+      {
+        "foot_member_id": "right_base_foot_envelope_proxy",
+        "current_bounds_xyz_mm": [
+          [
+            390.0,
+            -340.0,
+            5.0
+          ],
+          [
+            550.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "current_interference_count": 3,
+        "current_interferences": [
+          {
+            "member_id": "front_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              110.0,
+              80.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                390.0,
+                -340.0,
+                10.0
+              ],
+              [
+                500.0,
+                -260.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 132000.0
+          },
+          {
+            "member_id": "rear_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              110.0,
+              80.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                390.0,
+                260.0,
+                10.0
+              ],
+              [
+                500.0,
+                340.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 132000.0
+          },
+          {
+            "member_id": "right_base_transverse_proxy",
+            "member_group": "transverse_base",
+            "current_proxy_overlap_dimensions_xyz_mm": [
+              80.0,
+              680.0,
+              15.0
+            ],
+            "current_proxy_overlap_bounds_xyz_mm": [
+              [
+                430.0,
+                -340.0,
+                10.0
+              ],
+              [
+                510.0,
+                340.0,
+                25.0
+              ]
+            ],
+            "current_proxy_overlap_volume_mm3": 816000.0
+          }
+        ],
+        "candidate_vertical_translation_z_mm": -15.0,
+        "candidate_bounds_xyz_mm": [
+          [
+            390.0,
+            -340.0,
+            -10.0
+          ],
+          [
+            550.0,
+            340.0,
+            10.0
+          ]
+        ],
+        "candidate_top_face_z_mm": 10.0,
+        "support_member_underside_z_mm": 10.0,
+        "candidate_planar_contact_envelopes": [
+          {
+            "member_id": "front_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "bounds_xy_mm": [
+              [
+                390.0,
+                -340.0
+              ],
+              [
+                500.0,
+                -260.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              110.0,
+              80.0
+            ],
+            "area_mm2": 8800.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          },
+          {
+            "member_id": "rear_base_longitudinal_proxy",
+            "member_group": "longitudinal_base",
+            "bounds_xy_mm": [
+              [
+                390.0,
+                260.0
+              ],
+              [
+                500.0,
+                340.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              110.0,
+              80.0
+            ],
+            "area_mm2": 8800.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          },
+          {
+            "member_id": "right_base_transverse_proxy",
+            "member_group": "transverse_base",
+            "bounds_xy_mm": [
+              [
+                430.0,
+                -340.0
+              ],
+              [
+                510.0,
+                340.0
+              ]
+            ],
+            "dimensions_xy_mm": [
+              80.0,
+              680.0
+            ],
+            "area_mm2": 54400.0,
+            "interpretation": "NOMINAL_COPLANAR_ENVELOPE_PATCH_ONLY_NOT_A_DESIGNED_CONTACT_OR_LOAD_SHARE"
+          }
+        ],
+        "candidate_contact_patch_area_sum_mm2_not_additive": 72000.0,
+        "visual_anchor_marker_checks": [
+          {
+            "marker_id": "base_anchor_marker_x_+470_y_-275",
+            "marker_vertical_bounds_z_mm": [
+              24.5,
+              29.5
+            ],
+            "clearance_above_candidate_foot_top_mm": 14.5,
+            "interpretation": "VISUAL_MARKER_REMAINS_AT_ITS_EXISTING_Z_AND_IS_NOT_RELOCATED_TO_THE_CANDIDATE_PLATE"
+          },
+          {
+            "marker_id": "base_anchor_marker_x_+470_y_+275",
+            "marker_vertical_bounds_z_mm": [
+              24.5,
+              29.5
+            ],
+            "clearance_above_candidate_foot_top_mm": 14.5,
+            "interpretation": "VISUAL_MARKER_REMAINS_AT_ITS_EXISTING_Z_AND_IS_NOT_RELOCATED_TO_THE_CANDIDATE_PLATE"
+          }
+        ],
+        "decorative_floor_check": {
+          "floor_top_z_mm": -6.0,
+          "candidate_foot_bottom_z_mm": -10.0,
+          "signed_clearance_mm": -4.0,
+          "vertical_overlap_mm": 4.0,
+          "proxy_overlap_volume_mm3": 435200.0,
+          "interpretation": "DECORATIVE_SCENE_FLOOR_ONLY_NOT_A_PHYSICAL_SLAB_OR_SUPPORT_BOUNDARY"
+        }
+      }
+    ]
+  },
+  "global_constraints_and_warnings": [
+    "This scenario only translates existing proxy envelopes; it does not define a real baseplate, member cut, weld, bolt, anchor, material, tolerance or load path.",
+    "The base-frame member proxies still have their own four pairwise intersections; the candidate contact-patch areas are therefore not additive and cannot be used for load distribution.",
+    "The candidate foot envelopes overlap the decorative studio floor by 4 mm in Z. The studio floor is not a physical slab; the visual scene datum would need separate treatment if this candidate were ever rendered.",
+    "The four visual anchor markers remain at their current Z locations and sit 14.5 mm above the candidate foot top face; they are not relocated or converted into holes or anchors.",
+    "A zero-gap AABB face coincidence is not proof of real contact, fit-up, weldability, bolt access, bearing pressure or structural capacity.",
+    "No CAD source or manifest geometry is modified by this audit."
+  ],
+  "decision": "KEEP_CURRENT_CAD_UNCHANGED_PENDING_REAL_BASE_FOOT_AND_FRAME_INTERFACE_DEFINITION"
+}
