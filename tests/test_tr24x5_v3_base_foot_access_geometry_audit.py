@@ -273,6 +273,61 @@ def test_inverted_nonfinite_and_boolean_bounds_are_rejected():
         assert result["issues"]
 
 
+def test_region_identifiers_and_source_references_must_be_strings():
+    for region_field, value, expected_issue in (
+        ("id", {"id": "not-a-string"}, "ACCESS_REGION_ID_NOT_A_STRING"),
+        ("source_reference", ["cad/file.step"], "ACCESS_REGION_SOURCE_REFERENCE_NOT_A_STRING"),
+    ):
+        check = valid_check()
+        check["access_region"][region_field] = value
+        result = module().audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert expected_issue in result["issues"]
+        assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_registration_evidence_references_must_be_strings():
+    for field, value, expected_issue in (
+        ("transform_reference", {"ref": "cad/transform"}, "ACCESS_REGION_TRANSFORM_REFERENCE_NOT_A_STRING"),
+        ("registration_evidence_reference", 123, "ACCESS_REGION_REGISTRATION_EVIDENCE_REFERENCE_NOT_A_STRING"),
+        ("registration_tolerance_source_reference", ["metrology/procedure"], "ACCESS_REGION_REGISTRATION_TOLERANCE_SOURCE_REFERENCE_NOT_A_STRING"),
+    ):
+        check = valid_check()
+        region = _local_registration_region()
+        region[field] = value
+        check["access_region"] = region
+        result = module().audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert expected_issue in result["issues"]
+        assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_reviewer_and_requirement_reference_must_be_strings():
+    check = valid_check()
+    check["reviewer"] = {"name": "Reviewer"}
+    check["requirement_source_reference"] = 99
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "REVIEWER_NOT_A_STRING" in result["issues"]
+    assert "REQUIREMENT_SOURCE_REFERENCE_NOT_A_STRING" in result["issues"]
+
+
+def test_evidence_references_wrong_container_type_is_not_reported_as_missing():
+    check = valid_check()
+    check["evidence_references"] = {"report": "evidence.pdf"}
+    result = module().audit_check(check, "A", 0)
+    assert "EVIDENCE_REFERENCES_NOT_A_LIST" in result["issues"]
+    assert "evidence_references" not in result["missing_fields"]
+
+
+def test_not_applicable_reason_must_be_a_nonempty_string():
+    check = valid_check()
+    check["review_status"] = "NOT_APPLICABLE"
+    check["not_applicable_reason"] = {"reason": "not required"}
+    result = module().audit_check(check, "A", 0)
+    assert "NOT_APPLICABLE_REASON_NOT_A_STRING" in result["issues"]
+
+
 def test_missing_fields_are_reported_without_claiming_any_clearance():
     check = valid_check()
     check["reviewer"] = "  "

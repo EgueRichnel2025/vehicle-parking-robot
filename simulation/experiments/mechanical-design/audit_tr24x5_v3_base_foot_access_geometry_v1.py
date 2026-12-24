@@ -74,6 +74,23 @@ def empty_frame_info() -> dict[str, Any]:
     }
 
 
+def _validate_text_field(
+    value: Any,
+    missing_field: str,
+    invalid_issue: str,
+    missing: list[str],
+    issues: list[str],
+) -> bool:
+    """Require a non-empty string for an auditable identifier or evidence reference."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        missing.append(missing_field)
+        return False
+    if not isinstance(value, str):
+        issues.append(invalid_issue)
+        return False
+    return True
+
+
 def is_filled(value: Any) -> bool:
     if value is None:
         return False
@@ -366,8 +383,13 @@ def parse_bounds(
     if not isinstance(region, dict):
         return None, None, [f"{label}"], [f"{label.upper()}_NOT_AN_OBJECT"], frame_info
     for field in ("id", "source_reference"):
-        if not is_filled(region.get(field)):
-            missing.append(f"{label}.{field}")
+        _validate_text_field(
+            region.get(field),
+            f"{label}.{field}",
+            f"{label.upper()}_{field.upper()}_NOT_A_STRING",
+            missing,
+            issues,
+        )
     authority = region.get("geometry_authority")
     if authority in (None, "", "NOT_VERIFIED"):
         missing.append(f"{label}.geometry_authority")
@@ -423,20 +445,35 @@ def parse_bounds(
     elif isinstance(coordinate_frame, str) and coordinate_frame.strip():
         if not is_filled(transform):
             missing.append(f"{label}.transform_to_v3_portal_global")
-        if not is_filled(transform_reference):
-            missing.append(f"{label}.transform_reference")
+        _validate_text_field(
+            transform_reference,
+            f"{label}.transform_reference",
+            f"{label.upper()}_TRANSFORM_REFERENCE_NOT_A_STRING",
+            missing,
+            issues,
+        )
         if transform_authority in (None, "", "NOT_VERIFIED"):
             missing.append(f"{label}.transform_authority")
         elif transform_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_TRANSFORM_AUTHORITY_NOT_VERIFIED")
-        if not is_filled(registration_evidence):
-            missing.append(f"{label}.registration_evidence_reference")
+        _validate_text_field(
+            registration_evidence,
+            f"{label}.registration_evidence_reference",
+            f"{label.upper()}_REGISTRATION_EVIDENCE_REFERENCE_NOT_A_STRING",
+            missing,
+            issues,
+        )
         if registration_authority in (None, "", "NOT_VERIFIED"):
             missing.append(f"{label}.registration_authority")
         elif registration_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_REGISTRATION_AUTHORITY_NOT_VERIFIED")
-        if not is_filled(registration_tolerance_source):
-            missing.append(f"{label}.registration_tolerance_source_reference")
+        _validate_text_field(
+            registration_tolerance_source,
+            f"{label}.registration_tolerance_source_reference",
+            f"{label.upper()}_REGISTRATION_TOLERANCE_SOURCE_REFERENCE_NOT_A_STRING",
+            missing,
+            issues,
+        )
         if is_filled(transform):
             registration_metrics, registration_missing, registration_issues = verify_transform_registration(
                 transform, registration_point_pairs, registration_tolerance
@@ -543,8 +580,9 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     declared = check.get("review_status")
     if declared not in REVIEW_STATUSES:
         issues.append("UNKNOWN_DECLARED_REVIEW_STATUS")
-    if not is_filled(check.get("reviewer")):
-        missing.append("reviewer")
+    _validate_text_field(
+        check.get("reviewer"), "reviewer", "REVIEWER_NOT_A_STRING", missing, issues
+    )
     review_date = check.get("review_date")
     if not is_filled(review_date):
         missing.append("review_date")
@@ -556,12 +594,21 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         except ValueError:
             issues.append("INVALID_REVIEW_DATE")
     evidence = check.get("evidence_references")
-    if not isinstance(evidence, list) or not evidence:
+    if evidence is None or evidence == []:
         missing.append("evidence_references")
+    elif not isinstance(evidence, list):
+        issues.append("EVIDENCE_REFERENCES_NOT_A_LIST")
     elif any(not isinstance(item, str) or not item.strip() for item in evidence):
         issues.append("EMPTY_OR_INVALID_EVIDENCE_REFERENCE")
     if declared == "NOT_APPLICABLE":
-        if not is_filled(check.get("not_applicable_reason")):
+        not_applicable_reason = check.get("not_applicable_reason")
+        if not isinstance(not_applicable_reason, str):
+            issues.append(
+                "NOT_APPLICABLE_REASON_MISSING"
+                if not_applicable_reason is None
+                else "NOT_APPLICABLE_REASON_NOT_A_STRING"
+            )
+        elif not not_applicable_reason.strip():
             issues.append("NOT_APPLICABLE_REASON_MISSING")
         result = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT" if issues else ("BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE" if missing else "NOT_APPLICABLE_JUSTIFIED")
         return {
@@ -587,8 +634,13 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     if required is not None:
         if required_value is None or required_value < 0.0:
             issues.append("INVALID_REQUIRED_CLEARANCE_MM")
-        if not is_filled(requirement_source):
-            missing.append("requirement_source_reference")
+        _validate_text_field(
+            requirement_source,
+            "requirement_source_reference",
+            "REQUIREMENT_SOURCE_REFERENCE_NOT_A_STRING",
+            missing,
+            issues,
+        )
     metrics = None
     result = "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     if issues:
