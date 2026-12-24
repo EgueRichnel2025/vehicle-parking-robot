@@ -1020,6 +1020,12 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_pair_count",
         "access_registration_paired_cross_frame_repeatability_covariance_rank",
         "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+        "access_registration_paired_cross_frame_repeatability_covariance_rank_deficiency",
+        "access_registration_paired_cross_frame_repeatability_covariance_rank_review_status",
+        "access_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank",
+        "access_registration_paired_cross_frame_repeatability_covariance_condition_number",
+        "access_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2",
+        "access_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2",
         "access_registration_paired_cross_frame_repeatability_shared_component_ids",
         "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
         "access_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
@@ -1029,6 +1035,12 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "obstruction_registration_paired_cross_frame_repeatability_pair_count",
         "obstruction_registration_paired_cross_frame_repeatability_covariance_rank",
         "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_deficiency",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_review_status",
+        "obstruction_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_condition_number",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2",
         "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids",
         "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
         "obstruction_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
@@ -2200,6 +2212,10 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert metrics["registration_paired_cross_frame_repeatability_campaign_id"] == "TR24-CROSS-FRAME-PAIRED-TEST-001"
     assert metrics["registration_paired_cross_frame_repeatability_pair_count"] == 4
     assert metrics["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"] == 3
+    assert metrics["registration_paired_cross_frame_repeatability_covariance_rank_deficiency"] == 5
+    assert metrics["registration_paired_cross_frame_repeatability_covariance_rank_review_status"] == "RANK_DEFICIENT_REQUIRES_METROLOGIST_REVIEW"
+    assert metrics["registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank"] == 7
+    assert metrics["registration_paired_cross_frame_repeatability_covariance_condition_number"] is None
     assert len(metrics["registration_paired_cross_frame_repeatability_cross_covariance_mm2"]) == 3
     assert metrics["registration_paired_cross_frame_repeatability_stationarity_diagnostic_status"] == "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION"
     assert len(metrics["registration_paired_cross_frame_repeatability_trend_diagnostics"]) == 6
