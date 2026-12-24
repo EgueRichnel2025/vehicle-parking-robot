@@ -587,3 +587,6 @@ def test_registration_point_evidence_references_are_preserved_in_results():
     assert info["registration_point_evidence_references"] == [
         "test-evidence/P1", "test-evidence/P2", "test-evidence/P3", "test-evidence/P4"
     ]
+    assert info["registration_point_residuals_mm"][0] == {
+        "point_id": "P1", "evidence_reference": "test-evidence/P1", "residual_mm": 0.0
+    }

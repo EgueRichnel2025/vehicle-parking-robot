@@ -56,7 +56,7 @@ Même une vérification AABB positive ne prouve ni soudabilité, ni inspectabili
 - Export CSV : `simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1/tr24x5_v3_base_foot_access_geometry_audit_v1.csv`
 - Tests : `tests/test_tr24x5_v3_base_foot_access_geometry_template.py` et `tests/test_tr24x5_v3_base_foot_access_geometry_audit.py`
 
-Le JSON conserve les identifiants des points de recalage, la référence de preuve propre à chaque point, chaque résidu individuel, le résidu maximal, le résidu RMS, la tolérance et les références d’autorité/preuve. Le CSV expose ces éléments sous forme de colonnes synthétiques pour le tri et la revue. Une référence globale de recalage ne remplace pas les références de preuve individuelles des points.
+Le JSON conserve les identifiants des points de recalage, la référence de preuve propre à chaque point, associée directement à son résidu individuel, le résidu maximal, le résidu RMS, la tolérance et les références d’autorité/preuve. Le CSV expose ces éléments sous forme de colonnes synthétiques pour le tri et la revue. Une référence globale de recalage ne remplace pas les références de preuve individuelles des points.
 
 ## Baseline et régénération
 

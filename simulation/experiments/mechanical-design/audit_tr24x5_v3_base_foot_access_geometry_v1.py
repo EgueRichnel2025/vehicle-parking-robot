@@ -233,8 +233,8 @@ def verify_transform_registration(
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     metrics["registration_point_residuals_mm"] = [
-        {"point_id": point_id, "residual_mm": residual}
-        for point_id, residual in zip(point_ids, residuals)
+        {"point_id": point_id, "evidence_reference": evidence_reference, "residual_mm": residual}
+        for point_id, evidence_reference, residual in zip(point_ids, point_evidence_references, residuals)
     ]
     if len(point_pairs) < 4:
         metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
@@ -621,7 +621,7 @@ def build() -> dict[str, Any]:
                     "access_registration_tolerance_source_reference": check["access_coordinate_transform"]["registration_tolerance_source_reference"],
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
                     "access_registration_point_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_evidence_references"]),
-                    "access_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["access_coordinate_transform"]["registration_point_residuals_mm"]),
+                    "access_registration_point_residuals_mm": json.dumps(check["access_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
                     "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
@@ -635,7 +635,7 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_tolerance_source_reference": check["obstruction_coordinate_transform"]["registration_tolerance_source_reference"],
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
                     "obstruction_registration_point_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_evidence_references"]),
-                    "obstruction_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["obstruction_coordinate_transform"]["registration_point_residuals_mm"]),
+                    "obstruction_registration_point_residuals_mm": json.dumps(check["obstruction_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
                     "missing_fields": ";".join(check["missing_fields"]),
                     "issues": ";".join(check["issues"]),
