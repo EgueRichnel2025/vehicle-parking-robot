@@ -2406,6 +2406,10 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert combined["status"] == "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RESIDUAL_DEGREES_OF_FREEDOM"
     assert combined["available"] is False
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_status"] == combined["status"]
+    assert metrics["registration_paired_cross_frame_repeatability_residual_diagnostics_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_residual_nonlinearity_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_residual_interaction_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"

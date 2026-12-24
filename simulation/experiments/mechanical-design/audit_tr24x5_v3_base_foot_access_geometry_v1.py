@@ -77,6 +77,10 @@ def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
         "registration_paired_cross_frame_repeatability_combined_context_covariance_status": None,
         "registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": None,
         "registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_residual_diagnostics_status": None,
+        "registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": None,
+        "registration_paired_cross_frame_repeatability_residual_nonlinearity_status": None,
+        "registration_paired_cross_frame_repeatability_residual_interaction_status": None,
         "registration_paired_cross_frame_repeatability_change_point_status": None,
         "registration_paired_cross_frame_repeatability_change_point_diagnostics": None,
         "registration_paired_cross_frame_repeatability_sequential_dependence_status": None,
@@ -1029,6 +1033,22 @@ def _evaluate_optional_paired_cross_frame_repeatability_campaign(
         ),
         "registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": (
             (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("covariance_comparison") or {}).get("cross_frame_covariance_relative_frobenius_change")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_diagnostics_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("heteroscedasticity_screen", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_nonlinearity_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("nonlinearity_screen", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_interaction_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("interaction_screen", {}).get("status")
             if isinstance(candidate, dict) else None
         ),
         "registration_paired_cross_frame_repeatability_change_point_status": candidate.get("change_point_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
@@ -2599,6 +2619,10 @@ def build() -> dict[str, Any]:
             "access_registration_paired_cross_frame_repeatability_combined_context_covariance_status",
             "access_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change",
             "access_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_residual_diagnostics_status",
+            "access_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status",
+            "access_registration_paired_cross_frame_repeatability_residual_nonlinearity_status",
+            "access_registration_paired_cross_frame_repeatability_residual_interaction_status",
             "access_registration_paired_cross_frame_repeatability_change_point_status",
             "access_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "access_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -2757,6 +2781,10 @@ def build() -> dict[str, Any]:
             "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_status",
             "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change",
             "obstruction_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_diagnostics_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_nonlinearity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_interaction_status",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_status",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -2954,6 +2982,10 @@ def build() -> dict[str, Any]:
                     "access_registration_paired_cross_frame_repeatability_combined_context_covariance_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_status"],
                     "access_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"],
                     "access_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_residual_diagnostics_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_diagnostics_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_nonlinearity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_nonlinearity_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_interaction_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_interaction_status"],
                     "access_registration_paired_cross_frame_repeatability_change_point_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "access_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
@@ -3140,6 +3172,10 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"],
                     "obstruction_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_diagnostics_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_diagnostics_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_nonlinearity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_nonlinearity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_interaction_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_interaction_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
