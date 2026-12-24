@@ -49,6 +49,14 @@ Un changement depuis la paire précédente peut être déclaré avec `interventi
 
 Ces résultats ne sont ni une correction thermique, ni une analyse causale : température, humidité, pression, ordre d'acquisition et changements de montage peuvent être confondus. Le logiciel ne recentre, ne corrige et ne rejette aucune coordonnée. Une transition de configuration doit être examinée au regard du protocole ; si elle modifie l'instrument, la méthode, le repère ou les conditions fixes de campagne, elle exige l'arrêt et la création d'une campagne distincte selon la revue métrologique.
 
+## Dépistage descriptif des ruptures de niveau
+
+À partir de six paires complètes, l'estimateur examine chaque coordonnée sur la séquence d'acquisition et recherche un unique point de séparation, avec au moins trois paires avant et trois après. Il compare la somme des carrés des résidus du modèle constant sur toute la campagne, du modèle linéaire en fonction de `acquisition_sequence` et du modèle à deux moyennes constantes séparées par une rupture. Le point qui minimise le résidu du modèle à deux segments est rapporté avec les identifiants et séquences qui encadrent la rupture, les moyennes avant/après, le saut de niveau, la réduction de SSE et la statistique CUSUM de niveau (en mm).
+
+Le candidat de rupture est rapproché des interventions déclarées et des changements observés de `setup_state_id` ou `mounting_state_id` à la frontière de la première paire après la rupture. Cette concordance est un signal de revue, pas une preuve causale. Le rapport ne calcule volontairement aucune p-value ni seuil de significativité : avec des campagnes courtes et des hypothèses de dépendance ou de distribution non établies, le résultat sert à localiser une rupture potentielle, non à certifier qu'elle existe. Une tendance linéaire peut mieux expliquer les résidus qu'un saut de niveau ; les deux ajustements sont comparés sans imposer de segmentation.
+
+L'analyse est indisponible avant six paires complètes et ne supprime, ne corrige, ne segmente ni ne repondère aucune observation. Les diagnostics de rupture, de tendance, d'environnement et d'événements doivent être examinés ensemble avec les données natives. Une frontière détectée sans événement documenté doit aussi être investiguée ; l'absence d'événement déclaré n'est pas la preuve qu'aucun changement physique n'a eu lieu.
+
 ## Incertitude bootstrap facultative de la covariance croisée
 
 Une configuration `bootstrap` facultative peut demander des intervalles percentile pour chaque entrée de la covariance croisée local/portail-global. Elle est désactivée par défaut (`enabled: false`) et n'est jamais déduite automatiquement de la simple présence d'une preuve d'indépendance.
