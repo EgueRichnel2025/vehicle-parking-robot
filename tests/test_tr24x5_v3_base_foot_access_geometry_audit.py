@@ -545,6 +545,29 @@ def _synthetic_uncertainty_evidence_batch(source_model):
                     "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
                     "assessed_on": "2026-12-24",
                 })
+    sensitivity_evidence_records = []
+    for block in source_model["source_blocks"]:
+        for effect in block["effects"]:
+            for parameter_id, coefficient, unit in zip(
+                block["source_parameter_ids"],
+                effect["sensitivity_coefficients"],
+                effect["sensitivity_coefficient_units"],
+            ):
+                sensitivity_evidence_records.append({
+                    "sensitivity_evidence_record_id": f"SYNTHETIC-SENS-{block['source_id']}-{effect['target_parameter']}-{parameter_id}",
+                    "source_id": block["source_id"],
+                    "target_parameter": effect["target_parameter"],
+                    "source_parameter_id": parameter_id,
+                    "reported_sensitivity_coefficient": float(coefficient),
+                    "coefficient_relationship": "ZERO_SENSITIVITY_SUPPORTED" if float(coefficient) == 0.0 else "NONZERO_SENSITIVITY_MODELLED",
+                    "unit": unit,
+                    "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                    "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-sensitivity-evidence",
+                    "document_locator": f"synthetic-sensitivity:{block['source_id']}:{effect['target_parameter']}:{parameter_id}",
+                    "sensitivity_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{block['source_id']}-sensitivity-basis",
+                    "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                    "assessed_on": "2026-12-24",
+                })
     return {
         "schema": "tr24x5_v3_uncertainty_evidence_batch_v1",
         "source_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-joint-source-model",
@@ -552,6 +575,7 @@ def _synthetic_uncertainty_evidence_batch(source_model):
         "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
         "evidence_records": evidence_records,
         "covariance_evidence_records": covariance_evidence_records,
+        "sensitivity_evidence_records": sensitivity_evidence_records,
     }
 
 
@@ -606,6 +630,29 @@ def _refresh_uncertainty_evidence_batch(evaluation):
                     "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-covariance-evidence",
                     "document_locator": f"synthetic-covariance:{block['source_id']}:{row}:{column}",
                     "covariance_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{block['source_id']}-covariance-basis",
+                    "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                    "assessed_on": "2026-12-24",
+                })
+    batch["sensitivity_evidence_records"] = []
+    for block in source_model["source_blocks"]:
+        for effect in block.get("effects", []):
+            for parameter_id, coefficient, unit in zip(
+                block["source_parameter_ids"], effect["sensitivity_coefficients"], effect["sensitivity_coefficient_units"],
+            ):
+                if isinstance(coefficient, bool) or not isinstance(coefficient, (int, float)) or not math.isfinite(float(coefficient)):
+                    continue
+                batch["sensitivity_evidence_records"].append({
+                    "sensitivity_evidence_record_id": f"SYNTHETIC-SENS-{block['source_id']}-{effect['target_parameter']}-{parameter_id}",
+                    "source_id": block["source_id"],
+                    "target_parameter": effect["target_parameter"],
+                    "source_parameter_id": parameter_id,
+                    "reported_sensitivity_coefficient": float(coefficient),
+                    "coefficient_relationship": "ZERO_SENSITIVITY_SUPPORTED" if float(coefficient) == 0.0 else "NONZERO_SENSITIVITY_MODELLED",
+                    "unit": unit,
+                    "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                    "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-sensitivity-evidence",
+                    "document_locator": f"synthetic-sensitivity:{block['source_id']}:{effect['target_parameter']}:{parameter_id}",
+                    "sensitivity_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{block['source_id']}-sensitivity-basis",
                     "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
                     "assessed_on": "2026-12-24",
                 })
@@ -1069,6 +1116,22 @@ def test_local_registration_requires_evidence_for_every_full_covariance_pair(tmp
     assert info["transform_applied"] is False
 
 
+def test_local_registration_requires_evidence_for_each_sensitivity_coefficient(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    records = evaluation["uncertainty_evidence_batch"]["sensitivity_evidence_records"]
+    assert records
+    records.pop()
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_uncertainty_evidence_batch_status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert any("sensitivity_evidence_for_target_source_pair" in item for item in result["missing_fields"])
+    assert info["transform_applied"] is False
+
+
 def test_joint_monte_carlo_upper_coverage_limit_above_tolerance_blocks_registration(tmp_path):
     audit = module()
     check = valid_check()
@@ -1358,6 +1421,10 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_evidence_covariance_record_count"] == 0
     assert info["registration_uncertainty_evidence_normalized_covariance_record_count"] == 0
     assert info["registration_uncertainty_normalized_covariance_records"] == []
+    assert info["registration_uncertainty_sensitivity_evidence_record_count"] > 0
+    assert info["registration_uncertainty_normalized_sensitivity_evidence_record_count"] == info["registration_uncertainty_sensitivity_evidence_record_count"]
+    assert info["registration_uncertainty_zero_sensitivity_evidence_count"] > 0
+    assert info["registration_uncertainty_nonzero_sensitivity_evidence_count"] > 0
     assert info["registration_systematic_source_register_effect_count"] == 2
     assert info["registration_systematic_source_register_physical_source_count"] == 2
     assert len(info["registration_systematic_source_register_sha256"]) == 64
