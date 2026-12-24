@@ -5,7 +5,7 @@
 
 Le registre `simulation/inputs/mechanical-design/tr24x5_v3_geometric_measurement_quality_input_template_v1.json` et son audit vérifient la complétude et la cohérence des relevés de coordonnées avant leur réutilisation dans les contrôles géométriques du banc TR24×5 V3.
 
-Le lot contient un seul repère de coordonnées explicite et utilise exclusivement le millimètre (`mm`). Les coordonnées locales et portail-global doivent être traitées dans des lots distincts. Chaque mesure identifie le point, l'élément géométrique, l'opérateur, la date, la méthode, l'instrument et les références de preuve.
+Le lot contient un seul repère de coordonnées explicite et utilise exclusivement le millimètre (`mm`). Les coordonnées locales et portail-global doivent être traitées dans des lots distincts. Chaque mesure identifie le point, l'élément géométrique, l'opérateur, la date, une session de mesure, la méthode, l'instrument, la référence des conditions opératoires et les références de preuve.
 
 ## Registre des instruments
 
@@ -19,6 +19,7 @@ Chaque observation doit comporter :
 
 - un `measurement_id` unique, un `point_id` et un `feature_id` ;
 - une date ISO `YYYY-MM-DD`, un opérateur, une méthode et un `instrument_id` enregistré ;
+- un `measurement_session_id` qui identifie une session courte et stable, ainsi qu'une `operating_conditions_reference` qui pointe vers l'enregistrement des conditions et de la configuration de mesure ;
 - trois coordonnées numériques finies `xyz_mm` ;
 - une `estimated_uncertainty_mm` finie et non négative, son type (`uncertainty_type`), sa base (`uncertainty_basis`) et une référence documentaire dédiée ;
 - pour une `EXPANDED_UNCERTAINTY`, un facteur de couverture positif `uncertainty_coverage_factor` ; ce champ doit rester nul pour une `STANDARD_UNCERTAINTY` ;
@@ -32,7 +33,11 @@ Les seuils restent facultatifs. `maximum_estimated_uncertainty_mm` et `maximum_r
 
 Une enveloppe de coordonnées `coordinate_bounds` peut également être fournie. Elle doit contenir les deux coins XYZ et une référence. Elle sert uniquement de filtre contre les coordonnées hors du domaine explicitement documenté ; aucune plage physique n'est déduite automatiquement.
 
-Les répétitions sont regroupées par couple `(point_id, feature_id)`. Pour les observations dont les références et la calibration documentaire sont complètes, la répétabilité est la distance 3D maximale entre toutes les paires de coordonnées du groupe. Le minimum de répétitions porte uniquement sur les observations dont les coordonnées, les références et les contrôles de l'instrument sont complets. Si un seuil de répétabilité est défini, au moins deux répétitions doivent être exigées.
+Les observations sont d'abord regroupées par `(point_id, feature_id)`, puis réparties en groupes de conditions de répétabilité fixes. Un même groupe exige les mêmes date, `measurement_session_id`, opérateur, `instrument_id`, méthode et `operating_conditions_reference` ; le `site_name` est commun au lot. Pour chaque groupe possédant au moins deux observations complètes, la plage de répétabilité est la distance 3D maximale entre toutes les paires de coordonnées de ce groupe. La synthèse par point expose le nombre de groupes, le nombre de groupes évalués, la plage maximale observée dans un groupe et les résultats détaillés par groupe.
+
+Le minimum `minimum_repetitions_per_point` doit être atteint dans un même groupe de conditions fixes, et non en additionnant des mesures issues de plusieurs opérateurs, instruments, méthodes, sessions ou conditions opératoires. Lorsque plusieurs mesures existent mais qu'aucun groupe ne contient assez de répétitions, le statut indique `NOT_COMPUTABLE_NO_REPEATED_CONDITIONS` et le lot reste bloqué si le minimum déclaré n'est pas atteint dans un groupe. Les mesures sous conditions différentes restent distinctes : cet audit ne calcule pas leur précision intermédiaire ni leur reproductibilité.
+
+La session et la référence des conditions sont des déclarations de traçabilité ; le script ne vérifie pas à lui seul que la session était réellement courte ou que les conditions physiques sont restées inchangées. Le contenu des journaux de conditions doit être examiné par un responsable métrologie. Cette règle de regroupement suit le principe de la condition de répétabilité du VIM, entrée 2.20 : https://jcgm.bipm.org/vim/en/2.20.html. La répétabilité observée reste descriptive et ne remplace pas une étude de système de mesure ni un budget d'incertitude.
 
 ## Statuts produits
 
@@ -55,7 +60,7 @@ python3 -m pytest -q tests/test_tr24x5_v3_geometric_measurement_quality.py
 
 Le script produit :
 
-- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_audit_v1.json` : synthèse du lot, états instrumentaux, résultats par observation, répétabilité par point et limites ;
-- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_records_v1.csv` : export tabulaire des observations, coordonnées, calibration, incertitude et éventuels échecs de limites.
+- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_audit_v1.json` : synthèse du lot, états instrumentaux, résultats par observation, répétabilité par groupes de conditions, synthèse par point et limites ;
+- `simulation/results/tr24x5_v3_geometric_measurement_quality_v1/tr24x5_v3_geometric_measurement_quality_records_v1.csv` : export tabulaire des observations, coordonnées, session, conditions opératoires, calibration, incertitude et éventuels échecs de limites.
 
 Le formulaire fourni est volontairement vierge. Il ne contient aucune mesure, aucun instrument et aucun seuil physique supposé.
