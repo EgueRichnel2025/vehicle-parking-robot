@@ -19,6 +19,7 @@ EVIDENCE_TYPES = {
     "ENVIRONMENTAL_LOG", "ENGINEERING_MODEL", "OTHER_TRACEABLE_EVIDENCE",
 }
 DISTRIBUTIONS = {"RECTANGULAR", "TRIANGULAR"}
+COVARIANCE_RELATIONSHIPS = {"NONZERO_COVARIANCE_MODELLED", "ZERO_COVARIANCE_SUPPORTED"}
 
 
 def _text(value: Any) -> bool:
@@ -96,8 +97,9 @@ def normalize_uncertainty_evidence_batch(
 
     One evidence record is required for every random source parameter. For a
     diagonal block the normalized value must equal its source standard
-    uncertainty. For a full covariance block it must equal sqrt(C[j,j]); the
-    off-diagonal covariance still requires its separate covariance evidence.
+    uncertainty. For a full covariance block it must equal sqrt(C[j,j]); every
+    off-diagonal term, including a claimed zero covariance, requires an explicit
+    paired covariance-evidence record and matching compound unit.
     """
     result: dict[str, Any] = {
         "schema": SCHEMA,
@@ -111,6 +113,11 @@ def normalize_uncertainty_evidence_batch(
         "expanded_uncertainty_conversion_count": 0,
         "maximum_error_bound_conversion_count": 0,
         "source_parameter_count": 0,
+        "covariance_evidence_record_count": 0,
+        "normalized_covariance_record_count": 0,
+        "zero_covariance_evidence_count": 0,
+        "nonzero_covariance_evidence_count": 0,
+        "normalized_covariance_records": [],
         "normalized_records": [],
         "missing": [],
         "issues": [],
@@ -179,6 +186,45 @@ def normalize_uncertainty_evidence_batch(
             if key in expected:
                 issues.append(f"DUPLICATE_EXPECTED_SOURCE_PARAMETER:{source_id}:{parameter_id}")
             expected[key] = {"unit": unit, "block": block, "index": len(expected)}
+
+    expected_covariance: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for block in blocks:
+        if not isinstance(block, dict) or not _text(block.get("source_id")):
+            continue
+        if block.get("within_block_relationship") != "FULL_COVARIANCE_MATRIX":
+            continue
+        source_id = block["source_id"].strip()
+        parameter_ids = block.get("source_parameter_ids")
+        parameter_units = block.get("source_parameter_units")
+        matrix = block.get("source_covariance_matrix")
+        if (
+            not isinstance(parameter_ids, list)
+            or not isinstance(parameter_units, list)
+            or any(not _text(item) for item in parameter_ids)
+            or any(not _text(item) for item in parameter_units)
+        ):
+            continue
+        dimension = len(parameter_ids)
+        if (
+            len(parameter_units) != dimension
+            or not isinstance(matrix, list)
+            or len(matrix) != dimension
+            or any(not isinstance(row, list) or len(row) != dimension for row in matrix)
+        ):
+            missing.append(f"source_blocks[{source_id}].valid_source_covariance_matrix")
+            continue
+        for i in range(dimension):
+            for j in range(i + 1, dimension):
+                key = (source_id, parameter_ids[i], parameter_ids[j])
+                if key in expected_covariance:
+                    issues.append(f"DUPLICATE_EXPECTED_SOURCE_COVARIANCE_TERM:{source_id}:{parameter_ids[i]}:{parameter_ids[j]}")
+                expected_covariance[key] = {
+                    "value": matrix[i][j],
+                    "unit": f"{parameter_units[i]}*{parameter_units[j]}",
+                    "block": block,
+                    "row_index": i,
+                    "column_index": j,
+                }
 
     records = batch.get("evidence_records")
     if not isinstance(records, list):
@@ -302,6 +348,114 @@ def normalize_uncertainty_evidence_batch(
         ):
             issues.append(f"NORMALIZED_EVIDENCE_DOES_NOT_MATCH_SOURCE_MODEL:{source_id}:{parameter_id}")
 
+    covariance_records = batch.get("covariance_evidence_records")
+    if not isinstance(covariance_records, list):
+        missing.append("uncertainty_evidence_batch.covariance_evidence_records")
+        covariance_records = []
+    result["covariance_evidence_record_count"] = len(covariance_records)
+    seen_covariance_ids: set[str] = set()
+    seen_covariance_terms: set[tuple[str, str, str]] = set()
+    normalized_covariance_records: list[dict[str, Any]] = []
+    for index, record in enumerate(covariance_records):
+        prefix = f"covariance_evidence_records[{index}]"
+        if not isinstance(record, dict):
+            issues.append(f"{prefix}_NOT_AN_OBJECT")
+            continue
+        record_id = record.get("covariance_evidence_record_id")
+        source_id = record.get("source_id")
+        parameter_a = record.get("source_parameter_id_a")
+        parameter_b = record.get("source_parameter_id_b")
+        if not _text(record_id):
+            missing.append(f"{prefix}.covariance_evidence_record_id")
+        elif record_id.strip() in seen_covariance_ids:
+            issues.append(f"DUPLICATE_COVARIANCE_EVIDENCE_RECORD_ID:{record_id}")
+        else:
+            seen_covariance_ids.add(record_id.strip())
+        if not _text(source_id) or not _text(parameter_a) or not _text(parameter_b):
+            missing.append(f"{prefix}.source_id_or_parameter_pair")
+            continue
+        key = (source_id.strip(), parameter_a.strip(), parameter_b.strip())
+        reversed_key = (source_id.strip(), parameter_b.strip(), parameter_a.strip())
+        if key not in expected_covariance and reversed_key in expected_covariance:
+            issues.append(f"COVARIANCE_PARAMETER_PAIR_NOT_CANONICAL_ORDER:{source_id}:{parameter_a}:{parameter_b}")
+            continue
+        if key in seen_covariance_terms:
+            issues.append(f"DUPLICATE_SOURCE_COVARIANCE_EVIDENCE:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        seen_covariance_terms.add(key)
+        expected_term = expected_covariance.get(key)
+        if expected_term is None:
+            issues.append(f"COVARIANCE_EVIDENCE_REFERENCES_UNKNOWN_OR_UNEXPECTED_TERM:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        value = record.get("reported_covariance")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            issues.append(f"INVALID_REPORTED_COVARIANCE_VALUE:{record_id}")
+            continue
+        relationship = record.get("covariance_relationship")
+        if not isinstance(relationship, str) or relationship not in COVARIANCE_RELATIONSHIPS:
+            issues.append(f"INVALID_COVARIANCE_RELATIONSHIP:{record_id}")
+        elif relationship == "ZERO_COVARIANCE_SUPPORTED" and float(value) != 0.0:
+            issues.append(f"ZERO_COVARIANCE_DECLARATION_HAS_NONZERO_VALUE:{record_id}")
+        elif relationship == "NONZERO_COVARIANCE_MODELLED" and float(value) == 0.0:
+            issues.append(f"NONZERO_COVARIANCE_DECLARATION_HAS_ZERO_VALUE:{record_id}")
+        if not _text(record.get("unit")):
+            missing.append(f"{prefix}.unit")
+        elif record["unit"].strip() != expected_term["unit"]:
+            issues.append(f"COVARIANCE_UNIT_MISMATCH:{key[0]}:{key[1]}:{key[2]}")
+        for field in ("evidence_type", "evidence_reference", "document_locator", "covariance_basis_reference", "assessed_by", "assessed_on"):
+            if field == "evidence_type":
+                evidence_type = record.get(field)
+                if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
+                    issues.append(f"INVALID_COVARIANCE_EVIDENCE_TYPE:{record_id}")
+            elif not _text(record.get(field)):
+                missing.append(f"{prefix}.{field}")
+        if _text(record.get("assessed_on")):
+            import datetime
+            try:
+                parsed_date = datetime.date.fromisoformat(record["assessed_on"])
+                if parsed_date.isoformat() != record["assessed_on"]:
+                    raise ValueError
+            except ValueError:
+                issues.append(f"INVALID_COVARIANCE_EVIDENCE_ASSESSMENT_DATE:{record_id}")
+        expected_value = expected_term["value"]
+        if (
+            isinstance(expected_value, bool)
+            or not isinstance(expected_value, (int, float))
+            or not math.isfinite(float(expected_value))
+        ):
+            issues.append(f"SOURCE_MODEL_COVARIANCE_VALUE_INVALID:{key[0]}:{key[1]}:{key[2]}")
+            continue
+        if not math.isclose(float(value), float(expected_value), rel_tol=1e-9, abs_tol=1e-15):
+            issues.append(f"REPORTED_COVARIANCE_DOES_NOT_MATCH_SOURCE_MODEL:{key[0]}:{key[1]}:{key[2]}")
+        if float(expected_value) == 0.0:
+            if relationship != "ZERO_COVARIANCE_SUPPORTED":
+                issues.append(f"ZERO_COVARIANCE_REQUIRES_EXPLICIT_SUPPORT:{key[0]}:{key[1]}:{key[2]}")
+            result["zero_covariance_evidence_count"] += 1
+        else:
+            if relationship != "NONZERO_COVARIANCE_MODELLED":
+                issues.append(f"NONZERO_COVARIANCE_REQUIRES_MODELLED_RELATIONSHIP:{key[0]}:{key[1]}:{key[2]}")
+            result["nonzero_covariance_evidence_count"] += 1
+        normalized_covariance_records.append({
+            "covariance_evidence_record_id": record_id.strip() if _text(record_id) else None,
+            "source_id": key[0],
+            "source_parameter_id_a": key[1],
+            "source_parameter_id_b": key[2],
+            "unit": expected_term["unit"],
+            "reported_covariance": float(value),
+            "covariance_relationship": relationship,
+            "evidence_type": record.get("evidence_type"),
+            "evidence_reference": record.get("evidence_reference"),
+            "document_locator": record.get("document_locator"),
+            "covariance_basis_reference": record.get("covariance_basis_reference"),
+            "assessed_by": record.get("assessed_by"),
+            "assessed_on": record.get("assessed_on"),
+        })
+
+    for key in sorted(set(expected_covariance) - seen_covariance_terms):
+        missing.append(f"covariance_evidence_for_source_parameter_pair[{key[0]}:{key[1]}:{key[2]}]")
+
+    result["normalized_covariance_records"] = normalized_covariance_records
+    result["normalized_covariance_record_count"] = len(normalized_covariance_records)
     result["normalized_records"] = normalized_records
     result["normalized_record_count"] = len(normalized_records)
     result["missing"] = sorted(set(missing))

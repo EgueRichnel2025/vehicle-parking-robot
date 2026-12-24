@@ -52,6 +52,7 @@ def _batch(source, records):
         "source_model_sha256": MODEL.canonical_sha256(source),
         "review_authority": "Metrology reviewer",
         "evidence_records": records,
+        "covariance_evidence_records": [],
     }
 
 
@@ -180,8 +181,26 @@ def test_full_covariance_diagonal_is_reconciled_without_inventing_correlations()
         }],
     }
     records = [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)]
-    result = MODEL.normalize_uncertainty_evidence_batch(_batch(source, records), source)
+    batch = _batch(source, records)
+    batch["covariance_evidence_records"] = [{
+        "covariance_evidence_record_id": "covariance-offset-scale",
+        "source_id": "calibration-shared",
+        "source_parameter_id_a": "offset_x",
+        "source_parameter_id_b": "scale_factor",
+        "reported_covariance": 0.03,
+        "covariance_relationship": "NONZERO_COVARIANCE_MODELLED",
+        "unit": "mm*ppm",
+        "evidence_type": "CALIBRATION_CERTIFICATE",
+        "evidence_reference": "certificates/tracker-001.pdf",
+        "document_locator": "page 4, covariance table",
+        "covariance_basis_reference": "calibration-analysis/model#offset-scale-covariance",
+        "assessed_by": "Metrology reviewer",
+        "assessed_on": "2026-12-24",
+    }]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["normalized_covariance_record_count"] == 1
+    assert result["nonzero_covariance_evidence_count"] == 1
     assert source["source_blocks"][0]["source_covariance_matrix"][0][1] == 0.03
 
 
@@ -247,3 +266,116 @@ def test_missing_evidence_record_identifier_is_reported_without_crashing():
     result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
     assert "evidence_records[0].evidence_record_id" in result["missing"]
+
+
+def _covariance_record(value, relationship, unit="mm*ppm"):
+    return {
+        "covariance_evidence_record_id": "covariance-offset-scale",
+        "source_id": "calibration-shared",
+        "source_parameter_id_a": "offset_x",
+        "source_parameter_id_b": "scale_factor",
+        "reported_covariance": value,
+        "covariance_relationship": relationship,
+        "unit": unit,
+        "evidence_type": "CALIBRATION_CERTIFICATE",
+        "evidence_reference": "certificates/tracker-001.pdf",
+        "document_locator": "page 4, covariance table",
+        "covariance_basis_reference": "calibration-analysis/model#offset-scale-covariance",
+        "assessed_by": "Metrology reviewer",
+        "assessed_on": "2026-12-24",
+    }
+
+
+def _full_covariance_batch(value=0.0, relationship="ZERO_COVARIANCE_SUPPORTED"):
+    source = {
+        "schema": MODEL.SOURCE_MODEL_SCHEMA,
+        "source_blocks": [{
+            "source_id": "calibration-shared",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["offset_x", "scale_factor"],
+            "source_parameter_units": ["mm", "ppm"],
+            "source_covariance_matrix": [[0.04, value], [value, 0.25]],
+        }],
+    }
+    records = [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)]
+    batch = _batch(source, records)
+    batch["covariance_evidence_records"] = [_covariance_record(value, relationship)]
+    return source, batch
+
+
+def test_zero_covariance_requires_explicit_evidence_and_is_not_assumed():
+    source, batch = _full_covariance_batch()
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["zero_covariance_evidence_count"] == 1
+
+
+def test_missing_off_diagonal_covariance_evidence_blocks_full_covariance():
+    source, batch = _full_covariance_batch()
+    batch["covariance_evidence_records"] = []
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "covariance_evidence_for_source_parameter_pair[calibration-shared:offset_x:scale_factor]" in result["missing"]
+
+
+def test_claimed_zero_covariance_must_match_matrix_and_explicit_zero_relationship():
+    source, batch = _full_covariance_batch(0.02, "ZERO_COVARIANCE_SUPPORTED")
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "ZERO_COVARIANCE_DECLARATION_HAS_NONZERO_VALUE:covariance-offset-scale" in result["issues"]
+    assert "ZERO_COVARIANCE_REQUIRES_EXPLICIT_SUPPORT:calibration-shared:offset_x:scale_factor" not in result["issues"]
+
+
+def test_covariance_units_and_values_must_match_matrix_entry():
+    source, batch = _full_covariance_batch(0.02, "NONZERO_COVARIANCE_MODELLED")
+    batch["covariance_evidence_records"][0]["unit"] = "mm^2"
+    batch["covariance_evidence_records"][0]["reported_covariance"] = 0.03
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "COVARIANCE_UNIT_MISMATCH:calibration-shared:offset_x:scale_factor" in result["issues"]
+    assert "REPORTED_COVARIANCE_DOES_NOT_MATCH_SOURCE_MODEL:calibration-shared:offset_x:scale_factor" in result["issues"]
+
+
+def test_duplicate_covariance_pair_evidence_is_rejected():
+    source, batch = _full_covariance_batch(0.02, "NONZERO_COVARIANCE_MODELLED")
+    batch["covariance_evidence_records"].append(dict(batch["covariance_evidence_records"][0], covariance_evidence_record_id="duplicate"))
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "DUPLICATE_SOURCE_COVARIANCE_EVIDENCE:calibration-shared:offset_x:scale_factor" in result["issues"]
+
+
+def test_reversed_covariance_parameter_pair_order_is_rejected():
+    source, batch = _full_covariance_batch(0.02, "NONZERO_COVARIANCE_MODELLED")
+    batch["covariance_evidence_records"][0]["source_parameter_id_a"] = "scale_factor"
+    batch["covariance_evidence_records"][0]["source_parameter_id_b"] = "offset_x"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "COVARIANCE_PARAMETER_PAIR_NOT_CANONICAL_ORDER:calibration-shared:scale_factor:offset_x" in result["issues"]
+
+
+def test_covariance_pair_order_uses_declared_source_parameter_order_not_lexical_order():
+    source = {
+        "schema": MODEL.SOURCE_MODEL_SCHEMA,
+        "source_blocks": [{
+            "source_id": "calibration-shared",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["zeta_offset", "alpha_scale"],
+            "source_parameter_units": ["mm", "ppm"],
+            "source_covariance_matrix": [[0.04, -0.01], [-0.01, 0.25]],
+        }],
+    }
+    records = [_record("zeta_offset", "mm", 0.2), _record("alpha_scale", "ppm", 0.5)]
+    batch = _batch(source, records)
+    batch["covariance_evidence_records"] = [{
+        **_covariance_record(-0.01, "NONZERO_COVARIANCE_MODELLED"),
+        "source_parameter_id_a": "zeta_offset",
+        "source_parameter_id_b": "alpha_scale",
+        "reported_covariance": -0.01,
+    }]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+
+
+def test_invalid_source_matrix_covariance_value_is_reported_without_crashing():
+    source, batch = _full_covariance_batch(0.02, "NONZERO_COVARIANCE_MODELLED")
+    source["source_blocks"][0]["source_covariance_matrix"][0][1] = None
+    source["source_blocks"][0]["source_covariance_matrix"][1][0] = None
+    batch["source_model_sha256"] = MODEL.canonical_sha256(source)
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "SOURCE_MODEL_COVARIANCE_VALUE_INVALID:calibration-shared:offset_x:scale_factor" in result["issues"]
