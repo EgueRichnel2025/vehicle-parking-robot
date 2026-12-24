@@ -41,6 +41,16 @@ Les définitions des axes, de l'origine et de la chiralité de chaque repère so
 
 Cet estimateur mesure une covariance de répétabilité sous le protocole effectivement observé. Il ne permet pas, à lui seul, d'identifier les erreurs d'étalonnage, d'échelle, de datum, les corrections communes ou les autres effets systématiques. Une covariance empirique de quelques reacquisitions ne doit pas être interprétée comme une preuve universelle de corrélation physique.
 
+## Incertitude bootstrap facultative de la covariance croisée
+
+Une configuration `bootstrap` facultative peut demander des intervalles percentile pour chaque entrée de la covariance croisée local/portail-global. Elle est désactivée par défaut (`enabled: false`) et n'est jamais déduite automatiquement de la simple présence d'une preuve d'indépendance.
+
+Lorsque l'analyse est activée, elle rééchantillonne avec remise des lignes complètes `z_k = [x_local,k ; y_portal_global,k]`. Le même indice de paire est donc appliqué simultanément aux deux repères et à toutes les coordonnées ; les campagnes ne sont jamais rééchantillonnées indépendamment. La procédure produit des intervalles percentile bilatéraux entrée par entrée pour le bloc croisé, avec le nombre de réplications, la graine, le niveau de confiance et la référence d'approbation consignés.
+
+L'activation exige une revue explicite de l'hypothèse d'échangeabilité des cycles (`exchangeability_review_approved` et `exchangeability_approval_evidence_reference`). Cette justification est distincte de la preuve d'indépendance : des cycles indépendants ne sont pas nécessairement identiquement distribués. Le métrologue doit notamment examiner l'ordre d'acquisition, les tendances, les changements de conditions et la représentativité des cycles avant d'approuver cette hypothèse. Un minimum de cinq paires est utilisé comme garde-fou de calcul pour éviter de présenter des intervalles bootstrap extrêmement dégénérés ; ce minimum n'est ni un seuil d'acceptation ni une garantie de stabilité.
+
+Les intervalles sont `ENTRYWISE_NOT_SIMULTANEOUS` : ils ne contrôlent pas la couverture simultanée de la matrice entière. Ils ne prouvent pas une couverture physique, ne choisissent aucune loi de probabilité pour la propagation et ne valident pas la covariance. Le bootstrap reste un diagnostic `VALIDATION_ONLY`, soumis à revue métrologique ; une configuration invalide ou une analyse non calculable ne bloque pas le candidat principal de covariance empirique.
+
 ## Protocole de collecte terrain
 
 Le déroulé opérationnel des deux campagnes, les trois méthodes de mise en paire, la définition du dossier de preuves, les règles d'indépendance et la justification du nombre de paires sont détaillés dans `docs/mechanical/tr24x5-v3-paired-cross-frame-field-protocol-v1.md`. Ce document doit être approuvé avant acquisition. Il rappelle notamment que, pour `m` datums 3D dans chaque repère, la covariance jointe est de dimension `6m` et que `6m + 1` paires ne rendent qu'un rang complet possible : ce n'est ni une garantie de rang ni un seuil universel d'acceptation.
