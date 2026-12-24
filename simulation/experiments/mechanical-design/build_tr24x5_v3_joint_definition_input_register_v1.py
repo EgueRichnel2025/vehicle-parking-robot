@@ -66,8 +66,14 @@ def build_portal_base_frame_register():
       {"member_id":"right_portal_upright_proxy", "builder_node":"FRAME_PROXY | right upright",
        "centre_portal_xyz_mm":[470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0]},
     ]
+    base_feet = [
+      {"member_id":"left_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=-470",
+       "centre_portal_xyz_mm":[-470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0]},
+      {"member_id":"right_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=+470",
+       "centre_portal_xyz_mm":[470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0]},
+    ]
     members = []
-    for member in longitudinal + transverse + uprights:
+    for member in longitudinal + transverse + uprights + base_feet:
         members.append({**member,
           "bounds_xyz_mm":bounds_from_centre(member["centre_portal_xyz_mm"], member["envelope_dimensions_xyz_mm"]),
           "geometry_status":"VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"})
@@ -120,6 +126,48 @@ def build_portal_base_frame_register():
           "joint_definition":empty_frame_joint(),
           "status":"GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
         })
+    base_foot_interactions=[]
+    foot_by_side={"left":base_feet[0],"right":base_feet[1]}
+    for side in ("left","right"):
+        foot=foot_by_side[side]
+        base_member=transverse_by_side[side]
+        foot_bounds=bounds_from_centre(foot["centre_portal_xyz_mm"],foot["envelope_dimensions_xyz_mm"])
+        member_bounds=bounds_from_centre(base_member["centre_portal_xyz_mm"],base_member["envelope_dimensions_xyz_mm"])
+        lo=[max(foot_bounds[0][i],member_bounds[0][i]) for i in range(3)]
+        hi=[min(foot_bounds[1][i],member_bounds[1][i]) for i in range(3)]
+        dims=[round(hi[i]-lo[i],3) for i in range(3)]
+        if any(v <= 0 for v in dims):
+            raise ValueError(f"Expected proxy overlap between base foot envelope and {side} transverse member")
+        base_foot_interactions.append({
+          "interface_id":f"{base_member['member_id']}__{foot['member_id']}",
+          "transverse_member_id":base_member["member_id"],
+          "foot_envelope_member_id":foot["member_id"],
+          "transverse_member_bounds_xyz_mm":member_bounds,
+          "foot_envelope_bounds_xyz_mm":foot_bounds,
+          "proxy_overlap_bounds_xyz_mm":[lo,hi],
+          "proxy_overlap_dimensions_xyz_mm":dims,
+          "proxy_overlap_volume_mm3":round(dims[0]*dims[1]*dims[2],3),
+          "minimum_clearance_or_interference_mm":-min(dims),
+          "interpretation":"VISUAL_SOLID_PROXY_INTERPENETRATION_NOT_A_SEATED_PLATE_OR_WELDED_CONNECTION",
+          "joint_definition":empty_frame_joint(),
+          "status":"GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+        })
+    floor_centre=[0.0,0.0,-16.0]
+    floor_dimensions=[5000.0,5000.0,20.0]
+    floor_bounds=bounds_from_centre(floor_centre,floor_dimensions)
+    base_foot_bottom=min(bounds_from_centre(f["centre_portal_xyz_mm"],f["envelope_dimensions_xyz_mm"])[0][2] for f in base_feet)
+    studio_floor_top=floor_bounds[1][2]
+    studio_floor_reference={
+      "builder_node":"STUDIO FLOOR",
+      "centre_portal_xyz_mm":floor_centre,
+      "envelope_dimensions_xyz_mm":floor_dimensions,
+      "bounds_xyz_mm":floor_bounds,
+      "top_z_portal_mm":studio_floor_top,
+      "geometry_status":"DECORATIVE_SCENE_FLOOR_NOT_A_SURVEYED_WORKSHOP_SLAB",
+      "minimum_base_foot_underside_z_portal_mm":base_foot_bottom,
+      "minimum_gap_to_base_foot_envelopes_mm":round(base_foot_bottom-studio_floor_top,3),
+      "interpretation":"SCENE_BACKGROUND_ONLY_NO_PHYSICAL_FLOOR_CONTACT_OR_FOUNDATION_BOUNDARY_CONDITION"
+    }
     anchors=[]
     for x in (-470.0,470.0):
         for y in (-275.0,275.0):
@@ -164,13 +212,16 @@ def build_portal_base_frame_register():
       "members":members,
       "rail_to_transverse_member_interfaces":joints,
       "transverse_member_to_upright_interfaces":upright_joints,
+      "base_member_to_foot_envelope_interactions":base_foot_interactions,
+      "studio_floor_reference":studio_floor_reference,
       "base_frame_anchor_marker_references":anchors,
       "required_structural_inputs":[
         "selected_standard_or_built_up_section_and_grade_for_each_member",
         "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
         "base_transverse_to_upright_connection_geometry_and_inspection",
         "weld_or_fastener_specification_and_inspection",
-        "foundation_substrate_and_anchor_design_at_all_four_markers",
+        "physical_base_foot_plate_geometry_and_connection_to_transverse_members",
+        "surveyed_floor_slab_contact_datum_substrate_and_anchor_design",
         "concurrent_six_component_reaction_wrenches_and_support_stiffness"
       ]
     }
@@ -287,6 +338,8 @@ def build():
         "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
         "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
         "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
+        "Each 160x680x20 base foot envelope overlaps its 80x680x50 transverse member proxy by 80x680x15 mm; this is visual solid interpenetration, not a defined foot plate, seat, weld or bolted connection.",
+        "The Blender STUDIO FLOOR top face is at Z=-6 mm while the base-foot proxy undersides are at Z=+5 mm, leaving an 11 mm visual gap; it is a scene background, not a surveyed slab or support boundary condition.",
         "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
         "The four anchor-marker cylinders are visual location markers only; no anchor, foundation substrate, embedment or base-member hole is defined.",
         "Each standoff is geometrically located above a longitudinal base-member proxy with zero nominal vertical gap; this is not proof of fastening, contact pressure or support stiffness."
@@ -296,6 +349,8 @@ def build():
         "all_eight_standoff_connection_definitions_complete":False,
         "all_four_base_rail_to_transverse_joints_defined":False,
         "all_two_base_transverse_to_upright_joints_defined":False,
+        "both_base_foot_interfaces_defined":False,
+        "physical_floor_slab_contact_and_anchor_design_defined":False,
         "foundation_slab_and_anchor_design_defined":False,
         "base_frame_structural_sections_and_materials_defined":False,
         "continuous_plate_to_foundation_support_path_defined":False,
@@ -317,6 +372,8 @@ def main():
           "standoffs=",len(result["module_standoff_joints"]),
           "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
           "upright_base_joints=",len(result["portal_base_frame_interfaces"]["transverse_member_to_upright_interfaces"]),
+          "base_foot_interactions=",len(result["portal_base_frame_interfaces"]["base_member_to_foot_envelope_interactions"]),
+          "floor_gap_mm=",result["portal_base_frame_interfaces"]["studio_floor_reference"]["minimum_gap_to_base_foot_envelopes_mm"],
           "anchor_markers=",len(result["portal_base_frame_interfaces"]["base_frame_anchor_marker_references"]),
           "fea_authorized=",result["completion_gate"]["local_plate_fea_authorized"])
 if __name__=="__main__":main()

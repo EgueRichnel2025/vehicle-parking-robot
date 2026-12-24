@@ -52,7 +52,7 @@ def test_standoffs_are_explicitly_mapped_to_the_correct_base_member_proxy():
 
 def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joints():
     frame=data()["portal_base_frame_interfaces"]
-    assert len(frame["members"])==6
+    assert len(frame["members"])==8
     assert "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py" in data()["source_files"]
     assert len(frame["rail_to_transverse_member_interfaces"])==4
     for joint in frame["rail_to_transverse_member_interfaces"]:
@@ -73,6 +73,31 @@ def test_two_base_transverse_members_contact_the_upright_proxy_faces_without_joi
         assert joint["nominal_vertical_gap_mm"]==0.0
         assert joint["joint_definition"]["connection_method"] is None
         assert joint["status"]=="GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+
+def test_base_foot_envelopes_are_registered_as_visual_interference_not_real_joints():
+    frame=data()["portal_base_frame_interfaces"]
+    interactions=frame["base_member_to_foot_envelope_interactions"]
+    assert len(interactions)==2
+    for item in interactions:
+        assert item["proxy_overlap_dimensions_xyz_mm"]==[80.0,680.0,15.0]
+        assert item["proxy_overlap_volume_mm3"]==816000.0
+        assert item["minimum_clearance_or_interference_mm"]==-15.0
+        assert item["joint_definition"]["connection_method"] is None
+        assert item["status"]=="GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+
+def test_studio_floor_is_not_mistaken_for_a_physical_slab_or_support():
+    floor=data()["portal_base_frame_interfaces"]["studio_floor_reference"]
+    assert floor["top_z_portal_mm"]==-6.0
+    assert floor["minimum_base_foot_underside_z_portal_mm"]==5.0
+    assert floor["minimum_gap_to_base_foot_envelopes_mm"]==11.0
+    assert floor["geometry_status"]=="DECORATIVE_SCENE_FLOOR_NOT_A_SURVEYED_WORKSHOP_SLAB"
+    assert "NO_PHYSICAL_FLOOR_CONTACT" in floor["interpretation"]
+
+def test_base_foot_and_physical_slab_dependencies_keep_foundation_gate_closed():
+    gate=data()["completion_gate"]
+    assert not gate["both_base_foot_interfaces_defined"]
+    assert not gate["physical_floor_slab_contact_and_anchor_design_defined"]
+    assert not gate["foundation_slab_and_anchor_design_defined"]
 
 def test_foundation_anchor_markers_are_not_treated_as_anchor_designs():
     frame=data()["portal_base_frame_interfaces"]
@@ -98,4 +123,4 @@ def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
     assert not gate["base_frame_structural_sections_and_materials_defined"]
     assert not gate["continuous_plate_to_foundation_support_path_defined"]
     assert not gate["local_plate_fea_authorized"]
-    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==6
+    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==7

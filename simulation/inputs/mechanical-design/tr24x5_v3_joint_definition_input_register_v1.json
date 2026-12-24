@@ -1584,6 +1584,60 @@
           ]
         ],
         "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+      },
+      {
+        "member_id": "left_base_foot_envelope_proxy",
+        "builder_node": "BASE_PROXY | foot envelope x=-470",
+        "centre_portal_xyz_mm": [
+          -470.0,
+          0.0,
+          15.0
+        ],
+        "envelope_dimensions_xyz_mm": [
+          160.0,
+          680.0,
+          20.0
+        ],
+        "bounds_xyz_mm": [
+          [
+            -550.0,
+            -340.0,
+            5.0
+          ],
+          [
+            -390.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+      },
+      {
+        "member_id": "right_base_foot_envelope_proxy",
+        "builder_node": "BASE_PROXY | foot envelope x=+470",
+        "centre_portal_xyz_mm": [
+          470.0,
+          0.0,
+          15.0
+        ],
+        "envelope_dimensions_xyz_mm": [
+          160.0,
+          680.0,
+          20.0
+        ],
+        "bounds_xyz_mm": [
+          [
+            390.0,
+            -340.0,
+            5.0
+          ],
+          [
+            550.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
       }
     ],
     "rail_to_transverse_member_interfaces": [
@@ -1814,6 +1868,160 @@
         "status": "GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
       }
     ],
+    "base_member_to_foot_envelope_interactions": [
+      {
+        "interface_id": "left_base_transverse_proxy__left_base_foot_envelope_proxy",
+        "transverse_member_id": "left_base_transverse_proxy",
+        "foot_envelope_member_id": "left_base_foot_envelope_proxy",
+        "transverse_member_bounds_xyz_mm": [
+          [
+            -510.0,
+            -340.0,
+            10.0
+          ],
+          [
+            -430.0,
+            340.0,
+            60.0
+          ]
+        ],
+        "foot_envelope_bounds_xyz_mm": [
+          [
+            -550.0,
+            -340.0,
+            5.0
+          ],
+          [
+            -390.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "proxy_overlap_bounds_xyz_mm": [
+          [
+            -510.0,
+            -340.0,
+            10.0
+          ],
+          [
+            -430.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          80.0,
+          680.0,
+          15.0
+        ],
+        "proxy_overlap_volume_mm3": 816000.0,
+        "minimum_clearance_or_interference_mm": -15.0,
+        "interpretation": "VISUAL_SOLID_PROXY_INTERPENETRATION_NOT_A_SEATED_PLATE_OR_WELDED_CONNECTION",
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "status": "GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+      },
+      {
+        "interface_id": "right_base_transverse_proxy__right_base_foot_envelope_proxy",
+        "transverse_member_id": "right_base_transverse_proxy",
+        "foot_envelope_member_id": "right_base_foot_envelope_proxy",
+        "transverse_member_bounds_xyz_mm": [
+          [
+            430.0,
+            -340.0,
+            10.0
+          ],
+          [
+            510.0,
+            340.0,
+            60.0
+          ]
+        ],
+        "foot_envelope_bounds_xyz_mm": [
+          [
+            390.0,
+            -340.0,
+            5.0
+          ],
+          [
+            550.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "proxy_overlap_bounds_xyz_mm": [
+          [
+            430.0,
+            -340.0,
+            10.0
+          ],
+          [
+            510.0,
+            340.0,
+            25.0
+          ]
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          80.0,
+          680.0,
+          15.0
+        ],
+        "proxy_overlap_volume_mm3": 816000.0,
+        "minimum_clearance_or_interference_mm": -15.0,
+        "interpretation": "VISUAL_SOLID_PROXY_INTERPENETRATION_NOT_A_SEATED_PLATE_OR_WELDED_CONNECTION",
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "status": "GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+      }
+    ],
+    "studio_floor_reference": {
+      "builder_node": "STUDIO FLOOR",
+      "centre_portal_xyz_mm": [
+        0.0,
+        0.0,
+        -16.0
+      ],
+      "envelope_dimensions_xyz_mm": [
+        5000.0,
+        5000.0,
+        20.0
+      ],
+      "bounds_xyz_mm": [
+        [
+          -2500.0,
+          -2500.0,
+          -26.0
+        ],
+        [
+          2500.0,
+          2500.0,
+          -6.0
+        ]
+      ],
+      "top_z_portal_mm": -6.0,
+      "geometry_status": "DECORATIVE_SCENE_FLOOR_NOT_A_SURVEYED_WORKSHOP_SLAB",
+      "minimum_base_foot_underside_z_portal_mm": 5.0,
+      "minimum_gap_to_base_foot_envelopes_mm": 11.0,
+      "interpretation": "SCENE_BACKGROUND_ONLY_NO_PHYSICAL_FLOOR_CONTACT_OR_FOUNDATION_BOUNDARY_CONDITION"
+    },
     "base_frame_anchor_marker_references": [
       {
         "interface_id": "base_anchor_marker_x_-470_y_-275",
@@ -2041,7 +2249,8 @@
       "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
       "base_transverse_to_upright_connection_geometry_and_inspection",
       "weld_or_fastener_specification_and_inspection",
-      "foundation_substrate_and_anchor_design_at_all_four_markers",
+      "physical_base_foot_plate_geometry_and_connection_to_transverse_members",
+      "surveyed_floor_slab_contact_datum_substrate_and_anchor_design",
       "concurrent_six_component_reaction_wrenches_and_support_stiffness"
     ]
   },
@@ -2060,6 +2269,8 @@
     "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
     "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
     "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
+    "Each 160x680x20 base foot envelope overlaps its 80x680x50 transverse member proxy by 80x680x15 mm; this is visual solid interpenetration, not a defined foot plate, seat, weld or bolted connection.",
+    "The Blender STUDIO FLOOR top face is at Z=-6 mm while the base-foot proxy undersides are at Z=+5 mm, leaving an 11 mm visual gap; it is a scene background, not a surveyed slab or support boundary condition.",
     "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
     "The four anchor-marker cylinders are visual location markers only; no anchor, foundation substrate, embedment or base-member hole is defined.",
     "Each standoff is geometrically located above a longitudinal base-member proxy with zero nominal vertical gap; this is not proof of fastening, contact pressure or support stiffness."
@@ -2069,6 +2280,8 @@
     "all_eight_standoff_connection_definitions_complete": false,
     "all_four_base_rail_to_transverse_joints_defined": false,
     "all_two_base_transverse_to_upright_joints_defined": false,
+    "both_base_foot_interfaces_defined": false,
+    "physical_floor_slab_contact_and_anchor_design_defined": false,
     "foundation_slab_and_anchor_design_defined": false,
     "base_frame_structural_sections_and_materials_defined": false,
     "continuous_plate_to_foundation_support_path_defined": false,
