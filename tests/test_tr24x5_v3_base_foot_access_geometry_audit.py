@@ -663,6 +663,22 @@ def test_registration_reports_physical_datum_span_and_minimum_spacing():
         assert info[key] == 10.0
 
 
+def test_registration_point_diagnostics_match_pairwise_distance_reference():
+    audit = module()
+    points = [
+        [float(index), float((index * 7) % 31), float((index * 13) % 19)]
+        for index in range(250)
+    ]
+    diagnostics = audit._point_set_diagnostics(points)
+    reference_distances = [
+        math.dist(points[first], points[second])
+        for first in range(len(points) - 1)
+        for second in range(first + 1, len(points))
+    ]
+    assert diagnostics["span_mm"] == max(reference_distances)
+    assert diagnostics["minimum_spacing_mm"] == min(reference_distances)
+
+
 def test_registration_physical_datum_metrics_are_order_independent():
     audit = module()
     points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
