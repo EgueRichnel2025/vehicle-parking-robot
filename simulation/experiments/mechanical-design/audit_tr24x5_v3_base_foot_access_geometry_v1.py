@@ -20,12 +20,16 @@ OUT_CSV = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.csv"
 MEASUREMENT_QUALITY_AUDIT_SCRIPT = Path(__file__).with_name(
     "audit_tr24x5_v3_geometric_measurement_quality_v1.py"
 )
+REGISTRATION_UNCERTAINTY_MODEL_SCRIPT = Path(__file__).with_name(
+    "tr24x5_v3_registration_uncertainty_model_v1.py"
+)
 
 VERIFIED_AUTHORITIES = {"MEASURED_ON_HARDWARE", "RELEASED_CAD", "AS_BUILT_VERIFIED"}
 TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
 TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 _MEASUREMENT_QUALITY_AUDITOR = None
+_REGISTRATION_UNCERTAINTY_MODEL_BUILDER = None
 
 
 def empty_frame_info() -> dict[str, Any]:
@@ -49,8 +53,18 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_uncertainty_evaluation_method": None,
         "registration_uncertainty_distribution": None,
         "registration_uncertainty_model_reference": None,
-        "registration_uncertainty_covariance_evidence_reference": None,
+        "registration_uncertainty_source_model_schema": None,
+        "registration_uncertainty_source_model_sha256": None,
         "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_source_model_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_uncertainty_between_block_relationship": None,
+        "registration_uncertainty_between_block_independence_evidence_reference": None,
+        "registration_uncertainty_source_block_count": 0,
+        "registration_uncertainty_source_parameter_count": 0,
+        "registration_uncertainty_effect_count": 0,
+        "registration_uncertainty_zero_uncertainty_target_count": 0,
+        "registration_uncertainty_source_ids": [],
+        "registration_uncertainty_source_blocks_summary": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -516,6 +530,22 @@ def build_quality_gated_registration_pairs(
     return pairs, quality_info, missing, issues
 
 
+def _registration_uncertainty_model_builder():
+    """Load the structured source-block covariance builder once per process."""
+    global _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
+    if _REGISTRATION_UNCERTAINTY_MODEL_BUILDER is not None:
+        return _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
+    spec = importlib.util.spec_from_file_location(
+        "tr24x5_v3_registration_uncertainty_model", REGISTRATION_UNCERTAINTY_MODEL_SCRIPT
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("REGISTRATION_UNCERTAINTY_MODEL_MODULE_UNAVAILABLE")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _REGISTRATION_UNCERTAINTY_MODEL_BUILDER = module
+    return module
+
+
 def _registration_covariance_parameter_order(point_ids: list[str]) -> list[str]:
     """Return the canonical order for the joint input-error covariance matrix."""
     axes = ("X", "Y", "Z")
@@ -574,8 +604,18 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_uncertainty_evaluation_method": None,
         "registration_uncertainty_distribution": None,
         "registration_uncertainty_model_reference": None,
-        "registration_uncertainty_covariance_evidence_reference": None,
+        "registration_uncertainty_source_model_schema": None,
+        "registration_uncertainty_source_model_sha256": None,
         "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_source_model_status": "BLOCKED_MISSING_SOURCE_MODEL",
+        "registration_uncertainty_between_block_relationship": None,
+        "registration_uncertainty_between_block_independence_evidence_reference": None,
+        "registration_uncertainty_source_block_count": 0,
+        "registration_uncertainty_source_parameter_count": 0,
+        "registration_uncertainty_effect_count": 0,
+        "registration_uncertainty_zero_uncertainty_target_count": 0,
+        "registration_uncertainty_source_ids": [],
+        "registration_uncertainty_source_blocks_summary": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -605,17 +645,54 @@ def validate_registration_residual_uncertainty_evaluation(
     else:
         metrics["registration_uncertainty_evaluation_method"] = method
 
-    for field, metric_key in (
-        ("model_reference", "registration_uncertainty_model_reference"),
-        ("covariance_evidence_reference", "registration_uncertainty_covariance_evidence_reference"),
-        ("review_authority", "registration_uncertainty_review_authority"),
-        ("decision_rule_source_reference", "registration_uncertainty_decision_rule_source_reference"),
-    ):
-        value = evaluation.get(field)
-        if not isinstance(value, str) or not value.strip():
-            missing.append(f"registration_residual_uncertainty_evaluation.{field}")
-        else:
-            metrics[metric_key] = value.strip()
+    source_model = evaluation.get("uncertainty_source_model")
+    target_parameter_order = _registration_covariance_parameter_order(point_ids)
+    try:
+        source_builder = _registration_uncertainty_model_builder()
+        mean_vector, covariance, source_summary, source_missing, source_issues = (
+            source_builder.build_joint_input_distribution(source_model, target_parameter_order)
+        )
+    except (RuntimeError, ImportError, AttributeError) as exc:
+        mean_vector, covariance = None, None
+        source_summary = {
+            "source_model_status": "INVALID_SOURCE_MODEL",
+            "source_model_reference": None,
+            "source_model_schema": None,
+            "source_model_sha256": None,
+            "source_model_review_authority": None,
+            "between_block_relationship": None,
+            "between_block_independence_evidence_reference": None,
+            "source_block_count": 0,
+            "source_parameter_count": 0,
+            "effect_count": 0,
+            "zero_uncertainty_target_count": 0,
+            "source_ids": [],
+            "source_block_summaries": [],
+        }
+        source_missing, source_issues = [], [f"REGISTRATION_UNCERTAINTY_SOURCE_MODEL_BUILDER_UNAVAILABLE:{type(exc).__name__}"]
+    metrics.update({
+        "registration_uncertainty_model_reference": source_summary.get("source_model_reference"),
+        "registration_uncertainty_source_model_schema": source_summary.get("source_model_schema"),
+        "registration_uncertainty_source_model_sha256": source_summary.get("source_model_sha256"),
+        "registration_uncertainty_review_authority": source_summary.get("source_model_review_authority"),
+        "registration_uncertainty_source_model_status": source_summary.get("source_model_status"),
+        "registration_uncertainty_between_block_relationship": source_summary.get("between_block_relationship"),
+        "registration_uncertainty_between_block_independence_evidence_reference": source_summary.get("between_block_independence_evidence_reference"),
+        "registration_uncertainty_source_block_count": source_summary.get("source_block_count", 0),
+        "registration_uncertainty_source_parameter_count": source_summary.get("source_parameter_count", 0),
+        "registration_uncertainty_effect_count": source_summary.get("effect_count", 0),
+        "registration_uncertainty_zero_uncertainty_target_count": source_summary.get("zero_uncertainty_target_count", 0),
+        "registration_uncertainty_source_ids": source_summary.get("source_ids", []),
+        "registration_uncertainty_source_blocks_summary": source_summary.get("source_block_summaries", []),
+    })
+    missing.extend(source_missing)
+    issues.extend(source_issues)
+
+    decision_rule_source = evaluation.get("decision_rule_source_reference")
+    if not isinstance(decision_rule_source, str) or not decision_rule_source.strip():
+        missing.append("registration_residual_uncertainty_evaluation.decision_rule_source_reference")
+    else:
+        metrics["registration_uncertainty_decision_rule_source_reference"] = decision_rule_source.strip()
 
     distribution = evaluation.get("distribution")
     if distribution != "MULTIVARIATE_NORMAL":
@@ -686,95 +763,55 @@ def validate_registration_residual_uncertainty_evaluation(
     else:
         metrics["registration_uncertainty_random_seed"] = random_seed
 
-    expected_order = _registration_covariance_parameter_order(point_ids)
-    actual_order = evaluation.get("covariance_parameter_order")
-    if not isinstance(actual_order, list) or not actual_order:
-        missing.append("registration_residual_uncertainty_evaluation.covariance_parameter_order")
-    elif actual_order != expected_order:
-        issues.append("REGISTRATION_UNCERTAINTY_COVARIANCE_PARAMETER_ORDER_MISMATCH")
-
-    dimension = len(expected_order)
-    perturbation_mean = evaluation.get("perturbation_mean_vector")
-    mean_vector = None
-    if not isinstance(perturbation_mean, list) or len(perturbation_mean) != dimension:
-        if perturbation_mean in (None, []):
-            missing.append("registration_residual_uncertainty_evaluation.perturbation_mean_vector")
-        else:
-            issues.append("INVALID_REGISTRATION_UNCERTAINTY_PERTURBATION_MEAN_VECTOR_SHAPE")
-    elif any(
-        isinstance(value, bool)
-        or not isinstance(value, (int, float))
-        or not math.isfinite(float(value))
-        for value in perturbation_mean
-    ):
-        issues.append("INVALID_REGISTRATION_UNCERTAINTY_PERTURBATION_MEAN_VECTOR_VALUE")
-    else:
-        mean_vector = [float(value) for value in perturbation_mean]
-
-    covariance = evaluation.get("joint_covariance_matrix")
+    dimension = len(target_parameter_order)
     metrics["registration_uncertainty_covariance_dimension"] = dimension
     covariance_factor = None
-    if covariance is None:
-        missing.append("registration_residual_uncertainty_evaluation.joint_covariance_matrix")
-    elif not isinstance(covariance, list) or len(covariance) != dimension:
-        issues.append("INVALID_REGISTRATION_JOINT_COVARIANCE_MATRIX_SHAPE")
+    if mean_vector is None or covariance is None:
+        if not source_missing and not source_issues:
+            issues.append("REGISTRATION_UNCERTAINTY_SOURCE_MODEL_DID_NOT_BUILD_DISTRIBUTION")
     else:
-        valid_rows = True
-        for row in covariance:
-            if not isinstance(row, list) or len(row) != dimension or any(
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or not math.isfinite(float(value))
-                for value in row
-            ):
-                valid_rows = False
-                break
-        if not valid_rows:
-            issues.append("INVALID_REGISTRATION_JOINT_COVARIANCE_MATRIX_VALUE")
-        else:
-            try:
-                import numpy as np
-                covariance_array = np.asarray(covariance, dtype=float)
-                if not np.allclose(covariance_array, covariance_array.T, rtol=1e-10, atol=1e-24):
-                    issues.append("REGISTRATION_JOINT_COVARIANCE_MATRIX_NOT_SYMMETRIC")
+        # Revalidate the assembled matrix before factorization. Individual source blocks
+        # are checked by the builder; this guards numerical aggregation and serialization.
+        try:
+            import numpy as np
+            covariance_array = np.asarray(covariance, dtype=float)
+            if covariance_array.shape != (dimension, dimension) or not np.all(np.isfinite(covariance_array)):
+                issues.append("REGISTRATION_ASSEMBLED_JOINT_COVARIANCE_MATRIX_INVALID_SHAPE_OR_VALUE")
+            elif not np.allclose(covariance_array, covariance_array.T, rtol=1e-10, atol=1e-24):
+                issues.append("REGISTRATION_ASSEMBLED_JOINT_COVARIANCE_MATRIX_NOT_SYMMETRIC")
+            else:
+                variances = np.diag(covariance_array)
+                if np.any(variances < 0.0):
+                    issues.append("REGISTRATION_ASSEMBLED_JOINT_COVARIANCE_MATRIX_NEGATIVE_VARIANCE")
+                elif not np.any(variances > 0.0):
+                    issues.append("REGISTRATION_ASSEMBLED_JOINT_COVARIANCE_MATRIX_ZERO_TOTAL_VARIANCE")
                 else:
-                    variances = np.diag(covariance_array)
-                    if np.any(variances < 0.0):
-                        issues.append("REGISTRATION_JOINT_COVARIANCE_MATRIX_NEGATIVE_VARIANCE")
-                    elif not np.any(variances > 0.0):
-                        issues.append("REGISTRATION_JOINT_COVARIANCE_MATRIX_HAS_ZERO_TOTAL_VARIANCE")
+                    scales = np.sqrt(variances)
+                    active = scales > 0.0
+                    inactive = ~active
+                    if np.any(inactive) and np.any(np.abs(covariance_array[inactive, :]) > 1e-24):
+                        issues.append("REGISTRATION_ASSEMBLED_ZERO_VARIANCE_WITH_NONZERO_COVARIANCE")
                     else:
-                        scales = np.sqrt(variances)
-                        active = scales > 0.0
-                        inactive = ~active
-                        if np.any(inactive) and np.any(
-                            np.abs(covariance_array[inactive, :]) > 1e-24
-                        ):
-                            issues.append("REGISTRATION_ZERO_VARIANCE_WITH_NONZERO_COVARIANCE")
-                        elif np.any(active):
-                            active_covariance = covariance_array[np.ix_(active, active)]
-                            active_scales = scales[active]
-                            correlation = active_covariance / np.outer(active_scales, active_scales)
-                            correlation = 0.5 * (correlation + correlation.T)
-                            eigenvalues, eigenvectors = np.linalg.eigh(correlation)
-                            if float(eigenvalues.min()) < -1e-9:
-                                issues.append("REGISTRATION_JOINT_COVARIANCE_MATRIX_NOT_POSITIVE_SEMIDEFINITE")
-                            else:
-                                # Clip only round-off-sized negative eigenvalues after the PSD gate.
-                                eigenvalues = np.maximum(eigenvalues, 0.0)
-                                active_factor = (
-                                    active_scales[:, None]
-                                    * eigenvectors
-                                    * np.sqrt(eigenvalues)[None, :]
-                                )
-                                covariance_factor = np.zeros((dimension, dimension), dtype=float)
-                                covariance_factor[np.ix_(active, range(dimension))] = active_factor
+                        active_covariance = covariance_array[np.ix_(active, active)]
+                        active_scales = scales[active]
+                        correlation = active_covariance / np.outer(active_scales, active_scales)
+                        correlation = 0.5 * (correlation + correlation.T)
+                        eigenvalues, eigenvectors = np.linalg.eigh(correlation)
+                        if float(eigenvalues.min()) < -1e-9:
+                            issues.append("REGISTRATION_ASSEMBLED_COVARIANCE_NOT_POSITIVE_SEMIDEFINITE")
                         else:
+                            eigenvalues = np.maximum(eigenvalues, 0.0)
+                            active_factor = (
+                                active_scales[:, None]
+                                * eigenvectors
+                                * np.sqrt(eigenvalues)[None, :]
+                            )
                             covariance_factor = np.zeros((dimension, dimension), dtype=float)
-            except ImportError:
-                issues.append("NUMPY_REQUIRED_FOR_REGISTRATION_UNCERTAINTY_MONTE_CARLO")
-            except (ValueError, np.linalg.LinAlgError):
-                issues.append("REGISTRATION_JOINT_COVARIANCE_MATRIX_EIGENDECOMPOSITION_FAILED")
+                            covariance_factor[np.ix_(active, range(dimension))] = active_factor
+        except ImportError:
+            issues.append("NUMPY_REQUIRED_FOR_REGISTRATION_UNCERTAINTY_MONTE_CARLO")
+        except (ValueError, np.linalg.LinAlgError):
+            issues.append("REGISTRATION_ASSEMBLED_COVARIANCE_EIGENDECOMPOSITION_FAILED")
 
     if missing or issues:
         metrics["registration_uncertainty_evaluation_status"] = (
@@ -872,8 +909,18 @@ def verify_transform_registration(
         "registration_uncertainty_evaluation_method": None,
         "registration_uncertainty_distribution": None,
         "registration_uncertainty_model_reference": None,
-        "registration_uncertainty_covariance_evidence_reference": None,
+        "registration_uncertainty_source_model_schema": None,
+        "registration_uncertainty_source_model_sha256": None,
         "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_source_model_status": "BLOCKED_MISSING_SOURCE_MODEL",
+        "registration_uncertainty_between_block_relationship": None,
+        "registration_uncertainty_between_block_independence_evidence_reference": None,
+        "registration_uncertainty_source_block_count": 0,
+        "registration_uncertainty_source_parameter_count": 0,
+        "registration_uncertainty_effect_count": 0,
+        "registration_uncertainty_zero_uncertainty_target_count": 0,
+        "registration_uncertainty_source_ids": [],
+        "registration_uncertainty_source_blocks_summary": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -1193,6 +1240,10 @@ def parse_bounds(
                     "INVALID_REGISTRATION_TRANSFORM" if transform_validation_issues
                     else "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
                 ),
+                "registration_uncertainty_source_model_status": (
+                    "INVALID_SOURCE_MODEL" if transform_validation_issues
+                    else "BLOCKED_MISSING_SOURCE_MODEL"
+                ),
                 "registration_point_ids": [],
                 "registration_point_evidence_references": [],
                 "registration_point_local_evidence_references": [],
@@ -1488,8 +1539,18 @@ def build() -> dict[str, Any]:
             "access_registration_uncertainty_evaluation_method",
             "access_registration_uncertainty_distribution",
             "access_registration_uncertainty_model_reference",
-            "access_registration_uncertainty_covariance_evidence_reference",
+            "access_registration_uncertainty_source_model_schema",
+            "access_registration_uncertainty_source_model_sha256",
             "access_registration_uncertainty_review_authority",
+            "access_registration_uncertainty_source_model_status",
+            "access_registration_uncertainty_between_block_relationship",
+            "access_registration_uncertainty_between_block_independence_evidence_reference",
+            "access_registration_uncertainty_source_block_count",
+            "access_registration_uncertainty_source_parameter_count",
+            "access_registration_uncertainty_effect_count",
+            "access_registration_uncertainty_zero_uncertainty_target_count",
+            "access_registration_uncertainty_source_ids",
+            "access_registration_uncertainty_source_blocks_summary",
             "access_registration_uncertainty_coverage_probability",
             "access_registration_uncertainty_coverage_scope",
             "access_registration_uncertainty_decision_rule",
@@ -1533,8 +1594,18 @@ def build() -> dict[str, Any]:
             "obstruction_registration_uncertainty_evaluation_method",
             "obstruction_registration_uncertainty_distribution",
             "obstruction_registration_uncertainty_model_reference",
-            "obstruction_registration_uncertainty_covariance_evidence_reference",
+            "obstruction_registration_uncertainty_source_model_schema",
+            "obstruction_registration_uncertainty_source_model_sha256",
             "obstruction_registration_uncertainty_review_authority",
+            "obstruction_registration_uncertainty_source_model_status",
+            "obstruction_registration_uncertainty_between_block_relationship",
+            "obstruction_registration_uncertainty_between_block_independence_evidence_reference",
+            "obstruction_registration_uncertainty_source_block_count",
+            "obstruction_registration_uncertainty_source_parameter_count",
+            "obstruction_registration_uncertainty_effect_count",
+            "obstruction_registration_uncertainty_zero_uncertainty_target_count",
+            "obstruction_registration_uncertainty_source_ids",
+            "obstruction_registration_uncertainty_source_blocks_summary",
             "obstruction_registration_uncertainty_coverage_probability",
             "obstruction_registration_uncertainty_coverage_scope",
             "obstruction_registration_uncertainty_decision_rule",
@@ -1602,8 +1673,18 @@ def build() -> dict[str, Any]:
                     "access_registration_uncertainty_evaluation_method": check["access_coordinate_transform"]["registration_uncertainty_evaluation_method"],
                     "access_registration_uncertainty_distribution": check["access_coordinate_transform"]["registration_uncertainty_distribution"],
                     "access_registration_uncertainty_model_reference": check["access_coordinate_transform"]["registration_uncertainty_model_reference"],
-                    "access_registration_uncertainty_covariance_evidence_reference": check["access_coordinate_transform"]["registration_uncertainty_covariance_evidence_reference"],
+                    "access_registration_uncertainty_source_model_schema": check["access_coordinate_transform"]["registration_uncertainty_source_model_schema"],
+                    "access_registration_uncertainty_source_model_sha256": check["access_coordinate_transform"]["registration_uncertainty_source_model_sha256"],
                     "access_registration_uncertainty_review_authority": check["access_coordinate_transform"]["registration_uncertainty_review_authority"],
+                    "access_registration_uncertainty_source_model_status": check["access_coordinate_transform"]["registration_uncertainty_source_model_status"],
+                    "access_registration_uncertainty_between_block_relationship": check["access_coordinate_transform"]["registration_uncertainty_between_block_relationship"],
+                    "access_registration_uncertainty_between_block_independence_evidence_reference": check["access_coordinate_transform"]["registration_uncertainty_between_block_independence_evidence_reference"],
+                    "access_registration_uncertainty_source_block_count": check["access_coordinate_transform"]["registration_uncertainty_source_block_count"],
+                    "access_registration_uncertainty_source_parameter_count": check["access_coordinate_transform"]["registration_uncertainty_source_parameter_count"],
+                    "access_registration_uncertainty_effect_count": check["access_coordinate_transform"]["registration_uncertainty_effect_count"],
+                    "access_registration_uncertainty_zero_uncertainty_target_count": check["access_coordinate_transform"]["registration_uncertainty_zero_uncertainty_target_count"],
+                    "access_registration_uncertainty_source_ids": json.dumps(check["access_coordinate_transform"]["registration_uncertainty_source_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_uncertainty_source_blocks_summary": json.dumps(check["access_coordinate_transform"]["registration_uncertainty_source_blocks_summary"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_uncertainty_coverage_probability": check["access_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "access_registration_uncertainty_coverage_scope": check["access_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "access_registration_uncertainty_decision_rule": check["access_coordinate_transform"]["registration_uncertainty_decision_rule"],
@@ -1665,8 +1746,18 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_uncertainty_evaluation_method": check["obstruction_coordinate_transform"]["registration_uncertainty_evaluation_method"],
                     "obstruction_registration_uncertainty_distribution": check["obstruction_coordinate_transform"]["registration_uncertainty_distribution"],
                     "obstruction_registration_uncertainty_model_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_model_reference"],
-                    "obstruction_registration_uncertainty_covariance_evidence_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_covariance_evidence_reference"],
+                    "obstruction_registration_uncertainty_source_model_schema": check["obstruction_coordinate_transform"]["registration_uncertainty_source_model_schema"],
+                    "obstruction_registration_uncertainty_source_model_sha256": check["obstruction_coordinate_transform"]["registration_uncertainty_source_model_sha256"],
                     "obstruction_registration_uncertainty_review_authority": check["obstruction_coordinate_transform"]["registration_uncertainty_review_authority"],
+                    "obstruction_registration_uncertainty_source_model_status": check["obstruction_coordinate_transform"]["registration_uncertainty_source_model_status"],
+                    "obstruction_registration_uncertainty_between_block_relationship": check["obstruction_coordinate_transform"]["registration_uncertainty_between_block_relationship"],
+                    "obstruction_registration_uncertainty_between_block_independence_evidence_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_between_block_independence_evidence_reference"],
+                    "obstruction_registration_uncertainty_source_block_count": check["obstruction_coordinate_transform"]["registration_uncertainty_source_block_count"],
+                    "obstruction_registration_uncertainty_source_parameter_count": check["obstruction_coordinate_transform"]["registration_uncertainty_source_parameter_count"],
+                    "obstruction_registration_uncertainty_effect_count": check["obstruction_coordinate_transform"]["registration_uncertainty_effect_count"],
+                    "obstruction_registration_uncertainty_zero_uncertainty_target_count": check["obstruction_coordinate_transform"]["registration_uncertainty_zero_uncertainty_target_count"],
+                    "obstruction_registration_uncertainty_source_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_uncertainty_source_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_uncertainty_source_blocks_summary": json.dumps(check["obstruction_coordinate_transform"]["registration_uncertainty_source_blocks_summary"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_uncertainty_coverage_probability": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "obstruction_registration_uncertainty_coverage_scope": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "obstruction_registration_uncertainty_decision_rule": check["obstruction_coordinate_transform"]["registration_uncertainty_decision_rule"],
