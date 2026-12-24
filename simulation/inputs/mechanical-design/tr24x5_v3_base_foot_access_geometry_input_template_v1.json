@@ -9,11 +9,17 @@
   },
   "purpose": "Record access and obstruction AABBs in their declared source frames, validate any local-to-portal transform against independent datum-point correspondences, then normalize to V3_PORTAL_GLOBAL for a conservative broad-phase clearance screen.",
   "instructions": [
+    "For each non-global region, do not type registration_point_pairs manually. Populate registration_measurement_batch_inputs with repository-relative paths to two distinct measurement-batch JSON files: one local batch and one V3_PORTAL_GLOBAL batch.",
+    "Both files must use the geometric-measurement batch schema and pass its shared quality audit with MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED. Each batch must have a sourced uncertainty limit and explicit uncertainty type; complete records without declared quality limits are not eligible for registration.",
+    "The local batch coordinate_frame must exactly match the region coordinate_frame; the second batch must declare V3_PORTAL_GLOBAL. Both batches must use mm.",
+    "The two files must measure the same physical datum points. Pairing uses the exact (point_id, feature_id) key; at least four shared pairs, unique point IDs and non-collinear points in both frames are required.",
+    "The current integration accepts exactly one qualified observation per datum in each frame. Repeated observations for a datum are blocked; no averaging or first-record selection is performed automatically.",
+    "The quality gate preserves separate local and portal-global evidence references for every datum. Only the generated, quality-gated correspondences are passed to transform residual verification.",
     "Use measured or released solid geometry and the real tool, fixture, probe, operator or removed-part envelope; do not infer physical dimensions from zero-thickness mockup markers.",
     "Declare the coordinate_frame independently for each access_region and obstruction_region. Use V3_PORTAL_GLOBAL only when the entered bounds already use the portal global datum.",
     "For a non-global source frame, provide transform_to_v3_portal_global as a row-major 4x4 homogeneous matrix in millimetres, mapping column-vector points by p_global = R * p_local + t. Cite transform_reference and a verified transform_authority.",
     "The transform must be a right-handed rigid rotation plus translation. Scale, shear, reflection and projective transforms are rejected. The audit transforms all eight AABB corners and rebuilds the enclosing global AABB.",
-    "For every non-global source frame, provide at least four uniquely identified corresponding registration_point_pairs. Each pair contains point_id, local_xyz_mm, portal_global_xyz_mm and a point-specific evidence_reference for the same physical datum point; at least three points must be non-collinear in both frames.",
+    "For a non-global source frame, populate registration_measurement_batch_inputs with local and V3_PORTAL_GLOBAL measurement-batch file references. Do not populate registration_point_pairs manually; the audit derives those pairs only after both batches pass the shared quality audit.",
     "Document a positive registration_tolerance_mm and its registration_tolerance_source_reference, plus registration_evidence_reference and a verified registration_authority. The audit reports per-point residuals, maximum residual and RMS residual; any maximum residual above tolerance blocks clearance calculation.",
     "Bounds must fully enclose the real access/swept region and obstruction. For moving tools, assembly, maintenance or removal, enter a swept envelope that encloses the full motion path, not only a convenient start pose.",
     "AABB separation is a conservative broad-phase lower bound only when both boxes truly enclose their geometry. Overlap can be a false positive; use exact CAD solid checks for final verification.",
@@ -81,7 +87,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -97,7 +107,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -124,7 +138,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -140,7 +158,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -167,7 +189,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -183,7 +209,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -210,7 +240,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -226,7 +260,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -253,7 +291,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -269,7 +311,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -296,7 +342,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -312,7 +362,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -339,7 +393,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -355,7 +413,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -389,7 +451,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -405,7 +471,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -432,7 +502,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -448,7 +522,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -475,7 +553,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -491,7 +573,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -518,7 +604,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -534,7 +624,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -561,7 +655,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -577,7 +675,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -604,7 +706,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -620,7 +726,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -647,7 +757,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -663,7 +777,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -697,7 +815,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -713,7 +835,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -740,7 +866,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -756,7 +886,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -783,7 +917,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -799,7 +937,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -826,7 +968,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -842,7 +988,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -869,7 +1019,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -885,7 +1039,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -912,7 +1070,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -928,7 +1090,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -955,7 +1121,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -971,7 +1141,11 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
