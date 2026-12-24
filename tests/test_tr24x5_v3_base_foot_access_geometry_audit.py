@@ -2402,6 +2402,12 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
         item["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_PAIRS_AND_TWO_STATES_WITH_TWO_PAIRS_EACH"
         for item in diagnostics["configuration_state_covariance_sensitivity"]
     )
+    combined = diagnostics["combined_condition_covariance_sensitivity"]
+    assert combined["status"] == "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RESIDUAL_DEGREES_OF_FREEDOM"
+    assert combined["available"] is False
+    assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_status"] == combined["status"]
+    assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
     assert not missing
     assert not issues
