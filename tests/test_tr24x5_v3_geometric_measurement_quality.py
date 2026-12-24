@@ -80,12 +80,30 @@ def valid_batch():
     }
 
 
+def test_invalid_non_object_batch_returns_zero_covariance_summary_counters():
+    result = module().audit(None)
+    assert result["batch_status"] == "INVALID_MEASUREMENT_BATCH"
+    assert result["repeatability_group_count"] == 0
+    assert result["repeatability_covariance_estimated_group_count"] == 0
+    assert result["repeatability_covariance_groups_with_zero_observed_variance_axes"] == 0
+    assert result["repeatability_covariance_not_computable_group_count"] == 0
+
+
 def test_blank_template_is_blocked_without_inventing_measurements():
     result = module().audit(json.loads(SOURCE.read_text(encoding="utf-8")))
     assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
     assert result["measurement_count"] == 0
     assert result["metrology_certification"] is False
     assert result["engineering_release_authorized"] is False
+
+
+def test_template_documents_covariance_and_common_effect_capture_rules():
+    template = json.loads(SOURCE.read_text(encoding="utf-8"))
+    instructions = "\n".join(template["instructions"])
+    assert "sample covariance" in instructions
+    assert "common calibration" in instructions
+    assert "zero uncertainty" in instructions
+    assert "multivariate-normal" in instructions
 
 
 def test_complete_measurements_meeting_declared_limits_remain_review_required():
@@ -99,6 +117,87 @@ def test_complete_measurements_meeting_declared_limits_remain_review_required():
     assert result["point_results"][0]["repeatability_assessed_group_count"] == 1
     assert result["point_results"][0]["repeatability_group_results"][0]["measurement_session_id"] == "SESSION-001"
     assert result["metrology_certification"] is False
+
+
+def test_repeatability_covariance_estimates_xyz_scatter_and_arithmetic_mean_covariance():
+    data = valid_batch()
+    data["measurements"] = []
+    coordinates = ([0.0, 0.0, 0.0], [1.0, 2.0, 0.0], [2.0, 4.0, 1.0])
+    for index, xyz in enumerate(coordinates, start=1):
+        record = copy.deepcopy(valid_batch()["measurements"][0])
+        record["measurement_id"] = f"M-{index:03d}"
+        record["xyz_mm"] = list(xyz)
+        data["measurements"].append(record)
+    result = module().audit(data)
+    group = result["point_results"][0]["repeatability_group_results"][0]
+    covariance = group["repeatability_sample_covariance_mm2"]
+    mean_covariance = group["arithmetic_mean_covariance_mm2"]
+    assert group["repeatability_covariance_status"] == "ESTIMATED_FROM_REPEATED_OBSERVATIONS_REVIEW_REQUIRED"
+    assert group["measurement_ids"] == ["M-001", "M-002", "M-003"]
+    assert group["observed_arithmetic_mean_xyz_mm"] == [1.0, 2.0, 1.0 / 3.0]
+    assert math.isclose(covariance[0][0], 1.0)
+    assert math.isclose(covariance[0][1], 2.0)
+    assert math.isclose(covariance[1][1], 4.0)
+    assert math.isclose(mean_covariance[0][0], 1.0 / 3.0)
+    assert math.isclose(group["repeatability_sample_standard_deviation_xyz_mm"][0], 1.0)
+    assert math.isclose(group["arithmetic_mean_standard_error_xyz_mm"][0], math.sqrt(1.0 / 3.0))
+    assert math.isclose(group["coordinate_correlation_matrix"][0][1], 1.0)
+    assert group["zero_observed_variance_axes"] == []
+    assert group["covariance_source_model_eligibility"] == "REQUIRES_REVIEW_AND_SEPARATE_DISTRIBUTION_EVIDENCE"
+    assert group["covariance_estimator"] == "UNBIASED_SAMPLE_COVARIANCE_DIVISOR_N_MINUS_1"
+    assert group["sample_covariance_degrees_of_freedom"] == 2
+    assert group["sample_covariance_rank_upper_bound"] == 2
+    assert result["repeatability_covariance_estimated_group_count"] == 1
+
+
+def test_repeatability_covariance_can_be_estimated_without_per_record_uncertainty_values():
+    data = valid_batch()
+    for record in data["measurements"]:
+        record["estimated_uncertainty_mm"] = None
+        record["uncertainty_basis"] = None
+        record["uncertainty_type"] = None
+        record["uncertainty_evidence_reference"] = None
+    data["acceptance_criteria"]["maximum_estimated_uncertainty_mm"] = None
+    data["acceptance_criteria"]["maximum_estimated_uncertainty_type"] = None
+    data["acceptance_criteria"]["uncertainty_limit_source_reference"] = None
+    result = module().audit(data)
+    group = result["point_results"][0]["repeatability_group_results"][0]
+    assert result["complete_measurement_count"] == 2
+    assert group["repeatability_covariance_status"] == "ESTIMATED_FROM_REPEATED_OBSERVATIONS_REVIEW_REQUIRED"
+
+
+def test_explicit_uncertainty_limit_requires_each_record_uncertainty_and_evidence():
+    data = valid_batch()
+    data["measurements"][0]["estimated_uncertainty_mm"] = None
+    data["measurements"][0]["uncertainty_basis"] = None
+    data["measurements"][0]["uncertainty_type"] = None
+    data["measurements"][0]["uncertainty_evidence_reference"] = None
+    result = module().audit(data)
+    assert result["measurement_results"][0]["record_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_RECORD"
+    assert "estimated_uncertainty_mm" in result["measurement_results"][0]["missing_fields"]
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+
+
+def test_zero_observed_axis_is_not_interpreted_as_zero_uncertainty():
+    data = valid_batch()
+    data["measurements"][0]["xyz_mm"] = [0.0, 0.0, 0.0]
+    data["measurements"][1]["xyz_mm"] = [1.0, 0.0, 0.0]
+    result = module().audit(data)
+    group = result["point_results"][0]["repeatability_group_results"][0]
+    assert group["zero_observed_variance_axes"] == ["Y", "Z"]
+    assert group["coordinate_correlation_matrix"][1][1] is None
+    assert group["covariance_source_model_eligibility"] == "BLOCKED_ZERO_OBSERVED_VARIANCE_AXES"
+
+
+def test_single_measurement_does_not_claim_repeatability_covariance():
+    data = valid_batch()
+    data["measurements"] = [data["measurements"][0]]
+    data["acceptance_criteria"]["minimum_repetitions_per_point"] = 1
+    result = module().audit(data)
+    group = result["point_results"][0]["repeatability_group_results"][0]
+    assert group["repeatability_covariance_status"] == "NOT_COMPUTABLE"
+    assert group["repeatability_sample_covariance_mm2"] is None
+    assert group["arithmetic_mean_covariance_mm2"] is None
 
 
 def test_unit_must_be_explicitly_millimetres():
@@ -327,6 +426,9 @@ def test_json_export_is_strict_and_csv_has_traceability_columns(tmp_path, monkey
     assert len(repeatability_rows) == 1
     assert repeatability_rows[0]["measurement_session_id"] == "SESSION-001"
     assert repeatability_rows[0]["repeatability_status"] == "REPEATABILITY_COMPUTED"
+    assert repeatability_rows[0]["repeatability_covariance_status"] == "ESTIMATED_FROM_REPEATED_OBSERVATIONS_REVIEW_REQUIRED"
+    assert json.loads(repeatability_rows[0]["repeatability_sample_covariance_mm2"])[0][0] > 0
+    assert json.loads(repeatability_rows[0]["measurement_ids"]) == ["M-001", "M-002"]
 
 
 

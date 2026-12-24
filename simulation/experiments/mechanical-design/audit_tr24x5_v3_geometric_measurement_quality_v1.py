@@ -298,6 +298,71 @@ def _audit_coordinate_bounds(value: Any) -> tuple[dict[str, Any] | None, list[st
     return normalized, missing, issues
 
 
+def _repeatability_covariance(points: list[list[float]]) -> dict[str, Any] | None:
+    """Estimate coordinate scatter and arithmetic-mean covariance from repeats.
+
+    The sample covariance uses the unbiased n-1 denominator. The covariance of
+    the arithmetic mean is S/n and is applicable only when that mean is the
+    coordinate estimator actually used for the registered point.
+    """
+    count = len(points)
+    if count < 2:
+        return None
+    mean = [sum(point[axis] for point in points) / count for axis in range(3)]
+    covariance = [
+        [
+            sum((point[row] - mean[row]) * (point[col] - mean[col]) for point in points)
+            / (count - 1)
+            for col in range(3)
+        ]
+        for row in range(3)
+    ]
+    if any(not math.isfinite(value) for row in covariance for value in row):
+        return None
+    mean_covariance = [[value / count for value in row] for row in covariance]
+    sample_standard_deviations = [math.sqrt(max(0.0, covariance[i][i])) for i in range(3)]
+    mean_standard_errors = [
+        math.sqrt(max(0.0, mean_covariance[i][i])) for i in range(3)
+    ]
+    zero_variance_axes = [
+        axis_name for axis_name, axis in zip(("X", "Y", "Z"), range(3))
+        if covariance[axis][axis] <= 0.0
+    ]
+    correlation: list[list[float | None]] = []
+    for row in range(3):
+        correlation_row: list[float | None] = []
+        for col in range(3):
+            row_scale = math.sqrt(max(0.0, covariance[row][row]))
+            col_scale = math.sqrt(max(0.0, covariance[col][col]))
+            if row_scale == 0.0 or col_scale == 0.0:
+                correlation_row.append(None)
+            else:
+                value = covariance[row][col] / row_scale / col_scale
+                if not math.isfinite(value):
+                    return None
+                # Floating-point roundoff can put a mathematically valid value
+                # a few ulps outside [-1, 1].
+                correlation_row.append(max(-1.0, min(1.0, value)))
+        correlation.append(correlation_row)
+    return {
+        "observed_arithmetic_mean_xyz_mm": mean,
+        "repeatability_sample_covariance_mm2": covariance,
+        "arithmetic_mean_covariance_mm2": mean_covariance,
+        "repeatability_sample_standard_deviation_xyz_mm": sample_standard_deviations,
+        "arithmetic_mean_standard_error_xyz_mm": mean_standard_errors,
+        "coordinate_correlation_matrix": correlation,
+        "zero_observed_variance_axes": zero_variance_axes,
+        "covariance_source_model_eligibility": (
+            "BLOCKED_ZERO_OBSERVED_VARIANCE_AXES" if zero_variance_axes
+            else "REQUIRES_REVIEW_AND_SEPARATE_DISTRIBUTION_EVIDENCE"
+        ),
+        "covariance_estimator": "UNBIASED_SAMPLE_COVARIANCE_DIVISOR_N_MINUS_1",
+        "sample_covariance_degrees_of_freedom": count - 1,
+        "sample_covariance_rank_upper_bound": min(3, count - 1),
+        "mean_covariance_rule": "SAMPLE_COVARIANCE_DIVIDED_BY_REPETITION_COUNT",
+    }
+
+
 def audit(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict):
         return {
@@ -316,6 +381,10 @@ def audit(data: Any) -> dict[str, Any]:
             "incomplete_instrument_count": 0,
             "invalid_repeatability_point_count": 0,
             "point_count": 0,
+            "repeatability_group_count": 0,
+            "repeatability_covariance_estimated_group_count": 0,
+            "repeatability_covariance_groups_with_zero_observed_variance_axes": 0,
+            "repeatability_covariance_not_computable_group_count": 0,
             "points_below_minimum_repetitions": 0,
             "records_exceeding_uncertainty_limit": 0,
             "records_outside_declared_coordinate_bounds": 0,
@@ -417,14 +486,23 @@ def audit(data: Any) -> dict[str, Any]:
                 "measurement_id", "point_id", "feature_id", "measured_by",
                 "measurement_session_id", "operating_conditions_reference",
                 "instrument_id", "measurement_method", "evidence_reference",
-                "uncertainty_basis", "uncertainty_type", "uncertainty_evidence_reference",
             ),
             "", record_missing, record_issues,
         )
         if not _filled(item.get("measured_at")):
             record_missing.append("measured_at")
-        if not _filled(item.get("estimated_uncertainty_mm")):
-            record_missing.append("estimated_uncertainty_mm")
+        uncertainty_value_supplied = _filled(item.get("estimated_uncertainty_mm"))
+        uncertainty_metadata_fields = (
+            "uncertainty_basis", "uncertainty_type", "uncertainty_evidence_reference"
+        )
+        if uncertainty_value_supplied:
+            for field in uncertainty_metadata_fields:
+                if not _filled(item.get(field)):
+                    record_missing.append(field)
+        elif criteria.get("maximum_estimated_uncertainty_mm") is not None:
+            record_missing.extend(("estimated_uncertainty_mm", *uncertainty_metadata_fields))
+        elif any(_filled(item.get(field)) for field in (*uncertainty_metadata_fields, "uncertainty_coverage_factor")):
+            record_issues.append("UNCERTAINTY_METADATA_WITHOUT_ESTIMATED_UNCERTAINTY")
         if (
             measurement_id is None
             or (isinstance(measurement_id, str) and not measurement_id.strip())
@@ -458,6 +536,9 @@ def audit(data: Any) -> dict[str, Any]:
         basis = item.get("uncertainty_basis")
         if _filled(basis) and (not isinstance(basis, str) or basis not in UNCERTAINTY_BASES):
             record_issues.append("UNKNOWN_UNCERTAINTY_BASIS")
+        uncertainty_evidence_reference = item.get("uncertainty_evidence_reference")
+        if _filled(uncertainty_evidence_reference) and not isinstance(uncertainty_evidence_reference, str):
+            record_issues.append("INVALID_UNCERTAINTY_EVIDENCE_REFERENCE_TYPE")
         uncertainty_type = item.get("uncertainty_type")
         if _filled(uncertainty_type) and (
             not isinstance(uncertainty_type, str) or uncertainty_type not in UNCERTAINTY_TYPES
@@ -649,6 +730,10 @@ def audit(data: Any) -> dict[str, Any]:
             else:
                 group_status = "NOT_COMPUTABLE_SINGLE_MEASUREMENT"
             maximum_group_measurement_count = max(maximum_group_measurement_count, len(points))
+            covariance_result = _repeatability_covariance(points) if len(points) >= 2 else None
+            if len(points) >= 2 and covariance_result is None:
+                group_status = "INVALID_NONFINITE_REPEATABILITY_COVARIANCE_RESULT"
+                invalid_repeatability_group = True
             repeatability_group_results.append({
                 "measured_at": condition_key[0],
                 "measurement_session_id": condition_key[1],
@@ -657,8 +742,27 @@ def audit(data: Any) -> dict[str, Any]:
                 "measurement_method": condition_key[4],
                 "operating_conditions_reference": condition_key[5],
                 "measurement_count": len(condition_records),
+                "measurement_ids": [record["measurement_id"] for record in condition_records],
                 "pairwise_comparison_count": comparisons,
                 "repeatability_range_mm": group_range,
+                "repeatability_covariance_status": (
+                    "ESTIMATED_FROM_REPEATED_OBSERVATIONS_REVIEW_REQUIRED"
+                    if covariance_result is not None else "NOT_COMPUTABLE"
+                ),
+                **(covariance_result or {
+                    "observed_arithmetic_mean_xyz_mm": None,
+                    "repeatability_sample_covariance_mm2": None,
+                    "arithmetic_mean_covariance_mm2": None,
+                    "repeatability_sample_standard_deviation_xyz_mm": None,
+                    "arithmetic_mean_standard_error_xyz_mm": None,
+                    "coordinate_correlation_matrix": None,
+                    "zero_observed_variance_axes": [],
+                    "covariance_source_model_eligibility": "NOT_COMPUTABLE",
+                    "covariance_estimator": None,
+                    "sample_covariance_degrees_of_freedom": None,
+                    "sample_covariance_rank_upper_bound": None,
+                    "mean_covariance_rule": None,
+                }),
                 "repeatability_status": group_status,
             })
 
@@ -718,6 +822,10 @@ def audit(data: Any) -> dict[str, Any]:
     )
     invalid_repeatability_count = sum(
         item["repeatability_status"] == "INVALID_NONFINITE_REPEATABILITY_RESULT"
+        or any(
+            group["repeatability_status"] == "INVALID_NONFINITE_REPEATABILITY_COVARIANCE_RESULT"
+            for group in item["repeatability_group_results"]
+        )
         for item in point_results
     )
     blocked_count = sum(
@@ -755,6 +863,23 @@ def audit(data: Any) -> dict[str, Any]:
         batch_status = "MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED"
     else:
         batch_status = "COMPLETE_RECORDS_REVIEW_REQUIRED_NO_ACCEPTANCE_LIMITS"
+
+    all_repeatability_groups = [
+        group
+        for point in point_results
+        for group in point["repeatability_group_results"]
+    ]
+    covariance_estimated_count = sum(
+        group["repeatability_covariance_status"] == "ESTIMATED_FROM_REPEATED_OBSERVATIONS_REVIEW_REQUIRED"
+        for group in all_repeatability_groups
+    )
+    covariance_zero_axis_count = sum(
+        bool(group.get("zero_observed_variance_axes")) for group in all_repeatability_groups
+    )
+    covariance_not_computable_count = sum(
+        group["repeatability_covariance_status"] == "NOT_COMPUTABLE"
+        for group in all_repeatability_groups
+    )
 
     result = {
         "schema": "tr24x5_v3_geometric_measurement_quality_audit_v1",
@@ -799,6 +924,10 @@ def audit(data: Any) -> dict[str, Any]:
         "invalid_repeatability_point_count": invalid_repeatability_count,
         "instrument_issues": instrument_issues,
         "point_count": len(point_results),
+        "repeatability_group_count": len(all_repeatability_groups),
+        "repeatability_covariance_estimated_group_count": covariance_estimated_count,
+        "repeatability_covariance_groups_with_zero_observed_variance_axes": covariance_zero_axis_count,
+        "repeatability_covariance_not_computable_group_count": covariance_not_computable_count,
         "points_below_minimum_repetitions": repetition_shortfalls,
         "records_exceeding_uncertainty_limit": failed_uncertainty,
         "records_outside_declared_coordinate_bounds": failed_coordinate_bounds,
@@ -823,8 +952,15 @@ def audit(data: Any) -> dict[str, Any]:
             "verify that those conditions were physically held constant or that the session was short.",
             "Measurements under changed conditions are not pooled as repeatability; this audit does "
             "not calculate intermediate precision or reproducibility.",
-            "Within-group coordinate spread is descriptive and is not a substitute for a "
-            "measurement-system analysis or uncertainty evaluation.",
+            "Within-group covariance is estimated from repeated observations using the unbiased "
+            "sample covariance (n-1). It describes within-session coordinate scatter only and "
+            "does not include common calibration, datum, scale, alignment, thermal or other "
+            "systematic effects.",
+            "The covariance of an arithmetic mean is reported as S/n, but it is applicable only "
+            "when the registered coordinate is actually the arithmetic mean of the listed repeats "
+            "and the observations can reasonably be treated as independent within that group.",
+            "No probability distribution or normality assumption is inferred from the repeatability "
+            "sample covariance; an uncertainty source model requires separate technical review.",
             "Meeting declared data-quality limits is not metrology certification, geometric "
             "acceptance, structural validation, or engineering release.",
         ],
@@ -891,8 +1027,15 @@ def build() -> dict[str, Any]:
     repeatability_fields = [
         "point_id", "feature_id", "measured_at", "measurement_session_id",
         "measured_by", "instrument_id", "measurement_method",
-        "operating_conditions_reference", "measurement_count",
-        "pairwise_comparison_count", "repeatability_range_mm", "repeatability_status",
+        "operating_conditions_reference", "measurement_count", "measurement_ids",
+        "pairwise_comparison_count", "repeatability_range_mm",
+        "repeatability_covariance_status", "observed_arithmetic_mean_xyz_mm",
+        "repeatability_sample_covariance_mm2", "arithmetic_mean_covariance_mm2",
+        "repeatability_sample_standard_deviation_xyz_mm",
+        "arithmetic_mean_standard_error_xyz_mm", "coordinate_correlation_matrix",
+        "zero_observed_variance_axes", "covariance_source_model_eligibility",
+        "covariance_estimator", "sample_covariance_degrees_of_freedom",
+        "sample_covariance_rank_upper_bound", "mean_covariance_rule", "repeatability_status",
     ]
     with OUT_REPEATABILITY_CSV.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=repeatability_fields, lineterminator="\n")
@@ -900,9 +1043,15 @@ def build() -> dict[str, Any]:
         for point in result["point_results"]:
             for group in point["repeatability_group_results"]:
                 writer.writerow({
-                    "point_id": point["point_id"],
-                    "feature_id": point["feature_id"],
-                    **group,
+                    key: (
+                        json.dumps(value, ensure_ascii=False, allow_nan=False)
+                        if isinstance(value, (list, dict)) else value
+                    )
+                    for key, value in {
+                        "point_id": point["point_id"],
+                        "feature_id": point["feature_id"],
+                        **group,
+                    }.items()
                 })
     print(
         f"{result['batch_status']}: "
