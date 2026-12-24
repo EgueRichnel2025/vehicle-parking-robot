@@ -4,6 +4,16 @@
 **Statut initial :** `BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY`  
 **Périmètre :** présélection géométrique des 21 contrôles d’accès sur les trois architectures de pied de base A/B/C.
 
+## Observations répétées et estimateur de coordonnée
+
+L'enregistrement accepte toujours un relevé unique par datum, sans déclarer un estimateur. Lorsqu'un point possède plusieurs observations, le lot doit déclarer `survey_metadata.coordinate_estimator = ARITHMETIC_MEAN` et fournir `coordinate_estimator_evidence_reference`, qui doit pointer vers une procédure approuvée définissant la moyenne arithmétique comme coordonnée enregistrée. Le choix de l'estimateur n'est donc jamais déduit du seul nombre de lignes.
+
+Pour chaque clé `(point_id, feature_id)`, les observations répétées doivent appartenir à un seul groupe de répétabilité audité : même date, session, opérateur, instrument, méthode et référence de conditions opératoires. Si plusieurs groupes existent, l'audit bloque le point ; les lectures de sessions ou conditions différentes ne sont pas moyennées. La coordonnée utilisée pour le calcul des résidus est la moyenne XYZ calculée par l'audit de qualité, et toutes les `measurement_id` restent conservées dans les résultats.
+
+L'audit transporte pour chaque datum et chaque repère `repeatability_sample_covariance_mm2` (S), `arithmetic_mean_covariance_mm2` (S/n), la matrice de corrélation, l'éligibilité du candidat et la référence de preuve. L'utilisation de S/n correspond au fait que la coordonnée enregistrée est la moyenne arithmétique et suppose des lectures indépendantes dans le groupe. Un axe à variance observée nulle conserve son statut bloquant pour la construction d'une source 3D complète.
+
+Ces matrices restent des **candidates locales de répétabilité**. Elles ne sont pas ajoutées automatiquement au modèle Monte Carlo : les groupes par point ne fournissent pas à eux seuls les covariances entre points, ni les covariances communes entre les relevés local et portail-global (instrument, stationnement, datum, corrections partagées). Le rapport expose `registration_repeatability_covariance_source_model_status = CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW` quand de tels candidats sont disponibles. Avant leur promotion, il faut établir la covariance conjointe ou justifier et documenter les indépendances, traiter les effets communs dans un même bloc, choisir la distribution avec preuves et obtenir une revue métrologique.
+
 ## Objectif
 
 Compléter la grille qualitative de montage et d’inspection par une première vérification spatiale reproductible. Pour chaque critère, le relevé peut fournir :

@@ -8,7 +8,9 @@
     "site_name": null,
     "coordinate_frame": null,
     "survey_method": null,
-    "general_evidence_reference": null
+    "general_evidence_reference": null,
+    "coordinate_estimator": null,
+    "coordinate_estimator_evidence_reference": null
   },
   "coordinate_bounds": {
     "bounds_min_xyz_mm": null,
@@ -36,6 +38,7 @@
     "Repeatability is calculated only inside groups sharing the same point_id, feature_id, date, measurement_session_id, operator, instrument, method and operating_conditions_reference. The minimum repetitions per point must be met inside one such group; measurements with changed conditions are not pooled as repeatability.",
     "Use one measurement_session_id for a short, stable measurement session. Cite an operating_conditions_reference that documents the applicable environment and setup (for example temperature, vibration, fixture and configuration). Start a new session or conditions reference whenever those conditions change; these declarations require independent review.",
     "Set numeric acceptance limits only when they come from an approved procedure or requirement, and cite each limit source. A missing limit is not silently inferred.",
+    "When there is exactly one observation for each datum, the registration audit uses that single observation and no coordinate_estimator declaration is needed. When a datum has repeated observations, declare survey_metadata.coordinate_estimator as ARITHMETIC_MEAN and cite coordinate_estimator_evidence_reference to the approved procedure that defines the arithmetic mean as the registered coordinate. All repeated observations for each datum must belong to exactly one fixed repeatability group; observations from different sessions, operators, instruments, methods or operating conditions are never pooled. The mean is used for registration residuals; S and S/n are retained as covariance candidates, not silently inserted into the joint uncertainty source model.",
     "Use unique measurement_id values. Repeated observations use different measurement_id values and the same point_id/feature_id.",
     "A passing data-quality status is not metrology certification, geometry acceptance, engineering validation, or release for fabrication or loading.",
     "For every repeated coordinate group, preserve each independently reacquired observation with its own measurement_id and evidence reference. Do not duplicate one reading, average values before entry, round coordinates beyond the instrument's justified reporting precision, or remove outliers without a documented review record.",
