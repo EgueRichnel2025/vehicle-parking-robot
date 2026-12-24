@@ -133,11 +133,12 @@ def _point3(value: Any) -> list[float] | None:
 
 
 def _point_set_spread_index(points: list[list[float]]) -> float | None:
-    """Return max triangle double-area / point-set diameter squared (dimensionless).
+    """Return max centroid-based double-area / point-set diameter squared.
 
-    The value describes datum-point spread without imposing an engineering acceptance threshold.
-    A value near zero indicates a nearly collinear point set; values are scale- and translation-
-    invariant. ``None`` means there are too few points or no finite non-zero point-set span.
+    The dimensionless value describes datum-point spread without imposing an engineering
+    acceptance threshold. A value near zero indicates a nearly collinear point set; the value is
+    scale-, translation- and order-invariant. The calculation is quadratic in the point count.
+    ``None`` means there are too few points or no finite non-zero point-set span.
     """
     if len(points) < 3:
         return None
@@ -148,23 +149,22 @@ def _point_set_spread_index(points: list[list[float]]) -> float | None:
     )
     if not math.isfinite(span) or span <= 0.0:
         return None
-    origin = points[0]
+    centroid = [math.fsum(point[axis] for point in points) / len(points) for axis in range(3)]
     normalized = [
-        [(point[axis] - origin[axis]) / span for axis in range(3)]
+        [(point[axis] - centroid[axis]) / span for axis in range(3)]
         for point in points
     ]
     maximum_double_area = 0.0
-    for index_a in range(len(normalized) - 2):
-        for index_b in range(index_a + 1, len(normalized) - 1):
-            for index_c in range(index_b + 1, len(normalized)):
-                a = [normalized[index_b][axis] - normalized[index_a][axis] for axis in range(3)]
-                b = [normalized[index_c][axis] - normalized[index_a][axis] for axis in range(3)]
-                cross = [
-                    a[1] * b[2] - a[2] * b[1],
-                    a[2] * b[0] - a[0] * b[2],
-                    a[0] * b[1] - a[1] * b[0],
-                ]
-                maximum_double_area = max(maximum_double_area, math.hypot(*cross))
+    for index_a in range(len(normalized) - 1):
+        a = normalized[index_a]
+        for index_b in range(index_a + 1, len(normalized)):
+            b = normalized[index_b]
+            cross = [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ]
+            maximum_double_area = max(maximum_double_area, math.hypot(*cross))
     return maximum_double_area
 
 
