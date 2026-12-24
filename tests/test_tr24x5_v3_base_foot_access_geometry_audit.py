@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -409,6 +410,86 @@ def _synthetic_source_block(
     }
 
 
+def _source_model_sha256(source_model):
+    payload = json.dumps(source_model, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _refresh_systematic_register_hash(evaluation):
+    evaluation["systematic_source_register"]["source_model_sha256"] = _source_model_sha256(
+        evaluation["uncertainty_source_model"]
+    )
+
+
+def _synthetic_systematic_register(source_model, point_ids):
+    evidence = "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md"
+    assessments = []
+    for category in (
+        "INSTRUMENT_CALIBRATION", "INSTRUMENT_SCALE", "DATUM_REALIZATION",
+        "REPOSITIONING_AND_SETUP", "THERMAL_AND_ENVIRONMENT", "OTHER_SYSTEMATIC_EFFECTS",
+    ):
+        modelled = category in {"DATUM_REALIZATION", "OTHER_SYSTEMATIC_EFFECTS"}
+        item = {
+            "category": category,
+            "assessment_status": "MODELLED" if modelled else "ASSESSED_NO_MATERIAL_CONTRIBUTION",
+            "assessment_reference": f"{evidence}#{category.lower()}-screening",
+            "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        }
+        if not modelled:
+            item.update({
+                "no_material_contribution_rationale": "Synthetic test disposition only; no physical conclusion is implied.",
+                "no_material_contribution_evidence_reference": f"{evidence}#{category.lower()}-screening-evidence",
+            })
+        assessments.append(item)
+
+    common = {
+        "effect_reference": f"{evidence}#synthetic-effect",
+        "influence_model_reference": f"{evidence}#synthetic-sensitivity-model",
+        "source_covariance_evidence_reference": f"{evidence}#synthetic-covariance",
+        "correction_status": "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY",
+        "correction_status_evidence_reference": f"{evidence}#synthetic-correction-log",
+    }
+    effects = [{
+        **common,
+        "effect_id": "shared-datum-realization",
+        "physical_source_id": "synthetic-common-datum-realization",
+        "source_block_id": "shared-datum-reference",
+        "category": "DATUM_REALIZATION",
+        "datum_id": "SYNTHETIC_SHARED_DATUM_NETWORK",
+        "realization_method_reference": f"{evidence}#synthetic-datum-realization-method",
+        "effect_scope": "MULTI_DATUM",
+        "affected_datum_ids": point_ids,
+        "affected_coordinate_frames": ["LOCAL", "PORTAL_GLOBAL"],
+    }, {
+        **common,
+        "effect_id": "rigid-transform-estimation",
+        "physical_source_id": "synthetic-transform-parameter-estimation",
+        "source_block_id": "rigid-transform-parameters",
+        "category": "OTHER_SYSTEMATIC_EFFECTS",
+        "source_type_detail": "Uncertainty of the fitted rigid transformation parameters.",
+        "applicability_rationale_reference": f"{evidence}#synthetic-transform-model",
+        "effect_scope": "NETWORK_WIDE",
+        "affected_datum_ids": point_ids,
+        "affected_coordinate_frames": ["GLOBAL_TRANSFORM"],
+    }]
+    return {
+        "schema": "tr24x5_v3_systematic_source_register_v1",
+        "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        "source_model_sha256": _source_model_sha256(source_model),
+        "category_assessments": assessments,
+        "systematic_effects": effects,
+        "source_blocks_outside_systematic_scope": [
+            {
+                "source_block_id": source_id,
+                "rationale": "Synthetic random coordinate-noise block, separately represented in the measurement model.",
+                "evidence_reference": f"{evidence}#{source_id}-scope",
+                "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+            }
+            for source_id in ("local-point-noise", "portal-point-noise")
+        ],
+    }
+
+
 def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_uncertainty_mm=0.0015):
     sigma = coordinate_standard_uncertainty_mm
     target_order = audit._registration_covariance_parameter_order(point_ids)
@@ -486,6 +567,15 @@ def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_unce
             standard_uncertainties=transform_sigmas,
         ),
     ]
+    source_model = {
+        "schema": "tr24x5_v3_registration_uncertainty_source_model_v1",
+        "model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-joint-source-model",
+        "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        "between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS",
+        "between_block_independence_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-block-independence",
+        "source_blocks": blocks,
+        "zero_uncertainty_target_parameters": [],
+    }
     return {
         "evaluation_method": "MONTE_CARLO",
         "distribution": "MULTIVARIATE_NORMAL",
@@ -496,15 +586,8 @@ def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_unce
         "sample_count": 10000,
         "random_seed": 20261224,
         "quantile_confidence_level": 0.95,
-        "uncertainty_source_model": {
-            "schema": "tr24x5_v3_registration_uncertainty_source_model_v1",
-            "model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-joint-source-model",
-            "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
-            "between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS",
-            "between_block_independence_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-block-independence",
-            "source_blocks": blocks,
-            "zero_uncertainty_target_parameters": [],
-        },
+        "uncertainty_source_model": source_model,
+        "systematic_source_register": _synthetic_systematic_register(source_model, point_ids),
     }
 
 
@@ -771,6 +854,33 @@ def test_registration_is_blocked_without_a_residual_uncertainty_evaluation(tmp_p
     assert result["minimum_aabb_separation_mm"] is None
 
 
+def test_local_registration_requires_complete_systematic_source_register(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"].pop("systematic_source_register")
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_systematic_source_register_status"] == "BLOCKED_MISSING_SYSTEMATIC_SOURCE_REGISTER"
+    assert info["registration_uncertainty_evaluation_status"] == "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    assert info["transform_applied"] is False
+    assert any("systematic_source_register" in item for item in result["missing_fields"])
+
+
+def test_systematic_register_digest_must_match_the_uncertainty_source_model(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"]["systematic_source_register"]["source_model_sha256"] = "0" * 64
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_systematic_source_register_status"] == "INVALID_SYSTEMATIC_SOURCE_REGISTER"
+    assert "ACCESS_REGION_SYSTEMATIC_REGISTER_SOURCE_MODEL_HASH_MISMATCH" in result["issues"]
+    assert info["transform_applied"] is False
+
+
 def test_joint_monte_carlo_upper_coverage_limit_above_tolerance_blocks_registration(tmp_path):
     audit = module()
     check = valid_check()
@@ -818,6 +928,7 @@ def test_joint_covariance_correlation_changes_propagated_residual_bound(tmp_path
     )
     for point_index in range(4):
         shared_block["source_standard_uncertainties"][point_index] = 0.85 * 0.0015
+    _refresh_systematic_register_hash(correlated_eval)
     region["registration_residual_uncertainty_evaluation"] = independent_eval
     check["access_region"] = region
     independent_bound = audit.audit_check(check, "A", 0)["access_coordinate_transform"][
@@ -847,6 +958,7 @@ def test_non_positive_semidefinite_source_covariance_is_rejected(tmp_path):
     ]
     local_block["source_covariance_matrix"][0][1] = 1.0
     local_block["source_covariance_matrix"][1][0] = 1.0
+    _refresh_systematic_register_hash(evaluation)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -860,6 +972,7 @@ def test_unknown_source_effect_target_is_rejected(tmp_path):
     region = _local_registration_region(audit, tmp_path)
     block = region["registration_residual_uncertainty_evaluation"]["uncertainty_source_model"]["source_blocks"][0]
     block["effects"][0]["target_parameter"] = "local:P1:UNKNOWN_mm"
+    _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -891,6 +1004,7 @@ def test_missing_source_uncertainty_input_blocks_transform(tmp_path):
     check = valid_check()
     region = _local_registration_region(audit, tmp_path)
     region["registration_residual_uncertainty_evaluation"]["uncertainty_source_model"]["source_blocks"][0]["source_standard_uncertainties"] = None
+    _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
@@ -908,6 +1022,7 @@ def test_nonzero_input_corrections_are_propagated_into_the_residual_distribution
     ]
     local_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
     local_block["source_mean_vector"][0] = 0.006
+    _refresh_systematic_register_hash(evaluation)
     corrected = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
         "registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"
     ]
@@ -928,6 +1043,7 @@ def test_singular_positive_semidefinite_source_covariance_is_accepted(tmp_path):
     local_block["within_block_independence_evidence_reference"] = None
     local_block["source_standard_uncertainties"] = None
     local_block["source_covariance_matrix"] = covariance
+    _refresh_systematic_register_hash(region["registration_residual_uncertainty_evaluation"])
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["access_coordinate_transform"]["registration_uncertainty_evaluation_status"] == "EVALUATED_REVIEW_REQUIRED"
@@ -940,6 +1056,7 @@ def test_zero_source_variance_is_rejected(tmp_path):
     evaluation = region["registration_residual_uncertainty_evaluation"]
     local_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
     local_block["source_standard_uncertainties"] = [0.0] * len(local_block["source_standard_uncertainties"])
+    _refresh_systematic_register_hash(evaluation)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
@@ -959,6 +1076,7 @@ def test_rotation_parameter_uncertainty_contributes_to_residual_coverage(tmp_pat
         if block["source_id"] == "rigid-transform-parameters"
     )
     transform_block["source_standard_uncertainties"][0] = 5e-4
+    _refresh_systematic_register_hash(evaluation)
     high_rotation = audit.audit_check(check | {"access_region": region}, "A", 0)["access_coordinate_transform"][
         "registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"
     ]
@@ -1029,6 +1147,16 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_decision_rule"] == "JOINT_MAXIMUM_RESIDUAL_UPPER_COVERAGE_LIMIT_WITHIN_TOLERANCE"
     assert info["registration_uncertainty_covariance_dimension"] == 30
     assert info["registration_uncertainty_source_model_status"] == "BUILT_REVIEW_REQUIRED"
+    assert info["registration_systematic_source_register_status"] == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
+    assert info["registration_systematic_source_register_effect_count"] == 2
+    assert info["registration_systematic_source_register_physical_source_count"] == 2
+    assert len(info["registration_systematic_source_register_sha256"]) == 64
+    assert set(info["registration_systematic_source_register_registered_block_ids"]) == {
+        "shared-datum-reference", "rigid-transform-parameters",
+    }
+    assert set(info["registration_systematic_source_register_excluded_block_ids"]) == {
+        "local-point-noise", "portal-point-noise",
+    }
     assert info["registration_uncertainty_source_model_schema"] == "tr24x5_v3_registration_uncertainty_source_model_v1"
     assert len(info["registration_uncertainty_source_model_sha256"]) == 64
     assert info["registration_uncertainty_source_block_count"] == 4

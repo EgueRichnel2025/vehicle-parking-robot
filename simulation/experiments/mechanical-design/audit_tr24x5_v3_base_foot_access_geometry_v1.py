@@ -65,6 +65,13 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_uncertainty_zero_uncertainty_target_count": 0,
         "registration_uncertainty_source_ids": [],
         "registration_uncertainty_source_blocks_summary": [],
+        "registration_systematic_source_register_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_systematic_source_register_sha256": None,
+        "registration_systematic_source_register_category_statuses": {},
+        "registration_systematic_source_register_effect_count": 0,
+        "registration_systematic_source_register_physical_source_count": 0,
+        "registration_systematic_source_register_registered_block_ids": [],
+        "registration_systematic_source_register_excluded_block_ids": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -688,6 +695,17 @@ def build_quality_gated_registration_pairs(
     return pairs, quality_info, missing, issues
 
 
+def _systematic_source_register_auditor():
+    """Load the systematic-effect preflight audit next to this script."""
+    script = Path(__file__).resolve().with_name("tr24x5_v3_systematic_source_register_audit_v1.py")
+    spec = importlib.util.spec_from_file_location("tr24x5_systematic_source_register_audit", script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Cannot load systematic source register audit module")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _registration_uncertainty_model_builder():
     """Load the structured source-block covariance builder once per process."""
     global _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
@@ -774,6 +792,13 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_uncertainty_zero_uncertainty_target_count": 0,
         "registration_uncertainty_source_ids": [],
         "registration_uncertainty_source_blocks_summary": [],
+        "registration_systematic_source_register_status": "BLOCKED_MISSING_SYSTEMATIC_SOURCE_REGISTER",
+        "registration_systematic_source_register_sha256": None,
+        "registration_systematic_source_register_category_statuses": {},
+        "registration_systematic_source_register_effect_count": 0,
+        "registration_systematic_source_register_physical_source_count": 0,
+        "registration_systematic_source_register_registered_block_ids": [],
+        "registration_systematic_source_register_excluded_block_ids": [],
         "registration_uncertainty_coverage_probability": None,
         "registration_uncertainty_coverage_scope": None,
         "registration_uncertainty_decision_rule": None,
@@ -845,6 +870,40 @@ def validate_registration_residual_uncertainty_evaluation(
     })
     missing.extend(source_missing)
     issues.extend(source_issues)
+
+    # A covariance model is not considered complete until every source block and
+    # each relevant systematic-effect category has been explicitly accounted for.
+    try:
+        register_auditor = _systematic_source_register_auditor()
+        register_summary = register_auditor.audit_systematic_source_register(
+            evaluation.get("systematic_source_register"), source_model, target_parameter_order,
+        )
+    except (RuntimeError, ImportError, AttributeError) as exc:
+        register_summary = {
+            "status": "INVALID_SYSTEMATIC_SOURCE_REGISTER",
+            "register_sha256": None,
+            "category_statuses": {},
+            "effect_count": 0,
+            "physical_source_count": 0,
+            "registered_source_block_ids": [],
+            "excluded_source_block_ids": [],
+            "missing": [],
+            "issues": [f"SYSTEMATIC_SOURCE_REGISTER_AUDITOR_UNAVAILABLE:{type(exc).__name__}"],
+        }
+    metrics.update({
+        "registration_systematic_source_register_status": register_summary.get("status"),
+        "registration_systematic_source_register_sha256": register_summary.get("register_sha256"),
+        "registration_systematic_source_register_category_statuses": register_summary.get("category_statuses", {}),
+        "registration_systematic_source_register_effect_count": register_summary.get("effect_count", 0),
+        "registration_systematic_source_register_physical_source_count": register_summary.get("physical_source_count", 0),
+        "registration_systematic_source_register_registered_block_ids": register_summary.get("registered_source_block_ids", []),
+        "registration_systematic_source_register_excluded_block_ids": register_summary.get("excluded_source_block_ids", []),
+    })
+    missing.extend(
+        f"registration_residual_uncertainty_evaluation.{item}"
+        for item in register_summary.get("missing", [])
+    )
+    issues.extend(register_summary.get("issues", []))
 
     decision_rule_source = evaluation.get("decision_rule_source_reference")
     if not isinstance(decision_rule_source, str) or not decision_rule_source.strip():
@@ -1775,6 +1834,11 @@ def build() -> dict[str, Any]:
             "access_registration_uncertainty_zero_uncertainty_target_count",
             "access_registration_uncertainty_source_ids",
             "access_registration_uncertainty_source_blocks_summary",
+            "access_registration_systematic_source_register_status", "access_registration_systematic_source_register_sha256",
+            "access_registration_systematic_source_register_category_statuses",
+            "access_registration_systematic_source_register_effect_count", "access_registration_systematic_source_register_physical_source_count",
+            "access_registration_systematic_source_register_registered_block_ids",
+            "access_registration_systematic_source_register_excluded_block_ids",
             "access_registration_uncertainty_coverage_probability",
             "access_registration_uncertainty_coverage_scope",
             "access_registration_uncertainty_decision_rule",
@@ -1835,6 +1899,11 @@ def build() -> dict[str, Any]:
             "obstruction_registration_uncertainty_zero_uncertainty_target_count",
             "obstruction_registration_uncertainty_source_ids",
             "obstruction_registration_uncertainty_source_blocks_summary",
+            "obstruction_registration_systematic_source_register_status", "obstruction_registration_systematic_source_register_sha256",
+            "obstruction_registration_systematic_source_register_category_statuses",
+            "obstruction_registration_systematic_source_register_effect_count", "obstruction_registration_systematic_source_register_physical_source_count",
+            "obstruction_registration_systematic_source_register_registered_block_ids",
+            "obstruction_registration_systematic_source_register_excluded_block_ids",
             "obstruction_registration_uncertainty_coverage_probability",
             "obstruction_registration_uncertainty_coverage_scope",
             "obstruction_registration_uncertainty_decision_rule",
@@ -1919,6 +1988,13 @@ def build() -> dict[str, Any]:
                     "access_registration_uncertainty_zero_uncertainty_target_count": check["access_coordinate_transform"]["registration_uncertainty_zero_uncertainty_target_count"],
                     "access_registration_uncertainty_source_ids": json.dumps(check["access_coordinate_transform"]["registration_uncertainty_source_ids"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_uncertainty_source_blocks_summary": json.dumps(check["access_coordinate_transform"]["registration_uncertainty_source_blocks_summary"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_systematic_source_register_status": check["access_coordinate_transform"]["registration_systematic_source_register_status"],
+                    "access_registration_systematic_source_register_sha256": check["access_coordinate_transform"]["registration_systematic_source_register_sha256"],
+                    "access_registration_systematic_source_register_category_statuses": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_category_statuses"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_systematic_source_register_effect_count": check["access_coordinate_transform"]["registration_systematic_source_register_effect_count"],
+                    "access_registration_systematic_source_register_physical_source_count": check["access_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
+                    "access_registration_systematic_source_register_registered_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_systematic_source_register_excluded_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_uncertainty_coverage_probability": check["access_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "access_registration_uncertainty_coverage_scope": check["access_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "access_registration_uncertainty_decision_rule": check["access_coordinate_transform"]["registration_uncertainty_decision_rule"],
@@ -1997,6 +2073,13 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_uncertainty_zero_uncertainty_target_count": check["obstruction_coordinate_transform"]["registration_uncertainty_zero_uncertainty_target_count"],
                     "obstruction_registration_uncertainty_source_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_uncertainty_source_ids"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_uncertainty_source_blocks_summary": json.dumps(check["obstruction_coordinate_transform"]["registration_uncertainty_source_blocks_summary"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_systematic_source_register_status": check["obstruction_coordinate_transform"]["registration_systematic_source_register_status"],
+                    "obstruction_registration_systematic_source_register_sha256": check["obstruction_coordinate_transform"]["registration_systematic_source_register_sha256"],
+                    "obstruction_registration_systematic_source_register_category_statuses": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_category_statuses"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_systematic_source_register_effect_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_effect_count"],
+                    "obstruction_registration_systematic_source_register_physical_source_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
+                    "obstruction_registration_systematic_source_register_registered_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_systematic_source_register_excluded_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_uncertainty_coverage_probability": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_probability"],
                     "obstruction_registration_uncertainty_coverage_scope": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_scope"],
                     "obstruction_registration_uncertainty_decision_rule": check["obstruction_coordinate_transform"]["registration_uncertainty_decision_rule"],
