@@ -880,8 +880,13 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         for x in all_checks
     )
     result_counts: dict[str, int] = {}
+    declared_review_status_counts: dict[str, int] = {}
     for check in all_checks:
         result_counts[check["geometry_result"]] = result_counts.get(check["geometry_result"], 0) + 1
+        declared_status = check["declared_review_status"] or "MISSING_OR_INVALID"
+        declared_review_status_counts[declared_status] = (
+            declared_review_status_counts.get(declared_status, 0) + 1
+        )
     status = "GEOMETRY_ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if geometrically_closed else "BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY"
     return {
         "schema": "tr24x5_v3_base_foot_access_geometry_audit_v1",
@@ -894,6 +899,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         "architecture_count": len(results),
         "check_count": len(all_checks),
         "geometry_result_counts": result_counts,
+        "declared_review_status_counts": declared_review_status_counts,
         "schema_issues": schema_issues,
         "missing_architectures": missing_architectures,
         "unexpected_architectures": unexpected_architectures,

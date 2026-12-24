@@ -442,6 +442,31 @@ def test_frame_metadata_does_not_echo_non_string_authority_values():
     json_module.dumps(result, allow_nan=False)
 
 
+def test_audit_reports_declared_qualitative_review_status_counts_separately():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    checks = data["architectures"][0]["checks"]
+    checks[0]["review_status"] = "PASS"
+    checks[1]["review_status"] = "FAIL"
+    checks[2]["review_status"] = "BLOCKED"
+    result = audit.audit(data, review)
+    assert result["declared_review_status_counts"] == {
+        "PASS": 1,
+        "FAIL": 1,
+        "BLOCKED": 1,
+        "NOT_ASSESSED": 18,
+    }
+    assert result["geometry_result_counts"] == {
+        "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE": 21
+    }
+
+
+def test_blank_baseline_exposes_all_qualitative_reviews_as_not_assessed():
+    result = module().build()
+    assert result["declared_review_status_counts"] == {"NOT_ASSESSED": 21}
+
+
 def test_build_writes_json_and_csv_for_all_21_checks():
     result = module().build()
     assert result["check_count"] == 21
