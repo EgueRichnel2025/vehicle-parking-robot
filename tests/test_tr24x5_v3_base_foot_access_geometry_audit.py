@@ -520,6 +520,29 @@ def _synthetic_uncertainty_evidence_batch(source_model):
                 "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
                 "assessed_on": "2026-12-24",
             })
+    mean_correction_evidence_records = []
+    for block in source_model["source_blocks"]:
+        for parameter_id, unit, mean in zip(
+            block["source_parameter_ids"], block["source_parameter_units"], block["source_mean_vector"],
+        ):
+            mean_value = float(mean)
+            mean_correction_evidence_records.append({
+                "mean_evidence_record_id": f"SYNTHETIC-MEAN-{block['source_id']}-{parameter_id}",
+                "source_id": block["source_id"],
+                "source_parameter_id": parameter_id,
+                "reported_source_mean": mean_value,
+                "unit": unit,
+                "mean_semantics": "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
+                "correction_applied": False,
+                "correction_record_reference": None,
+                "mean_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-source-mean-model",
+                "double_counting_assessment_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-double-counting-assessment",
+                "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-mean-evidence",
+                "document_locator": f"synthetic-mean:{block['source_id']}:{parameter_id}",
+                "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                "assessed_on": "2026-12-24",
+            })
     covariance_evidence_records = []
     for block in source_model["source_blocks"]:
         if block["within_block_relationship"] != "FULL_COVARIANCE_MATRIX":
@@ -574,6 +597,7 @@ def _synthetic_uncertainty_evidence_batch(source_model):
         "source_model_sha256": _source_model_sha256(source_model),
         "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
         "evidence_records": evidence_records,
+        "mean_correction_evidence_records": mean_correction_evidence_records,
         "covariance_evidence_records": covariance_evidence_records,
         "sensitivity_evidence_records": sensitivity_evidence_records,
     }
@@ -583,6 +607,29 @@ def _refresh_uncertainty_evidence_batch(evaluation):
     source_model = evaluation["uncertainty_source_model"]
     batch = evaluation["uncertainty_evidence_batch"]
     batch["source_model_sha256"] = _source_model_sha256(source_model)
+    batch["mean_correction_evidence_records"] = []
+    for block in source_model["source_blocks"]:
+        for parameter_id, unit, mean in zip(
+            block["source_parameter_ids"], block["source_parameter_units"], block["source_mean_vector"],
+        ):
+            mean_value = float(mean)
+            batch["mean_correction_evidence_records"].append({
+                "mean_evidence_record_id": f"SYNTHETIC-MEAN-{block['source_id']}-{parameter_id}",
+                "source_id": block["source_id"],
+                "source_parameter_id": parameter_id,
+                "reported_source_mean": mean_value,
+                "unit": unit,
+                "mean_semantics": "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
+                "correction_applied": False,
+                "correction_record_reference": None,
+                "mean_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-source-mean-model",
+                "double_counting_assessment_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-double-counting-assessment",
+                "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
+                "evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-mean-evidence",
+                "document_locator": f"synthetic-mean:{block['source_id']}:{parameter_id}",
+                "assessed_by": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+                "assessed_on": "2026-12-24",
+            })
     records = {
         (record["source_id"], record["source_parameter_id"]): record
         for record in batch["evidence_records"]
@@ -1416,6 +1463,10 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_evidence_batch_status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
     assert info["registration_uncertainty_evidence_record_count"] == info["registration_uncertainty_source_parameter_count"]
     assert info["registration_uncertainty_evidence_normalized_record_count"] == info["registration_uncertainty_source_parameter_count"]
+    assert info["registration_uncertainty_mean_evidence_record_count"] == info["registration_uncertainty_source_parameter_count"]
+    assert info["registration_uncertainty_mean_evidence_normalized_record_count"] == info["registration_uncertainty_source_parameter_count"]
+    assert info["registration_uncertainty_zero_mean_evidence_count"] > 0
+    assert len(info["registration_uncertainty_normalized_mean_evidence_records"]) == info["registration_uncertainty_source_parameter_count"]
     assert len(info["registration_uncertainty_evidence_batch_sha256"]) == 64
     assert info["registration_uncertainty_evidence_expanded_conversion_count"] == 0
     assert info["registration_uncertainty_evidence_covariance_record_count"] == 0
