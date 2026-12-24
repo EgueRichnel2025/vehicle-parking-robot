@@ -832,6 +832,15 @@ def test_batch_reference_columns_and_quality_gate_status_are_exported(tmp_path):
     assert info["portal_global_measurement_batch_input_reference"] == "portal_global_batch.json"
     assert info["local_measurement_batch_id"] == "TEST-LOCAL-001"
     assert info["portal_global_measurement_batch_id"] == "TEST-PORTAL-001"
+    assert info["local_measurement_condition_signature"] == {
+        "measured_at": "2026-12-24",
+        "measurement_session_id": "TEST-SESSION-001",
+        "measured_by": "Test-only operator",
+        "instrument_id": "TEST-LT-001",
+        "measurement_method": "Synthetic fixture coordinate observation",
+        "operating_conditions_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#synthetic-operating-conditions",
+    }
+    assert info["portal_global_measurement_condition_signature"]["measurement_session_id"] == "TEST-SESSION-001"
 
 
 
@@ -911,3 +920,67 @@ def test_local_and_portal_measurement_batch_identifiers_must_be_distinct(tmp_pat
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
     assert "ACCESS_REGION_LOCAL_AND_PORTAL_BATCH_IDS_MUST_BE_DISTINCT" in result["issues"]
     assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+
+def test_registration_batch_rejects_mixed_measurement_condition_signatures(tmp_path):
+    changed_fields = (
+        "measured_at", "measurement_session_id", "measured_by",
+        "measurement_method", "operating_conditions_reference", "instrument_id",
+    )
+    for field in changed_fields:
+        audit = module()
+        check = valid_check()
+        region = _local_registration_region(audit, tmp_path)
+        local, local_path = _read_batch(audit, region, "local")
+        record = local["measurements"][1]
+        if field == "instrument_id":
+            second_instrument = json.loads(json.dumps(local["instruments"][0]))
+            second_instrument["instrument_id"] = "TEST-LT-002"
+            second_instrument["serial_number"] = "TEST-SERIAL-LT-002"
+            local["instruments"].append(second_instrument)
+            record[field] = "TEST-LT-002"
+        elif field == "measured_at":
+            record[field] = "2026-12-25"
+        else:
+            record[field] = f"changed-{field}"
+        _write_batch(local_path, local)
+        check["access_region"] = region
+        result = audit.audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT", field
+        assert "ACCESS_REGION_LOCAL_REGISTRATION_BATCH_CONDITIONS_NOT_HOMOGENEOUS" in result["issues"], field
+        assert result["access_coordinate_transform"]["transform_applied"] is False, field
+
+
+def test_registration_batch_rejects_mixed_global_measurement_sessions(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurements"][2]["measurement_session_id"] = "ANOTHER-GLOBAL-SESSION"
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_PORTAL_GLOBAL_REGISTRATION_BATCH_CONDITIONS_NOT_HOMOGENEOUS" in result["issues"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_local_and_global_batches_may_have_different_homogeneous_sessions(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    for record in portal["measurements"]:
+        record["measurement_session_id"] = "PORTAL-GLOBAL-SESSION-002"
+        record["operating_conditions_reference"] = "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#global-conditions"
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    check["obstruction_region"]["bounds_min_xyz_mm"] = [35, 0, 0]
+    check["obstruction_region"]["bounds_max_xyz_mm"] = [45, 10, 10]
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
+    info = result["access_coordinate_transform"]
+    assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
+    assert info["local_measurement_condition_signature"]["measurement_session_id"] == "TEST-SESSION-001"
+    assert info["portal_global_measurement_condition_signature"]["measurement_session_id"] == "PORTAL-GLOBAL-SESSION-002"

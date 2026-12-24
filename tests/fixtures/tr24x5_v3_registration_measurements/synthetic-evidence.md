@@ -24,3 +24,7 @@ Ces points ne représentent aucun datum réel du banc TR24×5 V3.
 ## `#synthetic-operating-conditions`
 
 Conditions de mesure fictives et immuables pour les tests logiciels uniquement. Elles ne décrivent pas un environnement réel.
+
+## `#global-conditions`
+
+Autres conditions de mesure fictives pour vérifier que les deux lots de repères peuvent être acquis lors de sessions distinctes, tout en restant homogènes chacun de leur côté.

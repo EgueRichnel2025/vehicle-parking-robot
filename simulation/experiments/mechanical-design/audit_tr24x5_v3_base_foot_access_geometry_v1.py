@@ -58,6 +58,8 @@ def empty_frame_info() -> dict[str, Any]:
         "portal_global_measurement_batch_status": None,
         "local_measurement_batch_input_reference": None,
         "portal_global_measurement_batch_input_reference": None,
+        "local_measurement_condition_signature": None,
+        "portal_global_measurement_condition_signature": None,
         "local_maximum_estimated_uncertainty_mm": None,
         "local_maximum_estimated_uncertainty_type": None,
         "local_uncertainty_limit_source_reference": None,
@@ -277,6 +279,8 @@ def build_quality_gated_registration_pairs(
         "portal_global_measurement_batch_status": None,
         "local_measurement_batch_input_reference": None,
         "portal_global_measurement_batch_input_reference": None,
+        "local_measurement_condition_signature": None,
+        "portal_global_measurement_condition_signature": None,
         "local_maximum_estimated_uncertainty_mm": None,
         "local_maximum_estimated_uncertainty_type": None,
         "local_uncertainty_limit_source_reference": None,
@@ -421,6 +425,36 @@ def build_quality_gated_registration_pairs(
     )
     missing.extend(local_record_missing + portal_record_missing)
     issues.extend(local_record_issues + portal_record_issues)
+    condition_fields = (
+        "measured_at", "measurement_session_id", "measured_by", "instrument_id",
+        "measurement_method", "operating_conditions_reference",
+    )
+
+    def condition_signature(
+        records: dict[tuple[str, str], dict[str, Any]], batch_label: str,
+    ) -> dict[str, Any] | None:
+        signatures = {
+            tuple(record.get(field) for field in condition_fields)
+            for record in records.values()
+        }
+        if len(signatures) != 1:
+            issues.append(
+                f"{label.upper()}_{batch_label.upper()}_REGISTRATION_BATCH_CONDITIONS_NOT_HOMOGENEOUS"
+            )
+            return None
+        values = next(iter(signatures))
+        return dict(zip(condition_fields, values))
+
+    local_condition_signature = condition_signature(local_records, "local")
+    portal_condition_signature = condition_signature(portal_records, "portal_global")
+    quality_info["local_measurement_condition_signature"] = local_condition_signature
+    quality_info["portal_global_measurement_condition_signature"] = portal_condition_signature
+    if issues or missing:
+        quality_info["registration_measurement_quality_status"] = (
+            "INVALID_MEASUREMENT_DATUM_PAIRS" if issues else "BLOCKED_INCOMPLETE_MEASUREMENT_DATUM_PAIRS"
+        )
+        return [], quality_info, missing, issues
+
     local_keys = set(local_records)
     portal_keys = set(portal_records)
     if local_keys != portal_keys:
@@ -1020,6 +1054,8 @@ def build() -> dict[str, Any]:
             "access_portal_global_measurement_batch_id",
             "access_portal_global_measurement_batch_status",
             "access_portal_global_measurement_batch_input_reference",
+            "access_local_measurement_condition_signature",
+            "access_portal_global_measurement_condition_signature",
             "access_local_maximum_estimated_uncertainty_mm",
             "access_local_maximum_estimated_uncertainty_type",
             "access_local_uncertainty_limit_source_reference",
@@ -1044,6 +1080,8 @@ def build() -> dict[str, Any]:
             "obstruction_portal_global_measurement_batch_id",
             "obstruction_portal_global_measurement_batch_status",
             "obstruction_portal_global_measurement_batch_input_reference",
+            "obstruction_local_measurement_condition_signature",
+            "obstruction_portal_global_measurement_condition_signature",
             "obstruction_local_maximum_estimated_uncertainty_mm",
             "obstruction_local_maximum_estimated_uncertainty_type",
             "obstruction_local_uncertainty_limit_source_reference",
@@ -1083,6 +1121,14 @@ def build() -> dict[str, Any]:
                     "access_portal_global_measurement_batch_id": check["access_coordinate_transform"]["portal_global_measurement_batch_id"],
                     "access_portal_global_measurement_batch_status": check["access_coordinate_transform"]["portal_global_measurement_batch_status"],
                     "access_portal_global_measurement_batch_input_reference": check["access_coordinate_transform"]["portal_global_measurement_batch_input_reference"],
+                    "access_local_measurement_condition_signature": json.dumps(
+                        check["access_coordinate_transform"]["local_measurement_condition_signature"],
+                        ensure_ascii=False, separators=(",", ":"),
+                    ),
+                    "access_portal_global_measurement_condition_signature": json.dumps(
+                        check["access_coordinate_transform"]["portal_global_measurement_condition_signature"],
+                        ensure_ascii=False, separators=(",", ":"),
+                    ),
                     "access_local_maximum_estimated_uncertainty_mm": check["access_coordinate_transform"]["local_maximum_estimated_uncertainty_mm"],
                     "access_local_maximum_estimated_uncertainty_type": check["access_coordinate_transform"]["local_maximum_estimated_uncertainty_type"],
                     "access_local_uncertainty_limit_source_reference": check["access_coordinate_transform"]["local_uncertainty_limit_source_reference"],
@@ -1119,6 +1165,14 @@ def build() -> dict[str, Any]:
                     "obstruction_portal_global_measurement_batch_id": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_id"],
                     "obstruction_portal_global_measurement_batch_status": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_status"],
                     "obstruction_portal_global_measurement_batch_input_reference": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_input_reference"],
+                    "obstruction_local_measurement_condition_signature": json.dumps(
+                        check["obstruction_coordinate_transform"]["local_measurement_condition_signature"],
+                        ensure_ascii=False, separators=(",", ":"),
+                    ),
+                    "obstruction_portal_global_measurement_condition_signature": json.dumps(
+                        check["obstruction_coordinate_transform"]["portal_global_measurement_condition_signature"],
+                        ensure_ascii=False, separators=(",", ":"),
+                    ),
                     "obstruction_local_maximum_estimated_uncertainty_mm": check["obstruction_coordinate_transform"]["local_maximum_estimated_uncertainty_mm"],
                     "obstruction_local_maximum_estimated_uncertainty_type": check["obstruction_coordinate_transform"]["local_maximum_estimated_uncertainty_type"],
                     "obstruction_local_uncertainty_limit_source_reference": check["obstruction_coordinate_transform"]["local_uncertainty_limit_source_reference"],
