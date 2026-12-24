@@ -1054,6 +1054,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
         "access_registration_paired_cross_frame_repeatability_acquisition_context_status",
         "access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
+        "access_registration_paired_cross_frame_repeatability_change_point_status",
+        "access_registration_paired_cross_frame_repeatability_change_point_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_status",
         "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
         "obstruction_registration_paired_cross_frame_repeatability_pairing_method",
@@ -1093,6 +1095,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "obstruction_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_status",
         "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
+        "obstruction_registration_paired_cross_frame_repeatability_change_point_status",
+        "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics",
         "access_registration_cross_frame_repeatability_source_model_sha256",
         "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
@@ -1142,6 +1146,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics"] == "null"
     assert rows[0]["access_registration_paired_cross_frame_repeatability_acquisition_context_status"] == ""
     assert rows[0]["access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"] == "null"
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_change_point_status"] == ""
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_change_point_diagnostics"] == "null"
     assert rows[0]["obstruction_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
     stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     stored_info = stored["architecture_results"][0]["checks"][0]["access_coordinate_transform"]
@@ -2287,6 +2293,8 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"]["available"] is False
     assert metrics["registration_paired_cross_frame_repeatability_acquisition_context_status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
     assert metrics["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"]["available"] is False
+    assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
+    assert metrics["registration_paired_cross_frame_repeatability_change_point_diagnostics"]["available"] is False
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["approved_protocol_reference"].endswith("#rev-1")
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approved_at"] == "2026-12-24T08:00:00Z"
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"] == "test-evidence/pairing/approval"
@@ -2378,5 +2386,6 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     diagnostics = metrics["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"]
     assert diagnostics["campaign_summaries"]["local"]["declared_intervention_count"] == 1
     assert diagnostics["paired_environment_differences"]["ambient_temperature_c"]["local_minus_portal_mean"] == -1.0
+    assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
     assert not missing
     assert not issues
