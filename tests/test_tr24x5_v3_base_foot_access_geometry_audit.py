@@ -1048,6 +1048,10 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank",
         "access_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change",
         "access_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change",
+        "access_registration_paired_cross_frame_repeatability_bootstrap_status",
+        "access_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
+        "access_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
+        "access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_status",
         "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
         "obstruction_registration_paired_cross_frame_repeatability_pairing_method",
@@ -1081,6 +1085,10 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "obstruction_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank",
         "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change",
         "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change",
+        "obstruction_registration_paired_cross_frame_repeatability_bootstrap_status",
+        "obstruction_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
+        "obstruction_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
+        "obstruction_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
         "access_registration_cross_frame_repeatability_source_model_sha256",
         "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
@@ -1126,6 +1134,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_paired_cross_frame_repeatability_trend_diagnostics"] == "[]"
     assert rows[0]["access_registration_paired_cross_frame_repeatability_loo_sensitivity_status"] == ""
     assert rows[0]["access_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status"] == ""
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_bootstrap_status"] == ""
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics"] == "null"
     assert rows[0]["obstruction_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
     stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     stored_info = stored["architecture_results"][0]["checks"][0]["access_coordinate_transform"]
@@ -2267,6 +2277,8 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert metrics["registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id"] is not None
     assert metrics["registration_paired_cross_frame_repeatability_sample_count_sensitivity_status"] == "PREFIX_SAMPLE_COUNT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
     assert len(metrics["registration_paired_cross_frame_repeatability_candidate"]["sample_count_sensitivity"]["prefix_diagnostics"]) == 3
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_status"] == "NOT_REQUESTED"
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"]["available"] is False
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["approved_protocol_reference"].endswith("#rev-1")
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approved_at"] == "2026-12-24T08:00:00Z"
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"] == "test-evidence/pairing/approval"
@@ -2302,3 +2314,28 @@ def test_registration_uncertainty_validator_carries_paired_campaign_candidate():
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["paired_rounds"]
     assert missing
     assert issues == []
+
+
+def test_optional_paired_covariance_audit_surfaces_bootstrap_guardrail_and_configuration():
+    campaign = _paired_cross_frame_campaign_input()
+    campaign["bootstrap"] = {
+        "enabled": True,
+        "replicate_count": 500,
+        "random_seed": 7,
+        "confidence_level": 0.95,
+        "resampling_unit": "COMPLETE_PAIRED_ROUND",
+        "exchangeability_review_approved": True,
+        "exchangeability_approval_evidence_reference": "test-evidence/bootstrap/exchangeability",
+    }
+    metrics, missing, issues = module()._evaluate_optional_paired_cross_frame_repeatability_campaign({
+        "paired_cross_frame_repeatability_campaign": campaign,
+    })
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "CANDIDATE_COMPUTED"
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_status"] == (
+        "NOT_COMPUTABLE_REQUIRES_AT_LEAST_FIVE_COMPLETE_PAIRS"
+    )
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_replicate_count"] == 500
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_confidence_level"] == 0.95
+    assert metrics["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"]["minimum_pair_count"] == 5
+    assert not missing
+    assert not issues
