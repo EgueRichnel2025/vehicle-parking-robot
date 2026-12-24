@@ -46,7 +46,7 @@ Une déclaration `NOT_APPLICABLE` doit avoir une justification, un réviseur, un
 
 ## Limites
 
-Le contrôle du schéma vérifie également que les codes d’architecture et identifiants de critères sont des chaînes non vides et que `checks` est une liste. Les formes mal renseignées sont rapportées dans `schema_issues` et bloquent la fermeture de l’audit au lieu de provoquer une erreur d’exécution.
+Le contrôle du schéma vérifie également que les racines JSON sont des objets, que les architectures de référence et les architectures d’entrée sont des listes, que les codes et identifiants de critères sont des chaînes non vides et que `checks` est une liste. Les structures mal renseignées sont rapportées dans `schema_issues` (y compris les anomalies de la grille de référence) et bloquent la fermeture de l’audit au lieu de provoquer une erreur d’exécution.
 
 Cette opération est un contrôle AABB large, pas une détection exacte de collision entre solides CAO, un contrôle de visibilité, une validation de couverture CND ou une étude d’ergonomie. La conversion suppose que les points correspondants proviennent bien des mêmes datums physiques et d’une mesure indépendante. L’audit vérifie la cohérence numérique des correspondances, mais ne peut pas certifier indépendamment l’identification des datums, l’étalonnage du moyen de mesure ou l’exactitude du relevé physique. Les boîtes peuvent se recouvrir alors que les solides réels ne se touchent pas ; c’est un faux positif conservateur possible. Une marge AABB suffisante n’est exploitable que si les enveloppes sont de vrais volumes englobants.
 
