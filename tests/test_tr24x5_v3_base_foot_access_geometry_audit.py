@@ -87,6 +87,41 @@ def test_aabb_clearance_is_five_mm_for_parallel_separated_boxes():
     assert result["relation"] == "AABB_SEPARATED"
 
 
+def test_aabb_clearance_uses_overflow_safe_euclidean_norm():
+    audit = module()
+    result = audit.aabb_clearance(
+        [0, 0, 0], [1, 1, 1],
+        [1e200, 1e200, 1e200], [1e200, 1e200, 1e200],
+    )
+    expected = math.sqrt(3.0) * 1e200
+    assert math.isfinite(result["minimum_aabb_separation_mm"])
+    assert abs(result["minimum_aabb_separation_mm"] - expected) / expected < 1e-12
+    assert result["relation"] == "AABB_SEPARATED"
+
+
+def test_aabb_overlap_volume_overflow_is_reported_as_unavailable():
+    audit = module()
+    result = audit.aabb_clearance(
+        [0, 0, 0], [1e200, 1e200, 1e200],
+        [1, 1, 1], [1e200, 1e200, 1e200],
+    )
+    assert result["relation"] == "AABB_OVERLAP"
+    assert result["aabb_overlap_volume_mm3"] is None
+
+
+def test_unrepresentable_aabb_separation_is_blocked_not_passed():
+    check = valid_check()
+    check["access_region"]["bounds_min_xyz_mm"] = [-1e308, -1e308, -1e308]
+    check["access_region"]["bounds_max_xyz_mm"] = [-9e307, -9e307, -9e307]
+    check["obstruction_region"]["bounds_min_xyz_mm"] = [9e307, 9e307, 9e307]
+    check["obstruction_region"]["bounds_max_xyz_mm"] = [1e308, 1e308, 1e308]
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "AABB_DERIVED_GEOMETRY_NONFINITE" in result["issues"]
+    assert result["minimum_aabb_separation_mm"] is None
+    assert result["aabb_metrics"] is None
+
+
 def test_verified_geometry_with_traceable_requirement_can_pass_aabb_screen():
     result = module().audit_check(valid_check(), "A", 0)
     assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"

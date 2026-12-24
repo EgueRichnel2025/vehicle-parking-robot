@@ -458,11 +458,17 @@ def aabb_clearance(
         max(0.0, obstacle_min[i] - access_max[i], access_min[i] - obstacle_max[i])
         for i in range(3)
     ]
-    clearance = math.sqrt(sum(gap * gap for gap in axis_gaps))
+    if not all(math.isfinite(gap) for gap in axis_gaps):
+        raise ValueError("NONFINITE_AABB_AXIS_SEPARATION")
+    clearance = math.hypot(*axis_gaps)
+    if not math.isfinite(clearance):
+        raise ValueError("NONFINITE_AABB_CLEARANCE")
     intersection_lengths = [
         min(access_max[i], obstacle_max[i]) - max(access_min[i], obstacle_min[i])
         for i in range(3)
     ]
+    if not all(math.isfinite(length) for length in intersection_lengths):
+        raise ValueError("NONFINITE_AABB_INTERSECTION_EXTENT")
     if all(length > 0.0 for length in intersection_lengths):
         relation = "AABB_OVERLAP"
     elif clearance <= 1e-9:
@@ -470,6 +476,8 @@ def aabb_clearance(
     else:
         relation = "AABB_SEPARATED"
     overlap_volume = math.prod(max(0.0, length) for length in intersection_lengths)
+    if not math.isfinite(overlap_volume):
+        overlap_volume = None
     return {
         "axis_separation_xyz_mm": axis_gaps,
         "minimum_aabb_separation_mm": clearance,
@@ -547,16 +555,21 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     elif missing:
         result = "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     elif access_min is not None and access_max is not None and obstacle_min is not None and obstacle_max is not None:
-        metrics = aabb_clearance(access_min, access_max, obstacle_min, obstacle_max)
-        clearance = metrics["minimum_aabb_separation_mm"]
-        if required is None:
-            result = "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD"
-        elif metrics["relation"] != "AABB_SEPARATED":
-            result = "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
-        elif clearance + 1e-9 < float(required):
-            result = "AABB_CLEARANCE_BELOW_REQUIREMENT"
+        try:
+            metrics = aabb_clearance(access_min, access_max, obstacle_min, obstacle_max)
+        except ValueError:
+            issues.append("AABB_DERIVED_GEOMETRY_NONFINITE")
+            result = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
         else:
-            result = "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
+            clearance = metrics["minimum_aabb_separation_mm"]
+            if required is None:
+                result = "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD"
+            elif metrics["relation"] != "AABB_SEPARATED":
+                result = "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
+            elif clearance + 1e-9 < float(required):
+                result = "AABB_CLEARANCE_BELOW_REQUIREMENT"
+            else:
+                result = "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
     if declared == "PASS" and result != "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE":
         issues.append("DECLARED_PASS_NOT_SUPPORTED_BY_GEOMETRY_AUDIT")
         if result == "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD":
