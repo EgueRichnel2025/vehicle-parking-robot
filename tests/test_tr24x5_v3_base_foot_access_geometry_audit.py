@@ -254,34 +254,13 @@ def test_rigid_transform_rotates_and_translates_all_eight_aabb_corners():
     assert maximum == [100.0, 210.0, 330.0]
 
 
-def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated():
+def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated(tmp_path):
+    audit = module()
     check = valid_check()
-    check["access_region"].update({
-        "coordinate_frame": "TOOL_CAD_LOCAL",
-        "bounds_min_xyz_mm": [0, 0, 0],
-        "bounds_max_xyz_mm": [10, 10, 10],
-        "transform_to_v3_portal_global": [
-            [1, 0, 0, 20],
-            [0, 1, 0, 0],
-            [0, 0, 1, 0],
-            [0, 0, 0, 1],
-        ],
-        "transform_reference": "cad/datum-registration/tool-to-portal-v1",
-        "transform_authority": "RELEASED_CAD",
-        "registration_point_pairs": [
-            {"point_id": "P1", "evidence_reference": "test-evidence/P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
-            {"point_id": "P2", "evidence_reference": "test-evidence/P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
-            {"point_id": "P3", "evidence_reference": "test-evidence/P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
-            {"point_id": "P4", "evidence_reference": "test-evidence/P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
-        ],
-        "registration_tolerance_mm": 0.02,
-        "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
-        "registration_evidence_reference": "metrology/tool-datum-registration-001",
-        "registration_authority": "MEASURED_ON_HARDWARE",
-    })
+    check["access_region"] = _local_registration_region(audit, tmp_path)
     check["obstruction_region"]["bounds_min_xyz_mm"] = [35, 0, 0]
     check["obstruction_region"]["bounds_max_xyz_mm"] = [45, 10, 10]
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
     assert result["minimum_aabb_separation_mm"] == 5.0
     info = result["access_coordinate_transform"]
@@ -291,6 +270,7 @@ def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated():
     assert info["bounds_min_xyz_mm_in_portal_frame"] == [20.0, 0.0, 0.0]
     assert info["bounds_max_xyz_mm_in_portal_frame"] == [30.0, 10.0, 10.0]
     assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
     assert info["registration_point_count"] == 4
     assert info["registration_max_residual_mm"] == 0.0
     assert info["registration_rms_residual_mm"] == 0.0
@@ -396,7 +376,13 @@ def test_target_coordinate_frame_mismatch_blocks_the_whole_audit():
     assert result["all_access_checks_geometrically_closed"] is False
 
 
-def _local_registration_region():
+def _local_registration_region(audit, tmp_path):
+    audit.ROOT = tmp_path
+    fixture_dir = ROOT / "tests/fixtures/tr24x5_v3_registration_measurements"
+    local_data = json.loads((fixture_dir / "local_batch.json").read_text(encoding="utf-8"))
+    portal_data = json.loads((fixture_dir / "portal_global_batch.json").read_text(encoding="utf-8"))
+    (tmp_path / "local_batch.json").write_text(json.dumps(local_data), encoding="utf-8")
+    (tmp_path / "portal_global_batch.json").write_text(json.dumps(portal_data), encoding="utf-8")
     region = valid_check()["access_region"]
     region.update({
         "coordinate_frame": "TOOL_CAD_LOCAL",
@@ -405,12 +391,11 @@ def _local_registration_region():
         ],
         "transform_reference": "cad/datum-registration/tool-to-portal-v1",
         "transform_authority": "RELEASED_CAD",
-        "registration_point_pairs": [
-            {"point_id": "P1", "evidence_reference": "test-evidence/P1", "local_xyz_mm": [0, 0, 0], "portal_global_xyz_mm": [20, 0, 0]},
-            {"point_id": "P2", "evidence_reference": "test-evidence/P2", "local_xyz_mm": [10, 0, 0], "portal_global_xyz_mm": [30, 0, 0]},
-            {"point_id": "P3", "evidence_reference": "test-evidence/P3", "local_xyz_mm": [0, 10, 0], "portal_global_xyz_mm": [20, 10, 0]},
-            {"point_id": "P4", "evidence_reference": "test-evidence/P4", "local_xyz_mm": [0, 0, 10], "portal_global_xyz_mm": [20, 0, 10]},
-        ],
+        "registration_measurement_batch_inputs": {
+            "local_batch_input_reference": "local_batch.json",
+            "portal_global_batch_input_reference": "portal_global_batch.json",
+        },
+        "registration_point_pairs": [],
         "registration_tolerance_mm": 0.02,
         "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
         "registration_evidence_reference": "metrology/tool-datum-registration-001",
@@ -419,11 +404,25 @@ def _local_registration_region():
     return region
 
 
-def test_registration_residual_above_tolerance_blocks_the_clearance_result():
+def _read_batch(audit, region, frame):
+    field = "local_batch_input_reference" if frame == "local" else "portal_global_batch_input_reference"
+    path = audit.ROOT / region["registration_measurement_batch_inputs"][field]
+    return json.loads(path.read_text(encoding="utf-8")), path
+
+
+def _write_batch(path, data):
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def test_registration_residual_above_tolerance_blocks_the_clearance_result(tmp_path):
+    audit = module()
     check = valid_check()
-    check["access_region"] = _local_registration_region()
-    check["access_region"]["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20, 0, 10.1]
-    result = module().audit_check(check, "A", 0)
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurements"][3]["xyz_mm"] = [20, 0, 10.1]
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
     assert info["registration_status"] == "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
     assert info["registration_max_residual_mm"] > 0.02
@@ -432,77 +431,97 @@ def test_registration_residual_above_tolerance_blocks_the_clearance_result():
     assert "ACCESS_REGION_TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE" in result["issues"]
 
 
-def test_three_valid_non_collinear_pairs_are_blocked_for_lack_of_redundancy():
+def test_three_valid_non_collinear_pairs_are_blocked_for_lack_of_redundancy(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"] = region["registration_point_pairs"][:3]
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    portal, portal_path = _read_batch(audit, region, "portal")
+    local["measurements"] = local["measurements"][:3]
+    portal["measurements"] = portal["measurements"][:3]
+    _write_batch(local_path, local)
+    _write_batch(portal_path, portal)
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     assert "access_region.registration_point_pairs_at_least_four_required" in result["missing_fields"]
     assert result["access_coordinate_transform"]["registration_status"] == "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
     assert result["minimum_aabb_separation_mm"] is None
 
 
-def test_collinear_datum_points_are_rejected():
+def test_collinear_datum_points_are_rejected(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"] = [
-        {"point_id": f"P{i}", "evidence_reference": f"test-evidence/P{i}", "local_xyz_mm": [i, 0, 0], "portal_global_xyz_mm": [20 + i, 0, 0]}
-        for i in range(4)
-    ]
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    portal, portal_path = _read_batch(audit, region, "portal")
+    for index, record in enumerate(local["measurements"]):
+        record["xyz_mm"] = [float(index * 10), 0.0, 0.0]
+    for index, record in enumerate(portal["measurements"]):
+        record["xyz_mm"] = [20.0 + float(index * 10), 0.0, 0.0]
+    _write_batch(local_path, local)
+    _write_batch(portal_path, portal)
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
     assert "ACCESS_REGION_LOCAL_REGISTRATION_POINTS_COLLINEAR" in result["issues"]
     assert result["minimum_aabb_separation_mm"] is None
 
 
-def test_duplicate_registration_point_ids_are_rejected():
+def test_duplicate_registration_point_ids_are_rejected(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"][3]["point_id"] = "P1"
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["measurements"][3]["point_id"] = "P1"
+    _write_batch(local_path, local)
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
-    assert "ACCESS_REGION_DUPLICATE_REGISTRATION_POINT_IDS" in result["issues"]
+    assert "ACCESS_REGION.LOCAL_DUPLICATE_POINT_ID_ACROSS_FEATURES:P1" in result["issues"]
 
 
-def test_registration_points_reject_boolean_nonfinite_and_wrong_shape_values():
+def test_registration_points_reject_boolean_nonfinite_and_wrong_shape_values(tmp_path):
     for invalid_point in ([True, 0, 0], [0, float("inf"), 0], [0, 0], "0,0,0"):
+        audit = module()
         check = valid_check()
-        region = _local_registration_region()
-        region["registration_point_pairs"][0]["local_xyz_mm"] = invalid_point
+        region = _local_registration_region(audit, tmp_path)
+        local, local_path = _read_batch(audit, region, "local")
+        local["measurements"][0]["xyz_mm"] = invalid_point
+        _write_batch(local_path, local)
         check["access_region"] = region
-        result = module().audit_check(check, "A", 0)
+        result = audit.audit_check(check, "A", 0)
         assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
-        assert "ACCESS_REGION_INVALID_REGISTRATION_POINT_PAIR_0" in result["issues"]
+        assert "ACCESS_REGION_LOCAL_BATCH_QUALITY_GATE_FAILED:INVALID_MEASUREMENT_DATA" in result["issues"]
 
 
-def test_registration_tolerance_requires_positive_finite_value_and_source():
+def test_registration_tolerance_requires_positive_finite_value_and_source(tmp_path):
     for tolerance in (0, -0.1, float("nan"), True):
+        audit = module()
         check = valid_check()
-        region = _local_registration_region()
+        region = _local_registration_region(audit, tmp_path)
         region["registration_tolerance_mm"] = tolerance
         check["access_region"] = region
-        result = module().audit_check(check, "A", 0)
+        result = audit.audit_check(check, "A", 0)
         assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
         assert "ACCESS_REGION_INVALID_REGISTRATION_TOLERANCE_MM" in result["issues"]
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
+    region = _local_registration_region(audit, tmp_path)
     region["registration_tolerance_source_reference"] = None
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     assert "access_region.registration_tolerance_source_reference" in result["missing_fields"]
 
 
-def test_registration_evidence_authority_must_be_verified():
+def test_registration_evidence_authority_must_be_verified(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
+    region = _local_registration_region(audit, tmp_path)
     region["registration_authority"] = "SCHEMATIC_PROXY_ONLY"
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
     assert "ACCESS_REGION_REGISTRATION_AUTHORITY_NOT_VERIFIED" in result["issues"]
 
@@ -515,7 +534,11 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         rows = list(csv.DictReader(handle))
     assert len(rows) == 21
     for name in (
-        "access_registration_status", "access_registration_point_count",
+        "access_registration_status", "access_registration_measurement_quality_status",
+        "access_local_measurement_batch_id", "access_portal_global_measurement_batch_id",
+        "access_registration_point_local_evidence_references",
+        "access_registration_point_portal_global_evidence_references",
+        "access_registration_point_count",
         "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
         "access_registration_tolerance_mm", "access_registration_evidence_reference",
         "access_registration_authority", "access_registration_tolerance_source_reference",
@@ -526,26 +549,34 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_point_count"] == "0"
 
 
-def test_duplicate_registration_coordinates_are_rejected_even_with_unique_ids():
+def test_duplicate_registration_coordinates_are_rejected_even_with_unique_ids(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"][3]["local_xyz_mm"] = [0, 10, 0]
-    region["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20, 10, 0]
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    portal, portal_path = _read_batch(audit, region, "portal")
+    local["measurements"][3]["xyz_mm"] = [0, 10, 0]
+    portal["measurements"][3]["xyz_mm"] = [20, 10, 0]
+    _write_batch(local_path, local)
+    _write_batch(portal_path, portal)
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
     assert "ACCESS_REGION_DUPLICATE_LOCAL_REGISTRATION_COORDINATES" in result["issues"]
     assert "ACCESS_REGION_DUPLICATE_PORTAL_REGISTRATION_COORDINATES" in result["issues"]
 
 
-def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidden():
+def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidden(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"][3]["portal_global_xyz_mm"] = [20.005, 0, 10]
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurements"][3]["xyz_mm"] = [20.005, 0, 10]
+    _write_batch(portal_path, portal)
     check["access_region"] = region
     check["obstruction_region"]["bounds_min_xyz_mm"] = [35, 0, 0]
     check["obstruction_region"]["bounds_max_xyz_mm"] = [45, 10, 10]
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
     assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
     assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
@@ -555,40 +586,75 @@ def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidd
     assert abs(info["registration_point_residuals_mm"][-1]["residual_mm"] - 0.005) < 1e-12
 
 
-def test_registration_point_pairs_must_be_a_list():
+def test_manual_registration_point_pairs_are_not_accepted_as_quality_audited_inputs(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
+    region = _local_registration_region(audit, tmp_path)
     region["registration_point_pairs"] = "P1;P2;P3;P4"
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
+    result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
-    assert "ACCESS_REGION_REGISTRATION_POINT_PAIRS_NOT_A_LIST" in result["issues"]
+    assert "ACCESS_REGION_MANUAL_REGISTRATION_POINT_PAIRS_NOT_QUALITY_AUDITED" in result["issues"]
     assert result["minimum_aabb_separation_mm"] is None
 
 
-def test_each_registration_datum_requires_its_own_evidence_reference():
+def test_each_registration_datum_requires_its_own_evidence_reference(tmp_path):
+    audit = module()
     check = valid_check()
-    region = _local_registration_region()
-    region["registration_point_pairs"][2].pop("evidence_reference")
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["measurements"][2]["evidence_reference"] = None
+    _write_batch(local_path, local)
     check["access_region"] = region
-    result = module().audit_check(check, "A", 0)
-    assert "access_region.registration_point_pairs[2].evidence_reference" in result["missing_fields"]
+    result = audit.audit_check(check, "A", 0)
+    assert "access_region.local_batch_quality_gate:BLOCKED_INCOMPLETE_MEASUREMENT_DATA" in result["missing_fields"]
     assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     assert result["access_coordinate_transform"]["transform_applied"] is False
     assert result["access_coordinate_transform"]["registration_status"] == "BLOCKED_MISSING_REGISTRATION_EVIDENCE"
 
 
-def test_registration_point_evidence_references_are_preserved_in_results():
+def test_registration_point_evidence_references_are_preserved_in_results(tmp_path):
+    audit = module()
     check = valid_check()
-    check["access_region"] = _local_registration_region()
-    result = module().audit_check(check, "A", 0)
+    check["access_region"] = _local_registration_region(audit, tmp_path)
+    result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
     assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
-    assert info["registration_point_evidence_references"] == [
-        "test-evidence/P1", "test-evidence/P2", "test-evidence/P3", "test-evidence/P4"
+    assert info["registration_point_local_evidence_references"] == [
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p2",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p3",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p4",
     ]
+    assert info["registration_point_portal_global_evidence_references"] == [
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p2",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p3",
+        "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p4",
+    ]
+    assert info["registration_point_local_measurement_ids"] == [
+        "TEST-LOCAL-001-P1", "TEST-LOCAL-001-P2", "TEST-LOCAL-001-P3", "TEST-LOCAL-001-P4"
+    ]
+    assert info["registration_point_portal_global_measurement_ids"] == [
+        "TEST-PORTAL-001-P1", "TEST-PORTAL-001-P2", "TEST-PORTAL-001-P3", "TEST-PORTAL-001-P4"
+    ]
+    assert info["local_maximum_estimated_uncertainty_mm"] == 0.2
+    assert info["local_maximum_estimated_uncertainty_type"] == "STANDARD_UNCERTAINTY"
+    assert info["local_uncertainty_limit_source_reference"] == "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#uncertainty-limit"
     assert info["registration_point_residuals_mm"][0] == {
-        "point_id": "P1", "evidence_reference": "test-evidence/P1", "residual_mm": 0.0
+        "point_id": "P1",
+        "evidence_reference": "local:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1|portal_global:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
+        "local_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1",
+        "portal_global_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
+        "local_measurement_id": "TEST-LOCAL-001-P1",
+        "portal_global_measurement_id": "TEST-PORTAL-001-P1",
+        "local_estimated_uncertainty_mm": 0.1,
+        "portal_global_estimated_uncertainty_mm": 0.1,
+        "local_uncertainty_type": "STANDARD_UNCERTAINTY",
+        "portal_global_uncertainty_type": "STANDARD_UNCERTAINTY",
+        "local_uncertainty_coverage_factor": None,
+        "portal_global_uncertainty_coverage_factor": None,
+        "residual_mm": 0.0,
     }
 
 
@@ -615,3 +681,233 @@ def test_overflowing_transformed_aabb_is_rejected_instead_of_emitting_infinity()
     )
     assert minimum is None and maximum is None
     assert issues == ["LOCAL_TO_PORTAL_TRANSFORM_NONFINITE_RESULT"]
+
+
+
+def test_registration_is_blocked_when_measurement_batch_sources_are_missing():
+    check = valid_check()
+    check["access_region"]["coordinate_frame"] = "TOOL_CAD_LOCAL"
+    check["access_region"]["transform_to_v3_portal_global"] = [
+        [1, 0, 0, 20], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]
+    ]
+    check["access_region"]["transform_reference"] = "cad/transform"
+    check["access_region"]["transform_authority"] = "RELEASED_CAD"
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert "access_region.registration_measurement_batch_inputs" in result["missing_fields"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_failed_declared_uncertainty_limit_blocks_registration_pairs(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["measurements"][0]["estimated_uncertainty_mm"] = 0.3
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert result["access_coordinate_transform"]["registration_measurement_quality_status"] == "INVALID_MEASUREMENT_BATCH_QUALITY_OR_FRAME"
+    assert result["access_coordinate_transform"]["registration_point_count"] == 0
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+    assert any("BATCH_QUALITY_GATE_FAILED:FAILS_DECLARED_QUALITY_LIMITS" in item for item in result["issues"])
+
+
+def test_complete_records_without_declared_quality_limits_cannot_feed_registration(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["acceptance_criteria"]["maximum_estimated_uncertainty_mm"] = None
+    local["acceptance_criteria"]["maximum_estimated_uncertainty_type"] = None
+    local["acceptance_criteria"]["uncertainty_limit_source_reference"] = None
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert result["access_coordinate_transform"]["registration_point_count"] == 0
+    assert any("local_batch_quality_gate:COMPLETE_RECORDS_REVIEW_REQUIRED_NO_ACCEPTANCE_LIMITS" in item for item in result["missing_fields"])
+
+
+def test_local_measurement_batch_must_use_the_regions_declared_source_frame(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["survey_metadata"]["coordinate_frame"] = "OTHER_LOCAL_FRAME"
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_LOCAL_BATCH_COORDINATE_FRAME_MISMATCH" in result["issues"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_portal_measurement_batch_must_use_the_global_target_frame(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["survey_metadata"]["coordinate_frame"] = "OTHER_GLOBAL_FRAME"
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_PORTAL_BATCH_COORDINATE_FRAME_MISMATCH" in result["issues"]
+
+
+def test_local_and_global_batches_must_contain_the_same_physical_datum_set(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurements"][3]["point_id"] = "P5"
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert any("LOCAL_PORTAL_DATUM_SETS_DIFFER" in item for item in result["issues"])
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_multiple_measurements_for_one_datum_are_not_averaged_silently(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    duplicate = dict(local["measurements"][0])
+    duplicate["measurement_id"] = "TEST-LOCAL-001-P1-REPEAT"
+    duplicate["xyz_mm"] = [0.01, 0, 0]
+    local["measurements"].append(duplicate)
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert any("MULTIPLE_MEASUREMENTS_FOR_DATUM:P1:PORTAL_DATUM_A" in item for item in result["issues"])
+
+
+def test_measurement_batch_paths_cannot_escape_the_repository(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_measurement_batch_inputs"]["local_batch_input_reference"] = "../outside.json"
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION.LOCAL_MEASUREMENT_BATCH_REFERENCE_ESCAPES_REPOSITORY" in result["issues"]
+
+
+def test_absolute_measurement_batch_paths_are_rejected(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_measurement_batch_inputs"]["local_batch_input_reference"] = str(tmp_path / "local_batch.json")
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION.LOCAL_MEASUREMENT_BATCH_REFERENCE_MUST_BE_REPOSITORY_RELATIVE" in result["issues"]
+
+
+def test_missing_batch_file_is_blocked_not_treated_as_empty_measurement_batch(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_measurement_batch_inputs"]["local_batch_input_reference"] = "missing_local_batch.json"
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert any("access_region.local.missing_local_batch.json" in item for item in result["missing_fields"])
+
+
+def test_batch_reference_columns_and_quality_gate_status_are_exported(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
+    assert info["local_measurement_batch_input_reference"] == "local_batch.json"
+    assert info["portal_global_measurement_batch_input_reference"] == "portal_global_batch.json"
+    assert info["local_measurement_batch_id"] == "TEST-LOCAL-001"
+    assert info["portal_global_measurement_batch_id"] == "TEST-PORTAL-001"
+
+
+
+def test_mixed_uncertainty_types_within_a_batch_are_not_accepted_for_registration(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["measurements"][3]["uncertainty_type"] = "EXPANDED_UNCERTAINTY"
+    local["measurements"][3]["uncertainty_coverage_factor"] = 2.0
+    local["acceptance_criteria"]["maximum_estimated_uncertainty_type"] = "STANDARD_UNCERTAINTY"
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_local_and_global_measurement_batches_must_use_matching_uncertainty_types(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["acceptance_criteria"]["maximum_estimated_uncertainty_type"] = "EXPANDED_UNCERTAINTY"
+    for record in portal["measurements"]:
+        record["uncertainty_type"] = "EXPANDED_UNCERTAINTY"
+        record["uncertainty_coverage_factor"] = 2.0
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_LOCAL_PORTAL_UNCERTAINTY_TYPES_DIFFER" in result["issues"]
+
+
+
+def test_coordinate_bounds_do_not_substitute_for_sourced_uncertainty_limit(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    local["acceptance_criteria"]["maximum_estimated_uncertainty_mm"] = None
+    local["acceptance_criteria"]["maximum_estimated_uncertainty_type"] = None
+    local["acceptance_criteria"]["uncertainty_limit_source_reference"] = None
+    local["coordinate_bounds"] = {
+        "bounds_min_xyz_mm": [-100, -100, -100],
+        "bounds_max_xyz_mm": [100, 100, 100],
+        "source_reference": "tests/evidence/survey-area.pdf",
+    }
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert "access_region.local_batch_requires_sourced_maximum_estimated_uncertainty" in result["missing_fields"]
+
+
+def test_nonempty_but_unusable_manual_point_list_is_rejected(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_point_pairs"] = [{}]
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_MANUAL_REGISTRATION_POINT_PAIRS_NOT_QUALITY_AUDITED" in result["issues"]
+
+
+
+def test_local_and_portal_measurement_batch_identifiers_must_be_distinct(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurement_batch_id"] = "TEST-LOCAL-001"
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_LOCAL_AND_PORTAL_BATCH_IDS_MUST_BE_DISTINCT" in result["issues"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False

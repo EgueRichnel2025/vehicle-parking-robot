@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import math
 from datetime import date
@@ -16,11 +17,15 @@ REVIEW = ROOT / "simulation/results/tr24x5_v3_base_foot_access_review_v1/tr24x5_
 OUT_DIR = ROOT / "simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1"
 OUT_JSON = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.json"
 OUT_CSV = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.csv"
+MEASUREMENT_QUALITY_AUDIT_SCRIPT = Path(__file__).with_name(
+    "audit_tr24x5_v3_geometric_measurement_quality_v1.py"
+)
 
 VERIFIED_AUTHORITIES = {"MEASURED_ON_HARDWARE", "RELEASED_CAD", "AS_BUILT_VERIFIED"}
 TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
 TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
+_MEASUREMENT_QUALITY_AUDITOR = None
 
 
 def empty_frame_info() -> dict[str, Any]:
@@ -42,6 +47,24 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_tolerance_source_reference": None,
         "registration_point_ids": [],
         "registration_point_evidence_references": [],
+        "registration_point_local_evidence_references": [],
+        "registration_point_portal_global_evidence_references": [],
+        "registration_point_local_measurement_ids": [],
+        "registration_point_portal_global_measurement_ids": [],
+        "registration_measurement_quality_status": "NOT_EVALUATED",
+        "local_measurement_batch_id": None,
+        "portal_global_measurement_batch_id": None,
+        "local_measurement_batch_status": None,
+        "portal_global_measurement_batch_status": None,
+        "local_measurement_batch_input_reference": None,
+        "portal_global_measurement_batch_input_reference": None,
+        "local_maximum_estimated_uncertainty_mm": None,
+        "local_maximum_estimated_uncertainty_type": None,
+        "local_uncertainty_limit_source_reference": None,
+        "portal_global_maximum_estimated_uncertainty_mm": None,
+        "portal_global_maximum_estimated_uncertainty_type": None,
+        "portal_global_uncertainty_limit_source_reference": None,
+        "registration_measurement_pair_count": 0,
         "registration_point_residuals_mm": [],
     }
 
@@ -147,6 +170,298 @@ def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
     return False
 
 
+
+def _measurement_quality_auditor():
+    """Load the shared measurement-quality audit without duplicating its rules."""
+    global _MEASUREMENT_QUALITY_AUDITOR
+    if _MEASUREMENT_QUALITY_AUDITOR is not None:
+        return _MEASUREMENT_QUALITY_AUDITOR
+    spec = importlib.util.spec_from_file_location(
+        "tr24x5_v3_measurement_quality_audit", MEASUREMENT_QUALITY_AUDIT_SCRIPT
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("MEASUREMENT_QUALITY_AUDIT_MODULE_UNAVAILABLE")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _MEASUREMENT_QUALITY_AUDITOR = module
+    return module
+
+
+def _read_batch_input(reference: Any, label: str) -> tuple[dict[str, Any] | None, str | None, list[str], list[str]]:
+    missing: list[str] = []
+    issues: list[str] = []
+    if reference is None or (isinstance(reference, str) and not reference.strip()):
+        missing.append(f"registration_measurement_batch_inputs.{label}_batch_input_reference")
+        return None, None, missing, issues
+    if not isinstance(reference, str):
+        issues.append(f"{label.upper()}_MEASUREMENT_BATCH_REFERENCE_MUST_BE_A_STRING")
+        return None, None, missing, issues
+    candidate = Path(reference.strip())
+    if candidate.is_absolute():
+        issues.append(f"{label.upper()}_MEASUREMENT_BATCH_REFERENCE_MUST_BE_REPOSITORY_RELATIVE")
+        return None, reference, missing, issues
+    root = ROOT.resolve()
+    resolved = (root / candidate).resolve()
+    try:
+        resolved.relative_to(root)
+    except ValueError:
+        issues.append(f"{label.upper()}_MEASUREMENT_BATCH_REFERENCE_ESCAPES_REPOSITORY")
+        return None, reference, missing, issues
+    if not resolved.is_file():
+        missing.append(f"{label}.{reference}")
+        return None, reference, missing, issues
+    try:
+        data = json.loads(resolved.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        issues.append(f"{label.upper()}_MEASUREMENT_BATCH_INPUT_UNREADABLE_OR_INVALID_JSON")
+        return None, reference, missing, issues
+    if not isinstance(data, dict):
+        issues.append(f"{label.upper()}_MEASUREMENT_BATCH_INPUT_NOT_AN_OBJECT")
+        return None, reference, missing, issues
+    return data, reference, missing, issues
+
+
+def _measurement_records_by_datum(
+    audit_result: dict[str, Any], label: str,
+) -> tuple[dict[tuple[str, str], dict[str, Any]], list[str], list[str]]:
+    missing: list[str] = []
+    issues: list[str] = []
+    records = audit_result.get("measurement_results")
+    if not isinstance(records, list):
+        return {}, missing, [f"{label.upper()}_QUALITY_AUDIT_MEASUREMENT_RESULTS_INVALID"]
+    by_datum: dict[tuple[str, str], dict[str, Any]] = {}
+    seen_point_ids: set[str] = set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            issues.append(f"{label.upper()}_QUALITY_AUDIT_RECORD_{index}_INVALID")
+            continue
+        point_id = record.get("point_id")
+        feature_id = record.get("feature_id")
+        if not isinstance(point_id, str) or not point_id.strip() or not isinstance(feature_id, str) or not feature_id.strip():
+            issues.append(f"{label.upper()}_QUALITY_AUDIT_RECORD_{index}_DATUM_ID_INVALID")
+            continue
+        key = (point_id.strip(), feature_id.strip())
+        if key in by_datum:
+            issues.append(f"{label.upper()}_MULTIPLE_MEASUREMENTS_FOR_DATUM:{key[0]}:{key[1]}")
+            continue
+        if key[0] in seen_point_ids:
+            issues.append(f"{label.upper()}_DUPLICATE_POINT_ID_ACROSS_FEATURES:{key[0]}")
+        seen_point_ids.add(key[0])
+        if record.get("record_status") != "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED":
+            if record.get("missing_fields"):
+                missing.append(f"{label}.measurement[{index}].quality_record_incomplete")
+            else:
+                issues.append(f"{label.upper()}_MEASUREMENT_RECORD_NOT_QUALIFIED:{key[0]}")
+        if record.get("quality_limit_failures"):
+            issues.append(f"{label.upper()}_MEASUREMENT_RECORD_FAILS_QUALITY_LIMIT:{key[0]}")
+        xyz = _point3(record.get("xyz_mm"))
+        if xyz is None:
+            issues.append(f"{label.upper()}_MEASUREMENT_RECORD_COORDINATES_INVALID:{key[0]}")
+        evidence = record.get("evidence_reference")
+        if not isinstance(evidence, str) or not evidence.strip():
+            missing.append(f"{label}.measurement[{index}].evidence_reference")
+        if record.get("record_status") == "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED" and xyz is not None:
+            by_datum[key] = {**record, "xyz_mm": xyz}
+    return by_datum, missing, issues
+
+
+def build_quality_gated_registration_pairs(
+    region: dict[str, Any], label: str,
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[str], list[str]]:
+    """Pair local/global datum observations only after both batches pass the shared quality audit."""
+    quality_info = {
+        "registration_measurement_quality_status": "BLOCKED_MISSING_MEASUREMENT_BATCHES",
+        "local_measurement_batch_id": None,
+        "portal_global_measurement_batch_id": None,
+        "local_measurement_batch_status": None,
+        "portal_global_measurement_batch_status": None,
+        "local_measurement_batch_input_reference": None,
+        "portal_global_measurement_batch_input_reference": None,
+        "local_maximum_estimated_uncertainty_mm": None,
+        "local_maximum_estimated_uncertainty_type": None,
+        "local_uncertainty_limit_source_reference": None,
+        "portal_global_maximum_estimated_uncertainty_mm": None,
+        "portal_global_maximum_estimated_uncertainty_type": None,
+        "portal_global_uncertainty_limit_source_reference": None,
+        "registration_measurement_pair_count": 0,
+    }
+    missing: list[str] = []
+    issues: list[str] = []
+    sources = region.get("registration_measurement_batch_inputs")
+    if sources is None:
+        missing.append(f"{label}.registration_measurement_batch_inputs")
+        return [], quality_info, missing, issues
+    if not isinstance(sources, dict):
+        issues.append(f"{label.upper()}_REGISTRATION_MEASUREMENT_BATCH_INPUTS_NOT_AN_OBJECT")
+        quality_info["registration_measurement_quality_status"] = "INVALID_MEASUREMENT_BATCH_INPUTS"
+        return [], quality_info, missing, issues
+
+    local_data, local_reference, local_missing, local_issues = _read_batch_input(
+        sources.get("local_batch_input_reference"), f"{label}.local"
+    )
+    portal_data, portal_reference, portal_missing, portal_issues = _read_batch_input(
+        sources.get("portal_global_batch_input_reference"), f"{label}.portal_global"
+    )
+    missing.extend(local_missing + portal_missing)
+    issues.extend(local_issues + portal_issues)
+    quality_info["local_measurement_batch_input_reference"] = local_reference
+    quality_info["portal_global_measurement_batch_input_reference"] = portal_reference
+    if local_data is None or portal_data is None or issues or missing:
+        quality_info["registration_measurement_quality_status"] = "BLOCKED_MEASUREMENT_BATCH_INPUTS_UNAVAILABLE"
+        return [], quality_info, missing, issues
+
+    quality_audit = _measurement_quality_auditor()
+    local_audit = quality_audit.audit(local_data)
+    portal_audit = quality_audit.audit(portal_data)
+    local_status = local_audit.get("batch_status")
+    portal_status = portal_audit.get("batch_status")
+    local_batch_id = local_audit.get("measurement_batch_id")
+    portal_batch_id = portal_audit.get("measurement_batch_id")
+    quality_info.update({
+        "local_measurement_batch_id": local_batch_id,
+        "portal_global_measurement_batch_id": portal_batch_id,
+        "local_measurement_batch_status": local_status,
+        "portal_global_measurement_batch_status": portal_status,
+    })
+    if local_batch_id is not None and portal_batch_id is not None and local_batch_id == portal_batch_id:
+        issues.append(f"{label.upper()}_LOCAL_AND_PORTAL_BATCH_IDS_MUST_BE_DISTINCT")
+    required_status = "MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED"
+    for batch_label, batch_data, audit_result, status in (
+        ("local", local_data, local_audit, local_status),
+        ("portal_global", portal_data, portal_audit, portal_status),
+    ):
+        criteria = audit_result.get("acceptance_criteria", {})
+        declared = batch_data.get("acceptance_criteria", {})
+        quality_info[f"{batch_label}_maximum_estimated_uncertainty_mm"] = (
+            criteria.get("maximum_estimated_uncertainty_mm")
+            if isinstance(criteria, dict) else None
+        )
+        quality_info[f"{batch_label}_maximum_estimated_uncertainty_type"] = (
+            criteria.get("maximum_estimated_uncertainty_type")
+            if isinstance(criteria, dict) else None
+        )
+        quality_info[f"{batch_label}_uncertainty_limit_source_reference"] = (
+            declared.get("uncertainty_limit_source_reference")
+            if isinstance(declared, dict) else None
+        )
+        declared_criteria = batch_data.get("acceptance_criteria", {})
+        if (
+            not isinstance(criteria, dict)
+            or criteria.get("maximum_estimated_uncertainty_mm") is None
+            or criteria.get("maximum_estimated_uncertainty_type") not in {
+                "STANDARD_UNCERTAINTY", "EXPANDED_UNCERTAINTY"
+            }
+            or not isinstance(declared, dict)
+            or not isinstance(declared.get("uncertainty_limit_source_reference"), str)
+            or not declared["uncertainty_limit_source_reference"].strip()
+        ):
+            missing.append(
+                f"{label}.{batch_label}_batch_requires_sourced_maximum_estimated_uncertainty"
+            )
+        if status != required_status:
+            if status in {
+                "BLOCKED_INCOMPLETE_MEASUREMENT_DATA",
+                "COMPLETE_RECORDS_REVIEW_REQUIRED_NO_ACCEPTANCE_LIMITS",
+            }:
+                missing.append(f"{label}.{batch_label}_batch_quality_gate:{status}")
+            else:
+                issues.append(f"{label.upper()}_{batch_label.upper()}_BATCH_QUALITY_GATE_FAILED:{status}")
+        if audit_result.get("unit") != "mm":
+            issues.append(f"{label.upper()}_{batch_label.upper()}_BATCH_UNIT_NOT_MM")
+    local_frame = local_audit.get("coordinate_frame")
+    portal_frame = portal_audit.get("coordinate_frame")
+    expected_local_frame = region.get("coordinate_frame")
+    if local_frame != expected_local_frame:
+        issues.append(f"{label.upper()}_LOCAL_BATCH_COORDINATE_FRAME_MISMATCH")
+    if portal_frame != TARGET_COORDINATE_FRAME:
+        issues.append(f"{label.upper()}_PORTAL_BATCH_COORDINATE_FRAME_MISMATCH")
+    if issues or missing:
+        quality_info["registration_measurement_quality_status"] = (
+            "INVALID_MEASUREMENT_BATCH_QUALITY_OR_FRAME" if issues
+            else "BLOCKED_MEASUREMENT_BATCH_QUALITY_OR_FRAME"
+        )
+        return [], quality_info, missing, issues
+
+    def uncertainty_signature(audit_result: dict[str, Any], batch_label: str):
+        records = audit_result.get("measurement_results", [])
+        uncertainty_types = {
+            record.get("uncertainty_type") for record in records if isinstance(record, dict)
+        }
+        if len(uncertainty_types) != 1:
+            issues.append(f"{label.upper()}_{batch_label.upper()}_BATCH_UNCERTAINTY_TYPES_NOT_HOMOGENEOUS")
+            return None, None
+        uncertainty_type = next(iter(uncertainty_types))
+        if uncertainty_type == "EXPANDED_UNCERTAINTY":
+            coverage_factors = {
+                record.get("uncertainty_coverage_factor")
+                for record in records if isinstance(record, dict)
+            }
+            if len(coverage_factors) != 1:
+                issues.append(f"{label.upper()}_{batch_label.upper()}_BATCH_COVERAGE_FACTORS_NOT_HOMOGENEOUS")
+                return uncertainty_type, None
+            return uncertainty_type, next(iter(coverage_factors))
+        return uncertainty_type, None
+
+    local_uncertainty_signature = uncertainty_signature(local_audit, "local")
+    portal_uncertainty_signature = uncertainty_signature(portal_audit, "portal_global")
+    if local_uncertainty_signature != portal_uncertainty_signature:
+        issues.append(f"{label.upper()}_LOCAL_PORTAL_UNCERTAINTY_TYPES_DIFFER")
+    if issues or missing:
+        quality_info["registration_measurement_quality_status"] = (
+            "INVALID_MEASUREMENT_BATCH_QUALITY_OR_FRAME" if issues
+            else "BLOCKED_MEASUREMENT_BATCH_QUALITY_OR_FRAME"
+        )
+        return [], quality_info, missing, issues
+
+    local_records, local_record_missing, local_record_issues = _measurement_records_by_datum(
+        local_audit, f"{label}.local"
+    )
+    portal_records, portal_record_missing, portal_record_issues = _measurement_records_by_datum(
+        portal_audit, f"{label}.portal_global"
+    )
+    missing.extend(local_record_missing + portal_record_missing)
+    issues.extend(local_record_issues + portal_record_issues)
+    local_keys = set(local_records)
+    portal_keys = set(portal_records)
+    if local_keys != portal_keys:
+        local_only = sorted(local_keys - portal_keys)
+        portal_only = sorted(portal_keys - local_keys)
+        issues.append(
+            f"{label.upper()}_LOCAL_PORTAL_DATUM_SETS_DIFFER:"
+            f"local_only={local_only};portal_only={portal_only}"
+        )
+    if missing or issues:
+        quality_info["registration_measurement_quality_status"] = (
+            "INVALID_MEASUREMENT_DATUM_PAIRS" if issues else "BLOCKED_INCOMPLETE_MEASUREMENT_DATUM_PAIRS"
+        )
+        return [], quality_info, missing, issues
+
+    pairs: list[dict[str, Any]] = []
+    for point_id, feature_id in sorted(local_keys):
+        local_record = local_records[(point_id, feature_id)]
+        portal_record = portal_records[(point_id, feature_id)]
+        local_evidence = local_record["evidence_reference"]
+        portal_evidence = portal_record["evidence_reference"]
+        pairs.append({
+            "point_id": point_id,
+            "local_xyz_mm": local_record["xyz_mm"],
+            "portal_global_xyz_mm": portal_record["xyz_mm"],
+            "local_measurement_id": local_record["measurement_id"],
+            "portal_global_measurement_id": portal_record["measurement_id"],
+            "local_estimated_uncertainty_mm": local_record["estimated_uncertainty_mm"],
+            "portal_global_estimated_uncertainty_mm": portal_record["estimated_uncertainty_mm"],
+            "local_uncertainty_type": local_record["uncertainty_type"],
+            "portal_global_uncertainty_type": portal_record["uncertainty_type"],
+            "local_uncertainty_coverage_factor": local_record["uncertainty_coverage_factor"],
+            "portal_global_uncertainty_coverage_factor": portal_record["uncertainty_coverage_factor"],
+            "local_evidence_reference": local_evidence,
+            "portal_global_evidence_reference": portal_evidence,
+            "evidence_reference": f"local:{local_evidence}|portal_global:{portal_evidence}",
+        })
+    quality_info["registration_measurement_pair_count"] = len(pairs)
+    quality_info["registration_measurement_quality_status"] = "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
+    return pairs, quality_info, missing, issues
+
 def verify_transform_registration(
     transform: Any, point_pairs: Any, tolerance_mm: Any,
 ) -> tuple[dict[str, Any], list[str], list[str]]:
@@ -159,6 +474,8 @@ def verify_transform_registration(
         "registration_tolerance_mm": None,
         "registration_point_ids": [],
         "registration_point_evidence_references": [],
+        "registration_point_local_evidence_references": [],
+        "registration_point_portal_global_evidence_references": [],
         "registration_point_residuals_mm": [],
     }
     missing: list[str] = []
@@ -188,6 +505,16 @@ def verify_transform_registration(
     portal_points: list[list[float]] = []
     point_ids: list[str] = []
     point_evidence_references: list[str] = []
+    point_local_evidence_references: list[str] = []
+    point_portal_evidence_references: list[str] = []
+    point_local_measurement_ids: list[str | None] = []
+    point_portal_measurement_ids: list[str | None] = []
+    point_local_uncertainties: list[float | None] = []
+    point_portal_uncertainties: list[float | None] = []
+    point_local_uncertainty_types: list[str | None] = []
+    point_portal_uncertainty_types: list[str | None] = []
+    point_local_coverage_factors: list[float | None] = []
+    point_portal_coverage_factors: list[float | None] = []
     for index, pair in enumerate(point_pairs):
         if not isinstance(pair, dict):
             issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
@@ -196,13 +523,30 @@ def verify_transform_registration(
         local = _point3(pair.get("local_xyz_mm"))
         portal = _point3(pair.get("portal_global_xyz_mm"))
         point_evidence = pair.get("evidence_reference")
+        local_evidence = pair.get("local_evidence_reference")
+        portal_evidence = pair.get("portal_global_evidence_reference")
         if not isinstance(point_id, str) or not point_id.strip() or local is None or portal is None:
             issues.append(f"INVALID_REGISTRATION_POINT_PAIR_{index}")
             continue
         if not isinstance(point_evidence, str) or not point_evidence.strip():
             missing.append(f"registration_point_pairs[{index}].evidence_reference")
+        if isinstance(local_evidence, str) and isinstance(portal_evidence, str):
+            if not local_evidence.strip() or not portal_evidence.strip():
+                missing.append(f"registration_point_pairs[{index}].local_or_portal_evidence_reference")
+        elif local_evidence is not None or portal_evidence is not None:
+            issues.append(f"INVALID_REGISTRATION_POINT_PAIR_EVIDENCE_{index}")
         point_ids.append(point_id.strip())
         point_evidence_references.append(point_evidence.strip() if isinstance(point_evidence, str) else "")
+        point_local_evidence_references.append(local_evidence.strip() if isinstance(local_evidence, str) else "")
+        point_portal_evidence_references.append(portal_evidence.strip() if isinstance(portal_evidence, str) else "")
+        point_local_measurement_ids.append(pair.get("local_measurement_id"))
+        point_portal_measurement_ids.append(pair.get("portal_global_measurement_id"))
+        point_local_uncertainties.append(pair.get("local_estimated_uncertainty_mm"))
+        point_portal_uncertainties.append(pair.get("portal_global_estimated_uncertainty_mm"))
+        point_local_uncertainty_types.append(pair.get("local_uncertainty_type"))
+        point_portal_uncertainty_types.append(pair.get("portal_global_uncertainty_type"))
+        point_local_coverage_factors.append(pair.get("local_uncertainty_coverage_factor"))
+        point_portal_coverage_factors.append(pair.get("portal_global_uncertainty_coverage_factor"))
         local_points.append(local)
         portal_points.append(portal)
     if len(set(point_ids)) != len(point_ids):
@@ -214,6 +558,10 @@ def verify_transform_registration(
     metrics["registration_point_count"] = len(local_points)
     metrics["registration_point_ids"] = point_ids
     metrics["registration_point_evidence_references"] = point_evidence_references
+    metrics["registration_point_local_evidence_references"] = point_local_evidence_references
+    metrics["registration_point_portal_global_evidence_references"] = point_portal_evidence_references
+    metrics["registration_point_local_measurement_ids"] = point_local_measurement_ids
+    metrics["registration_point_portal_global_measurement_ids"] = point_portal_measurement_ids
     if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
         issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
     if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
@@ -239,8 +587,33 @@ def verify_transform_registration(
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     metrics["registration_point_residuals_mm"] = [
-        {"point_id": point_id, "evidence_reference": evidence_reference, "residual_mm": residual}
-        for point_id, evidence_reference, residual in zip(point_ids, point_evidence_references, residuals)
+        {
+            "point_id": point_id,
+            "evidence_reference": evidence_reference,
+            "local_evidence_reference": local_evidence_reference,
+            "portal_global_evidence_reference": portal_evidence_reference,
+            "local_measurement_id": local_measurement_id,
+            "portal_global_measurement_id": portal_measurement_id,
+            "local_estimated_uncertainty_mm": local_uncertainty,
+            "portal_global_estimated_uncertainty_mm": portal_uncertainty,
+            "local_uncertainty_type": local_uncertainty_type,
+            "portal_global_uncertainty_type": portal_uncertainty_type,
+            "local_uncertainty_coverage_factor": local_coverage_factor,
+            "portal_global_uncertainty_coverage_factor": portal_coverage_factor,
+            "residual_mm": residual,
+        }
+        for (
+            point_id, evidence_reference, local_evidence_reference,
+            portal_evidence_reference, local_measurement_id, portal_measurement_id,
+            local_uncertainty, portal_uncertainty, local_uncertainty_type,
+            portal_uncertainty_type, local_coverage_factor, portal_coverage_factor, residual,
+        ) in zip(
+            point_ids, point_evidence_references, point_local_evidence_references,
+            point_portal_evidence_references, point_local_measurement_ids,
+            point_portal_measurement_ids, point_local_uncertainties, point_portal_uncertainties,
+            point_local_uncertainty_types, point_portal_uncertainty_types,
+            point_local_coverage_factors, point_portal_coverage_factors, residuals,
+        )
     ]
     if len(point_pairs) < 4:
         metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
@@ -311,10 +684,14 @@ def parse_bounds(
     frame_info["registration_tolerance_source_reference"] = registration_tolerance_source
 
     if isinstance(coordinate_frame, str) and coordinate_frame == TARGET_COORDINATE_FRAME:
-        unexpected = (transform, transform_reference, transform_authority, registration_point_pairs,
-                      registration_tolerance, registration_tolerance_source, registration_evidence,
-                      registration_authority)
-        if any(is_filled(item) for item in unexpected):
+        frame_info["registration_measurement_quality_status"] = "NOT_REQUIRED_GLOBAL_FRAME"
+        unexpected = (
+            transform, transform_reference, transform_authority, registration_point_pairs,
+            registration_tolerance, registration_tolerance_source, registration_evidence,
+            registration_authority, region.get("registration_measurement_batch_inputs"),
+        )
+        manual_points_unexpected = registration_point_pairs not in (None, [])
+        if any(is_filled(item) for item in unexpected) or manual_points_unexpected:
             issues.append(f"{label.upper()}_UNEXPECTED_TRANSFORM_OR_REGISTRATION_FOR_PORTAL_GLOBAL_FRAME")
     elif isinstance(coordinate_frame, str) and coordinate_frame.strip():
         if not is_filled(transform):
@@ -333,18 +710,46 @@ def parse_bounds(
             issues.append(f"{label.upper()}_REGISTRATION_AUTHORITY_NOT_VERIFIED")
         if not is_filled(registration_tolerance_source):
             missing.append(f"{label}.registration_tolerance_source_reference")
+        transform_validation_issues: list[str] = []
         if is_filled(transform):
+            _, _, transform_validation_issues = transform_aabb_to_portal_frame(
+                [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], transform
+            )
+            issues.extend(
+                f"{label.upper()}_{item}" for item in transform_validation_issues
+            )
+        quality_pairs, quality_metrics, quality_missing, quality_issues = (
+            build_quality_gated_registration_pairs(region, label)
+        )
+        for key, value in quality_metrics.items():
+            frame_info[key] = value
+        missing.extend(quality_missing)
+        issues.extend(quality_issues)
+        if registration_point_pairs not in (None, []):
+            issues.append(f"{label.upper()}_MANUAL_REGISTRATION_POINT_PAIRS_NOT_QUALITY_AUDITED")
+        if (
+            is_filled(transform) and not transform_validation_issues
+            and quality_pairs and not quality_missing and not quality_issues
+        ):
             registration_metrics, registration_missing, registration_issues = verify_transform_registration(
-                transform, registration_point_pairs, registration_tolerance
+                transform, quality_pairs, registration_tolerance
             )
         else:
             registration_metrics = {
-                "registration_status": "BLOCKED_MISSING_REGISTRATION_EVIDENCE",
+                "registration_status": (
+                    "INVALID_REGISTRATION_TRANSFORM" if transform_validation_issues
+                    else "BLOCKED_MISSING_REGISTRATION_EVIDENCE"
+                ),
                 "registration_point_count": 0,
                 "registration_max_residual_mm": None,
                 "registration_rms_residual_mm": None,
                 "registration_tolerance_mm": None,
                 "registration_point_ids": [],
+                "registration_point_evidence_references": [],
+                "registration_point_local_evidence_references": [],
+                "registration_point_portal_global_evidence_references": [],
+                "registration_point_local_measurement_ids": [],
+                "registration_point_portal_global_measurement_ids": [],
                 "registration_point_residuals_mm": [],
             }
             registration_missing, registration_issues = [], []
@@ -360,7 +765,8 @@ def parse_bounds(
             and is_filled(registration_tolerance_source)
         )
         if (transform_evidence_complete
-                and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+                and frame_info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
+            and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
                 and not registration_missing
                 and not registration_issues):
             if len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
@@ -603,7 +1009,58 @@ def build() -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "access_registration_status", "access_registration_point_count", "access_registration_max_residual_mm", "access_registration_tolerance_mm", "access_registration_evidence_reference", "access_registration_authority", "access_registration_tolerance_source_reference", "access_registration_point_ids", "access_registration_point_evidence_references", "access_registration_point_residuals_mm", "access_registration_rms_residual_mm", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "obstruction_registration_status", "obstruction_registration_point_count", "obstruction_registration_max_residual_mm", "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference", "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference", "obstruction_registration_point_ids", "obstruction_registration_point_evidence_references", "obstruction_registration_point_residuals_mm", "obstruction_registration_rms_residual_mm", "missing_fields", "issues"]
+        fields = [
+            "architecture_code", "architecture_id", "criterion_id", "geometry_result",
+            "minimum_aabb_separation_mm", "required_clearance_mm",
+            "access_source_coordinate_frame", "access_transform_applied",
+            "access_transform_reference", "access_registration_status",
+            "access_registration_measurement_quality_status",
+            "access_local_measurement_batch_id", "access_local_measurement_batch_status",
+            "access_local_measurement_batch_input_reference",
+            "access_portal_global_measurement_batch_id",
+            "access_portal_global_measurement_batch_status",
+            "access_portal_global_measurement_batch_input_reference",
+            "access_local_maximum_estimated_uncertainty_mm",
+            "access_local_maximum_estimated_uncertainty_type",
+            "access_local_uncertainty_limit_source_reference",
+            "access_portal_global_maximum_estimated_uncertainty_mm",
+            "access_portal_global_maximum_estimated_uncertainty_type",
+            "access_portal_global_uncertainty_limit_source_reference",
+            "access_registration_measurement_pair_count", "access_registration_point_count",
+            "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
+            "access_registration_tolerance_mm", "access_registration_evidence_reference",
+            "access_registration_authority", "access_registration_tolerance_source_reference",
+            "access_registration_point_ids", "access_registration_point_evidence_references",
+            "access_registration_point_local_evidence_references",
+            "access_registration_point_portal_global_evidence_references",
+            "access_registration_point_local_measurement_ids",
+            "access_registration_point_portal_global_measurement_ids",
+            "access_registration_point_residuals_mm",
+            "obstruction_source_coordinate_frame", "obstruction_transform_applied",
+            "obstruction_transform_reference", "obstruction_registration_status",
+            "obstruction_registration_measurement_quality_status",
+            "obstruction_local_measurement_batch_id", "obstruction_local_measurement_batch_status",
+            "obstruction_local_measurement_batch_input_reference",
+            "obstruction_portal_global_measurement_batch_id",
+            "obstruction_portal_global_measurement_batch_status",
+            "obstruction_portal_global_measurement_batch_input_reference",
+            "obstruction_local_maximum_estimated_uncertainty_mm",
+            "obstruction_local_maximum_estimated_uncertainty_type",
+            "obstruction_local_uncertainty_limit_source_reference",
+            "obstruction_portal_global_maximum_estimated_uncertainty_mm",
+            "obstruction_portal_global_maximum_estimated_uncertainty_type",
+            "obstruction_portal_global_uncertainty_limit_source_reference",
+            "obstruction_registration_measurement_pair_count", "obstruction_registration_point_count",
+            "obstruction_registration_max_residual_mm", "obstruction_registration_rms_residual_mm",
+            "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference",
+            "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference",
+            "obstruction_registration_point_ids", "obstruction_registration_point_evidence_references",
+            "obstruction_registration_point_local_evidence_references",
+            "obstruction_registration_point_portal_global_evidence_references",
+            "obstruction_registration_point_local_measurement_ids",
+            "obstruction_registration_point_portal_global_measurement_ids",
+            "obstruction_registration_point_residuals_mm", "missing_fields", "issues",
+        ]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
@@ -619,6 +1076,20 @@ def build() -> dict[str, Any]:
                     "access_transform_applied": check["access_coordinate_transform"]["transform_applied"],
                     "access_transform_reference": check["access_coordinate_transform"]["transform_reference"],
                     "access_registration_status": check["access_coordinate_transform"]["registration_status"],
+                    "access_registration_measurement_quality_status": check["access_coordinate_transform"]["registration_measurement_quality_status"],
+                    "access_local_measurement_batch_id": check["access_coordinate_transform"]["local_measurement_batch_id"],
+                    "access_local_measurement_batch_status": check["access_coordinate_transform"]["local_measurement_batch_status"],
+                    "access_local_measurement_batch_input_reference": check["access_coordinate_transform"]["local_measurement_batch_input_reference"],
+                    "access_portal_global_measurement_batch_id": check["access_coordinate_transform"]["portal_global_measurement_batch_id"],
+                    "access_portal_global_measurement_batch_status": check["access_coordinate_transform"]["portal_global_measurement_batch_status"],
+                    "access_portal_global_measurement_batch_input_reference": check["access_coordinate_transform"]["portal_global_measurement_batch_input_reference"],
+                    "access_local_maximum_estimated_uncertainty_mm": check["access_coordinate_transform"]["local_maximum_estimated_uncertainty_mm"],
+                    "access_local_maximum_estimated_uncertainty_type": check["access_coordinate_transform"]["local_maximum_estimated_uncertainty_type"],
+                    "access_local_uncertainty_limit_source_reference": check["access_coordinate_transform"]["local_uncertainty_limit_source_reference"],
+                    "access_portal_global_maximum_estimated_uncertainty_mm": check["access_coordinate_transform"]["portal_global_maximum_estimated_uncertainty_mm"],
+                    "access_portal_global_maximum_estimated_uncertainty_type": check["access_coordinate_transform"]["portal_global_maximum_estimated_uncertainty_type"],
+                    "access_portal_global_uncertainty_limit_source_reference": check["access_coordinate_transform"]["portal_global_uncertainty_limit_source_reference"],
+                    "access_registration_measurement_pair_count": check["access_coordinate_transform"]["registration_measurement_pair_count"],
                     "access_registration_point_count": check["access_coordinate_transform"]["registration_point_count"],
                     "access_registration_max_residual_mm": check["access_coordinate_transform"]["registration_max_residual_mm"],
                     "access_registration_tolerance_mm": check["access_coordinate_transform"]["registration_tolerance_mm"],
@@ -627,12 +1098,34 @@ def build() -> dict[str, Any]:
                     "access_registration_tolerance_source_reference": check["access_coordinate_transform"]["registration_tolerance_source_reference"],
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
                     "access_registration_point_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_evidence_references"]),
+                    "access_registration_point_local_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_local_evidence_references"]),
+                    "access_registration_point_portal_global_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_portal_global_evidence_references"]),
+                    "access_registration_point_local_measurement_ids": ";".join(
+                        str(item) for item in check["access_coordinate_transform"]["registration_point_local_measurement_ids"]
+                    ),
+                    "access_registration_point_portal_global_measurement_ids": ";".join(
+                        str(item) for item in check["access_coordinate_transform"]["registration_point_portal_global_measurement_ids"]
+                    ),
                     "access_registration_point_residuals_mm": json.dumps(check["access_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
                     "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
                     "obstruction_transform_reference": check["obstruction_coordinate_transform"]["transform_reference"],
                     "obstruction_registration_status": check["obstruction_coordinate_transform"]["registration_status"],
+                    "obstruction_registration_measurement_quality_status": check["obstruction_coordinate_transform"]["registration_measurement_quality_status"],
+                    "obstruction_local_measurement_batch_id": check["obstruction_coordinate_transform"]["local_measurement_batch_id"],
+                    "obstruction_local_measurement_batch_status": check["obstruction_coordinate_transform"]["local_measurement_batch_status"],
+                    "obstruction_local_measurement_batch_input_reference": check["obstruction_coordinate_transform"]["local_measurement_batch_input_reference"],
+                    "obstruction_portal_global_measurement_batch_id": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_id"],
+                    "obstruction_portal_global_measurement_batch_status": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_status"],
+                    "obstruction_portal_global_measurement_batch_input_reference": check["obstruction_coordinate_transform"]["portal_global_measurement_batch_input_reference"],
+                    "obstruction_local_maximum_estimated_uncertainty_mm": check["obstruction_coordinate_transform"]["local_maximum_estimated_uncertainty_mm"],
+                    "obstruction_local_maximum_estimated_uncertainty_type": check["obstruction_coordinate_transform"]["local_maximum_estimated_uncertainty_type"],
+                    "obstruction_local_uncertainty_limit_source_reference": check["obstruction_coordinate_transform"]["local_uncertainty_limit_source_reference"],
+                    "obstruction_portal_global_maximum_estimated_uncertainty_mm": check["obstruction_coordinate_transform"]["portal_global_maximum_estimated_uncertainty_mm"],
+                    "obstruction_portal_global_maximum_estimated_uncertainty_type": check["obstruction_coordinate_transform"]["portal_global_maximum_estimated_uncertainty_type"],
+                    "obstruction_portal_global_uncertainty_limit_source_reference": check["obstruction_coordinate_transform"]["portal_global_uncertainty_limit_source_reference"],
+                    "obstruction_registration_measurement_pair_count": check["obstruction_coordinate_transform"]["registration_measurement_pair_count"],
                     "obstruction_registration_point_count": check["obstruction_coordinate_transform"]["registration_point_count"],
                     "obstruction_registration_max_residual_mm": check["obstruction_coordinate_transform"]["registration_max_residual_mm"],
                     "obstruction_registration_tolerance_mm": check["obstruction_coordinate_transform"]["registration_tolerance_mm"],
@@ -641,6 +1134,14 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_tolerance_source_reference": check["obstruction_coordinate_transform"]["registration_tolerance_source_reference"],
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
                     "obstruction_registration_point_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_evidence_references"]),
+                    "obstruction_registration_point_local_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_local_evidence_references"]),
+                    "obstruction_registration_point_portal_global_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_portal_global_evidence_references"]),
+                    "obstruction_registration_point_local_measurement_ids": ";".join(
+                        str(item) for item in check["obstruction_coordinate_transform"]["registration_point_local_measurement_ids"]
+                    ),
+                    "obstruction_registration_point_portal_global_measurement_ids": ";".join(
+                        str(item) for item in check["obstruction_coordinate_transform"]["registration_point_portal_global_measurement_ids"]
+                    ),
                     "obstruction_registration_point_residuals_mm": json.dumps(check["obstruction_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
                     "missing_fields": ";".join(check["missing_fields"]),
