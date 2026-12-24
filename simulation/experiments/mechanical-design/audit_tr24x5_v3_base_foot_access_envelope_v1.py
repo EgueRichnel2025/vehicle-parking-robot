@@ -96,36 +96,54 @@ def audit(data: dict, access_review: dict | None = None) -> dict:
         data = {}
     expected = {}
     if access_review:
-        expected = {x["code"]: {c["id"] for c in x["checks"]} for x in access_review.get("architectures", [])}
+        expected = {
+            x["code"]: {"id": x["id"], "criteria": {c["id"] for c in x["checks"]}}
+            for x in access_review.get("architectures", [])
+        }
     architecture_results = []
     flat_results = []
-    seen_codes = set()
+    seen_codes = []
+    identity_mismatches = []
+    duplicate_architecture_codes = []
     for architecture in data.get("architectures", []) if isinstance(data.get("architectures"), list) else []:
         if not isinstance(architecture, dict):
             flat_results.append(audit_check(None, "UNKNOWN", len(flat_results)))
             continue
         code = architecture.get("code", "UNKNOWN")
-        seen_codes.add(code)
+        if code in seen_codes:
+            duplicate_architecture_codes.append(code)
+        seen_codes.append(code)
+        if code in expected and architecture.get("id") != expected[code]["id"]:
+            identity_mismatches.append({"code": code, "actual_id": architecture.get("id"), "expected_id": expected[code]["id"]})
         checks = architecture.get("checks", [])
         if not isinstance(checks, list):
             checks = []
         reviewed = [audit_check(check, code, i) for i, check in enumerate(checks)]
         flat_results.extend(reviewed)
-        expected_ids = expected.get(code)
-        actual_ids = {x.get("criterion_id") for x in checks if isinstance(x, dict)}
+        expected_ids = expected[code]["criteria"] if code in expected else None
+        actual_list = [x.get("criterion_id") for x in checks if isinstance(x, dict)]
+        actual_ids = set(actual_list)
         missing_criteria = sorted(expected_ids - actual_ids) if expected_ids is not None else []
+        unexpected_criteria = sorted(actual_ids - expected_ids) if expected_ids is not None else sorted(actual_ids)
+        duplicate_criteria = sorted({item for item in actual_list if actual_list.count(item) > 1})
         architecture_results.append({
             "code": code,
             "id": architecture.get("id"),
             "check_count": len(reviewed),
             "missing_criteria": missing_criteria,
+            "unexpected_criteria": unexpected_criteria,
+            "duplicate_criteria": duplicate_criteria,
             "checks": reviewed,
-            "architecture_complete": bool(reviewed) and all(x["evidence_complete"] and x["review_status"] in {"PASS", "NOT_APPLICABLE"} for x in reviewed) and not missing_criteria,
+            "architecture_complete": bool(reviewed) and all(x["evidence_complete"] and x["review_status"] in {"PASS", "NOT_APPLICABLE"} for x in reviewed) and not missing_criteria and not unexpected_criteria and not duplicate_criteria and code in expected and architecture.get("id") == expected[code]["id"],
         })
-    missing_architectures = sorted(set(expected) - seen_codes) if expected else []
+    unique_codes = set(seen_codes)
+    missing_architectures = sorted(set(expected) - unique_codes) if expected else []
+    unexpected_architectures = sorted(unique_codes - set(expected)) if expected else sorted(unique_codes)
     counts = {status: sum(1 for x in flat_results if x["review_status"] == status) for status in sorted(REVIEW_STATUSES)}
     complete_evidence_count = sum(1 for x in flat_results if x["evidence_complete"])
-    all_closed = bool(architecture_results) and not missing_architectures and all(x["architecture_complete"] for x in architecture_results)
+    schema_drift = bool(missing_architectures or unexpected_architectures or duplicate_architecture_codes or identity_mismatches)
+    schema_drift = schema_drift or any(x["missing_criteria"] or x["unexpected_criteria"] or x["duplicate_criteria"] for x in architecture_results)
+    all_closed = bool(architecture_results) and not schema_drift and all(x["architecture_complete"] for x in architecture_results)
     issues = [x for x in flat_results if x["issues"] or x["missing_fields"]]
     status = "ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if all_closed and not issues else "BLOCKED_INCOMPLETE_ACCESS_EVIDENCE"
     return {
@@ -137,6 +155,10 @@ def audit(data: dict, access_review: dict | None = None) -> dict:
         "complete_evidence_record_count": complete_evidence_count,
         "review_status_counts": counts,
         "missing_architectures": missing_architectures,
+        "unexpected_architectures": unexpected_architectures,
+        "duplicate_architecture_codes": sorted(set(duplicate_architecture_codes)),
+        "architecture_identity_mismatches": identity_mismatches,
+        "schema_drift_detected": schema_drift,
         "architecture_results": architecture_results,
         "invalid_or_incomplete_checks": issues,
         "access_review_status": status,

@@ -144,3 +144,33 @@ def test_build_writes_flat_csv_register_for_spreadsheet_review():
     assert all(row["review_status"] == "NOT_ASSESSED" for row in rows)
     assert all(row["evidence_complete"] == "false" for row in rows)
     assert "source_geometry_reference" in rows[0]["missing_fields"]
+
+
+def test_audit_blocks_unknown_architectures_and_unexpected_criteria():
+    audit = module()
+    data, review = inputs()
+    data["architectures"].append({"code": "D", "id": "UNKNOWN", "checks": []})
+    result = audit.audit(data, review)
+    assert result["unexpected_architectures"] == ["D"]
+    assert result["schema_drift_detected"] is True
+    assert result["access_review_status"] == "BLOCKED_INCOMPLETE_ACCESS_EVIDENCE"
+
+    data, review = inputs()
+    data["architectures"][0]["checks"].append({"criterion_id": "invented_check", "review_status": "NOT_ASSESSED"})
+    result = audit.audit(data, review)
+    assert "invented_check" in result["architecture_results"][0]["unexpected_criteria"]
+    assert result["schema_drift_detected"] is True
+
+
+def test_audit_blocks_duplicate_architectures_criteria_and_identity_mismatches():
+    audit = module()
+    data, review = inputs()
+    data["architectures"].append(json.loads(json.dumps(data["architectures"][0])))
+    data["architectures"][0]["id"] = "WRONG_ARCHITECTURE_ID"
+    data["architectures"][1]["checks"].append(json.loads(json.dumps(data["architectures"][1]["checks"][0])))
+    result = audit.audit(data, review)
+    assert result["duplicate_architecture_codes"] == ["A"]
+    assert result["architecture_identity_mismatches"]
+    assert result["architecture_results"][1]["duplicate_criteria"]
+    assert result["schema_drift_detected"] is True
+    assert result["access_review_status"] == "BLOCKED_INCOMPLETE_ACCESS_EVIDENCE"
