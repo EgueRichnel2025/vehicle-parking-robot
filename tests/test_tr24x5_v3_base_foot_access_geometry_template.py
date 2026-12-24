@@ -44,19 +44,22 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                 assert region["registration_residual_uncertainty_evaluation"] == {
                     "evaluation_method": None,
                     "distribution": None,
-                    "model_reference": None,
-                    "covariance_evidence_reference": None,
-                    "review_authority": None,
+                    "decision_rule_source_reference": None,
                     "coverage_probability": None,
                     "coverage_scope": None,
                     "decision_rule": None,
-                    "decision_rule_source_reference": None,
                     "sample_count": None,
                     "random_seed": None,
                     "quantile_confidence_level": None,
-                    "covariance_parameter_order": [],
-                    "perturbation_mean_vector": [],
-                    "joint_covariance_matrix": None,
+                    "uncertainty_source_model": {
+                        "schema": None,
+                        "model_reference": None,
+                        "review_authority": None,
+                        "between_block_relationship": None,
+                        "between_block_independence_evidence_reference": None,
+                        "source_blocks": [],
+                        "zero_uncertainty_target_parameters": [],
+                    },
                 }
             assert check["required_clearance_mm"] is None
             assert check["evidence_references"] == []
@@ -71,13 +74,18 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "at least four shared pairs" in instructions
     assert "maximum residual above tolerance" in instructions
     assert "registration_residual_uncertainty_evaluation" in instructions
-    assert "full joint covariance matrix" in instructions
-    assert "explicit perturbation_mean_vector" in instructions
-    assert "local point-coordinate errors" in instructions
-    assert "transform perturbations" in instructions
-    assert "multivariate-normal distribution" in instructions
+    assert "uncertainty_source_model" in instructions
+    assert "source_covariance_matrix" in instructions
+    assert "source_standard_uncertainties" in instructions
+    assert "independent_source_parameters" in instructions
+    assert "full_covariance_matrix" in instructions
+    assert "strictly positive variance" in instructions
+    assert "sha-256 digest" in instructions
+    assert "sensitivity_coefficients" in instructions
+    assert "independent_source_blocks" in instructions
+    assert "correlated sources or shared reference effects must be represented within the same source block" in instructions
+    assert "zero_uncertainty_target_parameters" in instructions
     assert "maximum euclidean residual across all points" in instructions
-    assert "not a covariance inferred from the scalar uncertainty fields" in instructions
     assert "registration_measurement_batch_inputs" in instructions
     assert "quality audit" in instructions
     assert "homogeneous across its registration datums" in instructions
