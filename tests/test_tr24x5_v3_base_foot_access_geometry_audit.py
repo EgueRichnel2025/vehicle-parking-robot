@@ -199,6 +199,34 @@ def test_no_requirement_produces_geometry_only_not_a_pass():
     assert result["minimum_aabb_separation_mm"] == 5.0
 
 
+def test_unhashable_authority_and_review_status_values_are_rejected_without_crashing():
+    check = valid_check()
+    check["access_region"]["geometry_authority"] = ["MEASURED_ON_HARDWARE"]
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_GEOMETRY_AUTHORITY_NOT_VERIFIED" in result["issues"]
+
+    check = valid_check()
+    check["review_status"] = ["PASS"]
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "UNKNOWN_DECLARED_REVIEW_STATUS" in result["issues"]
+
+
+def test_unhashable_transform_authorities_are_rejected_without_crashing():
+    for field, issue in (
+        ("transform_authority", "ACCESS_REGION_TRANSFORM_AUTHORITY_NOT_VERIFIED"),
+        ("registration_authority", "ACCESS_REGION_REGISTRATION_AUTHORITY_NOT_VERIFIED"),
+    ):
+        check = valid_check()
+        region = _local_registration_region()
+        region[field] = ["RELEASED_CAD"]
+        check["access_region"] = region
+        result = module().audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert issue in result["issues"]
+
+
 def test_proxy_or_unverified_geometry_cannot_pass():
     check = valid_check()
     check["access_region"]["geometry_authority"] = "SCHEMATIC_PROXY_ONLY"

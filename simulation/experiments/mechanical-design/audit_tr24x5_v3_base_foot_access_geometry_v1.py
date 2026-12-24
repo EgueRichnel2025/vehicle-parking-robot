@@ -391,9 +391,9 @@ def parse_bounds(
             issues,
         )
     authority = region.get("geometry_authority")
-    if authority in (None, "", "NOT_VERIFIED"):
+    if authority is None or authority == "" or authority == "NOT_VERIFIED":
         missing.append(f"{label}.geometry_authority")
-    elif authority not in VERIFIED_AUTHORITIES:
+    elif not isinstance(authority, str) or authority not in VERIFIED_AUTHORITIES:
         issues.append(f"{label.upper()}_GEOMETRY_AUTHORITY_NOT_VERIFIED")
     parsed: list[list[float]] = []
     for field in ("bounds_min_xyz_mm", "bounds_max_xyz_mm"):
@@ -452,9 +452,9 @@ def parse_bounds(
             missing,
             issues,
         )
-        if transform_authority in (None, "", "NOT_VERIFIED"):
+        if transform_authority is None or transform_authority == "" or transform_authority == "NOT_VERIFIED":
             missing.append(f"{label}.transform_authority")
-        elif transform_authority not in VERIFIED_AUTHORITIES:
+        elif not isinstance(transform_authority, str) or transform_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_TRANSFORM_AUTHORITY_NOT_VERIFIED")
         _validate_text_field(
             registration_evidence,
@@ -463,9 +463,9 @@ def parse_bounds(
             missing,
             issues,
         )
-        if registration_authority in (None, "", "NOT_VERIFIED"):
+        if registration_authority is None or registration_authority == "" or registration_authority == "NOT_VERIFIED":
             missing.append(f"{label}.registration_authority")
-        elif registration_authority not in VERIFIED_AUTHORITIES:
+        elif not isinstance(registration_authority, str) or registration_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_REGISTRATION_AUTHORITY_NOT_VERIFIED")
         _validate_text_field(
             registration_tolerance_source,
@@ -501,8 +501,10 @@ def parse_bounds(
             frame_info[key] = value
         transform_evidence_complete = (
             is_filled(transform_reference)
+            and isinstance(transform_authority, str)
             and transform_authority in VERIFIED_AUTHORITIES
             and is_filled(registration_evidence)
+            and isinstance(registration_authority, str)
             and registration_authority in VERIFIED_AUTHORITIES
             and is_filled(registration_tolerance_source)
         )
@@ -578,7 +580,7 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     missing: list[str] = []
     issues: list[str] = []
     declared = check.get("review_status")
-    if declared not in REVIEW_STATUSES:
+    if not isinstance(declared, str) or declared not in REVIEW_STATUSES:
         issues.append("UNKNOWN_DECLARED_REVIEW_STATUS")
     _validate_text_field(
         check.get("reviewer"), "reviewer", "REVIEWER_NOT_A_STRING", missing, issues
