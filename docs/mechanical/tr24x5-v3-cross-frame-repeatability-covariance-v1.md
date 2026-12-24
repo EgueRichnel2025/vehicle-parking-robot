@@ -57,6 +57,14 @@ Le candidat de rupture est rapproché des interventions déclarées et des chang
 
 L'analyse est indisponible avant six paires complètes et ne supprime, ne corrige, ne segmente ni ne repondère aucune observation. Les diagnostics de rupture, de tendance, d'environnement et d'événements doivent être examinés ensemble avec les données natives. Une frontière détectée sans événement documenté doit aussi être investiguée ; l'absence d'événement déclaré n'est pas la preuve qu'aucun changement physique n'a eu lieu.
 
+## Diagnostic descriptif de dépendance sérielle
+
+L'estimateur examine aussi la dépendance de rang 1 entre paires successives, coordonnée par coordonnée, dans l'ordre `acquisition_sequence`. Le calcul exige au moins six paires complètes et cinq liens réellement adjacents, c'est-à-dire cinq transitions dont la différence de séquence vaut exactement un. Les séquences manquantes sont rapportées avec les `pair_id` concernés et ne sont jamais franchies artificiellement ; une campagne comportant assez de paires mais trop peu de liens adjacents reste non calculable pour ce diagnostic.
+
+Pour chaque coordonnée, le rapport expose la corrélation de Pearson entre les observations des deux côtés de ces liens, d'abord sur les valeurs brutes, puis après retrait d'une tendance linéaire ajustée sur la séquence complète. Cette seconde valeur aide à distinguer une corrélation adjacente accompagnant une dérive linéaire d'une structure résiduelle, mais elle ne retire pas les dépendances non linéaires, les ruptures ou les effets de configuration. Les coordonnées constantes ou les résidus sans variation exploitable ne reçoivent pas de corrélation artificielle.
+
+Ces coefficients sont uniquement descriptifs : aucun test de significativité, seuil d'acceptation ou verdict d'indépendance n'est produit. Une corrélation proche de zéro ne prouve pas l'indépendance et une corrélation élevée ne suffit pas à identifier son mécanisme. Le dossier de preuve d'indépendance reste obligatoire et doit être confronté au processus physique de réacquisition, aux journaux natifs, aux tendances, aux ruptures et aux changements de conditions. `acquisition_sequence` reste un ordre ordinal, jamais une durée ou un intervalle temporel.
+
 ## Incertitude bootstrap facultative de la covariance croisée
 
 Une configuration `bootstrap` facultative peut demander des intervalles percentile pour chaque entrée de la covariance croisée local/portail-global. Elle est désactivée par défaut (`enabled: false`) et n'est jamais déduite automatiquement de la simple présence d'une preuve d'indépendance.
