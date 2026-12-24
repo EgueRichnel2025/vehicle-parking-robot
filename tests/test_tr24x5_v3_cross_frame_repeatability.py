@@ -949,6 +949,74 @@ def test_combined_condition_covariance_sensitivity_fits_joint_additive_context_m
     assert "NO_CAUSAL_CLAIM" in diagnostics["interpretation"]
 
 
+
+def test_combined_model_residual_diagnostics_expose_scale_nonlinearity_and_interaction_screens():
+    data = _combined_context_input()
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    residuals = combined["residual_diagnostics"]
+    assert residuals["status"] == "COMBINED_MODEL_RESIDUAL_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+    hetero = residuals["heteroscedasticity_screen"]
+    assert hetero["status"] == "RESIDUAL_SCALE_ASSOCIATION_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert len(hetero["coordinate_abs_residual_vs_fitted"]) == 6
+    assert len(hetero["predictor_abs_residual_associations"]) >= 8
+    assert "NO_HETEROSCEDASTICITY_TEST" in hetero["interpretation"]
+    nonlinear = residuals["nonlinearity_screen"]
+    assert nonlinear["status"] == "QUADRATIC_NONLINEARITY_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert nonlinear["available_candidate_count"] > 0
+    assert any(item["predictor"] == "local:ambient_temperature_c" for item in nonlinear["candidates"])
+    interaction = residuals["interaction_screen"]
+    assert interaction["status"] == "INTERACTION_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert interaction["available_candidate_count"] > 0
+    assert any(
+        item["interaction"] == "local:ambient_temperature_c×local:setup_state_id=SETUP-B"
+        for item in interaction["candidates"]
+    )
+    assert "NO_PASS_FAIL_THRESHOLDS" in residuals["interpretation"]
+
+
+def test_quadratic_residual_screen_detects_injected_context_curvature_descriptively():
+    data = _combined_context_input()
+    for record in data["local_campaign"]["survey_rounds"]:
+        temperature = record["acquisition_context"]["ambient_temperature_c"]
+        record["points"]["P1"][0] += 1.3 * (temperature - 22.0) ** 2
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    candidates = combined["residual_diagnostics"]["nonlinearity_screen"]["candidates"]
+    temperature = next(item for item in candidates if item["predictor"] == "local:ambient_temperature_c")
+    assert temperature["status"] == "QUADRATIC_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert temperature["median_coordinate_sse_reduction_fraction"] > 0.3
+
+
+def test_interaction_residual_screen_detects_injected_environment_by_setup_effect():
+    data = _combined_context_input()
+    for record in data["local_campaign"]["survey_rounds"]:
+        temperature = record["acquisition_context"]["ambient_temperature_c"]
+        state = record["acquisition_context"]["setup_state_id"]
+        if state == "SETUP-B":
+            record["points"]["P1"][0] += 2.0 * (temperature - 22.0)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    candidates = combined["residual_diagnostics"]["interaction_screen"]["candidates"]
+    interaction = next(
+        item for item in candidates
+        if item["interaction"] == "local:ambient_temperature_c×local:setup_state_id=SETUP-B"
+    )
+    assert interaction["status"] == "INTERACTION_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED"
+    assert interaction["median_coordinate_sse_reduction_fraction"] > 0.25
+
+
+def test_residual_scale_screen_highlights_increasing_noise_amplitude():
+    data = _combined_context_input()
+    for record in data["local_campaign"]["survey_rounds"]:
+        sequence = record["acquisition_sequence"]
+        record["points"]["P1"][0] += (0.02 + 0.18 * (sequence - 1) / 23.0) * ((-1.0) ** sequence)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    hetero = combined["residual_diagnostics"]["heteroscedasticity_screen"]
+    local_temperature = next(
+        item for item in hetero["predictor_abs_residual_associations"]
+        if item["predictor"] == "local:ambient_temperature_c"
+    )
+    assert local_temperature["maximum_absolute_spearman"] > 0.25
+
+
 def test_combined_condition_covariance_sensitivity_blocks_small_sample_overfit():
     data = _add_acquisition_context(_input())
     diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
@@ -956,6 +1024,7 @@ def test_combined_condition_covariance_sensitivity_blocks_small_sample_overfit()
     assert diagnostics["available"] is False
     assert diagnostics["paired_round_count"] == 4
     assert diagnostics["covariance_comparison"] is None
+    assert diagnostics["residual_diagnostics"]["status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
 
 
 def test_combined_condition_covariance_sensitivity_reports_collinear_predictors():

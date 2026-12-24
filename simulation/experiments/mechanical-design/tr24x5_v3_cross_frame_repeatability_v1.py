@@ -773,6 +773,13 @@ def _acquisition_context_diagnostics(
             "NO_AUTOMATIC_CORRECTION_OR_POINT_EXCLUSION"
         ),
     }
+    combined_diagnostic["residual_diagnostics"] = {
+        "status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE",
+        "heteroscedasticity_screen": {"status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"},
+        "nonlinearity_screen": {"status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"},
+        "interaction_screen": {"status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"},
+        "interpretation": "NO_RESIDUAL_DIAGNOSTICS_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
+    }
     context_predictor_count = sum(
         name != "acquisition_sequence_linear_trend" for name in combined_feature_names
     )
@@ -809,6 +816,228 @@ def _acquisition_context_diagnostics(
             ),
         })
         combined_diagnostic["available"] = True
+
+        # Residual diagnostics are conditional screens on this fitted model.
+        # They deliberately avoid p-values and automatic acceptance thresholds.
+        def average_ranks(values: np.ndarray) -> np.ndarray:
+            order = np.argsort(values, kind="mergesort")
+            sorted_values = values[order]
+            ranks = np.empty(values.size, dtype=float)
+            start = 0
+            while start < values.size:
+                end = start + 1
+                while end < values.size and sorted_values[end] == sorted_values[start]:
+                    end += 1
+                average_rank = (start + 1 + end) / 2.0
+                ranks[order[start:end]] = average_rank
+                start = end
+            return ranks
+
+        def spearman_rank_correlation(left: np.ndarray, right: np.ndarray) -> float | None:
+            if left.size < 3 or right.size != left.size:
+                return None
+            left_ranks = average_ranks(left)
+            right_ranks = average_ranks(right)
+            left_centered = left_ranks - float(np.mean(left_ranks))
+            right_centered = right_ranks - float(np.mean(right_ranks))
+            denominator = float(np.linalg.norm(left_centered) * np.linalg.norm(right_centered))
+            if denominator <= 0.0:
+                return None
+            return float(np.clip(np.dot(left_centered, right_centered) / denominator, -1.0, 1.0))
+
+        fitted_values = combined_design @ coefficients
+        parameter_names = local_parameter_order + portal_parameter_order
+        residual_scale_associations: list[dict[str, Any]] = []
+        absolute_residual_fit_associations: list[dict[str, Any]] = []
+        abs_residuals = np.abs(residuals)
+        for coordinate_index, coordinate_name in enumerate(parameter_names):
+            association = spearman_rank_correlation(abs_residuals[:, coordinate_index], fitted_values[:, coordinate_index])
+            absolute_residual_fit_associations.append({
+                "parameter": coordinate_name,
+                "spearman_abs_residual_vs_fitted": association,
+                "absolute_residual_median_mm": float(np.median(abs_residuals[:, coordinate_index])),
+                "absolute_residual_maximum_mm": float(np.max(abs_residuals[:, coordinate_index])),
+            })
+        for feature_name, feature_values in zip(combined_feature_names, combined_features):
+            coordinate_correlations = [
+                spearman_rank_correlation(abs_residuals[:, coordinate_index], feature_values)
+                for coordinate_index in range(len(parameter_names))
+            ]
+            available_correlations = [value for value in coordinate_correlations if value is not None]
+            residual_scale_associations.append({
+                "predictor": feature_name,
+                "coordinate_spearman_abs_residual_associations": [
+                    {"parameter": name, "spearman": coordinate_correlations[index]}
+                    for index, name in enumerate(parameter_names)
+                ],
+                "available_coordinate_count": len(available_correlations),
+                "median_absolute_spearman": float(np.median(np.abs(available_correlations))) if available_correlations else None,
+                "maximum_absolute_spearman": float(np.max(np.abs(available_correlations))) if available_correlations else None,
+            })
+        heteroscedasticity_diagnostics = {
+            "status": "RESIDUAL_SCALE_ASSOCIATION_SCREEN_AVAILABLE_REVIEW_REQUIRED",
+            "method": "SPEARMAN_ASSOCIATION_OF_ABSOLUTE_OLS_RESIDUALS_WITH_FITTED_VALUES_AND_INCLUDED_PREDICTORS",
+            "paired_round_count": combined_pair_count,
+            "residual_degrees_of_freedom": residual_df,
+            "coordinate_abs_residual_vs_fitted": absolute_residual_fit_associations,
+            "predictor_abs_residual_associations": residual_scale_associations,
+            "maximum_absolute_abs_residual_vs_fitted_spearman": (
+                max((abs(item["spearman_abs_residual_vs_fitted"]) for item in absolute_residual_fit_associations if item["spearman_abs_residual_vs_fitted"] is not None), default=None)
+            ),
+            "interpretation": "DESCRIPTIVE_RESIDUAL_SCALE_PATTERN_ONLY; NO_HETEROSCEDASTICITY_TEST_OR_ACCEPTANCE_THRESHOLD",
+        }
+
+        nonlinear_candidates: list[dict[str, Any]] = []
+        for feature_index, (feature_name, feature_spec) in enumerate(zip(combined_feature_names, combined_feature_specs)):
+            if feature_spec.get("kind") != "STANDARDIZED_CONTINUOUS":
+                continue
+            feature_values = np.asarray(combined_features[feature_index], dtype=float)
+            quadratic = feature_values ** 2
+            quadratic -= float(np.mean(quadratic))
+            candidate_design = np.column_stack((combined_design, quadratic))
+            candidate_rank = int(np.linalg.matrix_rank(candidate_design))
+            candidate_df = combined_pair_count - candidate_rank
+            candidate_result: dict[str, Any] = {
+                "predictor": feature_name,
+                "status": "NOT_COMPUTABLE_REQUIRES_TEN_PAIRS_AND_THREE_RESIDUAL_DF",
+                "paired_round_count": combined_pair_count,
+                "design_rank": candidate_rank,
+                "design_column_count": int(candidate_design.shape[1]),
+                "residual_degrees_of_freedom": candidate_df,
+                "median_coordinate_sse_reduction_fraction": None,
+                "maximum_coordinate_sse_reduction_fraction": None,
+                "covariance_comparison": None,
+            }
+            if combined_pair_count < 10 or candidate_df < 3:
+                pass
+            elif candidate_rank < candidate_design.shape[1]:
+                candidate_result["status"] = "NOT_COMPUTABLE_RANK_DEFICIENT_QUADRATIC_EXTENSION"
+            else:
+                quadratic_coefficients, _, _, _ = np.linalg.lstsq(candidate_design, joint_observations, rcond=None)
+                quadratic_residuals = joint_observations - candidate_design @ quadratic_coefficients
+                base_sse = np.sum(residuals ** 2, axis=0)
+                quadratic_sse = np.sum(quadratic_residuals ** 2, axis=0)
+                reduction = np.divide(
+                    base_sse - quadratic_sse,
+                    base_sse,
+                    out=np.zeros_like(base_sse),
+                    where=base_sse > 0.0,
+                )
+                quadratic_covariance = (quadratic_residuals.T @ quadratic_residuals) / candidate_df
+                quadratic_covariance = (quadratic_covariance + quadratic_covariance.T) / 2.0
+                candidate_result.update({
+                    "status": "QUADRATIC_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED",
+                    "median_coordinate_sse_reduction_fraction": float(np.median(reduction)),
+                    "maximum_coordinate_sse_reduction_fraction": float(np.max(reduction)),
+                    "coordinate_sse_reduction_fraction": [
+                        {"parameter": name, "fraction": float(reduction[index])}
+                        for index, name in enumerate(parameter_names)
+                    ],
+                    "covariance_comparison": covariance_change_summary(residual_covariance, quadratic_covariance),
+                    "interpretation": "ONE_PREDICTOR_AT_A_TIME_QUADRATIC_EXTENSION; DESCRIPTIVE_ONLY_NO_NONLINEARITY_TEST",
+                })
+            nonlinear_candidates.append(candidate_result)
+        nonlinear_available = any(item["status"] == "QUADRATIC_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED" for item in nonlinear_candidates)
+        nonlinear_diagnostics = {
+            "status": "QUADRATIC_NONLINEARITY_SCREEN_AVAILABLE_REVIEW_REQUIRED" if nonlinear_available else (
+                "NOT_COMPUTABLE_NO_ELIGIBLE_QUADRATIC_EXTENSION" if not nonlinear_candidates else "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RANK"
+            ),
+            "method": "ONE_AT_A_TIME_QUADRATIC_EXTENSION_TO_EACH_CONTINUOUS_ADDITIVE_PREDICTOR",
+            "candidate_count": len(nonlinear_candidates),
+            "available_candidate_count": sum(item["status"] == "QUADRATIC_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED" for item in nonlinear_candidates),
+            "candidates": nonlinear_candidates,
+            "interpretation": "SCREENING_ONLY_NO_P_VALUES_NO_AUTO_SELECTION_NO_AUTOMATIC_CORRECTION",
+        }
+
+        interaction_candidates: list[dict[str, Any]] = []
+        continuous_features = [
+            (name, np.asarray(values, dtype=float))
+            for name, values, spec in zip(combined_feature_names, combined_features, combined_feature_specs)
+            if spec.get("kind") == "STANDARDIZED_CONTINUOUS" and ":" in name
+        ]
+        categorical_features = [
+            (name, np.asarray(values, dtype=float))
+            for name, values, spec in zip(combined_feature_names, combined_features, combined_feature_specs)
+            if spec.get("kind") == "CATEGORICAL_REFERENCE_DUMMY"
+        ]
+        for continuous_name, continuous_values in continuous_features:
+            continuous_frame = continuous_name.split(":", 1)[0]
+            if continuous_name == "acquisition_sequence_linear_trend":
+                continue
+            for category_name, category_values in categorical_features:
+                category_frame = category_name.split(":", 1)[0]
+                if continuous_frame != category_frame:
+                    continue
+                interaction = continuous_values * category_values
+                interaction -= float(np.mean(interaction))
+                candidate_design = np.column_stack((combined_design, interaction))
+                candidate_rank = int(np.linalg.matrix_rank(candidate_design))
+                candidate_df = combined_pair_count - candidate_rank
+                interaction_name = f"{continuous_name}×{category_name}"
+                candidate_result = {
+                    "interaction": interaction_name,
+                    "continuous_predictor": continuous_name,
+                    "state_indicator": category_name,
+                    "status": "NOT_COMPUTABLE_REQUIRES_TWELVE_PAIRS_AND_THREE_RESIDUAL_DF",
+                    "paired_round_count": combined_pair_count,
+                    "design_rank": candidate_rank,
+                    "design_column_count": int(candidate_design.shape[1]),
+                    "residual_degrees_of_freedom": candidate_df,
+                    "median_coordinate_sse_reduction_fraction": None,
+                    "maximum_coordinate_sse_reduction_fraction": None,
+                    "covariance_comparison": None,
+                }
+                if combined_pair_count < 12 or candidate_df < 3:
+                    pass
+                elif candidate_rank < candidate_design.shape[1]:
+                    candidate_result["status"] = "NOT_COMPUTABLE_RANK_DEFICIENT_INTERACTION_EXTENSION"
+                else:
+                    interaction_coefficients, _, _, _ = np.linalg.lstsq(candidate_design, joint_observations, rcond=None)
+                    interaction_residuals = joint_observations - candidate_design @ interaction_coefficients
+                    base_sse = np.sum(residuals ** 2, axis=0)
+                    interaction_sse = np.sum(interaction_residuals ** 2, axis=0)
+                    reduction = np.divide(
+                        base_sse - interaction_sse,
+                        base_sse,
+                        out=np.zeros_like(base_sse),
+                        where=base_sse > 0.0,
+                    )
+                    interaction_covariance = (interaction_residuals.T @ interaction_residuals) / candidate_df
+                    interaction_covariance = (interaction_covariance + interaction_covariance.T) / 2.0
+                    candidate_result.update({
+                        "status": "INTERACTION_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED",
+                        "median_coordinate_sse_reduction_fraction": float(np.median(reduction)),
+                        "maximum_coordinate_sse_reduction_fraction": float(np.max(reduction)),
+                        "coordinate_sse_reduction_fraction": [
+                            {"parameter": name, "fraction": float(reduction[index])}
+                            for index, name in enumerate(parameter_names)
+                        ],
+                        "covariance_comparison": covariance_change_summary(residual_covariance, interaction_covariance),
+                        "interpretation": "ONE_INTERACTION_AT_A_TIME_ADDON; DESCRIPTIVE_ONLY_NO_INTERACTION_TEST",
+                    })
+                interaction_candidates.append(candidate_result)
+        interaction_available = any(item["status"] == "INTERACTION_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED" for item in interaction_candidates)
+        interaction_diagnostics = {
+            "status": "INTERACTION_SCREEN_AVAILABLE_REVIEW_REQUIRED" if interaction_available else (
+                "NOT_COMPUTABLE_NO_ELIGIBLE_STATE_INTERACTIONS" if not interaction_candidates else "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_OR_RANK"
+            ),
+            "method": "ONE_AT_A_TIME_ENVIRONMENTAL_PREDICTOR_BY_SAME_CAMPAIGN_CONFIGURATION_STATE_INTERACTION",
+            "candidate_count": len(interaction_candidates),
+            "available_candidate_count": sum(item["status"] == "INTERACTION_EXTENSION_SCREEN_AVAILABLE_REVIEW_REQUIRED" for item in interaction_candidates),
+            "candidates": interaction_candidates,
+            "interpretation": "SCREENING_ONLY_NO_P_VALUES_NO_AUTO_SELECTION_NO_AUTOMATIC_CORRECTION",
+        }
+        residual_diagnostics = {
+            "status": "COMBINED_MODEL_RESIDUAL_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED",
+            "heteroscedasticity_screen": heteroscedasticity_diagnostics,
+            "nonlinearity_screen": nonlinear_diagnostics,
+            "interaction_screen": interaction_diagnostics,
+            "interpretation": (
+                "CONDITIONAL_DIAGNOSTIC_SCREENS_ONLY; NO_SIGNIFICANCE_TESTS; NO_PASS_FAIL_THRESHOLDS; "
+                "NO_AUTOMATIC_MODEL_SELECTION_OR_COVARIANCE_REPLACEMENT"
+            ),
+        }
+        combined_diagnostic["residual_diagnostics"] = residual_diagnostics
 
     return {
         "status": (
