@@ -661,6 +661,182 @@ def _change_point_diagnostics(
     }
 
 
+def _sequential_dependence_diagnostics(
+    joint_observations: np.ndarray,
+    acquisition_sequences: np.ndarray,
+    pair_order: list[str],
+    parameter_order: list[str],
+    minimum_pair_count: int = 6,
+    minimum_adjacent_link_count: int = 5,
+) -> dict[str, Any]:
+    """Describe coordinate-wise lag-one dependence across truly adjacent cycles.
+
+    Only pairs whose explicit acquisition sequence differs by exactly one form
+    a lag-one link. Missing sequence numbers are reported, never bridged. Raw
+    correlations and correlations after a linear sequence detrend are both
+    descriptive; neither can establish or certify independence.
+    """
+    sample_count, dimension = joint_observations.shape
+    order = np.argsort(acquisition_sequences, kind="stable")
+    sequences = np.asarray(acquisition_sequences[order], dtype=np.int64)
+    ordered_pair_ids = [pair_order[int(index)] for index in order]
+    ordered_observations = joint_observations[order, :]
+    sequence_steps = np.diff(sequences)
+    adjacent_source_indices = np.flatnonzero(sequence_steps == 1)
+    gap_source_indices = np.flatnonzero(sequence_steps > 1)
+    sequence_gaps = [
+        {
+            "previous_pair_id": ordered_pair_ids[int(index)],
+            "next_pair_id": ordered_pair_ids[int(index) + 1],
+            "previous_acquisition_sequence": int(sequences[int(index)]),
+            "next_acquisition_sequence": int(sequences[int(index) + 1]),
+            "missing_intermediate_sequence_count": int(sequence_steps[int(index)] - 1),
+        }
+        for index in gap_source_indices
+    ]
+    adjacent_links = [
+        {
+            "previous_pair_id": ordered_pair_ids[int(index)],
+            "next_pair_id": ordered_pair_ids[int(index) + 1],
+            "previous_acquisition_sequence": int(sequences[int(index)]),
+            "next_acquisition_sequence": int(sequences[int(index) + 1]),
+        }
+        for index in adjacent_source_indices
+    ]
+
+    base = {
+        "method": "COORDINATE_WISE_LAG_ONE_PEARSON_CORRELATION_WITH_OPTIONAL_LINEAR_SEQUENCE_DETREND",
+        "paired_round_count": sample_count,
+        "minimum_pair_count": minimum_pair_count,
+        "minimum_adjacent_link_count": minimum_adjacent_link_count,
+        "adjacent_pair_link_count": int(len(adjacent_source_indices)),
+        "nonadjacent_sequence_gap_link_count": int(len(gap_source_indices)),
+        "missing_intermediate_sequence_count": int(sum(item["missing_intermediate_sequence_count"] for item in sequence_gaps)),
+        "acquisition_sequence_start": int(sequences[0]) if sample_count else None,
+        "acquisition_sequence_end": int(sequences[-1]) if sample_count else None,
+        "adjacent_pair_links": adjacent_links,
+        "sequence_gaps": sequence_gaps,
+        "coordinate_count": dimension,
+    }
+
+    if sample_count < minimum_pair_count:
+        return {
+            **base,
+            "status": "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS",
+            "available": False,
+            "coordinate_diagnostics": [],
+            "raw_lag_1_correlation_summary": None,
+            "detrended_lag_1_correlation_summary": None,
+            "independence_conclusion": "NOT_ASSESSED",
+            "interpretation": "DESCRIPTIVE_ONLY_NO_INDEPENDENCE_CERTIFICATION_NO_SIGNIFICANCE_TEST",
+        }
+    if len(adjacent_source_indices) < minimum_adjacent_link_count:
+        return {
+            **base,
+            "status": "NOT_COMPUTABLE_REQUIRES_FIVE_ADJACENT_SEQUENCE_LINKS",
+            "available": False,
+            "coordinate_diagnostics": [],
+            "raw_lag_1_correlation_summary": None,
+            "detrended_lag_1_correlation_summary": None,
+            "independence_conclusion": "NOT_ASSESSED",
+            "interpretation": "SEQUENCE_GAPS_LIMIT_ADJACENT_LINKS; DESCRIPTIVE_ONLY_NO_INDEPENDENCE_CERTIFICATION",
+        }
+
+    centered_sequence = sequences.astype(float) - float(np.mean(sequences))
+    sequence_ss = float(np.dot(centered_sequence, centered_sequence))
+    coordinate_diagnostics: list[dict[str, Any]] = []
+    raw_correlations: list[float] = []
+    detrended_correlations: list[float] = []
+
+    def pearson(
+        left: np.ndarray,
+        right: np.ndarray,
+        reference_scale: float | None = None,
+    ) -> float | None:
+        if left.size < 2 or right.size != left.size:
+            return None
+        left_centered = left - float(np.mean(left))
+        right_centered = right - float(np.mean(right))
+        left_ss = float(np.dot(left_centered, left_centered))
+        right_ss = float(np.dot(right_centered, right_centered))
+        scale = reference_scale if reference_scale is not None else max(
+            1.0, float(np.linalg.norm(left)), float(np.linalg.norm(right))
+        )
+        variation_tolerance = 100.0 * np.finfo(float).eps * scale
+        if math.sqrt(left_ss) <= variation_tolerance or math.sqrt(right_ss) <= variation_tolerance:
+            return None
+        denominator = math.sqrt(left_ss * right_ss)
+        value = float(np.dot(left_centered, right_centered) / denominator)
+        return max(-1.0, min(1.0, value))
+
+    for column_index, parameter_name in enumerate(parameter_order):
+        values = ordered_observations[:, column_index]
+        previous_values = values[adjacent_source_indices]
+        next_values = values[adjacent_source_indices + 1]
+        raw_correlation = pearson(previous_values, next_values)
+
+        overall_mean = float(np.mean(values))
+        slope = (
+            float(np.dot(centered_sequence, values - overall_mean) / sequence_ss)
+            if sequence_ss > 0.0 else 0.0
+        )
+        residuals = values - (overall_mean + slope * centered_sequence)
+        residual_sse = float(np.dot(residuals, residuals))
+        detrended_correlation = pearson(
+            residuals[adjacent_source_indices],
+            residuals[adjacent_source_indices + 1],
+            reference_scale=max(1.0, float(np.linalg.norm(values))),
+        )
+
+        if raw_correlation is None:
+            status = "NOT_COMPUTABLE_NO_RAW_ADJACENT_LINK_VARIATION"
+        elif detrended_correlation is None:
+            status = "RAW_CORRELATION_AVAILABLE_TREND_RESIDUAL_VARIATION_INSUFFICIENT"
+        else:
+            status = "LAG_ONE_CORRELATIONS_AVAILABLE_REVIEW_REQUIRED"
+        if raw_correlation is not None:
+            raw_correlations.append(raw_correlation)
+        if detrended_correlation is not None:
+            detrended_correlations.append(detrended_correlation)
+        coordinate_diagnostics.append({
+            "parameter": parameter_name,
+            "status": status,
+            "adjacent_pair_link_count": int(len(adjacent_source_indices)),
+            "lag_1_raw_pearson_correlation": raw_correlation,
+            "linear_trend_slope_mm_per_sequence_step": slope,
+            "linear_trend_residual_sum_squares_mm2": residual_sse,
+            "lag_1_after_linear_detrending_pearson_correlation": detrended_correlation,
+            "interpretation": "DESCRIPTIVE_ONLY_NOT_AN_INDEPENDENCE_TEST",
+        })
+
+    def correlation_summary(values: list[float]) -> dict[str, float | int] | None:
+        if not values:
+            return None
+        return {
+            "coordinate_count": len(values),
+            "minimum": float(min(values)),
+            "median": float(np.median(values)),
+            "maximum": float(max(values)),
+        }
+
+    return {
+        **base,
+        "status": "SEQUENTIAL_DEPENDENCE_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED",
+        "available": True,
+        "raw_lag_1_correlation_summary": correlation_summary(raw_correlations),
+        "detrended_lag_1_correlation_summary": correlation_summary(detrended_correlations),
+        "coordinate_with_raw_correlation_count": len(raw_correlations),
+        "coordinate_with_detrended_correlation_count": len(detrended_correlations),
+        "coordinate_diagnostics": coordinate_diagnostics,
+        "independence_conclusion": "NOT_ASSESSED",
+        "interpretation": (
+            "DESCRIPTIVE_ONLY_NO_INDEPENDENCE_CERTIFICATION_NO_SIGNIFICANCE_TEST; "
+            "LINEAR_DETRENDING_DOES_NOT_EXCLUDE_NONLINEAR_OR_HIGHER_ORDER_DEPENDENCE; "
+            "NEAR_ZERO_CORRELATION_DOES_NOT_PROVE_INDEPENDENCE"
+        ),
+    }
+
+
 def _bootstrap_cross_frame_covariance(
     joint_observations: np.ndarray,
     local_dimension: int,
@@ -1219,6 +1395,12 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         pair_order,
         local_order + portal_order,
     )
+    sequential_dependence_sensitivity = _sequential_dependence_diagnostics(
+        joint_observations,
+        sequence_values,
+        pair_order,
+        local_order + portal_order,
+    )
     bootstrap_sensitivity = _bootstrap_cross_frame_covariance(
         joint_observations,
         local_dimension,
@@ -1266,6 +1448,7 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "sample_count_sensitivity": sample_count_sensitivity,
         "acquisition_context_sensitivity": acquisition_context_sensitivity,
         "change_point_sensitivity": change_point_sensitivity,
+        "sequential_dependence_sensitivity": sequential_dependence_sensitivity,
         "bootstrap_cross_frame_covariance_uncertainty": bootstrap_sensitivity,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,

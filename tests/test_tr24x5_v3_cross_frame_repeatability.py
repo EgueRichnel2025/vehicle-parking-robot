@@ -960,3 +960,98 @@ def test_change_point_screen_uses_acquisition_sequence_not_json_array_order():
         campaign["survey_rounds"].reverse()
     actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["change_point_sensitivity"]
     assert actual == expected
+
+
+def test_sequential_dependence_reports_raw_and_linear_detrended_lag_one_correlations():
+    data = _eight_pair_change_point_input()
+    local_values = [index + (0.2 if index % 2 else -0.2) for index in range(8)]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            if campaign["campaign_id"].startswith("LOCAL"):
+                record["points"]["P1"][0] = local_values[sequence - 1]
+            else:
+                record["points"]["P1"][0] = 100.0 + 2.0 * sequence
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["sequential_dependence_sensitivity"]
+    assert diagnostics["status"] == "SEQUENTIAL_DEPENDENCE_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+    assert diagnostics["available"] is True
+    assert diagnostics["adjacent_pair_link_count"] == 7
+    assert diagnostics["nonadjacent_sequence_gap_link_count"] == 0
+    assert diagnostics["independence_conclusion"] == "NOT_ASSESSED"
+    local_x = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "local:P1:X")
+    assert local_x["lag_1_raw_pearson_correlation"] > 0.9
+    assert local_x["lag_1_after_linear_detrending_pearson_correlation"] == pytest.approx(-0.928571428571428, abs=1e-12)
+    portal_x = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "portal_global:P1:X")
+    assert portal_x["lag_1_raw_pearson_correlation"] == pytest.approx(1.0)
+    assert portal_x["lag_1_after_linear_detrending_pearson_correlation"] is None
+    assert portal_x["status"] == "RAW_CORRELATION_AVAILABLE_TREND_RESIDUAL_VARIATION_INSUFFICIENT"
+    assert "NEAR_ZERO_CORRELATION_DOES_NOT_PROVE_INDEPENDENCE" in diagnostics["interpretation"]
+
+
+def test_sequential_dependence_does_not_bridge_missing_acquisition_sequences():
+    data = _eight_pair_change_point_input()
+    sequence_by_pair = {pair_id: sequence for pair_id, sequence in zip(
+        (f"P{index}" for index in range(1, 9)), (1, 2, 4, 5, 7, 8, 10, 11)
+    )}
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["acquisition_sequence"] = sequence_by_pair[record["pair_id"]]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["sequential_dependence_sensitivity"]
+    assert diagnostics["status"] == "NOT_COMPUTABLE_REQUIRES_FIVE_ADJACENT_SEQUENCE_LINKS"
+    assert diagnostics["available"] is False
+    assert diagnostics["adjacent_pair_link_count"] == 4
+    assert diagnostics["nonadjacent_sequence_gap_link_count"] == 3
+    assert diagnostics["missing_intermediate_sequence_count"] == 3
+    assert diagnostics["coordinate_diagnostics"] == []
+    assert diagnostics["sequence_gaps"][0]["previous_pair_id"] == "P2"
+    assert diagnostics["sequence_gaps"][0]["next_pair_id"] == "P3"
+
+
+def test_sequential_dependence_requires_six_complete_pairs():
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
+    diagnostics = candidate["sequential_dependence_sensitivity"]
+    assert diagnostics["status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
+    assert diagnostics["available"] is False
+    assert diagnostics["paired_round_count"] == 4
+    assert diagnostics["adjacent_pair_link_count"] == 3
+
+
+def test_sequential_dependence_constant_coordinate_has_no_fake_correlation():
+    data = _eight_pair_change_point_input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["points"]["P1"][2] = 1.25
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sequential_dependence_sensitivity"]
+    local_z = next(item for item in diagnostics["coordinate_diagnostics"] if item["parameter"] == "local:P1:Z")
+    assert local_z["status"] == "NOT_COMPUTABLE_NO_RAW_ADJACENT_LINK_VARIATION"
+    assert local_z["lag_1_raw_pearson_correlation"] is None
+    assert local_z["lag_1_after_linear_detrending_pearson_correlation"] is None
+
+
+def test_sequential_dependence_uses_acquisition_sequence_not_json_array_order():
+    data = _eight_pair_change_point_input()
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sequential_dependence_sensitivity"]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sequential_dependence_sensitivity"]
+    assert actual == expected
+
+
+def test_sequential_dependence_uses_available_links_without_bridging_a_single_gap():
+    data = _eight_pair_change_point_input()
+    sequence_by_pair = {pair_id: sequence for pair_id, sequence in zip(
+        (f"P{index}" for index in range(1, 9)), (1, 2, 3, 4, 5, 7, 8, 9)
+    )}
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["acquisition_sequence"] = sequence_by_pair[record["pair_id"]]
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sequential_dependence_sensitivity"]
+    assert diagnostics["status"] == "SEQUENTIAL_DEPENDENCE_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+    assert diagnostics["adjacent_pair_link_count"] == 6
+    assert diagnostics["nonadjacent_sequence_gap_link_count"] == 1
+    assert diagnostics["missing_intermediate_sequence_count"] == 1
+    assert diagnostics["sequence_gaps"][0]["previous_pair_id"] == "P5"
+    assert diagnostics["sequence_gaps"][0]["next_pair_id"] == "P6"
+    assert len(diagnostics["adjacent_pair_links"]) == 6
