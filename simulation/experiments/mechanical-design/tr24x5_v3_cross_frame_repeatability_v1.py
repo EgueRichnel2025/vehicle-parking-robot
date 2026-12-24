@@ -1609,6 +1609,247 @@ def _acquisition_context_diagnostics(
 
         combined_diagnostic["pair_influence_diagnostics"] = combined_pair_influence_diagnostics()
 
+        # Compare robust estimators on the same complete paired rows and fixed
+        # feature matrix. These are in-sample sensitivity alternatives only;
+        # neither fit changes the primary OLS covariance or removes an observation.
+        def combined_robust_regression_sensitivity() -> dict[str, Any]:
+            design_columns = int(combined_design.shape[1])
+            sample_count = int(combined_pair_count)
+            response_dimension = int(joint_observations.shape[1])
+            parameter_count = int(coefficients.shape[0])
+            minimum_fit_count = design_columns + 3
+            # All six response coordinates are expressed in millimetres. A
+            # joint Euclidean norm keeps the complete pair as the RANSAC unit.
+            ols_distances = np.linalg.norm(residuals, axis=1)
+            distance_median = float(np.median(ols_distances))
+            distance_mad = float(np.median(np.abs(ols_distances - distance_median)))
+            robust_distance_scale = 1.4826 * distance_mad
+            huber_cutoff = float(distance_median + 1.345 * robust_distance_scale)
+            ransac_threshold = float(distance_median + 4.5 * robust_distance_scale)
+            if huber_cutoff <= 1e-12:
+                huber_cutoff = max(1e-9, distance_median + 1e-9)
+            if ransac_threshold <= 1e-12:
+                ransac_threshold = max(1e-9, distance_median + 1e-9)
+
+            def fit_metrics(method_coefficients: np.ndarray, method_name: str, pair_weights: np.ndarray | None = None) -> dict[str, Any]:
+                method_fitted = combined_design @ method_coefficients
+                method_residuals = joint_observations - method_fitted
+                method_covariance = (method_residuals.T @ method_residuals) / residual_df
+                method_covariance = (method_covariance + method_covariance.T) / 2.0
+                coefficient_difference = method_coefficients - coefficients
+                coefficient_norm = float(np.linalg.norm(coefficients, ord="fro"))
+                per_coordinate = []
+                for coordinate_index, parameter_name in enumerate(parameter_names):
+                    per_coordinate.append({
+                        "parameter": parameter_name,
+                        "rmse_mm": float(math.sqrt(np.mean(method_residuals[:, coordinate_index] ** 2))),
+                        "mae_mm": float(np.mean(np.abs(method_residuals[:, coordinate_index]))),
+                        "ols_rmse_mm": float(math.sqrt(np.mean(residuals[:, coordinate_index] ** 2))),
+                    })
+                result = {
+                    "status": f"{method_name}_FIT_AVAILABLE_REVIEW_REQUIRED",
+                    "all_pair_pooled_rmse_mm": float(math.sqrt(np.mean(method_residuals ** 2))),
+                    "all_pair_pooled_mae_mm": float(np.mean(np.abs(method_residuals))),
+                    "coordinate_metrics": per_coordinate,
+                    "relative_coefficient_frobenius_change_vs_ols": (
+                        float(np.linalg.norm(coefficient_difference, ord="fro") / coefficient_norm)
+                        if coefficient_norm > 0.0 else None
+                    ),
+                    "maximum_absolute_coefficient_change_vs_ols": float(np.max(np.abs(coefficient_difference))),
+                    "maximum_absolute_coefficient_change_by_coordinate": [
+                        {"parameter": parameter_names[index], "maximum_absolute_change": float(np.max(np.abs(coefficient_difference[:, index])))}
+                        for index in range(response_dimension)
+                    ],
+                    "residual_covariance_comparison_vs_ols": covariance_change_summary(residual_covariance, method_covariance),
+                    "residual_covariance_mm2_descriptive_only": method_covariance.tolist(),
+                }
+                if pair_weights is not None:
+                    result["pair_weights"] = [
+                        {"pair_id": pair_order[index], "weight": float(pair_weights[index])}
+                        for index in range(sample_count)
+                    ]
+                    result["downweighted_pair_ids"] = [
+                        pair_order[index] for index in range(sample_count) if pair_weights[index] < 0.999999
+                    ]
+                    result["downweighted_pair_count"] = len(result["downweighted_pair_ids"])
+                return result
+
+            # Multivariate Huber IRLS: one radial residual distance and one shared
+            # weight per pair, so all six paired coordinates retain their linkage.
+            huber_coefficients = coefficients.copy()
+            huber_iterations = 0
+            huber_converged = False
+            huber_weights = np.ones(sample_count, dtype=float)
+            # Fixed robust cutoff derived once from the OLS residual-distance distribution.
+            for iteration in range(1, 101):
+                current_residuals = joint_observations - combined_design @ huber_coefficients
+                current_distances = np.linalg.norm(current_residuals, axis=1)
+                huber_weights = np.ones(sample_count, dtype=float)
+                nonzero = current_distances > huber_cutoff
+                huber_weights[nonzero] = huber_cutoff / current_distances[nonzero]
+                sqrt_weights = np.sqrt(huber_weights)
+                weighted_design = combined_design * sqrt_weights[:, None]
+                weighted_targets = joint_observations * sqrt_weights[:, None]
+                updated_coefficients, _, _, _ = np.linalg.lstsq(weighted_design, weighted_targets, rcond=None)
+                coefficient_step = float(np.linalg.norm(updated_coefficients - huber_coefficients, ord="fro"))
+                coefficient_scale = max(1.0, float(np.linalg.norm(huber_coefficients, ord="fro")))
+                huber_coefficients = updated_coefficients
+                huber_iterations = iteration
+                if coefficient_step <= 1e-9 * coefficient_scale:
+                    huber_converged = True
+                    break
+            huber_residuals = joint_observations - combined_design @ huber_coefficients
+            huber_distances = np.linalg.norm(huber_residuals, axis=1)
+            huber_weights = np.ones(sample_count, dtype=float)
+            huber_outside = huber_distances > huber_cutoff
+            huber_weights[huber_outside] = huber_cutoff / huber_distances[huber_outside]
+            huber_design = combined_design * np.sqrt(huber_weights)[:, None]
+            huber_targets = joint_observations * np.sqrt(huber_weights)[:, None]
+            huber_coefficients, _, _, _ = np.linalg.lstsq(huber_design, huber_targets, rcond=None)
+            huber_diagnostics = fit_metrics(huber_coefficients, "HUBER_MULTIVARIATE_IRLS", huber_weights)
+            huber_unit_weight_indices = np.flatnonzero(huber_weights >= 0.999999)
+            huber_downweighted_indices = np.flatnonzero(huber_weights < 0.999999)
+            huber_diagnostics.update({
+                "method": "MULTIVARIATE_RADIAL_HUBER_IRLS_SHARED_WEIGHT_PER_PAIRED_ROUND",
+                "unit_weight_pair_count": int(len(huber_unit_weight_indices)),
+                "unit_weight_pair_ids": [pair_order[index] for index in huber_unit_weight_indices],
+                "unit_weight_pair_pooled_rmse_mm": (
+                    float(math.sqrt(np.mean(huber_residuals[huber_unit_weight_indices, :] ** 2)))
+                    if len(huber_unit_weight_indices) else None
+                ),
+                "downweighted_pair_pooled_rmse_mm": (
+                    float(math.sqrt(np.mean(huber_residuals[huber_downweighted_indices, :] ** 2)))
+                    if len(huber_downweighted_indices) else None
+                ),
+                "status": "HUBER_FIT_AVAILABLE_REVIEW_REQUIRED" if huber_converged else "HUBER_FIT_MAX_ITERATIONS_REACHED_REVIEW_REQUIRED",
+                "converged": huber_converged,
+                "iteration_count": huber_iterations,
+                "maximum_iteration_count": 100,
+                "distance_cutoff": huber_cutoff,
+                "distance_cutoff_rule": "OLS_JOINT_EUCLIDEAN_RESIDUAL_NORM_MEDIAN_PLUS_1.345_TIMES_1.4826_TIMES_MEDIAN_ABSOLUTE_DEVIATION",
+                "residual_distance_metric": "EUCLIDEAN_NORM_OF_SIX_COORDINATE_RESIDUAL_VECTOR_MM",
+                "ols_residual_distance_median": distance_median,
+                "ols_residual_distance_mad": distance_mad,
+                "interpretation": "IN_SAMPLE_ROBUST_SENSITIVITY_ONLY; ONE_WEIGHT_PER_COMPLETE_PAIR; NO_AUTOMATIC_REPLACEMENT_OR_PAIR_EXCLUSION",
+            })
+
+            # Deterministic RANSAC over complete paired rows. Subsets must leave
+            # at least three training residual degrees of freedom and full rank.
+            ransac_diagnostics: dict[str, Any] = {
+                "method": "DETERMINISTIC_PAIRED_ROW_RANSAC",
+                "status": "NOT_COMPUTABLE_REQUIRES_AT_LEAST_TWO_MINIMUM_SIZE_SUBSETS",
+                "available": False,
+                "random_seed": 20261224,
+                "requested_candidate_count": 128,
+                "evaluated_candidate_count": 0,
+                "minimum_subset_pair_count": minimum_fit_count,
+                "minimum_total_pair_count": 2 * minimum_fit_count,
+                "consensus_threshold": ransac_threshold,
+                "consensus_threshold_rule": "OLS_JOINT_EUCLIDEAN_RESIDUAL_NORM_MEDIAN_PLUS_4.5_TIMES_1.4826_TIMES_MEDIAN_ABSOLUTE_DEVIATION",
+                "residual_distance_metric": "EUCLIDEAN_NORM_OF_SIX_COORDINATE_RESIDUAL_VECTOR_MM",
+                "consensus_pair_count": None,
+                "consensus_pair_ids": [],
+                "candidate_non_consensus_pair_ids": [],
+                "refitted_model": None,
+                "interpretation": "RANSAC_IS_A_SENSITIVITY_CANDIDATE_NOT_AN_OUTLIER_DECISION_OR_AUTOMATIC_DATA_FILTER",
+            }
+            if sample_count >= 2 * minimum_fit_count:
+                sample_size = minimum_fit_count
+                candidate_count = 128
+                rng = np.random.default_rng(20261224)
+                best_mask: np.ndarray | None = None
+                best_median_distance = math.inf
+                best_consensus_count = -1
+                seen_subsets: set[tuple[int, ...]] = set()
+                for _ in range(candidate_count):
+                    subset = tuple(sorted(int(value) for value in rng.choice(sample_count, size=sample_size, replace=False)))
+                    if subset in seen_subsets:
+                        continue
+                    seen_subsets.add(subset)
+                    subset_indices = np.asarray(subset, dtype=int)
+                    subset_design = combined_design[subset_indices, :]
+                    if int(np.linalg.matrix_rank(subset_design)) < design_columns:
+                        continue
+                    subset_coefficients, _, _, _ = np.linalg.lstsq(
+                        subset_design, joint_observations[subset_indices, :], rcond=None
+                    )
+                    candidate_residuals = joint_observations - combined_design @ subset_coefficients
+                    candidate_distances = np.linalg.norm(candidate_residuals, axis=1)
+                    inlier_mask = candidate_distances <= ransac_threshold
+                    consensus_count = int(np.sum(inlier_mask))
+                    if consensus_count < minimum_fit_count:
+                        continue
+                    median_inlier_distance = float(np.median(candidate_distances[inlier_mask]))
+                    ransac_diagnostics["evaluated_candidate_count"] += 1
+                    if consensus_count > best_consensus_count or (
+                        consensus_count == best_consensus_count and median_inlier_distance < best_median_distance
+                    ):
+                        best_mask = inlier_mask
+                        best_consensus_count = consensus_count
+                        best_median_distance = median_inlier_distance
+                if best_mask is not None:
+                    consensus_indices = np.flatnonzero(best_mask)
+                    consensus_design = combined_design[consensus_indices, :]
+                    consensus_rank = int(np.linalg.matrix_rank(consensus_design))
+                    consensus_df = int(len(consensus_indices)) - consensus_rank
+                    ransac_diagnostics.update({
+                        "available": False,
+                        "consensus_pair_count": int(len(consensus_indices)),
+                        "consensus_pair_ids": [pair_order[index] for index in consensus_indices],
+                        "candidate_non_consensus_pair_ids": [pair_order[index] for index in range(sample_count) if not best_mask[index]],
+                        "consensus_design_rank": consensus_rank,
+                        "consensus_residual_degrees_of_freedom": consensus_df,
+                    })
+                    if consensus_rank == design_columns and consensus_df >= 3:
+                        ransac_coefficients, _, _, _ = np.linalg.lstsq(
+                            consensus_design, joint_observations[consensus_indices, :], rcond=None
+                        )
+                        ransac_fit = fit_metrics(ransac_coefficients, "RANSAC_CONSENSUS_REFIT")
+                        ransac_fit["consensus_training_pair_ids"] = [pair_order[index] for index in consensus_indices]
+                        ransac_fit["candidate_non_consensus_pair_ids"] = ransac_diagnostics["candidate_non_consensus_pair_ids"]
+                        ransac_fitted = combined_design @ ransac_coefficients
+                        ransac_residuals = joint_observations - ransac_fitted
+                        non_consensus_indices = np.flatnonzero(~best_mask)
+                        ransac_fit["consensus_pair_pooled_rmse_mm"] = float(
+                            math.sqrt(np.mean(ransac_residuals[consensus_indices, :] ** 2))
+                        )
+                        ransac_fit["candidate_non_consensus_pair_pooled_rmse_mm"] = (
+                            float(math.sqrt(np.mean(ransac_residuals[non_consensus_indices, :] ** 2)))
+                            if len(non_consensus_indices) else None
+                        )
+                        ransac_diagnostics.update({
+                            "status": "RANSAC_CONSENSUS_REFIT_AVAILABLE_REVIEW_REQUIRED",
+                            "available": True,
+                            "refitted_model": ransac_fit,
+                        })
+                    else:
+                        ransac_diagnostics["status"] = "NOT_COMPUTABLE_RANK_OR_RESIDUAL_DF_IN_RANSAC_CONSENSUS"
+                else:
+                    ransac_diagnostics["status"] = "NOT_COMPUTABLE_NO_RANSAC_CONSENSUS"
+
+            return {
+                "status": "ROBUST_REGRESSION_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+                "available": True,
+                "method_scope": "PARALLEL_IN_SAMPLE_ALTERNATIVE_FITS_ON_IDENTICAL_PAIRED_ROWS_AND_FIXED_FULL_SAMPLE_DESIGN",
+                "paired_round_count": sample_count,
+                "design_column_count_including_intercept": design_columns,
+                "minimum_residual_degrees_of_freedom": 3,
+                "ols_reference": {
+                    "pooled_rmse_mm": float(math.sqrt(np.mean(residuals ** 2))),
+                    "pooled_mae_mm": float(np.mean(np.abs(residuals))),
+                    "residual_covariance_rank": int(np.linalg.matrix_rank(residual_covariance)),
+                },
+                "huber": huber_diagnostics,
+                "ransac": ransac_diagnostics,
+                "interpretation": (
+                    "ROBUST_FITS_ARE_SENSITIVITY_COMPARATORS_NOT_REPLACEMENTS; SAME_PAIRED_ROWS_AND_RESPONSE_DIMENSIONS; "
+                    "NO_AUTOMATIC_OUTLIER_CLASSIFICATION_NO_POINT_EXCLUSION_NO_PRIMARY_COVARIANCE_CHANGE; "
+                    "IN_SAMPLE_METRICS_ARE_NOT_GENERALIZATION_ESTIMATES"
+                ),
+            }
+
+        combined_diagnostic["robust_regression_sensitivity"] = combined_robust_regression_sensitivity()
+
         # Residual diagnostics are conditional screens on this fitted model.
         # They deliberately avoid p-values and automatic acceptance thresholds.
         def average_ranks(values: np.ndarray) -> np.ndarray:
@@ -1876,6 +2117,14 @@ def _acquisition_context_diagnostics(
             "available_pair_omission_count": 0,
             "pair_diagnostics": [],
             "interpretation": "NO_PAIR_INFLUENCE_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
+        }
+        combined_diagnostic["robust_regression_sensitivity"] = {
+            "status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE",
+            "available": False,
+            "paired_round_count": combined_pair_count,
+            "huber": {"status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"},
+            "ransac": {"status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE", "available": False},
+            "interpretation": "NO_ROBUST_ALTERNATIVE_FITS_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
         }
 
     return {

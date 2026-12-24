@@ -1093,6 +1093,69 @@ def test_combined_model_pair_influence_moves_to_a_synthetic_influential_pair():
     assert p14["maximum_retained_pair_fitted_value_shift_mm"] > 0.5
 
 
+
+def test_robust_regression_sensitivity_reports_huber_and_ransac_availability_limits():
+    data = _combined_context_input(32)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    robust = combined["robust_regression_sensitivity"]
+    assert robust["status"] == "ROBUST_REGRESSION_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert robust["available"] is True
+    assert robust["paired_round_count"] == 32
+    assert robust["huber"]["status"] == "HUBER_FIT_AVAILABLE_REVIEW_REQUIRED"
+    assert robust["huber"]["converged"] is True
+    assert robust["huber"]["iteration_count"] <= 100
+    assert len(robust["huber"]["pair_weights"]) == 32
+    assert all(0.0 < item["weight"] <= 1.0 for item in robust["huber"]["pair_weights"])
+    assert robust["huber"]["all_pair_pooled_rmse_mm"] >= 0.0
+    assert robust["huber"]["unit_weight_pair_pooled_rmse_mm"] is not None
+    assert robust["ransac"]["status"] == "NOT_COMPUTABLE_REQUIRES_AT_LEAST_TWO_MINIMUM_SIZE_SUBSETS"
+    assert robust["ransac"]["minimum_total_pair_count"] == 40
+    assert combined["available"] is True
+    assert "NO_AUTOMATIC_OUTLIER_CLASSIFICATION" in robust["interpretation"]
+
+
+def test_ransac_consensus_is_deterministic_and_preserves_all_pairs_when_clean():
+    data = _combined_context_input(40)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    robust = combined["robust_regression_sensitivity"]
+    ransac = robust["ransac"]
+    assert ransac["status"] == "RANSAC_CONSENSUS_REFIT_AVAILABLE_REVIEW_REQUIRED"
+    assert ransac["available"] is True
+    assert ransac["consensus_pair_count"] == 40
+    assert ransac["candidate_non_consensus_pair_ids"] == []
+    assert ransac["refitted_model"]["consensus_pair_pooled_rmse_mm"] == pytest.approx(
+        ransac["refitted_model"]["all_pair_pooled_rmse_mm"]
+    )
+    repeated = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["robust_regression_sensitivity"]
+    assert repeated == robust
+
+
+def test_huber_and_ransac_surface_a_synthetic_pair_perturbation_without_replacing_ols():
+    clean_data = _combined_context_input(40)
+    perturbed_data = copy.deepcopy(clean_data)
+    for campaign, shifts in (
+        (perturbed_data["local_campaign"], (5.0, -3.0, 2.0)),
+        (perturbed_data["portal_global_campaign"], (-4.0, 2.0, -1.0)),
+    ):
+        record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == "P14")
+        record["points"]["P1"] = [value + shift for value, shift in zip(record["points"]["P1"], shifts)]
+    clean = MODEL.estimate_paired_cross_frame_repeatability(clean_data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    perturbed = MODEL.estimate_paired_cross_frame_repeatability(perturbed_data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    robust = perturbed["robust_regression_sensitivity"]
+    assert "P14" in robust["huber"]["downweighted_pair_ids"]
+    p14_weight = next(item["weight"] for item in robust["huber"]["pair_weights"] if item["pair_id"] == "P14")
+    assert p14_weight < 0.25
+    assert robust["ransac"]["status"] == "RANSAC_CONSENSUS_REFIT_AVAILABLE_REVIEW_REQUIRED"
+    assert robust["ransac"]["candidate_non_consensus_pair_ids"] == ["P14"]
+    assert robust["ransac"]["consensus_pair_count"] == 39
+    refit = robust["ransac"]["refitted_model"]
+    assert refit["consensus_pair_pooled_rmse_mm"] < refit["candidate_non_consensus_pair_pooled_rmse_mm"]
+    assert robust["ols_reference"]["pooled_rmse_mm"] > clean["robust_regression_sensitivity"]["ols_reference"]["pooled_rmse_mm"]
+    assert perturbed["residual_covariance_mm2"] != clean["residual_covariance_mm2"]
+    assert "P14" not in perturbed["robust_regression_sensitivity"]["ransac"]["consensus_pair_ids"]
+    assert perturbed["available"] is True
+
+
 def test_rolling_origin_validation_uses_three_expanding_chronological_folds():
     data = _combined_context_input(32)
     combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
