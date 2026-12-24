@@ -1,4 +1,6 @@
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -135,16 +137,20 @@ def test_component_repeated_across_independent_source_blocks_is_rejected():
     ])
     result = MODEL.audit_repeatability_component_overlap(candidate, model)
     assert result["status"] == "INVALID_REPEATABILITY_COMPONENT_ACCOUNTING"
-    assert "RANDOM_COMPONENT_SPLIT_ACROSS_INDEPENDENT_SOURCE_BLOCKS:laser-tracker-short-term-repeatability" in result["issues"]
+    assert "RANDOM_COMPONENT_MAPPED_TO_MULTIPLE_SOURCE_PARAMETERS:laser-tracker-short-term-repeatability" in result["issues"]
 
 
 def test_promoted_candidate_must_be_owned_once_by_declared_source_block():
     candidate = _candidate()
     candidate["candidate_use"] = "PROPAGATED_AS_SOURCE_BLOCK"
     candidate["promoted_source_block_id"] = "joint-repeatability"
-    model = _source_model([_component_block("joint-repeatability", [[
-        "laser-tracker-short-term-repeatability", "setup-reacquisition-repeatability"
-    ]])])
+    model = _source_model([{
+        "source_id": "joint-repeatability",
+        "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+        "source_parameter_ids": ["tracker-noise", "setup-noise"],
+        "source_parameter_random_component_ids": [["laser-tracker-short-term-repeatability"], ["setup-reacquisition-repeatability"]],
+        "source_covariance_matrix": [[1.0, 0.0], [0.0, 1.0]],
+    }])
     result = MODEL.audit_repeatability_component_overlap(candidate, model)
     assert result["status"] == "REPEATABILITY_COMPONENTS_PROMOTED_ONCE_REVIEW_REQUIRED"
     assert result["overlap_component_count"] == 2
@@ -205,4 +211,205 @@ def test_component_shared_by_independent_parameters_in_same_block_requires_joint
         }
     ])
     result = MODEL.audit_repeatability_component_overlap(candidate, model)
-    assert "RANDOM_COMPONENT_SHARED_ACROSS_INDEPENDENT_PARAMETERS:independent-block:shared-component" in result["issues"]
+    assert "RANDOM_COMPONENT_MAPPED_TO_MULTIPLE_SOURCE_PARAMETERS:shared-component" in result["issues"]
+
+
+def _source_model_digest(model):
+    payload = json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _assessment(relationship, local_ids, portal_ids, source_model, **extra):
+    return {
+        "assessment_id": "CROSS-FRAME-ASSESSMENT-001",
+        "local_component_ids": local_ids,
+        "portal_global_component_ids": portal_ids,
+        "relationship": relationship,
+        "evidence_reference": "metrology/cross-frame-repeatability-assessment",
+        "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+        "assessed_on": "2026-12-24",
+        "source_model_sha256": _source_model_digest(source_model),
+        **extra,
+    }
+
+
+def _shared_contexts():
+    return [
+        {"context_type": "INSTRUMENT_SERIAL_NUMBER", "context_id": "LT-0001"},
+        {"context_type": "CALIBRATION_CERTIFICATE", "context_id": "calibration/certificate-001"},
+    ]
+
+
+def test_shared_random_component_is_modelled_once_with_sensitivities_to_both_frames():
+    model = _source_model([
+        {
+            "source_id": "shared-tracker-noise",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["tracker-noise"],
+            "source_parameter_random_component_ids": [["shared-tracker-noise-component"]],
+            "source_covariance_matrix": [[0.04]],
+            "effects": [
+                {"target_parameter": "local:P1:X_mm", "sensitivity_coefficients": [1.0]},
+                {"target_parameter": "portal_global:P1:X_mm", "sensitivity_coefficients": [1.0]},
+            ],
+        }
+    ])
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["shared-tracker-noise-component"], ["shared-tracker-noise-component"],
+        _shared_contexts(),
+        [_assessment("SAME_RANDOM_COMPONENT_MODELLED_ONCE", ["shared-tracker-noise-component"], ["shared-tracker-noise-component"], model)],
+        model, [],
+    )
+    assert result["status"] == "CROSS_FRAME_REPEATABILITY_RELATIONSHIP_REVIEW_REQUIRED"
+    assert result["same_component_count"] == 1
+    assert result["shared_context_count"] == 2
+
+
+def test_distinct_correlated_local_and_portal_components_require_one_joint_covariance_block():
+    model = _source_model([
+        {
+            "source_id": "joint-local-portal-repeatability",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["local-noise", "portal-noise"],
+            "source_parameter_random_component_ids": [["local-repeatability"], ["portal-repeatability"]],
+            "source_covariance_matrix": [[1.0, 0.25], [0.25, 1.0]],
+            "covariance_evidence_reference": "metrology/cross-frame-covariance",
+        }
+    ])
+    covariance_evidence = [{
+        "source_id": "joint-local-portal-repeatability",
+        "source_parameter_id_a": "local-noise",
+        "source_parameter_id_b": "portal-noise",
+        "covariance_relationship": "NONZERO_COVARIANCE_MODELLED",
+    }]
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(),
+        [_assessment("CORRELATED_DISTINCT_COMPONENTS_IN_JOINT_COVARIANCE", ["local-repeatability"], ["portal-repeatability"], model, source_block_id="joint-local-portal-repeatability")],
+        model, covariance_evidence,
+    )
+    assert result["status"] == "CROSS_FRAME_REPEATABILITY_RELATIONSHIP_REVIEW_REQUIRED"
+    assert result["correlated_component_pair_count"] == 1
+
+
+def test_correlated_components_split_across_independent_blocks_are_rejected():
+    model = _source_model([
+        _component_block("local-block", [["local-repeatability"]]),
+        _component_block("portal-block", [["portal-repeatability"]]),
+    ])
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(),
+        [_assessment("CORRELATED_DISTINCT_COMPONENTS_IN_JOINT_COVARIANCE", ["local-repeatability"], ["portal-repeatability"], model, source_block_id="local-block")],
+        model, [],
+    )
+    assert result["status"] == "INVALID_CROSS_FRAME_REPEATABILITY_RELATIONSHIP"
+    assert any("CORRELATED_COMPONENTS_NOT_IN_DECLARED_JOINT_BLOCK" in item for item in result["issues"])
+
+
+def test_independence_requires_evidence_and_source_model_independence_structure():
+    model = {
+        "between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS",
+        "between_block_independence_evidence_reference": "metrology/independent-blocks",
+        "source_blocks": [
+            {"source_id": "local-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["local-noise"], "source_parameter_random_component_ids": [["local-repeatability"]], "independence_basis_reference": "metrology/local-source"},
+            {"source_id": "portal-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["portal-noise"], "source_parameter_random_component_ids": [["portal-repeatability"]], "independence_basis_reference": "metrology/portal-source"},
+        ],
+    }
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(),
+        [_assessment("INDEPENDENT_COMPONENTS_JUSTIFIED", ["local-repeatability"], ["portal-repeatability"], model)],
+        model, [],
+    )
+    assert result["status"] == "CROSS_FRAME_REPEATABILITY_RELATIONSHIP_REVIEW_REQUIRED"
+    assert result["independent_component_pair_count"] == 1
+
+
+def test_missing_cross_frame_assessment_blocks_even_when_source_blocks_are_declared_independent():
+    model = {"between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS", "source_blocks": [
+        _component_block("local-block", [["local-repeatability"]]),
+        _component_block("portal-block", [["portal-repeatability"]]),
+    ]}
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(), [], model, [],
+    )
+    assert result["status"] == "BLOCKED_INCOMPLETE_CROSS_FRAME_REPEATABILITY_RELATIONSHIP"
+    assert "cross_frame_repeatability_assessments" in result["missing"]
+
+
+def test_unknown_cross_frame_overlap_is_explicitly_blocked():
+    model = {"source_blocks": [
+        _component_block("local-block", [["local-repeatability"]]),
+        _component_block("portal-block", [["portal-repeatability"]]),
+    ]}
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(),
+        [_assessment("OVERLAP_UNKNOWN_BLOCKED", ["local-repeatability"], ["portal-repeatability"], model)],
+        model, [],
+    )
+    assert result["status"] == "INVALID_CROSS_FRAME_REPEATABILITY_RELATIONSHIP"
+    assert any("CROSS_FRAME_REPEATABILITY_OVERLAP_UNKNOWN" in item for item in result["issues"])
+
+
+def test_same_random_component_cannot_be_duplicated_as_two_source_parameters():
+    model = _source_model([
+        {
+            "source_id": "joint-block",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["local-noise", "portal-noise"],
+            "source_parameter_random_component_ids": [["shared-component"], ["shared-component"]],
+            "source_covariance_matrix": [[1.0, 1.0], [1.0, 1.0]],
+        }
+    ])
+    result = MODEL.audit_repeatability_component_overlap(
+        {"campaign_id": "C1", "repeatability_component_ids": ["shared-component"], "component_scope_evidence_reference": "evidence", "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION", "promoted_source_block_id": None},
+        model,
+    )
+    assert "RANDOM_COMPONENT_MAPPED_TO_MULTIPLE_SOURCE_PARAMETERS:shared-component" in result["issues"]
+
+
+def test_cross_frame_assessment_is_invalidated_when_source_model_changes():
+    model = {"between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS", "between_block_independence_evidence_reference": "metrology/blocks-independent", "source_blocks": [
+        {"source_id": "local-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["local-noise"], "source_parameter_random_component_ids": [["local-repeatability"]], "independence_basis_reference": "metrology/local"},
+        {"source_id": "portal-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["portal-noise"], "source_parameter_random_component_ids": [["portal-repeatability"]], "independence_basis_reference": "metrology/portal"},
+    ]}
+    assessment = _assessment("INDEPENDENT_COMPONENTS_JUSTIFIED", ["local-repeatability"], ["portal-repeatability"], model)
+    model["source_blocks"][0]["source_parameter_ids"] = ["local-noise-revised"]
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(), [assessment], model, [],
+    )
+    assert result["status"] == "INVALID_CROSS_FRAME_REPEATABILITY_RELATIONSHIP"
+    assert any("SOURCE_MODEL_HASH_MISMATCH" in item for item in result["issues"])
+
+
+def test_correlated_group_cannot_hide_zero_cross_terms_inside_same_assessment():
+    model = _source_model([
+        {
+            "source_id": "joint",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["local-a", "local-b", "portal-a"],
+            "source_parameter_random_component_ids": [["local-A"], ["local-B"], ["portal-A"]],
+            "source_covariance_matrix": [[1.0, 0.0, 0.3], [0.0, 1.0, 0.0], [0.3, 0.0, 1.0]],
+            "covariance_evidence_reference": "metrology/covariance",
+        }
+    ])
+    covariance_evidence = [
+        {"source_id": "joint", "source_parameter_id_a": "local-a", "source_parameter_id_b": "portal-a"},
+        {"source_id": "joint", "source_parameter_id_a": "local-b", "source_parameter_id_b": "portal-a"},
+    ]
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-A", "local-B"], ["portal-A"], _shared_contexts(),
+        [_assessment("CORRELATED_DISTINCT_COMPONENTS_IN_JOINT_COVARIANCE", ["local-A", "local-B"], ["portal-A"], model, source_block_id="joint")],
+        model, covariance_evidence,
+    )
+    assert "CORRELATED_RELATIONSHIP_GROUP_CONTAINS_ZERO_CROSS_TERMS_SPLIT_ASSESSMENTS:CROSS-FRAME-ASSESSMENT-001" in result["issues"]
+
+
+def test_cross_frame_assessment_ids_must_be_unique():
+    model = {"between_block_relationship": "INDEPENDENT_SOURCE_BLOCKS", "between_block_independence_evidence_reference": "metrology/blocks-independent", "source_blocks": [
+        {"source_id": "local-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["local-noise"], "source_parameter_random_component_ids": [["local-repeatability"]], "independence_basis_reference": "metrology/local"},
+        {"source_id": "portal-block", "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS", "source_parameter_ids": ["portal-noise"], "source_parameter_random_component_ids": [["portal-repeatability"]], "independence_basis_reference": "metrology/portal"},
+    ]}
+    assessment = _assessment("INDEPENDENT_COMPONENTS_JUSTIFIED", ["local-repeatability"], ["portal-repeatability"], model)
+    result = MODEL.audit_cross_frame_repeatability_relationship(
+        ["local-repeatability"], ["portal-repeatability"], _shared_contexts(), [assessment, dict(assessment)], model, [],
+    )
+    assert any("DUPLICATE_CROSS_FRAME_REPEATABILITY_ASSESSMENT_ID" in item for item in result["issues"])
