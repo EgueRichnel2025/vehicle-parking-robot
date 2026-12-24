@@ -128,6 +128,18 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_point_repeatability_covariance_candidates": [],
         "registration_repeatability_covariance_candidate_count": 0,
         "registration_repeatability_covariance_source_model_status": "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA",
+        "registration_repeatability_component_accounting_status": "NOT_PROVIDED_NO_JOINT_REPEATABILITY_CAMPAIGN",
+        "registration_repeatability_component_campaign_id": None,
+        "registration_repeatability_component_candidate_use": None,
+        "registration_repeatability_component_count": 0,
+        "registration_repeatability_component_ids": [],
+        "registration_repeatability_component_scope_evidence_reference": None,
+        "registration_repeatability_component_source_model_count": 0,
+        "registration_repeatability_component_overlap_count": 0,
+        "registration_repeatability_component_overlap_ids": [],
+        "registration_repeatability_component_duplicate_source_count": 0,
+        "registration_repeatability_component_duplicate_source_ids": [],
+        "registration_repeatability_component_promoted_source_block_id": None,
         "registration_measurement_quality_status": "NOT_EVALUATED",
         "local_measurement_batch_id": None,
         "portal_global_measurement_batch_id": None,
@@ -498,6 +510,11 @@ def build_quality_gated_registration_pairs(
         "portal_global_maximum_estimated_uncertainty_type": None,
         "portal_global_uncertainty_limit_source_reference": None,
         "registration_measurement_pair_count": 0,
+        "local_repeatability_component_ids": [],
+        "local_repeatability_component_scope_evidence_reference": None,
+        "portal_global_repeatability_component_ids": [],
+        "portal_global_repeatability_component_scope_evidence_reference": None,
+        "joint_datum_repeatability_component_candidate": None,
     }
     missing: list[str] = []
     issues: list[str] = []
@@ -639,6 +656,41 @@ def build_quality_gated_registration_pairs(
     )
     missing.extend(local_record_missing + portal_record_missing)
     issues.extend(local_record_issues + portal_record_issues)
+
+    local_has_repeatability = any(record.get("repeatability_group_count", 0) > 0 for record in local_records.values())
+    portal_has_repeatability = any(record.get("repeatability_group_count", 0) > 0 for record in portal_records.values())
+    observed_component_sets: list[set[str]] = []
+    component_scope_references: list[str] = []
+    for batch_label, batch_data, has_repeatability in (
+        ("local", local_data, local_has_repeatability),
+        ("portal_global", portal_data, portal_has_repeatability),
+    ):
+        component_ids = batch_data.get("repeatability_component_ids")
+        component_scope_reference = batch_data.get("repeatability_component_scope_evidence_reference")
+        if has_repeatability:
+            if not isinstance(component_ids, list) or not component_ids or any(not isinstance(x, str) or not x.strip() for x in component_ids):
+                missing.append(f"{label}.{batch_label}_batch.repeatability_component_ids")
+                component_ids = []
+            elif len({x.strip() for x in component_ids}) != len(component_ids):
+                issues.append(f"{label.upper()}_{batch_label.upper()}_DUPLICATE_REPEATABILITY_COMPONENT_IDS")
+            if not isinstance(component_scope_reference, str) or not component_scope_reference.strip():
+                missing.append(f"{label}.{batch_label}_batch.repeatability_component_scope_evidence_reference")
+            else:
+                component_scope_references.append(component_scope_reference.strip())
+            observed_component_sets.append({x.strip() for x in component_ids if isinstance(x, str) and x.strip()})
+            quality_info[f"{batch_label}_repeatability_component_ids"] = [x.strip() for x in component_ids if isinstance(x, str) and x.strip()]
+            quality_info[f"{batch_label}_repeatability_component_scope_evidence_reference"] = component_scope_reference.strip() if isinstance(component_scope_reference, str) and component_scope_reference.strip() else None
+    if local_has_repeatability or portal_has_repeatability:
+        combined_component_ids = sorted(set().union(*observed_component_sets)) if observed_component_sets else []
+        if combined_component_ids:
+            quality_info["joint_datum_repeatability_component_candidate"] = {
+                "campaign_id": f"REGISTRATION-BATCH-REPEATABILITY:{local_batch_id}:{portal_batch_id}",
+                "repeatability_component_ids": combined_component_ids,
+                "component_scope_evidence_reference": ";".join(sorted(set(component_scope_references))),
+                "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+                "promoted_source_block_id": None,
+                "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW",
+            }
     condition_fields = (
         "measured_at", "measurement_session_id", "measured_by", "instrument_id",
         "measurement_method", "operating_conditions_reference",
@@ -749,6 +801,17 @@ def _systematic_source_register_auditor():
     return module
 
 
+def _joint_datum_repeatability_auditor():
+    """Load the joint datum-repeatability component overlap auditor."""
+    script = Path(__file__).resolve().with_name("tr24x5_v3_joint_datum_repeatability_v1.py")
+    spec = importlib.util.spec_from_file_location("tr24x5_joint_datum_repeatability", script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Cannot load joint datum repeatability auditor")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _registration_uncertainty_model_builder():
     """Load the structured source-block covariance builder once per process."""
     global _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
@@ -835,6 +898,18 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_uncertainty_zero_uncertainty_target_count": 0,
         "registration_uncertainty_source_ids": [],
         "registration_uncertainty_source_blocks_summary": [],
+        "registration_repeatability_component_accounting_status": "NOT_PROVIDED_NO_JOINT_REPEATABILITY_CAMPAIGN",
+        "registration_repeatability_component_campaign_id": None,
+        "registration_repeatability_component_candidate_use": None,
+        "registration_repeatability_component_count": 0,
+        "registration_repeatability_component_ids": [],
+        "registration_repeatability_component_scope_evidence_reference": None,
+        "registration_repeatability_component_source_model_count": 0,
+        "registration_repeatability_component_overlap_count": 0,
+        "registration_repeatability_component_overlap_ids": [],
+        "registration_repeatability_component_duplicate_source_count": 0,
+        "registration_repeatability_component_duplicate_source_ids": [],
+        "registration_repeatability_component_promoted_source_block_id": None,
         "registration_systematic_source_register_status": "BLOCKED_MISSING_SYSTEMATIC_SOURCE_REGISTER",
         "registration_systematic_source_register_sha256": None,
         "registration_systematic_source_register_category_statuses": {},
@@ -966,6 +1041,63 @@ def validate_registration_residual_uncertainty_evaluation(
             "missing": [],
             "issues": [f"SYSTEMATIC_SOURCE_REGISTER_AUDITOR_UNAVAILABLE:{type(exc).__name__}"],
         }
+    repeatability_candidate = evaluation.get("joint_datum_repeatability_candidate")
+    if repeatability_candidate is None:
+        repeatability_component_summary = {
+            "status": "NOT_PROVIDED_NO_JOINT_REPEATABILITY_CAMPAIGN",
+            "campaign_id": None,
+            "candidate_use": None,
+            "repeatability_component_count": 0,
+            "source_model_component_count": 0,
+            "overlap_component_count": 0,
+            "overlap_component_ids": [],
+            "duplicated_source_component_count": 0,
+            "duplicated_source_component_ids": [],
+            "promoted_source_block_id": None,
+            "missing": [],
+            "issues": [],
+        }
+    else:
+        try:
+            repeatability_auditor = _joint_datum_repeatability_auditor()
+            repeatability_component_summary = repeatability_auditor.audit_repeatability_component_overlap(
+                repeatability_candidate, source_model,
+            )
+        except (RuntimeError, ImportError, AttributeError, OSError) as exc:
+            repeatability_component_summary = {
+                "status": "INVALID_REPEATABILITY_COMPONENT_ACCOUNTING",
+                "campaign_id": None,
+                "candidate_use": None,
+                "repeatability_component_count": 0,
+                "source_model_component_count": 0,
+                "overlap_component_count": 0,
+                "overlap_component_ids": [],
+                "duplicated_source_component_count": 0,
+                "duplicated_source_component_ids": [],
+                "promoted_source_block_id": None,
+                "missing": [],
+                "issues": [f"REPEATABILITY_COMPONENT_AUDITOR_UNAVAILABLE:{type(exc).__name__}"],
+            }
+        for item in repeatability_component_summary.get("missing", []):
+            missing.append(f"registration_residual_uncertainty_evaluation.{item}")
+        for item in repeatability_component_summary.get("issues", []):
+            issues.append(item)
+
+    metrics.update({
+        "registration_repeatability_component_accounting_status": repeatability_component_summary.get("status"),
+        "registration_repeatability_component_campaign_id": repeatability_component_summary.get("campaign_id"),
+        "registration_repeatability_component_candidate_use": repeatability_component_summary.get("candidate_use"),
+        "registration_repeatability_component_count": repeatability_component_summary.get("repeatability_component_count", 0),
+        "registration_repeatability_component_ids": repeatability_component_summary.get("repeatability_component_ids", []),
+        "registration_repeatability_component_scope_evidence_reference": repeatability_component_summary.get("component_scope_evidence_reference"),
+        "registration_repeatability_component_source_model_count": repeatability_component_summary.get("source_model_component_count", 0),
+        "registration_repeatability_component_overlap_count": repeatability_component_summary.get("overlap_component_count", 0),
+        "registration_repeatability_component_overlap_ids": repeatability_component_summary.get("overlap_component_ids", []),
+        "registration_repeatability_component_duplicate_source_count": repeatability_component_summary.get("duplicated_source_component_count", 0),
+        "registration_repeatability_component_duplicate_source_ids": repeatability_component_summary.get("duplicated_source_component_ids", []),
+        "registration_repeatability_component_promoted_source_block_id": repeatability_component_summary.get("promoted_source_block_id"),
+    })
+
     metrics.update({
         "registration_systematic_source_register_status": register_summary.get("status"),
         "registration_systematic_source_register_sha256": register_summary.get("register_sha256"),
@@ -1679,9 +1811,31 @@ def parse_bounds(
             is_filled(transform) and not transform_validation_issues
             and quality_pairs and not quality_missing and not quality_issues
         ):
+            uncertainty_evaluation_for_audit = registration_uncertainty_evaluation
+            auto_repeatability_candidate = quality_metrics.get("joint_datum_repeatability_component_candidate")
+            if auto_repeatability_candidate is not None:
+                uncertainty_evaluation_for_audit = dict(registration_uncertainty_evaluation) if isinstance(registration_uncertainty_evaluation, dict) else {}
+                supplied_repeatability_candidate = uncertainty_evaluation_for_audit.get("joint_datum_repeatability_candidate")
+                if isinstance(supplied_repeatability_candidate, dict):
+                    combined_ids = sorted(set(auto_repeatability_candidate["repeatability_component_ids"]) | {
+                        item.strip() for item in supplied_repeatability_candidate.get("repeatability_component_ids", [])
+                        if isinstance(item, str) and item.strip()
+                    })
+                    auto_repeatability_candidate = {
+                        **supplied_repeatability_candidate,
+                        "campaign_id": f"{supplied_repeatability_candidate.get('campaign_id')}+{auto_repeatability_candidate['campaign_id']}",
+                        "repeatability_component_ids": combined_ids,
+                        "component_scope_evidence_reference": ";".join(sorted({
+                            item for item in (
+                                supplied_repeatability_candidate.get("component_scope_evidence_reference"),
+                                auto_repeatability_candidate.get("component_scope_evidence_reference"),
+                            ) if isinstance(item, str) and item.strip()
+                        })),
+                    }
+                uncertainty_evaluation_for_audit["joint_datum_repeatability_candidate"] = auto_repeatability_candidate
             registration_metrics, registration_missing, registration_issues = verify_transform_registration(
                 transform, quality_pairs, registration_tolerance,
-                registration_uncertainty_evaluation,
+                uncertainty_evaluation_for_audit,
             )
         else:
             registration_metrics = {
@@ -2062,6 +2216,18 @@ def build() -> dict[str, Any]:
             "access_registration_point_portal_global_measurement_ids",
             "access_registration_point_local_measurement_id_sets",
             "access_registration_point_portal_global_measurement_id_sets",
+            "access_registration_repeatability_component_accounting_status",
+            "access_registration_repeatability_component_campaign_id",
+            "access_registration_repeatability_component_candidate_use",
+            "access_registration_repeatability_component_count",
+            "access_registration_repeatability_component_ids",
+            "access_registration_repeatability_component_scope_evidence_reference",
+            "access_registration_repeatability_component_source_model_count",
+            "access_registration_repeatability_component_overlap_count",
+            "access_registration_repeatability_component_overlap_ids",
+            "access_registration_repeatability_component_duplicate_source_count",
+            "access_registration_repeatability_component_duplicate_source_ids",
+            "access_registration_repeatability_component_promoted_source_block_id",
             "access_registration_point_repeatability_covariance_candidates",
             "access_registration_repeatability_covariance_candidate_count",
             "access_registration_repeatability_covariance_source_model_status",
@@ -2151,6 +2317,18 @@ def build() -> dict[str, Any]:
             "obstruction_registration_point_portal_global_measurement_ids",
             "obstruction_registration_point_local_measurement_id_sets",
             "obstruction_registration_point_portal_global_measurement_id_sets",
+            "obstruction_registration_repeatability_component_accounting_status",
+            "obstruction_registration_repeatability_component_campaign_id",
+            "obstruction_registration_repeatability_component_candidate_use",
+            "obstruction_registration_repeatability_component_count",
+            "obstruction_registration_repeatability_component_ids",
+            "obstruction_registration_repeatability_component_scope_evidence_reference",
+            "obstruction_registration_repeatability_component_source_model_count",
+            "obstruction_registration_repeatability_component_overlap_count",
+            "obstruction_registration_repeatability_component_overlap_ids",
+            "obstruction_registration_repeatability_component_duplicate_source_count",
+            "obstruction_registration_repeatability_component_duplicate_source_ids",
+            "obstruction_registration_repeatability_component_promoted_source_block_id",
             "obstruction_registration_point_repeatability_covariance_candidates",
             "obstruction_registration_repeatability_covariance_candidate_count",
             "obstruction_registration_repeatability_covariance_source_model_status",
@@ -2279,6 +2457,18 @@ def build() -> dict[str, Any]:
                     ),
                     "access_registration_point_local_measurement_id_sets": json.dumps(check["access_coordinate_transform"]["registration_point_local_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_point_portal_global_measurement_id_sets": json.dumps(check["access_coordinate_transform"]["registration_point_portal_global_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_repeatability_component_accounting_status": check["access_coordinate_transform"]["registration_repeatability_component_accounting_status"],
+                    "access_registration_repeatability_component_campaign_id": check["access_coordinate_transform"]["registration_repeatability_component_campaign_id"],
+                    "access_registration_repeatability_component_candidate_use": check["access_coordinate_transform"]["registration_repeatability_component_candidate_use"],
+                    "access_registration_repeatability_component_count": check["access_coordinate_transform"]["registration_repeatability_component_count"],
+                    "access_registration_repeatability_component_ids": json.dumps(check["access_coordinate_transform"]["registration_repeatability_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_repeatability_component_scope_evidence_reference": check["access_coordinate_transform"]["registration_repeatability_component_scope_evidence_reference"],
+                    "access_registration_repeatability_component_source_model_count": check["access_coordinate_transform"]["registration_repeatability_component_source_model_count"],
+                    "access_registration_repeatability_component_overlap_count": check["access_coordinate_transform"]["registration_repeatability_component_overlap_count"],
+                    "access_registration_repeatability_component_overlap_ids": json.dumps(check["access_coordinate_transform"]["registration_repeatability_component_overlap_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_repeatability_component_duplicate_source_count": check["access_coordinate_transform"]["registration_repeatability_component_duplicate_source_count"],
+                    "access_registration_repeatability_component_duplicate_source_ids": json.dumps(check["access_coordinate_transform"]["registration_repeatability_component_duplicate_source_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_repeatability_component_promoted_source_block_id": check["access_coordinate_transform"]["registration_repeatability_component_promoted_source_block_id"],
                     "access_registration_point_repeatability_covariance_candidates": json.dumps(check["access_coordinate_transform"]["registration_point_repeatability_covariance_candidates"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_repeatability_covariance_candidate_count": check["access_coordinate_transform"]["registration_repeatability_covariance_candidate_count"],
                     "access_registration_repeatability_covariance_source_model_status": check["access_coordinate_transform"]["registration_repeatability_covariance_source_model_status"],
@@ -2396,6 +2586,18 @@ def build() -> dict[str, Any]:
                     ),
                     "obstruction_registration_point_local_measurement_id_sets": json.dumps(check["obstruction_coordinate_transform"]["registration_point_local_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_point_portal_global_measurement_id_sets": json.dumps(check["obstruction_coordinate_transform"]["registration_point_portal_global_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_repeatability_component_accounting_status": check["obstruction_coordinate_transform"]["registration_repeatability_component_accounting_status"],
+                    "obstruction_registration_repeatability_component_campaign_id": check["obstruction_coordinate_transform"]["registration_repeatability_component_campaign_id"],
+                    "obstruction_registration_repeatability_component_candidate_use": check["obstruction_coordinate_transform"]["registration_repeatability_component_candidate_use"],
+                    "obstruction_registration_repeatability_component_count": check["obstruction_coordinate_transform"]["registration_repeatability_component_count"],
+                    "obstruction_registration_repeatability_component_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_repeatability_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_repeatability_component_scope_evidence_reference": check["obstruction_coordinate_transform"]["registration_repeatability_component_scope_evidence_reference"],
+                    "obstruction_registration_repeatability_component_source_model_count": check["obstruction_coordinate_transform"]["registration_repeatability_component_source_model_count"],
+                    "obstruction_registration_repeatability_component_overlap_count": check["obstruction_coordinate_transform"]["registration_repeatability_component_overlap_count"],
+                    "obstruction_registration_repeatability_component_overlap_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_repeatability_component_overlap_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_repeatability_component_duplicate_source_count": check["obstruction_coordinate_transform"]["registration_repeatability_component_duplicate_source_count"],
+                    "obstruction_registration_repeatability_component_duplicate_source_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_repeatability_component_duplicate_source_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_repeatability_component_promoted_source_block_id": check["obstruction_coordinate_transform"]["registration_repeatability_component_promoted_source_block_id"],
                     "obstruction_registration_point_repeatability_covariance_candidates": json.dumps(check["obstruction_coordinate_transform"]["registration_point_repeatability_covariance_candidates"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_repeatability_covariance_candidate_count": check["obstruction_coordinate_transform"]["registration_repeatability_covariance_candidate_count"],
                     "obstruction_registration_repeatability_covariance_source_model_status": check["obstruction_coordinate_transform"]["registration_repeatability_covariance_source_model_status"],

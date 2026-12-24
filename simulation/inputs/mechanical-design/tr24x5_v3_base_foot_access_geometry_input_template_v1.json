@@ -28,7 +28,7 @@
     "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
     "A geometric PASS does not establish weldability, inspection coverage, ergonomics, structural adequacy or fabrication readiness.",
     "For every local-frame registration, systematic_source_register is mandatory alongside uncertainty_source_model. Screen instrument calibration, instrument scale, datum realization, repositioning/setup, thermal/environmental and other systematic effects. Each category must be MODELLED with source-block linkage or ASSESSED_NO_MATERIAL_CONTRIBUTION with evidence and reviewer; NOT_ASSESSED blocks registration. Every source-model block must either be linked to a systematic effect or explicitly excluded from systematic scope with rationale, evidence and reviewer. Bind the register to the exact covariance model using source_model_sha256. Do not invent values, sensitivities or a no-contribution conclusion.",
-    "For each local-frame registration, attach uncertainty_evidence_batch using the dedicated template. Supply one traceable numeric evidence record per source parameter. Expanded uncertainty U is divided by its documented coverage factor k; a maximum error half-width is converted only with an explicitly evidenced rectangular or triangular distribution. A manufacturer limit or resolution is never converted automatically. The batch is SHA-256-bound to the exact uncertainty_source_model, and all normalized values must match its standard-uncertainty vector or covariance diagonal."
+    "For each local-frame registration, attach uncertainty_evidence_batch using the dedicated template. Supply one traceable numeric evidence record per source parameter. Expanded uncertainty U is divided by its documented coverage factor k; a maximum error half-width is converted only with an explicitly evidenced rectangular or triangular distribution. A manufacturer limit or resolution is never converted automatically. The batch is SHA-256-bound to the exact uncertainty_source_model, and all normalized values must match its standard-uncertainty vector or covariance diagonal. When a joint datum-repeatability campaign candidate is attached as joint_datum_repeatability_candidate, every uncertainty source block must also provide source_parameter_random_component_ids: one nonempty list of stable random-component IDs per source_parameter_id. This provenance is mandatory for overlap screening. A campaign marked VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION is not added to Monte Carlo, even when it overlaps existing components; the overlap is reported as a validation comparison. A campaign marked PROPAGATED_AS_SOURCE_BLOCK must be represented exactly once by its declared promoted_source_block_id; its component IDs must not occur in any other independent block. A random component may span multiple parameters only inside one FULL_COVARIANCE_MATRIX block, never across INDEPENDENT_SOURCE_PARAMETERS or separate independent source blocks."
   ],
   "criteria": [
     {
@@ -116,7 +116,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -158,7 +159,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -211,7 +213,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -253,7 +256,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -306,7 +310,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -348,7 +353,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -401,7 +407,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -443,7 +450,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -496,7 +504,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -538,7 +547,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -591,7 +601,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -633,7 +644,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -686,7 +698,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -728,7 +741,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -788,7 +802,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -830,7 +845,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -883,7 +899,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -925,7 +942,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -978,7 +996,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1020,7 +1039,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1073,7 +1093,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1115,7 +1136,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1168,7 +1190,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1210,7 +1233,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1263,7 +1287,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1305,7 +1330,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1358,7 +1384,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1400,7 +1427,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1460,7 +1488,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1502,7 +1531,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1555,7 +1585,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1597,7 +1628,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1650,7 +1682,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1692,7 +1725,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1745,7 +1779,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1787,7 +1822,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1840,7 +1876,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1882,7 +1919,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -1935,7 +1973,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -1977,7 +2016,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -2030,7 +2070,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "obstruction_region": {
@@ -2072,7 +2113,8 @@
                 "zero_uncertainty_target_parameters": []
               },
               "systematic_source_register": null,
-              "uncertainty_evidence_batch": null
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null
             }
           },
           "required_clearance_mm": null,
@@ -2084,5 +2126,13 @@
         }
       ]
     }
-  ]
+  ],
+  "joint_datum_repeatability_candidate_shape": {
+    "campaign_id": null,
+    "repeatability_component_ids": [],
+    "component_scope_evidence_reference": null,
+    "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+    "promoted_source_block_id": null,
+    "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"
+  }
 }

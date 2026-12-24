@@ -405,6 +405,11 @@ def _synthetic_source_block(
         "independence_basis_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{source_id}-independence",
         "source_parameter_ids": parameter_ids,
         "source_parameter_units": parameter_units,
+        "source_parameter_random_component_ids": [[
+            f"OBSERVED-REPEATABILITY:{'LOCAL' if source_id == 'local-point-noise' else 'PORTAL_GLOBAL'}:{parameter_id}"
+            if source_id in {"local-point-noise", "portal-point-noise"}
+            else f"SYNTHETIC-RANDOM-COMPONENT-{source_id}-{parameter_id}"
+        ] for parameter_id in parameter_ids],
         "source_mean_vector": mean if mean is not None else [0.0] * dimension,
         "source_covariance_matrix": covariance,
         "effects": effects,
@@ -1009,6 +1014,9 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_point_repeatability_covariance_candidates",
         "access_registration_repeatability_covariance_candidate_count",
         "access_registration_repeatability_covariance_source_model_status",
+        "access_registration_repeatability_component_accounting_status",
+        "access_registration_repeatability_component_overlap_count",
+        "access_registration_repeatability_component_overlap_ids",
         "access_registration_point_count",
         "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
         "access_registration_tolerance_mm", "access_registration_evidence_reference",
@@ -1475,6 +1483,56 @@ def test_each_registration_datum_requires_its_own_evidence_reference(tmp_path):
     assert result["access_coordinate_transform"]["registration_uncertainty_source_model_status"] == "BLOCKED_MISSING_SOURCE_MODEL"
 
 
+def test_validation_only_repeatability_candidate_reports_component_overlap_without_adding_variance(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    source_block = evaluation["uncertainty_source_model"]["source_blocks"][0]
+    overlap_component = source_block["source_parameter_random_component_ids"][0][0]
+    evaluation["joint_datum_repeatability_candidate"] = {
+        "campaign_id": "SYNTHETIC-REPEATABILITY-CAMPAIGN-001",
+        "repeatability_component_ids": [overlap_component, "SYNTHETIC-UNMODELLED-REPEATABILITY-COMPONENT"],
+        "component_scope_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#repeatability-scope",
+        "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+        "promoted_source_block_id": None,
+        "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW",
+    }
+    _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
+    result = audit.audit_check(check | {"access_region": region}, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_repeatability_component_accounting_status"] == "REPEATABILITY_VALIDATION_ONLY_OVERLAP_REVIEW_REQUIRED"
+    assert info["registration_repeatability_component_overlap_count"] == 1
+    assert info["registration_repeatability_component_overlap_ids"] == [overlap_component]
+    assert info["registration_repeatability_component_candidate_use"] == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION"
+
+
+def test_repeatability_component_duplicate_in_independent_blocks_blocks_registration(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    source_model = evaluation["uncertainty_source_model"]
+    duplicate_component = source_model["source_blocks"][0]["source_parameter_random_component_ids"][0][0]
+    source_model["source_blocks"][1]["source_parameter_random_component_ids"][0][0] = duplicate_component
+    evaluation["joint_datum_repeatability_candidate"] = {
+        "campaign_id": "SYNTHETIC-REPEATABILITY-CAMPAIGN-002",
+        "repeatability_component_ids": [duplicate_component],
+        "component_scope_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#repeatability-scope",
+        "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+        "promoted_source_block_id": None,
+        "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW",
+    }
+    _refresh_systematic_register_hash(evaluation)
+    _refresh_uncertainty_evidence_batch(evaluation)
+    result = audit.audit_check(check | {"access_region": region}, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_repeatability_component_accounting_status"] == "INVALID_REPEATABILITY_COMPONENT_ACCOUNTING"
+    assert any("RANDOM_COMPONENT_SPLIT_ACROSS_INDEPENDENT_SOURCE_BLOCKS" in item for item in result["issues"])
+    assert info["transform_applied"] is False
+
+
 def test_registration_point_evidence_references_are_preserved_in_results(tmp_path):
     audit = module()
     check = valid_check()
@@ -1721,6 +1779,13 @@ def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tm
                 repeated_records.append(record)
         batch["measurements"] = repeated_records
         batch["acceptance_criteria"]["minimum_repetitions_per_point"] = 3
+        batch["repeatability_component_ids"] = [
+                f"OBSERVED-REPEATABILITY:{'LOCAL' if frame == 'local' else 'PORTAL_GLOBAL'}:{'local' if frame == 'local' else 'global'}_noise_{point_id}_{axis}"
+            for point_id in ("P1", "P2", "P3", "P4") for axis in ("X", "Y", "Z")
+        ]
+        batch["repeatability_component_scope_evidence_reference"] = (
+            f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#{frame}-repeatability-component-scope"
+        )
         batch["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
         batch["survey_metadata"]["coordinate_estimator_evidence_reference"] = (
             "metrology/procedure/coordinate-arithmetic-mean-v1"
@@ -1742,9 +1807,41 @@ def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tm
     assert first_residual["repeatability_covariance_candidates"]["portal_global"]["arithmetic_mean_covariance_mm2"] is not None
     assert first_residual["local_coordinate_estimator_evidence_reference"] == "metrology/procedure/coordinate-arithmetic-mean-v1"
     assert info["registration_repeatability_covariance_candidate_count"] == 8
+    assert info["registration_repeatability_component_accounting_status"] == "REPEATABILITY_VALIDATION_ONLY_OVERLAP_REVIEW_REQUIRED"
+    assert info["registration_repeatability_component_overlap_count"] == 24
+    assert info["registration_repeatability_component_count"] == 24
+    assert len(info["registration_repeatability_component_ids"]) == 24
+    assert info["registration_repeatability_component_scope_evidence_reference"] is not None
+    assert info["registration_repeatability_component_candidate_use"] == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION"
     assert info["registration_repeatability_covariance_source_model_status"] == (
         "CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW"
     )
+
+
+def test_repeated_registration_measurements_require_component_scope_provenance(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    offsets = ([0.0, 0.0, 0.0], [0.01, 0.02, 0.03], [-0.01, -0.02, -0.03])
+    local, local_path = _read_batch(audit, region, "local")
+    original_records = list(local["measurements"])
+    local["measurements"] = [
+        {
+            **original,
+            "measurement_id": f"{original['measurement_id']}-R{repeat_index}",
+            "xyz_mm": [original["xyz_mm"][axis] + offset[axis] for axis in range(3)],
+        }
+        for original in original_records for repeat_index, offset in enumerate(offsets, start=1)
+    ]
+    local["acceptance_criteria"]["minimum_repetitions_per_point"] = 3
+    local["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+    local["survey_metadata"]["coordinate_estimator_evidence_reference"] = "metrology/procedure/mean-v1"
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert "access_region.local_batch.repeatability_component_ids" in result["missing_fields"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False
 
 
 def test_repeated_registration_measurements_from_multiple_sessions_are_not_pooled(tmp_path):

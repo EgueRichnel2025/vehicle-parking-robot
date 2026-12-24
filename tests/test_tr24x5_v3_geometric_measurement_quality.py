@@ -942,6 +942,9 @@ def test_template_requires_session_and_operating_conditions_for_each_record():
     assert "measurement_session_id" in instructions
     assert "operating_conditions_reference" in instructions
     assert "conditions change" in instructions
+    template = json.loads(SOURCE.read_text(encoding="utf-8"))
+    assert template["repeatability_component_ids"] == []
+    assert template["repeatability_component_scope_evidence_reference"] is None
 
 
 

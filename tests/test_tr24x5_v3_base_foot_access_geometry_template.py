@@ -53,6 +53,7 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                     "quantile_confidence_level": None,
                     "systematic_source_register": None,
                     "uncertainty_evidence_batch": None,
+                    "joint_datum_repeatability_candidate": None,
                     "uncertainty_source_model": {
                         "schema": None,
                         "model_reference": None,
@@ -100,3 +101,12 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "registration_point_pairs manually" in instructions
     assert "requirement_source_reference" in json.dumps(data)
     assert "false positive" in instructions
+
+
+def test_joint_repeatability_candidate_and_random_component_accounting_are_declared():
+    data = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+    assert data["joint_datum_repeatability_candidate_shape"]["candidate_use"] == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION"
+    instruction_text = " ".join(data["instructions"]).lower()
+    assert "source_parameter_random_component_ids" in instruction_text
+    assert "validation_only_not_added_to_propagation" in instruction_text
+    assert "promoted_source_block_id" in instruction_text
