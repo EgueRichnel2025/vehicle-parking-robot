@@ -28,6 +28,8 @@ Résultat actualisé : 57/57 entrées requises manquantes. La porte n'autorise p
 
 Le rapport expose également les constats géométriques du registre des interfaces : neuf empreintes de pieds, un dégagement plan minimal de 15 mm autour de la réservation du réducteur, deux interpénétrations de 80 × 680 × 15 mm entre pieds inférieurs visuels et traverses, ainsi qu'un écart de 11 mm entre ces pieds et le plan décoratif `STUDIO FLOOR`. Ces valeurs décrivent des enveloppes de CAO ; elles ne définissent aucun appui physique au sol.
 
+Le rapport sépare maintenant explicitement le recensement géométrique des définitions de liaison. Il suit 9 liaisons pieds–plaque, 8 liaisons des entretoises, 4 jonctions longeron–traverse, 2 jonctions traverse–montant et 2 jonctions traverse haute–montants. Toutes ont encore leur méthode de connexion non définie. Les 6 interpénétrations des pieds de base restent des conflits d'enveloppes visuelles et les 4 marqueurs ne constituent pas des ancrages réels. Aucune section structurale n'est sélectionnée parmi les 9 enveloppes proxy recensées.
+
 ## Données à obtenir
 
 1. Plans et détails de fixation du réducteur, des deux paliers de vis, des supports d'arbre, des cellules de charge et des piédestaux.

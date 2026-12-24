@@ -105,3 +105,17 @@ def test_readiness_geometry_summary_includes_upper_crosshead_joint_proxies():
     geometry=AUDIT['geometry_summary'](register)
     assert geometry['upper_crosshead_to_upright_proxy_overlap_count']==2
     assert geometry['upper_crosshead_to_upright_proxy_overlap_dimensions_xyz_mm']==[[60.0,60.0,80.0],[60.0,60.0,80.0]]
+
+
+def test_readiness_report_separates_interface_geometry_from_structural_joint_definition():
+    register=json.loads((ROOT/'simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json').read_text())
+    summary=AUDIT['interface_definition_summary'](register)
+    assert summary['bearing_foot_to_plate']=={'interface_count':9,'connection_method_missing_count':9}
+    assert summary['standoff_to_plate_and_frame']=={'interface_count':8,'connection_method_missing_count':8}
+    assert summary['longitudinal_to_transverse_base']=={'interface_count':4,'connection_method_missing_count':4}
+    assert summary['base_transverse_to_upright']=={'interface_count':2,'connection_method_missing_count':2}
+    assert summary['upper_crosshead_to_upright']=={'interface_count':2,'connection_method_missing_count':2}
+    assert summary['base_foot_to_frame_proxy']=={'interface_count':6,'structural_joint_design_count':0}
+    assert summary['foundation_anchor_marker_references']=={'visual_marker_count':4,'actual_anchor_definitions_present_count':0}
+    assert summary['member_section_register']=={'proxy_member_count':9,'selected_structural_section_count':0}
+    assert summary['status']=='GEOMETRY_REGISTERED_STRUCTURAL_CONNECTION_DEFINITIONS_MISSING'

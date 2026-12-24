@@ -48,6 +48,25 @@ def geometry_summary(register):
   "anchor_markers_embedded_inside_transverse_proxy":all(x["marker_to_member_geometry"]["marker_aabb_contained_by_transverse_proxy"] for x in markers),
   "interpretation":"CAD_PROXY_GEOMETRY_ONLY_NOT_A_PHYSICAL_SUPPORT_OR_ANCHOR_MODEL"
  }
+def interface_definition_summary(register):
+ frame=register["portal_base_frame_interfaces"]
+ feet=register["bearing_foot_joints"]
+ standoffs=register["module_standoff_joints"]
+ def undefined(items, key="joint_definition"):
+  return sum(item.get(key,{}).get("connection_method") is None for item in items)
+ standoff_connections=[joint for item in standoffs for joint in (item["plate_to_standoff_joint"],item["standoff_to_portal_frame_joint"])]
+ marker_refs=frame["base_frame_anchor_marker_references"]
+ return {
+  "bearing_foot_to_plate":{"interface_count":len(feet),"connection_method_missing_count":undefined(feet)},
+  "standoff_to_plate_and_frame":{"interface_count":len(standoff_connections),"connection_method_missing_count":sum(x.get("connection_method") is None for x in standoff_connections)},
+  "longitudinal_to_transverse_base":{"interface_count":len(frame["rail_to_transverse_member_interfaces"]),"connection_method_missing_count":undefined(frame["rail_to_transverse_member_interfaces"])},
+  "base_transverse_to_upright":{"interface_count":len(frame["transverse_member_to_upright_interfaces"]),"connection_method_missing_count":undefined(frame["transverse_member_to_upright_interfaces"])},
+  "upper_crosshead_to_upright":{"interface_count":len(frame["upper_crosshead_to_upright_interfaces"]),"connection_method_missing_count":undefined(frame["upper_crosshead_to_upright_interfaces"])},
+  "base_foot_to_frame_proxy":{"interface_count":len(frame["base_member_to_foot_envelope_interactions"]),"structural_joint_design_count":0},
+  "foundation_anchor_marker_references":{"visual_marker_count":len(marker_refs),"actual_anchor_definitions_present_count":sum(bool(x.get("anchor_definition",{}).get("anchor_type_and_specification")) for x in marker_refs)},
+  "member_section_register":{"proxy_member_count":len(frame["members"]),"selected_structural_section_count":0},
+  "status":"GEOMETRY_REGISTERED_STRUCTURAL_CONNECTION_DEFINITIONS_MISSING"
+ }
 def audit(d, register=None):
  out=[]
  for group,fields in REQUIRED.items():
@@ -59,7 +78,7 @@ def audit(d, register=None):
  if register is None:
   register=json.loads(DEFAULT_JOINT_REGISTER.read_text())
  geom=geometry_summary(register)
- return {"case":"tr24x5_v3_module_foundation_plate_fea_readiness_v1","status":"BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS" if out else "READY_FOR_INDEPENDENT_MODEL_FORMULATION_REVIEW","solver_execution_performed":False,"known_geometry":{"plate_nominal_thickness_mm":20.0,"remaining_local_thickness_mm":13.9,"relief_open_edge":"X_positive","standoff_count":4,"base_frame_support_path":geom},"required_field_count":sum(map(len,REQUIRED.values())),"missing_field_count":len(out),"missing_fields":out,"decision":"DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH" if out else "REVIEW_MODEL_FORMULATION_AND_BOUNDARY_CONDITIONS_BEFORE_SOLVER_RUN","warning":"Geometry is only a CAD envelope. The base-foot proxies interpenetrate the transverse-member proxies and remain 11 mm above the decorative studio floor; neither defines a physical floor support or anchor. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."}
+ return {"case":"tr24x5_v3_module_foundation_plate_fea_readiness_v1","status":"BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS" if out else "READY_FOR_INDEPENDENT_MODEL_FORMULATION_REVIEW","solver_execution_performed":False,"known_geometry":{"plate_nominal_thickness_mm":20.0,"remaining_local_thickness_mm":13.9,"relief_open_edge":"X_positive","standoff_count":4,"base_frame_support_path":geom},"interface_definition_status":interface_definition_summary(register),"required_field_count":sum(map(len,REQUIRED.values())),"missing_field_count":len(out),"missing_fields":out,"decision":"DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH" if out else "REVIEW_MODEL_FORMULATION_AND_BOUNDARY_CONDITIONS_BEFORE_SOLVER_RUN","warning":"Geometry is only a CAD envelope. The base-foot proxies interpenetrate the transverse-member proxies and remain 11 mm above the decorative studio floor; neither defines a physical floor support or anchor. No material, fastener topology, component interface wrench, support stiffness, contact, or load combination is assumed. Completion of inputs is not structural approval."}
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--input',type=Path,default=DEFAULT_INPUT);p.add_argument('--output',type=Path,default=DEFAULT_OUTPUT);a=p.parse_args();r=audit(json.loads(a.input.read_text()));a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n');print(json.dumps(r,indent=2,ensure_ascii=False))
