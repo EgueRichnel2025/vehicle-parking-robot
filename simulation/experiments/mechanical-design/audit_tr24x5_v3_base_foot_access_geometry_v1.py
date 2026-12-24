@@ -70,6 +70,10 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_systematic_source_register_category_statuses": {},
         "registration_systematic_source_register_effect_count": 0,
         "registration_systematic_source_register_physical_source_count": 0,
+        "registration_systematic_source_register_correction_parameter_mapping_count": 0,
+        "registration_systematic_correction_mean_link_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_systematic_correction_mean_link_count": 0,
+        "registration_systematic_correction_mean_links": [],
         "registration_systematic_source_register_registered_block_ids": [],
         "registration_systematic_source_register_excluded_block_ids": [],
         "registration_uncertainty_evidence_batch_status": "NOT_REQUIRED_GLOBAL_FRAME",
@@ -831,6 +835,10 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_systematic_source_register_category_statuses": {},
         "registration_systematic_source_register_effect_count": 0,
         "registration_systematic_source_register_physical_source_count": 0,
+        "registration_systematic_source_register_correction_parameter_mapping_count": 0,
+        "registration_systematic_correction_mean_link_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_systematic_correction_mean_link_count": 0,
+        "registration_systematic_correction_mean_links": [],
         "registration_systematic_source_register_registered_block_ids": [],
         "registration_systematic_source_register_excluded_block_ids": [],
         "registration_uncertainty_evidence_batch_status": "BLOCKED_MISSING_UNCERTAINTY_EVIDENCE_BATCH",
@@ -930,6 +938,7 @@ def validate_registration_residual_uncertainty_evaluation(
 
     # A covariance model is not considered complete until every source block and
     # each relevant systematic-effect category has been explicitly accounted for.
+    register_auditor = None
     try:
         register_auditor = _systematic_source_register_auditor()
         register_summary = register_auditor.audit_systematic_source_register(
@@ -995,7 +1004,37 @@ def validate_registration_residual_uncertainty_evaluation(
             "missing": [],
             "issues": [f"UNCERTAINTY_EVIDENCE_NORMALIZER_UNAVAILABLE:{type(exc).__name__}"],
         }
+    try:
+        if register_auditor is None:
+            register_auditor = _systematic_source_register_auditor()
+        correction_link_summary = register_auditor.audit_systematic_correction_mean_consistency(
+            evaluation.get("systematic_source_register"),
+            source_model,
+            evidence_summary.get("normalized_mean_evidence_records", []),
+        )
+    except (RuntimeError, ImportError, AttributeError, OSError) as exc:
+        correction_link_summary = {
+            "status": "INVALID_SYSTEMATIC_CORRECTION_MEAN_LINK",
+            "link_count": 0,
+            "links": [],
+            "missing": [],
+            "issues": [f"SYSTEMATIC_CORRECTION_MEAN_LINK_AUDITOR_UNAVAILABLE:{type(exc).__name__}"],
+        }
+    for item in correction_link_summary.get("missing", []):
+        missing.append(f"registration_residual_uncertainty_evaluation.{item}")
+    for item in correction_link_summary.get("issues", []):
+        issues.append(item)
+    if correction_link_summary.get("issues"):
+        register_summary["status"] = "INVALID_SYSTEMATIC_SOURCE_REGISTER"
+    elif correction_link_summary.get("missing") and register_summary.get("status") == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED":
+        register_summary["status"] = "BLOCKED_INCOMPLETE_SYSTEMATIC_SOURCE_REGISTER"
+
     metrics.update({
+        "registration_systematic_source_register_status": register_summary.get("status"),
+        "registration_systematic_source_register_correction_parameter_mapping_count": register_summary.get("correction_parameter_mapping_count", 0),
+        "registration_systematic_correction_mean_link_status": correction_link_summary.get("status"),
+        "registration_systematic_correction_mean_link_count": correction_link_summary.get("link_count", 0),
+        "registration_systematic_correction_mean_links": correction_link_summary.get("links", []),
         "registration_uncertainty_evidence_batch_status": evidence_summary.get("status"),
         "registration_uncertainty_evidence_batch_sha256": evidence_summary.get("batch_sha256"),
         "registration_uncertainty_evidence_source_model_sha256": evidence_summary.get("source_model_sha256"),
@@ -1958,6 +1997,9 @@ def build() -> dict[str, Any]:
             "access_registration_systematic_source_register_status", "access_registration_systematic_source_register_sha256",
             "access_registration_systematic_source_register_category_statuses",
             "access_registration_systematic_source_register_effect_count", "access_registration_systematic_source_register_physical_source_count",
+            "access_registration_systematic_source_register_correction_parameter_mapping_count",
+            "access_registration_systematic_correction_mean_link_status", "access_registration_systematic_correction_mean_link_count",
+            "access_registration_systematic_correction_mean_links",
             "access_registration_systematic_source_register_registered_block_ids",
             "access_registration_systematic_source_register_excluded_block_ids",
             "access_registration_uncertainty_evidence_batch_status", "access_registration_uncertainty_evidence_batch_sha256",
@@ -2039,6 +2081,9 @@ def build() -> dict[str, Any]:
             "obstruction_registration_systematic_source_register_status", "obstruction_registration_systematic_source_register_sha256",
             "obstruction_registration_systematic_source_register_category_statuses",
             "obstruction_registration_systematic_source_register_effect_count", "obstruction_registration_systematic_source_register_physical_source_count",
+            "obstruction_registration_systematic_source_register_correction_parameter_mapping_count",
+            "obstruction_registration_systematic_correction_mean_link_status", "obstruction_registration_systematic_correction_mean_link_count",
+            "obstruction_registration_systematic_correction_mean_links",
             "obstruction_registration_systematic_source_register_registered_block_ids",
             "obstruction_registration_systematic_source_register_excluded_block_ids",
             "obstruction_registration_uncertainty_evidence_batch_status", "obstruction_registration_uncertainty_evidence_batch_sha256",
@@ -2146,6 +2191,10 @@ def build() -> dict[str, Any]:
                     "access_registration_systematic_source_register_category_statuses": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_category_statuses"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_systematic_source_register_effect_count": check["access_coordinate_transform"]["registration_systematic_source_register_effect_count"],
                     "access_registration_systematic_source_register_physical_source_count": check["access_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
+                    "access_registration_systematic_source_register_correction_parameter_mapping_count": check["access_coordinate_transform"]["registration_systematic_source_register_correction_parameter_mapping_count"],
+                    "access_registration_systematic_correction_mean_link_status": check["access_coordinate_transform"]["registration_systematic_correction_mean_link_status"],
+                    "access_registration_systematic_correction_mean_link_count": check["access_coordinate_transform"]["registration_systematic_correction_mean_link_count"],
+                    "access_registration_systematic_correction_mean_links": json.dumps(check["access_coordinate_transform"]["registration_systematic_correction_mean_links"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_systematic_source_register_registered_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_systematic_source_register_excluded_block_ids": json.dumps(check["access_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_uncertainty_evidence_batch_status": check["access_coordinate_transform"]["registration_uncertainty_evidence_batch_status"],
@@ -2254,6 +2303,10 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_systematic_source_register_category_statuses": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_category_statuses"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_systematic_source_register_effect_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_effect_count"],
                     "obstruction_registration_systematic_source_register_physical_source_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_physical_source_count"],
+                    "obstruction_registration_systematic_source_register_correction_parameter_mapping_count": check["obstruction_coordinate_transform"]["registration_systematic_source_register_correction_parameter_mapping_count"],
+                    "obstruction_registration_systematic_correction_mean_link_status": check["obstruction_coordinate_transform"]["registration_systematic_correction_mean_link_status"],
+                    "obstruction_registration_systematic_correction_mean_link_count": check["obstruction_coordinate_transform"]["registration_systematic_correction_mean_link_count"],
+                    "obstruction_registration_systematic_correction_mean_links": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_correction_mean_links"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_systematic_source_register_registered_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_registered_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_systematic_source_register_excluded_block_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_systematic_source_register_excluded_block_ids"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_uncertainty_evidence_batch_status": check["obstruction_coordinate_transform"]["registration_uncertainty_evidence_batch_status"],

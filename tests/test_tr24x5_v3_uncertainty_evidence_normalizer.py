@@ -260,6 +260,7 @@ def test_blank_evidence_batch_template_is_intentionally_non_passing():
     assert "covariance_evidence_records" in instructions
     assert "mean_correction_evidence_records" in instructions
     assert "double-count" in instructions
+    assert "no_applicable_correction_bias_modelled" in instructions
 
 
 def test_unhashable_distribution_declaration_is_rejected_without_crashing():
@@ -589,3 +590,14 @@ def test_mean_evidence_rejects_unknown_and_duplicate_source_parameter_records():
     result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert "DUPLICATE_MEAN_EVIDENCE_RECORD_ID:duplicate" in result["issues"]
     assert "MEAN_EVIDENCE_REFERENCES_UNKNOWN_SOURCE_PARAMETER:calibration-shared:not-a-source-parameter" in result["issues"]
+
+
+def test_non_applicable_correction_mean_semantics_are_supported_for_nonzero_bias():
+    source, batch = _valid()
+    source["source_blocks"][0]["source_mean_vector"][0] = -0.006
+    batch = _batch(source, batch["evidence_records"])
+    record = batch["mean_correction_evidence_records"][0]
+    record["mean_semantics"] = "NO_APPLICABLE_CORRECTION_BIAS_MODELLED"
+    record["correction_applied"] = False
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"

@@ -455,6 +455,7 @@ def _synthetic_systematic_register(source_model, point_ids):
         "effect_id": "shared-datum-realization",
         "physical_source_id": "synthetic-common-datum-realization",
         "source_block_id": "shared-datum-reference",
+        "correction_source_parameter_ids": next(block["source_parameter_ids"] for block in source_model["source_blocks"] if block["source_id"] == "shared-datum-reference"),
         "category": "DATUM_REALIZATION",
         "datum_id": "SYNTHETIC_SHARED_DATUM_NETWORK",
         "realization_method_reference": f"{evidence}#synthetic-datum-realization-method",
@@ -466,6 +467,7 @@ def _synthetic_systematic_register(source_model, point_ids):
         "effect_id": "rigid-transform-estimation",
         "physical_source_id": "synthetic-transform-parameter-estimation",
         "source_block_id": "rigid-transform-parameters",
+        "correction_source_parameter_ids": next(block["source_parameter_ids"] for block in source_model["source_blocks"] if block["source_id"] == "rigid-transform-parameters"),
         "category": "OTHER_SYSTEMATIC_EFFECTS",
         "source_type_detail": "Uncertainty of the fitted rigid transformation parameters.",
         "applicability_rationale_reference": f"{evidence}#synthetic-transform-model",
@@ -491,7 +493,12 @@ def _synthetic_systematic_register(source_model, point_ids):
     }
 
 
-def _synthetic_uncertainty_evidence_batch(source_model):
+def _synthetic_uncertainty_evidence_batch(source_model, systematic_register=None):
+    mapped_parameters = {
+        (effect["source_block_id"], parameter_id)
+        for effect in (systematic_register or {}).get("systematic_effects", [])
+        for parameter_id in effect.get("correction_source_parameter_ids", [])
+    }
     evidence_records = []
     for block in source_model["source_blocks"]:
         if block["within_block_relationship"] == "INDEPENDENT_SOURCE_PARAMETERS":
@@ -526,15 +533,20 @@ def _synthetic_uncertainty_evidence_batch(source_model):
             block["source_parameter_ids"], block["source_parameter_units"], block["source_mean_vector"],
         ):
             mean_value = float(mean)
+            correction_mapped = (block["source_id"], parameter_id) in mapped_parameters
             mean_correction_evidence_records.append({
                 "mean_evidence_record_id": f"SYNTHETIC-MEAN-{block['source_id']}-{parameter_id}",
                 "source_id": block["source_id"],
                 "source_parameter_id": parameter_id,
                 "reported_source_mean": mean_value,
                 "unit": unit,
-                "mean_semantics": "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
-                "correction_applied": False,
-                "correction_record_reference": None,
+                "mean_semantics": (
+                    "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else
+                    "RESIDUAL_BIAS_AFTER_CORRECTION" if correction_mapped else
+                    "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"
+                ),
+                "correction_applied": correction_mapped,
+                "correction_record_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-correction-record" if correction_mapped else None,
                 "mean_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-source-mean-model",
                 "double_counting_assessment_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-double-counting-assessment",
                 "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
@@ -608,20 +620,30 @@ def _refresh_uncertainty_evidence_batch(evaluation):
     batch = evaluation["uncertainty_evidence_batch"]
     batch["source_model_sha256"] = _source_model_sha256(source_model)
     batch["mean_correction_evidence_records"] = []
+    mapped_parameters = {
+        (effect["source_block_id"], parameter_id)
+        for effect in evaluation.get("systematic_source_register", {}).get("systematic_effects", [])
+        for parameter_id in effect.get("correction_source_parameter_ids", [])
+    }
     for block in source_model["source_blocks"]:
         for parameter_id, unit, mean in zip(
             block["source_parameter_ids"], block["source_parameter_units"], block["source_mean_vector"],
         ):
             mean_value = float(mean)
+            correction_mapped = (block["source_id"], parameter_id) in mapped_parameters
             batch["mean_correction_evidence_records"].append({
                 "mean_evidence_record_id": f"SYNTHETIC-MEAN-{block['source_id']}-{parameter_id}",
                 "source_id": block["source_id"],
                 "source_parameter_id": parameter_id,
                 "reported_source_mean": mean_value,
                 "unit": unit,
-                "mean_semantics": "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
-                "correction_applied": False,
-                "correction_record_reference": None,
+                "mean_semantics": (
+                    "ZERO_MEAN_SUPPORTED" if mean_value == 0.0 else
+                    "RESIDUAL_BIAS_AFTER_CORRECTION" if correction_mapped else
+                    "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"
+                ),
+                "correction_applied": correction_mapped,
+                "correction_record_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-correction-record" if correction_mapped else None,
                 "mean_model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-source-mean-model",
                 "double_counting_assessment_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-double-counting-assessment",
                 "evidence_type": "OTHER_TRACEABLE_EVIDENCE",
@@ -791,6 +813,7 @@ def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_unce
         "source_blocks": blocks,
         "zero_uncertainty_target_parameters": [],
     }
+    systematic_register = _synthetic_systematic_register(source_model, point_ids)
     return {
         "evaluation_method": "MONTE_CARLO",
         "distribution": "MULTIVARIATE_NORMAL",
@@ -802,8 +825,8 @@ def _synthetic_uncertainty_evaluation(audit, point_ids, coordinate_standard_unce
         "random_seed": 20261224,
         "quantile_confidence_level": 0.95,
         "uncertainty_source_model": source_model,
-        "systematic_source_register": _synthetic_systematic_register(source_model, point_ids),
-        "uncertainty_evidence_batch": _synthetic_uncertainty_evidence_batch(source_model),
+        "systematic_source_register": systematic_register,
+        "uncertainty_evidence_batch": _synthetic_uncertainty_evidence_batch(source_model, systematic_register),
     }
 
 
@@ -1314,6 +1337,23 @@ def test_missing_source_uncertainty_input_blocks_transform(tmp_path):
     assert result["access_coordinate_transform"]["transform_applied"] is False
 
 
+def test_systematic_correction_status_conflict_with_mean_evidence_blocks_registration(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    evaluation = region["registration_residual_uncertainty_evaluation"]
+    evaluation["systematic_source_register"]["systematic_effects"][0]["correction_status"] = (
+        "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"
+    )
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert info["registration_systematic_correction_mean_link_status"] == "INVALID_SYSTEMATIC_CORRECTION_MEAN_LINK"
+    assert any("SYSTEMATIC_CORRECTION_APPLIED_STATE_MISMATCH" in item for item in result["issues"])
+    assert info["transform_applied"] is False
+
+
 def test_nonzero_input_corrections_are_propagated_into_the_residual_distribution(tmp_path):
     audit = module()
     check = valid_check()
@@ -1460,6 +1500,10 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_covariance_dimension"] == 30
     assert info["registration_uncertainty_source_model_status"] == "BUILT_REVIEW_REQUIRED"
     assert info["registration_systematic_source_register_status"] == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
+    assert info["registration_systematic_correction_mean_link_status"] == "SYSTEMATIC_CORRECTION_MEAN_LINK_REVIEW_REQUIRED"
+    assert info["registration_systematic_correction_mean_link_count"] == 10
+    assert info["registration_systematic_correction_mean_links"][0]["correction_record_reference"].endswith("#synthetic-correction-record")
+    assert info["registration_systematic_correction_mean_links"][0]["double_counting_assessment_reference"].endswith("#synthetic-double-counting-assessment")
     assert info["registration_uncertainty_evidence_batch_status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
     assert info["registration_uncertainty_evidence_record_count"] == info["registration_uncertainty_source_parameter_count"]
     assert info["registration_uncertainty_evidence_normalized_record_count"] == info["registration_uncertainty_source_parameter_count"]
