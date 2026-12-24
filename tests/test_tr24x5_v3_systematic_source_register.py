@@ -1,0 +1,136 @@
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "simulation/experiments/mechanical-design/tr24x5_v3_systematic_source_register_audit_v1.py"
+SPEC = importlib.util.spec_from_file_location("systematic_source_register", SCRIPT)
+MODEL = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODEL)
+
+
+def _source_model():
+    return {
+        "schema": MODEL.SOURCE_MODEL_SCHEMA,
+        "source_blocks": [{
+            "source_id": "shared-calibration-and-scale",
+            "effects": [
+                {"target_parameter": "local:P1:X_mm"},
+                {"target_parameter": "local:P2:X_mm"},
+                {"target_parameter": "portal_global:P1:X_mm"},
+                {"target_parameter": "portal_global:P2:X_mm"},
+            ],
+        }],
+    }
+
+
+def _register():
+    source = _source_model()
+    categories = []
+    for category in MODEL.CATEGORIES:
+        categories.append({
+            "category": category,
+            "assessment_status": "ASSESSED_NO_MATERIAL_CONTRIBUTION",
+            "assessment_reference": f"evidence#{category}-screening",
+            "review_authority": "METROLOGY REVIEWER",
+            "no_material_contribution_rationale": "Evidence-based screening found no material residual contribution.",
+            "no_material_contribution_evidence_reference": f"evidence#{category}-basis",
+        })
+    categories[0]["assessment_status"] = "MODELLED"
+    effect = {
+        "effect_id": "calibration-bias-x",
+        "physical_source_id": "tracker-calibration-serial-001",
+        "source_block_id": "shared-calibration-and-scale",
+        "category": "INSTRUMENT_CALIBRATION",
+        "instrument_id": "tracker-001",
+        "calibration_certificate_reference": "certificates/tracker-001.pdf",
+        "measurand_or_parameter": "X-axis scale and offset",
+        "effect_scope": "CROSS_FRAME",
+        "affected_datum_ids": ["P1", "P2"],
+        "affected_coordinate_frames": ["LOCAL", "PORTAL_GLOBAL"],
+        "effect_reference": "evidence#calibration-effect",
+        "influence_model_reference": "evidence#calibration-sensitivity",
+        "source_covariance_evidence_reference": "certificates/tracker-001.pdf#uncertainty",
+        "correction_status": "CORRECTION_APPLIED_RESIDUAL_UNCERTAINTY",
+        "correction_status_evidence_reference": "evidence#correction-log",
+    }
+    return {
+        "schema": MODEL.SCHEMA,
+        "review_authority": "METROLOGY REVIEWER",
+        "source_model_sha256": MODEL._canonical_sha256(source),
+        "category_assessments": categories,
+        "systematic_effects": [effect],
+        "source_blocks_outside_systematic_scope": [],
+    }, source
+
+
+def test_complete_register_maps_shared_effect_across_datums_and_frames():
+    register, source = _register()
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert result["status"] == "SYSTEMATIC_SOURCE_REGISTER_REVIEW_REQUIRED"
+    assert not result["missing"]
+    assert not result["issues"]
+    assert result["physical_source_count"] == 1
+
+
+def test_source_model_hash_mismatch_blocks_register():
+    register, source = _register()
+    register["source_model_sha256"] = "0" * 64
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert "SYSTEMATIC_REGISTER_SOURCE_MODEL_HASH_MISMATCH" in result["issues"]
+
+
+def test_same_physical_source_cannot_be_split_across_independent_blocks():
+    register, source = _register()
+    source["source_blocks"].append({"source_id": "duplicate-calibration-block", "effects": []})
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    second = dict(register["systematic_effects"][0])
+    second.update({"effect_id": "calibration-bias-y", "source_block_id": "duplicate-calibration-block"})
+    register["systematic_effects"].append(second)
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert "CORRELATED_PHYSICAL_SOURCE_SPLIT_ACROSS_BLOCKS:tracker-calibration-serial-001" in result["issues"]
+
+
+def test_cross_frame_scope_requires_both_coordinate_frames():
+    register, source = _register()
+    register["systematic_effects"][0]["affected_coordinate_frames"] = ["LOCAL"]
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert any(x.startswith("CROSS_FRAME_EFFECT_MUST_COVER_LOCAL_AND_PORTAL_GLOBAL") for x in result["issues"])
+
+
+def test_unassessed_category_is_incomplete_not_assumed_zero():
+    register, source = _register()
+    register["category_assessments"][2]["assessment_status"] = "NOT_ASSESSED"
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert "category_assessments.DATUM_REALIZATION.complete_source_screening" in result["missing"]
+
+
+def test_unaccounted_source_block_is_reported():
+    register, source = _register()
+    source["source_blocks"].append({"source_id": "random-coordinate-noise", "effects": []})
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert "source_block_accounting[random-coordinate-noise]" in result["missing"]
+
+
+def test_no_contribution_requires_rationale_and_evidence():
+    register, source = _register()
+    item = register["category_assessments"][1]
+    item["no_material_contribution_evidence_reference"] = None
+    result = MODEL.audit_systematic_source_register(register, source, ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"])
+    assert "category_assessments.INSTRUMENT_SCALE.no_material_contribution_evidence_reference" in result["missing"]
+
+
+def test_blank_field_template_keeps_all_systematic_categories_unassessed():
+    import json
+
+    path = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_systematic_source_register_input_template_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["schema"] == MODEL.SCHEMA
+    assert {item["category"] for item in data["category_assessments"]} == set(MODEL.CATEGORIES)
+    assert all(item["assessment_status"] == "NOT_ASSESSED" for item in data["category_assessments"])
+    assert data["source_model_sha256"] is None
+    assert data["systematic_effects"] == []
+    assert data["source_blocks_outside_systematic_scope"] == []
