@@ -1052,6 +1052,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
         "access_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
         "access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
+        "access_registration_paired_cross_frame_repeatability_acquisition_context_status",
+        "access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_status",
         "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
         "obstruction_registration_paired_cross_frame_repeatability_pairing_method",
@@ -1089,6 +1091,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "obstruction_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
         "obstruction_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
         "obstruction_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
+        "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_status",
+        "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
         "access_registration_cross_frame_repeatability_source_model_sha256",
         "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
@@ -1136,6 +1140,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status"] == ""
     assert rows[0]["access_registration_paired_cross_frame_repeatability_bootstrap_status"] == ""
     assert rows[0]["access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics"] == "null"
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_acquisition_context_status"] == ""
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"] == "null"
     assert rows[0]["obstruction_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
     stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
     stored_info = stored["architecture_results"][0]["checks"][0]["access_coordinate_transform"]
@@ -2279,6 +2285,8 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert len(metrics["registration_paired_cross_frame_repeatability_candidate"]["sample_count_sensitivity"]["prefix_diagnostics"]) == 3
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_status"] == "NOT_REQUESTED"
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"]["available"] is False
+    assert metrics["registration_paired_cross_frame_repeatability_acquisition_context_status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
+    assert metrics["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"]["available"] is False
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["approved_protocol_reference"].endswith("#rev-1")
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approved_at"] == "2026-12-24T08:00:00Z"
     assert metrics["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"] == "test-evidence/pairing/approval"
@@ -2337,5 +2345,38 @@ def test_optional_paired_covariance_audit_surfaces_bootstrap_guardrail_and_confi
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_replicate_count"] == 500
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_confidence_level"] == 0.95
     assert metrics["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"]["minimum_pair_count"] == 5
+    assert not missing
+    assert not issues
+
+
+def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostics():
+    campaign = _paired_cross_frame_campaign_input()
+    for frame_campaign in (campaign["local_campaign"], campaign["portal_global_campaign"]):
+        frame = frame_campaign["survey_rounds"][0]["conditions"]["coordinate_frame"]
+        for index, record in enumerate(frame_campaign["survey_rounds"]):
+            record["acquisition_context"] = {
+                "ambient_temperature_c": 20.0 + index + (1.0 if frame == "V3_PORTAL_GLOBAL" else 0.0),
+                "relative_humidity_percent": 45.0 + index,
+                "ambient_pressure_kpa": 100.5 + 0.1 * index + (0.2 if frame == "V3_PORTAL_GLOBAL" else 0.0),
+                "instrument_temperature_c": 22.0 + 0.5 * index,
+                "environmental_sensor_reference": f"test-sensors/{frame}/ENV-01",
+                "environmental_evidence_reference": f"test-environment/{frame}/pair-{index + 1}",
+                "environmental_recorded_at": f"2026-12-24T08:{31 + index:02d}:00Z",
+                "setup_state_id": "SETUP-A" if index < 2 else "SETUP-B",
+                "mounting_state_id": "MOUNT-1",
+                "setup_state_evidence_reference": f"test-setup/{frame}/pair-{index + 1}",
+                "intervention_since_previous_pair": index == 2,
+                "intervention_evidence_reference": "test-evidence/setup-change/pair-3" if index == 2 else None,
+            }
+    metrics, missing, issues = module()._evaluate_optional_paired_cross_frame_repeatability_campaign({
+        "paired_cross_frame_repeatability_campaign": campaign,
+    })
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "CANDIDATE_COMPUTED"
+    assert metrics["registration_paired_cross_frame_repeatability_acquisition_context_status"] == (
+        "ACQUISITION_CONTEXT_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+    )
+    diagnostics = metrics["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"]
+    assert diagnostics["campaign_summaries"]["local"]["declared_intervention_count"] == 1
+    assert diagnostics["paired_environment_differences"]["ambient_temperature_c"]["local_minus_portal_mean"] == -1.0
     assert not missing
     assert not issues
