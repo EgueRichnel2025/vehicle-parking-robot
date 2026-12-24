@@ -45,6 +45,16 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_evidence_reference": None,
         "registration_authority": None,
         "registration_tolerance_source_reference": None,
+        "registration_uncertainty_evaluation_status": "NOT_REQUIRED_GLOBAL_FRAME",
+        "registration_uncertainty_evaluation_method": None,
+        "registration_uncertainty_model_reference": None,
+        "registration_uncertainty_evaluation_reference": None,
+        "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_coverage_probability": None,
+        "registration_uncertainty_coverage_scope": None,
+        "registration_uncertainty_decision_rule": None,
+        "registration_uncertainty_decision_rule_source_reference": None,
+        "registration_point_residual_upper_coverage_limits_mm": [],
         "registration_point_ids": [],
         "registration_point_evidence_references": [],
         "registration_point_local_evidence_references": [],
@@ -496,16 +506,180 @@ def build_quality_gated_registration_pairs(
     quality_info["registration_measurement_quality_status"] = "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
     return pairs, quality_info, missing, issues
 
+
+def validate_registration_residual_uncertainty_evaluation(
+    evaluation: Any, point_ids: list[str], residuals: list[float],
+) -> tuple[dict[str, Any], list[str], list[str]]:
+    """Validate externally evaluated upper coverage limits for scalar point residuals.
+
+    This audit deliberately does not synthesize a covariance model from scalar point
+    uncertainties. The supplied coverage limits must come from a documented model
+    that includes both measurement batches, transform uncertainty and material
+    correlations for the residual measurand.
+    """
+    metrics: dict[str, Any] = {
+        "registration_uncertainty_evaluation_status": "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION",
+        "registration_uncertainty_evaluation_method": None,
+        "registration_uncertainty_model_reference": None,
+        "registration_uncertainty_evaluation_reference": None,
+        "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_coverage_probability": None,
+        "registration_uncertainty_coverage_scope": None,
+        "registration_uncertainty_decision_rule": None,
+        "registration_uncertainty_decision_rule_source_reference": None,
+        "registration_point_residual_upper_coverage_limits_mm": [],
+    }
+    missing: list[str] = []
+    issues: list[str] = []
+    if not isinstance(evaluation, dict):
+        missing.append("registration_residual_uncertainty_evaluation")
+        return metrics, missing, issues
+
+    method = evaluation.get("evaluation_method")
+    if not isinstance(method, str) or method not in {
+        "GUM_FIRST_ORDER", "MONTE_CARLO", "OTHER_DOCUMENTED"
+    }:
+        if method is None or method == "":
+            missing.append("registration_residual_uncertainty_evaluation.evaluation_method")
+        else:
+            issues.append("INVALID_REGISTRATION_RESIDUAL_UNCERTAINTY_EVALUATION_METHOD")
+    else:
+        metrics["registration_uncertainty_evaluation_method"] = method
+
+    for field, metric_key in (
+        ("model_reference", "registration_uncertainty_model_reference"),
+        ("evaluation_evidence_reference", "registration_uncertainty_evaluation_reference"),
+        ("review_authority", "registration_uncertainty_review_authority"),
+        ("decision_rule_source_reference", "registration_uncertainty_decision_rule_source_reference"),
+    ):
+        value = evaluation.get(field)
+        if not isinstance(value, str) or not value.strip():
+            missing.append(f"registration_residual_uncertainty_evaluation.{field}")
+        elif metric_key:
+            metrics[metric_key] = value.strip()
+
+    probability = evaluation.get("coverage_probability")
+    if (
+        isinstance(probability, bool)
+        or not isinstance(probability, (int, float))
+        or not math.isfinite(float(probability))
+        or not 0.0 < float(probability) < 1.0
+    ):
+        if probability is None:
+            missing.append("registration_residual_uncertainty_evaluation.coverage_probability")
+        else:
+            issues.append("INVALID_REGISTRATION_RESIDUAL_COVERAGE_PROBABILITY")
+    else:
+        metrics["registration_uncertainty_coverage_probability"] = float(probability)
+
+    coverage_scope = evaluation.get("coverage_scope")
+    if coverage_scope != "JOINT_ALL_REGISTRATION_POINT_RESIDUALS":
+        if coverage_scope is None or coverage_scope == "":
+            missing.append("registration_residual_uncertainty_evaluation.coverage_scope")
+        else:
+            issues.append("UNSUPPORTED_REGISTRATION_RESIDUAL_COVERAGE_SCOPE")
+    else:
+        metrics["registration_uncertainty_coverage_scope"] = coverage_scope
+
+    decision_rule = evaluation.get("decision_rule")
+    if decision_rule != "UPPER_COVERAGE_LIMIT_WITHIN_TOLERANCE":
+        if decision_rule is None or decision_rule == "":
+            missing.append("registration_residual_uncertainty_evaluation.decision_rule")
+        else:
+            issues.append("UNSUPPORTED_REGISTRATION_UNCERTAINTY_DECISION_RULE")
+    else:
+        metrics["registration_uncertainty_decision_rule"] = decision_rule
+
+    point_results = evaluation.get("point_results")
+    if not isinstance(point_results, list):
+        missing.append("registration_residual_uncertainty_evaluation.point_results")
+        return metrics, missing, issues
+
+    by_point: dict[str, dict[str, Any]] = {}
+    for index, item in enumerate(point_results):
+        if not isinstance(item, dict):
+            issues.append(f"INVALID_REGISTRATION_RESIDUAL_UNCERTAINTY_POINT_RESULT_{index}")
+            continue
+        point_id = item.get("point_id")
+        if not isinstance(point_id, str) or not point_id.strip():
+            issues.append(f"INVALID_REGISTRATION_RESIDUAL_UNCERTAINTY_POINT_ID_{index}")
+            continue
+        point_id = point_id.strip()
+        if point_id in by_point:
+            issues.append(f"DUPLICATE_REGISTRATION_RESIDUAL_UNCERTAINTY_POINT_ID:{point_id}")
+            continue
+        by_point[point_id] = item
+
+    unexpected_ids = sorted(set(by_point) - set(point_ids))
+    if unexpected_ids:
+        issues.append(
+            "UNEXPECTED_REGISTRATION_RESIDUAL_UNCERTAINTY_POINT_IDS:" + ",".join(unexpected_ids)
+        )
+
+    upper_limits: list[float | None] = []
+    for point_id, residual in zip(point_ids, residuals):
+        item = by_point.get(point_id)
+        if item is None:
+            missing.append(
+                f"registration_residual_uncertainty_evaluation.point_results[{point_id}]"
+            )
+            upper_limits.append(None)
+            continue
+        upper_limit = item.get("residual_upper_coverage_limit_mm")
+        if (
+            isinstance(upper_limit, bool)
+            or not isinstance(upper_limit, (int, float))
+            or not math.isfinite(float(upper_limit))
+            or float(upper_limit) < 0.0
+        ):
+            if upper_limit is None:
+                missing.append(
+                    f"registration_residual_uncertainty_evaluation.point_results[{point_id}].residual_upper_coverage_limit_mm"
+                )
+            else:
+                issues.append(f"INVALID_RESIDUAL_UPPER_COVERAGE_LIMIT_MM:{point_id}")
+            upper_limits.append(None)
+            continue
+        if float(upper_limit) + 1e-12 < residual:
+            issues.append(f"RESIDUAL_UPPER_COVERAGE_LIMIT_BELOW_OBSERVED_RESIDUAL:{point_id}")
+        evidence = item.get("evidence_reference")
+        if not isinstance(evidence, str) or not evidence.strip():
+            missing.append(
+                f"registration_residual_uncertainty_evaluation.point_results[{point_id}].evidence_reference"
+            )
+        upper_limits.append(float(upper_limit))
+
+    metrics["registration_point_residual_upper_coverage_limits_mm"] = upper_limits
+    if issues:
+        metrics["registration_uncertainty_evaluation_status"] = "INVALID_REGISTRATION_UNCERTAINTY_EVALUATION"
+    elif missing:
+        metrics["registration_uncertainty_evaluation_status"] = "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    else:
+        metrics["registration_uncertainty_evaluation_status"] = "EVALUATED_REVIEW_REQUIRED"
+    return metrics, missing, sorted(set(issues))
+
+
 def verify_transform_registration(
     transform: Any, point_pairs: Any, tolerance_mm: Any,
+    uncertainty_evaluation: Any = None,
 ) -> tuple[dict[str, Any], list[str], list[str]]:
-    """Verify a local-to-portal rigid transform against independent corresponding datum points."""
+    """Verify a rigid transform and apply guarded acceptance to externally evaluated residual uncertainty."""
     metrics = {
         "registration_status": "BLOCKED_MISSING_REGISTRATION_EVIDENCE",
         "registration_point_count": 0,
         "registration_max_residual_mm": None,
         "registration_rms_residual_mm": None,
         "registration_tolerance_mm": None,
+        "registration_uncertainty_evaluation_status": "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION",
+        "registration_uncertainty_evaluation_method": None,
+        "registration_uncertainty_model_reference": None,
+        "registration_uncertainty_evaluation_reference": None,
+        "registration_uncertainty_review_authority": None,
+        "registration_uncertainty_coverage_probability": None,
+        "registration_uncertainty_coverage_scope": None,
+        "registration_uncertainty_decision_rule": None,
+        "registration_uncertainty_decision_rule_source_reference": None,
+        "registration_point_residual_upper_coverage_limits_mm": [],
         "registration_point_ids": [],
         "registration_point_evidence_references": [],
         "registration_point_local_evidence_references": [],
@@ -620,6 +794,40 @@ def verify_transform_registration(
     rms = math.hypot(*residuals) / math.sqrt(len(residuals))
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
+    if len(point_pairs) < 4:
+        uncertainty_metrics = {
+            "registration_uncertainty_evaluation_status": "NOT_EVALUATED_INSUFFICIENT_REGISTRATION_REDUNDANCY",
+            "registration_uncertainty_evaluation_method": None,
+            "registration_uncertainty_model_reference": None,
+            "registration_uncertainty_evaluation_reference": None,
+            "registration_uncertainty_coverage_probability": None,
+            "registration_uncertainty_decision_rule_source_reference": None,
+            "registration_point_residual_upper_coverage_limits_mm": [],
+        }
+        uncertainty_missing, uncertainty_issues = [], []
+    else:
+        uncertainty_metrics, uncertainty_missing, uncertainty_issues = (
+            validate_registration_residual_uncertainty_evaluation(
+                uncertainty_evaluation, point_ids, residuals,
+            )
+        )
+    metrics.update(uncertainty_metrics)
+    missing.extend(uncertainty_missing)
+    issues.extend(uncertainty_issues)
+    upper_limits = metrics["registration_point_residual_upper_coverage_limits_mm"]
+    uncertainty_point_results = (
+        uncertainty_evaluation.get("point_results", [])
+        if isinstance(uncertainty_evaluation, dict)
+        and isinstance(uncertainty_evaluation.get("point_results"), list)
+        else []
+    )
+    uncertainty_results_by_point = {
+        item["point_id"].strip(): item
+        for item in uncertainty_point_results
+        if isinstance(item, dict)
+        and isinstance(item.get("point_id"), str)
+        and item["point_id"].strip()
+    }
     metrics["registration_point_residuals_mm"] = [
         {
             "point_id": point_id,
@@ -635,29 +843,40 @@ def verify_transform_registration(
             "local_uncertainty_coverage_factor": local_coverage_factor,
             "portal_global_uncertainty_coverage_factor": portal_coverage_factor,
             "residual_mm": residual,
+            "residual_upper_coverage_limit_mm": upper_limit,
+            "residual_uncertainty_evidence_reference": (
+                uncertainty_results_by_point.get(point_id, {}).get("evidence_reference")
+            ),
         }
         for (
             point_id, evidence_reference, local_evidence_reference,
             portal_evidence_reference, local_measurement_id, portal_measurement_id,
             local_uncertainty, portal_uncertainty, local_uncertainty_type,
-            portal_uncertainty_type, local_coverage_factor, portal_coverage_factor, residual,
+            portal_uncertainty_type, local_coverage_factor, portal_coverage_factor,
+            residual, upper_limit,
         ) in zip(
             point_ids, point_evidence_references, point_local_evidence_references,
             point_portal_evidence_references, point_local_measurement_ids,
             point_portal_measurement_ids, point_local_uncertainties, point_portal_uncertainties,
             point_local_uncertainty_types, point_portal_uncertainty_types,
             point_local_coverage_factors, point_portal_coverage_factors, residuals,
+            upper_limits,
         )
     ]
     if len(point_pairs) < 4:
         metrics["registration_status"] = "BLOCKED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
-    elif missing:
-        metrics["registration_status"] = "BLOCKED_MISSING_REGISTRATION_EVIDENCE"
+    elif issues:
+        metrics["registration_status"] = "INVALID_REGISTRATION_UNCERTAINTY_EVALUATION"
     elif maximum > float(tolerance_mm):
         metrics["registration_status"] = "REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE"
         issues.append("TRANSFORM_REGISTRATION_RESIDUAL_EXCEEDS_TOLERANCE")
+    elif missing:
+        metrics["registration_status"] = "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    elif any(value is not None and value > float(tolerance_mm) for value in upper_limits):
+        metrics["registration_status"] = "REGISTRATION_RESIDUAL_UNCERTAINTY_EXCEEDS_TOLERANCE"
+        issues.append("TRANSFORM_REGISTRATION_RESIDUAL_UNCERTAINTY_EXCEEDS_TOLERANCE")
     else:
-        metrics["registration_status"] = "REGISTRATION_WITHIN_TOLERANCE"
+        metrics["registration_status"] = "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
     return metrics, missing, issues
 
 
@@ -711,6 +930,7 @@ def parse_bounds(
     registration_tolerance_source = region.get("registration_tolerance_source_reference")
     registration_evidence = region.get("registration_evidence_reference")
     registration_authority = region.get("registration_authority")
+    registration_uncertainty_evaluation = region.get("registration_residual_uncertainty_evaluation")
     frame_info["transform_reference"] = transform_reference
     frame_info["transform_authority"] = transform_authority
     frame_info["registration_evidence_reference"] = registration_evidence
@@ -723,6 +943,7 @@ def parse_bounds(
             transform, transform_reference, transform_authority, registration_point_pairs,
             registration_tolerance, registration_tolerance_source, registration_evidence,
             registration_authority, region.get("registration_measurement_batch_inputs"),
+            registration_uncertainty_evaluation,
         )
         manual_points_unexpected = registration_point_pairs not in (None, [])
         if any(is_filled(item) for item in unexpected) or manual_points_unexpected:
@@ -766,7 +987,8 @@ def parse_bounds(
             and quality_pairs and not quality_missing and not quality_issues
         ):
             registration_metrics, registration_missing, registration_issues = verify_transform_registration(
-                transform, quality_pairs, registration_tolerance
+                transform, quality_pairs, registration_tolerance,
+                registration_uncertainty_evaluation,
             )
         else:
             registration_metrics = {
@@ -778,6 +1000,13 @@ def parse_bounds(
                 "registration_max_residual_mm": None,
                 "registration_rms_residual_mm": None,
                 "registration_tolerance_mm": None,
+                "registration_uncertainty_evaluation_status": "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION",
+                "registration_uncertainty_evaluation_method": None,
+                "registration_uncertainty_model_reference": None,
+                "registration_uncertainty_evaluation_reference": None,
+                "registration_uncertainty_coverage_probability": None,
+                "registration_uncertainty_decision_rule_source_reference": None,
+                "registration_point_residual_upper_coverage_limits_mm": [],
                 "registration_point_ids": [],
                 "registration_point_evidence_references": [],
                 "registration_point_local_evidence_references": [],
@@ -800,7 +1029,7 @@ def parse_bounds(
         )
         if (transform_evidence_complete
                 and frame_info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
-            and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+            and registration_metrics["registration_status"] == "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
                 and not registration_missing
                 and not registration_issues):
             if len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
@@ -1028,6 +1257,8 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             "This is an axis-aligned bounding-box broad-phase screen, not an exact CAD solid collision or ray/visibility analysis.",
             "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform and four or more corresponding registration-point pairs.",
             "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. Registration point residuals are checked against a sourced tolerance before all eight AABB corners are transformed.",
+            "The audit requires an externally evaluated upper coverage limit for every registration residual; it does not propagate scalar point uncertainties or independently validate the external covariance model, transform uncertainty, coverage calculation or reviewer authority.",
+            "Registration acceptance uses the declared upper-coverage-limit-within-tolerance decision rule; coverage probability and decision-rule source must be justified for the intended false-acceptance risk.",
             "The audit reports maximum and RMS registration residuals but cannot independently certify datum identity, calibration or the provenance of physical measurements.",
             "AABB overlap can be a conservative false positive. An AABB clearance pass is only a lower-bound geometry result and still needs an exact CAD/process review.",
             "The audit checks evidence metadata and arithmetic consistency, but does not independently verify source drawings, measurements, tools or process qualifications.",
@@ -1066,6 +1297,16 @@ def build() -> dict[str, Any]:
             "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
             "access_registration_tolerance_mm", "access_registration_evidence_reference",
             "access_registration_authority", "access_registration_tolerance_source_reference",
+            "access_registration_uncertainty_evaluation_status",
+            "access_registration_uncertainty_evaluation_method",
+            "access_registration_uncertainty_model_reference",
+            "access_registration_uncertainty_evaluation_reference",
+            "access_registration_uncertainty_review_authority",
+            "access_registration_uncertainty_coverage_probability",
+            "access_registration_uncertainty_coverage_scope",
+            "access_registration_uncertainty_decision_rule",
+            "access_registration_uncertainty_decision_rule_source_reference",
+            "access_registration_point_residual_upper_coverage_limits_mm",
             "access_registration_point_ids", "access_registration_point_evidence_references",
             "access_registration_point_local_evidence_references",
             "access_registration_point_portal_global_evidence_references",
@@ -1092,6 +1333,16 @@ def build() -> dict[str, Any]:
             "obstruction_registration_max_residual_mm", "obstruction_registration_rms_residual_mm",
             "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference",
             "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference",
+            "obstruction_registration_uncertainty_evaluation_status",
+            "obstruction_registration_uncertainty_evaluation_method",
+            "obstruction_registration_uncertainty_model_reference",
+            "obstruction_registration_uncertainty_evaluation_reference",
+            "obstruction_registration_uncertainty_review_authority",
+            "obstruction_registration_uncertainty_coverage_probability",
+            "obstruction_registration_uncertainty_coverage_scope",
+            "obstruction_registration_uncertainty_decision_rule",
+            "obstruction_registration_uncertainty_decision_rule_source_reference",
+            "obstruction_registration_point_residual_upper_coverage_limits_mm",
             "obstruction_registration_point_ids", "obstruction_registration_point_evidence_references",
             "obstruction_registration_point_local_evidence_references",
             "obstruction_registration_point_portal_global_evidence_references",
@@ -1142,6 +1393,16 @@ def build() -> dict[str, Any]:
                     "access_registration_evidence_reference": check["access_coordinate_transform"]["registration_evidence_reference"],
                     "access_registration_authority": check["access_coordinate_transform"]["registration_authority"],
                     "access_registration_tolerance_source_reference": check["access_coordinate_transform"]["registration_tolerance_source_reference"],
+                    "access_registration_uncertainty_evaluation_status": check["access_coordinate_transform"]["registration_uncertainty_evaluation_status"],
+                    "access_registration_uncertainty_evaluation_method": check["access_coordinate_transform"]["registration_uncertainty_evaluation_method"],
+                    "access_registration_uncertainty_model_reference": check["access_coordinate_transform"]["registration_uncertainty_model_reference"],
+                    "access_registration_uncertainty_evaluation_reference": check["access_coordinate_transform"]["registration_uncertainty_evaluation_reference"],
+                    "access_registration_uncertainty_review_authority": check["access_coordinate_transform"]["registration_uncertainty_review_authority"],
+                    "access_registration_uncertainty_coverage_probability": check["access_coordinate_transform"]["registration_uncertainty_coverage_probability"],
+                    "access_registration_uncertainty_coverage_scope": check["access_coordinate_transform"]["registration_uncertainty_coverage_scope"],
+                    "access_registration_uncertainty_decision_rule": check["access_coordinate_transform"]["registration_uncertainty_decision_rule"],
+                    "access_registration_uncertainty_decision_rule_source_reference": check["access_coordinate_transform"]["registration_uncertainty_decision_rule_source_reference"],
+                    "access_registration_point_residual_upper_coverage_limits_mm": json.dumps(check["access_coordinate_transform"]["registration_point_residual_upper_coverage_limits_mm"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
                     "access_registration_point_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_evidence_references"]),
                     "access_registration_point_local_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_local_evidence_references"]),
@@ -1186,6 +1447,16 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_evidence_reference": check["obstruction_coordinate_transform"]["registration_evidence_reference"],
                     "obstruction_registration_authority": check["obstruction_coordinate_transform"]["registration_authority"],
                     "obstruction_registration_tolerance_source_reference": check["obstruction_coordinate_transform"]["registration_tolerance_source_reference"],
+                    "obstruction_registration_uncertainty_evaluation_status": check["obstruction_coordinate_transform"]["registration_uncertainty_evaluation_status"],
+                    "obstruction_registration_uncertainty_evaluation_method": check["obstruction_coordinate_transform"]["registration_uncertainty_evaluation_method"],
+                    "obstruction_registration_uncertainty_model_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_model_reference"],
+                    "obstruction_registration_uncertainty_evaluation_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_evaluation_reference"],
+                    "obstruction_registration_uncertainty_review_authority": check["obstruction_coordinate_transform"]["registration_uncertainty_review_authority"],
+                    "obstruction_registration_uncertainty_coverage_probability": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_probability"],
+                    "obstruction_registration_uncertainty_coverage_scope": check["obstruction_coordinate_transform"]["registration_uncertainty_coverage_scope"],
+                    "obstruction_registration_uncertainty_decision_rule": check["obstruction_coordinate_transform"]["registration_uncertainty_decision_rule"],
+                    "obstruction_registration_uncertainty_decision_rule_source_reference": check["obstruction_coordinate_transform"]["registration_uncertainty_decision_rule_source_reference"],
+                    "obstruction_registration_point_residual_upper_coverage_limits_mm": json.dumps(check["obstruction_coordinate_transform"]["registration_point_residual_upper_coverage_limits_mm"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
                     "obstruction_registration_point_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_evidence_references"]),
                     "obstruction_registration_point_local_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_local_evidence_references"]),

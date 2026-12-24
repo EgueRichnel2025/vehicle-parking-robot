@@ -269,7 +269,7 @@ def test_local_tool_frame_is_normalized_before_access_clearance_is_calculated(tm
     assert info["transform_applied"] is True
     assert info["bounds_min_xyz_mm_in_portal_frame"] == [20.0, 0.0, 0.0]
     assert info["bounds_max_xyz_mm_in_portal_frame"] == [30.0, 10.0, 10.0]
-    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_status"] == "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
     assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
     assert info["registration_point_count"] == 4
     assert info["registration_max_residual_mm"] == 0.0
@@ -400,6 +400,24 @@ def _local_registration_region(audit, tmp_path):
         "registration_tolerance_source_reference": "metrology/procedure/tolerance-0p02mm",
         "registration_evidence_reference": "metrology/tool-datum-registration-001",
         "registration_authority": "MEASURED_ON_HARDWARE",
+        "registration_residual_uncertainty_evaluation": {
+            "evaluation_method": "MONTE_CARLO",
+            "model_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md",
+            "evaluation_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#synthetic-evaluation",
+            "review_authority": "SYNTHETIC TEST FIXTURE — NOT A REAL METROLOGY REVIEW",
+            "coverage_probability": 0.95,
+            "coverage_scope": "JOINT_ALL_REGISTRATION_POINT_RESIDUALS",
+            "decision_rule": "UPPER_COVERAGE_LIMIT_WITHIN_TOLERANCE",
+            "decision_rule_source_reference": "JCGM 106:2012 section 8.3.2 (synthetic test fixture)",
+            "point_results": [
+                {
+                    "point_id": f"P{point_number}",
+                    "residual_upper_coverage_limit_mm": 0.015,
+                    "evidence_reference": f"tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#P{point_number}",
+                }
+                for point_number in range(1, 5)
+            ],
+        },
     })
     return region
 
@@ -420,6 +438,7 @@ def test_registration_residual_above_tolerance_blocks_the_clearance_result(tmp_p
     region = _local_registration_region(audit, tmp_path)
     portal, portal_path = _read_batch(audit, region, "portal")
     portal["measurements"][3]["xyz_mm"] = [20, 0, 10.1]
+    region["registration_residual_uncertainty_evaluation"]["point_results"][3]["residual_upper_coverage_limit_mm"] = 0.11
     _write_batch(portal_path, portal)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
@@ -543,10 +562,22 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_tolerance_mm", "access_registration_evidence_reference",
         "access_registration_authority", "access_registration_tolerance_source_reference",
         "access_registration_point_ids", "access_registration_point_residuals_mm",
+        "access_registration_uncertainty_evaluation_status",
+        "access_registration_uncertainty_evaluation_method",
+        "access_registration_uncertainty_model_reference",
+        "access_registration_uncertainty_evaluation_reference",
+        "access_registration_uncertainty_review_authority",
+        "access_registration_uncertainty_coverage_probability",
+        "access_registration_uncertainty_coverage_scope",
+        "access_registration_uncertainty_decision_rule",
+        "access_registration_uncertainty_decision_rule_source_reference",
+        "access_registration_point_residual_upper_coverage_limits_mm",
     ):
         assert name in rows[0]
     assert rows[0]["access_registration_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
     assert rows[0]["access_registration_point_count"] == "0"
+    assert rows[0]["access_registration_uncertainty_evaluation_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
+    assert rows[0]["access_registration_point_residual_upper_coverage_limits_mm"] == "[]"
 
 
 def test_duplicate_registration_coordinates_are_rejected_even_with_unique_ids(tmp_path):
@@ -579,11 +610,87 @@ def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidd
     result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
     assert result["geometry_result"] == "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
-    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_status"] == "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
     assert abs(info["registration_max_residual_mm"] - 0.005) < 1e-12
     assert abs(info["registration_rms_residual_mm"] - 0.0025) < 1e-12
     assert info["registration_point_residuals_mm"][-1]["point_id"] == "P4"
     assert abs(info["registration_point_residuals_mm"][-1]["residual_mm"] - 0.005) < 1e-12
+
+
+def test_registration_is_blocked_without_a_residual_uncertainty_evaluation(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region.pop("registration_residual_uncertainty_evaluation")
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_status"] == "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    assert info["registration_uncertainty_evaluation_status"] == "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    assert "access_region.registration_residual_uncertainty_evaluation" in result["missing_fields"]
+    assert info["transform_applied"] is False
+    assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_upper_coverage_limit_above_tolerance_blocks_registration_even_when_residual_passes(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"]["point_results"][2]["residual_upper_coverage_limit_mm"] = 0.021
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_max_residual_mm"] == 0.0
+    assert info["registration_status"] == "REGISTRATION_RESIDUAL_UNCERTAINTY_EXCEEDS_TOLERANCE"
+    assert "ACCESS_REGION_TRANSFORM_REGISTRATION_RESIDUAL_UNCERTAINTY_EXCEEDS_TOLERANCE" in result["issues"]
+    assert info["transform_applied"] is False
+    assert result["minimum_aabb_separation_mm"] is None
+
+
+def test_invalid_residual_coverage_result_below_observed_residual_is_rejected(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    portal, portal_path = _read_batch(audit, region, "portal")
+    portal["measurements"][3]["xyz_mm"] = [20.005, 0, 10]
+    region["registration_residual_uncertainty_evaluation"]["point_results"][3]["residual_upper_coverage_limit_mm"] = 0.004
+    _write_batch(portal_path, portal)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_RESIDUAL_UPPER_COVERAGE_LIMIT_BELOW_OBSERVED_RESIDUAL:P4" in result["issues"]
+    assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_invalid_uncertainty_evaluation_method_or_coverage_probability_is_rejected(tmp_path):
+    for field, value, expected_issue in (
+        ("evaluation_method", ["MONTE_CARLO"], "INVALID_REGISTRATION_RESIDUAL_UNCERTAINTY_EVALUATION_METHOD"),
+        ("coverage_probability", 1.0, "INVALID_REGISTRATION_RESIDUAL_COVERAGE_PROBABILITY"),
+        ("coverage_scope", "INDIVIDUAL_POINT_ONLY", "UNSUPPORTED_REGISTRATION_RESIDUAL_COVERAGE_SCOPE"),
+    ):
+        audit = module()
+        check = valid_check()
+        case_dir = tmp_path / field
+        case_dir.mkdir()
+        region = _local_registration_region(audit, case_dir)
+        region["registration_residual_uncertainty_evaluation"][field] = value
+        check["access_region"] = region
+        result = audit.audit_check(check, "A", 0)
+        assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+        assert f"ACCESS_REGION_{expected_issue}" in result["issues"]
+        assert result["access_coordinate_transform"]["transform_applied"] is False
+
+
+def test_missing_per_point_coverage_evaluation_blocks_transform(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["registration_residual_uncertainty_evaluation"]["point_results"].pop()
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
+    assert result["access_coordinate_transform"]["registration_status"] == "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION"
+    assert result["access_coordinate_transform"]["transform_applied"] is False
 
 
 def test_manual_registration_point_pairs_are_not_accepted_as_quality_audited_inputs(tmp_path):
@@ -619,7 +726,7 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     check["access_region"] = _local_registration_region(audit, tmp_path)
     result = audit.audit_check(check, "A", 0)
     info = result["access_coordinate_transform"]
-    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert info["registration_status"] == "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
     assert info["registration_point_local_evidence_references"] == [
         "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1",
         "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p2",
@@ -641,6 +748,12 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["local_maximum_estimated_uncertainty_mm"] == 0.2
     assert info["local_maximum_estimated_uncertainty_type"] == "STANDARD_UNCERTAINTY"
     assert info["local_uncertainty_limit_source_reference"] == "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#uncertainty-limit"
+    assert info["registration_uncertainty_evaluation_status"] == "EVALUATED_REVIEW_REQUIRED"
+    assert info["registration_uncertainty_evaluation_method"] == "MONTE_CARLO"
+    assert info["registration_uncertainty_coverage_probability"] == 0.95
+    assert info["registration_uncertainty_coverage_scope"] == "JOINT_ALL_REGISTRATION_POINT_RESIDUALS"
+    assert info["registration_uncertainty_decision_rule"] == "UPPER_COVERAGE_LIMIT_WITHIN_TOLERANCE"
+    assert info["registration_point_residual_upper_coverage_limits_mm"] == [0.015] * 4
     assert info["registration_point_residuals_mm"][0] == {
         "point_id": "P1",
         "evidence_reference": "local:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1|portal_global:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
@@ -655,6 +768,8 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
         "local_uncertainty_coverage_factor": None,
         "portal_global_uncertainty_coverage_factor": None,
         "residual_mm": 0.0,
+        "residual_upper_coverage_limit_mm": 0.015,
+        "residual_uncertainty_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-residual-model.md#P1",
     }
 
 
