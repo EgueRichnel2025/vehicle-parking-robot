@@ -1,0 +1,60 @@
+{
+  "study": "tr24x5_v3_mounting_foot_joint_visual_audit_v1",
+  "status": "VISUAL_SOLID_FOOT_BLOCKS_AND_SEPARATE_CYLINDERS_ONLY_NO_HOLE_OR_FASTENER_JOINT_DEFINED",
+  "source_builder": "cad/robot/builders/build_tr24x5_shaft_bearing_detail_v1.py",
+  "source_line_ranges": {
+    "box_builder": [
+      78,
+      86
+    ],
+    "cylinder_builder": [
+      67,
+      76
+    ],
+    "bearing_foot_builder": [
+      119,
+      162
+    ],
+    "paired_bearing_foot_builder": [
+      165,
+      175
+    ]
+  },
+  "source_checks": {
+    "box_builder_uses_primitive_cube": true,
+    "box_builder_assigns_full_solid_dimensions": true,
+    "box_builder_adds_bevel_modifier": true,
+    "cylinder_builder_uses_solid_primitive": true,
+    "bearing_mount_foot_uses_solid_box": true,
+    "bearing_foot_fasteners_are_separate_cylinders": true,
+    "paired_foot_uses_solid_box": true,
+    "paired_foot_fasteners_are_separate_cylinders": true,
+    "no_boolean_difference_operation_in_foot_functions": true
+  },
+  "foot_geometry_generation": {
+    "single_bearing_axis_Y": "A solid box is generated with dimensions 78 x 26 x 14 mm.",
+    "single_bearing_axis_other": "A solid box is generated with dimensions 26 x 78 x 14 mm.",
+    "paired_housing_axis_Y": "A solid box is generated with dimensions 78 x (housing_width+8) x 14 mm.",
+    "paired_housing_axis_other": "A solid box is generated with dimensions (housing_width+8) x 78 x 14 mm.",
+    "box_creation": "primitive cube with assigned dimensions and a bevel modifier; no subtractive hole operation in these foot-generation functions."
+  },
+  "fastener_visual_generation": {
+    "primitive": "separate solid cylinder mesh",
+    "radius_mm": 3.0,
+    "depth_mm": 6.0,
+    "vertex_count": 24,
+    "axis": "module vertical Z",
+    "pattern": "two visuals spaced 56 mm centre-to-centre along the foot's long direction",
+    "position_axis_Y_shaft": "X offsets -28 and +28 mm from the foot centre",
+    "position_axis_X_shaft": "Y offsets -28 and +28 mm from the foot centre",
+    "vertical_centre": "6 mm above the foot centre; cylinder extends through the visual top surface and overlaps the solid foot mesh. It is not a modeled bolt inserted into a bore."
+  },
+  "not_modelled": [
+    "Through-holes, counterbores, countersinks, tapped holes or threaded inserts.",
+    "Bolt shanks, threads, heads, nuts, washers or clamping grip length.",
+    "Actual fastener size/class, material, preload and tightening torque.",
+    "Welds, weld preparation, procedure, throat size or inspection.",
+    "Friction/contact, support stiffness and a six-component interface wrench."
+  ],
+  "decision": "Do not treat the current 6 mm cylinders as M6 fasteners or the feet as a bolted joint. The mechanical connection must be designed from actual interface loads, material and manufacturing constraints before local plate FEA."
+}
