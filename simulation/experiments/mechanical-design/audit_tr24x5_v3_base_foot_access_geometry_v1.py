@@ -607,7 +607,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             "This is an axis-aligned bounding-box broad-phase screen, not an exact CAD solid collision or ray/visibility analysis.",
             "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform and four or more corresponding registration-point pairs.",
             "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. Registration point residuals are checked against a sourced tolerance before all eight AABB corners are transformed.",
-            "The audit reports maximum and RMS registration residuals but cannot independently certify datum identity, calibration or the provenance of physical measurements.",
+            "The audit reports maximum and RMS registration residuals plus dimensionless local/portal datum-spread diagnostics; spread indices have no acceptance threshold and cannot certify datum identity, calibration or measurement provenance.",
             "AABB overlap can be a conservative false positive. An AABB clearance pass is only a lower-bound geometry result and still needs an exact CAD/process review.",
             "The audit checks evidence metadata and arithmetic consistency, but does not independently verify source drawings, measurements, tools or process qualifications.",
             "No geometry pass authorizes structural design, welding, lifting, fabrication or loading.",
