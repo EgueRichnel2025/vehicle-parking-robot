@@ -75,6 +75,7 @@ def test_readiness_report_exposes_base_frame_proxy_interference_and_floor_gap():
     assert geometry['minimum_bearing_foot_to_plate_outer_edge_clearance_mm']==42.0
     assert geometry['rail_to_transverse_proxy_overlap_count']==4
     assert geometry['transverse_to_upright_geometric_contact_count']==2
+    assert geometry['base_foot_interface_definition_slot_count']==2
     assert geometry['base_foot_proxy_interference_count']==6
     assert geometry['base_foot_proxy_interference_member_groups']=={'longitudinal_base':4,'transverse_base':2}
     assert geometry['base_foot_proxy_interference_dimensions_xyz_mm']==[[80.0,680.0,15.0],[80.0,680.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0]]
@@ -115,7 +116,7 @@ def test_readiness_report_separates_interface_geometry_from_structural_joint_def
     assert summary['longitudinal_to_transverse_base']=={'interface_count':4,'connection_method_missing_count':4}
     assert summary['base_transverse_to_upright']=={'interface_count':2,'connection_method_missing_count':2}
     assert summary['upper_crosshead_to_upright']=={'interface_count':2,'connection_method_missing_count':2}
-    assert summary['base_foot_to_frame_proxy']=={'interface_count':6,'structural_joint_design_count':0}
+    assert summary['base_foot_to_frame']=={'interface_count':2,'connection_method_missing_count':2,'proxy_interaction_count':6,'structural_joint_design_count':0}
     assert summary['foundation_anchor_marker_references']=={'visual_marker_count':4,'actual_anchor_definitions_present_count':0}
     assert summary['member_section_register']=={'proxy_member_count':9,'selected_structural_section_count':0}
     assert summary['status']=='GEOMETRY_REGISTERED_STRUCTURAL_CONNECTION_DEFINITIONS_MISSING'

@@ -39,6 +39,7 @@ def geometry_summary(register):
   "transverse_to_upright_geometric_contact_count":len(frame["transverse_member_to_upright_interfaces"]),
   "upper_crosshead_to_upright_proxy_overlap_count":len(frame["upper_crosshead_to_upright_interfaces"]),
   "upper_crosshead_to_upright_proxy_overlap_dimensions_xyz_mm":[x["proxy_overlap_dimensions_xyz_mm"] for x in frame["upper_crosshead_to_upright_interfaces"]],
+  "base_foot_interface_definition_slot_count":len(frame["base_foot_to_frame_interfaces"]),
   "base_foot_proxy_interference_count":len(foot_overlaps),
   "base_foot_proxy_interference_dimensions_xyz_mm":sorted(x["proxy_overlap_dimensions_xyz_mm"] for x in foot_overlaps),
   "base_foot_proxy_interference_member_groups":{group:sum(x["base_member_group"]==group for x in foot_overlaps) for group in sorted({x["base_member_group"] for x in foot_overlaps})},
@@ -62,7 +63,12 @@ def interface_definition_summary(register):
   "longitudinal_to_transverse_base":{"interface_count":len(frame["rail_to_transverse_member_interfaces"]),"connection_method_missing_count":undefined(frame["rail_to_transverse_member_interfaces"])},
   "base_transverse_to_upright":{"interface_count":len(frame["transverse_member_to_upright_interfaces"]),"connection_method_missing_count":undefined(frame["transverse_member_to_upright_interfaces"])},
   "upper_crosshead_to_upright":{"interface_count":len(frame["upper_crosshead_to_upright_interfaces"]),"connection_method_missing_count":undefined(frame["upper_crosshead_to_upright_interfaces"])},
-  "base_foot_to_frame_proxy":{"interface_count":len(frame["base_member_to_foot_envelope_interactions"]),"structural_joint_design_count":0},
+  "base_foot_to_frame":{
+   "interface_count":len(frame["base_foot_to_frame_interfaces"]),
+   "connection_method_missing_count":undefined(frame["base_foot_to_frame_interfaces"]),
+   "proxy_interaction_count":len(frame["base_member_to_foot_envelope_interactions"]),
+   "structural_joint_design_count":sum(x.get("joint_definition",{}).get("connection_method") is not None for x in frame["base_foot_to_frame_interfaces"])
+  },
   "foundation_anchor_marker_references":{"visual_marker_count":len(marker_refs),"actual_anchor_definitions_present_count":sum(bool(x.get("anchor_definition",{}).get("anchor_type_and_specification")) for x in marker_refs)},
   "member_section_register":{"proxy_member_count":len(frame["members"]),"selected_structural_section_count":0},
   "status":"GEOMETRY_REGISTERED_STRUCTURAL_CONNECTION_DEFINITIONS_MISSING"
