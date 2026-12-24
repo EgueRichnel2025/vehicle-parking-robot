@@ -18,7 +18,21 @@ OUT_JSON = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.json"
 OUT_CSV = OUT_DIR / "tr24x5_v3_base_foot_access_geometry_audit_v1.csv"
 
 VERIFIED_AUTHORITIES = {"MEASURED_ON_HARDWARE", "RELEASED_CAD", "AS_BUILT_VERIFIED"}
+TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
+TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
+
+
+def empty_frame_info() -> dict[str, Any]:
+    return {
+        "source_coordinate_frame": None,
+        "target_coordinate_frame": TARGET_COORDINATE_FRAME,
+        "transform_applied": False,
+        "transform_reference": None,
+        "transform_authority": None,
+        "bounds_min_xyz_mm_in_portal_frame": None,
+        "bounds_max_xyz_mm_in_portal_frame": None,
+    }
 
 
 def is_filled(value: Any) -> bool:
@@ -33,11 +47,78 @@ def is_filled(value: Any) -> bool:
     return True
 
 
-def parse_bounds(region: Any, label: str) -> tuple[list[float] | None, list[float] | None, list[str], list[str]]:
+def _determinant_3x3(matrix: list[list[float]]) -> float:
+    return (
+        matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
+        - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
+        + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0])
+    )
+
+
+def transform_aabb_to_portal_frame(
+    bounds_min: list[float], bounds_max: list[float], transform: Any,
+) -> tuple[list[float] | None, list[float] | None, list[str]]:
+    """Transform all eight corners of a local AABB using a rigid 4x4 local-to-portal matrix.
+
+    Matrix convention: row-major homogeneous transform, column-vector points, millimetres;
+    ``p_portal = R @ p_local + t``. Scale, shear, reflection and projective transforms are rejected.
+    """
+    issues: list[str] = []
+    if not isinstance(transform, list) or len(transform) != 4 or any(
+        not isinstance(row, list) or len(row) != 4 for row in transform
+    ):
+        return None, None, ["INVALID_LOCAL_TO_PORTAL_TRANSFORM_SHAPE"]
+    matrix: list[list[float]] = []
+    for row in transform:
+        values: list[float] = []
+        for value in row:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                return None, None, ["INVALID_LOCAL_TO_PORTAL_TRANSFORM_VALUE"]
+            values.append(float(value))
+        matrix.append(values)
+    if any(not math.isclose(matrix[3][i], expected, rel_tol=0.0, abs_tol=1e-12)
+           for i, expected in enumerate((0.0, 0.0, 0.0, 1.0))):
+        return None, None, ["LOCAL_TO_PORTAL_TRANSFORM_NOT_HOMOGENEOUS_AFFINE"]
+
+    rotation = [row[:3] for row in matrix[:3]]
+    for row in range(3):
+        for column in range(3):
+            dot = sum(rotation[k][row] * rotation[k][column] for k in range(3))
+            expected = 1.0 if row == column else 0.0
+            if not math.isclose(dot, expected, rel_tol=0.0, abs_tol=TRANSFORM_TOLERANCE):
+                issues.append("LOCAL_TO_PORTAL_ROTATION_NOT_ORTHONORMAL")
+                break
+        if issues:
+            break
+    determinant = _determinant_3x3(rotation)
+    if not math.isclose(determinant, 1.0, rel_tol=0.0, abs_tol=TRANSFORM_TOLERANCE):
+        issues.append("LOCAL_TO_PORTAL_ROTATION_NOT_PROPER_RIGHT_HANDED")
+    if issues:
+        return None, None, sorted(set(issues))
+
+    corners = [
+        [x, y, z]
+        for x in (bounds_min[0], bounds_max[0])
+        for y in (bounds_min[1], bounds_max[1])
+        for z in (bounds_min[2], bounds_max[2])
+    ]
+    transformed = [
+        [sum(rotation[i][j] * point[j] for j in range(3)) + matrix[i][3] for i in range(3)]
+        for point in corners
+    ]
+    portal_min = [min(point[axis] for point in transformed) for axis in range(3)]
+    portal_max = [max(point[axis] for point in transformed) for axis in range(3)]
+    return portal_min, portal_max, []
+
+
+def parse_bounds(
+    region: Any, label: str,
+) -> tuple[list[float] | None, list[float] | None, list[str], list[str], dict[str, Any]]:
     missing: list[str] = []
     issues: list[str] = []
+    frame_info = empty_frame_info()
     if not isinstance(region, dict):
-        return None, None, [f"{label}"], [f"{label.upper()}_NOT_AN_OBJECT"]
+        return None, None, [f"{label}"], [f"{label.upper()}_NOT_AN_OBJECT"], frame_info
     for field in ("id", "source_reference"):
         if not is_filled(region.get(field)):
             missing.append(f"{label}.{field}")
@@ -65,7 +146,46 @@ def parse_bounds(region: Any, label: str) -> tuple[list[float] | None, list[floa
         for axis, (lo, hi) in enumerate(zip(parsed[0], parsed[1])):
             if lo > hi:
                 issues.append(f"{label.upper()}_MIN_EXCEEDS_MAX_AXIS_{axis}")
-    return (parsed[0] or None), (parsed[1] or None), missing, issues
+
+    coordinate_frame = region.get("coordinate_frame")
+    if not isinstance(coordinate_frame, str) or not coordinate_frame.strip():
+        missing.append(f"{label}.coordinate_frame")
+    else:
+        coordinate_frame = coordinate_frame.strip()
+        frame_info["source_coordinate_frame"] = coordinate_frame
+    transform = region.get("transform_to_v3_portal_global")
+    transform_reference = region.get("transform_reference")
+    transform_authority = region.get("transform_authority")
+    frame_info["transform_reference"] = transform_reference
+    frame_info["transform_authority"] = transform_authority
+
+    if isinstance(coordinate_frame, str) and coordinate_frame == TARGET_COORDINATE_FRAME:
+        if is_filled(transform) or is_filled(transform_reference) or is_filled(transform_authority):
+            issues.append(f"{label.upper()}_UNEXPECTED_TRANSFORM_FOR_PORTAL_GLOBAL_FRAME")
+    elif isinstance(coordinate_frame, str) and coordinate_frame.strip():
+        if not is_filled(transform):
+            missing.append(f"{label}.transform_to_v3_portal_global")
+        if not is_filled(transform_reference):
+            missing.append(f"{label}.transform_reference")
+        if transform_authority in (None, "", "NOT_VERIFIED"):
+            missing.append(f"{label}.transform_authority")
+        elif transform_authority not in VERIFIED_AUTHORITIES:
+            issues.append(f"{label.upper()}_TRANSFORM_AUTHORITY_NOT_VERIFIED")
+        if transform is not None and len(parsed[0]) == 3 and len(parsed[1]) == 3 and all(
+            lo <= hi for lo, hi in zip(parsed[0], parsed[1])
+        ):
+            transformed_min, transformed_max, transform_issues = transform_aabb_to_portal_frame(
+                parsed[0], parsed[1], transform
+            )
+            issues.extend(f"{label.upper()}_{item}" for item in transform_issues)
+            if transformed_min is not None and transformed_max is not None:
+                parsed = [transformed_min, transformed_max]
+                frame_info["transform_applied"] = True
+
+    if len(parsed[0]) == 3 and len(parsed[1]) == 3 and not issues:
+        frame_info["bounds_min_xyz_mm_in_portal_frame"] = parsed[0]
+        frame_info["bounds_max_xyz_mm_in_portal_frame"] = parsed[1]
+    return (parsed[0] or None), (parsed[1] or None), missing, issues, frame_info
 
 
 def aabb_clearance(
@@ -106,6 +226,8 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
             "geometry_result": "INVALID_INPUT",
             "missing_fields": ["check object"], "issues": ["CHECK_NOT_AN_OBJECT"],
             "minimum_aabb_separation_mm": None, "required_clearance_mm": None,
+            "access_coordinate_transform": empty_frame_info(),
+            "obstruction_coordinate_transform": empty_frame_info(),
         }
     missing: list[str] = []
     issues: list[str] = []
@@ -143,9 +265,11 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
             "minimum_aabb_separation_mm": None,
             "required_clearance_mm": None,
             "aabb_metrics": None,
+            "access_coordinate_transform": empty_frame_info(),
+            "obstruction_coordinate_transform": empty_frame_info(),
         }
-    access_min, access_max, access_missing, access_issues = parse_bounds(check.get("access_region"), "access_region")
-    obstacle_min, obstacle_max, obstacle_missing, obstacle_issues = parse_bounds(check.get("obstruction_region"), "obstruction_region")
+    access_min, access_max, access_missing, access_issues, access_frame = parse_bounds(check.get("access_region"), "access_region")
+    obstacle_min, obstacle_max, obstacle_missing, obstacle_issues, obstacle_frame = parse_bounds(check.get("obstruction_region"), "obstruction_region")
     missing.extend(access_missing + obstacle_missing)
     issues.extend(access_issues + obstacle_issues)
     required = check.get("required_clearance_mm")
@@ -186,6 +310,8 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         "minimum_aabb_separation_mm": metrics["minimum_aabb_separation_mm"] if metrics else None,
         "required_clearance_mm": float(required) if isinstance(required, (int, float)) and not isinstance(required, bool) else None,
         "aabb_metrics": metrics,
+        "access_coordinate_transform": access_frame,
+        "obstruction_coordinate_transform": obstacle_frame,
     }
 
 
@@ -194,10 +320,15 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         a["code"]: {"id": a["id"], "criteria": {c["id"] for c in a["checks"]}}
         for a in review.get("architectures", [])
     }
+    declared_frame = data.get("coordinate_frame") if isinstance(data.get("coordinate_frame"), dict) else {}
+    if declared_frame.get("name") != TARGET_COORDINATE_FRAME:
+        schema_issues_frame = ["TARGET_COORDINATE_FRAME_MISMATCH"]
+    else:
+        schema_issues_frame = []
     architectures = data.get("architectures") if isinstance(data.get("architectures"), list) else []
     seen_codes: list[str] = []
     results: list[dict[str, Any]] = []
-    schema_issues: list[str] = []
+    schema_issues: list[str] = list(schema_issues_frame)
     all_checks: list[dict[str, Any]] = []
     for architecture in architectures:
         if not isinstance(architecture, dict):
@@ -244,6 +375,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
     status = "GEOMETRY_ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if geometrically_closed else "BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY"
     return {
         "schema": "tr24x5_v3_base_foot_access_geometry_audit_v1",
+        "target_coordinate_frame": TARGET_COORDINATE_FRAME,
         "source": str(SOURCE.relative_to(ROOT)),
         "intake_status": data.get("status", "UNKNOWN"),
         "architecture_count": len(results),
@@ -262,7 +394,8 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         "loading_release": False,
         "limitations": [
             "This is an axis-aligned bounding-box broad-phase screen, not an exact CAD solid collision or ray/visibility analysis.",
-            "Access and obstruction bounds must fully enclose the real geometry in the same verified coordinate frame; otherwise a reported clearance is not trustworthy.",
+            "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform.",
+            "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. All eight AABB corners are transformed before recomputing the enclosing portal-frame AABB.",
             "AABB overlap can be a conservative false positive. An AABB clearance pass is only a lower-bound geometry result and still needs an exact CAD/process review.",
             "The audit checks evidence metadata and arithmetic consistency, but does not independently verify source drawings, measurements, tools or process qualifications.",
             "No geometry pass authorizes structural design, welding, lifting, fabrication or loading.",
@@ -277,7 +410,7 @@ def build() -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "missing_fields", "issues"]
+        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "missing_fields", "issues"]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
@@ -289,6 +422,12 @@ def build() -> dict[str, Any]:
                     "geometry_result": check["geometry_result"],
                     "minimum_aabb_separation_mm": check["minimum_aabb_separation_mm"],
                     "required_clearance_mm": check["required_clearance_mm"],
+                    "access_source_coordinate_frame": check["access_coordinate_transform"]["source_coordinate_frame"],
+                    "access_transform_applied": check["access_coordinate_transform"]["transform_applied"],
+                    "access_transform_reference": check["access_coordinate_transform"]["transform_reference"],
+                    "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
+                    "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
+                    "obstruction_transform_reference": check["obstruction_coordinate_transform"]["transform_reference"],
                     "missing_fields": ";".join(check["missing_fields"]),
                     "issues": ";".join(check["issues"]),
                 })

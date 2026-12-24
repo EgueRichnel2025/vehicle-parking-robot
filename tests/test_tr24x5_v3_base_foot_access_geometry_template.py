@@ -26,6 +26,12 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
             assert check["access_region"]["bounds_max_xyz_mm"] is None
             assert check["obstruction_region"]["bounds_min_xyz_mm"] is None
             assert check["obstruction_region"]["bounds_max_xyz_mm"] is None
+            for region_name in ("access_region", "obstruction_region"):
+                region = check[region_name]
+                assert region["coordinate_frame"] == "V3_PORTAL_GLOBAL"
+                assert region["transform_to_v3_portal_global"] is None
+                assert region["transform_reference"] is None
+                assert region["transform_authority"] is None
             assert check["required_clearance_mm"] is None
             assert check["evidence_references"] == []
 
@@ -34,6 +40,7 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     data = json.loads(TEMPLATE.read_text(encoding="utf-8"))
     instructions = " ".join(data["instructions"]).lower()
     assert "swept envelope" in instructions
-    assert "same coordinate frame" in instructions
+    assert "coordinate_frame" in instructions
+    assert "row-major 4x4 homogeneous matrix" in instructions
     assert "requirement_source_reference" in json.dumps(data)
     assert "false positive" in instructions
