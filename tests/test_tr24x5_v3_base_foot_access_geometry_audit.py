@@ -2433,6 +2433,15 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id"] is None
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id"] is None
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_robust_regression_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_huber_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_huber_downweighted_pair_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_huber_minimum_pair_weight"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_huber_relative_coefficient_change"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_ransac_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_ransac_consensus_pair_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"] == []
+    assert metrics["registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"

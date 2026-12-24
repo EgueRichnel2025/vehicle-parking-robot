@@ -104,6 +104,15 @@ def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
         "registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": None,
         "registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": None,
         "registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": None,
+        "registration_paired_cross_frame_repeatability_robust_regression_status": None,
+        "registration_paired_cross_frame_repeatability_huber_status": None,
+        "registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": None,
+        "registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": None,
+        "registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": None,
+        "registration_paired_cross_frame_repeatability_ransac_status": None,
+        "registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": None,
+        "registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": None,
+        "registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": None,
         "registration_paired_cross_frame_repeatability_change_point_status": None,
         "registration_paired_cross_frame_repeatability_change_point_diagnostics": None,
         "registration_paired_cross_frame_repeatability_sequential_dependence_status": None,
@@ -1164,6 +1173,42 @@ def _evaluate_optional_paired_cross_frame_repeatability_campaign(
         ),
         "registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": (
             candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("maximum_cross_frame_residual_covariance_change_pair_id")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_robust_regression_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("downweighted_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": (
+            min((item.get("weight", 1.0) for item in candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("pair_weights", [])), default=None)
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("relative_coefficient_frobenius_change_vs_ols")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("consensus_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("candidate_non_consensus_pair_ids", [])
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("refitted_model") or {}).get("relative_coefficient_frobenius_change_vs_ols")
             if isinstance(candidate, dict) else None
         ),
         "registration_paired_cross_frame_repeatability_change_point_status": candidate.get("change_point_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
@@ -2761,6 +2806,15 @@ def build() -> dict[str, Any]:
             "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id",
             "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id",
             "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id",
+            "access_registration_paired_cross_frame_repeatability_robust_regression_status",
+            "access_registration_paired_cross_frame_repeatability_huber_status",
+            "access_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count",
+            "access_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight",
+            "access_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change",
+            "access_registration_paired_cross_frame_repeatability_ransac_status",
+            "access_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count",
+            "access_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids",
+            "access_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change",
             "access_registration_paired_cross_frame_repeatability_change_point_status",
             "access_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "access_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -2946,6 +3000,15 @@ def build() -> dict[str, Any]:
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id",
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id",
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_robust_regression_status",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_status",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_status",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_status",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -3170,6 +3233,15 @@ def build() -> dict[str, Any]:
                     "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id"],
                     "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id"],
                     "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_robust_regression_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_robust_regression_status"],
+                    "access_registration_paired_cross_frame_repeatability_huber_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_status"],
+                    "access_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_downweighted_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_minimum_pair_weight"],
+                    "access_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_relative_coefficient_change"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_status"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_consensus_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"], ensure_ascii=False, separators=(",", ":")) if check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"] is not None else "",
+                    "access_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change"],
                     "access_registration_paired_cross_frame_repeatability_change_point_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "access_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
@@ -3383,6 +3455,15 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id"],
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id"],
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_robust_regression_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_robust_regression_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_downweighted_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_minimum_pair_weight"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_relative_coefficient_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_consensus_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"], ensure_ascii=False, separators=(",", ":")) if check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"] is not None else "",
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
