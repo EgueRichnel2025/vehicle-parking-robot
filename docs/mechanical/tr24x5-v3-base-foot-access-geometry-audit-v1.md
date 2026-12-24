@@ -14,6 +14,14 @@ L'audit transporte pour chaque datum et chaque repère `repeatability_sample_cov
 
 Ces matrices restent des **candidates locales de répétabilité**. Elles ne sont pas ajoutées automatiquement au modèle Monte Carlo : les groupes par point ne fournissent pas à eux seuls les covariances entre points, ni les covariances communes entre les relevés local et portail-global (instrument, stationnement, datum, corrections partagées). Le rapport expose `registration_repeatability_covariance_source_model_status = CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW` quand de tels candidats sont disponibles. Avant leur promotion, il faut établir la covariance conjointe ou justifier et documenter les indépendances, traiter les effets communs dans un même bloc, choisir la distribution avec preuves et obtenir une revue métrologique.
 
+## Covariance empirique conjointe entre datums
+
+Le module `tr24x5_v3_joint_datum_repeatability_v1.py` fournit une voie de collecte distincte pour estimer les corrélations empiriques entre datums. Contrairement aux covariances locales par point, il prend des **campagnes complètes répétées** : chaque ronde doit réobserver exactement le même réseau de datums, une fois chacun, dans un ordre XYZ canonique. Une ronde incomplète, un doublon, un identifiant cible répété ou des conditions différentes entre rondes bloquent la matrice entière.
+
+Les rondes doivent partager date, session, opérateur, instrument, méthode, référence des conditions et repère. La référence `round_independence_evidence_reference` doit expliquer pourquoi chaque ronde constitue une réacquisition indépendante du réseau ; une simple relecture d'une cible sans réinitialisation/reprise du montage n'est pas automatiquement indépendante. Le module calcule la moyenne et la covariance empirique non biaisée de dimension `3 × nombre_de_datums`, la matrice de corrélation, les degrés de liberté et le rang observé. Le rang maximal est `min(nombre_de_rondes - 1, dimension)` : deux ou trois rondes ne peuvent donc pas identifier une covariance complète d'un grand réseau.
+
+Le résultat est strictement `CANDIDATE_REQUIRES_METROLOGIST_REVIEW`, jamais une source d'incertitude approuvée. Un axe à variance observée nulle bloque sa promotion. La covariance empirique ne sépare pas les effets systématiques (étalonnage, datum, échelle, thermique, alignement), ne démontre pas la normalité et ne justifie pas à elle seule l'indépendance des rondes. Le formulaire vierge est `simulation/inputs/mechanical-design/tr24x5_v3_joint_datum_repeatability_input_template_v1.json` ; le module et ses tests sont `simulation/experiments/mechanical-design/tr24x5_v3_joint_datum_repeatability_v1.py` et `tests/test_tr24x5_v3_joint_datum_repeatability.py`.
+
 ## Objectif
 
 Compléter la grille qualitative de montage et d’inspection par une première vérification spatiale reproductible. Pour chaque critère, le relevé peut fournir :
