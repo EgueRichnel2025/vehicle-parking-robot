@@ -1,0 +1,90 @@
+{
+  "study": "tr24x5_synchronized_drive_service_lock_v1",
+  "status": "SIMULATION_SCREEN_ONLY_NOT_A_HARDWARE_QUALIFICATION",
+  "engine": "MuJoCo 4.1.0",
+  "load_basis": {
+    "vehicle_mass_assumption_kg": 1600.0,
+    "front_fraction_assumption": 0.6,
+    "dynamic_factor_assumption": 1.5,
+    "corner_mass_kg": 720.0,
+    "corner_load_N": 7063.2
+  },
+  "synchronization": {
+    "architecture": "one motor on left screw; ideal 1:1 bevel-gear constraints to common cross-shaft and right screw",
+    "shaft_length_mm": 290.0,
+    "single_motor_count_per_wheel_cassette": 1,
+    "right_motor_actuator": "zero-gain monitor only; no torque contribution",
+    "one_sided_wedge_resistance_N": 150.0,
+    "max_shaft_to_screw_phase_error_deg": 0.10309320083577932,
+    "max_screw_wedge_mismatch_mm": 0.05219638504548596,
+    "limitations": [
+      "The shaft is a rigid kinematic body with ideal equalities; bevel-gear tooth contact, ratio error, backlash, shaft torsional stiffness, stress, bearing loads and failure are not modelled.",
+      "The right actuator is retained only as a zero-gain measurement channel for test compatibility; it is not a second motor."
+    ]
+  },
+  "packaging_screen": {
+    "tire_half_width_mm": 97.5,
+    "dog_pad_center_offset_mm": 191.5,
+    "dog_pad_inner_edge_mm": 179.5,
+    "wedge_track_outer_edge_mm": 175.0,
+    "nominal_dog_to_wedge_lateral_gap_mm": 4.5,
+    "nominal_dog_to_tire_sidewall_gap_mm": 82.0,
+    "status": "nominal geometry only; tolerance stack, deflection, assembly access and contamination clearances not verified"
+  },
+  "service_lock": {
+    "concept": "paired retractable support dogs under two carriage bearing lands",
+    "positive_vertical_load_path": "carriage lands -> dog top faces by solid contact -> dog slide joints/fixed base",
+    "dog_stroke_mm": 73.5,
+    "dog_spacing_centres_mm": 383.0,
+    "capture": "ideal dog-position constraints engaged only after both dogs reach the inserted position; not a detailed latch or retention hardware model",
+    "locked_carriage_drop_under_extra_load_mm": 0.8502978219425417,
+    "dog_contact_min_left_N": 4465.697829319312,
+    "dog_contact_min_right_N": 4465.697829319312,
+    "dog_contact_mean_left_N": 3420.22176939155,
+    "dog_contact_mean_right_N": 3420.22176939155,
+    "dog_contact_settled_mean_left_N": 4465.699795858728,
+    "dog_contact_settled_mean_right_N": 4465.699795858728,
+    "dog_contact_peak_left_N": 4474.224542826759,
+    "dog_contact_peak_right_N": 4474.224542826759,
+    "mean_total_dog_contact_N": 6840.4435387831,
+    "motor_torque_during_locked_service_max_Nm": 0.0,
+    "unloaded_follower_contact_peak_settled_sum_N": 0.0,
+    "extra_downward_force_on_carriage_N": 1000.0,
+    "limitations": [
+      "The service dogs are a concept geometry; dog root bending, bearing pressure, local crushing, frame tear-out, retention, wear, impact and fatigue are not calculated.",
+      "The end-position capture is an ideal equality constraint, not a physical over-centre latch, detent or keeper.",
+      "The model uses a rigid, single-corner payload without suspension, compliant tyre or full chassis transfer effects."
+    ]
+  },
+  "checks": {
+    "single_motor_drives_both_screws_through_common_shaft": true,
+    "right_side_actuator_is_zero_torque_monitor_only": true,
+    "wedge_translation_remains_synchronized_under_one_side_resistance": true,
+    "paired_service_dogs_fully_insert": true,
+    "both_dogs_contact_the_carriage_during_locked_service": true,
+    "dogs_carry_substantial_service_load": true,
+    "drive_motor_is_unpowered_during_locked_service": true,
+    "carriage_drop_under_lock_and_extra_downward_load_below_1mm": true,
+    "wedge_followers_unloaded_by_service_dogs": true,
+    "tire_stays_off_floor_while_locked": true,
+    "six_tire_support_contacts_maintained_while_locked": true,
+    "dogs_retract_after_drive_reassumes_load": true,
+    "mechanism_returns_to_floor": true,
+    "no_monitored_interference_contacts": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "The 720 kg corner load is generated from unverified historical assumptions (1,600 kg, 60/40 axle split, dynamic factor 1.5); it is not a measured vehicle load.",
+    "The simulation contains one wheel/corner only; there is no four-wheel chassis, suspension, tyre deformation, floor unevenness or two-robot coordination.",
+    "The common shaft is ideal and does not include real bevel gears, backlash, compliance, gear tooth strength or bearing life.",
+    "The service dogs are a contact-based concept only; their capture is represented by ideal constraints and their structural capacity is not assessed.",
+    "No independent full-stroke fall-arrest catch is included. A service dog at the raised position does not protect the carriage during the entire travel stroke.",
+    "No FEA, fabrication release, loaded vehicle translation or real lifting authorization is established."
+  ],
+  "outputs": {
+    "model": "simulation/models/sensitivity/tr24x5_synchronized_drive_service_lock_v1/tr24x5_synchronized_drive_service_lock_v1.xml",
+    "csv": "simulation/results/tr24x5_synchronized_drive_service_lock_v1/tr24x5_synchronized_drive_service_lock_v1.csv",
+    "summary": "simulation/results/tr24x5_synchronized_drive_service_lock_v1/tr24x5_synchronized_drive_service_lock_v1.json",
+    "render": "assets/renders/tr24x5_synchronized_drive_service_lock_v1/service_dogs_locked_concept_v1.png"
+  }
+}

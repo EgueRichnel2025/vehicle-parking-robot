@@ -1,0 +1,1380 @@
+{
+  "study": "tr24x5_reduced_cross_shaft_v1",
+  "status": "V3_BEVEL_LOAD_AND_CROSS_SHAFT_BEAM_TORSION_SCREEN_ONLY_NOT_SHAFT_OR_BEARING_VALIDATION",
+  "source_inputs": {
+    "V3_integrated_assembly": "cad/assemblies/vehicle-robot/tr24x5_dual_support_module_v3/tr24x5_dual_support_module_v3.json",
+    "bevel_ratio_architecture_screen": "simulation/results/tr24x5_bevel_ratio_architectures_v1/tr24x5_bevel_ratio_architectures_v1.json",
+    "V2_beam_and_SKF_functions": "simulation/experiments/mechanical-design/screen_tr24x5_bearing_load_screen_v2.py",
+    "preliminary_load_basis": "cad/reports/robot/wheel_lift_mechanism_sizing_v1.json"
+  },
+  "method": {
+    "beam_model": "Euler-Bernoulli 1D multi-support beam FEM; radial translation constrained at the bearing stations, rotations free.",
+    "gear_force_direction": "All three transverse mesh resultants are conservatively aligned in one bending plane; shaft self-weight is treated in an orthogonal plane.",
+    "bearing_pair_radial_resultant": "Algebraic resultant of central 7204 support reactions, vector-combined across gear-force and self-weight planes.",
+    "bearing_axial_signs": "Actual bevel hand/rotation direction is not fixed by this toothless envelope; mirrored side-pinion axial thrust is bracketed as cancelling or fully aligned with the central thrust.",
+    "torsion": "Pure Saint-Venant torsion of solid Ø18 mm round branches, 220 mm each, with the sum torque only on the short 16 mm central input segment."
+  },
+  "V3_geometry": {
+    "crossshaft_length_mm": 516.5,
+    "crossshaft_bounds_x_mm": [
+      -478.25,
+      38.25
+    ],
+    "crossshaft_diameter_mm": 18.0,
+    "crossshaft_supports_x_mm": [
+      -420.0,
+      -250.0,
+      -236.0,
+      -20.0
+    ],
+    "gear_stations_x_mm": [
+      -440.0,
+      -220.0,
+      0.0
+    ],
+    "output_branch_lengths_mm": [
+      220.0,
+      220.0
+    ],
+    "central_input_mesh_to_nearest_fixed_bearing_distance_mm": 16.0,
+    "outer_output_mesh_overhang_from_NU204_centres_mm": [
+      20.0,
+      20.0
+    ],
+    "lateral_reduction_ratio": 2.35,
+    "central_input_ratio": 1.0,
+    "total_path_efficiency_assumption": 0.85
+  },
+  "material_assumptions": {
+    "nominal_shear_modulus_GPa": 79.0,
+    "sensitivity_shear_modulus_GPa": [
+      70.0,
+      79.0,
+      82.0
+    ],
+    "young_modulus_GPa_for_beam": 210.0,
+    "material_status": "generic steel constants, no grade or allowable selected"
+  },
+  "load_cases": [
+    {
+      "case_id": "mujoco_420kg_sf2",
+      "case_name": "MuJoCo 420 kg/roue, SF=2 inclus",
+      "per_screw_output_torque_Nm": 1.9305,
+      "crossshaft_branch_torque_Nm": 0.8910303166359909,
+      "crossshaft_total_at_central_input_Nm": 1.7820606332719817,
+      "motor_input_torque_Nm": 1.9329161451814767,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 304.61217226023587,
+      "gear_loads": {
+        "left_lateral_pinion_station_x_minus440": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 1.9305,
+          "tangential_tooth_force_N": 54.76595744680852,
+          "pinion_radial_force_N": 18.34160647235508,
+          "pinion_axial_force_N": 7.804938924406415,
+          "gear_radial_force_N": 7.804938924406419,
+          "gear_axial_force_N": 18.341606472355075,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 56.13566773965613,
+          "Lewis_root_bending_gear_MPa": 45.21024343977238,
+          "Lewis_controlling_member_MPa": 56.13566773965613,
+          "resultant_tooth_force_N": 58.280714603255284,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "central_input_large_gear_station_x_minus220": {
+          "module_mm": 2.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 20,
+          "ratio": 1.0,
+          "pitch_cone_pinion_deg": 45.0,
+          "pitch_cone_gear_deg": 45.0,
+          "cone_distance_mm": 35.35533905932738,
+          "face_width_mm": 10.0,
+          "face_width_limit_mm_cone_distance_over_3": 11.785113019775793,
+          "pitch_diameter_pinion_mm": 50.0,
+          "pitch_diameter_gear_mm": 50.0,
+          "approx_outside_diameter_pinion_mm": 53.53553390593274,
+          "approx_outside_diameter_gear_mm": 53.53553390593274,
+          "pinion_axial_base_offset_mm": 25.000000000000004,
+          "pinion_axial_face_length_mm": 7.0710678118654755,
+          "gear_axial_base_offset_mm": 25.000000000000004,
+          "gear_axial_face_length_mm": 7.0710678118654755,
+          "torque_on_large_gear_Nm": 1.7820606332719817,
+          "tangential_tooth_force_N": 71.28242533087926,
+          "pinion_radial_force_N": 18.345659903874214,
+          "pinion_axial_force_N": 18.34565990387421,
+          "gear_radial_force_N": 18.345659903874214,
+          "gear_axial_force_N": 18.34565990387421,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.1084,
+          "Lewis_root_bending_pinion_MPa": 26.303477981874266,
+          "Lewis_root_bending_gear_MPa": 26.303477981874266,
+          "Lewis_controlling_member_MPa": 26.303477981874266,
+          "resultant_tooth_force_N": 75.85717260529563,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "right_lateral_pinion_station_x0": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 1.9305,
+          "tangential_tooth_force_N": 54.76595744680852,
+          "pinion_radial_force_N": 18.34160647235508,
+          "pinion_axial_force_N": 7.804938924406415,
+          "gear_radial_force_N": 7.804938924406419,
+          "gear_axial_force_N": 18.341606472355075,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 56.13566773965613,
+          "Lewis_root_bending_gear_MPa": 45.21024343977238,
+          "Lewis_controlling_member_MPa": 56.13566773965613,
+          "resultant_tooth_force_N": 58.280714603255284,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "left_right_lateral_transverse_resultant_N": 57.75573238261618,
+        "central_input_transverse_resultant_N": 73.60534897927593
+      },
+      "geometry": {
+        "crossshaft_span_mm": 516.5,
+        "crossshaft_x_bounds_mm": [
+          -478.25,
+          38.25
+        ],
+        "crossshaft_supports_x_mm": [
+          -420.0,
+          -250.0,
+          -236.0,
+          -20.0
+        ],
+        "crossshaft_gear_stations_x_mm": [
+          -440.0,
+          -220.0,
+          0.0
+        ],
+        "crossshaft_branch_length_mm": 220.0,
+        "crossshaft_diameter_mm": 18.0,
+        "lateral_pair_ratio": 2.35,
+        "central_pair_ratio": 1.0
+      },
+      "shaft_self_weight": {
+        "uniform_18mm_bar_mass_kg": 1.0317509422574882,
+        "uniform_weight_per_m_N_per_m": 19.59627636698153
+      },
+      "reactions": {
+        "gear_plane_N": {
+          "-420.0": -67.79247995084347,
+          "-250.0": 82.29746989787161,
+          "-236.0": -137.19809650497547,
+          "-20.0": -66.42370718656093
+        },
+        "weight_plane_N": {
+          "-420.0": -2.728333456888958,
+          "-250.0": 1.2383200763383262,
+          "-236.0": -5.637849923663991,
+          "-20.0": -2.993613439331339
+        },
+        "combined_radial_N": {
+          "-420.0": 67.84735913311212,
+          "-250.0": 82.30678579681353,
+          "-236.0": 137.31388508213698,
+          "-20.0": 66.49113172318646
+        },
+        "central_7204_pair_external_Fr_N": 55.076625393447536,
+        "max_local_7204_radial_reaction_N": 137.31388508213698,
+        "NU204_distal_radial_N": {
+          "left_NU204_x_minus420_N": 67.84735913311212,
+          "right_NU204_x_minus20_N": 66.49113172318646
+        }
+      },
+      "deflection": {
+        "gear_plane_max_abs_mm": 0.0036502537119095083,
+        "gear_plane_at_x_mm": 38.25,
+        "weight_plane_max_abs_mm": 0.00011298368673063125,
+        "weight_plane_at_x_mm": 38.25,
+        "vector_resultant_max_at_sampled_nodes_mm": 0.003652001844848437,
+        "vector_resultant_max_sampling_x_mm": 38.25
+      },
+      "axial_thrust_cases_for_central_7204_pair": {
+        "mirrored_side_axial_cancel_central_remains": 18.34565990387421,
+        "all_mesh_axial_thrusts_worst_aligned": 33.95553775268704
+      },
+      "bearing_checks": {
+        "SKF_7204_BEGA_DB_O_by_axial_case": {
+          "mirrored_side_axial_cancel_central_remains": {
+            "7204_pair_external_Fr_N": 55.076625393447536,
+            "7204_pair_external_Fa_N": 18.34565990387421,
+            "7204_pair_dynamic_equivalent_P_N": 65.16673834057835,
+            "7204_pair_static_equivalent_P0_N": 64.61636854346213,
+            "7204_pair_s0_screen": 252.25806351275108,
+            "max_local_beam_reaction_on_one_7204_N": 137.31388508213698,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 137.31388508213698,
+            "one_7204_upper_bound_P0_N": 137.31388508213698,
+            "one_7204_upper_bound_s0_screen": 59.353065388288435
+          },
+          "all_mesh_axial_thrusts_worst_aligned": {
+            "7204_pair_external_Fr_N": 55.076625393447536,
+            "7204_pair_external_Fa_N": 33.95553775268704,
+            "7204_pair_dynamic_equivalent_P_N": 73.75217115742541,
+            "7204_pair_static_equivalent_P0_N": 72.7335050248448,
+            "7204_pair_s0_screen": 224.10579545743238,
+            "max_local_beam_reaction_on_one_7204_N": 137.31388508213698,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 137.31388508213698,
+            "one_7204_upper_bound_P0_N": 137.31388508213698,
+            "one_7204_upper_bound_s0_screen": 59.353065388288435
+          }
+        },
+        "SKF_NU204_ECP_minimum_load_screen": {
+          "crossshaft_speed_rpm": 1504.893,
+          "minimum_load_N": 106.96320412676472,
+          "end_bearing_radial_reactions_N": {
+            "left_NU204_x_minus420_N": 67.84735913311212,
+            "right_NU204_x_minus20_N": 66.49113172318646
+          },
+          "left_over_minimum_ratio": 0.6343055977708423,
+          "right_over_minimum_ratio": 0.6216262149774999,
+          "meets_minimum_load_at_both_ends": false
+        }
+      },
+      "torsion_sensitivity_by_shear_modulus": {
+        "70": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 0.00027172350429349203,
+            "twist_deg": 0.015568609990521997,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00021623069431280553
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.3365454749539862,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.167175961624318,
+            "twist_rad": 0.00040758525644023804,
+            "twist_deg": 0.023352914985782996,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00032434604146920826
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 1.9761709403163057e-05,
+            "twist_deg": 0.0011322625447652362,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 1.5725868677294948e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.031137219981043993,
+          "left_right_relative_screw_twist_deg": 0.013249880842997443,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00018402612281940894
+        },
+        "79": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 0.00024076766203220815,
+            "twist_deg": 0.01379497087767772,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0001915968177455239
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.3365454749539862,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.167175961624318,
+            "twist_rad": 0.00036115149304831223,
+            "twist_deg": 0.020692456316516582,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00028739522661828585
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 1.7510375420524227e-05,
+            "twist_deg": 0.0010032706092856522,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 1.3934314017856283e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.02758994175535544,
+          "left_right_relative_screw_twist_deg": 0.011740400746959761,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00016306112148555224
+        },
+        "82": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 0.0002319590890310298,
+            "twist_deg": 0.013290276821177316,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00018458717807190715
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.3365454749539862,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.167175961624318,
+            "twist_rad": 0.00034793863354654465,
+            "twist_deg": 0.019935415231765972,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0002768807671078607
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 0.8910303166359909,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 0.7781173077495455,
+            "twist_rad": 1.6869751929529438e-05,
+            "twist_deg": 0.0009665655869947138,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 1.3424522041593248e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.02658055364235463,
+          "left_right_relative_screw_twist_deg": 0.011310873890363672,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00015709547069949544
+        }
+      }
+    },
+    {
+      "case_id": "mujoco_720kg_sf2",
+      "case_name": "MuJoCo 720 kg/roue, SF=2 inclus",
+      "per_screw_output_torque_Nm": 2.80835,
+      "crossshaft_branch_torque_Nm": 1.2962056408830276,
+      "crossshaft_total_at_central_input_Nm": 2.592411281766055,
+      "motor_input_torque_Nm": 2.811864831038798,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 443.12747680240017,
+      "gear_loads": {
+        "left_lateral_pinion_station_x_minus440": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 2.80835,
+          "tangential_tooth_force_N": 79.66950354609929,
+          "pinion_radial_force_N": 26.68202566000434,
+          "pinion_axial_force_N": 11.354053472342272,
+          "gear_radial_force_N": 11.354053472342276,
+          "gear_axial_force_N": 26.682025660004335,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 81.66205775532933,
+          "Lewis_root_bending_gear_MPa": 65.76855071954661,
+          "Lewis_controlling_member_MPa": 81.66205775532933,
+          "resultant_tooth_force_N": 84.78251481794973,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "central_input_large_gear_station_x_minus220": {
+          "module_mm": 2.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 20,
+          "ratio": 1.0,
+          "pitch_cone_pinion_deg": 45.0,
+          "pitch_cone_gear_deg": 45.0,
+          "cone_distance_mm": 35.35533905932738,
+          "face_width_mm": 10.0,
+          "face_width_limit_mm_cone_distance_over_3": 11.785113019775793,
+          "pitch_diameter_pinion_mm": 50.0,
+          "pitch_diameter_gear_mm": 50.0,
+          "approx_outside_diameter_pinion_mm": 53.53553390593274,
+          "approx_outside_diameter_gear_mm": 53.53553390593274,
+          "pinion_axial_base_offset_mm": 25.000000000000004,
+          "pinion_axial_face_length_mm": 7.0710678118654755,
+          "gear_axial_base_offset_mm": 25.000000000000004,
+          "gear_axial_face_length_mm": 7.0710678118654755,
+          "torque_on_large_gear_Nm": 2.592411281766055,
+          "tangential_tooth_force_N": 103.6964512706422,
+          "pinion_radial_force_N": 26.68792229528368,
+          "pinion_axial_force_N": 26.687922295283677,
+          "gear_radial_force_N": 26.68792229528368,
+          "gear_axial_force_N": 26.687922295283677,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.1084,
+          "Lewis_root_bending_pinion_MPa": 38.264373162598595,
+          "Lewis_root_bending_gear_MPa": 38.264373162598595,
+          "Lewis_controlling_member_MPa": 38.264373162598595,
+          "resultant_tooth_force_N": 110.35145852684899,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "right_lateral_pinion_station_x0": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 2.80835,
+          "tangential_tooth_force_N": 79.66950354609929,
+          "pinion_radial_force_N": 26.68202566000434,
+          "pinion_axial_force_N": 11.354053472342272,
+          "gear_radial_force_N": 11.354053472342276,
+          "gear_axial_force_N": 26.682025660004335,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 81.66205775532933,
+          "Lewis_root_bending_gear_MPa": 65.76855071954661,
+          "Lewis_controlling_member_MPa": 81.66205775532933,
+          "resultant_tooth_force_N": 84.78251481794973,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "left_right_lateral_transverse_resultant_N": 84.01880913583017,
+        "central_input_transverse_resultant_N": 107.0756704511523
+      },
+      "geometry": {
+        "crossshaft_span_mm": 516.5,
+        "crossshaft_x_bounds_mm": [
+          -478.25,
+          38.25
+        ],
+        "crossshaft_supports_x_mm": [
+          -420.0,
+          -250.0,
+          -236.0,
+          -20.0
+        ],
+        "crossshaft_gear_stations_x_mm": [
+          -440.0,
+          -220.0,
+          0.0
+        ],
+        "crossshaft_branch_length_mm": 220.0,
+        "crossshaft_diameter_mm": 18.0,
+        "lateral_pair_ratio": 2.35,
+        "central_pair_ratio": 1.0
+      },
+      "shaft_self_weight": {
+        "uniform_18mm_bar_mass_kg": 1.0317509422574882,
+        "uniform_weight_per_m_N_per_m": 19.59627636698153
+      },
+      "reactions": {
+        "gear_plane_N": {
+          "-420.0": -98.61953435376927,
+          "-250.0": 119.72033130675354,
+          "-236.0": -199.58574168337105,
+          "-20.0": -96.62834399242593
+        },
+        "weight_plane_N": {
+          "-420.0": -2.728333456888958,
+          "-250.0": 1.2383200763383262,
+          "-236.0": -5.637849923663991,
+          "-20.0": -2.993613439331339
+        },
+        "combined_radial_N": {
+          "-420.0": 98.65726714036963,
+          "-250.0": 119.72673538024117,
+          "-236.0": 199.66535411799182,
+          "-20.0": 96.67470498606521
+        },
+        "central_7204_pair_external_Fr_N": 79.98649659475676,
+        "max_local_7204_radial_reaction_N": 199.66535411799182,
+        "NU204_distal_radial_N": {
+          "left_NU204_x_minus420_N": 98.65726714036963,
+          "right_NU204_x_minus20_N": 96.67470498606521
+        }
+      },
+      "deflection": {
+        "gear_plane_max_abs_mm": 0.0053101217362554074,
+        "gear_plane_at_x_mm": 38.25,
+        "weight_plane_max_abs_mm": 0.00011298368673063125,
+        "weight_plane_at_x_mm": 38.25,
+        "vector_resultant_max_at_sampled_nodes_mm": 0.005311323579609831,
+        "vector_resultant_max_sampling_x_mm": 38.25
+      },
+      "axial_thrust_cases_for_central_7204_pair": {
+        "mirrored_side_axial_cancel_central_remains": 26.687922295283677,
+        "all_mesh_axial_thrusts_worst_aligned": 49.39602923996822
+      },
+      "bearing_checks": {
+        "SKF_7204_BEGA_DB_O_by_axial_case": {
+          "mirrored_side_axial_cancel_central_remains": {
+            "7204_pair_external_Fr_N": 79.98649659475676,
+            "7204_pair_external_Fa_N": 26.687922295283677,
+            "7204_pair_dynamic_equivalent_P_N": 94.66485385716278,
+            "7204_pair_static_equivalent_P0_N": 93.86421618830427,
+            "7204_pair_s0_screen": 173.65510161295123,
+            "max_local_beam_reaction_on_one_7204_N": 199.66535411799182,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 199.66535411799182,
+            "one_7204_upper_bound_P0_N": 199.66535411799182,
+            "one_7204_upper_bound_s0_screen": 40.81829837731274
+          },
+          "all_mesh_axial_thrusts_worst_aligned": {
+            "7204_pair_external_Fr_N": 79.98649659475676,
+            "7204_pair_external_Fa_N": 49.39602923996822,
+            "7204_pair_dynamic_equivalent_P_N": 107.15431267673928,
+            "7204_pair_static_equivalent_P0_N": 105.67243179954023,
+            "7204_pair_s0_screen": 154.25025924378244,
+            "max_local_beam_reaction_on_one_7204_N": 199.66535411799182,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 199.66535411799182,
+            "one_7204_upper_bound_P0_N": 199.66535411799182,
+            "one_7204_upper_bound_s0_screen": 40.81829837731274
+          }
+        },
+        "SKF_NU204_ECP_minimum_load_screen": {
+          "crossshaft_speed_rpm": 1504.893,
+          "minimum_load_N": 106.96320412676472,
+          "end_bearing_radial_reactions_N": {
+            "left_NU204_x_minus420_N": 98.65726714036963,
+            "right_NU204_x_minus20_N": 96.67470498606521
+          },
+          "left_over_minimum_ratio": 0.922347717103243,
+          "right_over_minimum_ratio": 0.903812724902048,
+          "meets_minimum_load_at_both_ends": false
+        }
+      },
+      "torsion_sensitivity_by_shear_modulus": {
+        "70": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 0.000395283451583853,
+            "twist_deg": 0.022648073487118593,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0003145565762099805
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.9443084613245414,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.6979220988488235,
+            "twist_rad": 0.0005929251773757795,
+            "twist_deg": 0.03397211023067789,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00047183486431497075
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 2.8747887387916584e-05,
+            "twist_deg": 0.0016471326172449888,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 2.2876841906180397e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.045296146974237186,
+          "left_right_relative_screw_twist_deg": 0.019274956159249866,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00026770772443402595
+        },
+        "79": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 0.00035025115963126214,
+            "twist_deg": 0.020067913216434197,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0002787210168949194
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.9443084613245414,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.6979220988488235,
+            "twist_rad": 0.0005253767394468933,
+            "twist_deg": 0.0301018698246513,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00041808152534237913
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 2.547281160954634e-05,
+            "twist_deg": 0.0014594845975588508,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 2.0270619410539594e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.04013582643286839,
+          "left_right_relative_screw_twist_deg": 0.017079075077816336,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00023720937608078245
+        },
+        "82": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 0.00033743709281548425,
+            "twist_deg": 0.01933372126949148,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00026852390652071505
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.9443084613245414,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.6979220988488235,
+            "twist_rad": 0.0005061556392232264,
+            "twist_deg": 0.029000581904237224,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0004027858597810725
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.2962056408830276,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.1319480658992156,
+            "twist_rad": 2.4540879477489765e-05,
+            "twist_deg": 0.0014060888195993806,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 1.952901138332473e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.03866744253898296,
+          "left_right_relative_screw_twist_deg": 0.016454230867652322,
+          "left_right_relative_screw_linear_phase_error_mm": 0.0002285309842729489
+        }
+      }
+    },
+    {
+      "case_id": "analytical_worst_arm",
+      "case_name": "Analytique, 60 % sur chaque vis",
+      "per_screw_output_torque_Nm": 3.422921808847863,
+      "crossshaft_branch_torque_Nm": 1.5798638192996373,
+      "crossshaft_total_at_central_input_Nm": 3.1597276385992745,
+      "motor_input_torque_Nm": 3.42720581611801,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 540.1003095934128,
+      "gear_loads": {
+        "left_lateral_pinion_station_x_minus440": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 3.422921808847863,
+          "tangential_tooth_force_N": 97.1041647900103,
+          "pinion_radial_force_N": 32.52104884927703,
+          "pinion_axial_force_N": 13.838744191181714,
+          "gear_radial_force_N": 13.83874419118172,
+          "gear_axial_force_N": 32.52104884927702,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 99.53276423740293,
+          "Lewis_root_bending_gear_MPa": 80.16116459638326,
+          "Lewis_controlling_member_MPa": 99.53276423740293,
+          "resultant_tooth_force_N": 103.33609378436705,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "central_input_large_gear_station_x_minus220": {
+          "module_mm": 2.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 20,
+          "ratio": 1.0,
+          "pitch_cone_pinion_deg": 45.0,
+          "pitch_cone_gear_deg": 45.0,
+          "cone_distance_mm": 35.35533905932738,
+          "face_width_mm": 10.0,
+          "face_width_limit_mm_cone_distance_over_3": 11.785113019775793,
+          "pitch_diameter_pinion_mm": 50.0,
+          "pitch_diameter_gear_mm": 50.0,
+          "approx_outside_diameter_pinion_mm": 53.53553390593274,
+          "approx_outside_diameter_gear_mm": 53.53553390593274,
+          "pinion_axial_base_offset_mm": 25.000000000000004,
+          "pinion_axial_face_length_mm": 7.0710678118654755,
+          "gear_axial_base_offset_mm": 25.000000000000004,
+          "gear_axial_face_length_mm": 7.0710678118654755,
+          "torque_on_large_gear_Nm": 3.1597276385992745,
+          "tangential_tooth_force_N": 126.38910554397097,
+          "pinion_radial_force_N": 32.52823588846248,
+          "pinion_axial_force_N": 32.52823588846248,
+          "gear_radial_force_N": 32.52823588846248,
+          "gear_axial_force_N": 32.52823588846248,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.1084,
+          "Lewis_root_bending_pinion_MPa": 46.63804632618855,
+          "Lewis_root_bending_gear_MPa": 46.63804632618855,
+          "Lewis_controlling_member_MPa": 46.63804632618855,
+          "resultant_tooth_force_N": 134.50047680300597,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "right_lateral_pinion_station_x0": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 3.422921808847863,
+          "tangential_tooth_force_N": 97.1041647900103,
+          "pinion_radial_force_N": 32.52104884927703,
+          "pinion_axial_force_N": 13.838744191181714,
+          "gear_radial_force_N": 13.83874419118172,
+          "gear_axial_force_N": 32.52104884927702,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 99.53276423740293,
+          "Lewis_root_bending_gear_MPa": 80.16116459638326,
+          "Lewis_controlling_member_MPa": 99.53276423740293,
+          "resultant_tooth_force_N": 103.33609378436705,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "left_right_lateral_transverse_resultant_N": 102.4052607917315,
+        "central_input_transverse_resultant_N": 130.50782401917706
+      },
+      "geometry": {
+        "crossshaft_span_mm": 516.5,
+        "crossshaft_x_bounds_mm": [
+          -478.25,
+          38.25
+        ],
+        "crossshaft_supports_x_mm": [
+          -420.0,
+          -250.0,
+          -236.0,
+          -20.0
+        ],
+        "crossshaft_gear_stations_x_mm": [
+          -440.0,
+          -220.0,
+          0.0
+        ],
+        "crossshaft_branch_length_mm": 220.0,
+        "crossshaft_diameter_mm": 18.0,
+        "lateral_pair_ratio": 2.35,
+        "central_pair_ratio": 1.0
+      },
+      "shaft_self_weight": {
+        "uniform_18mm_bar_mass_kg": 1.0317509422574882,
+        "uniform_weight_per_m_N_per_m": 19.59627636698153
+      },
+      "reactions": {
+        "gear_plane_N": {
+          "-420.0": -120.20116969677429,
+          "-250.0": 145.9196086642969,
+          "-236.0": -243.2625520120664,
+          "-20.0": -117.77423255809526
+        },
+        "weight_plane_N": {
+          "-420.0": -2.728333456888958,
+          "-250.0": 1.2383200763383262,
+          "-236.0": -5.637849923663991,
+          "-20.0": -2.993613439331339
+        },
+        "combined_radial_N": {
+          "-420.0": 120.23212964896159,
+          "-250.0": 145.92486295814368,
+          "-236.0": 243.3278746119833,
+          "-20.0": 117.81227260380156
+        },
+        "central_7204_pair_external_Fr_N": 97.44231361418187,
+        "max_local_7204_radial_reaction_N": 243.3278746119833,
+        "NU204_distal_radial_N": {
+          "left_NU204_x_minus420_N": 120.23212964896159,
+          "right_NU204_x_minus20_N": 117.81227260380156
+        }
+      },
+      "deflection": {
+        "gear_plane_max_abs_mm": 0.006472174586025859,
+        "gear_plane_at_x_mm": 38.25,
+        "weight_plane_max_abs_mm": 0.00011298368673063125,
+        "weight_plane_at_x_mm": 38.25,
+        "vector_resultant_max_at_sampled_nodes_mm": 0.006473160679719471,
+        "vector_resultant_max_sampling_x_mm": 38.25
+      },
+      "axial_thrust_cases_for_central_7204_pair": {
+        "mirrored_side_axial_cancel_central_remains": 32.52823588846248,
+        "all_mesh_axial_thrusts_worst_aligned": 60.20572427082591
+      },
+      "bearing_checks": {
+        "SKF_7204_BEGA_DB_O_by_axial_case": {
+          "mirrored_side_axial_cancel_central_remains": {
+            "7204_pair_external_Fr_N": 97.44231361418187,
+            "7204_pair_external_Fa_N": 32.52823588846248,
+            "7204_pair_dynamic_equivalent_P_N": 115.33284335283624,
+            "7204_pair_static_equivalent_P0_N": 114.35699627618236,
+            "7204_pair_s0_screen": 142.53609775333766,
+            "max_local_beam_reaction_on_one_7204_N": 243.3278746119833,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 243.3278746119833,
+            "one_7204_upper_bound_P0_N": 243.3278746119833,
+            "one_7204_upper_bound_s0_screen": 33.49390205703392
+          },
+          "all_mesh_axial_thrusts_worst_aligned": {
+            "7204_pair_external_Fr_N": 97.44231361418187,
+            "7204_pair_external_Fa_N": 60.20572427082591,
+            "7204_pair_dynamic_equivalent_P_N": 130.5554619631361,
+            "7204_pair_static_equivalent_P0_N": 128.74929023501136,
+            "7204_pair_s0_screen": 126.60263967472707,
+            "max_local_beam_reaction_on_one_7204_N": 243.3278746119833,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 243.3278746119833,
+            "one_7204_upper_bound_P0_N": 243.3278746119833,
+            "one_7204_upper_bound_s0_screen": 33.49390205703392
+          }
+        },
+        "SKF_NU204_ECP_minimum_load_screen": {
+          "crossshaft_speed_rpm": 1504.893,
+          "minimum_load_N": 106.96320412676472,
+          "end_bearing_radial_reactions_N": {
+            "left_NU204_x_minus420_N": 120.23212964896159,
+            "right_NU204_x_minus20_N": 117.81227260380156
+          },
+          "left_over_minimum_ratio": 1.1240513093313056,
+          "right_over_minimum_ratio": 1.101428043088344,
+          "meets_minimum_load_at_both_ends": true
+        }
+      },
+      "torsion_sensitivity_by_shear_modulus": {
+        "70": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 0.0004817862257564153,
+            "twist_deg": 0.027604317363379673,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0003833932967136066
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.369795728949456,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.069490833362784,
+            "twist_rad": 0.0007226793386346229,
+            "twist_deg": 0.04140647604506951,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0005750899450704098
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 3.5038998236830204e-05,
+            "twist_deg": 0.0020075867173367035,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 2.7883148851898662e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.05520863472675935,
+          "left_right_relative_screw_twist_deg": 0.023493036053940146,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00032629216741583537
+        },
+        "79": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 0.00042689918737910215,
+            "twist_deg": 0.024459521714387054,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0003397155793664869
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.369795728949456,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.069490833362784,
+            "twist_rad": 0.0006403487810686532,
+            "twist_deg": 0.03668928257158058,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0005095733690497303
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 3.104721362757107e-05,
+            "twist_deg": 0.001778874306500877,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 2.470658759028996e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.04891904342877411,
+          "left_right_relative_screw_twist_deg": 0.020816614225010258,
+          "left_right_relative_screw_linear_phase_error_mm": 0.00028911964201403136
+        },
+        "82": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 0.00041128092442620814,
+            "twist_deg": 0.023564661163860696,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00032728696060917633
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.369795728949456,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.069490833362784,
+            "twist_rad": 0.0006169213866393121,
+            "twist_deg": 0.03534699174579104,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0004909304409137644
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 1.5798638192996373,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 1.3796605555751895,
+            "twist_rad": 2.9911339958269687e-05,
+            "twist_deg": 0.001713793539189869,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 2.380268804430374e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.04712932232772139,
+          "left_right_relative_screw_twist_deg": 0.020055030777753783,
+          "left_right_relative_screw_linear_phase_error_mm": 0.0002785420941354692
+        }
+      }
+    },
+    {
+      "case_id": "mujoco_720kg_damping002_sf2",
+      "case_name": "MuJoCo 720 kg + damping 0,02, SF=2 inclus",
+      "per_screw_output_torque_Nm": 5.4908,
+      "crossshaft_branch_torque_Nm": 2.53430161232059,
+      "crossshaft_total_at_central_input_Nm": 5.06860322464118,
+      "motor_input_torque_Nm": 5.497672090112641,
+      "motor_peak_speed_rpm": 1504.893,
+      "motor_peak_power_W": 866.3892853905743,
+      "gear_loads": {
+        "left_lateral_pinion_station_x_minus440": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 5.4908,
+          "tangential_tooth_force_N": 155.76737588652483,
+          "pinion_radial_force_N": 52.1678802478152,
+          "pinion_axial_force_N": 22.199097977793702,
+          "gear_radial_force_N": 22.19909797779371,
+          "gear_axial_force_N": 52.16788024781519,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 159.6631569152571,
+          "Lewis_root_bending_gear_MPa": 128.58865821243313,
+          "Lewis_controlling_member_MPa": 159.6631569152571,
+          "resultant_tooth_force_N": 165.7641790953401,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "central_input_large_gear_station_x_minus220": {
+          "module_mm": 2.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 20,
+          "ratio": 1.0,
+          "pitch_cone_pinion_deg": 45.0,
+          "pitch_cone_gear_deg": 45.0,
+          "cone_distance_mm": 35.35533905932738,
+          "face_width_mm": 10.0,
+          "face_width_limit_mm_cone_distance_over_3": 11.785113019775793,
+          "pitch_diameter_pinion_mm": 50.0,
+          "pitch_diameter_gear_mm": 50.0,
+          "approx_outside_diameter_pinion_mm": 53.53553390593274,
+          "approx_outside_diameter_gear_mm": 53.53553390593274,
+          "pinion_axial_base_offset_mm": 25.000000000000004,
+          "pinion_axial_face_length_mm": 7.0710678118654755,
+          "gear_axial_base_offset_mm": 25.000000000000004,
+          "gear_axial_face_length_mm": 7.0710678118654755,
+          "torque_on_large_gear_Nm": 5.06860322464118,
+          "tangential_tooth_force_N": 202.7441289856472,
+          "pinion_radial_force_N": 52.1794091687089,
+          "pinion_axial_force_N": 52.179409168708894,
+          "gear_radial_force_N": 52.1794091687089,
+          "gear_axial_force_N": 52.179409168708894,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.1084,
+          "Lewis_root_bending_pinion_MPa": 74.8133317290211,
+          "Lewis_root_bending_gear_MPa": 74.8133317290211,
+          "Lewis_controlling_member_MPa": 74.8133317290211,
+          "resultant_tooth_force_N": 215.75579556651502,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "right_lateral_pinion_station_x0": {
+          "module_mm": 1.5,
+          "teeth_pinion": 20,
+          "teeth_gear": 47,
+          "ratio": 2.35,
+          "pitch_cone_pinion_deg": 23.051300916473025,
+          "pitch_cone_gear_deg": 66.94869908352696,
+          "cone_distance_mm": 38.3087783673664,
+          "face_width_mm": 6.0,
+          "face_width_limit_mm_cone_distance_over_3": 12.769592789122134,
+          "pitch_diameter_pinion_mm": 30.0,
+          "pitch_diameter_gear_mm": 70.5,
+          "approx_outside_diameter_pinion_mm": 32.76046390688573,
+          "approx_outside_diameter_gear_mm": 71.67466549229181,
+          "pinion_axial_base_offset_mm": 35.25,
+          "pinion_axial_face_length_mm": 5.520927813771471,
+          "gear_axial_base_offset_mm": 15.000000000000005,
+          "gear_axial_face_length_mm": 2.3493309845836055,
+          "torque_on_large_gear_Nm": 5.4908,
+          "tangential_tooth_force_N": 155.76737588652483,
+          "pinion_radial_force_N": 52.1678802478152,
+          "pinion_axial_force_N": 22.199097977793702,
+          "gear_radial_force_N": 22.19909797779371,
+          "gear_axial_force_N": 52.16788024781519,
+          "Lewis_factor_pinion": 0.1084,
+          "Lewis_factor_gear": 0.13459574468085106,
+          "Lewis_root_bending_pinion_MPa": 159.6631569152571,
+          "Lewis_root_bending_gear_MPa": 128.58865821243313,
+          "Lewis_controlling_member_MPa": 159.6631569152571,
+          "resultant_tooth_force_N": 165.7641790953401,
+          "tooth_form_status": "smooth bevel pitch-cone envelope only; no teeth or manufacturing geometry"
+        },
+        "left_right_lateral_transverse_resultant_N": 164.271005110836,
+        "central_input_transverse_resultant_N": 209.35107494193645
+      },
+      "geometry": {
+        "crossshaft_span_mm": 516.5,
+        "crossshaft_x_bounds_mm": [
+          -478.25,
+          38.25
+        ],
+        "crossshaft_supports_x_mm": [
+          -420.0,
+          -250.0,
+          -236.0,
+          -20.0
+        ],
+        "crossshaft_gear_stations_x_mm": [
+          -440.0,
+          -220.0,
+          0.0
+        ],
+        "crossshaft_branch_length_mm": 220.0,
+        "crossshaft_diameter_mm": 18.0,
+        "lateral_pair_ratio": 2.35,
+        "central_pair_ratio": 1.0
+      },
+      "shaft_self_weight": {
+        "uniform_18mm_bar_mass_kg": 1.0317509422574882,
+        "uniform_weight_per_m_N_per_m": 19.59627636698153
+      },
+      "reactions": {
+        "gear_plane_N": {
+          "-420.0": -192.81789635539553,
+          "-250.0": 234.07352899002,
+          "-236.0": -390.22393591790717,
+          "-20.0": -188.9247818803251
+        },
+        "weight_plane_N": {
+          "-420.0": -2.728333456888958,
+          "-250.0": 1.2383200763383262,
+          "-236.0": -5.637849923663991,
+          "-20.0": -2.993613439331339
+        },
+        "combined_radial_N": {
+          "-420.0": 192.8371980671054,
+          "-250.0": 234.07680451179522,
+          "-236.0": 390.2646608585316,
+          "-20.0": 188.94849808863938
+        },
+        "central_7204_pair_external_Fr_N": 156.2123728986352,
+        "max_local_7204_radial_reaction_N": 390.2646608585316,
+        "NU204_distal_radial_N": {
+          "left_NU204_x_minus420_N": 192.8371980671054,
+          "right_NU204_x_minus20_N": 188.94849808863938
+        }
+      },
+      "deflection": {
+        "gear_plane_max_abs_mm": 0.01038218755832827,
+        "gear_plane_at_x_mm": 38.25,
+        "weight_plane_max_abs_mm": 0.00011298368673063125,
+        "weight_plane_at_x_mm": 38.25,
+        "vector_resultant_max_at_sampled_nodes_mm": 0.010382802310059341,
+        "vector_resultant_max_sampling_x_mm": 38.25
+      },
+      "axial_thrust_cases_for_central_7204_pair": {
+        "mirrored_side_axial_cancel_central_remains": 52.179409168708894,
+        "all_mesh_axial_thrusts_worst_aligned": 96.5776051242963
+      },
+      "bearing_checks": {
+        "SKF_7204_BEGA_DB_O_by_axial_case": {
+          "mirrored_side_axial_cancel_central_remains": {
+            "7204_pair_external_Fr_N": 156.2123728986352,
+            "7204_pair_external_Fa_N": 52.179409168708894,
+            "7204_pair_dynamic_equivalent_P_N": 184.9110479414251,
+            "7204_pair_static_equivalent_P0_N": 183.34566566636383,
+            "7204_pair_s0_screen": 88.90311063944807,
+            "max_local_beam_reaction_on_one_7204_N": 390.2646608585316,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 390.2646608585316,
+            "one_7204_upper_bound_P0_N": 390.2646608585316,
+            "one_7204_upper_bound_s0_screen": 20.88326414713302
+          },
+          "all_mesh_axial_thrusts_worst_aligned": {
+            "7204_pair_external_Fr_N": 156.2123728986352,
+            "7204_pair_external_Fa_N": 96.5776051242963,
+            "7204_pair_dynamic_equivalent_P_N": 209.33005571699817,
+            "7204_pair_static_equivalent_P0_N": 206.43272756326928,
+            "7204_pair_s0_screen": 78.96034796616362,
+            "max_local_beam_reaction_on_one_7204_N": 390.2646608585316,
+            "one_7204_upper_bound_P_N_if_full_Fa_applied_to_local_maximum": 390.2646608585316,
+            "one_7204_upper_bound_P0_N": 390.2646608585316,
+            "one_7204_upper_bound_s0_screen": 20.88326414713302
+          }
+        },
+        "SKF_NU204_ECP_minimum_load_screen": {
+          "crossshaft_speed_rpm": 1504.893,
+          "minimum_load_N": 106.96320412676472,
+          "end_bearing_radial_reactions_N": {
+            "left_NU204_x_minus420_N": 192.8371980671054,
+            "right_NU204_x_minus20_N": 188.94849808863938
+          },
+          "left_over_minimum_ratio": 1.8028367758932249,
+          "right_over_minimum_ratio": 1.7664812832711319,
+          "meets_minimum_load_at_both_ends": true
+        }
+      },
+      "torsion_sensitivity_by_shear_modulus": {
+        "70": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 0.0007728461110462089,
+            "twist_deg": 0.04428082037604672,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.00061501139411176
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 3.801452418480885,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 3.319725340630306,
+            "twist_rad": 0.0011592691665693131,
+            "twist_deg": 0.06642123056407007,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0009225170911676398
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 70.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 5.6206989894269734e-05,
+            "twist_deg": 0.003220423300076125,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 4.472810138994618e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.08856164075209344,
+          "left_right_relative_screw_twist_deg": 0.03768580457535891,
+          "left_right_relative_screw_linear_phase_error_mm": 0.0005234139524355404
+        },
+        "79": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 0.0006848003515599319,
+            "twist_deg": 0.03923616995345912,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0005449468049091544
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 3.801452418480885,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 3.319725340630306,
+            "twist_rad": 0.001027200527339898,
+            "twist_deg": 0.05885425493018868,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0008174202073637317
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 79.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 4.980366193163141e-05,
+            "twist_deg": 0.002853539632978845,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 3.963249490248396e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.07847233990691824,
+          "left_right_relative_screw_twist_deg": 0.03339248506677372,
+          "left_right_relative_screw_linear_phase_error_mm": 0.0004637845148163017
+        },
+        "82": {
+          "branch_torsion_nominal": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 0.0006597466801613978,
+            "twist_deg": 0.03780070032101549,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0005250097266807707
+          },
+          "branch_torsion_1p5x": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 3.801452418480885,
+            "length_mm": 220.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 3.319725340630306,
+            "twist_rad": 0.0009896200202420965,
+            "twist_deg": 0.05670105048152323,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 0.0007875145900211559
+          },
+          "central_16mm_branch_torque_overhang": {
+            "diameter_mm": 18.0,
+            "torque_Nm": 2.53430161232059,
+            "length_mm": 16.0,
+            "shear_modulus_GPa": 82.0,
+            "polar_second_moment_m4": 1.0305994700101314e-08,
+            "nominal_max_shear_MPa": 2.213150227086871,
+            "twist_rad": 4.798157673901075e-05,
+            "twist_deg": 0.0027491418415283996,
+            "screw_linear_phase_lag_mm_at_5mm_lead": 3.818252557678332e-05
+          },
+          "left_right_relative_crossshaft_twist_deg": 0.07560140064203098,
+          "left_right_relative_screw_twist_deg": 0.03217080878384297,
+          "left_right_relative_screw_linear_phase_error_mm": 0.0004468167886644857
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "The load cases are inherited first-pass torque envelopes. The 420 kg and 720 kg MuJoCo values include service factor 2; the analytical worst-arm case does not include an extra motor service factor; damping 0.02 remains an uncalibrated MJCF sensitivity.",
+    "The 18 mm shaft is represented as a uniform solid round beam; actual journals, shoulders, end retainers, gear seats and key/spline features are not included in stiffness, stress or mass.",
+    "Bevel mesh forces are based on pitch-cone and Lewis screening only. Tooth-root and contact ratings, backlash, material, heat treatment, quality, mounting distance and efficiency are not validated.",
+    "All transverse mesh resultants are assumed aligned in one plane. Actual mesh force vectors, bevel orientation, gear rotation hand and axial thrust directions are not established by the toothless CAD.",
+    "Axial thrust direction is bracketed between side cancellation and fully aligned sum. DB/O row load sharing, preload, centre-of-pressure and housing stiffness remain unknown.",
+    "The support model is ideal translation-only beam constraints. Bearings are not modeled with stiffness, clearance, preload or rolling-element contacts.",
+    "Self-weight includes only a uniform Ø18 mm steel bar; journals, retained rings, hubs and gears are omitted.",
+    "Pure torsion does not include combined bending/compression, stress concentrations, fatigue, buckling, critical speed, vibration, resonance or transient shock.",
+    "The NU204 minimum-load screen uses the ideal cross-shaft speed from the 1:1 central input stage and does not establish life or lubrication suitability.",
+    "No physical shaft, gears, bearings or carters have been manufactured or tested. No vehicle lift or manufacturing release is authorized."
+  ]
+}
