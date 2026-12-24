@@ -19,6 +19,7 @@ def _model():
             "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS",
             "source_parameter_ids": ["offset_x", "scale_factor"],
             "source_parameter_units": ["mm", "ppm"],
+            "source_mean_vector": [0.0, 0.0],
             "source_standard_uncertainties": [0.2, 0.5],
         }],
     }
@@ -46,12 +47,36 @@ def _record(parameter_id, unit, value, kind="STANDARD_UNCERTAINTY", **extra):
 
 
 def _batch(source, records):
+    mean_records = []
+    for block in source["source_blocks"]:
+        for parameter_id, unit, mean in zip(
+            block["source_parameter_ids"], block["source_parameter_units"], block["source_mean_vector"],
+        ):
+            is_zero = float(mean) == 0.0
+            mean_records.append({
+                "mean_evidence_record_id": f"mean-{block['source_id']}-{parameter_id}",
+                "source_id": block["source_id"],
+                "source_parameter_id": parameter_id,
+                "reported_source_mean": mean,
+                "unit": unit,
+                "mean_semantics": "ZERO_MEAN_SUPPORTED" if is_zero else "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL",
+                "correction_applied": False,
+                "correction_record_reference": None,
+                "mean_model_reference": "models/registration-uncertainty.json#source-mean-model",
+                "double_counting_assessment_reference": "reviews/mean-correction-review.md#double-counting-assessment",
+                "evidence_type": "ENGINEERING_MODEL",
+                "evidence_reference": "models/registration-uncertainty.json#source-mean-evidence",
+                "document_locator": f"source-mean:{block['source_id']}:{parameter_id}",
+                "assessed_by": "Metrology reviewer",
+                "assessed_on": "2026-12-24",
+            })
     return {
         "schema": MODEL.SCHEMA,
         "source_model_reference": "models/registration-uncertainty.json",
         "source_model_sha256": MODEL.canonical_sha256(source),
         "review_authority": "Metrology reviewer",
         "evidence_records": records,
+        "mean_correction_evidence_records": mean_records,
         "covariance_evidence_records": [],
         "sensitivity_evidence_records": [],
     }
@@ -178,6 +203,7 @@ def test_full_covariance_diagonal_is_reconciled_without_inventing_correlations()
             "within_block_relationship": "FULL_COVARIANCE_MATRIX",
             "source_parameter_ids": ["offset_x", "scale_factor"],
             "source_parameter_units": ["mm", "ppm"],
+            "source_mean_vector": [0.0, 0.0],
             "source_covariance_matrix": [[0.04, 0.03], [0.03, 0.25]],
         }],
     }
@@ -223,6 +249,7 @@ def test_blank_evidence_batch_template_is_intentionally_non_passing():
     assert data["evidence_records"] == []
     assert data["covariance_evidence_records"] == []
     assert data["sensitivity_evidence_records"] == []
+    assert data["mean_correction_evidence_records"] == []
     instructions = " ".join(data["instructions"]).lower()
     assert "u = a/sqrt(3)" in instructions
     assert "u = a/sqrt(6)" in instructions
@@ -231,6 +258,8 @@ def test_blank_evidence_batch_template_is_intentionally_non_passing():
     assert "zero sensitivity" in instructions
     assert "sensitivity_evidence_records" in instructions
     assert "covariance_evidence_records" in instructions
+    assert "mean_correction_evidence_records" in instructions
+    assert "double-count" in instructions
 
 
 def test_unhashable_distribution_declaration_is_rejected_without_crashing():
@@ -301,6 +330,7 @@ def _full_covariance_batch(value=0.0, relationship="ZERO_COVARIANCE_SUPPORTED"):
             "within_block_relationship": "FULL_COVARIANCE_MATRIX",
             "source_parameter_ids": ["offset_x", "scale_factor"],
             "source_parameter_units": ["mm", "ppm"],
+            "source_mean_vector": [0.0, 0.0],
             "source_covariance_matrix": [[0.04, value], [value, 0.25]],
         }],
     }
@@ -364,6 +394,7 @@ def test_covariance_pair_order_uses_declared_source_parameter_order_not_lexical_
             "within_block_relationship": "FULL_COVARIANCE_MATRIX",
             "source_parameter_ids": ["zeta_offset", "alpha_scale"],
             "source_parameter_units": ["mm", "ppm"],
+            "source_mean_vector": [0.0, 0.0],
             "source_covariance_matrix": [[0.04, -0.01], [-0.01, 0.25]],
         }],
     }
@@ -475,3 +506,86 @@ def test_missing_sensitivity_record_array_is_not_treated_as_empty_success():
     batch.pop("sensitivity_evidence_records")
     result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
     assert "uncertainty_evidence_batch.sensitivity_evidence_records" in result["missing"]
+
+
+def test_source_means_are_supported_including_exact_zero_means():
+    source, batch = _valid()
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["normalized_mean_evidence_record_count"] == 2
+    assert result["zero_mean_evidence_count"] == 2
+    assert all(record["mean_semantics"] == "ZERO_MEAN_SUPPORTED" for record in result["normalized_mean_evidence_records"])
+
+
+def test_nonzero_source_mean_preserves_sign_and_requires_unapplied_or_residual_semantics():
+    source, batch = _valid()
+    source["source_blocks"][0]["source_mean_vector"][0] = -0.006
+    batch = _batch(source, batch["evidence_records"])
+    record = batch["mean_correction_evidence_records"][0]
+    assert record["reported_source_mean"] == -0.006
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["nonzero_mean_evidence_count"] == 1
+
+
+def test_missing_source_mean_evidence_blocks_even_when_source_mean_is_zero():
+    source, batch = _valid()
+    batch["mean_correction_evidence_records"].pop()
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "mean_correction_evidence_for_source_parameter[calibration-shared:scale_factor]" in result["missing"]
+
+
+def test_source_mean_value_and_unit_must_match_exact_model_parameter():
+    source, batch = _valid()
+    batch["mean_correction_evidence_records"][0]["reported_source_mean"] = 0.01
+    batch["mean_correction_evidence_records"][1]["unit"] = "mm"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "REPORTED_SOURCE_MEAN_DOES_NOT_MATCH_SOURCE_MODEL:calibration-shared:offset_x" in result["issues"]
+    assert "SOURCE_MEAN_UNIT_MISMATCH:calibration-shared:scale_factor" in result["issues"]
+
+
+def test_zero_mean_requires_zero_semantics_and_unapplied_correction_cannot_be_called_residual():
+    source, batch = _valid()
+    batch["mean_correction_evidence_records"][0]["mean_semantics"] = "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL"
+    batch["mean_correction_evidence_records"][1]["mean_semantics"] = "RESIDUAL_BIAS_AFTER_CORRECTION"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "ZERO_SOURCE_MEAN_REQUIRES_EXPLICIT_SUPPORT:calibration-shared:offset_x" in result["issues"]
+    assert "RESIDUAL_BIAS_REQUIRES_APPLIED_CORRECTION:calibration-shared:scale_factor" in result["issues"]
+
+
+def test_applied_correction_requires_trace_and_double_counting_assessment():
+    source, batch = _valid()
+    record = batch["mean_correction_evidence_records"][0]
+    record["correction_applied"] = True
+    record["correction_record_reference"] = None
+    record["double_counting_assessment_reference"] = None
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "mean_correction_evidence_records[0].correction_record_reference" in result["missing"]
+    assert "mean_correction_evidence_records[0].double_counting_assessment_reference" in result["missing"]
+
+
+def test_documented_applied_correction_can_leave_a_signed_residual_mean():
+    source, batch = _valid()
+    source["source_blocks"][0]["source_mean_vector"][0] = 0.004
+    batch = _batch(source, batch["evidence_records"])
+    record = batch["mean_correction_evidence_records"][0]
+    record["mean_semantics"] = "RESIDUAL_BIAS_AFTER_CORRECTION"
+    record["correction_applied"] = True
+    record["correction_record_reference"] = "calibration/correction-log.csv#record-17"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    normalized = result["normalized_mean_evidence_records"][0]
+    assert normalized["reported_source_mean"] == 0.004
+    assert normalized["correction_applied"] is True
+
+
+def test_mean_evidence_rejects_unknown_and_duplicate_source_parameter_records():
+    source, batch = _valid()
+    first = dict(batch["mean_correction_evidence_records"][0], mean_evidence_record_id="duplicate")
+    second = dict(batch["mean_correction_evidence_records"][0], mean_evidence_record_id="duplicate")
+    second["source_parameter_id"] = "not-a-source-parameter"
+    batch["mean_correction_evidence_records"] = [first, second, batch["mean_correction_evidence_records"][1]]
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "DUPLICATE_MEAN_EVIDENCE_RECORD_ID:duplicate" in result["issues"]
+    assert "MEAN_EVIDENCE_REFERENCES_UNKNOWN_SOURCE_PARAMETER:calibration-shared:not-a-source-parameter" in result["issues"]

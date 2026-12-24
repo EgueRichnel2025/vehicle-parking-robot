@@ -21,6 +21,7 @@ EVIDENCE_TYPES = {
 DISTRIBUTIONS = {"RECTANGULAR", "TRIANGULAR"}
 COVARIANCE_RELATIONSHIPS = {"NONZERO_COVARIANCE_MODELLED", "ZERO_COVARIANCE_SUPPORTED"}
 SENSITIVITY_RELATIONSHIPS = {"NONZERO_SENSITIVITY_MODELLED", "ZERO_SENSITIVITY_SUPPORTED"}
+MEAN_SEMANTICS = {"RESIDUAL_BIAS_AFTER_CORRECTION", "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL", "ZERO_MEAN_SUPPORTED"}
 
 
 def _text(value: Any) -> bool:
@@ -96,11 +97,12 @@ def normalize_uncertainty_evidence_batch(
 ) -> dict[str, Any]:
     """Normalize evidence records and verify exact parameter/diagonal mapping.
 
-    One evidence record is required for every random source parameter. For a
-    diagonal block the normalized value must equal its source standard
-    uncertainty. For a full covariance block it must equal sqrt(C[j,j]); every
-    off-diagonal term, including a claimed zero covariance, requires an explicit
-    paired covariance-evidence record and matching compound unit.
+    One record is required for every source parameter mean and marginal random
+    uncertainty. Mean records preserve correction semantics and anti-double-
+    counting references. For a diagonal block the normalized uncertainty must
+    equal its source standard uncertainty; for a full covariance block it must
+    equal sqrt(C[j,j]). Every off-diagonal term, including an exact zero, and
+    every sensitivity coefficient also requires explicit paired evidence.
     """
     result: dict[str, Any] = {
         "schema": SCHEMA,
@@ -124,6 +126,11 @@ def normalize_uncertainty_evidence_batch(
         "zero_sensitivity_evidence_count": 0,
         "nonzero_sensitivity_evidence_count": 0,
         "normalized_sensitivity_evidence_records": [],
+        "mean_evidence_record_count": 0,
+        "normalized_mean_evidence_record_count": 0,
+        "zero_mean_evidence_count": 0,
+        "nonzero_mean_evidence_count": 0,
+        "normalized_mean_evidence_records": [],
         "normalized_records": [],
         "missing": [],
         "issues": [],
@@ -187,11 +194,21 @@ def normalize_uncertainty_evidence_batch(
             issues.append(f"DUPLICATE_SOURCE_PARAMETER_IDS:{source_id}")
             continue
         result["source_parameter_count"] += len(parameter_ids)
-        for parameter_id, unit in zip(parameter_ids, parameter_units):
+        source_mean = block.get("source_mean_vector")
+        if not isinstance(source_mean, list) or len(source_mean) != len(parameter_ids):
+            missing.append(f"source_blocks[{source_id}].source_mean_vector")
+            source_mean = []
+        for parameter_index, (parameter_id, unit) in enumerate(zip(parameter_ids, parameter_units)):
             key = (source_id, parameter_id)
             if key in expected:
                 issues.append(f"DUPLICATE_EXPECTED_SOURCE_PARAMETER:{source_id}:{parameter_id}")
-            expected[key] = {"unit": unit, "block": block, "index": len(expected)}
+            mean_value = source_mean[parameter_index] if len(source_mean) == len(parameter_ids) else None
+            if mean_value is not None and (
+                isinstance(mean_value, bool) or not isinstance(mean_value, (int, float)) or not math.isfinite(float(mean_value))
+            ):
+                issues.append(f"SOURCE_PARAMETER_MEAN_INVALID:{source_id}:{parameter_id}")
+                mean_value = None
+            expected[key] = {"unit": unit, "block": block, "index": len(expected), "mean": mean_value}
 
     expected_covariance: dict[tuple[str, str, str], dict[str, Any]] = {}
     for block in blocks:
@@ -386,6 +403,113 @@ def normalize_uncertainty_evidence_batch(
             float(target_value), normalized_value, rel_tol=1e-9, abs_tol=1e-15,
         ):
             issues.append(f"NORMALIZED_EVIDENCE_DOES_NOT_MATCH_SOURCE_MODEL:{source_id}:{parameter_id}")
+
+    mean_records = batch.get("mean_correction_evidence_records")
+    if not isinstance(mean_records, list):
+        missing.append("uncertainty_evidence_batch.mean_correction_evidence_records")
+        mean_records = []
+    result["mean_evidence_record_count"] = len(mean_records)
+    seen_mean_ids: set[str] = set()
+    seen_mean_parameters: set[tuple[str, str]] = set()
+    normalized_mean_records: list[dict[str, Any]] = []
+    for index, record in enumerate(mean_records):
+        prefix = f"mean_correction_evidence_records[{index}]"
+        if not isinstance(record, dict):
+            issues.append(f"{prefix}_NOT_AN_OBJECT")
+            continue
+        record_id = record.get("mean_evidence_record_id")
+        source_id = record.get("source_id")
+        parameter_id = record.get("source_parameter_id")
+        if not _text(record_id):
+            missing.append(f"{prefix}.mean_evidence_record_id")
+        elif record_id.strip() in seen_mean_ids:
+            issues.append(f"DUPLICATE_MEAN_EVIDENCE_RECORD_ID:{record_id}")
+        else:
+            seen_mean_ids.add(record_id.strip())
+        if not _text(source_id) or not _text(parameter_id):
+            missing.append(f"{prefix}.source_id_or_source_parameter_id")
+            continue
+        key = (source_id.strip(), parameter_id.strip())
+        if key in seen_mean_parameters:
+            issues.append(f"DUPLICATE_MEAN_EVIDENCE_FOR_SOURCE_PARAMETER:{key[0]}:{key[1]}")
+            continue
+        seen_mean_parameters.add(key)
+        expected_parameter = expected.get(key)
+        if expected_parameter is None:
+            issues.append(f"MEAN_EVIDENCE_REFERENCES_UNKNOWN_SOURCE_PARAMETER:{key[0]}:{key[1]}")
+            continue
+        value = record.get("reported_source_mean")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            issues.append(f"INVALID_REPORTED_SOURCE_MEAN:{record_id}")
+            continue
+        if expected_parameter["mean"] is None:
+            issues.append(f"SOURCE_MODEL_MEAN_UNAVAILABLE_FOR_EVIDENCE:{key[0]}:{key[1]}")
+            continue
+        if not math.isclose(float(value), float(expected_parameter["mean"]), rel_tol=1e-9, abs_tol=1e-15):
+            issues.append(f"REPORTED_SOURCE_MEAN_DOES_NOT_MATCH_SOURCE_MODEL:{key[0]}:{key[1]}")
+        if not _text(record.get("unit")):
+            missing.append(f"{prefix}.unit")
+        elif record["unit"].strip() != expected_parameter["unit"].strip():
+            issues.append(f"SOURCE_MEAN_UNIT_MISMATCH:{key[0]}:{key[1]}")
+        semantics = record.get("mean_semantics")
+        if not isinstance(semantics, str) or semantics not in MEAN_SEMANTICS:
+            issues.append(f"INVALID_SOURCE_MEAN_SEMANTICS:{record_id}")
+        correction_applied = record.get("correction_applied")
+        if not isinstance(correction_applied, bool):
+            missing.append(f"{prefix}.correction_applied")
+        elif semantics == "RESIDUAL_BIAS_AFTER_CORRECTION" and not correction_applied:
+            issues.append(f"RESIDUAL_BIAS_REQUIRES_APPLIED_CORRECTION:{key[0]}:{key[1]}")
+        elif semantics == "CORRECTION_NOT_APPLIED_INCLUDED_IN_MEAN_MODEL" and correction_applied:
+            issues.append(f"UNAPPLIED_CORRECTION_SEMANTICS_CONFLICT_WITH_CORRECTION_STATUS:{key[0]}:{key[1]}")
+        if float(expected_parameter["mean"]) == 0.0:
+            if semantics != "ZERO_MEAN_SUPPORTED":
+                issues.append(f"ZERO_SOURCE_MEAN_REQUIRES_EXPLICIT_SUPPORT:{key[0]}:{key[1]}")
+            result["zero_mean_evidence_count"] += 1
+        else:
+            if semantics == "ZERO_MEAN_SUPPORTED":
+                issues.append(f"NONZERO_SOURCE_MEAN_CANNOT_USE_ZERO_MEAN_SEMANTICS:{key[0]}:{key[1]}")
+            result["nonzero_mean_evidence_count"] += 1
+        correction_reference = record.get("correction_record_reference")
+        if correction_applied is True and not _text(correction_reference):
+            missing.append(f"{prefix}.correction_record_reference")
+        elif correction_reference is not None and not _text(correction_reference):
+            issues.append(f"INVALID_CORRECTION_RECORD_REFERENCE:{record_id}")
+        for field in ("mean_model_reference", "double_counting_assessment_reference", "evidence_type", "evidence_reference", "document_locator", "assessed_by", "assessed_on"):
+            if field == "evidence_type":
+                evidence_type = record.get(field)
+                if not isinstance(evidence_type, str) or evidence_type not in EVIDENCE_TYPES:
+                    issues.append(f"INVALID_MEAN_EVIDENCE_TYPE:{record_id}")
+            elif not _text(record.get(field)):
+                missing.append(f"{prefix}.{field}")
+        if _text(record.get("assessed_on")):
+            import datetime
+            try:
+                parsed_date = datetime.date.fromisoformat(record["assessed_on"])
+                if parsed_date.isoformat() != record["assessed_on"]:
+                    raise ValueError
+            except ValueError:
+                issues.append(f"INVALID_MEAN_EVIDENCE_ASSESSMENT_DATE:{record_id}")
+        normalized_mean_records.append({
+            "mean_evidence_record_id": record_id.strip() if _text(record_id) else None,
+            "source_id": key[0],
+            "source_parameter_id": key[1],
+            "reported_source_mean": float(value),
+            "unit": expected_parameter["unit"],
+            "mean_semantics": semantics,
+            "correction_applied": correction_applied,
+            "correction_record_reference": correction_reference,
+            "mean_model_reference": record.get("mean_model_reference"),
+            "double_counting_assessment_reference": record.get("double_counting_assessment_reference"),
+            "evidence_type": record.get("evidence_type"),
+            "evidence_reference": record.get("evidence_reference"),
+            "document_locator": record.get("document_locator"),
+            "assessed_by": record.get("assessed_by"),
+            "assessed_on": record.get("assessed_on"),
+        })
+    for key in sorted(set(expected) - seen_mean_parameters):
+        missing.append(f"mean_correction_evidence_for_source_parameter[{key[0]}:{key[1]}]")
+    result["normalized_mean_evidence_records"] = normalized_mean_records
+    result["normalized_mean_evidence_record_count"] = len(normalized_mean_records)
 
     covariance_records = batch.get("covariance_evidence_records")
     if not isinstance(covariance_records, list):
