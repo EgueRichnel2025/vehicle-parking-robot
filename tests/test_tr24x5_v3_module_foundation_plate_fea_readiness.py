@@ -8,7 +8,7 @@ def test_plate_readiness_fails_closed_on_unresolved_engineering_inputs():
     result=AUDIT['audit'](TEMPLATE)
     assert result['status']=='BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS'
     assert result['solver_execution_performed'] is False
-    assert result['missing_field_count']==51
+    assert result['missing_field_count']==56
     assert result['decision']=='DO_NOT_START_LOCAL_FEA_OR_CLAIM_PLATE_STRENGTH'
 
 def test_known_plate_geometry_matches_v3_manifest_without_inventing_connections():
@@ -34,4 +34,32 @@ def test_readiness_gate_accepts_complete_fields_only_for_review_not_solver_relea
     assert result['missing_field_count']==0
     assert result['status']=='READY_FOR_INDEPENDENT_MODEL_FORMULATION_REVIEW'
     assert result['decision']=='REVIEW_MODEL_FORMULATION_AND_BOUNDARY_CONDITIONS_BEFORE_SOLVER_RUN'
+    assert result['solver_execution_performed'] is False
+
+
+def test_foundation_plate_gate_requires_real_base_frame_and_floor_interfaces():
+    required=AUDIT['REQUIRED']
+    fields=required['connected_components.portal_base_frame']
+    assert len(fields)==5
+    assert 'member_section_and_material_register' in fields
+    assert 'rail_to_transverse_joint_definition_reference' in fields
+    assert 'transverse_to_upright_joint_definition_reference' in fields
+    assert 'base_foot_interface_definition_reference' in fields
+    assert 'physical_floor_slab_anchor_and_support_load_path_reference' in fields
+
+def test_base_frame_inputs_missing_prevent_readiness_even_when_other_fields_are_filled():
+    import copy
+    data=copy.deepcopy(TEMPLATE)
+    for group,fields in AUDIT['REQUIRED'].items():
+        if group=='connected_components.portal_base_frame':
+            continue
+        node=data
+        for part in group.split('.'):
+            node=node[part]
+        for field in fields:
+            node[field]='SUPPLIED_FOR_TEST_ONLY'
+    result=AUDIT['audit'](data)
+    assert result['status']=='BLOCKED_MISSING_INTERFACE_LOAD_AND_ANALYSIS_INPUTS'
+    assert result['missing_field_count']==5
+    assert all(item.startswith('connected_components.portal_base_frame.') for item in result['missing_fields'])
     assert result['solver_execution_performed'] is False
