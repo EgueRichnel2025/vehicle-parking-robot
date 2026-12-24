@@ -2427,6 +2427,12 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"] is None
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"] is None
     assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_huber_status"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_ransac_status"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm"] is None
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_available_omission_count"] == 0
     assert metrics["registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage"] is None

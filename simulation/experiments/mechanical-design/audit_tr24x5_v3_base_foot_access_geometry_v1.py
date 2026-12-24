@@ -98,6 +98,12 @@ def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
         "registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": None,
         "registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": None,
         "registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": None,
         "registration_paired_cross_frame_repeatability_pair_influence_status": None,
         "registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": None,
         "registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": None,
@@ -1150,6 +1156,30 @@ def _evaluate_optional_paired_cross_frame_repeatability_campaign(
         "registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": (
             len(candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("configuration_state_by_frame", {}))
             if isinstance(candidate, dict) and candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity") else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_status": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": (
+            (((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": (
+            (((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
         ),
         "registration_paired_cross_frame_repeatability_pair_influence_status": (
             candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("status")
@@ -2800,6 +2830,12 @@ def build() -> dict[str, Any]:
             "access_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count",
             "access_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count",
             "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm",
             "access_registration_paired_cross_frame_repeatability_pair_influence_status",
             "access_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count",
             "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage",
@@ -2994,6 +3030,12 @@ def build() -> dict[str, Any]:
             "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count",
             "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count",
             "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm",
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_status",
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count",
             "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage",
@@ -3227,6 +3269,12 @@ def build() -> dict[str, Any]:
                     "access_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"],
                     "access_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"],
                     "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm"],
                     "access_registration_paired_cross_frame_repeatability_pair_influence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_status"],
                     "access_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_available_omission_count"],
                     "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage"],
@@ -3449,6 +3497,12 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"],
                     "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"],
                     "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm"],
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_available_omission_count"],
                     "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage"],
