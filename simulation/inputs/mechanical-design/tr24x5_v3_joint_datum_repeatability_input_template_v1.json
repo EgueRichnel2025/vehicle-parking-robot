@@ -5,6 +5,9 @@
   "survey_rounds": [],
   "instructions": [
     "This optional campaign estimates the full cross-datum XYZ sample covariance from repeated complete survey rounds. It is a candidate only and is never inserted automatically into the registration uncertainty source model.",
+    "Assign a unique campaign_id and list every random uncertainty component captured by the repeated reacquisitions in repeatability_component_ids. Use stable component identifiers also declared in source_blocks[].source_parameter_random_component_ids when a source model already represents the same component; cite the controlled component-scope analysis.",
+    "Set candidate_use=VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION when this covariance is only compared with the existing model and contributes no additional Monte Carlo variance. Set PROPAGATED_AS_SOURCE_BLOCK only after metrology approval and after the existing uncertainty_source_model contains one joint promoted_source_block_id that owns every repeatability_component_id exactly once; the candidate is then represented by that block, not added as a second block.",
+    "Each source model block must declare source_parameter_random_component_ids as one nonempty list of stable component IDs per source_parameter_id. A component may be shared by multiple parameters within one joint block (with covariance supported there), but the same component must never occur in two blocks declared independent. A validation-only overlap is reported but is not added to propagation; a promoted campaign must be owned only by the declared joint block.",
     "List each physical datum once in target_parameter_ids. Each survey_round must contain exactly one newly acquired XYZ observation for every target datum; no missing points, duplicates, interpolation or reuse of earlier coordinates.",
     "A round is a complete re-observation of the entire datum network. Use a unique round_id. Every round must share the same survey_date, measurement_session_id, measured_by, instrument_id, measurement_method, operating_conditions_reference and coordinate_frame. If conditions change, start a new campaign and do not pool it with this one.",
     "Document why rounds can be treated as independent reacquisitions in round_independence_evidence_reference. Repeatedly reading a stationary target without reinitializing/reacquiring the setup may not constitute independent rounds.",
@@ -12,5 +15,10 @@
     "At least two rounds are mathematically required, but the estimated covariance rank cannot exceed round_count - 1. More rounds are needed to estimate a full-rank covariance for a large datum network; report and review rank before use.",
     "An observed zero variance component is flagged and blocks promotion. It is not evidence of zero uncertainty. The sample covariance does not identify calibration, datum, scale, thermal or other systematic components, and does not establish a multivariate-normal distribution.",
     "The covariance matrix order is target_parameter_ids in listed order, with XYZ for each target. The mean vector and full matrix are exported in that canonical order. A metrologist must review the evidence, rank, independence, stationarity and suitability before modelling it as a source block."
-  ]
+  ],
+  "campaign_id": null,
+  "repeatability_component_ids": [],
+  "component_scope_evidence_reference": null,
+  "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+  "promoted_source_block_id": null
 }

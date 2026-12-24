@@ -13,6 +13,7 @@ from typing import Any
 import numpy as np
 
 SCHEMA = "tr24x5_v3_joint_datum_repeatability_v1"
+CANDIDATE_USES = {"VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION", "PROPAGATED_AS_SOURCE_BLOCK"}
 CONDITION_FIELDS = (
     "survey_date", "measurement_session_id", "measured_by", "instrument_id",
     "measurement_method", "operating_conditions_reference", "coordinate_frame",
@@ -27,6 +28,11 @@ def estimate_joint_datum_repeatability(data: dict[str, Any]) -> dict[str, Any]:
     targets = data.get("target_parameter_ids")
     rounds = data.get("survey_rounds")
     evidence = data.get("round_independence_evidence_reference")
+    campaign_id = data.get("campaign_id")
+    component_ids = data.get("repeatability_component_ids")
+    component_scope_evidence = data.get("component_scope_evidence_reference")
+    candidate_use = data.get("candidate_use")
+    promoted_source_block_id = data.get("promoted_source_block_id")
     if not isinstance(targets, list) or len(targets) < 2 or any(not isinstance(x, str) or not x.strip() for x in targets):
         issues.append("INVALID_TARGET_PARAMETER_IDS")
     elif len(set(targets)) != len(targets):
@@ -35,6 +41,21 @@ def estimate_joint_datum_repeatability(data: dict[str, Any]) -> dict[str, Any]:
         missing.append("at_least_two_complete_survey_rounds")
     if not isinstance(evidence, str) or not evidence.strip():
         missing.append("round_independence_evidence_reference")
+    if not isinstance(campaign_id, str) or not campaign_id.strip():
+        missing.append("campaign_id")
+    if not isinstance(component_ids, list) or not component_ids or any(not isinstance(x, str) or not x.strip() for x in component_ids):
+        missing.append("repeatability_component_ids")
+        component_ids = []
+    elif len({x.strip() for x in component_ids}) != len(component_ids):
+        issues.append("DUPLICATE_REPEATABILITY_COMPONENT_IDS")
+    if not isinstance(component_scope_evidence, str) or not component_scope_evidence.strip():
+        missing.append("component_scope_evidence_reference")
+    if candidate_use not in CANDIDATE_USES:
+        issues.append("INVALID_REPEATABILITY_CANDIDATE_USE")
+    if candidate_use == "PROPAGATED_AS_SOURCE_BLOCK" and (not isinstance(promoted_source_block_id, str) or not promoted_source_block_id.strip()):
+        missing.append("promoted_source_block_id")
+    if candidate_use == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION" and promoted_source_block_id is not None:
+        issues.append("VALIDATION_ONLY_CANDIDATE_MUST_NOT_DECLARE_PROMOTED_SOURCE_BLOCK")
     if issues or missing:
         return {"status": "BLOCKED_INCOMPLETE_OR_INVALID_INPUT", "issues": issues, "missing": missing, "candidate": None}
 
@@ -117,6 +138,11 @@ def estimate_joint_datum_repeatability(data: dict[str, Any]) -> dict[str, Any]:
     correlation = np.divide(covariance, denom, out=np.full_like(covariance, np.nan), where=denom > 0)
     rank = int(np.linalg.matrix_rank(covariance))
     candidate = {
+        "campaign_id": campaign_id.strip(),
+        "repeatability_component_ids": [x.strip() for x in component_ids],
+        "component_scope_evidence_reference": component_scope_evidence.strip(),
+        "candidate_use": candidate_use,
+        "promoted_source_block_id": promoted_source_block_id.strip() if isinstance(promoted_source_block_id, str) and promoted_source_block_id.strip() else None,
         "target_parameter_order": [f"{target}:{axis}" for target in target_ids for axis in "XYZ"],
         "mean_vector_mm": mean.tolist(),
         "joint_sample_covariance_mm2": covariance.tolist(),
@@ -133,3 +159,142 @@ def estimate_joint_datum_repeatability(data: dict[str, Any]) -> dict[str, Any]:
         "distribution_status": "NOT_ASSESSED",
     }
     return {"status": "CANDIDATE_COMPUTED", "issues": [], "missing": [], "candidate": candidate}
+
+
+def audit_repeatability_component_overlap(
+    candidate: Any,
+    source_model: Any,
+) -> dict[str, Any]:
+    """Detect repeatability components counted in multiple independent blocks.
+
+    Source blocks declare ``source_parameter_random_component_ids`` as one list
+    per source parameter. Components may be shared by parameters inside one joint
+    block (their covariance belongs there), but must not be split between blocks
+    which the registration model declares independent. A validation-only campaign
+    is never added to the propagated covariance; a promoted campaign must be
+    represented exactly once by its declared source block.
+    """
+    result: dict[str, Any] = {
+        "status": "BLOCKED_MISSING_REPEATABILITY_COMPONENT_ACCOUNTING",
+        "campaign_id": None,
+        "candidate_use": None,
+        "repeatability_component_count": 0,
+        "repeatability_component_ids": [],
+        "component_scope_evidence_reference": None,
+        "source_model_component_count": 0,
+        "overlap_component_count": 0,
+        "overlap_component_ids": [],
+        "duplicated_source_component_count": 0,
+        "duplicated_source_component_ids": [],
+        "promoted_source_block_id": None,
+        "missing": [],
+        "issues": [],
+    }
+    missing: list[str] = []
+    issues: list[str] = []
+    if not isinstance(candidate, dict):
+        missing.append("joint_datum_repeatability_candidate")
+        result["missing"] = missing
+        return result
+    campaign_id = candidate.get("campaign_id")
+    component_ids = candidate.get("repeatability_component_ids")
+    candidate_use = candidate.get("candidate_use")
+    promoted_block_id = candidate.get("promoted_source_block_id")
+    if not isinstance(campaign_id, str) or not campaign_id.strip():
+        missing.append("joint_datum_repeatability_candidate.campaign_id")
+    if not isinstance(component_ids, list) or not component_ids or any(not isinstance(x, str) or not x.strip() for x in component_ids):
+        missing.append("joint_datum_repeatability_candidate.repeatability_component_ids")
+        component_ids = []
+    normalized_components = [x.strip() for x in component_ids] if isinstance(component_ids, list) else []
+    if len(set(normalized_components)) != len(normalized_components):
+        issues.append("DUPLICATE_REPEATABILITY_COMPONENT_IDS")
+    if candidate_use not in CANDIDATE_USES:
+        issues.append("INVALID_REPEATABILITY_CANDIDATE_USE")
+    if not isinstance(candidate.get("component_scope_evidence_reference"), str) or not candidate["component_scope_evidence_reference"].strip():
+        missing.append("joint_datum_repeatability_candidate.component_scope_evidence_reference")
+    if candidate.get("promotion_status") == "BLOCKED_ZERO_OBSERVED_VARIANCE" and candidate_use == "PROPAGATED_AS_SOURCE_BLOCK":
+        issues.append("ZERO_OBSERVED_VARIANCE_REPEATABILITY_CANDIDATE_CANNOT_BE_PROMOTED")
+    if candidate_use == "PROPAGATED_AS_SOURCE_BLOCK":
+        if not isinstance(promoted_block_id, str) or not promoted_block_id.strip():
+            missing.append("joint_datum_repeatability_candidate.promoted_source_block_id")
+    elif candidate_use == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION" and promoted_block_id is not None:
+        issues.append("VALIDATION_ONLY_CANDIDATE_MUST_NOT_DECLARE_PROMOTED_SOURCE_BLOCK")
+
+    if not isinstance(source_model, dict) or not isinstance(source_model.get("source_blocks"), list):
+        missing.append("uncertainty_source_model.source_blocks")
+        blocks: list[Any] = []
+    else:
+        blocks = source_model["source_blocks"]
+    component_to_blocks: dict[str, set[str]] = {}
+    source_component_ids: set[str] = set()
+    for block_index, block in enumerate(blocks):
+        if not isinstance(block, dict) or not isinstance(block.get("source_id"), str) or not block["source_id"].strip():
+            issues.append(f"SOURCE_COMPONENT_BLOCK_ID_INVALID:{block_index}")
+            continue
+        source_id = block["source_id"].strip()
+        parameter_ids = block.get("source_parameter_ids")
+        component_mapping = block.get("source_parameter_random_component_ids")
+        if not isinstance(parameter_ids, list) or not parameter_ids:
+            missing.append(f"source_blocks[{source_id}].source_parameter_ids")
+            continue
+        if not isinstance(component_mapping, list) or len(component_mapping) != len(parameter_ids):
+            missing.append(f"source_blocks[{source_id}].source_parameter_random_component_ids")
+            continue
+        component_parameter_counts: dict[str, int] = {}
+        for parameter_index, parameter_components in enumerate(component_mapping):
+            if not isinstance(parameter_components, list) or not parameter_components or any(not isinstance(x, str) or not x.strip() for x in parameter_components):
+                missing.append(f"source_blocks[{source_id}].source_parameter_random_component_ids[{parameter_index}]")
+                continue
+            normalized = [x.strip() for x in parameter_components]
+            if len(set(normalized)) != len(normalized):
+                issues.append(f"DUPLICATE_SOURCE_PARAMETER_RANDOM_COMPONENT_IDS:{source_id}:{parameter_ids[parameter_index]}")
+            for component_id in normalized:
+                source_component_ids.add(component_id)
+                component_to_blocks.setdefault(component_id, set()).add(source_id)
+                component_parameter_counts[component_id] = component_parameter_counts.get(component_id, 0) + 1
+        if block.get("within_block_relationship") == "INDEPENDENT_SOURCE_PARAMETERS":
+            for component_id, parameter_count in component_parameter_counts.items():
+                if parameter_count > 1:
+                    issues.append(f"RANDOM_COMPONENT_SHARED_ACROSS_INDEPENDENT_PARAMETERS:{source_id}:{component_id}")
+
+    duplicated_source_components = sorted(component_id for component_id, owners in component_to_blocks.items() if len(owners) > 1)
+    if duplicated_source_components:
+        issues.extend(f"RANDOM_COMPONENT_SPLIT_ACROSS_INDEPENDENT_SOURCE_BLOCKS:{component_id}" for component_id in duplicated_source_components)
+    overlaps = sorted(set(normalized_components) & source_component_ids)
+    if candidate_use == "PROPAGATED_AS_SOURCE_BLOCK":
+        normalized_promoted_block = promoted_block_id.strip() if isinstance(promoted_block_id, str) else None
+        promoted_block = next((block for block in blocks if isinstance(block, dict) and block.get("source_id") == normalized_promoted_block), None)
+        if promoted_block is None:
+            missing.append(f"uncertainty_source_model.source_blocks[{normalized_promoted_block}]")
+        for component_id in normalized_components:
+            owners = component_to_blocks.get(component_id, set())
+            if owners != {normalized_promoted_block}:
+                issues.append(f"PROMOTED_REPEATABILITY_COMPONENT_NOT_OWNED_EXCLUSIVELY_BY_DECLARED_BLOCK:{component_id}:{normalized_promoted_block}")
+    elif candidate_use == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION":
+        # Overlap is diagnostic only: the repeatability covariance remains a
+        # validation candidate and contributes no additional variance to MC.
+        pass
+
+    result.update({
+        "campaign_id": campaign_id.strip() if isinstance(campaign_id, str) and campaign_id.strip() else None,
+        "candidate_use": candidate_use,
+        "repeatability_component_count": len(normalized_components),
+        "repeatability_component_ids": normalized_components,
+        "component_scope_evidence_reference": candidate.get("component_scope_evidence_reference"),
+        "source_model_component_count": len(source_component_ids),
+        "overlap_component_count": len(overlaps),
+        "overlap_component_ids": overlaps,
+        "duplicated_source_component_count": len(duplicated_source_components),
+        "duplicated_source_component_ids": duplicated_source_components,
+        "promoted_source_block_id": promoted_block_id,
+        "missing": sorted(set(missing)),
+        "issues": sorted(set(issues)),
+    })
+    result["status"] = (
+        "INVALID_REPEATABILITY_COMPONENT_ACCOUNTING" if issues
+        else "BLOCKED_INCOMPLETE_REPEATABILITY_COMPONENT_ACCOUNTING" if missing
+        else "REPEATABILITY_VALIDATION_ONLY_OVERLAP_REVIEW_REQUIRED" if candidate_use == "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION" and overlaps
+        else "REPEATABILITY_COMPONENTS_PROMOTED_ONCE_REVIEW_REQUIRED" if candidate_use == "PROPAGATED_AS_SOURCE_BLOCK"
+        else "REPEATABILITY_VALIDATION_ONLY_NO_COMPONENT_OVERLAP_REVIEW_REQUIRED"
+    )
+    return result
