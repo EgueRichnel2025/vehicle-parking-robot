@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# TR24×5 V3 — audit géométrique des enveloppes d’accès
+
+**Statut initial :** `BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY`  
+**Périmètre :** présélection géométrique des 21 contrôles d’accès sur les trois architectures de pied de base A/B/C.
+
+## Objectif
+
+Compléter la grille qualitative de montage et d’inspection par une première vérification spatiale reproductible. Pour chaque critère, le relevé peut fournir :
+
+- une enveloppe d’accès (outil, torche, contre-clé, opérateur, sonde, volume de préparation ou pièce à déposer) ;
+- une enveloppe d’obstacle ;
+- la base d’autorité géométrique et la référence de chaque enveloppe ;
+- le dégagement minimal exigé et sa source ;
+- les preuves, la date et le réviseur.
+
+Les enveloppes doivent être des boîtes AABB (axis-aligned bounding boxes) exprimées dans le repère global `V3_PORTAL_GLOBAL`, en millimètres.
+
+## Calcul effectué
+
+Pour chaque axe, l’audit calcule le jeu positif entre deux boîtes. La séparation minimale est ensuite :
+
+`d_AABB = sqrt(gap_x² + gap_y² + gap_z²)`
+
+Le résultat est une présélection conservatrice à condition que chaque boîte englobe réellement son objet ou son volume balayé et que les deux boîtes utilisent le même repère. Un déplacement d’outil ou une dépose doit donc être renseigné par son enveloppe balayée complète, et non par une seule position.
+
+Les relations sont distinguées : recouvrement volumique, contact/jeu nul et séparation. Un recouvrement ou un contact ne peut pas être déclaré PASS, même lorsque le seuil entré est nul. Une séparation sans exigence documentée donne seulement `GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD`.
+
+## Conditions d’un résultat géométrique PASS
+
+Le calcul ne peut produire `AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE` que lorsque :
+
+1. les deux enveloppes ont des bornes min/max valides et une autorité `MEASURED_ON_HARDWARE`, `RELEASED_CAD` ou `AS_BUILT_VERIFIED` ;
+2. chaque enveloppe possède une référence de source ;
+3. le réviseur, la date ISO et les références de preuve sont renseignés ;
+4. le seuil de dégagement est numérique, non négatif et référencé ;
+5. les boîtes sont séparées et leur distance minimale est au moins égale au seuil.
+
+Une déclaration `NOT_APPLICABLE` doit avoir une justification, un réviseur, une date et une preuve. Les champs non applicables ne requièrent pas de géométrie.
+
+## Limites
+
+Cette opération est un contrôle AABB large, pas une détection exacte de collision entre solides CAO, un contrôle de visibilité, une validation de couverture CND ou une étude d’ergonomie. Les boîtes peuvent se recouvrir alors que les solides réels ne se touchent pas ; c’est un faux positif conservateur possible. Une marge AABB suffisante n’est exploitable que si les enveloppes sont de vrais volumes englobants.
+
+Même une vérification AABB positive ne prouve ni soudabilité, ni inspectabilité réelle, ni résistance structurelle, ni aptitude à la fabrication ou au levage. La sélection d’une architecture et la FEA restent interdites par cet audit.
+
+## Fichiers
+
+- Entrée vierge : `simulation/inputs/mechanical-design/tr24x5_v3_base_foot_access_geometry_input_template_v1.json`
+- Script : `simulation/experiments/mechanical-design/audit_tr24x5_v3_base_foot_access_geometry_v1.py`
+- Sortie JSON : `simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1/tr24x5_v3_base_foot_access_geometry_audit_v1.json`
+- Export CSV : `simulation/results/tr24x5_v3_base_foot_access_geometry_audit_v1/tr24x5_v3_base_foot_access_geometry_audit_v1.csv`
+- Tests : `tests/test_tr24x5_v3_base_foot_access_geometry_template.py` et `tests/test_tr24x5_v3_base_foot_access_geometry_audit.py`
+
+## Baseline et régénération
+
+Le modèle initial contient 3 architectures et 21 vérifications. Les 21 lignes restent bloquées parce qu’aucune enveloppe d’outil réelle, obstacle validé, mesure de dégagement ou exigence documentée n’a été fournie. Ce statut est attendu et ne doit pas être remplacé par des dimensions supposées.
+
+```bash
+python3 simulation/experiments/mechanical-design/audit_tr24x5_v3_base_foot_access_geometry_v1.py
+python3 -m pytest -q tests/test_tr24x5_v3_base_foot_access_geometry_template.py tests/test_tr24x5_v3_base_foot_access_geometry_audit.py
+```
+
+## Catalogue de départ des obstacles proxy
+
+Un catalogue distinct des 7 membres du bâti proxy et des 2 enveloppes proxy de pieds est disponible dans `docs/mechanical/tr24x5-v3-base-foot-proxy-obstacle-catalogue-v1.md`. Ses 9 enregistrements sont uniquement des enveloppes schématiques provenant du manifeste V3 ; l’audit refuse explicitement de les traiter comme une géométrie physique vérifiée.
