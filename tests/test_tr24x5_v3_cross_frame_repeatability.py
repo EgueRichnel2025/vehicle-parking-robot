@@ -1068,6 +1068,52 @@ def test_rolling_origin_validation_uses_three_expanding_chronological_folds():
     assert len(rolling["out_of_fold_cross_frame_residual_covariance_mm2"]) == 3
 
 
+
+def test_rolling_origin_regime_sensitivity_compares_errors_before_and_after_state_changes():
+    data = _combined_context_input(32)
+    for record in data["local_campaign"]["survey_rounds"]:
+        sequence = int(record["pair_id"][1:])
+        context = record["acquisition_context"]
+        context["setup_state_id"] = "SETUP-A" if sequence <= 10 or sequence >= 24 else "SETUP-B"
+        context["mounting_state_id"] = "MOUNT-FIXED"
+    for record in data["portal_global_campaign"]["survey_rounds"]:
+        context = record["acquisition_context"]
+        context["setup_state_id"] = "PORTAL-FIXED"
+        context["mounting_state_id"] = "PORTAL-MOUNT-FIXED"
+
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    rolling = combined["rolling_origin_validation"]
+    regime = rolling["regime_sensitivity"]
+    assert regime["status"] == "ROLLING_ORIGIN_REGIME_ERROR_STRATIFICATION_AVAILABLE_REVIEW_REQUIRED"
+    assert regime["predicted_pair_count"] == 12
+    local_setup = regime["configuration_state_by_frame"]["local:setup_state_id"]["groups"]
+    assert {item["group"]: item["pair_count"] for item in local_setup} == {"SETUP-A": 9, "SETUP-B": 3}
+    transition_groups = {
+        item["group"]: item for item in regime["configuration_transition_window"]["groups"]
+    }
+    assert transition_groups["AT_CONFIGURATION_TRANSITION"]["pair_count"] == 1
+    assert transition_groups["AT_CONFIGURATION_TRANSITION"]["status"] == "INSUFFICIENT_REPLICATED_HOLDOUT_PAIRS"
+    assert transition_groups["AT_CONFIGURATION_TRANSITION"]["rmse_mm"] is None
+    assert transition_groups["ONE_TO_TWO_PAIRS_AFTER_CONFIGURATION_TRANSITION"]["pair_count"] == 2
+    assert transition_groups["ONE_TO_TWO_PAIRS_AFTER_CONFIGURATION_TRANSITION"]["rmse_mm"] is not None
+    assert transition_groups["THREE_OR_MORE_PAIRS_AFTER_CONFIGURATION_TRANSITION"]["pair_count"] == 6
+    assert transition_groups["THREE_OR_MORE_PAIRS_AFTER_CONFIGURATION_TRANSITION"]["rmse_mm"] is not None
+    assert transition_groups["ONE_TO_TWO_PAIRS_BEFORE_CONFIGURATION_TRANSITION"]["pair_count"] == 2
+    assert transition_groups["ONE_TO_TWO_PAIRS_BEFORE_CONFIGURATION_TRANSITION"]["rmse_mm"] is not None
+    assert transition_groups["THREE_PAIRS_BEFORE_CONFIGURATION_TRANSITION"]["pair_count"] == 1
+    intervention_groups = {
+        item["group"]: item for item in regime["declared_intervention"]["groups"]
+    }
+    assert intervention_groups["INTERVENTION_DECLARED"]["pair_count"] == 2
+    assert intervention_groups["NO_INTERVENTION_DECLARED"]["pair_count"] == 10
+    assert "NO_CAUSAL_ATTRIBUTION" in regime["interpretation"]
+    predictions = {item["pair_id"]: item for item in rolling["out_of_fold_pair_predictions"]}
+    assert predictions["P24"]["configuration_transition_at_pair"] is True
+    assert predictions["P24"]["pairs_since_configuration_transition"] == 0
+    assert predictions["P25"]["pairs_since_configuration_transition"] == 1
+    assert predictions["P27"]["pairs_since_configuration_transition"] == 3
+
+
 def test_rolling_origin_validation_does_not_leak_current_fold_targets():
     data = _combined_context_input(32)
     original = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["rolling_origin_validation"]

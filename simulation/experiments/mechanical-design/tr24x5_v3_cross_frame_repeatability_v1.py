@@ -548,14 +548,110 @@ def _blocked_holdout_prediction_diagnostics(
     centered_residuals = residuals - residuals.mean(axis=0, keepdims=True)
     cross_residuals = centered_residuals[:, :local_dimension].T @ centered_residuals[:, local_dimension:] / (holdout_count - 1)
     cross_rank = int(np.linalg.matrix_rank(cross_residuals))
+    # Attach only recorded regime metadata to each prediction. State transitions
+    # are evaluated against the immediately preceding paired acquisition, which
+    # may belong to the training prefix; coordinate targets are never consulted.
+    environmental_scaling = {
+        item["candidate_predictor"]: (item["training_mean"], item["training_scale"])
+        for item in coverage
+        if item.get("status") == "INCLUDED_TRAINING_PREFIX_STANDARDIZATION"
+        and ":" in item.get("candidate_predictor", "")
+        and "training_mean" in item and "training_scale" in item
+    }
+    regime_ids: dict[str, int] = {}
+    transition_distances: dict[str, int | None] = {}
+    transition_flags: dict[str, bool] = {}
+    current_regime_id = 0
+    pairs_since_transition: int | None = None
+    previous_state_values: dict[str, str | None] = {}
+    for ordered_pair_id in pair_order:
+        state_values: dict[str, str | None] = {}
+        for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign)):
+            context = campaign.get("pair_contexts", {}).get(ordered_pair_id, {})
+            for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+                state_values[f"{frame_label}:{state_field}"] = context.get(state_field)
+        transition = bool(previous_state_values) and any(
+            value is not None and previous_state_values.get(key) is not None
+            and value != previous_state_values.get(key)
+            for key, value in state_values.items()
+        )
+        if transition:
+            current_regime_id += 1
+            pairs_since_transition = 0
+        elif pairs_since_transition is not None:
+            pairs_since_transition += 1
+        regime_ids[ordered_pair_id] = current_regime_id
+        transition_distances[ordered_pair_id] = pairs_since_transition
+        transition_flags[ordered_pair_id] = bool(transition)
+        previous_state_values = state_values
+
+    distance_to_next_transition: dict[str, int | None] = {}
+    next_transition_index: int | None = None
+    for index in range(len(pair_order) - 1, -1, -1):
+        ordered_pair_id = pair_order[index]
+        if transition_flags[ordered_pair_id]:
+            next_transition_index = index
+        distance_to_next_transition[ordered_pair_id] = (
+            None if next_transition_index is None else next_transition_index - index
+        )
+
     per_pair_predictions = []
     for row_index, pair_id in enumerate(pair_order[train_count:]):
+        contexts = {
+            frame_label: campaign.get("pair_contexts", {}).get(pair_id, {})
+            for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign))
+        }
+        configuration_signature = "|".join(
+            f"{frame_label}:{state_field}={contexts[frame_label].get(state_field, 'UNRECORDED')}"
+            for frame_label in ("local", "portal_global")
+            for state_field in ACQUISITION_CONTEXT_STATE_FIELDS
+        )
+        ordered_index = train_count + row_index
+        previous_pair_id = pair_order[ordered_index - 1] if ordered_index > 0 else None
+        transition_fields: list[str] = []
+        if previous_pair_id is not None:
+            for frame_label, campaign in (("local", local_campaign), ("portal_global", portal_campaign)):
+                current_context = contexts[frame_label]
+                previous_context = campaign.get("pair_contexts", {}).get(previous_pair_id, {})
+                for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+                    current_state = current_context.get(state_field)
+                    previous_state = previous_context.get(state_field)
+                    if current_state is not None and previous_state is not None and current_state != previous_state:
+                        transition_fields.append(f"{frame_label}:{state_field}")
+        intervention_at_pair = any(
+            contexts[label].get("intervention_since_previous_pair") is True
+            for label in ("local", "portal_global")
+        )
+        standardized_deviations: dict[str, float] = {}
+        for predictor, (center, scale) in environmental_scaling.items():
+            frame_label, field = predictor.split(":", 1)
+            value = contexts.get(frame_label, {}).get(field)
+            if value is not None and scale > 0.0:
+                standardized_deviations[predictor] = float((float(value) - center) / scale)
+        maximum_environmental_z = (
+            max(abs(value) for value in standardized_deviations.values())
+            if standardized_deviations else None
+        )
         per_pair_predictions.append({
             "pair_id": pair_id,
             "observed_mm": holdout_targets[row_index].tolist(),
             "predicted_mm": predictions[row_index].tolist(),
             "baseline_predicted_mm": baseline_predictions[row_index].tolist(),
             "residual_mm": residuals[row_index].tolist(),
+            "configuration_regime_id": regime_ids[pair_id],
+            "configuration_regime_signature": configuration_signature,
+            "configuration_state_values": {
+                f"{frame_label}:{state_field}": contexts[frame_label].get(state_field)
+                for frame_label in ("local", "portal_global")
+                for state_field in ACQUISITION_CONTEXT_STATE_FIELDS
+            },
+            "configuration_transition_at_pair": bool(transition_fields),
+            "configuration_transition_fields": transition_fields,
+            "pairs_since_configuration_transition": transition_distances[pair_id],
+            "pairs_until_next_configuration_transition": distance_to_next_transition[pair_id],
+            "declared_intervention_at_pair": intervention_at_pair,
+            "environmental_standardized_deviations_by_predictor": standardized_deviations,
+            "maximum_absolute_environmental_training_z_score": maximum_environmental_z,
         })
     result.update({
         "status": "CHRONOLOGICAL_HOLDOUT_PREDICTION_AVAILABLE_REVIEW_REQUIRED",
@@ -590,13 +686,12 @@ def _rolling_origin_prediction_diagnostics(
     portal_campaign: dict[str, Any],
     pair_order: list[str],
     parameter_names: list[str],
-    full_design_column_count: int,
 ) -> dict[str, Any]:
     """Run three expanding-window forecasts on consecutive future pair blocks."""
     pair_count = len(pair_order)
     fold_count = 3
     minimum_holdout_pairs_per_fold = 3
-    minimum_initial_training_pairs = max(8, full_design_column_count + 3)
+    minimum_initial_training_pairs = 20
     remaining_pairs = pair_count - minimum_initial_training_pairs
     result: dict[str, Any] = {
         "method": "THREE_FOLD_EXPANDING_WINDOW_ROLLING_ORIGIN_ADDITIVE_OLS",
@@ -697,6 +792,106 @@ def _rolling_origin_prediction_diagnostics(
     pooled_mse = float(np.mean(residuals ** 2))
     baseline_mse = float(np.mean(baseline_errors ** 2))
     fold_rmses = np.asarray([item["pooled_metrics"]["rmse_mm"] for item in fold_results], dtype=float)
+
+    def summarize_regime_groups(group_name: str, group_values: list[str]) -> dict[str, Any]:
+        groups: dict[str, list[int]] = {}
+        for index, value in enumerate(group_values):
+            groups.setdefault(value, []).append(index)
+        summaries: list[dict[str, Any]] = []
+        for label, indices in sorted(groups.items()):
+            group_residuals = residuals[np.asarray(indices, dtype=int), :]
+            group_baseline_errors = baseline_errors[np.asarray(indices, dtype=int), :]
+            group_mse = float(np.mean(group_residuals ** 2))
+            group_baseline_mse = float(np.mean(group_baseline_errors ** 2))
+            pair_ids = [all_predictions[index]["pair_id"] for index in indices]
+            summaries.append({
+                "group": label,
+                "pair_count": len(indices),
+                "pair_ids": pair_ids,
+                "status": "DESCRIPTIVE_GROUP_METRICS_AVAILABLE" if len(indices) >= 2 else "INSUFFICIENT_REPLICATED_HOLDOUT_PAIRS",
+                "rmse_mm": float(math.sqrt(group_mse)) if len(indices) >= 2 else None,
+                "mae_mm": float(np.mean(np.abs(group_residuals))) if len(indices) >= 2 else None,
+                "training_mean_baseline_rmse_mm": float(math.sqrt(group_baseline_mse)) if len(indices) >= 2 else None,
+                "rmse_skill_vs_training_mean_baseline": (
+                    None if len(indices) < 2 or group_baseline_mse <= 0.0
+                    else float(1.0 - group_mse / group_baseline_mse)
+                ),
+            })
+        return {
+            "grouping": group_name,
+            "group_count": len(summaries),
+            "groups": summaries,
+            "interpretation": "DESCRIPTIVE_ERROR_STRATIFICATION_NOT_CAUSAL; SMALL_GROUPS_ARE_NOT_SCORED",
+        }
+
+    transition_bands: list[str] = []
+    environment_bands: list[str] = []
+    for item in all_predictions:
+        since_transition = item.get("pairs_since_configuration_transition")
+        until_transition = item.get("pairs_until_next_configuration_transition")
+        if since_transition == 0:
+            transition_bands.append("AT_CONFIGURATION_TRANSITION")
+        elif until_transition is not None and until_transition <= 2:
+            transition_bands.append("ONE_TO_TWO_PAIRS_BEFORE_CONFIGURATION_TRANSITION")
+        elif since_transition is not None and since_transition <= 2:
+            transition_bands.append("ONE_TO_TWO_PAIRS_AFTER_CONFIGURATION_TRANSITION")
+        elif until_transition is not None and until_transition <= 3:
+            transition_bands.append("THREE_PAIRS_BEFORE_CONFIGURATION_TRANSITION")
+        elif since_transition is not None:
+            transition_bands.append("THREE_OR_MORE_PAIRS_AFTER_CONFIGURATION_TRANSITION")
+        elif until_transition is not None:
+            transition_bands.append("THREE_OR_MORE_PAIRS_BEFORE_CONFIGURATION_TRANSITION")
+        else:
+            transition_bands.append("NO_CONFIGURATION_TRANSITION_OBSERVED")
+        maximum_z = item.get("maximum_absolute_environmental_training_z_score")
+        if maximum_z is None:
+            environment_bands.append("NOT_COMPUTABLE_NO_STANDARDIZED_ENVIRONMENTAL_PREDICTOR")
+        elif maximum_z <= 1.0:
+            environment_bands.append("WITHIN_ONE_TRAINING_STANDARD_DEVIATION")
+        elif maximum_z <= 2.0:
+            environment_bands.append("ONE_TO_TWO_TRAINING_STANDARD_DEVIATIONS")
+        else:
+            environment_bands.append("ABOVE_TWO_TRAINING_STANDARD_DEVIATIONS")
+    configuration_state_groups = {
+        field_name: summarize_regime_groups(
+            f"RECORDED_STATE_{field_name}",
+            [
+                str(item.get("configuration_state_values", {}).get(field_name) or "UNRECORDED")
+                for item in all_predictions
+            ],
+        )
+        for field_name in (
+            f"{frame_label}:{state_field}"
+            for frame_label in ("local", "portal_global")
+            for state_field in ACQUISITION_CONTEXT_STATE_FIELDS
+        )
+    }
+    regime_sensitivity = {
+        "status": "ROLLING_ORIGIN_REGIME_ERROR_STRATIFICATION_AVAILABLE_REVIEW_REQUIRED",
+        "predicted_pair_count": len(all_predictions),
+        "configuration_regime": summarize_regime_groups(
+            "COMBINED_LOCAL_PORTAL_SETUP_AND_MOUNTING_STATE_SIGNATURE",
+            [item["configuration_regime_signature"] for item in all_predictions],
+        ),
+        "configuration_state_by_frame": configuration_state_groups,
+        "configuration_transition_window": summarize_regime_groups(
+            "TEMPORAL_POSITION_RELATIVE_TO_NEAREST_OBSERVED_CONFIGURATION_STATE_TRANSITION",
+            transition_bands,
+        ),
+        "declared_intervention": summarize_regime_groups(
+            "DOCUMENTED_INTERVENTION_FLAG_ON_CURRENT_PAIRED_ACQUISITION",
+            ["INTERVENTION_DECLARED" if item["declared_intervention_at_pair"] else "NO_INTERVENTION_DECLARED" for item in all_predictions],
+        ),
+        "environmental_deviation": summarize_regime_groups(
+            "MAXIMUM_ABSOLUTE_ENVIRONMENTAL_Z_SCORE_RELATIVE_TO_EACH_FOLD_TRAINING_PREFIX",
+            environment_bands,
+        ),
+        "environmental_z_score_definition": "MAX_ABS((HOLDOUT_CONTEXT_VALUE - FOLD_TRAINING_MEAN) / FOLD_TRAINING_STANDARD_DEVIATION); BANDS_AT_1_AND_2_SD_ARE_DESCRIPTIVE_ONLY",
+        "interpretation": (
+            "ERROR_STRATIFICATION_BY_RECORDED_CONFIGURATION_TRANSITIONS_EVENTS_AND_ENVIRONMENTAL_DEVIATION; "
+            "FOLD_SPECIFIC_TRAINING_SCALING; NO_CAUSAL_ATTRIBUTION_NO_SIGNIFICANCE_TEST_NO_ACCEPTANCE_THRESHOLD"
+        ),
+    }
     centered_residuals = residuals - residuals.mean(axis=0, keepdims=True)
     cross_covariance = centered_residuals[:, :local_dimension].T @ centered_residuals[:, local_dimension:] / (len(all_predictions) - 1)
     result.update({
@@ -704,6 +899,7 @@ def _rolling_origin_prediction_diagnostics(
         "available": True,
         "successful_fold_count": len(fold_results),
         "out_of_fold_pair_predictions": all_predictions,
+        "regime_sensitivity": regime_sensitivity,
         "coordinate_metrics": coordinate_metrics,
         "pooled_metrics": {
             "rmse_mm": float(math.sqrt(pooled_mse)),
@@ -1501,7 +1697,6 @@ def _acquisition_context_diagnostics(
             portal_campaign,
             pair_order,
             parameter_names,
-            int(combined_design.shape[1]),
         )
     else:
         combined_diagnostic["blocked_holdout_validation"] = {
