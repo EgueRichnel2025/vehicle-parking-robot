@@ -698,3 +698,169 @@ def test_bootstrap_rank_diagnostics_resource_guard_blocks_expensive_svd_work():
     assert result["available"] is False
     assert result["rank_diagnostic_work_unit_estimate"] > result["maximum_rank_diagnostic_work_unit_estimate"]
     assert result["confidence_intervals"] is None
+
+
+def _add_acquisition_context(data):
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        frame = campaign["survey_rounds"][0]["conditions"]["coordinate_frame"]
+        for record in campaign["survey_rounds"]:
+            sequence = record["acquisition_sequence"]
+            context = {
+                "ambient_temperature_c": 20.0 + 2.0 * (sequence - 1),
+                "relative_humidity_percent": 40.0 + 5.0 * (sequence - 1),
+                "ambient_pressure_kpa": 100.0 + 0.1 * (sequence - 1),
+                "instrument_temperature_c": 23.0 + 0.5 * (sequence - 1),
+                "environmental_sensor_reference": f"sensor-register/{frame}/ENV-01",
+                "environmental_evidence_reference": f"environment-log/{frame}/pair-{sequence}",
+                "environmental_recorded_at": f"2026-12-24T08:{30 + sequence:02d}:00Z",
+                "setup_state_id": "SETUP-A" if sequence <= 2 else "SETUP-B",
+                "mounting_state_id": "MOUNT-1" if sequence <= 3 else "MOUNT-2",
+                "setup_state_evidence_reference": f"setup-log/{frame}/pair-{sequence}",
+                "intervention_since_previous_pair": sequence == 3,
+            }
+            if sequence == 3:
+                context["intervention_evidence_reference"] = f"evidence/{frame}/setup-change-pair-3"
+            if frame == MODEL.PORTAL_FRAME:
+                context["ambient_temperature_c"] += 1.0
+                context["ambient_pressure_kpa"] += 0.2
+                context["instrument_temperature_c"] += 0.25
+            record["acquisition_context"] = context
+    return data
+
+
+def test_acquisition_context_reports_environment_associations_and_setup_transitions():
+    data = _add_acquisition_context(_input())
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    diagnostics = candidate["acquisition_context_sensitivity"]
+    assert diagnostics["status"] == "ACQUISITION_CONTEXT_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+    assert diagnostics["available"] is True
+    local = diagnostics["campaign_summaries"]["local"]
+    temperature = local["environmental_parameter_coverage"]["ambient_temperature_c"]
+    assert temperature["recorded_pair_count"] == 4
+    assert temperature["coverage_fraction"] == 1.0
+    assert temperature["minimum"] == pytest.approx(20.0)
+    assert temperature["maximum"] == pytest.approx(26.0)
+
+    association = next(
+        item for item in diagnostics["coordinate_environment_associations"]
+        if item["campaign"] == "local"
+        and item["context_parameter"] == "ambient_temperature_c"
+        and item["coordinate_parameter"] == "local:P1:X"
+    )
+    assert association["status"] == "DESCRIPTIVE_ASSOCIATION_REVIEW_REQUIRED"
+    assert association["pearson_correlation"] == pytest.approx(1.0)
+    assert association["linear_slope_mm_per_context_unit"] == pytest.approx(0.5)
+    assert association["linear_fit_r_squared"] == pytest.approx(1.0)
+
+    assert local["declared_intervention_count"] == 1
+    assert local["declared_interventions"][0]["pair_id"] == "P3"
+    setup_transition = local["setup_state_transitions"][0]
+    assert setup_transition["pair_id"] == "P3"
+    assert setup_transition["previous_state_id"] == "SETUP-A"
+    assert setup_transition["new_state_id"] == "SETUP-B"
+    assert setup_transition["intervention_declared"] is True
+    mount_transition = local["mounting_state_transitions"][0]
+    assert mount_transition["pair_id"] == "P4"
+    assert mount_transition["intervention_declared"] is False
+    assert local["mounting_state_transitions_without_declared_intervention_count"] == 1
+    assert local["setup_state_transitions_without_declared_intervention_count"] == 0
+    assert any(
+        item["campaign"] == "local" and item["state_field"] == "setup_state_id" and item["state_id"] == "SETUP-B"
+        for item in diagnostics["setup_state_group_summaries"]
+    )
+    paired_temperature = diagnostics["paired_environment_differences"]["ambient_temperature_c"]
+    assert paired_temperature["paired_record_count"] == 4
+    assert paired_temperature["local_minus_portal_mean"] == pytest.approx(-1.0)
+    assert "NO_TEMPERATURE_CORRECTION" in diagnostics["interpretation"]
+
+
+def test_acquisition_context_is_optional_and_reports_not_provided():
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(_input())["candidate"]
+    diagnostics = candidate["acquisition_context_sensitivity"]
+    assert diagnostics["status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
+    assert diagnostics["available"] is False
+    assert diagnostics["campaign_summaries"]["local"]["pair_count_with_any_context"] == 0
+
+
+def test_empty_acquisition_context_object_is_not_counted_as_recorded_context():
+    data = _input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["acquisition_context"] = {}
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    assert diagnostics["status"] == "NOT_PROVIDED_ACQUISITION_CONTEXT"
+    assert diagnostics["available"] is False
+    assert diagnostics["campaign_summaries"]["local"]["pair_count_with_any_context"] == 0
+
+
+def test_acquisition_context_partial_coverage_is_reported_without_imputation():
+    data = _add_acquisition_context(_input())
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"][2:]:
+            record["acquisition_context"].pop("ambient_temperature_c")
+    diagnostics = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    coverage = diagnostics["campaign_summaries"]["local"]["environmental_parameter_coverage"]["ambient_temperature_c"]
+    assert coverage["recorded_pair_count"] == 2
+    assert coverage["coverage_fraction"] == pytest.approx(0.5)
+    assert coverage["minimum"] == pytest.approx(20.0)
+    association = next(
+        item for item in diagnostics["coordinate_environment_associations"]
+        if item["campaign"] == "local"
+        and item["context_parameter"] == "ambient_temperature_c"
+        and item["coordinate_parameter"] == "local:P1:X"
+    )
+    assert association["status"] == "NOT_COMPUTABLE_REQUIRES_THREE_PAIRS_AND_CONTEXT_VARIATION"
+    assert association["paired_observation_count"] == 2
+    assert association["pearson_correlation"] is None
+
+
+def test_invalid_acquisition_context_range_blocks_candidate():
+    data = _add_acquisition_context(_input())
+    data["local_campaign"]["survey_rounds"][0]["acquisition_context"]["relative_humidity_percent"] = 125.0
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "ACQUISITION_CONTEXT_OUT_OF_RANGE:local_campaign:P1:relative_humidity_percent" in result["issues"]
+
+
+def test_intervention_flag_requires_evidence_reference():
+    data = _add_acquisition_context(_input())
+    data["local_campaign"]["survey_rounds"][2]["acquisition_context"]["intervention_evidence_reference"] = None
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "INTERVENTION_EVIDENCE_REFERENCE_REQUIRED:local_campaign:P3" in result["issues"]
+
+
+def test_acquisition_context_diagnostics_follow_pair_sequence_not_json_array_order():
+    data = _add_acquisition_context(_input())
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]
+    assert actual == expected
+
+
+def test_environmental_context_requires_traceable_sensor_log_and_offset_timestamp():
+    data = _add_acquisition_context(_input())
+    context = data["local_campaign"]["survey_rounds"][0]["acquisition_context"]
+    context["environmental_evidence_reference"] = None
+    context["environmental_recorded_at"] = "2026-12-24T08:30:00"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "ENVIRONMENTAL_CONTEXT_EVIDENCE_REQUIRED:local_campaign:P1:environmental_evidence_reference" in result["issues"]
+    assert "ENVIRONMENTAL_CONTEXT_TIMESTAMP_REQUIRES_UTC_OFFSET:local_campaign:P1" in result["issues"]
+
+
+def test_setup_state_requires_traceable_evidence():
+    data = _add_acquisition_context(_input())
+    next(record for record in data["portal_global_campaign"]["survey_rounds"] if record["pair_id"] == "P2")["acquisition_context"]["setup_state_evidence_reference"] = None
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "SETUP_STATE_EVIDENCE_REFERENCE_REQUIRED:portal_global_campaign:P2" in result["issues"]
+
+
+def test_ambient_pressure_must_be_strictly_positive():
+    data = _add_acquisition_context(_input())
+    data["local_campaign"]["survey_rounds"][0]["acquisition_context"]["ambient_pressure_kpa"] = 0.0
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "ACQUISITION_CONTEXT_OUT_OF_RANGE:local_campaign:P1:ambient_pressure_kpa" in result["issues"]

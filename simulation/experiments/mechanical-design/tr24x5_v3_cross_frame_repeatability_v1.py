@@ -37,6 +37,103 @@ def _nonempty_string(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+ACQUISITION_CONTEXT_NUMERIC_FIELDS = (
+    "ambient_temperature_c",
+    "relative_humidity_percent",
+    "ambient_pressure_kpa",
+    "instrument_temperature_c",
+)
+ACQUISITION_CONTEXT_STATE_FIELDS = (
+    "setup_state_id",
+    "mounting_state_id",
+)
+
+
+def _read_acquisition_context(
+    context: Any,
+    label: str,
+    pair_id: str,
+    issues: list[str],
+) -> dict[str, Any] | None:
+    """Validate optional per-round environment, setup and intervention metadata."""
+    if context is None:
+        return {}
+    if not isinstance(context, dict):
+        issues.append(f"ACQUISITION_CONTEXT_MUST_BE_AN_OBJECT:{label}:{pair_id}")
+        return None
+
+    normalized: dict[str, Any] = {}
+    for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+        if field not in context:
+            continue
+        value = context[field]
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            issues.append(f"INVALID_ACQUISITION_CONTEXT_VALUE:{label}:{pair_id}:{field}")
+            continue
+        numeric_value = float(value)
+        if field == "relative_humidity_percent" and not 0.0 <= numeric_value <= 100.0:
+            issues.append(f"ACQUISITION_CONTEXT_OUT_OF_RANGE:{label}:{pair_id}:{field}")
+            continue
+        if field == "ambient_pressure_kpa" and numeric_value <= 0.0:
+            issues.append(f"ACQUISITION_CONTEXT_OUT_OF_RANGE:{label}:{pair_id}:{field}")
+            continue
+        normalized[field] = numeric_value
+
+    for field in ACQUISITION_CONTEXT_STATE_FIELDS:
+        if field not in context:
+            continue
+        value = context[field]
+        if not _nonempty_string(value):
+            issues.append(f"INVALID_ACQUISITION_CONTEXT_STATE_ID:{label}:{pair_id}:{field}")
+            continue
+        normalized[field] = value.strip()
+
+    environmental_values_present = any(field in normalized for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS)
+    if environmental_values_present:
+        for field in ("environmental_sensor_reference", "environmental_evidence_reference"):
+            value = context.get(field)
+            if not _nonempty_string(value):
+                issues.append(f"ENVIRONMENTAL_CONTEXT_EVIDENCE_REQUIRED:{label}:{pair_id}:{field}")
+            else:
+                normalized[field] = value.strip()
+        recorded_at = context.get("environmental_recorded_at")
+        timestamp_pattern = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$"
+        if not _nonempty_string(recorded_at) or not re.fullmatch(timestamp_pattern, recorded_at.strip()):
+            issues.append(f"ENVIRONMENTAL_CONTEXT_TIMESTAMP_REQUIRES_UTC_OFFSET:{label}:{pair_id}")
+        else:
+            try:
+                parsed_recorded_at = datetime.fromisoformat(recorded_at.strip().replace("Z", "+00:00"))
+            except ValueError:
+                parsed_recorded_at = None
+            if parsed_recorded_at is None or parsed_recorded_at.utcoffset() is None:
+                issues.append(f"ENVIRONMENTAL_CONTEXT_TIMESTAMP_REQUIRES_UTC_OFFSET:{label}:{pair_id}")
+            else:
+                normalized["environmental_recorded_at"] = recorded_at.strip()
+
+    if any(field in normalized for field in ACQUISITION_CONTEXT_STATE_FIELDS):
+        state_evidence = context.get("setup_state_evidence_reference")
+        if not _nonempty_string(state_evidence):
+            issues.append(f"SETUP_STATE_EVIDENCE_REFERENCE_REQUIRED:{label}:{pair_id}")
+        else:
+            normalized["setup_state_evidence_reference"] = state_evidence.strip()
+
+    intervention = context.get("intervention_since_previous_pair", False)
+    if not isinstance(intervention, bool):
+        issues.append(f"INVALID_INTERVENTION_FLAG:{label}:{pair_id}")
+    else:
+        normalized["intervention_since_previous_pair"] = intervention
+    evidence = context.get("intervention_evidence_reference")
+    if intervention is True:
+        if not _nonempty_string(evidence):
+            issues.append(f"INTERVENTION_EVIDENCE_REFERENCE_REQUIRED:{label}:{pair_id}")
+        else:
+            normalized["intervention_evidence_reference"] = evidence.strip()
+    elif evidence is not None:
+        issues.append(f"INTERVENTION_EVIDENCE_WITHOUT_DECLARED_INTERVENTION:{label}:{pair_id}")
+
+    return normalized
+
+
 def _unique_ids(value: Any, field: str, missing: list[str], issues: list[str], minimum: int = 1) -> list[str]:
     if not isinstance(value, list) or len(value) < minimum or any(not _nonempty_string(item) for item in value):
         missing.append(field)
@@ -79,6 +176,7 @@ def _read_campaign(
     pair_rows: dict[str, list[float]] = {}
     pair_round_ids: dict[str, str] = {}
     pair_sequences: dict[str, int] = {}
+    pair_contexts: dict[str, dict[str, Any]] = {}
     round_ids: list[str] = []
     sequence_ids: list[int] = []
     common_conditions: dict[str, str] | None = None
@@ -135,6 +233,10 @@ def _read_campaign(
             elif normalized_conditions != common_conditions:
                 issues.append(f"MIXED_CAMPAIGN_CONDITIONS:{label}:{pair_id}")
 
+        acquisition_context = _read_acquisition_context(
+            record.get("acquisition_context"), label, pair_id, issues
+        )
+
         points = record.get("points")
         if not isinstance(points, dict):
             missing.append(f"{prefix}.points")
@@ -156,10 +258,17 @@ def _read_campaign(
                     valid = False
                 else:
                     vector.append(float(value))
-        if valid and len(vector) == 3 * len(target_ids) and isinstance(round_id, str) and isinstance(sequence, int):
+        if (
+            valid
+            and acquisition_context is not None
+            and len(vector) == 3 * len(target_ids)
+            and isinstance(round_id, str)
+            and isinstance(sequence, int)
+        ):
             pair_rows[pair_id] = vector
             pair_round_ids[pair_id] = round_id
             pair_sequences[pair_id] = sequence
+            pair_contexts[pair_id] = acquisition_context
 
     return {
         "campaign_id": campaign_id.strip() if isinstance(campaign_id, str) and campaign_id.strip() else None,
@@ -168,11 +277,203 @@ def _read_campaign(
         "pair_rows": pair_rows,
         "pair_round_ids": pair_round_ids,
         "pair_sequences": pair_sequences,
+        "pair_contexts": pair_contexts,
         "round_ids": round_ids,
         "sequence_ids": sequence_ids,
         "conditions": common_conditions,
         "coordinate_frame_definition_reference": campaign.get("coordinate_frame_definition_reference"),
         "component_scope_evidence_reference": campaign.get("component_scope_evidence_reference"),
+    }
+
+
+def _acquisition_context_diagnostics(
+    joint_observations: np.ndarray,
+    local_dimension: int,
+    local_campaign: dict[str, Any],
+    portal_campaign: dict[str, Any],
+    pair_order: list[str],
+    local_parameter_order: list[str],
+    portal_parameter_order: list[str],
+) -> dict[str, Any]:
+    """Describe environmental associations, setup states and declared events.
+
+    This is deliberately not a correction model. It does not remove points,
+    adjust coordinates for temperature, or promote a repeatability estimate.
+    """
+    campaign_specs = (
+        ("local", local_campaign, 0, local_dimension, local_parameter_order),
+        ("portal_global", portal_campaign, local_dimension, joint_observations.shape[1], portal_parameter_order),
+    )
+    campaign_summaries: dict[str, Any] = {}
+    coordinate_associations: list[dict[str, Any]] = []
+    setup_state_group_summaries: list[dict[str, Any]] = []
+    paired_environment_differences: dict[str, Any] = {}
+    any_context_recorded = False
+
+    for frame_label, campaign, column_start, column_end, parameter_order in campaign_specs:
+        contexts = campaign.get("pair_contexts", {})
+        expected_count = len(pair_order)
+        recorded_context_count = sum(
+            any(field in contexts.get(pair_id, {}) for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS + ACQUISITION_CONTEXT_STATE_FIELDS)
+            or contexts.get(pair_id, {}).get("intervention_since_previous_pair") is True
+            for pair_id in pair_order
+        )
+        any_context_recorded = any_context_recorded or recorded_context_count > 0
+        environmental_summaries: dict[str, Any] = {}
+
+        for field in ACQUISITION_CONTEXT_NUMERIC_FIELDS:
+            available = [
+                (index, float(contexts[pair_id][field]))
+                for index, pair_id in enumerate(pair_order)
+                if field in contexts.get(pair_id, {})
+            ]
+            values = np.asarray([item[1] for item in available], dtype=float)
+            unique_count = int(len(np.unique(values))) if values.size else 0
+            environmental_summaries[field] = {
+                "recorded_pair_count": int(values.size),
+                "expected_pair_count": expected_count,
+                "coverage_fraction": float(values.size / expected_count) if expected_count else None,
+                "distinct_value_count": unique_count,
+                "minimum": float(np.min(values)) if values.size else None,
+                "maximum": float(np.max(values)) if values.size else None,
+                "range": float(np.max(values) - np.min(values)) if values.size else None,
+                "mean": float(np.mean(values)) if values.size else None,
+            }
+            for parameter_index, parameter_name in enumerate(parameter_order):
+                if len(available) < 3 or unique_count < 2:
+                    coordinate_associations.append({
+                        "campaign": frame_label,
+                        "context_parameter": field,
+                        "coordinate_parameter": parameter_name,
+                        "status": "NOT_COMPUTABLE_REQUIRES_THREE_PAIRS_AND_CONTEXT_VARIATION",
+                        "paired_observation_count": len(available),
+                        "pearson_correlation": None,
+                        "linear_slope_mm_per_context_unit": None,
+                        "linear_fit_r_squared": None,
+                    })
+                    continue
+                indices = np.asarray([item[0] for item in available], dtype=int)
+                x = values
+                y = joint_observations[indices, column_start + parameter_index]
+                x_centered = x - x.mean()
+                y_centered = y - y.mean()
+                x_ss = float(np.dot(x_centered, x_centered))
+                y_ss = float(np.dot(y_centered, y_centered))
+                slope = float(np.dot(x_centered, y_centered) / x_ss)
+                correlation = float(np.dot(x_centered, y_centered) / math.sqrt(x_ss * y_ss)) if y_ss > 0.0 else None
+                coordinate_associations.append({
+                    "campaign": frame_label,
+                    "context_parameter": field,
+                    "coordinate_parameter": parameter_name,
+                    "status": "DESCRIPTIVE_ASSOCIATION_REVIEW_REQUIRED",
+                    "paired_observation_count": len(available),
+                    "context_range": float(np.max(x) - np.min(x)),
+                    "coordinate_range_mm": float(np.max(y) - np.min(y)),
+                    "pearson_correlation": correlation,
+                    "linear_slope_mm_per_context_unit": slope,
+                    "linear_fit_r_squared": correlation ** 2 if correlation is not None else None,
+                })
+
+        intervention_records: list[dict[str, Any]] = []
+        state_transitions: dict[str, list[dict[str, Any]]] = {
+            "setup_state_id": [],
+            "mounting_state_id": [],
+        }
+        for index, pair_id in enumerate(pair_order):
+            context = contexts.get(pair_id, {})
+            if context.get("intervention_since_previous_pair") is True:
+                intervention_records.append({
+                    "pair_id": pair_id,
+                    "acquisition_sequence": campaign["pair_sequences"][pair_id],
+                    "evidence_reference": context.get("intervention_evidence_reference"),
+                })
+            for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+                current_state = context.get(state_field)
+                if current_state is None:
+                    continue
+                previous_state = None
+                for previous_pair_id in reversed(pair_order[:index]):
+                    previous_state = contexts.get(previous_pair_id, {}).get(state_field)
+                    if previous_state is not None:
+                        break
+                if previous_state is not None and previous_state != current_state:
+                    state_transitions[state_field].append({
+                        "pair_id": pair_id,
+                        "acquisition_sequence": campaign["pair_sequences"][pair_id],
+                        "previous_state_id": previous_state,
+                        "new_state_id": current_state,
+                        "intervention_declared": context.get("intervention_since_previous_pair", False),
+                        "intervention_evidence_reference": context.get("intervention_evidence_reference"),
+                    })
+
+        for state_field in ACQUISITION_CONTEXT_STATE_FIELDS:
+            groups: dict[str, list[int]] = {}
+            for index, pair_id in enumerate(pair_order):
+                value = contexts.get(pair_id, {}).get(state_field)
+                if value is not None:
+                    groups.setdefault(value, []).append(index)
+            for state_id, indices_list in sorted(groups.items()):
+                indices = np.asarray(indices_list, dtype=int)
+                group_mean = joint_observations[indices, column_start:column_end].mean(axis=0)
+                overall_mean = joint_observations[:, column_start:column_end].mean(axis=0)
+                setup_state_group_summaries.append({
+                    "campaign": frame_label,
+                    "state_field": state_field,
+                    "state_id": state_id,
+                    "paired_round_count": int(len(indices_list)),
+                    "pair_ids": [pair_order[index] for index in indices_list],
+                    "coordinate_mean_mm": group_mean.tolist(),
+                    "coordinate_mean_shift_from_campaign_mean_mm": (group_mean - overall_mean).tolist(),
+                })
+
+        campaign_summaries[frame_label] = {
+            "expected_pair_count": expected_count,
+            "pair_count_with_any_context": recorded_context_count,
+            "environmental_parameter_coverage": environmental_summaries,
+            "declared_intervention_count": len(intervention_records),
+            "declared_interventions": intervention_records,
+            "setup_state_transition_count": len(state_transitions["setup_state_id"]),
+            "setup_state_transitions_without_declared_intervention_count": sum(
+                not item["intervention_declared"] for item in state_transitions["setup_state_id"]
+            ),
+            "setup_state_transitions": state_transitions["setup_state_id"],
+            "mounting_state_transition_count": len(state_transitions["mounting_state_id"]),
+            "mounting_state_transitions_without_declared_intervention_count": sum(
+                not item["intervention_declared"] for item in state_transitions["mounting_state_id"]
+            ),
+            "mounting_state_transitions": state_transitions["mounting_state_id"],
+        }
+
+    for field in ("ambient_temperature_c", "relative_humidity_percent", "ambient_pressure_kpa"):
+        differences = [
+            float(local_campaign["pair_contexts"][pair_id][field])
+            - float(portal_campaign["pair_contexts"][pair_id][field])
+            for pair_id in pair_order
+            if field in local_campaign.get("pair_contexts", {}).get(pair_id, {})
+            and field in portal_campaign.get("pair_contexts", {}).get(pair_id, {})
+        ]
+        paired_environment_differences[field] = {
+            "paired_record_count": len(differences),
+            "local_minus_portal_mean": float(np.mean(differences)) if differences else None,
+            "local_minus_portal_range": float(np.max(differences) - np.min(differences)) if differences else None,
+            "local_minus_portal_values": differences,
+        }
+
+    return {
+        "status": (
+            "ACQUISITION_CONTEXT_DIAGNOSTICS_AVAILABLE_REVIEW_REQUIRED"
+            if any_context_recorded
+            else "NOT_PROVIDED_ACQUISITION_CONTEXT"
+        ),
+        "available": any_context_recorded,
+        "campaign_summaries": campaign_summaries,
+        "coordinate_environment_associations": coordinate_associations,
+        "setup_state_group_summaries": setup_state_group_summaries,
+        "paired_environment_differences": paired_environment_differences,
+        "interpretation": (
+            "DESCRIPTIVE_ONLY_NO_TEMPERATURE_CORRECTION_NO_AUTOMATIC_POINT_EXCLUSION; "
+            "ASSOCIATION_DOES_NOT_ESTABLISH_CAUSALITY_AND_MAY_BE_CONFOUNDED"
+        ),
     }
 
 
@@ -717,6 +1018,15 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
 
     local_order = [f"local:{target}:{axis}" for target in local["target_ids"] for axis in "XYZ"]
     portal_order = [f"portal_global:{target}:{axis}" for target in portal["target_ids"] for axis in "XYZ"]
+    acquisition_context_sensitivity = _acquisition_context_diagnostics(
+        joint_observations,
+        local_dimension,
+        local,
+        portal,
+        pair_order,
+        local_order,
+        portal_order,
+    )
     bootstrap_sensitivity = _bootstrap_cross_frame_covariance(
         joint_observations,
         local_dimension,
@@ -762,6 +1072,7 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "stationarity_trend_diagnostics": trend_diagnostics,
         "leave_one_pair_out_sensitivity": loo_sensitivity,
         "sample_count_sensitivity": sample_count_sensitivity,
+        "acquisition_context_sensitivity": acquisition_context_sensitivity,
         "bootstrap_cross_frame_covariance_uncertainty": bootstrap_sensitivity,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,
