@@ -1178,6 +1178,61 @@ def test_rolling_origin_validation_uses_three_expanding_chronological_folds():
 
 
 
+
+def test_rolling_origin_huber_is_out_of_sample_and_ransac_reports_its_training_floor():
+    data = _combined_context_input(32)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    rolling = combined["rolling_origin_validation"]
+    robust = rolling["robust_prediction_sensitivity"]
+
+    assert robust["huber"]["available"] is True
+    assert robust["huber"]["successful_fold_count"] == 3
+    assert robust["huber"]["out_of_fold_pair_count"] == 12
+    assert robust["huber"]["pooled_metrics"]["rmse_mm"] >= 0.0
+    assert robust["ransac"]["available"] is False
+    assert robust["ransac"]["successful_fold_count"] == 0
+    assert all(
+        item["robust_prediction_sensitivity"]["ransac"]["minimum_training_pair_count"] == 40
+        for item in rolling["folds"]
+    )
+    assert all(
+        not item["robust_prediction_sensitivity"]["ransac"]["available"]
+        for item in rolling["folds"]
+    )
+
+
+def test_rolling_origin_huber_and_ransac_use_only_past_pairs_for_fit_and_consensus():
+    data = _combined_context_input(50)
+    original = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["rolling_origin_validation"]
+    assert original["initial_training_pair_count"] == 40
+    assert [item["training_pair_count"] for item in original["folds"]] == [40, 44, 47]
+    robust_original = original["robust_prediction_sensitivity"]
+    for method_name in ("huber", "ransac"):
+        method = robust_original[method_name]
+        assert method["available"] is True
+        assert method["successful_fold_count"] == 3
+        assert method["out_of_fold_pair_count"] == 10
+        assert method["pooled_metrics"]["rmse_mm"] >= 0.0
+        assert all(
+            fold["robust_prediction_sensitivity"][method_name]["available"]
+            for fold in original["folds"]
+        )
+
+    altered = copy.deepcopy(data)
+    for campaign in (altered["local_campaign"], altered["portal_global_campaign"]):
+        record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == "P50")
+        record["points"]["P1"] = [value + shift for value, shift in zip(record["points"]["P1"], (120.0, -70.0, 55.0))]
+    changed = MODEL.estimate_paired_cross_frame_repeatability(altered)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["rolling_origin_validation"]
+    for method_name in ("huber", "ransac"):
+        original_rows = {
+            item["pair_id"]: item for item in robust_original[method_name]["out_of_fold_pair_predictions"]
+        }
+        changed_rows = {
+            item["pair_id"]: item for item in changed["robust_prediction_sensitivity"][method_name]["out_of_fold_pair_predictions"]
+        }
+        assert np.allclose(original_rows["P50"]["predicted_mm"], changed_rows["P50"]["predicted_mm"], rtol=0.0, atol=1e-10)
+        assert not np.allclose(original_rows["P50"]["observed_mm"], changed_rows["P50"]["observed_mm"])
+
 def test_rolling_origin_regime_sensitivity_compares_errors_before_and_after_state_changes():
     data = _combined_context_input(32)
     for record in data["local_campaign"]["survey_rounds"]:

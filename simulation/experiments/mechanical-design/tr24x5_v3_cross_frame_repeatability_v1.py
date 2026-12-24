@@ -653,6 +653,15 @@ def _blocked_holdout_prediction_diagnostics(
             "environmental_standardized_deviations_by_predictor": standardized_deviations,
             "maximum_absolute_environmental_training_z_score": maximum_environmental_z,
         })
+    robust_fold_sensitivity = _robust_fold_holdout_prediction_sensitivity(
+        train_design,
+        train_targets,
+        holdout_design,
+        holdout_targets,
+        pair_order[:train_count],
+        pair_order[train_count:],
+        parameter_names,
+    )
     result.update({
         "status": "CHRONOLOGICAL_HOLDOUT_PREDICTION_AVAILABLE_REVIEW_REQUIRED",
         "available": True,
@@ -668,6 +677,7 @@ def _blocked_holdout_prediction_diagnostics(
         "holdout_cross_frame_residual_covariance_mm2": cross_residuals.tolist(),
         "holdout_cross_frame_residual_covariance_rank": cross_rank,
         "pair_predictions": per_pair_predictions,
+        "robust_prediction_sensitivity": robust_fold_sensitivity,
         "interpretation": (
             "OUT_OF_SAMPLE_CONDITIONAL_MEAN_CHECK_ONLY; CHRONOLOGICAL_SUFFIX_HOLDOUT; "
             "TRAINING_ONLY_FEATURE_SELECTION_SCALING_AND_COEFFICIENTS; BASELINE_IS_TRAINING_COORDINATE_MEAN; "
@@ -677,6 +687,200 @@ def _blocked_holdout_prediction_diagnostics(
     })
     return result
 
+
+
+def _robust_fold_holdout_prediction_sensitivity(
+    train_design: np.ndarray,
+    train_targets: np.ndarray,
+    holdout_design: np.ndarray,
+    holdout_targets: np.ndarray,
+    training_pair_ids: list[str],
+    holdout_pair_ids: list[str],
+    parameter_names: list[str],
+) -> dict[str, Any]:
+    """Fit robust alternatives on a fold's training prefix and score its future block.
+
+    Neither robust cutoff/weights nor RANSAC consensus membership use holdout
+    targets. Holdout responses are accessed only after each model is fixed.
+    """
+    design_columns = int(train_design.shape[1])
+    train_count = int(train_design.shape[0])
+    holdout_count = int(holdout_design.shape[0])
+    minimum_fit_count = design_columns + 3
+    ols_coefficients, _, _, _ = np.linalg.lstsq(train_design, train_targets, rcond=None)
+    ols_train_residuals = train_targets - train_design @ ols_coefficients
+    ols_train_distances = np.linalg.norm(ols_train_residuals, axis=1)
+    distance_median = float(np.median(ols_train_distances))
+    distance_mad = float(np.median(np.abs(ols_train_distances - distance_median)))
+    distance_scale = 1.4826 * distance_mad
+    huber_cutoff = max(1e-9, distance_median + 1.345 * distance_scale)
+    ransac_threshold = max(1e-9, distance_median + 4.5 * distance_scale)
+    baseline_predictions = np.repeat(train_targets.mean(axis=0, keepdims=True), holdout_count, axis=0)
+
+    def score_predictions(predicted: np.ndarray) -> dict[str, Any]:
+        residuals = holdout_targets - predicted
+        baseline_errors = holdout_targets - baseline_predictions
+        mse = float(np.mean(residuals ** 2))
+        baseline_mse = float(np.mean(baseline_errors ** 2))
+        coordinates = []
+        for index, name in enumerate(parameter_names):
+            coordinate_mse = float(np.mean(residuals[:, index] ** 2))
+            coordinate_baseline_mse = float(np.mean(baseline_errors[:, index] ** 2))
+            coordinates.append({
+                "parameter": name,
+                "rmse_mm": float(math.sqrt(coordinate_mse)),
+                "mae_mm": float(np.mean(np.abs(residuals[:, index]))),
+                "training_mean_baseline_rmse_mm": float(math.sqrt(coordinate_baseline_mse)),
+                "rmse_skill_vs_training_mean_baseline": (
+                    None if coordinate_baseline_mse <= 0.0 else float(1.0 - coordinate_mse / coordinate_baseline_mse)
+                ),
+            })
+        return {
+            "pooled_metrics": {
+                "rmse_mm": float(math.sqrt(mse)),
+                "mae_mm": float(np.mean(np.abs(residuals))),
+                "training_mean_baseline_rmse_mm": float(math.sqrt(baseline_mse)),
+                "rmse_skill_vs_training_mean_baseline": (
+                    None if baseline_mse <= 0.0 else float(1.0 - mse / baseline_mse)
+                ),
+            },
+            "coordinate_metrics": coordinates,
+            "holdout_pair_predictions": [
+                {
+                    "pair_id": pair_id,
+                    "observed_mm": holdout_targets[index].tolist(),
+                    "predicted_mm": predicted[index].tolist(),
+                    "baseline_predicted_mm": baseline_predictions[index].tolist(),
+                }
+                for index, pair_id in enumerate(holdout_pair_ids)
+            ],
+        }
+
+    # Multivariate radial Huber IRLS with one shared weight for the complete pair.
+    huber_coefficients = ols_coefficients.copy()
+    huber_weights = np.ones(train_count, dtype=float)
+    huber_converged = False
+    huber_iterations = 0
+    for iteration in range(1, 101):
+        distances = np.linalg.norm(train_targets - train_design @ huber_coefficients, axis=1)
+        huber_weights = np.ones(train_count, dtype=float)
+        outside = distances > huber_cutoff
+        huber_weights[outside] = huber_cutoff / distances[outside]
+        sqrt_weights = np.sqrt(huber_weights)
+        updated, _, _, _ = np.linalg.lstsq(
+            train_design * sqrt_weights[:, None],
+            train_targets * sqrt_weights[:, None],
+            rcond=None,
+        )
+        step = float(np.linalg.norm(updated - huber_coefficients, ord="fro"))
+        scale = max(1.0, float(np.linalg.norm(huber_coefficients, ord="fro")))
+        huber_coefficients = updated
+        huber_iterations = iteration
+        if step <= 1e-9 * scale:
+            huber_converged = True
+            break
+    final_distances = np.linalg.norm(train_targets - train_design @ huber_coefficients, axis=1)
+    huber_weights = np.ones(train_count, dtype=float)
+    outside = final_distances > huber_cutoff
+    huber_weights[outside] = huber_cutoff / final_distances[outside]
+    sqrt_weights = np.sqrt(huber_weights)
+    huber_coefficients, _, _, _ = np.linalg.lstsq(
+        train_design * sqrt_weights[:, None], train_targets * sqrt_weights[:, None], rcond=None
+    )
+    huber_predictions = holdout_design @ huber_coefficients
+    huber = {
+        "method": "MULTIVARIATE_RADIAL_HUBER_IRLS_SHARED_WEIGHT_PER_PAIRED_ROUND",
+        "status": "HUBER_ROLLING_ORIGIN_FOLD_AVAILABLE_REVIEW_REQUIRED" if huber_converged else "HUBER_ROLLING_ORIGIN_FOLD_MAX_ITERATIONS_REACHED_REVIEW_REQUIRED",
+        "available": True,
+        "converged": huber_converged,
+        "iteration_count": huber_iterations,
+        "maximum_iteration_count": 100,
+        "training_distance_cutoff_mm": huber_cutoff,
+        "training_distance_cutoff_rule": "TRAINING_OLS_JOINT_RESIDUAL_NORM_MEDIAN_PLUS_1.345_TIMES_1.4826_TIMES_MEDIAN_ABSOLUTE_DEVIATION",
+        "training_pair_weights": [
+            {"pair_id": pair_id, "weight": float(huber_weights[index])}
+            for index, pair_id in enumerate(training_pair_ids)
+        ],
+        "downweighted_training_pair_ids": [
+            pair_id for index, pair_id in enumerate(training_pair_ids) if huber_weights[index] < 0.999999
+        ],
+        "downweighted_training_pair_count": int(np.sum(huber_weights < 0.999999)),
+        **score_predictions(huber_predictions),
+        "interpretation": "TRAINING_PREFIX_ONLY_FIT_AND_WEIGHT_SELECTION; HOLDOUT_TARGETS_USED_ONLY_FOR_SCORING; NO_AUTOMATIC_PAIR_EXCLUSION",
+    }
+
+    # RANSAC consensus is found exclusively in the training prefix.
+    ransac: dict[str, Any] = {
+        "method": "DETERMINISTIC_PAIRED_ROW_RANSAC",
+        "status": "NOT_COMPUTABLE_REQUIRES_AT_LEAST_TWO_MINIMUM_SIZE_TRAINING_SUBSETS",
+        "available": False,
+        "random_seed": 20261224,
+        "requested_candidate_count": 128,
+        "evaluated_candidate_count": 0,
+        "minimum_subset_training_pair_count": minimum_fit_count,
+        "minimum_training_pair_count": 2 * minimum_fit_count,
+        "training_consensus_threshold_mm": ransac_threshold,
+        "training_consensus_threshold_rule": "TRAINING_OLS_JOINT_RESIDUAL_NORM_MEDIAN_PLUS_4.5_TIMES_1.4826_TIMES_MEDIAN_ABSOLUTE_DEVIATION",
+        "consensus_training_pair_ids": [],
+        "candidate_non_consensus_training_pair_ids": [],
+        "interpretation": "TRAINING_ONLY_CONSENSUS_SELECTION; HOLDOUT_TARGETS_NEVER_USED_FOR_CONSENSUS; CANDIDATE_NON_CONSENSUS_IS_NOT_AN_OUTLIER_LABEL",
+    }
+    if train_count >= 2 * minimum_fit_count:
+        rng = np.random.default_rng(20261224)
+        best_mask: np.ndarray | None = None
+        best_count = -1
+        best_median = math.inf
+        seen: set[tuple[int, ...]] = set()
+        for _ in range(128):
+            subset = tuple(sorted(int(value) for value in rng.choice(train_count, size=minimum_fit_count, replace=False)))
+            if subset in seen:
+                continue
+            seen.add(subset)
+            indices = np.asarray(subset, dtype=int)
+            subset_design = train_design[indices, :]
+            if int(np.linalg.matrix_rank(subset_design)) < design_columns:
+                continue
+            subset_coefficients, _, _, _ = np.linalg.lstsq(subset_design, train_targets[indices, :], rcond=None)
+            candidate_distances = np.linalg.norm(train_targets - train_design @ subset_coefficients, axis=1)
+            mask = candidate_distances <= ransac_threshold
+            consensus_count = int(np.sum(mask))
+            if consensus_count < minimum_fit_count:
+                continue
+            median_inlier_distance = float(np.median(candidate_distances[mask]))
+            ransac["evaluated_candidate_count"] += 1
+            if consensus_count > best_count or (consensus_count == best_count and median_inlier_distance < best_median):
+                best_mask = mask
+                best_count = consensus_count
+                best_median = median_inlier_distance
+        if best_mask is None:
+            ransac["status"] = "NOT_COMPUTABLE_NO_TRAINING_CONSENSUS"
+        else:
+            consensus_indices = np.flatnonzero(best_mask)
+            consensus_design = train_design[consensus_indices, :]
+            consensus_rank = int(np.linalg.matrix_rank(consensus_design))
+            consensus_df = int(len(consensus_indices)) - consensus_rank
+            ransac.update({
+                "consensus_training_pair_count": int(len(consensus_indices)),
+                "consensus_training_pair_ids": [training_pair_ids[index] for index in consensus_indices],
+                "candidate_non_consensus_training_pair_ids": [
+                    training_pair_ids[index] for index in range(train_count) if not best_mask[index]
+                ],
+                "consensus_training_design_rank": consensus_rank,
+                "consensus_training_residual_degrees_of_freedom": consensus_df,
+            })
+            if consensus_rank == design_columns and consensus_df >= 3:
+                ransac_coefficients, _, _, _ = np.linalg.lstsq(
+                    consensus_design, train_targets[consensus_indices, :], rcond=None
+                )
+                ransac_predictions = holdout_design @ ransac_coefficients
+                ransac.update({
+                    "status": "RANSAC_ROLLING_ORIGIN_FOLD_AVAILABLE_REVIEW_REQUIRED",
+                    "available": True,
+                    **score_predictions(ransac_predictions),
+                })
+            else:
+                ransac["status"] = "NOT_COMPUTABLE_TRAINING_CONSENSUS_RANK_OR_RESIDUAL_DF"
+    return {"huber": huber, "ransac": ransac}
 
 
 def _rolling_origin_prediction_diagnostics(
@@ -691,7 +895,10 @@ def _rolling_origin_prediction_diagnostics(
     pair_count = len(pair_order)
     fold_count = 3
     minimum_holdout_pairs_per_fold = 3
-    minimum_initial_training_pairs = 20
+    # A 40-pair prefix supports RANSAC for the current 17-column design
+    # (two subsets of 20 rows). Preserve the 20-pair OLS/Huber schedule when
+    # the campaign is too short to provide three future blocks after that prefix.
+    minimum_initial_training_pairs = 40 if pair_count >= 49 else 20
     remaining_pairs = pair_count - minimum_initial_training_pairs
     result: dict[str, Any] = {
         "method": "THREE_FOLD_EXPANDING_WINDOW_ROLLING_ORIGIN_ADDITIVE_OLS",
@@ -701,6 +908,7 @@ def _rolling_origin_prediction_diagnostics(
         "fold_count": fold_count,
         "successful_fold_count": 0,
         "minimum_initial_training_pair_count": minimum_initial_training_pairs,
+        "minimum_initial_training_pair_count_for_all_three_ransac_folds": 40,
         "minimum_holdout_pairs_per_fold": minimum_holdout_pairs_per_fold,
         "initial_training_pair_count": minimum_initial_training_pairs,
         "folds": [],
@@ -758,6 +966,7 @@ def _rolling_origin_prediction_diagnostics(
             "predictor_names": fold.get("predictor_names", []),
             "predictor_coverage": fold.get("predictor_coverage", []),
             "pooled_metrics": fold.get("pooled_metrics"),
+            "robust_prediction_sensitivity": fold.get("robust_prediction_sensitivity"),
         }
         fold_results.append(fold_summary)
         if fold["available"]:
@@ -765,8 +974,66 @@ def _rolling_origin_prediction_diagnostics(
         else:
             all_available = False
 
+    robust_aggregates: dict[str, Any] = {}
+    for method_name in ("huber", "ransac"):
+        method_folds = [
+            (item.get("robust_prediction_sensitivity") or {}).get(method_name, {})
+            for item in fold_results
+        ]
+        successful = [item for item in method_folds if item.get("available") is True]
+        method_summary: dict[str, Any] = {
+            "status": (
+                f"{method_name.upper()}_ROLLING_ORIGIN_VALIDATION_AVAILABLE_REVIEW_REQUIRED"
+                if len(successful) == fold_count
+                else f"NOT_COMPUTABLE_{method_name.upper()}_NOT_AVAILABLE_IN_EVERY_ROLLING_ORIGIN_FOLD"
+            ),
+            "available": len(successful) == fold_count,
+            "successful_fold_count": len(successful),
+            "fold_count": fold_count,
+            "fold_statuses": [item.get("status") for item in method_folds],
+            "interpretation": "OUT_OF_FOLD_ROBUST_PREDICTIONS; EACH_FIT_AND_ROBUST_SELECTION_USES_ONLY_ITS_CHRONOLOGICAL_TRAINING_PREFIX",
+        }
+        if len(successful) == fold_count:
+            predictions_for_method = [
+                prediction
+                for item in method_folds
+                for prediction in item.get("holdout_pair_predictions", [])
+            ]
+            observed_method = np.asarray([item["observed_mm"] for item in predictions_for_method], dtype=float)
+            predicted_method = np.asarray([item["predicted_mm"] for item in predictions_for_method], dtype=float)
+            baseline_method = np.asarray([item["baseline_predicted_mm"] for item in predictions_for_method], dtype=float)
+            method_residuals = observed_method - predicted_method
+            baseline_errors_method = observed_method - baseline_method
+            mse_method = float(np.mean(method_residuals ** 2))
+            baseline_mse_method = float(np.mean(baseline_errors_method ** 2))
+            method_summary.update({
+                "status": f"{method_name.upper()}_ROLLING_ORIGIN_VALIDATION_AVAILABLE_REVIEW_REQUIRED",
+                "available": True,
+                "out_of_fold_pair_count": len(predictions_for_method),
+                "out_of_fold_pair_predictions": predictions_for_method,
+                "pooled_metrics": {
+                    "rmse_mm": float(math.sqrt(mse_method)),
+                    "mae_mm": float(np.mean(np.abs(method_residuals))),
+                    "fold_specific_training_mean_baseline_rmse_mm": float(math.sqrt(baseline_mse_method)),
+                    "rmse_skill_vs_fold_specific_training_mean_baseline": (
+                        None if baseline_mse_method <= 0.0 else float(1.0 - mse_method / baseline_mse_method)
+                    ),
+                },
+                "coordinate_metrics": [
+                    {
+                        "parameter": parameter_names[index],
+                        "rmse_mm": float(math.sqrt(np.mean(method_residuals[:, index] ** 2))),
+                        "mae_mm": float(np.mean(np.abs(method_residuals[:, index]))),
+                        "fold_specific_training_mean_baseline_rmse_mm": float(math.sqrt(np.mean(baseline_errors_method[:, index] ** 2))),
+                    }
+                    for index in range(method_residuals.shape[1])
+                ],
+            })
+        robust_aggregates[method_name] = method_summary
+
     result["folds"] = fold_results
     result["successful_fold_count"] = sum(item["available"] for item in fold_results)
+    result["robust_prediction_sensitivity"] = robust_aggregates
     if not all_available:
         result["status"] = "NOT_COMPUTABLE_ONE_OR_MORE_ROLLING_ORIGIN_FOLDS"
         return result
