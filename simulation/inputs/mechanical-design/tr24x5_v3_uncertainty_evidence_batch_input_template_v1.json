@@ -1,0 +1,35 @@
+{
+  "schema": "tr24x5_v3_uncertainty_evidence_batch_v1",
+  "source_model_reference": null,
+  "source_model_sha256": null,
+  "review_authority": null,
+  "evidence_records": [],
+  "instructions": [
+    "Copy this object to registration_residual_uncertainty_evaluation.uncertainty_evidence_batch. It must be supplied together with uncertainty_source_model and systematic_source_register for every local-frame registration.",
+    "One evidence record is required for each source parameter in each uncertainty_source_model block. The exact source_id, source_parameter_id and unit must match the source model. Do not reuse one record for two parameters or omit a parameter.",
+    "Use STANDARD_UNCERTAINTY when the evidence already reports a standard uncertainty. Enter that value unchanged and leave coverage_factor, distribution_model and distribution_assumption_evidence_reference null.",
+    "Use EXPANDED_UNCERTAINTY only when the source explicitly reports an expanded uncertainty U and a coverage factor k. Enter U and k separately; the normalizer calculates u = U/k. Preserve the source's stated coverage information in the referenced certificate and do not infer k.",
+    "Use MAXIMUM_ERROR_BOUND only for a documented symmetric half-width ±a or a bound explicitly defined as a half-width. The normalizer supports rectangular u = a/sqrt(3) and triangular u = a/sqrt(6), but only when the selected distribution model and its assumption evidence reference are supplied. It never selects a distribution from a manufacturer accuracy statement by itself.",
+    "Do not enter a total tolerance width where a half-width is required. If a specification gives asymmetric limits, non-symmetric bounds, a maximum permissible error without a justified probability model, or a resolution step without a documented quantization model, do not convert it with this schema; obtain a reviewed model first.",
+    "Retain the evidence type, document path, page/table/paragraph locator, assessment date and reviewer. The evidence reference must resolve to the actual controlled certificate, specification, field log or reviewed engineering model.",
+    "The source_model_sha256 must equal the SHA-256 digest of the exact canonical uncertainty_source_model object. Any change to a source value, unit, covariance, sensitivity, ID or reference requires a new evidence binding and review.",
+    "For INDEPENDENT_SOURCE_PARAMETERS, each normalized evidence value must match the corresponding source_standard_uncertainties entry. For FULL_COVARIANCE_MATRIX, each must match sqrt(source_covariance_matrix[j][j]); off-diagonal covariance terms remain separately supported by covariance_evidence_reference and are never inferred from marginal uncertainties.",
+    "The normalizer only converts and reconciles reported numeric uncertainty statements. It does not authenticate documents, infer correlation, estimate sensitivity coefficients, correct measurements, approve a distribution, or certify a measurement process. Its output remains REVIEW_REQUIRED."
+  ],
+  "record_shape": {
+    "evidence_record_id": null,
+    "source_id": null,
+    "source_parameter_id": null,
+    "evidence_type": "CALIBRATION_CERTIFICATE",
+    "evidence_reference": null,
+    "document_locator": null,
+    "unit": null,
+    "reported_uncertainty": null,
+    "reported_uncertainty_kind": "STANDARD_UNCERTAINTY",
+    "coverage_factor": null,
+    "distribution_model": null,
+    "distribution_assumption_evidence_reference": null,
+    "assessed_by": null,
+    "assessed_on": null
+  }
+}
