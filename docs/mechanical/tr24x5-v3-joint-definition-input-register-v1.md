@@ -28,3 +28,24 @@ Définir séparément la liaison entretoise-plaque et la liaison entretoise-trav
 ## Ordre de travail retenu
 
 D'abord établir les plans et les matériaux réels, ensuite les cas de charge et les torseurs aux interfaces, puis définir les contacts et les conditions aux limites du modèle éléments finis. Ne pas lancer l'analyse locale de la plaque avec des appuis encastrés et des forces arbitraires.
+
+## Extension du chemin de support dans le bâti inférieur
+
+Le registre associe maintenant chaque entretoise à l'enveloppe de longeron correspondante : les deux entretoises de coordonnées Y = -300 mm sont au-dessus du longeron longitudinal avant, celles à Y = +300 mm au-dessus du longeron arrière. L'empreinte géométrique nominale de chaque entretoise est 42 × 42 mm ; son dessous et le dessus de l'enveloppe du longeron sont tous deux à Z = 60 mm. Le jeu géométrique nominal est donc nul. Cela ne définit toujours ni la fixation, ni la pression de contact, ni le frottement, ni la raideur de l'appui.
+
+Les volumes proxy du bâti inférieur enregistrés depuis le générateur CAO sont :
+
+| Élément visuel | Centre (X, Y, Z) mm | Enveloppe (X, Y, Z) mm |
+|---|---:|---:|
+| Longeron avant | (0, -300, 35) | 1000 × 80 × 50 |
+| Longeron arrière | (0, +300, 35) | 1000 × 80 × 50 |
+| Traverse gauche | (-470, 0, 35) | 80 × 680 × 50 |
+| Traverse droite | (+470, 0, 35) | 80 × 680 × 50 |
+
+Le calcul d'intersection des AABB donne quatre zones de recouvrement de 70 × 80 × 50 mm, centrées à X = ±465 mm, Y = ±300 mm et Z = 35 mm. Ce sont des intersections de volumes de visualisation dans le script, pas des détails de fabrication : aucune soudure, boulonnerie, découpe, préparation de bord, tolérance ou continuité structurale n'est sélectionnée.
+
+Le générateur contient aussi quatre petits cylindres nommés `ANCHOR MARKER`, aux positions X = ±470 mm, Y = ±275 mm et Z = 27 mm. Le registre les identifie comme repères visuels uniquement. Le type d'ancrage, le support de fondation, la profondeur d'ancrage, les distances aux bords, les efforts et la procédure de pose restent inconnus.
+
+## Conséquence pour la modélisation
+
+Le chemin géométrique est désormais suivi depuis les pieds de paliers, la plaque et les entretoises jusqu'aux longerons, aux traverses et aux repères d'ancrage. Le chemin structural n'est pas fermé : sections réelles, matériaux, jonctions longeron–traverse, ancrages, torseurs simultanés et raideur de fondation manquent encore. Les appuis d'un calcul éléments finis ne doivent donc pas être remplacés par des encastrements arbitraires aux repères d'ancrage. L'autorisation FEA reste explicitement fausse.

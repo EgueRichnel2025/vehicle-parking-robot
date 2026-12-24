@@ -34,3 +34,50 @@ def test_fea_gate_remains_closed_without_joint_material_and_wrench_inputs():
     assert not g["material_certificates_available"]
     assert not g["concurrent_six_component_wrenches_available"]
     assert not g["local_plate_fea_authorized"]
+
+
+def test_standoffs_are_explicitly_mapped_to_the_correct_base_member_proxy():
+    d=data()
+    for standoff in d["module_standoff_joints"]:
+        ref=standoff["supporting_base_member_reference"]
+        contact=standoff["support_contact_geometry_reference"]
+        assert ref["member_geometry_status"]=="VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+        assert contact["standoff_underside_z_portal_mm"]==60.0
+        assert contact["base_member_top_z_portal_mm"]==60.0
+        assert contact["nominal_vertical_gap_mm"]==0.0
+        assert contact["nominal_footprint_area_mm2"]==1764.0
+        assert contact["interpretation"]=="GEOMETRIC_ENVELOPE_CONTACT_ONLY_NOT_A_BOLTED_OR_WELDED_JOINT"
+        expected="front_base_longitudinal_proxy" if standoff["portal_centre_xyz_mm"][1] < 0 else "rear_base_longitudinal_proxy"
+        assert ref["member_id"]==expected
+
+def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joints():
+    frame=data()["portal_base_frame_interfaces"]
+    assert len(frame["members"])==4
+    assert "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py" in data()["source_files"]
+    assert len(frame["rail_to_transverse_member_interfaces"])==4
+    for joint in frame["rail_to_transverse_member_interfaces"]:
+        assert joint["proxy_envelope_intersection_dimensions_xyz_mm"]==[70.0,80.0,50.0]
+        assert joint["joint_definition"]["connection_method"] is None
+        assert joint["joint_definition"]["weld_geometry_process_and_inspection"] is None
+        assert joint["joint_definition"]["fastener_specification_and_coordinates_portal_xyz_mm"] is None
+        assert joint["status"]=="GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+
+def test_foundation_anchor_markers_are_not_treated_as_anchor_designs():
+    frame=data()["portal_base_frame_interfaces"]
+    assert len(frame["foundation_anchor_marker_interfaces"])==4
+    for marker in frame["foundation_anchor_marker_interfaces"]:
+        assert marker["visual_marker_diameter_height_mm"]==[20.0,5.0]
+        assert marker["anchor_definition"]["anchor_type_and_specification"] is None
+        assert marker["anchor_definition"]["embedment_and_substrate_definition"] is None
+        assert marker["anchor_definition"]["six_component_reaction_wrench_file_and_case_ids"] is None
+        assert marker["status"]=="VISUAL_MARKER_ONLY_FOUNDATION_ANCHOR_UNDEFINED"
+
+def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
+    d=data()
+    gate=d["completion_gate"]
+    assert not gate["all_four_base_rail_to_transverse_joints_defined"]
+    assert not gate["all_four_foundation_anchor_interfaces_defined"]
+    assert not gate["base_frame_structural_sections_and_materials_defined"]
+    assert not gate["continuous_plate_to_foundation_support_path_defined"]
+    assert not gate["local_plate_fea_authorized"]
+    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==5

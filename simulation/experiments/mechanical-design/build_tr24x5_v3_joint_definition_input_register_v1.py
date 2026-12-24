@@ -27,6 +27,101 @@ def empty_joint():
       "installation_access_and_tolerance_notes":None
     }
 
+def bounds_from_centre(centre, dimensions):
+    return [
+        [round(centre[i] - dimensions[i] / 2.0, 3) for i in range(3)],
+        [round(centre[i] + dimensions[i] / 2.0, 3) for i in range(3)],
+    ]
+
+def empty_frame_joint():
+    return {
+      "connection_method":None,
+      "drawing_or_specification_reference":None,
+      "fastener_specification_and_coordinates_portal_xyz_mm":None,
+      "weld_geometry_process_and_inspection":None,
+      "fit_up_joint_gap_and_tolerance_reference":None,
+      "connected_member_material_grades_and_certificates":None,
+      "six_component_wrench_file_and_case_ids":None,
+      "joint_stiffness_or_release_model":None,
+      "installation_access_and_inspection_notes":None
+    }
+
+def build_portal_base_frame_register():
+    """Register proxy-envelope geometry without treating overlaps as real joints."""
+    longitudinal = [
+      {"member_id":"front_base_longitudinal_proxy", "builder_node":"BASE_PROXY | front longitudinal member",
+       "centre_portal_xyz_mm":[0.0,-300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0]},
+      {"member_id":"rear_base_longitudinal_proxy", "builder_node":"BASE_PROXY | rear longitudinal member",
+       "centre_portal_xyz_mm":[0.0,300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0]},
+    ]
+    transverse = [
+      {"member_id":"left_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=-470",
+       "centre_portal_xyz_mm":[-470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0]},
+      {"member_id":"right_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=+470",
+       "centre_portal_xyz_mm":[470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0]},
+    ]
+    members = []
+    for member in longitudinal + transverse:
+        members.append({**member,
+          "bounds_xyz_mm":bounds_from_centre(member["centre_portal_xyz_mm"], member["envelope_dimensions_xyz_mm"]),
+          "geometry_status":"VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"})
+    joints = []
+    for rail in longitudinal:
+        rail_bounds=bounds_from_centre(rail["centre_portal_xyz_mm"], rail["envelope_dimensions_xyz_mm"])
+        for cross in transverse:
+            cross_bounds=bounds_from_centre(cross["centre_portal_xyz_mm"], cross["envelope_dimensions_xyz_mm"])
+            lo=[max(rail_bounds[0][i],cross_bounds[0][i]) for i in range(3)]
+            hi=[min(rail_bounds[1][i],cross_bounds[1][i]) for i in range(3)]
+            if any(hi[i] <= lo[i] for i in range(3)):
+                raise ValueError(f"Expected proxy-envelope intersection: {rail['member_id']} / {cross['member_id']}")
+            dims=[round(hi[i]-lo[i],3) for i in range(3)]
+            centre=[round((hi[i]+lo[i])/2.0,3) for i in range(3)]
+            joints.append({
+              "interface_id":f"{rail['member_id']}__{cross['member_id']}",
+              "longitudinal_member_id":rail["member_id"],
+              "transverse_member_id":cross["member_id"],
+              "proxy_envelope_intersection_bounds_xyz_mm":[lo,hi],
+              "proxy_envelope_intersection_centre_xyz_mm":centre,
+              "proxy_envelope_intersection_dimensions_xyz_mm":dims,
+              "joint_definition":empty_frame_joint(),
+              "status":"GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+            })
+    anchors=[]
+    for x in (-470.0,470.0):
+        for y in (-275.0,275.0):
+            anchors.append({
+              "interface_id":f"base_anchor_marker_x_{int(x):+d}_y_{int(y):+d}",
+              "builder_node":f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}",
+              "visual_marker_centre_portal_xyz_mm":[x,y,27.0],
+              "visual_marker_diameter_height_mm":[20.0,5.0],
+              "anchor_definition":{
+                "anchor_type_and_specification":None,
+                "fastener_or_rod_grade_and_diameter":None,
+                "embedment_and_substrate_definition":None,
+                "base_member_hole_and_contact_geometry":None,
+                "preload_and_installation_procedure":None,
+                "six_component_reaction_wrench_file_and_case_ids":None,
+                "edge_distance_and_spacing_verification":None,
+                "inspection_and_certificate_reference":None
+              },
+              "status":"VISUAL_MARKER_ONLY_FOUNDATION_ANCHOR_UNDEFINED"
+            })
+    return {
+      "status":"VISUAL_FRAME_ENVELOPES_REGISTERED_STRUCTURAL_SECTIONS_AND_JOINTS_UNDEFINED",
+      "coordinate_system":"PORTAL_XYZ_MM",
+      "member_geometry_classification":"PROXY_AABB_ONLY_NOT_A_STRUCTURAL_SECTION_OR_FABRICATION_MODEL",
+      "members":members,
+      "rail_to_transverse_member_interfaces":joints,
+      "foundation_anchor_marker_interfaces":anchors,
+      "required_structural_inputs":[
+        "selected_standard_or_built_up_section_and_grade_for_each_member",
+        "member_end_preparation_and_connection_geometry_at_all_four_intersections",
+        "weld_or_fastener_specification_and_inspection",
+        "foundation_substrate_and_anchor_design_at_all_four_markers",
+        "concurrent_six_component_reaction_wrenches_and_support_stiffness"
+      ]
+    }
+
 def build():
     geom=json.loads(GEOM.read_text())
     interfaces=json.loads(INTERFACES.read_text())
@@ -67,25 +162,52 @@ def build():
         })
     if len(feet)!=9:
         raise ValueError(f"Expected nine independent bearing foot interfaces; got {len(feet)}")
+    portal_base_frame=build_portal_base_frame_register()
+    base_members={m["member_id"]:m for m in portal_base_frame["members"]}
     standoff_interface=next(x for x in interfaces["interfaces"] if x["id"]=="four_module_foundation_standoffs")
     standoffs=[]
     for i,p in enumerate(standoff_interface["station_points"],1):
+        portal_c=p["portal_xyz_mm"]
+        rail_id="front_base_longitudinal_proxy" if portal_c[1] < 0 else "rear_base_longitudinal_proxy"
+        rail=base_members[rail_id]
+        rail_bounds=rail["bounds_xyz_mm"]
+        half=[v/2.0 for v in fea["geometry"]["standoff_envelope_mm"]]
+        foot_xy=[[round(portal_c[0]-half[0],3),round(portal_c[1]-half[1],3)],
+                 [round(portal_c[0]+half[0],3),round(portal_c[1]+half[1],3)]]
+        standoff_bottom=round(portal_c[2]-half[2],3)
+        rail_top=rail_bounds[1][2]
         standoffs.append({
           "id":f"module_standoff_{i}",
           "module_centre_xyz_mm":p["module_xyz_mm"],
-          "portal_centre_xyz_mm":p["portal_xyz_mm"],
+          "portal_centre_xyz_mm":portal_c,
           "envelope_dimensions_xyz_mm":fea["geometry"]["standoff_envelope_mm"],
           "plate_outer_edge_envelope_margin_mm":{"x":19.0,"y":19.0},
+          "supporting_base_member_reference":{
+            "member_id":rail_id,
+            "builder_node":rail["builder_node"],
+            "member_bounds_xyz_mm":rail_bounds,
+            "member_geometry_status":rail["geometry_status"]
+          },
+          "support_contact_geometry_reference":{
+            "standoff_underside_z_portal_mm":standoff_bottom,
+            "base_member_top_z_portal_mm":rail_top,
+            "nominal_vertical_gap_mm":round(standoff_bottom-rail_top,3),
+            "standoff_footprint_bounds_xy_portal_mm":foot_xy,
+            "base_member_bounds_xy_portal_mm":[rail_bounds[0][:2],rail_bounds[1][:2]],
+            "nominal_footprint_area_mm2":round(fea["geometry"]["standoff_envelope_mm"][0]*fea["geometry"]["standoff_envelope_mm"][1],3),
+            "interpretation":"GEOMETRIC_ENVELOPE_CONTACT_ONLY_NOT_A_BOLTED_OR_WELDED_JOINT"
+          },
           "plate_to_standoff_joint":empty_joint(),
           "standoff_to_portal_frame_joint":empty_joint(),
           "status":"GEOMETRY_REFERENCE_ONLY_BOTH_JOINTS_UNDEFINED"
         })
     return {
       "study":"tr24x5_v3_joint_definition_input_register_v1",
-      "status":"INPUT_TEMPLATE_GEOMETRY_POPULATED_REAL_JOINT_DETAILS_AND_WRENCHES_MISSING",
-      "purpose":"Collect real attachment geometry and design data for nine bearing feet and four module-to-frame standoffs before local plate FEA.",
+      "status":"INPUT_TEMPLATE_GEOMETRY_POPULATED_PLATE_AND_FRAME_JOINTS_AND_WRENCHES_MISSING",
+      "purpose":"Collect real attachment, base-frame continuity and foundation data for the nine bearing feet, four module standoffs and portal base frame before local plate FEA.",
       "units":{"length":"mm","force":"N","moment":"N.mm","torque":"N.m"},
-      "source_files":[str(GEOM.relative_to(ROOT)),str(INTERFACES.relative_to(ROOT)),str(FEA.relative_to(ROOT))],
+      "source_files":[str(GEOM.relative_to(ROOT)),str(INTERFACES.relative_to(ROOT)),str(FEA.relative_to(ROOT)),
+                      "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py"],
       "coordinate_system":geom["coordinate_frames"],
       "plate_geometry":{
         "bounds_xyz_mm":fea["geometry"]["plate_bounds_xyz_mm"],
@@ -96,6 +218,7 @@ def build():
       },
       "bearing_foot_joints":feet,
       "module_standoff_joints":standoffs,
+      "portal_base_frame_interfaces":portal_base_frame,
       "global_inputs":{
         "plate_material_grade_and_certificate":None,
         "bearing_housing_material_grade_and_certificate":None,
@@ -108,16 +231,24 @@ def build():
         "The foot blocks are solid visual boxes. The source builder does not cut bolt holes in them.",
         "The 6 mm diameter x 6 mm long cylinders are separate visual primitives overlapping the solid foot. They are not inserted fasteners and are not hole geometry.",
         "Visual cylinder centres are recorded only to help locate the presentation detail; do not copy them into hole_geometry_and_centres_module_xy_mm without an actual engineering decision.",
-        "The visual cylinders are not M6 specifications and must not be treated as actual bolts."
+        "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
+        "The 1000x80x50 longitudinal and 80x680x50 transverse base members are visual proxy envelopes, not selected steel sections or fabrication details.",
+        "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
+        "The four anchor-marker cylinders are visual location markers only; no anchor, foundation substrate, embedment or base-member hole is defined.",
+        "Each standoff is geometrically located above a longitudinal base-member proxy with zero nominal vertical gap; this is not proof of fastening, contact pressure or support stiffness."
       ],
       "completion_gate":{
         "all_nine_bearing_foot_joint_definitions_complete":False,
         "all_eight_standoff_connection_definitions_complete":False,
+        "all_four_base_rail_to_transverse_joints_defined":False,
+        "all_four_foundation_anchor_interfaces_defined":False,
+        "base_frame_structural_sections_and_materials_defined":False,
+        "continuous_plate_to_foundation_support_path_defined":False,
         "material_certificates_available":False,
         "concurrent_six_component_wrenches_available":False,
         "local_plate_fea_authorized":False
       },
-      "decision":"This is an input collection template, not a joint design. No holes, fasteners, welds, loads or material properties have been invented. Local plate FEA remains blocked."
+      "decision":"This is an input collection template, not a joint or frame design. No holes, fasteners, welds, anchors, section grades, loads, support stiffness or material properties have been invented. Local plate FEA remains blocked."
     }
 
 def main():
@@ -129,5 +260,7 @@ def main():
     a.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
     print("bearing_feet=",len(result["bearing_foot_joints"]),
           "standoffs=",len(result["module_standoff_joints"]),
+          "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
+          "anchor_markers=",len(result["portal_base_frame_interfaces"]["foundation_anchor_marker_interfaces"]),
           "fea_authorized=",result["completion_gate"]["local_plate_fea_authorized"])
 if __name__=="__main__":main()
