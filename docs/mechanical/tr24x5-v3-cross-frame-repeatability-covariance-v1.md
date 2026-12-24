@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# TR24×5 V3 — estimation empirique de covariance entre repères
+
+**Statut :** candidat de validation uniquement ; aucune promotion automatique dans le modèle d'incertitude du recalage.  
+**Périmètre :** covariance empirique entre les répétabilités de deux campagnes appariées, `TOOL_CAD_LOCAL` et `V3_PORTAL_GLOBAL`.
+
+## Pourquoi une estimation appariée
+
+Les covariances marginales estimées séparément dans les deux repères ne déterminent pas leur covariance croisée. Deux campagnes indépendantes au sens du fichier ne suffisent donc pas à calculer les termes hors diagonale local/portail-global. Il faut des reacquisitions appariées par une procédure documentée : chaque paire représente un même cycle de reacquisition ou une condition contrôlée commune, et les paires successives doivent être indépendantes.
+
+L'estimateur `estimate_paired_cross_frame_repeatability` dans `simulation/experiments/mechanical-design/tr24x5_v3_cross_frame_repeatability_v1.py` construit, pour chaque identifiant `pair_id`, un vecteur unique :
+
+`z_k = [x_local,k ; y_portal_global,k]`
+
+La covariance échantillonnale conjointe utilise tous les vecteurs appariés :
+
+`S = 1/(n-1) × Σ_k (z_k - z̄)(z_k - z̄)ᵀ`
+
+Elle contient les blocs local `S_LL`, portail-global `S_PP`, et la covariance croisée `S_LP` (avec `S_PL = S_LPᵀ`). Le résultat exporte séparément les blocs marginaux et la matrice complète, dans un ordre canonique préfixé par le repère. Les unités sont `mm²`. Chaque entrée `paired_rounds` conserve le lien entre le `pair_id`, le `round_id` local et le `round_id` portail-global effectivement utilisés.
+
+## Contrat d'entrée
+
+Le formulaire `simulation/inputs/mechanical-design/tr24x5_v3_cross_frame_repeatability_input_template_v1.json` décrit deux campagnes distinctes, chacune avec ses datums, ses composantes de répétabilité, sa définition de repère et ses reacquisitions.
+
+Chaque ligne doit déclarer un `round_id`, un `pair_id`, les conditions de mesure et un ensemble complet de coordonnées XYZ. Les `pair_id` doivent être uniques dans chaque campagne et former exactement le même ensemble entre les deux campagnes. L'appariement se fait exclusivement sur cet identifiant ; l'ordre des lignes n'a aucune signification. Les coordonnées sont validées dans le repère et la base déclarés, sans transformation implicite.
+
+Les campagnes sont contrôlées séparément : date, session, opérateur, instrument, méthode, conditions opératoires et repère restent constants à l'intérieur d'une campagne. Les campagnes locale et globale peuvent avoir des instruments ou sessions propres, mais le lien entre leurs lignes appariées doit être expliqué par `pairing_evidence_reference`. Le champ `pairing_method` doit être l'une des valeurs `SYNCHRONIZED_REACQUISITION`, `SAME_CONTROLLED_ENVIRONMENTAL_CYCLE` ou `COMMON_REFERENCE_REACQUISITION`. La preuve d'indépendance entre paires est distincte et obligatoire.
+
+Les définitions des axes, de l'origine et de la chiralité de chaque repère sont référencées dans `coordinate_frame_definition_reference`. C'est essentiel : une covariance croisée entre coordonnées dépend des bases des deux repères. L'estimateur n'effectue ni réalignement, ni rotation, ni changement d'unité.
+
+## Garde-fous et interprétation
+
+- Au moins deux paires complètes sont nécessaires. Le rang de la covariance ne peut pas dépasser `n - 1`; un résultat de rang faible ne devient pas une covariance de rang complet par ajout de zéros.
+- Une paire manquante, un datum absent, un `pair_id` dupliqué, un lot de coordonnées non fini, un changement de conditions intra-campagne, un repère inattendu ou une unité autre que `mm` bloque l'estimation.
+- Les identifiants de composantes locales et globales sont conservés. Une même composante primitive reçoit le même ID dans les deux campagnes et apparaît dans `shared_component_ids` ; elle ne doit pas être modélisée deux fois comme si elle était indépendante.
+- Une variance observée nulle bloque la promotion. Elle ne signifie jamais que l'incertitude réelle est nulle.
+- Le candidat est toujours `VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION`. Il n'est pas injecté dans le modèle de source Monte-Carlo et ne choisit aucune loi de probabilité. Son usage ultérieur exige une revue métrologique de la représentativité des paires, de leur indépendance, de la stationnarité, du rang, des composantes couvertes et des effets systématiques absents de cet estimateur.
+
+Cet estimateur mesure une covariance de répétabilité sous le protocole effectivement observé. Il ne permet pas, à lui seul, d'identifier les erreurs d'étalonnage, d'échelle, de datum, les corrections communes ou les autres effets systématiques. Une covariance empirique de quelques reacquisitions ne doit pas être interprétée comme une preuve universelle de corrélation physique.
+
+## Fichiers et vérification
+
+- Entrée : `simulation/inputs/mechanical-design/tr24x5_v3_cross_frame_repeatability_input_template_v1.json`
+- Estimateur : `simulation/experiments/mechanical-design/tr24x5_v3_cross_frame_repeatability_v1.py`
+- Tests : `tests/test_tr24x5_v3_cross_frame_repeatability.py`
+
+```bash
+python3 -m pytest -q tests/test_tr24x5_v3_cross_frame_repeatability.py
+```
+
+Les données de test sont synthétiques. Elles vérifient l'algèbre, l'appariement par ID et les contrôles d'entrée ; elles ne constituent pas des mesures physiques du TR24×5 V3.

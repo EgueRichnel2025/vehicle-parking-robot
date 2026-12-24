@@ -1,0 +1,243 @@
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "simulation/experiments/mechanical-design/tr24x5_v3_cross_frame_repeatability_v1.py"
+SPEC = importlib.util.spec_from_file_location("cross_frame_repeatability", SCRIPT)
+MODEL = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODEL)
+
+
+def _campaign(campaign_id, frame, target_id, scale, pair_ids=("P1", "P2", "P3", "P4")):
+    conditions = {
+        "survey_date": "2026-12-24",
+        "measurement_session_id": f"session-{frame}",
+        "measured_by": "synthetic operator",
+        "instrument_id": f"tracker-{frame}",
+        "measurement_method": "synthetic paired coordinate observation",
+        "operating_conditions_reference": f"evidence/{frame}/conditions",
+        "coordinate_frame": frame,
+    }
+    offsets = (0.0, 1.0, 2.0, 3.0)
+    pair_offsets = {f"P{index + 1}": value for index, value in enumerate(offsets)}
+    rounds = []
+    for index, pair_id in enumerate(pair_ids):
+        delta = pair_offsets.get(pair_id, float(index))
+        if frame == MODEL.LOCAL_FRAME:
+            xyz = [10.0 + scale[0] * delta, 20.0 + scale[1] * delta, 30.0 + scale[2] * delta]
+        else:
+            xyz = [100.0 + scale[0] * delta, 200.0 + scale[1] * delta, 300.0 + scale[2] * delta]
+        rounds.append({
+            "round_id": f"{campaign_id}-round-{index + 1}",
+            "pair_id": pair_id,
+            "conditions": dict(conditions),
+            "points": {target_id: xyz},
+        })
+    return {
+        "campaign_id": campaign_id,
+        "unit": "mm",
+        "coordinate_frame_definition_reference": f"evidence/{frame}/frame-definition",
+        "target_parameter_ids": [target_id],
+        "repeatability_component_ids": [f"{frame}-measurement-repeatability"],
+        "component_scope_evidence_reference": f"evidence/{frame}/component-scope",
+        "survey_rounds": rounds,
+    }
+
+
+def _input():
+    return {
+        "schema": MODEL.SCHEMA,
+        "campaign_id": "TR24-CROSS-FRAME-PAIRED-001",
+        "local_campaign": _campaign("LOCAL-001", MODEL.LOCAL_FRAME, "P1", (1.0, 2.0, -1.0)),
+        "portal_global_campaign": _campaign("PORTAL-001", MODEL.PORTAL_FRAME, "P1", (2.0, -1.0, 3.0), pair_ids=("P3", "P1", "P4", "P2")),
+        "pairing": {
+            "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "pairing_evidence_reference": "evidence/paired-campaign/acquisition-map",
+            "paired_round_independence_evidence_reference": "evidence/paired-campaign/independent-cycles",
+        },
+    }
+
+
+def test_paired_campaign_estimates_cross_frame_covariance_by_pair_id_not_list_order():
+    result = MODEL.estimate_paired_cross_frame_repeatability(_input())
+    assert result["status"] == "CANDIDATE_COMPUTED"
+    candidate = result["candidate"]
+    cross = np.asarray(candidate["cross_frame_sample_covariance_mm2"])
+    assert cross.shape == (3, 3)
+    assert cross[0, 0] == pytest.approx(2.0 * np.var([0.0, 1.0, 2.0, 3.0], ddof=1))
+    assert candidate["pair_ids"] == ["P1", "P2", "P3", "P4"]
+    assert candidate["paired_rounds"][0] == {
+        "pair_id": "P1",
+        "local_round_id": "LOCAL-001-round-1",
+        "portal_global_round_id": "PORTAL-001-round-2",
+    }
+    assert candidate["target_parameter_order"] == [
+        "local:P1:X", "local:P1:Y", "local:P1:Z",
+        "portal_global:P1:X", "portal_global:P1:Y", "portal_global:P1:Z",
+    ]
+    assert candidate["sample_covariance_rank_upper_bound"] == 3
+    joint = np.asarray(candidate["joint_sample_covariance_mm2"])
+    assert np.allclose(joint, joint.T)
+    assert np.linalg.eigvalsh(joint).min() >= -1e-10
+    assert np.allclose(joint[:3, 3:], cross)
+    assert np.allclose(joint[3:, :3], cross.T)
+    assert candidate["propagation_status"] == "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL"
+    assert candidate["distribution_status"] == "NOT_ASSESSED"
+
+
+def test_paired_candidate_preserves_shared_component_identity_across_frames():
+    data = _input()
+    shared_id = "common-tracker-reacquisition"
+    data["local_campaign"]["repeatability_component_ids"] = [shared_id]
+    data["portal_global_campaign"]["repeatability_component_ids"] = [shared_id]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    assert candidate["shared_component_ids"] == [shared_id]
+
+
+def test_pair_id_set_must_match_across_campaigns():
+    data = _input()
+    data["portal_global_campaign"]["survey_rounds"][0]["pair_id"] = "UNPAIRED"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "matching_complete_pair_id_set_between_local_and_portal_campaigns" in result["missing"]
+
+
+def test_duplicate_pair_ids_are_rejected_within_each_campaign():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][1]["pair_id"] = "P1"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "DUPLICATE_PAIR_ID:local_campaign:P1" in result["issues"]
+
+
+def test_each_pair_requires_complete_target_set():
+    data = _input()
+    data["portal_global_campaign"]["survey_rounds"][2]["points"] = {}
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.endswith("complete_target_set") for item in result["missing"])
+
+
+def test_each_campaign_must_keep_one_coordinate_frame_and_fixed_conditions():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][2]["conditions"]["instrument_id"] = "changed-tracker"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "MIXED_CAMPAIGN_CONDITIONS:local_campaign:P3" in result["issues"]
+
+
+def test_missing_paired_round_independence_evidence_blocks_estimate():
+    data = _input()
+    data["pairing"]["paired_round_independence_evidence_reference"] = None
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "pairing.paired_round_independence_evidence_reference" in result["missing"]
+
+
+def test_missing_pairing_evidence_blocks_estimate():
+    data = _input()
+    data["pairing"]["pairing_evidence_reference"] = " "
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "pairing.pairing_evidence_reference" in result["missing"]
+
+
+def test_zero_observed_variance_blocks_promotion_candidate():
+    data = _input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for round_record in campaign["survey_rounds"]:
+            round_record["points"]["P1"][2] = 30.0 if campaign is data["local_campaign"] else 300.0
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    assert candidate["promotion_status"] == "BLOCKED_ZERO_OBSERVED_VARIANCE"
+    assert candidate["zero_observed_variance_parameter_indices"]
+
+
+def test_nonfinite_coordinate_rejects_paired_candidate():
+    data = _input()
+    data["portal_global_campaign"]["survey_rounds"][1]["points"]["P1"][0] = float("nan")
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.startswith("NONFINITE_OR_INVALID_COORDINATE") for item in result["issues"])
+
+
+def test_wrong_frame_and_wrong_unit_are_rejected():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][0]["conditions"]["coordinate_frame"] = "V3_PORTAL_GLOBAL"
+    data["portal_global_campaign"]["unit"] = "inch"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.startswith("UNEXPECTED_COORDINATE_FRAME") for item in result["issues"])
+    assert "UNSUPPORTED_OR_INCONSISTENT_UNIT:portal_global_campaign:expected_mm" in result["issues"]
+
+
+def test_only_supported_pairing_methods_are_accepted():
+    data = _input()
+    data["pairing"]["pairing_method"] = "PAIR_BY_LIST_POSITION"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "INVALID_PAIRING_METHOD" in result["issues"]
+
+
+def test_local_and_portal_campaign_ids_must_be_distinct():
+    data = _input()
+    data["portal_global_campaign"]["campaign_id"] = data["local_campaign"]["campaign_id"]
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "LOCAL_AND_PORTAL_CAMPAIGN_IDS_MUST_BE_DISTINCT" in result["issues"]
+
+
+def test_duplicate_round_ids_are_rejected_even_when_pair_ids_differ():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][1]["round_id"] = data["local_campaign"]["survey_rounds"][0]["round_id"]
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert any(item.startswith("DUPLICATE_ROUND_ID:local_campaign") for item in result["issues"])
+
+
+
+
+
+
+def test_malformed_non_string_pairing_method_is_rejected_not_raised():
+    data = _input()
+    data["pairing"]["pairing_method"] = []
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "INVALID_PAIRING_METHOD" in result["issues"]
+
+
+def test_missing_optional_campaign_does_not_block_existing_registration_audit():
+    audit_script = ROOT / "simulation/experiments/mechanical-design/audit_tr24x5_v3_base_foot_access_geometry_v1.py"
+    spec = importlib.util.spec_from_file_location("access_geometry_audit_without_paired_campaign", audit_script)
+    audit = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(audit)
+    metrics, missing, issues = audit._evaluate_optional_paired_cross_frame_repeatability_campaign({})
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
+    assert metrics["registration_paired_cross_frame_repeatability_candidate"] is None
+    assert missing == []
+    assert issues == []
+
+
+
+def test_blank_campaign_template_blocks_without_fabricating_measurements():
+    template_path = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_cross_frame_repeatability_input_template_v1.json"
+    import json
+    template = json.loads(template_path.read_text(encoding="utf-8"))
+    result = MODEL.estimate_paired_cross_frame_repeatability(template)
+    assert result["status"] == "BLOCKED_INCOMPLETE_OR_INVALID_INPUT"
+    assert result["candidate"] is None
+    assert "at_least_two_complete_paired_reacquisitions" in result["missing"]
+
+
+
+
+def test_missing_round_id_blocks_without_raising():
+    data = _input()
+    data["local_campaign"]["survey_rounds"][1]["round_id"] = None
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "local_campaign.survey_rounds[1].round_id" in result["missing"]
