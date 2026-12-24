@@ -2043,6 +2043,34 @@
         "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
       },
       {
+        "member_id": "upper_crosshead_proxy",
+        "builder_node": "FRAME_PROXY | upper crosshead",
+        "member_group": "upper_crosshead",
+        "centre_portal_xyz_mm": [
+          0.0,
+          0.0,
+          1100.0
+        ],
+        "envelope_dimensions_xyz_mm": [
+          1000.0,
+          80.0,
+          80.0
+        ],
+        "bounds_xyz_mm": [
+          [
+            -500.0,
+            -40.0,
+            1060.0
+          ],
+          [
+            500.0,
+            40.0,
+            1140.0
+          ]
+        ],
+        "geometry_status": "VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"
+      },
+      {
         "member_id": "left_base_foot_envelope_proxy",
         "builder_node": "BASE_PROXY | foot envelope x=-470",
         "centre_portal_xyz_mm": [
@@ -2323,6 +2351,80 @@
           "installation_access_and_inspection_notes": null
         },
         "status": "GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+      }
+    ],
+    "upper_crosshead_to_upright_interfaces": [
+      {
+        "interface_id": "upper_crosshead_proxy__left_portal_upright_proxy",
+        "upper_crosshead_member_id": "upper_crosshead_proxy",
+        "portal_upright_member_id": "left_portal_upright_proxy",
+        "proxy_overlap_bounds_xyz_mm": [
+          [
+            -500.0,
+            -30.0,
+            1060.0
+          ],
+          [
+            -440.0,
+            30.0,
+            1140.0
+          ]
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "proxy_overlap_volume_mm3": 288000.0,
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "interpretation": "VISUAL_PROXY_SOLID_INTERPENETRATION_NOT_A_REAL_END_PLATE_GUSSET_DIAPHRAGM_OR_WELDED_JOINT",
+        "status": "UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
+      },
+      {
+        "interface_id": "upper_crosshead_proxy__right_portal_upright_proxy",
+        "upper_crosshead_member_id": "upper_crosshead_proxy",
+        "portal_upright_member_id": "right_portal_upright_proxy",
+        "proxy_overlap_bounds_xyz_mm": [
+          [
+            440.0,
+            -30.0,
+            1060.0
+          ],
+          [
+            500.0,
+            30.0,
+            1140.0
+          ]
+        ],
+        "proxy_overlap_dimensions_xyz_mm": [
+          60.0,
+          60.0,
+          80.0
+        ],
+        "proxy_overlap_volume_mm3": 288000.0,
+        "joint_definition": {
+          "connection_method": null,
+          "drawing_or_specification_reference": null,
+          "fastener_specification_and_coordinates_portal_xyz_mm": null,
+          "weld_geometry_process_and_inspection": null,
+          "fit_up_joint_gap_and_tolerance_reference": null,
+          "connected_member_material_grades_and_certificates": null,
+          "six_component_wrench_file_and_case_ids": null,
+          "joint_stiffness_or_release_model": null,
+          "installation_access_and_inspection_notes": null
+        },
+        "interpretation": "VISUAL_PROXY_SOLID_INTERPENETRATION_NOT_A_REAL_END_PLATE_GUSSET_DIAPHRAGM_OR_WELDED_JOINT",
+        "status": "UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
       }
     ],
     "base_member_to_foot_envelope_interactions": [
@@ -2725,6 +2827,7 @@
       "selected_standard_or_built_up_section_and_grade_for_each_member",
       "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
       "base_transverse_to_upright_connection_geometry_and_inspection",
+      "upper_crosshead_to_upright_connection_geometry_and_inspection",
       "weld_or_fastener_specification_and_inspection",
       "physical_base_foot_plate_geometry_and_connection_to_transverse_members",
       "surveyed_floor_slab_contact_datum_substrate_and_anchor_design",
@@ -2746,6 +2849,7 @@
     "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
     "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
     "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
+    "The upper crosshead proxy and each upright proxy overlap over a 60x60x80 mm volume; this is an intentional-looking visual solid overlap only, not a defined end plate, gusset, diaphragm, weld or bolted connection.",
     "Each 160x680x20 base foot envelope overlaps its 80x680x50 transverse member proxy by 80x680x15 mm; this is visual solid interpenetration, not a defined foot plate, seat, weld or bolted connection.",
     "The Blender STUDIO FLOOR top face is at Z=-6 mm while the base-foot proxy undersides are at Z=+5 mm, leaving an 11 mm visual gap; it is a scene background, not a surveyed slab or support boundary condition.",
     "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
@@ -2757,6 +2861,7 @@
     "all_eight_standoff_connection_definitions_complete": false,
     "all_four_base_rail_to_transverse_joints_defined": false,
     "all_two_base_transverse_to_upright_joints_defined": false,
+    "all_two_upper_crosshead_to_upright_joints_defined": false,
     "both_base_foot_interfaces_defined": false,
     "physical_floor_slab_contact_and_anchor_design_defined": false,
     "foundation_slab_and_anchor_design_defined": false,

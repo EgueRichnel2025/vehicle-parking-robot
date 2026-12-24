@@ -54,16 +54,17 @@ def build_portal_base_frame_register(manifest):
     longitudinal=[dict(x) for x in member_specs if x["member_group"]=="longitudinal_base"]
     transverse=[dict(x) for x in member_specs if x["member_group"]=="transverse_base"]
     uprights=[dict(x) for x in member_specs if x["member_group"]=="upright"]
+    crossheads=[dict(x) for x in member_specs if x["member_group"]=="upper_crosshead"]
     base_feet=[dict(x) for x in g["base_foot_envelope_proxies"]]
     markers=g.get("base_anchor_marker_references")
     floor_spec=g.get("studio_floor_reference")
-    if (len(longitudinal),len(transverse),len(uprights),len(base_feet)) != (2,2,2,2):
-        raise ValueError("CAD manifest must define 2 longitudinal rails, 2 transverse members, 2 uprights and 2 base-foot envelopes")
+    if (len(longitudinal),len(transverse),len(uprights),len(crossheads),len(base_feet)) != (2,2,2,1,2):
+        raise ValueError("CAD manifest must define 2 longitudinal rails, 2 transverse members, 2 uprights, 1 upper crosshead and 2 base-foot envelopes")
     if not isinstance(markers,list) or len(markers)!=4:
         raise ValueError("CAD manifest must define exactly four visual anchor-marker references")
     if not isinstance(floor_spec,dict):
         raise ValueError("CAD manifest must define a separate studio-floor scene reference")
-    proxy_specs=longitudinal+transverse+uprights+base_feet
+    proxy_specs=longitudinal+transverse+uprights+crossheads+base_feet
     ids=[x.get("member_id") for x in proxy_specs]
     if len(set(ids))!=len(ids) or any(not isinstance(x,str) or not x for x in ids):
         raise ValueError("CAD manifest proxy member IDs must be unique and non-empty")
@@ -93,7 +94,7 @@ def build_portal_base_frame_register(manifest):
         any(v<=0 for v in floor_dims)):
         raise ValueError("CAD manifest studio-floor scene geometry is invalid")
     members = []
-    for member in longitudinal + transverse + uprights + base_feet:
+    for member in longitudinal + transverse + uprights + crossheads + base_feet:
         members.append({**member,
           "bounds_xyz_mm":bounds_from_centre(member["centre_portal_xyz_mm"], member["envelope_dimensions_xyz_mm"]),
           "geometry_status":"VISUAL_PROXY_ENVELOPE_ONLY_NOT_A_SELECTED_STRUCTURAL_SECTION"})
@@ -147,6 +148,28 @@ def build_portal_base_frame_register(manifest):
           "nominal_vertical_gap_mm":round(upright_bounds[0][2]-contact_z,3),
           "joint_definition":empty_frame_joint(),
           "status":"GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+        })
+    upper_joints=[]
+    upper_crosshead=crossheads[0]
+    crosshead_bounds=bounds_from_centre(upper_crosshead["centre_portal_xyz_mm"],upper_crosshead["envelope_dimensions_xyz_mm"])
+    for side in ("left","right"):
+        upright=upright_by_side[side]
+        upright_bounds=bounds_from_centre(upright["centre_portal_xyz_mm"],upright["envelope_dimensions_xyz_mm"])
+        lo=[max(crosshead_bounds[0][i],upright_bounds[0][i]) for i in range(3)]
+        hi=[min(crosshead_bounds[1][i],upright_bounds[1][i]) for i in range(3)]
+        dims=[round(hi[i]-lo[i],3) for i in range(3)]
+        if any(v <= 0 for v in dims):
+            raise ValueError(f"Expected proxy overlap at upper crosshead / {side} upright")
+        upper_joints.append({
+          "interface_id":f"{upper_crosshead['member_id']}__{upright['member_id']}",
+          "upper_crosshead_member_id":upper_crosshead["member_id"],
+          "portal_upright_member_id":upright["member_id"],
+          "proxy_overlap_bounds_xyz_mm":[lo,hi],
+          "proxy_overlap_dimensions_xyz_mm":dims,
+          "proxy_overlap_volume_mm3":round(dims[0]*dims[1]*dims[2],3),
+          "joint_definition":empty_frame_joint(),
+          "interpretation":"VISUAL_PROXY_SOLID_INTERPENETRATION_NOT_A_REAL_END_PLATE_GUSSET_DIAPHRAGM_OR_WELDED_JOINT",
+          "status":"UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
         })
     base_foot_interactions=[]
     foot_by_side={"left":next(x for x in base_feet if x["centre_portal_xyz_mm"][0] < 0),
@@ -237,6 +260,7 @@ def build_portal_base_frame_register(manifest):
       "members":members,
       "rail_to_transverse_member_interfaces":joints,
       "transverse_member_to_upright_interfaces":upright_joints,
+      "upper_crosshead_to_upright_interfaces":upper_joints,
       "base_member_to_foot_envelope_interactions":base_foot_interactions,
       "studio_floor_reference":studio_floor_reference,
       "base_frame_anchor_marker_references":anchors,
@@ -244,6 +268,7 @@ def build_portal_base_frame_register(manifest):
         "selected_standard_or_built_up_section_and_grade_for_each_member",
         "member_end_preparation_and_connection_geometry_at_all_four_rail_intersections",
         "base_transverse_to_upright_connection_geometry_and_inspection",
+        "upper_crosshead_to_upright_connection_geometry_and_inspection",
         "weld_or_fastener_specification_and_inspection",
         "physical_base_foot_plate_geometry_and_connection_to_transverse_members",
         "surveyed_floor_slab_contact_datum_substrate_and_anchor_design",
@@ -402,6 +427,7 @@ def build():
         "The visual cylinders are not M6 specifications and must not be treated as actual bolts.",
         "The 1000x80x50 longitudinal, 80x680x50 transverse base members and 60x60x1080 uprights are visual proxy envelopes, not selected steel sections or fabrication details.",
         "The two 60x60 upright bottoms meet the transverse base proxy top faces at Z=60 mm over 60x60 mm patches; this is geometric face contact, not a welded or bolted joint.",
+        "The upper crosshead proxy and each upright proxy overlap over a 60x60x80 mm volume; this is an intentional-looking visual solid overlap only, not a defined end plate, gusset, diaphragm, weld or bolted connection.",
         "Each 160x680x20 base foot envelope overlaps its 80x680x50 transverse member proxy by 80x680x15 mm; this is visual solid interpenetration, not a defined foot plate, seat, weld or bolted connection.",
         "The Blender STUDIO FLOOR top face is at Z=-6 mm while the base-foot proxy undersides are at Z=+5 mm, leaving an 11 mm visual gap; it is a scene background, not a surveyed slab or support boundary condition.",
         "The four calculated rail-to-transverse intersections are AABB overlaps between visual proxies; they do not establish a weld, bolt, cut, fit-up or structural load path.",
@@ -413,6 +439,7 @@ def build():
         "all_eight_standoff_connection_definitions_complete":False,
         "all_four_base_rail_to_transverse_joints_defined":False,
         "all_two_base_transverse_to_upright_joints_defined":False,
+        "all_two_upper_crosshead_to_upright_joints_defined":False,
         "both_base_foot_interfaces_defined":False,
         "physical_floor_slab_contact_and_anchor_design_defined":False,
         "foundation_slab_and_anchor_design_defined":False,
@@ -436,6 +463,7 @@ def main():
           "standoffs=",len(result["module_standoff_joints"]),
           "rail_cross_joints=",len(result["portal_base_frame_interfaces"]["rail_to_transverse_member_interfaces"]),
           "upright_base_joints=",len(result["portal_base_frame_interfaces"]["transverse_member_to_upright_interfaces"]),
+          "upper_crosshead_joints=",len(result["portal_base_frame_interfaces"]["upper_crosshead_to_upright_interfaces"]),
           "base_foot_interactions=",len(result["portal_base_frame_interfaces"]["base_member_to_foot_envelope_interactions"]),
           "floor_gap_mm=",result["portal_base_frame_interfaces"]["studio_floor_reference"]["minimum_gap_to_base_foot_envelopes_mm"],
           "anchor_markers=",len(result["portal_base_frame_interfaces"]["base_frame_anchor_marker_references"]),

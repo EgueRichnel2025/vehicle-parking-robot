@@ -78,7 +78,7 @@ def test_standoffs_are_explicitly_mapped_to_the_correct_base_member_proxy():
 
 def test_base_frame_register_captures_four_proxy_overlaps_without_assuming_joints():
     frame=data()["portal_base_frame_interfaces"]
-    assert len(frame["members"])==8
+    assert len(frame["members"])==9
     assert "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py" in data()["source_files"]
     assert len(frame["rail_to_transverse_member_interfaces"])==4
     for joint in frame["rail_to_transverse_member_interfaces"]:
@@ -99,6 +99,19 @@ def test_two_base_transverse_members_contact_the_upright_proxy_faces_without_joi
         assert joint["nominal_vertical_gap_mm"]==0.0
         assert joint["joint_definition"]["connection_method"] is None
         assert joint["status"]=="GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
+
+def test_upper_crosshead_overlap_with_both_uprights_is_registered_without_joint_assumptions():
+    frame=data()["portal_base_frame_interfaces"]
+    joints=frame["upper_crosshead_to_upright_interfaces"]
+    assert len(joints)==2
+    for joint in joints:
+        assert joint["proxy_overlap_dimensions_xyz_mm"]==[60.0,60.0,80.0]
+        assert joint["proxy_overlap_volume_mm3"]==288000.0
+        assert joint["joint_definition"]["connection_method"] is None
+        assert joint["joint_definition"]["weld_geometry_process_and_inspection"] is None
+        assert joint["joint_definition"]["fastener_specification_and_coordinates_portal_xyz_mm"] is None
+        assert joint["interpretation"]=="VISUAL_PROXY_SOLID_INTERPENETRATION_NOT_A_REAL_END_PLATE_GUSSET_DIAPHRAGM_OR_WELDED_JOINT"
+        assert joint["status"]=="UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
 
 def test_base_foot_envelopes_are_registered_as_visual_interference_not_real_joints():
     frame=data()["portal_base_frame_interfaces"]
@@ -145,11 +158,12 @@ def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
     gate=d["completion_gate"]
     assert not gate["all_four_base_rail_to_transverse_joints_defined"]
     assert not gate["all_two_base_transverse_to_upright_joints_defined"]
+    assert not gate["all_two_upper_crosshead_to_upright_joints_defined"]
     assert not gate["foundation_slab_and_anchor_design_defined"]
     assert not gate["base_frame_structural_sections_and_materials_defined"]
     assert not gate["continuous_plate_to_foundation_support_path_defined"]
     assert not gate["local_plate_fea_authorized"]
-    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==7
+    assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==8
 
 
 def test_frame_register_geometry_is_sourced_from_the_cad_manifest():
