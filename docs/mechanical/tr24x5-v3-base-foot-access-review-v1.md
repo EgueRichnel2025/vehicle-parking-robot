@@ -35,3 +35,7 @@ python3 -m pytest -q tests/test_tr24x5_v3_base_foot_access_review.py
 ## Suite — relevé vérifiable des enveloppes d’accès
 
 Les 21 contrôles ouverts disposent maintenant d’un modèle d’entrée et d’un audit de complétude dédiés. Voir `docs/mechanical/tr24x5-v3-base-foot-access-envelope-input-v1.md`. Le modèle vierge donne `0/21` fiche complète et bloque la revue tant que les outils, géométries et preuves réelles ne sont pas renseignés.
+
+## Revue géométrique conservatrice
+
+La suite de la grille est maintenant outillée par `docs/mechanical/tr24x5-v3-base-foot-access-geometry-audit-v1.md`. Le nouveau relevé accepte des enveloppes AABB d’accès et d’obstacle, leurs sources et le seuil de dégagement. Le résultat initial reste bloqué sur 21/21 contrôles incomplets ; aucune dimension de tool ou de section n’a été supposée.
