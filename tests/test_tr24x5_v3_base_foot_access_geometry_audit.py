@@ -1,6 +1,7 @@
 import csv
 import importlib.util
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -597,6 +598,27 @@ def test_registration_numerically_indistinguishable_from_collinear_is_rejected()
     points = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 1e-16, 0.0], [3.0, 0.0, 0.0]]
     assert audit._point_set_spread_index(points) is not None
     assert not audit._has_non_collinear_triplet(points)
+
+
+def test_registration_residual_and_rms_remain_finite_for_large_finite_coordinates():
+    audit = module()
+    transform = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    local = [[0, 0, 0], [1e200, 0, 0], [0, 1e200, 0], [0, 0, 1e200]]
+    portal = [[1e200, 1e200, 1e200], [2e200, 1e200, 1e200],
+              [1e200, 2e200, 1e200], [1e200, 1e200, 2e200]]
+    pairs = [
+        {"point_id": f"P{index + 1}", "local_xyz_mm": source, "portal_global_xyz_mm": target}
+        for index, (source, target) in enumerate(zip(local, portal))
+    ]
+    metrics, missing, issues = audit.verify_transform_registration(transform, pairs, 2e200)
+    expected = (3.0 ** 0.5) * 1e200
+    assert missing == []
+    assert issues == []
+    assert metrics["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert math.isfinite(metrics["registration_max_residual_mm"])
+    assert math.isfinite(metrics["registration_rms_residual_mm"])
+    assert abs(metrics["registration_max_residual_mm"] - expected) / expected < 1e-12
+    assert abs(metrics["registration_rms_residual_mm"] - expected) / expected < 1e-12
 
 
 def test_registration_point_pairs_must_be_a_list():

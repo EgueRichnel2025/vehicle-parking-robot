@@ -253,9 +253,12 @@ def verify_transform_registration(
     for local, portal in zip(local_points, portal_points):
         mapped = [sum(matrix[row][column] * local[column] for column in range(3)) + matrix[row][3]
                   for row in range(3)]
-        residuals.append(math.sqrt(sum((mapped[axis] - portal[axis]) ** 2 for axis in range(3))))
+        residuals.append(math.dist(mapped, portal))
     maximum = max(residuals)
-    rms = math.sqrt(sum(value * value for value in residuals) / len(residuals))
+    residual_scale = maximum
+    rms = 0.0 if residual_scale == 0.0 else residual_scale * math.sqrt(
+        sum((value / residual_scale) ** 2 for value in residuals) / len(residuals)
+    )
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     metrics["registration_point_residuals_mm"] = [
