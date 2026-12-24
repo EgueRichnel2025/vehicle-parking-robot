@@ -91,6 +91,10 @@ La répétabilité intragroupe ne quantifie donc ni les erreurs communes à tout
 
 Même le dernier statut n'est ni une certification métrologique, ni une acceptation géométrique, ni une validation structurelle, ni une autorisation de fabrication ou de chargement. `metrology_certification` et `engineering_release_authorized` restent toujours à `false`.
 
+## Extension aux acquisitions appariées entre repères
+
+Le protocole terrain de covariance croisée local/portail-global est décrit séparément dans `docs/mechanical/tr24x5-v3-paired-cross-frame-field-protocol-v1.md`. Il complète ce document pour l'appariement de cycles complets et la preuve d'indépendance entre cycles. Les lots de coordonnées doivent toujours rester séparés par repère et conserver leurs observations natives ; ne pas fusionner les mesures dans un lot commun ni reconstruire les paires à partir de l'ordre des lignes ou des horodatages.
+
 ## Exécution et sorties
 
 Depuis la racine du dépôt :
