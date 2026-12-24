@@ -75,8 +75,9 @@ def test_readiness_report_exposes_base_frame_proxy_interference_and_floor_gap():
     assert geometry['minimum_bearing_foot_to_plate_outer_edge_clearance_mm']==42.0
     assert geometry['rail_to_transverse_proxy_overlap_count']==4
     assert geometry['transverse_to_upright_geometric_contact_count']==2
-    assert geometry['base_foot_proxy_interference_count']==2
-    assert geometry['base_foot_proxy_interference_dimensions_xyz_mm']==[[80.0,680.0,15.0],[80.0,680.0,15.0]]
+    assert geometry['base_foot_proxy_interference_count']==6
+    assert geometry['base_foot_proxy_interference_member_groups']=={'longitudinal_base':4,'transverse_base':2}
+    assert geometry['base_foot_proxy_interference_dimensions_xyz_mm']==[[80.0,680.0,15.0],[80.0,680.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0],[110.0,80.0,15.0]]
     assert geometry['studio_floor_gap_to_base_foot_proxy_mm']==11.0
     assert geometry['anchor_marker_count']==4
     assert geometry['anchor_markers_embedded_inside_transverse_proxy'] is True

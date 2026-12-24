@@ -116,13 +116,19 @@ def test_upper_crosshead_overlap_with_both_uprights_is_registered_without_joint_
 def test_base_foot_envelopes_are_registered_as_visual_interference_not_real_joints():
     frame=data()["portal_base_frame_interfaces"]
     interactions=frame["base_member_to_foot_envelope_interactions"]
-    assert len(interactions)==2
+    assert len(interactions)==6
+    by_group={}
     for item in interactions:
-        assert item["proxy_overlap_dimensions_xyz_mm"]==[80.0,680.0,15.0]
-        assert item["proxy_overlap_volume_mm3"]==816000.0
+        by_group.setdefault(item["base_member_group"],[]).append(item)
         assert item["minimum_clearance_or_interference_mm"]==-15.0
         assert item["joint_definition"]["connection_method"] is None
         assert item["status"]=="GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+    assert len(by_group["transverse_base"])==2
+    assert all(x["proxy_overlap_dimensions_xyz_mm"]==[80.0,680.0,15.0] for x in by_group["transverse_base"])
+    assert all(x["proxy_overlap_volume_mm3"]==816000.0 for x in by_group["transverse_base"])
+    assert len(by_group["longitudinal_base"])==4
+    assert all(x["proxy_overlap_dimensions_xyz_mm"]==[110.0,80.0,15.0] for x in by_group["longitudinal_base"])
+    assert all(x["proxy_overlap_volume_mm3"]==132000.0 for x in by_group["longitudinal_base"])
 
 def test_studio_floor_is_not_mistaken_for_a_physical_slab_or_support():
     floor=data()["portal_base_frame_interfaces"]["studio_floor_reference"]

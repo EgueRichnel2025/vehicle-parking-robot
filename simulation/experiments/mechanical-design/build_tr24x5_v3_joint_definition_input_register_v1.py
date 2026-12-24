@@ -172,32 +172,33 @@ def build_portal_base_frame_register(manifest):
           "status":"UPPER_FRAME_PROXY_OVERLAP_STRUCTURAL_JOINT_UNDEFINED"
         })
     base_foot_interactions=[]
-    foot_by_side={"left":next(x for x in base_feet if x["centre_portal_xyz_mm"][0] < 0),
-                  "right":next(x for x in base_feet if x["centre_portal_xyz_mm"][0] > 0)}
-    for side in ("left","right"):
-        foot=foot_by_side[side]
-        base_member=transverse_by_side[side]
+    base_support_members=longitudinal+transverse
+    for foot in base_feet:
         foot_bounds=bounds_from_centre(foot["centre_portal_xyz_mm"],foot["envelope_dimensions_xyz_mm"])
-        member_bounds=bounds_from_centre(base_member["centre_portal_xyz_mm"],base_member["envelope_dimensions_xyz_mm"])
-        lo=[max(foot_bounds[0][i],member_bounds[0][i]) for i in range(3)]
-        hi=[min(foot_bounds[1][i],member_bounds[1][i]) for i in range(3)]
-        dims=[round(hi[i]-lo[i],3) for i in range(3)]
-        if any(v <= 0 for v in dims):
-            raise ValueError(f"Expected proxy overlap between base foot envelope and {side} transverse member")
-        base_foot_interactions.append({
-          "interface_id":f"{base_member['member_id']}__{foot['member_id']}",
-          "transverse_member_id":base_member["member_id"],
-          "foot_envelope_member_id":foot["member_id"],
-          "transverse_member_bounds_xyz_mm":member_bounds,
-          "foot_envelope_bounds_xyz_mm":foot_bounds,
-          "proxy_overlap_bounds_xyz_mm":[lo,hi],
-          "proxy_overlap_dimensions_xyz_mm":dims,
-          "proxy_overlap_volume_mm3":round(dims[0]*dims[1]*dims[2],3),
-          "minimum_clearance_or_interference_mm":-min(dims),
-          "interpretation":"VISUAL_SOLID_PROXY_INTERPENETRATION_NOT_A_SEATED_PLATE_OR_WELDED_CONNECTION",
-          "joint_definition":empty_frame_joint(),
-          "status":"GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
-        })
+        for base_member in base_support_members:
+            member_bounds=bounds_from_centre(base_member["centre_portal_xyz_mm"],base_member["envelope_dimensions_xyz_mm"])
+            lo=[max(foot_bounds[0][i],member_bounds[0][i]) for i in range(3)]
+            hi=[min(foot_bounds[1][i],member_bounds[1][i]) for i in range(3)]
+            dims=[round(hi[i]-lo[i],3) for i in range(3)]
+            if any(v <= 0 for v in dims):
+                continue
+            base_foot_interactions.append({
+              "interface_id":f"{base_member['member_id']}__{foot['member_id']}",
+              "base_member_id":base_member["member_id"],
+              "base_member_group":base_member["member_group"],
+              "foot_envelope_member_id":foot["member_id"],
+              "base_member_bounds_xyz_mm":member_bounds,
+              "foot_envelope_bounds_xyz_mm":foot_bounds,
+              "proxy_overlap_bounds_xyz_mm":[lo,hi],
+              "proxy_overlap_dimensions_xyz_mm":dims,
+              "proxy_overlap_volume_mm3":round(dims[0]*dims[1]*dims[2],3),
+              "minimum_clearance_or_interference_mm":-min(dims),
+              "interpretation":"VISUAL_SOLID_PROXY_INTERPENETRATION_NOT_A_SEATED_PLATE_OR_WELDED_CONNECTION",
+              "joint_definition":empty_frame_joint(),
+              "status":"GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
+            })
+    if len(base_foot_interactions)!=6:
+        raise ValueError(f"Expected six AABB intersections between two base-foot envelopes and four base members; got {len(base_foot_interactions)}")
     floor_centre=floor_spec["centre_portal_xyz_mm"]
     floor_dimensions=floor_spec["envelope_dimensions_xyz_mm"]
     floor_bounds=bounds_from_centre(floor_centre,floor_dimensions)
