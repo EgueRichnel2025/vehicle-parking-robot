@@ -1,0 +1,147 @@
+{
+  "case": "compact_v2_mecanum_pivot_lift_arm_path_study_v1",
+  "status": "ALTERNATIVE_ARM_PATH_SCENE_BUILT_PENDING_REOPEN_VALIDATION",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_rail_support_study_v1.blend",
+  "source_scene_sha256": "7b1aeb863e3ffaa5a20c338ba478e7e7f9dcf54a494f2a434b1710202c659182",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_pivot_lift_arm_path_study_v1.blend",
+  "output_scene_sha256": "89890c8fa4d6ce61bbd8c36d514eda68067987a524573773deaa605025852ba8",
+  "output_render": "assets/renders/compact_v2_mecanum_pivot_lift_arm_path_study_v1/pivot_lift_and_sidewall_pad.png",
+  "units": "mm",
+  "architecture_candidate": {
+    "pivot_vertical_stroke_mm": 47.0,
+    "arm_beam_stowed_centre_z_mm": 63.0,
+    "arm_beam_deployed_centre_z_mm": 110.0,
+    "arm_beam_stowed_height_mm": 10.0,
+    "arm_beam_deployed_height_mm": 16.0,
+    "arm_beam_deployed_bottom_z_mm": 102.0,
+    "mecanum_drive_top_proxy_z_mm": 90.0,
+    "transit_pad_centre_z_mm": 113.0,
+    "transit_pad_height_mm": 34.0,
+    "transit_pad_bottom_z_mm": 96.0,
+    "contact_pad_centre_z_mm": 80.0,
+    "contact_pad_height_mm": 40.0,
+    "contact_pad_bottom_z_mm": 60.0,
+    "tip_drop_carriage_section_mm": [
+      16.0,
+      16.0
+    ]
+  },
+  "keyframes": [
+    {
+      "frame": 1,
+      "pose": "folded_low",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 0.0,
+      "pad_centre_z_mm": 80.0,
+      "pad_height_mm": 14.0,
+      "pad_thickness_mm": 50.0
+    },
+    {
+      "frame": 11,
+      "pose": "pivot_and_pad_raised",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 16.0
+    },
+    {
+      "frame": 51,
+      "pose": "swing_clear_of_drive",
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 16.0
+    },
+    {
+      "frame": 96,
+      "pose": "telescoped_out",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 16.0
+    },
+    {
+      "frame": 111,
+      "pose": "pad_lowered_for_contact",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 80.0,
+      "pad_height_mm": 40.0,
+      "pad_thickness_mm": 16.0
+    },
+    {
+      "frame": 126,
+      "pose": "pad_recovered",
+      "theta_deg": 90.0,
+      "reach_mm": 584.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 16.0
+    },
+    {
+      "frame": 166,
+      "pose": "retracted",
+      "theta_deg": 90.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 50.0
+    },
+    {
+      "frame": 176,
+      "pose": "folded_high",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 47.0,
+      "pad_centre_z_mm": 113.0,
+      "pad_height_mm": 34.0,
+      "pad_thickness_mm": 50.0
+    },
+    {
+      "frame": 181,
+      "pose": "folded_low_end",
+      "theta_deg": 0.0,
+      "reach_mm": 138.0,
+      "pivot_lift_mm": 0.0,
+      "pad_centre_z_mm": 80.0,
+      "pad_height_mm": 14.0,
+      "pad_thickness_mm": 50.0
+    }
+  ],
+  "inventory": {
+    "robots": 2,
+    "arms": 8,
+    "animated_components_per_arm": 4,
+    "new_arm_meshes": 32,
+    "pivot_lift_datums": 8
+  },
+  "limitations": [
+    "The 47mm root vertical lift is represented kinematically. No guide rods, carriage plate, screw actuator, brake or positive mechanical lock is designed.",
+    "The vertical tip-drop carriage is a simple 16x16mm geometric link proxy; it has no rated guide, bearing, screw, anti-rotation feature or mechanical lock.",
+    "The transit pad position (Z=113mm, height34mm) and contact pad position (Z=80mm, height40mm) are scenario dimensions. The target sidewall contact pressure and pad material are not assessed.",
+    "The 181-frame clearance result uses conservative AABBs of drive meshes and assumed underbody AABB proxies. It does not prove continuous exact surface clearance, deflection, tolerance or collision-free operation under load.",
+    "Minimum static AABB gaps from the companion probe are about 2mm to the drive and 16mm to underbody proxies. These are not accepted operating clearances.",
+    "No vehicle-lifting force, pad force distribution, arm bending, pivot load, guide buckling, actuator sizing, FEA, physical test or manufacturing release is established."
+  ],
+  "authorizations": {
+    "pivot_elevator_mechanism_approved": false,
+    "tip_drop_stage_approved": false,
+    "arm_drive_dynamic_clearance_approved": false,
+    "vehicle_sidewall_contact_approved": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}
