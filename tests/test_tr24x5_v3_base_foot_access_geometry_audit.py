@@ -520,6 +520,10 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_tolerance_mm", "access_registration_evidence_reference",
         "access_registration_authority", "access_registration_tolerance_source_reference",
         "access_registration_point_ids", "access_registration_point_residuals_mm",
+        "access_registration_local_datum_spread_index",
+        "access_registration_portal_datum_spread_index",
+        "obstruction_registration_local_datum_spread_index",
+        "obstruction_registration_portal_datum_spread_index",
     ):
         assert name in rows[0]
     assert rows[0]["access_registration_status"] == "NOT_REQUIRED_GLOBAL_FRAME"

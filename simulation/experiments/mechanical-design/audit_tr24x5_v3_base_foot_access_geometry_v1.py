@@ -621,7 +621,46 @@ def build() -> dict[str, Any]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        fields = ["architecture_code", "architecture_id", "criterion_id", "geometry_result", "minimum_aabb_separation_mm", "required_clearance_mm", "access_source_coordinate_frame", "access_transform_applied", "access_transform_reference", "access_registration_status", "access_registration_point_count", "access_registration_max_residual_mm", "access_registration_tolerance_mm", "access_registration_evidence_reference", "access_registration_authority", "access_registration_tolerance_source_reference", "access_registration_point_ids", "access_registration_point_residuals_mm", "access_registration_rms_residual_mm", "obstruction_source_coordinate_frame", "obstruction_transform_applied", "obstruction_transform_reference", "obstruction_registration_status", "obstruction_registration_point_count", "obstruction_registration_max_residual_mm", "obstruction_registration_tolerance_mm", "obstruction_registration_evidence_reference", "obstruction_registration_authority", "obstruction_registration_tolerance_source_reference", "obstruction_registration_point_ids", "obstruction_registration_point_residuals_mm", "obstruction_registration_rms_residual_mm", "missing_fields", "issues"]
+        fields = [
+            "architecture_code",
+            "architecture_id",
+            "criterion_id",
+            "geometry_result",
+            "minimum_aabb_separation_mm",
+            "required_clearance_mm",
+            "access_source_coordinate_frame",
+            "access_transform_applied",
+            "access_transform_reference",
+            "access_registration_status",
+            "access_registration_point_count",
+            "access_registration_max_residual_mm",
+            "access_registration_tolerance_mm",
+            "access_registration_evidence_reference",
+            "access_registration_authority",
+            "access_registration_tolerance_source_reference",
+            "access_registration_point_ids",
+            "access_registration_point_residuals_mm",
+            "access_registration_local_datum_spread_index",
+            "access_registration_portal_datum_spread_index",
+            "access_registration_rms_residual_mm",
+            "obstruction_source_coordinate_frame",
+            "obstruction_transform_applied",
+            "obstruction_transform_reference",
+            "obstruction_registration_status",
+            "obstruction_registration_point_count",
+            "obstruction_registration_max_residual_mm",
+            "obstruction_registration_tolerance_mm",
+            "obstruction_registration_evidence_reference",
+            "obstruction_registration_authority",
+            "obstruction_registration_tolerance_source_reference",
+            "obstruction_registration_point_ids",
+            "obstruction_registration_point_residuals_mm",
+            "obstruction_registration_local_datum_spread_index",
+            "obstruction_registration_portal_datum_spread_index",
+            "obstruction_registration_rms_residual_mm",
+            "missing_fields",
+            "issues",
+        ]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for architecture in result["architecture_results"]:
@@ -646,6 +685,12 @@ def build() -> dict[str, Any]:
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
                     "access_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["access_coordinate_transform"]["registration_point_residuals_mm"]),
                     "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
+                    "access_registration_local_datum_spread_index": (
+                        check["access_coordinate_transform"]["registration_local_datum_spread_index"]
+                    ),
+                    "access_registration_portal_datum_spread_index": (
+                        check["access_coordinate_transform"]["registration_portal_datum_spread_index"]
+                    ),
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
                     "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
                     "obstruction_transform_reference": check["obstruction_coordinate_transform"]["transform_reference"],
@@ -659,6 +704,12 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
                     "obstruction_registration_point_residuals_mm": ";".join(str(item["residual_mm"]) for item in check["obstruction_coordinate_transform"]["registration_point_residuals_mm"]),
                     "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
+                    "obstruction_registration_local_datum_spread_index": (
+                        check["obstruction_coordinate_transform"]["registration_local_datum_spread_index"]
+                    ),
+                    "obstruction_registration_portal_datum_spread_index": (
+                        check["obstruction_coordinate_transform"]["registration_portal_datum_spread_index"]
+                    ),
                     "missing_fields": ";".join(check["missing_fields"]),
                     "issues": ";".join(check["issues"]),
                 })
