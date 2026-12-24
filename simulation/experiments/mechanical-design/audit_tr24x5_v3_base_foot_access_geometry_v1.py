@@ -74,6 +74,13 @@ def empty_frame_info() -> dict[str, Any]:
     }
 
 
+def _text_or_none(value: Any) -> str | None:
+    """Return normalized non-empty text, never leaking malformed values into JSON output."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    return value.strip()
+
+
 def _validate_text_field(
     value: Any,
     missing_field: str,
@@ -430,11 +437,13 @@ def parse_bounds(
     registration_tolerance_source = region.get("registration_tolerance_source_reference")
     registration_evidence = region.get("registration_evidence_reference")
     registration_authority = region.get("registration_authority")
-    frame_info["transform_reference"] = transform_reference
-    frame_info["transform_authority"] = transform_authority
-    frame_info["registration_evidence_reference"] = registration_evidence
-    frame_info["registration_authority"] = registration_authority
-    frame_info["registration_tolerance_source_reference"] = registration_tolerance_source
+    frame_info["transform_reference"] = _text_or_none(transform_reference)
+    frame_info["transform_authority"] = _text_or_none(transform_authority)
+    frame_info["registration_evidence_reference"] = _text_or_none(registration_evidence)
+    frame_info["registration_authority"] = _text_or_none(registration_authority)
+    frame_info["registration_tolerance_source_reference"] = _text_or_none(
+        registration_tolerance_source
+    )
 
     if isinstance(coordinate_frame, str) and coordinate_frame == TARGET_COORDINATE_FRAME:
         unexpected = (transform, transform_reference, transform_authority, registration_point_pairs,
@@ -615,8 +624,8 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         result = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT" if issues else ("BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE" if missing else "NOT_APPLICABLE_JUSTIFIED")
         return {
             "location": location,
-            "criterion_id": check.get("criterion_id"),
-            "declared_review_status": declared,
+            "criterion_id": _text_or_none(check.get("criterion_id")),
+            "declared_review_status": _text_or_none(declared),
             "geometry_result": result,
             "missing_fields": missing,
             "issues": issues,
@@ -671,8 +680,8 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
             result = "INVALID_DECLARED_PASS_WITHOUT_CLEARANCE_REQUIREMENT"
     return {
         "location": location,
-        "criterion_id": check.get("criterion_id"),
-        "declared_review_status": declared,
+        "criterion_id": _text_or_none(check.get("criterion_id")),
+        "declared_review_status": _text_or_none(declared),
         "geometry_result": result,
         "missing_fields": missing,
         "issues": issues,
@@ -822,7 +831,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             criterion_id = raw_criterion_id.strip() if isinstance(raw_criterion_id, str) else None
             expected_region_type = REQUIRED_ACCESS_REGION_TYPES.get(criterion_id)
             declared_region_type = check.get("access_region_type")
-            check_result["declared_access_region_type"] = declared_region_type
+            check_result["declared_access_region_type"] = _text_or_none(declared_region_type)
             check_result["expected_access_region_type"] = expected_region_type
             if expected_region_type is not None and declared_region_type != expected_region_type:
                 issue = "ACCESS_REGION_TYPE_DOES_NOT_MATCH_CRITERION"
@@ -858,7 +867,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             schema_issues.append(f"UNEXPECTED_CRITERIA_{code}:{','.join(unexpected)}")
         if duplicate:
             schema_issues.append(f"DUPLICATE_CRITERIA_{code}:{','.join(duplicate)}")
-        results.append({"code": code, "id": architecture.get("id"), "check_count": len(check_results), "missing_criteria": missing, "unexpected_criteria": unexpected, "duplicate_criteria": duplicate, "checks": check_results})
+        results.append({"code": code, "id": _text_or_none(architecture.get("id")), "check_count": len(check_results), "missing_criteria": missing, "unexpected_criteria": unexpected, "duplicate_criteria": duplicate, "checks": check_results})
     duplicates = sorted({code for code in seen_codes if seen_codes.count(code) > 1})
     if duplicates:
         schema_issues.append(f"DUPLICATE_ARCHITECTURES:{','.join(duplicates)}")
@@ -876,12 +885,12 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
     status = "GEOMETRY_ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if geometrically_closed else "BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY"
     return {
         "schema": "tr24x5_v3_base_foot_access_geometry_audit_v1",
-        "input_schema": data.get("schema"),
-        "input_case": data.get("case"),
-        "input_units": data.get("units"),
+        "input_schema": _text_or_none(data.get("schema")),
+        "input_case": _text_or_none(data.get("case")),
+        "input_units": _text_or_none(data.get("units")),
         "target_coordinate_frame": TARGET_COORDINATE_FRAME,
         "source": str(SOURCE.relative_to(ROOT)),
-        "intake_status": data.get("status", "UNKNOWN"),
+        "intake_status": _text_or_none(data.get("status")) or "UNKNOWN",
         "architecture_count": len(results),
         "check_count": len(all_checks),
         "geometry_result_counts": result_counts,
@@ -913,7 +922,10 @@ def build() -> dict[str, Any]:
     review = json.loads(REVIEW.read_text(encoding="utf-8"))
     result = audit(data, review)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
         fields = [
             "architecture_code",

@@ -408,6 +408,40 @@ def test_audit_detects_missing_criteria_and_duplicate_architectures():
     assert result["all_access_checks_geometrically_closed"] is False
 
 
+def test_audit_sanitizes_nonstandard_json_metadata_before_output():
+    import json as json_module
+
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["status"] = float("nan")
+    data["architectures"][0]["id"] = float("inf")
+    data["architectures"][0]["checks"][0]["review_status"] = float("nan")
+    data["architectures"][0]["checks"][0]["criterion_id"] = float("inf")
+    data["architectures"][0]["checks"][0]["access_region_type"] = float("nan")
+    data["architectures"][0]["checks"][0]["access_region"]["transform_authority"] = float("inf")
+    result = audit.audit(data, review)
+    encoded = json_module.dumps(result, allow_nan=False)
+    assert "NaN" not in encoded
+    assert "Infinity" not in encoded
+    first = result["architecture_results"][0]
+    assert first["id"] is None
+    assert first["checks"][0]["criterion_id"] is None
+    assert first["checks"][0]["declared_review_status"] is None
+    assert first["checks"][0]["declared_access_region_type"] is None
+
+
+def test_frame_metadata_does_not_echo_non_string_authority_values():
+    check = valid_check()
+    region = _local_registration_region()
+    region["transform_authority"] = float("nan")
+    check["access_region"] = region
+    result = module().audit_check(check, "A", 0)
+    assert result["access_coordinate_transform"]["transform_authority"] is None
+    import json as json_module
+    json_module.dumps(result, allow_nan=False)
+
+
 def test_build_writes_json_and_csv_for_all_21_checks():
     result = module().build()
     assert result["check_count"] == 21
