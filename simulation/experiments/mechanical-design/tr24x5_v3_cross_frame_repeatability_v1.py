@@ -8,6 +8,8 @@ into the registration uncertainty source model and does not choose a distributio
 from __future__ import annotations
 
 import math
+import re
+from datetime import datetime
 from typing import Any
 
 import numpy as np
@@ -197,6 +199,40 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
     pairing_method = pairing.get("pairing_method")
     if not isinstance(pairing_method, str) or pairing_method not in PAIRING_METHODS:
         issues.append("INVALID_PAIRING_METHOD")
+    for field in (
+        "approved_protocol_reference",
+        "protocol_approval_evidence_reference",
+        "protocol_approved_by",
+    ):
+        if not _nonempty_string(pairing.get(field)):
+            missing.append(f"pairing.{field}")
+    timestamp_fields = (
+        "protocol_approved_at",
+        "first_paired_acquisition_started_at",
+    )
+    parsed_timestamps: dict[str, datetime] = {}
+    timestamp_pattern = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$")
+    for field in timestamp_fields:
+        value = pairing.get(field)
+        if not _nonempty_string(value):
+            missing.append(f"pairing.{field}")
+            continue
+        normalized = value.strip()
+        if not timestamp_pattern.fullmatch(normalized):
+            issues.append(f"INVALID_OFFSET_AWARE_TIMESTAMP:pairing.{field}")
+            continue
+        try:
+            parsed = datetime.fromisoformat(normalized.replace("Z", "+00:00"))
+        except ValueError:
+            issues.append(f"INVALID_OFFSET_AWARE_TIMESTAMP:pairing.{field}")
+            continue
+        if parsed.utcoffset() is None:
+            issues.append(f"INVALID_OFFSET_AWARE_TIMESTAMP:pairing.{field}")
+            continue
+        parsed_timestamps[field] = parsed
+    if all(field in parsed_timestamps for field in timestamp_fields):
+        if parsed_timestamps["first_paired_acquisition_started_at"] <= parsed_timestamps["protocol_approved_at"]:
+            issues.append("PROTOCOL_APPROVAL_MUST_PRECEDE_FIRST_ACQUISITION")
     if not _nonempty_string(pairing.get("pairing_evidence_reference")):
         missing.append("pairing.pairing_evidence_reference")
     if not _nonempty_string(pairing.get("paired_round_independence_evidence_reference")):
@@ -304,6 +340,11 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
         "propagation_status": "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL",
         "pairing_method": pairing_method,
+        "approved_protocol_reference": pairing["approved_protocol_reference"].strip(),
+        "protocol_approval_evidence_reference": pairing["protocol_approval_evidence_reference"].strip(),
+        "protocol_approved_by": pairing["protocol_approved_by"].strip(),
+        "protocol_approved_at": pairing["protocol_approved_at"].strip(),
+        "first_paired_acquisition_started_at": pairing["first_paired_acquisition_started_at"].strip(),
         "pairing_evidence_reference": pairing["pairing_evidence_reference"].strip(),
         "paired_round_independence_evidence_reference": pairing["paired_round_independence_evidence_reference"].strip(),
         "local_campaign_id": local["campaign_id"],

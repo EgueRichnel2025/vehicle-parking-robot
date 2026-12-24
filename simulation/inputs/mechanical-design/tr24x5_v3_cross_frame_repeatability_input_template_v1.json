@@ -4,7 +4,12 @@
   "pairing": {
     "pairing_method": null,
     "pairing_evidence_reference": null,
-    "paired_round_independence_evidence_reference": null
+    "paired_round_independence_evidence_reference": null,
+    "approved_protocol_reference": null,
+    "protocol_approval_evidence_reference": null,
+    "protocol_approved_by": null,
+    "protocol_approved_at": null,
+    "first_paired_acquisition_started_at": null
   },
   "local_campaign": {
     "campaign_id": null,
@@ -40,6 +45,7 @@
     "The result is always VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION. It is not automatically merged into the registration uncertainty source model, does not establish a probability distribution, and requires metrologist review before any later model change.",
     "An observed zero variance in any coordinate blocks promotion; it is not proof of zero uncertainty. The estimate covers observed repeatability only and does not identify calibration, datum, scale, thermal, correction or other systematic effects.",
     "The joint covariance dimension is three times the number of target points in each frame, combined across both frames. A sample covariance cannot have rank greater than paired_round_count-1; the report exposes rank deficiency, eigenvalue extrema, condition number when full-rank, and the minimum pair count that could permit full rank. Rank deficiency is not silently repaired with zeros and requires metrologist review; even a full-rank matrix is not automatically accepted.",
-    "The local and portal-global campaigns must contain exactly the same target_parameter_id set: each ID must identify the same physical datum/feature in both frames. A matching pair_id alone does not make different physical targets comparable."
+    "The local and portal-global campaigns must contain exactly the same target_parameter_id set: each ID must identify the same physical datum/feature in both frames. A matching pair_id alone does not make different physical targets comparable.",
+    "Before acquisition, the field protocol must be approved. Fill approved_protocol_reference with the exact controlled document/revision, protocol_approval_evidence_reference with the approval record, protocol_approved_by with the responsible authority, protocol_approved_at with an ISO 8601 timestamp including UTC offset, and first_paired_acquisition_started_at with the first cycle's timestamp including UTC offset. The first acquisition must occur strictly after protocol approval; an unapproved, untraceable or post-dated approval blocks candidate estimation."
   ]
 }

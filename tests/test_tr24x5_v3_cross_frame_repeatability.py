@@ -57,6 +57,11 @@ def _input():
         "portal_global_campaign": _campaign("PORTAL-001", MODEL.PORTAL_FRAME, "P1", (2.0, -1.0, 3.0), pair_ids=("P3", "P1", "P4", "P2")),
         "pairing": {
             "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "approved_protocol_reference": "docs/mechanical/tr24x5-v3-paired-cross-frame-field-protocol-v1.md#rev-1",
+            "protocol_approval_evidence_reference": "evidence/paired-campaign/protocol-approval",
+            "protocol_approved_by": "synthetic metrology authority",
+            "protocol_approved_at": "2026-12-24T08:00:00Z",
+            "first_paired_acquisition_started_at": "2026-12-24T08:30:00Z",
             "pairing_evidence_reference": "evidence/paired-campaign/acquisition-map",
             "paired_round_independence_evidence_reference": "evidence/paired-campaign/independent-cycles",
         },
@@ -323,6 +328,11 @@ def test_full_rank_pair_set_reports_covariance_condition_number():
         "portal_global_campaign": _campaign("PORTAL-FULL-RANK", MODEL.PORTAL_FRAME, "P1", (3, 2, 1), pair_ids),
         "pairing": {
             "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "approved_protocol_reference": "test-protocol/full-rank#rev-1",
+            "protocol_approval_evidence_reference": "test-evidence/full-rank/approval",
+            "protocol_approved_by": "synthetic test authority",
+            "protocol_approved_at": "2026-12-24T08:00:00Z",
+            "first_paired_acquisition_started_at": "2026-12-24T08:30:00Z",
             "pairing_evidence_reference": "test-evidence/full-rank/pairing",
             "paired_round_independence_evidence_reference": "test-evidence/full-rank/independence",
         },
@@ -352,3 +362,36 @@ def test_local_and_portal_campaigns_must_measure_same_physical_target_ids():
     result = MODEL.estimate_paired_cross_frame_repeatability(data)
     assert result["candidate"] is None
     assert "LOCAL_PORTAL_TARGET_ID_SET_MISMATCH" in result["issues"]
+
+
+@pytest.mark.parametrize("field", [
+    "approved_protocol_reference",
+    "protocol_approval_evidence_reference",
+    "protocol_approved_by",
+    "protocol_approved_at",
+    "first_paired_acquisition_started_at",
+])
+def test_missing_protocol_approval_metadata_blocks_candidate(field):
+    data = _input()
+    data["pairing"][field] = None
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert f"pairing.{field}" in result["missing"]
+
+
+@pytest.mark.parametrize("field", ["protocol_approved_at", "first_paired_acquisition_started_at"])
+def test_protocol_timestamps_require_iso_8601_offset(field):
+    data = _input()
+    data["pairing"][field] = "2026-12-24T08:00:00"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert f"INVALID_OFFSET_AWARE_TIMESTAMP:pairing.{field}" in result["issues"]
+
+
+def test_protocol_approval_must_precede_first_acquisition():
+    data = _input()
+    data["pairing"]["protocol_approved_at"] = "2026-12-24T08:30:00+01:00"
+    data["pairing"]["first_paired_acquisition_started_at"] = "2026-12-24T07:00:00Z"
+    result = MODEL.estimate_paired_cross_frame_repeatability(data)
+    assert result["candidate"] is None
+    assert "PROTOCOL_APPROVAL_MUST_PRECEDE_FIRST_ACQUISITION" in result["issues"]
