@@ -43,14 +43,20 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                 assert region["registration_authority"] is None
                 assert region["registration_residual_uncertainty_evaluation"] == {
                     "evaluation_method": None,
+                    "distribution": None,
                     "model_reference": None,
-                    "evaluation_evidence_reference": None,
+                    "covariance_evidence_reference": None,
                     "review_authority": None,
                     "coverage_probability": None,
                     "coverage_scope": None,
                     "decision_rule": None,
                     "decision_rule_source_reference": None,
-                    "point_results": [],
+                    "sample_count": None,
+                    "random_seed": None,
+                    "quantile_confidence_level": None,
+                    "covariance_parameter_order": [],
+                    "perturbation_mean_vector": [],
+                    "joint_covariance_matrix": None,
                 }
             assert check["required_clearance_mm"] is None
             assert check["evidence_references"] == []
@@ -65,10 +71,13 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "at least four shared pairs" in instructions
     assert "maximum residual above tolerance" in instructions
     assert "registration_residual_uncertainty_evaluation" in instructions
-    assert "transform-parameter uncertainty" in instructions
-    assert "correlations/common references" in instructions
-    assert "does not calculate an uncertainty budget from scalar point uncertainties" in instructions
-    assert "joint coverage_probability" in instructions.lower() and "coverage_scope joint_all_registration_point_residuals" in instructions.lower()
+    assert "full joint covariance matrix" in instructions
+    assert "explicit perturbation_mean_vector" in instructions
+    assert "local point-coordinate errors" in instructions
+    assert "transform perturbations" in instructions
+    assert "multivariate-normal distribution" in instructions
+    assert "maximum euclidean residual across all points" in instructions
+    assert "not a covariance inferred from the scalar uncertainty fields" in instructions
     assert "registration_measurement_batch_inputs" in instructions
     assert "quality audit" in instructions
     assert "homogeneous across its registration datums" in instructions
