@@ -750,6 +750,21 @@ def test_registration_residual_and_rms_remain_finite_for_large_finite_coordinate
     assert abs(metrics["registration_rms_residual_mm"] - expected) / expected < 1e-12
 
 
+def test_registration_centroid_remains_computable_at_large_common_offset():
+    audit = module()
+    points = [
+        [-1e308, 0.0, 0.0],
+        [-1e308, 10.0, 0.0],
+        [-1e308, 0.0, 10.0],
+        [-1e308, 10.0, 10.0],
+    ]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert diagnostics["spread_index"] is not None
+    assert diagnostics["spread_index"] > 0.0
+    assert diagnostics["span_mm"] == math.sqrt(200.0)
+    assert diagnostics["minimum_spacing_mm"] == 10.0
+
+
 def test_registration_extreme_finite_coordinates_are_not_mislabeled_as_collinear():
     audit = module()
     transform = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
@@ -774,6 +789,38 @@ def test_registration_extreme_finite_coordinates_are_not_mislabeled_as_collinear
     assert "LOCAL_REGISTRATION_POINTS_COLLINEAR" not in issues
     assert "PORTAL_REGISTRATION_POINTS_COLLINEAR" not in issues
     assert metrics["registration_status"] == "INVALID_REGISTRATION_EVIDENCE"
+
+
+def test_registration_rejects_nonfinite_transformed_point_coordinates():
+    audit = module()
+    transform = [[1, 0, 0, 1e308], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    local = [[0, 0, 0], [1e308, 0, 0], [0, 1e308, 0], [0, 0, 1e308]]
+    portal = [[1e308, 0, 0], [1e308, 1e308, 0], [1e308, 0, 1e308], [1e308, 1e308, 1e308]]
+    pairs = [
+        {"point_id": f"P{i + 1}", "local_xyz_mm": a, "portal_global_xyz_mm": b}
+        for i, (a, b) in enumerate(zip(local, portal))
+    ]
+    metrics, missing, issues = audit.verify_transform_registration(transform, pairs, 1e308)
+    assert missing == []
+    assert "TRANSFORMED_REGISTRATION_POINT_COORDINATE_NONFINITE" in issues
+    assert metrics["registration_status"] == "INVALID_REGISTRATION_EVIDENCE"
+    assert metrics["registration_point_residuals_mm"] == []
+
+
+def test_registration_rejects_nonfinite_point_residuals():
+    audit = module()
+    transform = [[1, 0, 0, 1e308], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    local = [[0, 0, 0], [0, 10, 0], [0, 0, 10], [0, 10, 10]]
+    portal = [[-1e308, 0, 0], [-1e308, 10, 0], [-1e308, 0, 10], [-1e308, 10, 10]]
+    pairs = [
+        {"point_id": f"P{i + 1}", "local_xyz_mm": a, "portal_global_xyz_mm": b}
+        for i, (a, b) in enumerate(zip(local, portal))
+    ]
+    metrics, missing, issues = audit.verify_transform_registration(transform, pairs, 1e308)
+    assert missing == []
+    assert "REGISTRATION_POINT_RESIDUAL_NONFINITE" in issues
+    assert metrics["registration_status"] == "INVALID_REGISTRATION_EVIDENCE"
+    assert metrics["registration_point_residuals_mm"] == []
 
 
 def test_registration_point_pairs_must_be_a_list():

@@ -166,7 +166,10 @@ def _point_set_diagnostics(points: list[list[float]]) -> dict[str, float | None]
     if len(points) < 3 or span <= 0.0:
         return diagnostics
     try:
-        centroid = [math.fsum(point[axis] for point in points) / len(points) for axis in range(3)]
+        centroid = [
+            math.fsum(point[axis] / len(points) for point in points)
+            for axis in range(3)
+        ]
     except OverflowError:
         return diagnostics
     normalized = [
@@ -298,7 +301,16 @@ def verify_transform_registration(
     for local, portal in zip(local_points, portal_points):
         mapped = [sum(matrix[row][column] * local[column] for column in range(3)) + matrix[row][3]
                   for row in range(3)]
-        residuals.append(math.dist(mapped, portal))
+        if not all(math.isfinite(value) for value in mapped):
+            metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+            issues.append("TRANSFORMED_REGISTRATION_POINT_COORDINATE_NONFINITE")
+            return metrics, missing, sorted(set(issues))
+        residual = math.dist(mapped, portal)
+        if not math.isfinite(residual):
+            metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
+            issues.append("REGISTRATION_POINT_RESIDUAL_NONFINITE")
+            return metrics, missing, sorted(set(issues))
+        residuals.append(residual)
     maximum = max(residuals)
     residual_scale = maximum
     rms = 0.0 if residual_scale == 0.0 else residual_scale * math.sqrt(
