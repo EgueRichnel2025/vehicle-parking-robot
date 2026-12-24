@@ -149,3 +149,20 @@ def test_expanded_frame_dependencies_do_not_authorize_foundation_plate_fea():
     assert not gate["continuous_plate_to_foundation_support_path_defined"]
     assert not gate["local_plate_fea_authorized"]
     assert len(d["portal_base_frame_interfaces"]["required_structural_inputs"])==7
+
+
+def test_frame_register_geometry_is_sourced_from_the_cad_manifest():
+    manifest_path=ROOT/'cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json'
+    manifest=json.loads(manifest_path.read_text())
+    d=data()
+    assert str(manifest_path.relative_to(ROOT)) in d['source_files']
+    source={x['member_id']:x for x in manifest['geometry']['base_frame_proxy_members']}
+    for member in d['portal_base_frame_interfaces']['members']:
+        if member['member_id'] in source:
+            assert member['centre_portal_xyz_mm']==source[member['member_id']]['centre_portal_xyz_mm']
+            assert member['envelope_dimensions_xyz_mm']==source[member['member_id']]['envelope_dimensions_xyz_mm']
+    source_feet={x['member_id']:x for x in manifest['geometry']['base_foot_envelope_proxies']}
+    for member in d['portal_base_frame_interfaces']['members']:
+        if member['member_id'] in source_feet:
+            assert member['centre_portal_xyz_mm']==source_feet[member['member_id']]['centre_portal_xyz_mm']
+            assert member['envelope_dimensions_xyz_mm']==source_feet[member['member_id']]['envelope_dimensions_xyz_mm']

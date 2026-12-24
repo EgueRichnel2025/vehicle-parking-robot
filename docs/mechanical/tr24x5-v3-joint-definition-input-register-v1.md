@@ -6,6 +6,10 @@ La géométrie des neuf pieds de paliers et des quatre entretoises du module est
 
 Elle est un formulaire de collecte technique, pas une proposition automatique de dimensionnement.
 
+Les enveloppes du bâti inférieur, les deux pieds visuels, les quatre marqueurs et le plancher de scène sont publiés dans le manifeste CAO V3 (`geometry.base_frame_proxy_members`, `geometry.base_foot_envelope_proxies`, `geometry.base_anchor_marker_references`, `geometry.studio_floor_reference`). Le générateur de cette fiche lit directement ces entrées ; il ne redéfinit plus leurs coordonnées de façon indépendante.
+
+
+
 ## Ce que montre réellement la CAO
 
 Le générateur crée les pieds comme des blocs pleins avec arêtes chanfreinées. Il ne perce pas ces blocs. Il ajoute deux cylindres graphiques séparés par pied, de rayon 3 mm et de longueur 6 mm, qui se superposent au bloc plein.

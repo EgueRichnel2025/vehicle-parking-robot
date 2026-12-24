@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[3]
 GEOM=ROOT/"simulation/results/tr24x5_v3_mounting_foot_geometry_audit_v2/tr24x5_v3_mounting_foot_geometry_audit_v2.json"
 INTERFACES=ROOT/"simulation/results/tr24x5_v3_module_plate_interface_register_v2/tr24x5_v3_module_plate_interface_register_v2.json"
 FEA=ROOT/"simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json"
+MANIFEST=ROOT/"cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json"
 DEFAULT=ROOT/"simulation/inputs/mechanical-design/tr24x5_v3_joint_definition_input_register_v1.json"
 
 def empty_joint():
@@ -46,32 +47,16 @@ def empty_frame_joint():
       "installation_access_and_inspection_notes":None
     }
 
-def build_portal_base_frame_register():
-    """Register proxy-envelope geometry without treating overlaps as real joints."""
-    longitudinal = [
-      {"member_id":"front_base_longitudinal_proxy", "builder_node":"BASE_PROXY | front longitudinal member",
-       "centre_portal_xyz_mm":[0.0,-300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0]},
-      {"member_id":"rear_base_longitudinal_proxy", "builder_node":"BASE_PROXY | rear longitudinal member",
-       "centre_portal_xyz_mm":[0.0,300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0]},
-    ]
-    transverse = [
-      {"member_id":"left_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=-470",
-       "centre_portal_xyz_mm":[-470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0]},
-      {"member_id":"right_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=+470",
-       "centre_portal_xyz_mm":[470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0]},
-    ]
-    uprights = [
-      {"member_id":"left_portal_upright_proxy", "builder_node":"FRAME_PROXY | left upright",
-       "centre_portal_xyz_mm":[-470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0]},
-      {"member_id":"right_portal_upright_proxy", "builder_node":"FRAME_PROXY | right upright",
-       "centre_portal_xyz_mm":[470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0]},
-    ]
-    base_feet = [
-      {"member_id":"left_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=-470",
-       "centre_portal_xyz_mm":[-470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0]},
-      {"member_id":"right_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=+470",
-       "centre_portal_xyz_mm":[470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0]},
-    ]
+def build_portal_base_frame_register(manifest):
+    """Register support-path geometry from the CAD manifest's canonical proxy definitions."""
+    g=manifest["geometry"]
+    member_specs=g["base_frame_proxy_members"]
+    longitudinal=[dict(x) for x in member_specs if x["member_group"]=="longitudinal_base"]
+    transverse=[dict(x) for x in member_specs if x["member_group"]=="transverse_base"]
+    uprights=[dict(x) for x in member_specs if x["member_group"]=="upright"]
+    base_feet=[dict(x) for x in g["base_foot_envelope_proxies"]]
+    if (len(longitudinal),len(transverse),len(uprights),len(base_feet)) != (2,2,2,2):
+        raise ValueError("CAD manifest must define 2 longitudinal rails, 2 transverse members, 2 uprights and 2 base-foot envelopes")
     members = []
     for member in longitudinal + transverse + uprights + base_feet:
         members.append({**member,
@@ -99,8 +84,10 @@ def build_portal_base_frame_register():
               "status":"GEOMETRIC_PROXY_OVERLAP_ONLY_STRUCTURAL_JOINT_UNDEFINED"
             })
     upright_joints=[]
-    upright_by_side={"left":uprights[0],"right":uprights[1]}
-    transverse_by_side={"left":transverse[0],"right":transverse[1]}
+    upright_by_side={"left":next(x for x in uprights if x["centre_portal_xyz_mm"][0] < 0),
+                     "right":next(x for x in uprights if x["centre_portal_xyz_mm"][0] > 0)}
+    transverse_by_side={"left":next(x for x in transverse if x["centre_portal_xyz_mm"][0] < 0),
+                        "right":next(x for x in transverse if x["centre_portal_xyz_mm"][0] > 0)}
     for side in ("left","right"):
         base_member=transverse_by_side[side]
         upright=upright_by_side[side]
@@ -127,7 +114,8 @@ def build_portal_base_frame_register():
           "status":"GEOMETRIC_FACE_CONTACT_ONLY_STRUCTURAL_JOINT_UNDEFINED"
         })
     base_foot_interactions=[]
-    foot_by_side={"left":base_feet[0],"right":base_feet[1]}
+    foot_by_side={"left":next(x for x in base_feet if x["centre_portal_xyz_mm"][0] < 0),
+                  "right":next(x for x in base_feet if x["centre_portal_xyz_mm"][0] > 0)}
     for side in ("left","right"):
         foot=foot_by_side[side]
         base_member=transverse_by_side[side]
@@ -152,13 +140,14 @@ def build_portal_base_frame_register():
           "joint_definition":empty_frame_joint(),
           "status":"GEOMETRIC_PROXY_INTERFERENCE_STRUCTURAL_FOOT_INTERFACE_UNDEFINED"
         })
-    floor_centre=[0.0,0.0,-16.0]
-    floor_dimensions=[5000.0,5000.0,20.0]
+    floor_spec=g["studio_floor_reference"]
+    floor_centre=floor_spec["centre_portal_xyz_mm"]
+    floor_dimensions=floor_spec["envelope_dimensions_xyz_mm"]
     floor_bounds=bounds_from_centre(floor_centre,floor_dimensions)
     base_foot_bottom=min(bounds_from_centre(f["centre_portal_xyz_mm"],f["envelope_dimensions_xyz_mm"])[0][2] for f in base_feet)
     studio_floor_top=floor_bounds[1][2]
     studio_floor_reference={
-      "builder_node":"STUDIO FLOOR",
+      "builder_node":floor_spec["builder_node"],
       "centre_portal_xyz_mm":floor_centre,
       "envelope_dimensions_xyz_mm":floor_dimensions,
       "bounds_xyz_mm":floor_bounds,
@@ -169,42 +158,44 @@ def build_portal_base_frame_register():
       "interpretation":"SCENE_BACKGROUND_ONLY_NO_PHYSICAL_FLOOR_CONTACT_OR_FOUNDATION_BOUNDARY_CONDITION"
     }
     anchors=[]
-    for x in (-470.0,470.0):
-        for y in (-275.0,275.0):
-            side="left" if x < 0 else "right"
-            member=transverse_by_side[side]
-            member_bounds=bounds_from_centre(member["centre_portal_xyz_mm"],member["envelope_dimensions_xyz_mm"])
-            marker_centre=[x,y,27.0]
-            marker_bounds=bounds_from_centre(marker_centre,[20.0,20.0,5.0])
-            contained=all(marker_bounds[0][i] >= member_bounds[0][i] and marker_bounds[1][i] <= member_bounds[1][i] for i in range(3))
-            if not contained:
-                raise ValueError(f"Anchor marker proxy is unexpectedly outside {member['member_id']}")
-            anchors.append({
-              "interface_id":f"base_anchor_marker_x_{int(x):+d}_y_{int(y):+d}",
-              "builder_node":f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}",
-              "visual_marker_centre_portal_xyz_mm":marker_centre,
-              "visual_marker_diameter_height_mm":[20.0,5.0],
-              "marker_to_member_geometry":{
-                "transverse_member_id":member["member_id"],
-                "transverse_member_bounds_xyz_mm":member_bounds,
-                "visual_marker_bounds_xyz_mm":marker_bounds,
-                "marker_aabb_contained_by_transverse_proxy":contained,
-                "clearance_from_proxy_bottom_face_mm":round(marker_bounds[0][2]-member_bounds[0][2],3),
-                "clearance_from_proxy_top_face_mm":round(member_bounds[1][2]-marker_bounds[1][2],3),
-                "interpretation":"VISUAL_DOT_EMBEDDED_INSIDE_TRANSVERSE_PROXY_NOT_A_PLATE_OR_FLOOR_ANCHOR_SURFACE"
-              },
-              "anchor_definition":{
-                "anchor_type_and_specification":None,
-                "fastener_or_rod_grade_and_diameter":None,
-                "embedment_and_substrate_definition":None,
-                "base_member_hole_and_contact_geometry":None,
-                "preload_and_installation_procedure":None,
-                "six_component_reaction_wrench_file_and_case_ids":None,
-                "edge_distance_and_spacing_verification":None,
-                "inspection_and_certificate_reference":None
-              },
-              "status":"VISUAL_MARKER_EMBEDDED_IN_PROXY_FOUNDATION_INTERFACE_UNDEFINED"
-            })
+    for marker in g["base_anchor_marker_references"]:
+        x,y,_=marker["centre_portal_xyz_mm"]
+        side="left" if x < 0 else "right"
+        member=transverse_by_side[side]
+        member_bounds=bounds_from_centre(member["centre_portal_xyz_mm"],member["envelope_dimensions_xyz_mm"])
+        marker_centre=marker["centre_portal_xyz_mm"]
+        marker_dimensions=[2*marker["radius_mm"],2*marker["radius_mm"],marker["depth_mm"]]
+        marker_bounds=bounds_from_centre(marker_centre,marker_dimensions)
+        contained=all(marker_bounds[0][i] >= member_bounds[0][i] and marker_bounds[1][i] <= member_bounds[1][i] for i in range(3))
+        if not contained:
+            raise ValueError(f"Anchor marker proxy is unexpectedly outside {member['member_id']}")
+        anchors.append({
+          "interface_id":marker["marker_id"],
+          "builder_node":marker["builder_node"],
+          "visual_marker_centre_portal_xyz_mm":marker_centre,
+          "visual_marker_diameter_height_mm":[marker_dimensions[0],marker_dimensions[2]],
+          "visual_marker_bounds_dimensions_xyz_mm":marker_dimensions,
+          "marker_to_member_geometry":{
+            "transverse_member_id":member["member_id"],
+            "transverse_member_bounds_xyz_mm":member_bounds,
+            "visual_marker_bounds_xyz_mm":marker_bounds,
+            "marker_aabb_contained_by_transverse_proxy":contained,
+            "clearance_from_proxy_bottom_face_mm":round(marker_bounds[0][2]-member_bounds[0][2],3),
+            "clearance_from_proxy_top_face_mm":round(member_bounds[1][2]-marker_bounds[1][2],3),
+            "interpretation":"VISUAL_DOT_EMBEDDED_INSIDE_TRANSVERSE_PROXY_NOT_A_PLATE_OR_FLOOR_ANCHOR_SURFACE"
+          },
+          "anchor_definition":{
+            "anchor_type_and_specification":None,
+            "fastener_or_rod_grade_and_diameter":None,
+            "embedment_and_substrate_definition":None,
+            "base_member_hole_and_contact_geometry":None,
+            "preload_and_installation_procedure":None,
+            "six_component_reaction_wrench_file_and_case_ids":None,
+            "edge_distance_and_spacing_verification":None,
+            "inspection_and_certificate_reference":None
+          },
+          "status":"VISUAL_MARKER_EMBEDDED_IN_PROXY_FOUNDATION_INTERFACE_UNDEFINED"
+        })
     return {
       "status":"VISUAL_FRAME_ENVELOPES_REGISTERED_STRUCTURAL_SECTIONS_AND_JOINTS_UNDEFINED",
       "coordinate_system":"PORTAL_XYZ_MM",
@@ -230,6 +221,7 @@ def build():
     geom=json.loads(GEOM.read_text())
     interfaces=json.loads(INTERFACES.read_text())
     fea=json.loads(FEA.read_text())
+    manifest=json.loads(MANIFEST.read_text())
     if not geom["plate_crosscheck"]["passed"]:
         raise ValueError("Corrected GLB axis map must pass plate cross-check first")
     if interfaces["registered_bearing_mounting_foot_count"]!=9:
@@ -303,7 +295,7 @@ def build():
         })
     if len(feet)!=9:
         raise ValueError(f"Expected nine independent bearing foot interfaces; got {len(feet)}")
-    portal_base_frame=build_portal_base_frame_register()
+    portal_base_frame=build_portal_base_frame_register(manifest)
     base_members={m["member_id"]:m for m in portal_base_frame["members"]}
     standoff_interface=next(x for x in interfaces["interfaces"] if x["id"]=="four_module_foundation_standoffs")
     standoffs=[]
@@ -348,7 +340,8 @@ def build():
       "purpose":"Collect real attachment, base-frame continuity and foundation data for the nine bearing feet, four module standoffs and portal base frame before local plate FEA.",
       "units":{"length":"mm","force":"N","moment":"N.mm","torque":"N.m"},
       "source_files":[str(GEOM.relative_to(ROOT)),str(INTERFACES.relative_to(ROOT)),str(FEA.relative_to(ROOT)),
-                      "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py"],
+                      "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py",
+                      str(MANIFEST.relative_to(ROOT))],
       "coordinate_system":geom["coordinate_frames"],
       "plate_geometry":{
         "bounds_xyz_mm":fea["geometry"]["plate_bounds_xyz_mm"],

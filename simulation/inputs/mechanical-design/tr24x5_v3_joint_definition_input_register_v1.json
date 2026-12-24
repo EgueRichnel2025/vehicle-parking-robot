@@ -12,7 +12,8 @@
     "simulation/results/tr24x5_v3_mounting_foot_geometry_audit_v2/tr24x5_v3_mounting_foot_geometry_audit_v2.json",
     "simulation/results/tr24x5_v3_module_plate_interface_register_v2/tr24x5_v3_module_plate_interface_register_v2.json",
     "simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json",
-    "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py"
+    "cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py",
+    "cad/assemblies/test-benches/tr24x5_dual_screw_bench_portal_concept_v3/tr24x5_dual_screw_bench_portal_concept_v3.json"
   ],
   "coordinate_system": {
     "glb_export_to_module_rotation_matrix": [
@@ -1876,6 +1877,7 @@
       {
         "member_id": "front_base_longitudinal_proxy",
         "builder_node": "BASE_PROXY | front longitudinal member",
+        "member_group": "longitudinal_base",
         "centre_portal_xyz_mm": [
           0.0,
           -300.0,
@@ -1903,6 +1905,7 @@
       {
         "member_id": "rear_base_longitudinal_proxy",
         "builder_node": "BASE_PROXY | rear longitudinal member",
+        "member_group": "longitudinal_base",
         "centre_portal_xyz_mm": [
           0.0,
           300.0,
@@ -1930,6 +1933,7 @@
       {
         "member_id": "left_base_transverse_proxy",
         "builder_node": "BASE_PROXY | transverse member x=-470",
+        "member_group": "transverse_base",
         "centre_portal_xyz_mm": [
           -470.0,
           0.0,
@@ -1957,6 +1961,7 @@
       {
         "member_id": "right_base_transverse_proxy",
         "builder_node": "BASE_PROXY | transverse member x=+470",
+        "member_group": "transverse_base",
         "centre_portal_xyz_mm": [
           470.0,
           0.0,
@@ -1984,6 +1989,7 @@
       {
         "member_id": "left_portal_upright_proxy",
         "builder_node": "FRAME_PROXY | left upright",
+        "member_group": "upright",
         "centre_portal_xyz_mm": [
           -470.0,
           0.0,
@@ -2011,6 +2017,7 @@
       {
         "member_id": "right_portal_upright_proxy",
         "builder_node": "FRAME_PROXY | right upright",
+        "member_group": "upright",
         "centre_portal_xyz_mm": [
           470.0,
           0.0,
@@ -2485,6 +2492,11 @@
           20.0,
           5.0
         ],
+        "visual_marker_bounds_dimensions_xyz_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
         "marker_to_member_geometry": {
           "transverse_member_id": "left_base_transverse_proxy",
           "transverse_member_bounds_xyz_mm": [
@@ -2537,6 +2549,11 @@
           27.0
         ],
         "visual_marker_diameter_height_mm": [
+          20.0,
+          5.0
+        ],
+        "visual_marker_bounds_dimensions_xyz_mm": [
+          20.0,
           20.0,
           5.0
         ],
@@ -2595,6 +2612,11 @@
           20.0,
           5.0
         ],
+        "visual_marker_bounds_dimensions_xyz_mm": [
+          20.0,
+          20.0,
+          5.0
+        ],
         "marker_to_member_geometry": {
           "transverse_member_id": "right_base_transverse_proxy",
           "transverse_member_bounds_xyz_mm": [
@@ -2647,6 +2669,11 @@
           27.0
         ],
         "visual_marker_diameter_height_mm": [
+          20.0,
+          5.0
+        ],
+        "visual_marker_bounds_dimensions_xyz_mm": [
+          20.0,
           20.0,
           5.0
         ],
