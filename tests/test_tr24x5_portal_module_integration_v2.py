@@ -52,3 +52,36 @@ def test_structural_recalculation_is_explicit_and_v2_is_not_reused_as_validation
     assert d['frame_geometry_change']['base_member_section_candidate'] == 'RHS_80x50x4'
     assert d['frame_geometry_change']['structural_recalculation_required'] is True
     assert any('prior space-frame V2 results' in item for item in d['limitations'])
+
+
+def test_base_frame_proxy_geometry_is_explicit_in_the_cad_manifest():
+    g=manifest()['geometry']
+    assert len(g['base_frame_proxy_members'])==7
+    by_id={m['member_id']:m for m in g['base_frame_proxy_members']}
+    assert by_id['front_base_longitudinal_proxy']['centre_portal_xyz_mm']==[0.0,-300.0,35.0]
+    assert by_id['front_base_longitudinal_proxy']['envelope_dimensions_xyz_mm']==[1000.0,80.0,50.0]
+    assert by_id['left_base_transverse_proxy']['centre_portal_xyz_mm']==[-470.0,0.0,35.0]
+    assert by_id['left_base_transverse_proxy']['envelope_dimensions_xyz_mm']==[80.0,680.0,50.0]
+    assert by_id['left_portal_upright_proxy']['envelope_dimensions_xyz_mm']==[60.0,60.0,1080.0]
+    assert manifest()['frame']['member_envelopes_are_structural_sections'] is False
+
+def test_base_foot_anchor_marker_and_studio_floor_are_separate_visual_metadata():
+    g=manifest()['geometry']
+    assert len(g['base_foot_envelope_proxies'])==2
+    assert all(x['envelope_dimensions_xyz_mm']==[160.0,680.0,20.0] for x in g['base_foot_envelope_proxies'])
+    assert len(g['base_anchor_marker_references'])==4
+    assert all(x['radius_mm']==10.0 and x['depth_mm']==5.0 for x in g['base_anchor_marker_references'])
+    floor=g['studio_floor_reference']
+    assert floor['builder_node']=='STUDIO FLOOR'
+    assert floor['centre_portal_xyz_mm']==[0.0,0.0,-16.0]
+    assert floor['envelope_dimensions_xyz_mm']==[5000.0,5000.0,20.0]
+
+
+def test_blender_scene_and_manifest_share_canonical_base_proxy_definitions():
+    builder=(ROOT/'cad/robot/builders/build_tr24x5_dual_screw_bench_portal_concept_v3.py').read_text()
+    assert 'for member in BASE_FRAME_PROXY_MEMBERS:' in builder
+    assert 'for foot in BASE_FOOT_ENVELOPE_PROXIES:' in builder
+    assert 'for marker in BASE_ANCHOR_MARKER_REFERENCES:' in builder
+    assert 'STUDIO_FLOOR_REFERENCE["builder_node"]' in builder
+    assert '"base_frame_proxy_members": [' in builder
+    assert '"base_foot_envelope_proxies": [' in builder

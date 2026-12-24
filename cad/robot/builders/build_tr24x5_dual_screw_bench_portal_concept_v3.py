@@ -39,6 +39,27 @@ FRAME_DEPTH_MM = 680.0
 # These are deliberately generic drawing envelopes, not steel section sizes.
 FRAME_VISUAL_ENVELOPE_MM = {"upright": [60, 60], "crosshead": [80, 60], "base_member": [80, 50]}
 
+# Canonical drawing envelopes shared by the scene builder and engineering registers.
+# These remain visual proxies: they are not selected structural sections or joints.
+BASE_FRAME_PROXY_MEMBERS = [
+    {"member_id":"left_portal_upright_proxy", "builder_node":"FRAME_PROXY | left upright", "member_group":"upright", "centre_portal_xyz_mm":[-470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0], "material_role":"frame", "bevel_mm":4.0, "properties":{"proxy_dimensions_mm":"60x60 envelope only; no section definition"}},
+    {"member_id":"right_portal_upright_proxy", "builder_node":"FRAME_PROXY | right upright", "member_group":"upright", "centre_portal_xyz_mm":[470.0,0.0,600.0], "envelope_dimensions_xyz_mm":[60.0,60.0,1080.0], "material_role":"frame", "bevel_mm":4.0, "properties":{"proxy_dimensions_mm":"60x60 envelope only; no section definition"}},
+    {"member_id":"upper_crosshead_proxy", "builder_node":"FRAME_PROXY | upper crosshead", "member_group":"upper_crosshead", "centre_portal_xyz_mm":[0.0,0.0,1100.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,80.0], "material_role":"frame", "bevel_mm":4.0, "properties":{"proxy_dimensions_mm":"1000x80x80 bounding envelope only"}},
+    {"member_id":"front_base_longitudinal_proxy", "builder_node":"BASE_PROXY | front longitudinal member", "member_group":"longitudinal_base", "centre_portal_xyz_mm":[0.0,-300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0], "material_role":"base", "bevel_mm":3.0, "properties":{}},
+    {"member_id":"rear_base_longitudinal_proxy", "builder_node":"BASE_PROXY | rear longitudinal member", "member_group":"longitudinal_base", "centre_portal_xyz_mm":[0.0,300.0,35.0], "envelope_dimensions_xyz_mm":[1000.0,80.0,50.0], "material_role":"base", "bevel_mm":3.0, "properties":{}},
+    {"member_id":"left_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=-470", "member_group":"transverse_base", "centre_portal_xyz_mm":[-470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0], "material_role":"base", "bevel_mm":3.0, "properties":{}},
+    {"member_id":"right_base_transverse_proxy", "builder_node":"BASE_PROXY | transverse member x=+470", "member_group":"transverse_base", "centre_portal_xyz_mm":[470.0,0.0,35.0], "envelope_dimensions_xyz_mm":[80.0,680.0,50.0], "material_role":"base", "bevel_mm":3.0, "properties":{}},
+]
+BASE_FOOT_ENVELOPE_PROXIES = [
+    {"member_id":"left_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=-470", "centre_portal_xyz_mm":[-470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0], "material_role":"frame", "bevel_mm":2.0, "properties":{"anchor_interface":"schematic marker only; anchor design absent"}},
+    {"member_id":"right_base_foot_envelope_proxy", "builder_node":"BASE_PROXY | foot envelope x=+470", "centre_portal_xyz_mm":[470.0,0.0,15.0], "envelope_dimensions_xyz_mm":[160.0,680.0,20.0], "material_role":"frame", "bevel_mm":2.0, "properties":{"anchor_interface":"schematic marker only; anchor design absent"}},
+]
+BASE_ANCHOR_MARKER_REFERENCES = [
+    {"marker_id":f"base_anchor_marker_x_{int(x):+d}_y_{int(y):+d}", "builder_node":f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}", "centre_portal_xyz_mm":[x,y,27.0], "radius_mm":10.0, "depth_mm":5.0, "meaning":"visual interface marker only; no bolt or anchor specification"}
+    for x in (-470.0,470.0) for y in (-275.0,275.0)
+]
+STUDIO_FLOOR_REFERENCE = {"builder_node":"STUDIO FLOOR", "centre_portal_xyz_mm":[0.0,0.0,-16.0], "envelope_dimensions_xyz_mm":[5000.0,5000.0,20.0]}
+
 def material(name: str, color, metallic=0.25, roughness=0.34):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*color, 1.0)
@@ -130,23 +151,17 @@ def clear_scene():
 
 def build_frame():
     # Generic solid envelopes to communicate the portal layout only.
-    cube("FRAME_PROXY | left upright", (-470, 0, 600), (60, 60, 1080), MAT_FRAME, 4,
-         {"proxy_dimensions_mm": "60x60 envelope only; no section definition"})
-    cube("FRAME_PROXY | right upright", (470, 0, 600), (60, 60, 1080), MAT_FRAME, 4,
-         {"proxy_dimensions_mm": "60x60 envelope only; no section definition"})
-    cube("FRAME_PROXY | upper crosshead", (0, 0, 1100), (1000, 80, 80), MAT_FRAME, 4,
-         {"proxy_dimensions_mm": "1000x80x80 bounding envelope only"})
-    cube("BASE_PROXY | front longitudinal member", (0, -300, 35), (1000, 80, 50), MAT_BASE, 3)
-    cube("BASE_PROXY | rear longitudinal member", (0, 300, 35), (1000, 80, 50), MAT_BASE, 3)
-    for x in (-470, 470):
-        cube(f"BASE_PROXY | transverse member x={x:+.0f}", (x, 0, 35), (80, 680, 50), MAT_BASE, 3)
-        cube(f"BASE_PROXY | foot envelope x={x:+.0f}", (x, 0, 15), (160, 680, 20), MAT_FRAME, 2,
-             {"anchor_interface": "schematic marker only; anchor design absent"})
+    materials = {"frame": MAT_FRAME, "base": MAT_BASE}
+    for member in BASE_FRAME_PROXY_MEMBERS:
+        cube(member["builder_node"], member["centre_portal_xyz_mm"], member["envelope_dimensions_xyz_mm"],
+             materials[member["material_role"]], member["bevel_mm"], member["properties"])
+    for foot in BASE_FOOT_ENVELOPE_PROXIES:
+        cube(foot["builder_node"], foot["centre_portal_xyz_mm"], foot["envelope_dimensions_xyz_mm"],
+             materials[foot["material_role"]], foot["bevel_mm"], foot["properties"])
     # Anchor-interface markers: visual dots, not holes or selected fasteners.
-    for x in (-470, 470):
-        for y in (-275, 275):
-            cylinder(f"ANCHOR MARKER | x={x:+.0f} y={y:+.0f}", (x, y, 27), 10, 5, MAT_TORQUE,
-                     props={"meaning": "visual interface marker only; no bolt or anchor specification"})
+    for marker in BASE_ANCHOR_MARKER_REFERENCES:
+        cylinder(marker["builder_node"], marker["centre_portal_xyz_mm"], marker["radius_mm"], marker["depth_mm"], MAT_TORQUE,
+                 props={"meaning": marker["meaning"]})
     return
 
 def build_carriage_and_actuator():
@@ -312,7 +327,8 @@ def setup_camera_and_render():
     rim.name = "LIGHT | rim"
     rim.data.energy = 1450
     rim.data.size = 850
-    cube("STUDIO FLOOR", (0, 0, -16), (5000, 5000, 20), MAT_FLOOR, 0)
+    cube(STUDIO_FLOOR_REFERENCE["builder_node"], STUDIO_FLOOR_REFERENCE["centre_portal_xyz_mm"],
+         STUDIO_FLOOR_REFERENCE["envelope_dimensions_xyz_mm"], MAT_FLOOR, 0)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "STUDIO"
@@ -382,6 +398,21 @@ def build_manifest():
             "base_rail_centres_y_mm": [-300.0, 300.0],
             "base_rail_width_y_mm": 80.0,
             "base_depth_mm": FRAME_DEPTH_MM,
+            "base_frame_proxy_members": [
+                {k: member[k] for k in ("member_id", "builder_node", "member_group", "centre_portal_xyz_mm", "envelope_dimensions_xyz_mm")}
+                for member in BASE_FRAME_PROXY_MEMBERS
+            ],
+            "base_foot_envelope_proxies": [
+                {k: foot[k] for k in ("member_id", "builder_node", "centre_portal_xyz_mm", "envelope_dimensions_xyz_mm")}
+                for foot in BASE_FOOT_ENVELOPE_PROXIES
+            ],
+            "base_anchor_marker_references": [
+                {k: marker[k] for k in ("marker_id", "builder_node", "centre_portal_xyz_mm", "radius_mm", "depth_mm", "meaning")}
+                for marker in BASE_ANCHOR_MARKER_REFERENCES
+            ],
+            "studio_floor_reference": {
+                k: STUDIO_FLOOR_REFERENCE[k] for k in ("builder_node", "centre_portal_xyz_mm", "envelope_dimensions_xyz_mm")
+            },
             "module_plate_overhang_each_side_y_mm": 0.0,
             "module_plate_reducer_relief_portal_mm": {
                 "bounds_xyz_mm": [[294.0, -45.0, 89.9], [396.0, 45.0, 96.1]],
