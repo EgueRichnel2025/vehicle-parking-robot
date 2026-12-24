@@ -9,16 +9,26 @@
   },
   "purpose": "Record access and obstruction AABBs in their declared source frames, validate any local-to-portal transform against independent datum-point correspondences, then normalize to V3_PORTAL_GLOBAL for a conservative broad-phase clearance screen.",
   "instructions": [
+    "For each non-global region, do not type registration_point_pairs manually. Populate registration_measurement_batch_inputs with repository-relative paths to two distinct measurement-batch JSON files: one local batch and one V3_PORTAL_GLOBAL batch.",
+    "Both files must use the geometric-measurement batch schema and pass its shared quality audit with MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED. Each batch must have a sourced uncertainty limit and explicit uncertainty type; complete records without declared quality limits are not eligible for registration.",
+    "Each referenced measurement batch must be homogeneous across its registration datums: same measured_at date, measurement_session_id, measured_by, instrument_id, measurement_method and operating_conditions_reference. The local and portal-global batches may have different signatures from each other, but neither batch may mix signatures internally.",
+    "The local batch coordinate_frame must exactly match the region coordinate_frame; the second batch must declare V3_PORTAL_GLOBAL. Both batches must use mm.",
+    "The two files must measure the same physical datum points. Pairing uses the exact (point_id, feature_id) key; at least four shared pairs, unique point IDs and non-collinear points in both frames are required.",
+    "The registration integration accepts one qualified observation per datum without a coordinate-estimator declaration. For repeated observations, both local and portal-global batches must explicitly declare survey_metadata.coordinate_estimator=ARITHMETIC_MEAN and cite coordinate_estimator_evidence_reference to an approved procedure. Every point-feature group must contain one and only one fixed repeatability group; multiple sessions or changed conditions are not pooled. The mean is used as the registered point coordinate, while the sample covariance S and mean covariance S/n are retained as per-point candidates. These candidate matrices are not automatically promoted into the joint source model because cross-datum and cross-frame covariance have not been established.",
+    "The quality gate preserves separate local and portal-global evidence references for every datum. Only the generated, quality-gated correspondences are passed to transform residual verification.",
     "Use measured or released solid geometry and the real tool, fixture, probe, operator or removed-part envelope; do not infer physical dimensions from zero-thickness mockup markers.",
     "Declare the coordinate_frame independently for each access_region and obstruction_region. Use V3_PORTAL_GLOBAL only when the entered bounds already use the portal global datum.",
     "For a non-global source frame, provide transform_to_v3_portal_global as a row-major 4x4 homogeneous matrix in millimetres, mapping column-vector points by p_global = R * p_local + t. Cite transform_reference and a verified transform_authority.",
     "The transform must be a right-handed rigid rotation plus translation. Scale, shear, reflection and projective transforms are rejected. The audit transforms all eight AABB corners and rebuilds the enclosing global AABB.",
-    "For every non-global source frame, provide at least four uniquely identified corresponding registration_point_pairs. Each pair contains local_xyz_mm and portal_global_xyz_mm for the same physical datum point; at least three points must be non-collinear in both frames.",
+    "For a non-global source frame, populate registration_measurement_batch_inputs with local and V3_PORTAL_GLOBAL measurement-batch file references. Do not populate registration_point_pairs manually; the audit derives those pairs only after both batches pass the shared quality audit.",
     "Document a positive registration_tolerance_mm and its registration_tolerance_source_reference, plus registration_evidence_reference and a verified registration_authority. The audit reports per-point residuals, maximum residual and RMS residual; any maximum residual above tolerance blocks clearance calculation.",
+    "For each non-global region, populate registration_residual_uncertainty_evaluation with a structured uncertainty_source_model rather than entering a full 30-by-30 (or larger) covariance matrix. Each source block needs a unique source_id, source_type, distribution MULTIVARIATE_NORMAL, source_reference, covariance_evidence_reference, independence_basis_reference, unique source_parameter_ids, source_parameter_units, source_mean_vector and effects. For mutually independent variables inside a block, set within_block_relationship to INDEPENDENT_SOURCE_PARAMETERS, provide strictly positive source_standard_uncertainties (standard uncertainties, not expanded uncertainties) and cite within_block_independence_evidence_reference; the builder forms the diagonal covariance. For correlated variables, set within_block_relationship to FULL_COVARIANCE_MATRIX and provide source_covariance_matrix; do not also provide source_standard_uncertainties. Map source variables to the canonical target parameters with effects containing target_parameter, sensitivity_coefficients and sensitivity_coefficient_units; units must equal target-unit/source-unit (for example mm/mm, mm/rad, rad/rad). The builder assembles target mean and covariance as sum(A_b*mu_b) and sum(A_b*C_b*A_b.T). Between blocks, only INDEPENDENT_SOURCE_BLOCKS is supported and requires a cited independence assumption; each block must also cite its independence_basis_reference. Any correlated sources or shared reference effects must be represented within the same source block. Every source parameter must have strictly positive variance. Every target parameter must be covered by at least one non-zero effect or an explicit zero_uncertainty_target_parameters declaration with rationale, evidence and review authority. Do not omit an uncertainty source or silently assume zero uncertainty. The builder records a SHA-256 digest of the canonical source model in the audit output; changing any source value, covariance, sensitivity, evidence reference or assumption changes this digest. The Monte Carlo model then samples the resulting joint multivariate-normal distribution and the maximum Euclidean residual across all points.",
     "Bounds must fully enclose the real access/swept region and obstruction. For moving tools, assembly, maintenance or removal, enter a swept envelope that encloses the full motion path, not only a convenient start pose.",
     "AABB separation is a conservative broad-phase lower bound only when both boxes truly enclose their geometry. Overlap can be a false positive; use exact CAD solid checks for final verification.",
     "A clearance requirement must come from a documented tool, process, supplier, ergonomic or inspection requirement; leave it null when not established.",
-    "A geometric PASS does not establish weldability, inspection coverage, ergonomics, structural adequacy or fabrication readiness."
+    "A geometric PASS does not establish weldability, inspection coverage, ergonomics, structural adequacy or fabrication readiness.",
+    "For every local-frame registration, systematic_source_register is mandatory alongside uncertainty_source_model. Screen instrument calibration, instrument scale, datum realization, repositioning/setup, thermal/environmental and other systematic effects. Each category must be MODELLED with source-block linkage or ASSESSED_NO_MATERIAL_CONTRIBUTION with evidence and reviewer; NOT_ASSESSED blocks registration. Every source-model block must either be linked to a systematic effect or explicitly excluded from systematic scope with rationale, evidence and reviewer. Bind the register to the exact covariance model using source_model_sha256. Do not invent values, sensitivities or a no-contribution conclusion.",
+    "For each local-frame registration, attach uncertainty_evidence_batch using the dedicated template. Supply one traceable numeric evidence record per source parameter. Expanded uncertainty U is divided by its documented coverage factor k; a maximum error half-width is converted only with an explicitly evidenced rectangular or triangular distribution. A manufacturer limit or resolution is never converted automatically. The batch is SHA-256-bound to the exact uncertainty_source_model, and all normalized values must match its standard-uncertainty vector or covariance diagonal. When a joint datum-repeatability campaign candidate is attached as joint_datum_repeatability_candidate, every uncertainty source block must also provide source_parameter_random_component_ids: one nonempty list of stable random-component IDs per source_parameter_id. This provenance is mandatory for overlap screening. A campaign marked VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION is not added to Monte Carlo, even when it overlaps existing components; the overlap is reported as a validation comparison. A campaign marked PROPAGATED_AS_SOURCE_BLOCK must be represented exactly once by its declared promoted_source_block_id; its component IDs must not occur in any other independent block. Each source_parameter_id is one primitive random variable and maps to exactly one random-component ID. A random component must never be duplicated across source parameters, even inside one FULL_COVARIANCE_MATRIX block; one source parameter may instead have sensitivities to multiple target coordinates. A source_parameter_id is a primitive random variable and must map to exactly one random-component ID. If the same component affects local and portal-global coordinates, model it once as one parameter with nonzero sensitivities to both frames; do not duplicate it as two parameters. If local and portal components are distinct but correlated, put both parameters in the same FULL_COVARIANCE_MATRIX block and provide the cross-covariance terms and evidence. If they are independent, provide a cross_frame_repeatability_assessments record with relationship=INDEPENDENT_COMPONENTS_JUSTIFIED and evidence; the source block structure must also support that independence. Each cross_frame_repeatability_assessments record must also carry source_model_sha256 copied from registration_uncertainty_source_model_sha256 in the audit output. Any source-model change invalidates the old assessment and requires a new review. Assessment records must cover every component ID from both repeated batches exactly once, with no omissions or duplicate assignments. The relationship enum is one of SAME_RANDOM_COMPONENT_MODELLED_ONCE, CORRELATED_DISTINCT_COMPONENTS_IN_JOINT_COVARIANCE, INDEPENDENT_COMPONENTS_JUSTIFIED, or OVERLAP_UNKNOWN_BLOCKED. A shared instrument/session/setup is not automatically classified as correlated or independent; the reviewer must justify the selected relationship."
   ],
   "criteria": [
     {
@@ -81,7 +91,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -97,7 +135,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -124,7 +190,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -140,7 +234,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -167,7 +289,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -183,7 +333,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -210,7 +388,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -226,7 +432,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -253,7 +487,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -269,7 +531,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -296,7 +586,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -312,7 +630,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -339,7 +685,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -355,7 +729,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -389,7 +791,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -405,7 +835,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -432,7 +890,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -448,7 +934,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -475,7 +989,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -491,7 +1033,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -518,7 +1088,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -534,7 +1132,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -561,7 +1187,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -577,7 +1231,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -604,7 +1286,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -620,7 +1330,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -647,7 +1385,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -663,7 +1429,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -697,7 +1491,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -713,7 +1535,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -740,7 +1590,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -756,7 +1634,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -783,7 +1689,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -799,7 +1733,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -826,7 +1788,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -842,7 +1832,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -869,7 +1887,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -885,7 +1931,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -912,7 +1986,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -928,7 +2030,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -955,7 +2085,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "obstruction_region": {
             "id": null,
@@ -971,7 +2129,35 @@
             "registration_tolerance_mm": null,
             "registration_tolerance_source_reference": null,
             "registration_evidence_reference": null,
-            "registration_authority": null
+            "registration_authority": null,
+            "registration_measurement_batch_inputs": {
+              "local_batch_input_reference": null,
+              "portal_global_batch_input_reference": null
+            },
+            "registration_residual_uncertainty_evaluation": {
+              "evaluation_method": null,
+              "distribution": null,
+              "decision_rule_source_reference": null,
+              "coverage_probability": null,
+              "coverage_scope": null,
+              "decision_rule": null,
+              "sample_count": null,
+              "random_seed": null,
+              "quantile_confidence_level": null,
+              "uncertainty_source_model": {
+                "schema": null,
+                "model_reference": null,
+                "review_authority": null,
+                "between_block_relationship": null,
+                "between_block_independence_evidence_reference": null,
+                "source_blocks": [],
+                "zero_uncertainty_target_parameters": []
+              },
+              "systematic_source_register": null,
+              "uncertainty_evidence_batch": null,
+              "joint_datum_repeatability_candidate": null,
+              "cross_frame_repeatability_assessments": []
+            }
           },
           "required_clearance_mm": null,
           "requirement_source_reference": null,
@@ -982,5 +2168,24 @@
         }
       ]
     }
-  ]
+  ],
+  "joint_datum_repeatability_candidate_shape": {
+    "campaign_id": null,
+    "repeatability_component_ids": [],
+    "component_scope_evidence_reference": null,
+    "candidate_use": "VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION",
+    "promoted_source_block_id": null,
+    "promotion_status": "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"
+  },
+  "cross_frame_repeatability_assessment_shape": {
+    "assessment_id": null,
+    "local_component_ids": [],
+    "portal_global_component_ids": [],
+    "relationship": "OVERLAP_UNKNOWN_BLOCKED",
+    "source_block_id": null,
+    "evidence_reference": null,
+    "review_authority": null,
+    "assessed_on": null,
+    "source_model_sha256": null
+  }
 }

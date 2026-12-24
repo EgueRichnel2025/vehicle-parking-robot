@@ -1,0 +1,58 @@
+{
+  "schema": "tr24x5_v3_geometric_measurement_batch_v1",
+  "measurement_batch_id": null,
+  "unit": "mm",
+  "survey_metadata": {
+    "survey_date": null,
+    "surveyed_by": null,
+    "site_name": null,
+    "coordinate_frame": null,
+    "survey_method": null,
+    "general_evidence_reference": null,
+    "coordinate_estimator": null,
+    "coordinate_estimator_evidence_reference": null,
+    "station_or_setup_id": null,
+    "station_or_setup_evidence_reference": null
+  },
+  "coordinate_bounds": {
+    "bounds_min_xyz_mm": null,
+    "bounds_max_xyz_mm": null,
+    "source_reference": null
+  },
+  "instruments": [],
+  "acceptance_criteria": {
+    "minimum_repetitions_per_point": 1,
+    "maximum_estimated_uncertainty_mm": null,
+    "maximum_estimated_uncertainty_type": null,
+    "uncertainty_limit_source_reference": null,
+    "maximum_repeatability_range_mm": null,
+    "repeatability_limit_source_reference": null
+  },
+  "measurements": [],
+  "instructions": [
+    "Keep all coordinates in millimetres and declare one explicit coordinate_frame for the batch. Do not mix local and portal-global coordinates in one batch.",
+    "Optional coordinate_bounds are an explicit survey-area or approved-envelope filter, not an automatically inferred physical range. Supply both corners and a source reference or leave all three values null.",
+    "Register each instrument with its type, manufacturer, model, serial number, resolution and its source, calibration date, calibration validity end date and certificate reference.",
+    "Each measurement must identify the point and feature, date, operator, measurement_session_id, operating_conditions_reference, method, registered instrument, three finite xyz_mm coordinates and source evidence.",
+    "When an observation includes estimated_uncertainty_mm, also provide an explicit uncertainty_type (STANDARD_UNCERTAINTY or EXPANDED_UNCERTAINTY), uncertainty_basis and uncertainty_evidence_reference. For expanded uncertainty, provide a positive uncertainty_coverage_factor. These per-observation estimates are optional when no maximum estimated-uncertainty limit is declared; the audit can still estimate within-session repeatability covariance from repeated raw coordinates. If a numeric maximum estimated-uncertainty limit is declared, every record must provide a comparable estimate and its evidence.",
+    "An uncertainty limit must declare whether it is a standard or expanded uncertainty. Records with a different uncertainty type are held for review instead of being compared numerically.",
+    "Calibration is checked against the measurement date and the validity interval recorded here. The certificate itself and instrument condition still require independent review.",
+    "Repeatability is calculated only inside groups sharing the same point_id, feature_id, date, measurement_session_id, operator, instrument, method and operating_conditions_reference. The minimum repetitions per point must be met inside one such group; measurements with changed conditions are not pooled as repeatability.",
+    "When any point has repeated observations, declare repeatability_component_ids as the stable IDs of all random components represented in the within-session scatter of this batch, and cite repeatability_component_scope_evidence_reference describing what the repeated acquisitions capture (instrument short-term noise, operator, setup/reacquisition, etc.). These exact IDs are compared with source_parameter_random_component_ids in the registration uncertainty model. Do not include calibration, scale, thermal or other effects in this list unless the observed repeated reacquisitions actually sample those variations.",
+    "Use one measurement_session_id for a short, stable measurement session. Cite an operating_conditions_reference that documents the applicable environment and setup (for example temperature, vibration, fixture and configuration). Start a new session or conditions reference whenever those conditions change; these declarations require independent review.",
+    "Set numeric acceptance limits only when they come from an approved procedure or requirement, and cite each limit source. A missing limit is not silently inferred.",
+    "When there is exactly one observation for each datum, the registration audit uses that single observation and no coordinate_estimator declaration is needed. When a datum has repeated observations, declare survey_metadata.coordinate_estimator as ARITHMETIC_MEAN and cite coordinate_estimator_evidence_reference to the approved procedure that defines the arithmetic mean as the registered coordinate. All repeated observations for each datum must belong to exactly one fixed repeatability group; observations from different sessions, operators, instruments, methods or operating conditions are never pooled. The mean is used for registration residuals; S and S/n are retained as covariance candidates, not silently inserted into the joint uncertainty source model.",
+    "Use unique measurement_id values. Repeated observations use different measurement_id values and the same point_id/feature_id.",
+    "A passing data-quality status is not metrology certification, geometry acceptance, engineering validation, or release for fabrication or loading.",
+    "For every repeated coordinate group, preserve each independently reacquired observation with its own measurement_id and evidence reference. Do not duplicate one reading, average values before entry, round coordinates beyond the instrument's justified reporting precision, or remove outliers without a documented review record.",
+    "The audit estimates the unbiased 3D sample covariance S from complete observations in each fixed repeatability group, using divisor n-1. It also reports S/n for the arithmetic mean only; use S/n only when the registered point coordinate is actually the arithmetic mean of these observations and independence of the repeats is technically justified.",
+    "The repeatability export contains the X/Y/Z covariance terms and coordinate correlation matrix. These describe within-session scatter only; they do not include common calibration, scale, datum realization, setup/alignment, thermal, environmental or other systematic effects.",
+    "An axis with zero observed sample variance is flagged as ZERO_OBSERVED_VARIANCE, not as zero uncertainty. Do not transfer such a matrix into an uncertainty source model as proof of perfect knowledge. Obtain additional evidence or a separately justified uncertainty component.",
+    "The estimated covariance does not establish a multivariate-normal distribution. A source model using MULTIVARIATE_NORMAL requires a separate distribution choice and evidence approved by the responsible metrologist; this audit never makes that choice automatically.",
+    "For field capture, retain the instrument's native measurement export, the full calibration certificate, the applicable manufacturer specification and its measurement range/accuracy statement, and all correction/configuration records. Record where each item is stored in the evidence references.",
+    "For each session, document actual temperature and relevant environmental readings, pressure/humidity when material to the method, vibration, fixture and target setup, instrument station/orientation, software and correction settings, and any configuration change. A conditions reference alone does not prove conditions were stable.",
+    "When applicable, declare survey_metadata.station_or_setup_id and its evidence reference. If local and portal-global batches share an instrument, calibration certificate, station/setup, session or another measurement context, disclose that context. A shared context does not prove correlation; the separate cross-frame repeatability assessment must determine whether the components are the same, correlated, or demonstrably independent. Treat shared effects as common sources: do not declare instrument calibration, a common datum, a scale factor, a shared setup or a common thermal correction independent merely because they appear in separate documents. Their cross-coordinate effects and covariance must be modelled together or explicitly reviewed."
+  ],
+  "repeatability_component_ids": [],
+  "repeatability_component_scope_evidence_reference": null
+}
