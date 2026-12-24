@@ -1,0 +1,1088 @@
+{
+  "case": "compact_v2_mecanum_base_clearance_audit_v1",
+  "status": "EXACT_GEOMETRY_INTERFERENCES_FOUND",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_packaging_study_v1.blend",
+  "units": "mm",
+  "mecanum_candidate_mesh_count": 176,
+  "candidate_roles": {
+    "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY": 8,
+    "HOLLOW_BARREL_MECANUM_ROLLER_PROXY": 72,
+    "HOLLOW_MECANUM_HUB_SLEEVE_PROXY": 8,
+    "MECANUM_SIDE_PLATE_PROXY": 16,
+    "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION": 72
+  },
+  "candidate_object_names_unique": true,
+  "base_obstruction_mesh_count": 16,
+  "gearbox_controller_envelope_count": 16,
+  "total_obstruction_mesh_count": 32,
+  "positive_aabb_candidate_pair_count": 80,
+  "exact_boolean_pair_count": 80,
+  "exact_positive_intersection_pair_count": 56,
+  "self_pairs_evaluated": 0,
+  "maximum_exact_intersection_mm3": 14497.759001963806,
+  "interpretation": "Exact positive-volume interference pairs are evaluated using unique Mecanum component objects only; self-pairs and gearbox/controller objects as candidates are excluded. Boolean mesh-local volume is transformed to world volume using the object matrix determinant before conversion to mm3. This does not assess deflection, operating clearance, bearing loads, cable routing, roller contact or manufacturing tolerances.",
+  "checks": {
+    "all_eight_wheels_contribute_candidate_meshes": true,
+    "candidate_meshes_present": true,
+    "candidate_objects_are_unique_and_not_obstructions": true,
+    "base_obstruction_set_present": true,
+    "all_aabb_candidate_pairs_exactly_checked": true,
+    "no_exact_positive_interference_above_1e_6mm3": false
+  },
+  "authorizations": {
+    "wheel_packaging_released": false,
+    "operating_clearance_accepted": false,
+    "bearing_and_roller_load_capacity_approved": false,
+    "traction_and_braking_approved": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false
+  },
+  "limitations": [
+    "The AABB screen is conservative; exact Boolean is evaluated only for pairs with positive AABB overlap.",
+    "All component geometries remain non-physical packaging proxies. The 94mm diameter and 49.23mm width remain greater than the original 90mm x 44mm wheel envelope.",
+    "No running clearance margin, elastic deflection, roller load, bearing support, cable, seal, lubrication or service accessibility is analysed.",
+    "No structural, fatigue, traction, braking, obstacle, floor discontinuity, safety or manufacturing validation is included."
+  ],
+  "pairs": [
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000074,
+        20.000052
+      ],
+      "exact_intersection_volume_mm3": 14497.759001963806,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Front | 13",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000072
+      ],
+      "exact_intersection_volume_mm3": 4531.036737323756,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000066,
+        20.000037
+      ],
+      "exact_intersection_volume_mm3": 14497.723279028407,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Front | 18",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000046
+      ],
+      "exact_intersection_volume_mm3": 4531.017681025776,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000074,
+        20.000052
+      ],
+      "exact_intersection_volume_mm3": 14497.758999592244,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Front | 23",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000072
+      ],
+      "exact_intersection_volume_mm3": 4531.047125090783,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000066,
+        20.000037
+      ],
+      "exact_intersection_volume_mm3": 14497.723273027088,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Front | 8",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000046
+      ],
+      "exact_intersection_volume_mm3": 4531.029366815369,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000074,
+        20.000052
+      ],
+      "exact_intersection_volume_mm3": 14497.759001963806,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Rear | 13",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000072
+      ],
+      "exact_intersection_volume_mm3": 4531.036737323756,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000066,
+        20.000037
+      ],
+      "exact_intersection_volume_mm3": 14497.723279028407,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Rear | 18",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000046
+      ],
+      "exact_intersection_volume_mm3": 4531.017681025776,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000074,
+        20.000052
+      ],
+      "exact_intersection_volume_mm3": 14497.758999592244,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Rear | 23",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000072
+      ],
+      "exact_intersection_volume_mm3": 4531.047125090783,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        40.000066,
+        20.000037
+      ],
+      "exact_intersection_volume_mm3": 14497.723273027088,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "mecanum_role": "CONTINUOUS_OUTPUT_SHAFT_PACKAGING_PROXY",
+      "obstruction_object": "GEARBOX_ENVELOPE | Rear | 8",
+      "obstruction_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+      "aabb_overlap_xyz_mm": [
+        22.000074,
+        13.000026,
+        19.000046
+      ],
+      "exact_intersection_volume_mm3": 4531.029366815369,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027981
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760836
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        21.54348
+      ],
+      "exact_intersection_volume_mm3": 29.177478101619,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 6.173141275671,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025176,
+        16.402707
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019886,
+        4.158963
+      ],
+      "exact_intersection_volume_mm3": 29.177463464137,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760854
+      ],
+      "exact_intersection_volume_mm3": 29.177446132344,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027996
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760851
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015639,
+        21.543495
+      ],
+      "exact_intersection_volume_mm3": 29.177333623517,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015639,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 6.17275515082,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025161,
+        16.402693
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019871,
+        4.158949
+      ],
+      "exact_intersection_volume_mm3": 29.177311212317,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760841
+      ],
+      "exact_intersection_volume_mm3": 29.177297494475,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.027992,
+        35.027981
+      ],
+      "exact_intersection_volume_mm3": 29.17699452652,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.025251,
+        6.760836
+      ],
+      "exact_intersection_volume_mm3": 29.177004122119,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.01561,
+        21.54348
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.01561,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 6.664821765207,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025131,
+        16.402707
+      ],
+      "exact_intersection_volume_mm3": 29.177012163985,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019842,
+        4.158963
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.025251,
+        30.760854
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027996
+      ],
+      "exact_intersection_volume_mm3": 29.177434290891,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760851
+      ],
+      "exact_intersection_volume_mm3": 29.177449609592,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        21.543495
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 6.665402426435,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025176,
+        16.402693
+      ],
+      "exact_intersection_volume_mm3": 29.177456435779,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019886,
+        4.158949
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760841
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027981
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760836
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        21.54348
+      ],
+      "exact_intersection_volume_mm3": 29.177478101619,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 6.173141275671,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025176,
+        16.402707
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019886,
+        4.158963
+      ],
+      "exact_intersection_volume_mm3": 29.177463464137,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760854
+      ],
+      "exact_intersection_volume_mm3": 29.177446132344,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027996
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760851
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015639,
+        21.543495
+      ],
+      "exact_intersection_volume_mm3": 29.177333623517,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015639,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 6.17275515082,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025161,
+        16.402693
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019871,
+        4.158949
+      ],
+      "exact_intersection_volume_mm3": 29.177311212317,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760841
+      ],
+      "exact_intersection_volume_mm3": 29.177297494475,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.027992,
+        35.027981
+      ],
+      "exact_intersection_volume_mm3": 29.17699452652,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.025251,
+        6.760836
+      ],
+      "exact_intersection_volume_mm3": 29.177004122119,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.01561,
+        21.54348
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.01561,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 6.664821765207,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025131,
+        16.402707
+      ],
+      "exact_intersection_volume_mm3": 29.177012163985,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019842,
+        4.158963
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.025251,
+        30.760854
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        3.000021,
+        4.028022,
+        35.027996
+      ],
+      "exact_intersection_volume_mm3": 29.177434290891,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        6.760851
+      ],
+      "exact_intersection_volume_mm3": 29.177449609592,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        21.543495
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        19.977689,
+        4.015654,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 6.665402426435,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        45.616031,
+        4.025176,
+        16.402693
+      ],
+      "exact_intersection_volume_mm3": 29.177456435779,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        51.313519,
+        4.019886,
+        4.158949
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+      "mecanum_role": "ROLLER_AXLE_PIN_PROXY_NO_BUSHING_OR_RETENTION",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        34.769058,
+        4.02528,
+        30.760841
+      ],
+      "exact_intersection_volume_mm3": 0.0,
+      "positive_exact_intersection_above_1e_6mm3": false
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613813,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 7121.129196974765,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Front | front_right | RIGHT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613798,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 7121.087895827,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613768,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 7120.455795386854,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Front | rear_right | RIGHT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Front_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613813,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 7120.576088925275,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Rear | front_left | LEFT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613813,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 7121.129196974765,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613798,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 7121.087895827,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Rear | rear_left | LEFT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_00",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613768,
+        42.000011
+      ],
+      "exact_intersection_volume_mm3": 7120.455795386854,
+      "positive_exact_intersection_above_1e_6mm3": true
+    },
+    {
+      "mecanum_object": "MECANUM_SIDE_PLATE | Rear | rear_right | RIGHT",
+      "mecanum_role": "MECANUM_SIDE_PLATE_PROXY",
+      "obstruction_object": "Rear_Compact_v2_Base_03",
+      "obstruction_role": "REFERENCE_OR_BASE_COMPONENT",
+      "aabb_overlap_xyz_mm": [
+        94.000101,
+        2.613813,
+        42.000012
+      ],
+      "exact_intersection_volume_mm3": 7120.576088925275,
+      "positive_exact_intersection_above_1e_6mm3": true
+    }
+  ]
+}
