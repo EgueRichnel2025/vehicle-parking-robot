@@ -1,0 +1,249 @@
+import importlib.util
+import math
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "simulation/experiments/mechanical-design/tr24x5_v3_uncertainty_evidence_normalizer_v1.py"
+SPEC = importlib.util.spec_from_file_location("uncertainty_evidence_normalizer", SCRIPT)
+MODEL = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODEL)
+
+
+def _model():
+    return {
+        "schema": MODEL.SOURCE_MODEL_SCHEMA,
+        "source_blocks": [{
+            "source_id": "calibration-shared",
+            "within_block_relationship": "INDEPENDENT_SOURCE_PARAMETERS",
+            "source_parameter_ids": ["offset_x", "scale_factor"],
+            "source_parameter_units": ["mm", "ppm"],
+            "source_standard_uncertainties": [0.2, 0.5],
+        }],
+    }
+
+
+def _record(parameter_id, unit, value, kind="STANDARD_UNCERTAINTY", **extra):
+    record = {
+        "evidence_record_id": f"evidence-{parameter_id}",
+        "source_id": "calibration-shared",
+        "source_parameter_id": parameter_id,
+        "evidence_type": "CALIBRATION_CERTIFICATE",
+        "evidence_reference": "certificates/tracker-001.pdf",
+        "document_locator": "page 3, table 2",
+        "unit": unit,
+        "reported_uncertainty": value,
+        "reported_uncertainty_kind": kind,
+        "coverage_factor": None,
+        "distribution_model": None,
+        "distribution_assumption_evidence_reference": None,
+        "assessed_by": "Metrology reviewer",
+        "assessed_on": "2026-12-24",
+    }
+    record.update(extra)
+    return record
+
+
+def _batch(source, records):
+    return {
+        "schema": MODEL.SCHEMA,
+        "source_model_reference": "models/registration-uncertainty.json",
+        "source_model_sha256": MODEL.canonical_sha256(source),
+        "review_authority": "Metrology reviewer",
+        "evidence_records": records,
+    }
+
+
+def _valid():
+    source = _model()
+    records = [
+        _record("offset_x", "mm", 0.2),
+        _record("scale_factor", "ppm", 0.5),
+    ]
+    return source, _batch(source, records)
+
+
+def test_standard_uncertainty_is_preserved_without_conversion():
+    value, derivation = MODEL.normalize_reported_uncertainty(_record("offset_x", "mm", 0.2))
+    assert value == 0.2
+    assert derivation == "IDENTITY_STANDARD_UNCERTAINTY"
+
+
+def test_expanded_uncertainty_is_divided_by_documented_coverage_factor():
+    record = _record("offset_x", "mm", 0.4, "EXPANDED_UNCERTAINTY", coverage_factor=2.0)
+    value, derivation = MODEL.normalize_reported_uncertainty(record)
+    assert value == pytest.approx(0.2)
+    assert derivation == "DIVIDE_EXPANDED_UNCERTAINTY_BY_COVERAGE_FACTOR"
+
+
+def test_rectangular_and_triangular_bounds_require_explicit_assumptions():
+    rectangular = _record(
+        "offset_x", "mm", 0.3, "MAXIMUM_ERROR_BOUND",
+        distribution_model="RECTANGULAR",
+        distribution_assumption_evidence_reference="procedure/uncertainty-model#rectangular",
+    )
+    triangular = dict(rectangular, distribution_model="TRIANGULAR", distribution_assumption_evidence_reference="procedure/uncertainty-model#triangular")
+    rect_u, _ = MODEL.normalize_reported_uncertainty(rectangular)
+    tri_u, _ = MODEL.normalize_reported_uncertainty(triangular)
+    assert rect_u == pytest.approx(0.3 / math.sqrt(3.0))
+    assert tri_u == pytest.approx(0.3 / math.sqrt(6.0))
+
+
+def test_bound_without_distribution_evidence_is_rejected():
+    record = _record("offset_x", "mm", 0.3, "MAXIMUM_ERROR_BOUND", distribution_model="RECTANGULAR")
+    value, error = MODEL.normalize_reported_uncertainty(record)
+    assert value is None
+    assert error == "MAXIMUM_ERROR_BOUND_REQUIRES_DISTRIBUTION_ASSUMPTION_EVIDENCE"
+
+
+def test_expanded_uncertainty_without_factor_is_rejected():
+    record = _record("offset_x", "mm", 0.3, "EXPANDED_UNCERTAINTY")
+    value, error = MODEL.normalize_reported_uncertainty(record)
+    assert value is None
+    assert error == "EXPANDED_UNCERTAINTY_REQUIRES_FINITE_POSITIVE_COVERAGE_FACTOR"
+
+
+def test_evidence_batch_matches_source_parameter_standard_uncertainties():
+    source, batch = _valid()
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["normalized_record_count"] == 2
+    assert result["normalized_records"][0]["standard_uncertainty"] == 0.2
+    assert result["source_model_sha256"] == batch["source_model_sha256"]
+
+
+def test_expanded_and_bound_conversions_are_reconciled_against_source_model():
+    source = _model()
+    source["source_blocks"][0]["source_standard_uncertainties"] = [0.2, 0.4 / 2.0]
+    records = [
+        _record("offset_x", "mm", 0.4, "EXPANDED_UNCERTAINTY", coverage_factor=2.0),
+        _record(
+            "scale_factor", "ppm", 0.4, "MAXIMUM_ERROR_BOUND",
+            distribution_model="RECTANGULAR",
+            distribution_assumption_evidence_reference="specification/model#bound-assumption",
+        ),
+    ]
+    source["source_blocks"][0]["source_standard_uncertainties"][1] = 0.4 / math.sqrt(3.0)
+    result = MODEL.normalize_uncertainty_evidence_batch(_batch(source, records), source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert result["expanded_uncertainty_conversion_count"] == 1
+    assert result["maximum_error_bound_conversion_count"] == 1
+
+
+def test_missing_parameter_evidence_blocks_full_batch():
+    source, batch = _valid()
+    batch["evidence_records"].pop()
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "evidence_for_source_parameter[calibration-shared:scale_factor]" in result["missing"]
+
+
+def test_unit_mismatch_is_rejected():
+    source, batch = _valid()
+    batch["evidence_records"][0]["unit"] = "inch"
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "SOURCE_PARAMETER_UNIT_MISMATCH:calibration-shared:offset_x" in result["issues"]
+
+
+def test_duplicate_evidence_for_same_parameter_is_rejected():
+    source, batch = _valid()
+    duplicate = dict(batch["evidence_records"][0], evidence_record_id="evidence-duplicate")
+    batch["evidence_records"].append(duplicate)
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "DUPLICATE_UNCERTAINTY_EVIDENCE_FOR_SOURCE_PARAMETER:calibration-shared:offset_x" in result["issues"]
+
+
+def test_source_model_hash_mismatch_is_rejected():
+    source, batch = _valid()
+    batch["source_model_sha256"] = "0" * 64
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "UNCERTAINTY_EVIDENCE_SOURCE_MODEL_HASH_MISMATCH" in result["issues"]
+
+
+def test_normalized_value_must_match_source_model_parameter():
+    source, batch = _valid()
+    batch["evidence_records"][0]["reported_uncertainty"] = 0.25
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert "NORMALIZED_EVIDENCE_DOES_NOT_MATCH_SOURCE_MODEL:calibration-shared:offset_x" in result["issues"]
+
+
+def test_full_covariance_diagonal_is_reconciled_without_inventing_correlations():
+    source = {
+        "schema": MODEL.SOURCE_MODEL_SCHEMA,
+        "source_blocks": [{
+            "source_id": "calibration-shared",
+            "within_block_relationship": "FULL_COVARIANCE_MATRIX",
+            "source_parameter_ids": ["offset_x", "scale_factor"],
+            "source_parameter_units": ["mm", "ppm"],
+            "source_covariance_matrix": [[0.04, 0.03], [0.03, 0.25]],
+        }],
+    }
+    records = [_record("offset_x", "mm", 0.2), _record("scale_factor", "ppm", 0.5)]
+    result = MODEL.normalize_uncertainty_evidence_batch(_batch(source, records), source)
+    assert result["status"] == "NORMALIZED_EVIDENCE_MATCHES_SOURCE_MODEL_REVIEW_REQUIRED"
+    assert source["source_blocks"][0]["source_covariance_matrix"][0][1] == 0.03
+
+
+def test_nonfinite_and_nonpositive_reported_uncertainties_are_rejected():
+    for value in (0.0, -0.1, float("nan"), float("inf"), True):
+        record = _record("offset_x", "mm", value)
+        normalized, error = MODEL.normalize_reported_uncertainty(record)
+        assert normalized is None
+        assert error == "REPORTED_UNCERTAINTY_MUST_BE_FINITE_AND_POSITIVE"
+
+
+def test_blank_evidence_batch_template_is_intentionally_non_passing():
+    import json
+
+    path = ROOT / "simulation/inputs/mechanical-design/tr24x5_v3_uncertainty_evidence_batch_input_template_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["schema"] == MODEL.SCHEMA
+    assert data["source_model_sha256"] is None
+    assert data["evidence_records"] == []
+    instructions = " ".join(data["instructions"]).lower()
+    assert "u = a/sqrt(3)" in instructions
+    assert "u = a/sqrt(6)" in instructions
+    assert "off-diagonal covariance" in instructions
+
+
+def test_unhashable_distribution_declaration_is_rejected_without_crashing():
+    record = _record(
+        "offset_x", "mm", 0.3, "MAXIMUM_ERROR_BOUND",
+        distribution_model={"shape": "RECTANGULAR"},
+        distribution_assumption_evidence_reference="procedure/uncertainty-model#rectangular",
+    )
+    value, error = MODEL.normalize_reported_uncertainty(record)
+    assert value is None
+    assert error == "MAXIMUM_ERROR_BOUND_REQUIRES_RECTANGULAR_OR_TRIANGULAR_DISTRIBUTION"
+
+
+def test_extremely_large_numeric_values_are_rejected_without_overflow():
+    record = _record("offset_x", "mm", 10**10000)
+    value, error = MODEL.normalize_reported_uncertainty(record)
+    assert value is None
+    assert error == "REPORTED_UNCERTAINTY_MUST_BE_FINITE_AND_POSITIVE"
+
+
+def test_conversion_that_underflows_to_zero_is_rejected():
+    record = _record("offset_x", "mm", 1e-300, "EXPANDED_UNCERTAINTY", coverage_factor=1e300)
+    value, error = MODEL.normalize_reported_uncertainty(record)
+    assert value is None
+    assert error == "NORMALIZED_STANDARD_UNCERTAINTY_MUST_BE_FINITE_AND_POSITIVE"
+    source = _model()
+    source["source_blocks"][0]["source_standard_uncertainties"] = [0.2, 0.5]
+    batch = _batch(source, [
+        record,
+        _record("scale_factor", "ppm", 0.5),
+    ])
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "INVALID_UNCERTAINTY_EVIDENCE_BATCH"
+    assert any("NORMALIZED_STANDARD_UNCERTAINTY_MUST_BE_FINITE_AND_POSITIVE" in issue for issue in result["issues"])
+
+
+def test_missing_evidence_record_identifier_is_reported_without_crashing():
+    source, batch = _valid()
+    batch["evidence_records"][0]["evidence_record_id"] = None
+    result = MODEL.normalize_uncertainty_evidence_batch(batch, source)
+    assert result["status"] == "BLOCKED_INCOMPLETE_UNCERTAINTY_EVIDENCE_BATCH"
+    assert "evidence_records[0].evidence_record_id" in result["missing"]
