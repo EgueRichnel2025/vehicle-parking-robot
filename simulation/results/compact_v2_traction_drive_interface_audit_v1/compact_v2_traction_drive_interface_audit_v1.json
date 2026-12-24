@@ -1,0 +1,1595 @@
+{
+  "case": "compact_v2_traction_drive_interface_audit_v1",
+  "status": "BLOCKED_AXLE_TO_HUB_CONTINUITY_AND_CONTROLLER_PACKAGING",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_platforms_only_v1.blend",
+  "source_scene_sha256": "dc58f8c5c8771c3b6f9a8398a79975cf7667e6b2162a8775f63c7db24ef8e15a",
+  "source_builder": "cad/robot/builders/build_robot_compact_v2.py",
+  "source_builder_sha256": "88e3e0e7bc84081fbf7cf799b53ab9505156647e9385e0c2609e29f46a0bfca0",
+  "units": "mm",
+  "scope": "Read-only native mesh inventory and conservative AABB interface screen for the eight compact V2 traction-drive corners in the two-robot system.",
+  "platform_base_actual_cad_collection_objects": 56,
+  "traction_corner_count": 8,
+  "drive_component_object_count": 40,
+  "builder_classification": {
+    "motor_gearbox_created_as_box_envelope": true,
+    "motor_controller_created_as_box_envelope": true,
+    "traction_motor_catalogue_reference_present": false,
+    "actual_motor_internal_geometry_present": false,
+    "output_bearing_geometry_present": false,
+    "wheel_bearing_geometry_present": false,
+    "hub_bore_or_keyway_geometry_present": false,
+    "axial_retention_geometry_present": false
+  },
+  "system_summary": {
+    "axle_to_hub_axial_gap_corner_count": 8,
+    "axle_to_hub_gap_min_mm": 31.000003,
+    "axle_to_hub_gap_max_mm": 31.000003,
+    "axle_to_hub_gap_consistent_at_31mm": true,
+    "candidate_shaft_controller_aabb_conflict_corner_count": 8
+  },
+  "findings": [
+    "The two compact platforms contain eight traction-drive corner proxy groups; each group has one drive-wheel cylinder, one solid hub cylinder, one motor/gearbox envelope box, one controller envelope box and one short axle cylinder.",
+    "The existing \u00d822 x 46 mm axle proxy ends 31 mm before the inboard face of the \u00d838 x 8 mm hub proxy at all eight corners. The current geometry therefore does not provide a continuous axle-to-hub path.",
+    "A continuous shaft candidate spanning the gearbox output face to the hub outer face overlaps the current controller envelope in the conservative AABB screen at all corners; the controller packaging must be resolved before adding that shaft.",
+    "The wheel and hub are modeled as solid cylinders, not as a bored wheel/rim and annular hub. No shaft bore, keyed/splined engagement, wheel bearing, gearbox output bearing, coupling, axial retention or fastener is present in the compact V2 builder.",
+    "The motor/gearbox and controller are generic rectangular envelope proxies generated as boxes. No traction motor supplier/model, rated torque, speed, voltage, power, gear ratio, efficiency, thermal duty or braking spec is selected by the compact V2 builder."
+  ],
+  "corners": [
+    {
+      "robot": "Front",
+      "corner_base_index": 8,
+      "corner_id": "front_corner_8",
+      "side_sign_y": 1,
+      "object_names": {
+        "wheel": "Front_Compact_v2_Base_08",
+        "hub": "Front_Compact_v2_Base_09",
+        "gearbox_envelope": "Front_Compact_v2_Base_10",
+        "controller_envelope": "Front_Compact_v2_Base_11",
+        "axle": "Front_Compact_v2_Base_12"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1225.000024,
+            148.000017,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            -1134.999871,
+            192.000031,
+            90.000041
+          ],
+          "size_xyz_mm": [
+            90.000153,
+            44.000014,
+            90.000021
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            170.000024,
+            45.000031
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1199.000001,
+            180.000022,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            -1160.999894,
+            188.000023,
+            64.000033
+          ],
+          "size_xyz_mm": [
+            38.000107,
+            8.000001,
+            38.000005
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            184.000023,
+            45.000031
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            -1222.499967,
+            60.999993,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            -1137.499928,
+            103.000008,
+            53.000025
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000015,
+            38.000014
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            82.0,
+            34.000018
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            -1214.999914,
+            64.999998,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            -1144.999981,
+            99.000007,
+            60.000025
+          ],
+          "size_xyz_mm": [
+            69.999933,
+            34.000009,
+            6.000009
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            82.000002,
+            57.000021
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1190.999985,
+            103.0,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            -1168.99991,
+            149.000019,
+            56.000028
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000019,
+            22.000008
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            126.00001,
+            45.000024
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000153,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.000107,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000075,
+        "axle_axial_length": 46.000019,
+        "gearbox_envelope_xyz": [
+          85.000039,
+          42.000015,
+          38.000014
+        ],
+        "controller_envelope_xyz": [
+          69.999933,
+          34.000009,
+          6.000009
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          90.000008,
+          188.000023
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000075,
+          8.999999,
+          2.000012
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": 0.0
+          },
+          "axle": {
+            "x_mm": 0.0,
+            "z_mm": -7e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 0.0,
+            "z_mm": -11.000013
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 11.99999
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 13,
+      "corner_id": "front_corner_13",
+      "side_sign_y": -1,
+      "object_names": {
+        "wheel": "Front_Compact_v2_Base_13",
+        "hub": "Front_Compact_v2_Base_14",
+        "gearbox_envelope": "Front_Compact_v2_Base_15",
+        "controller_envelope": "Front_Compact_v2_Base_16",
+        "axle": "Front_Compact_v2_Base_17"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1225.000024,
+            -192.000046,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            -1134.99999,
+            -148.000032,
+            89.999996
+          ],
+          "size_xyz_mm": [
+            90.000034,
+            44.000014,
+            90.000022
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -170.000039,
+            44.999985
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1199.000001,
+            -188.000038,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            -1161.000013,
+            -180.000037,
+            63.999988
+          ],
+          "size_xyz_mm": [
+            37.999988,
+            8.000001,
+            38.00001
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -184.000037,
+            44.999983
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            -1222.499967,
+            -103.00003,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            -1137.499928,
+            -61.000016,
+            53.000003
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000014,
+            38.000015
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            -82.000023,
+            33.999995
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            -1215.000033,
+            -99.000029,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            -1144.999981,
+            -65.00002,
+            60.000002
+          ],
+          "size_xyz_mm": [
+            70.000052,
+            34.000009,
+            6.000008
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -82.000024,
+            56.999998
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1190.999985,
+            -149.000034,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            -1168.99991,
+            -103.000022,
+            55.999994
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000012,
+            22.000007
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            -126.000028,
+            44.99999
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000034,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.00001,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000075,
+        "axle_axial_length": 46.000012,
+        "gearbox_envelope_xyz": [
+          85.000039,
+          42.000014,
+          38.000015
+        ],
+        "controller_envelope_xyz": [
+          70.000052,
+          34.000009,
+          6.000008
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          -188.000038,
+          -90.00003
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000075,
+          8.999999,
+          1.999999
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": -2e-06
+          },
+          "axle": {
+            "x_mm": 6e-05,
+            "z_mm": 5e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 6e-05,
+            "z_mm": -10.99999
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 12.000013
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 18,
+      "corner_id": "front_corner_18",
+      "side_sign_y": 1,
+      "object_names": {
+        "wheel": "Front_Compact_v2_Base_18",
+        "hub": "Front_Compact_v2_Base_19",
+        "gearbox_envelope": "Front_Compact_v2_Base_20",
+        "controller_envelope": "Front_Compact_v2_Base_21",
+        "axle": "Front_Compact_v2_Base_22"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1585.000038,
+            148.000047,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            -1495.000005,
+            192.000061,
+            90.000041
+          ],
+          "size_xyz_mm": [
+            90.000033,
+            44.000014,
+            90.000021
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            170.000054,
+            45.000031
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1559.000015,
+            180.000052,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            -1521.000028,
+            188.000053,
+            64.000033
+          ],
+          "size_xyz_mm": [
+            37.999987,
+            8.000001,
+            38.000005
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            184.000053,
+            45.000031
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            -1582.5001,
+            61.000027,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            -1497.500062,
+            103.000045,
+            53.000025
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000018,
+            38.000014
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            82.000036,
+            34.000018
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            -1575.000048,
+            65.000035,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            -1504.999995,
+            99.000044,
+            60.000025
+          ],
+          "size_xyz_mm": [
+            70.000053,
+            34.000009,
+            6.000009
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            82.000039,
+            57.000021
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1551.000118,
+            103.000037,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            -1529.000044,
+            149.000049,
+            56.000028
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000012,
+            22.000008
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            126.000043,
+            45.000024
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000033,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.000005,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000074,
+        "axle_axial_length": 46.000012,
+        "gearbox_envelope_xyz": [
+          85.000038,
+          42.000018,
+          38.000014
+        ],
+        "controller_envelope_xyz": [
+          70.000053,
+          34.000009,
+          6.000009
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          90.000045,
+          188.000053
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000074,
+          8.999999,
+          2.000012
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": 0.0
+          },
+          "axle": {
+            "x_mm": -5.9e-05,
+            "z_mm": -7e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": -5.9e-05,
+            "z_mm": -11.000013
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 11.99999
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 23,
+      "corner_id": "front_corner_23",
+      "side_sign_y": -1,
+      "object_names": {
+        "wheel": "Front_Compact_v2_Base_23",
+        "hub": "Front_Compact_v2_Base_24",
+        "gearbox_envelope": "Front_Compact_v2_Base_25",
+        "controller_envelope": "Front_Compact_v2_Base_26",
+        "axle": "Front_Compact_v2_Base_27"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1585.000157,
+            -192.000017,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            -1495.000005,
+            -148.000002,
+            89.999996
+          ],
+          "size_xyz_mm": [
+            90.000152,
+            44.000015,
+            90.000022
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -170.00001,
+            44.999985
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1559.000134,
+            -188.000008,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            -1521.000028,
+            -180.000007,
+            63.999988
+          ],
+          "size_xyz_mm": [
+            38.000106,
+            8.000001,
+            38.00001
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -184.000008,
+            44.999983
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            -1582.5001,
+            -103.0,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            -1497.500062,
+            -60.999986,
+            53.000003
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000014,
+            38.000015
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -81.999993,
+            33.999995
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            -1575.000048,
+            -98.999992,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            -1505.000114,
+            -64.999983,
+            60.000002
+          ],
+          "size_xyz_mm": [
+            69.999934,
+            34.000009,
+            6.000008
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -81.999988,
+            56.999998
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1551.000118,
+            -149.000004,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            -1529.000044,
+            -102.999993,
+            55.999994
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000011,
+            22.000007
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -125.999999,
+            44.99999
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000152,
+        "wheel_axial_width": 44.000015,
+        "hub_outer_diameter": 38.000106,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000074,
+        "axle_axial_length": 46.000011,
+        "gearbox_envelope_xyz": [
+          85.000038,
+          42.000014,
+          38.000015
+        ],
+        "controller_envelope_xyz": [
+          69.999934,
+          34.000009,
+          6.000008
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 7e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          -188.000008,
+          -90.0
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000074,
+          8.999992,
+          1.999999
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999992,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": -2e-06
+          },
+          "axle": {
+            "x_mm": 0.0,
+            "z_mm": 5e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 0.0,
+            "z_mm": -10.99999
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 12.000013
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 8,
+      "corner_id": "rear_corner_8",
+      "side_sign_y": 1,
+      "object_names": {
+        "wheel": "Rear_Compact_v2_Base_08",
+        "hub": "Rear_Compact_v2_Base_09",
+        "gearbox_envelope": "Rear_Compact_v2_Base_10",
+        "controller_envelope": "Rear_Compact_v2_Base_11",
+        "axle": "Rear_Compact_v2_Base_12"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1495.000005,
+            148.000017,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            1585.000157,
+            192.000031,
+            90.000041
+          ],
+          "size_xyz_mm": [
+            90.000152,
+            44.000014,
+            90.000021
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            170.000024,
+            45.000031
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1521.000028,
+            180.000022,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            1559.000134,
+            188.000023,
+            64.000033
+          ],
+          "size_xyz_mm": [
+            38.000106,
+            8.000001,
+            38.000005
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            184.000023,
+            45.000031
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            1497.500062,
+            60.999993,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            1582.5001,
+            103.000008,
+            53.000025
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000015,
+            38.000014
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            82.0,
+            34.000018
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            1505.000114,
+            64.999998,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            1575.000048,
+            99.000007,
+            60.000025
+          ],
+          "size_xyz_mm": [
+            69.999934,
+            34.000009,
+            6.000009
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            82.000002,
+            57.000021
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1529.000044,
+            103.0,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            1551.000118,
+            149.000019,
+            56.000028
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000019,
+            22.000008
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            126.00001,
+            45.000024
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000152,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.000106,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000074,
+        "axle_axial_length": 46.000019,
+        "gearbox_envelope_xyz": [
+          85.000038,
+          42.000015,
+          38.000014
+        ],
+        "controller_envelope_xyz": [
+          69.999934,
+          34.000009,
+          6.000009
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          90.000008,
+          188.000023
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000074,
+          8.999999,
+          2.000012
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": 0.0
+          },
+          "axle": {
+            "x_mm": 0.0,
+            "z_mm": -7e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 0.0,
+            "z_mm": -11.000013
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 11.99999
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 13,
+      "corner_id": "rear_corner_13",
+      "side_sign_y": -1,
+      "object_names": {
+        "wheel": "Rear_Compact_v2_Base_13",
+        "hub": "Rear_Compact_v2_Base_14",
+        "gearbox_envelope": "Rear_Compact_v2_Base_15",
+        "controller_envelope": "Rear_Compact_v2_Base_16",
+        "axle": "Rear_Compact_v2_Base_17"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1495.000005,
+            -192.000046,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            1585.000038,
+            -148.000032,
+            89.999996
+          ],
+          "size_xyz_mm": [
+            90.000033,
+            44.000014,
+            90.000022
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -170.000039,
+            44.999985
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1521.000028,
+            -188.000038,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            1559.000015,
+            -180.000037,
+            63.999988
+          ],
+          "size_xyz_mm": [
+            37.999987,
+            8.000001,
+            38.00001
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -184.000037,
+            44.999983
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            1497.500062,
+            -103.00003,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            1582.5001,
+            -61.000016,
+            53.000003
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000014,
+            38.000015
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            -82.000023,
+            33.999995
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            1504.999995,
+            -99.000029,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            1575.000048,
+            -65.00002,
+            60.000002
+          ],
+          "size_xyz_mm": [
+            70.000053,
+            34.000009,
+            6.000008
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -82.000024,
+            56.999998
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1529.000044,
+            -149.000034,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            1551.000118,
+            -103.000022,
+            55.999994
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000012,
+            22.000007
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            -126.000028,
+            44.99999
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000033,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.00001,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000074,
+        "axle_axial_length": 46.000012,
+        "gearbox_envelope_xyz": [
+          85.000038,
+          42.000014,
+          38.000015
+        ],
+        "controller_envelope_xyz": [
+          70.000053,
+          34.000009,
+          6.000008
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          -188.000038,
+          -90.00003
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000074,
+          8.999999,
+          1.999999
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": -2e-06
+          },
+          "axle": {
+            "x_mm": 5.9e-05,
+            "z_mm": 5e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 5.9e-05,
+            "z_mm": -10.99999
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 12.000013
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 18,
+      "corner_id": "rear_corner_18",
+      "side_sign_y": 1,
+      "object_names": {
+        "wheel": "Rear_Compact_v2_Base_18",
+        "hub": "Rear_Compact_v2_Base_19",
+        "gearbox_envelope": "Rear_Compact_v2_Base_20",
+        "controller_envelope": "Rear_Compact_v2_Base_21",
+        "axle": "Rear_Compact_v2_Base_22"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1134.99999,
+            148.000047,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            1225.000024,
+            192.000061,
+            90.000041
+          ],
+          "size_xyz_mm": [
+            90.000034,
+            44.000014,
+            90.000021
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            170.000054,
+            45.000031
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1161.000013,
+            180.000052,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            1199.000001,
+            188.000053,
+            64.000033
+          ],
+          "size_xyz_mm": [
+            37.999988,
+            8.000001,
+            38.000005
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            184.000053,
+            45.000031
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            1137.499928,
+            61.000027,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            1222.499967,
+            103.000045,
+            53.000025
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000018,
+            38.000014
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            82.000036,
+            34.000018
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            1144.999981,
+            65.000035,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            1215.000033,
+            99.000044,
+            60.000025
+          ],
+          "size_xyz_mm": [
+            70.000052,
+            34.000009,
+            6.000009
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            82.000039,
+            57.000021
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1168.99991,
+            103.000037,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            1190.999985,
+            149.000049,
+            56.000028
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000012,
+            22.000008
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            126.000043,
+            45.000024
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000034,
+        "wheel_axial_width": 44.000014,
+        "hub_outer_diameter": 38.000005,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000075,
+        "axle_axial_length": 46.000012,
+        "gearbox_envelope_xyz": [
+          85.000039,
+          42.000018,
+          38.000014
+        ],
+        "controller_envelope_xyz": [
+          70.000052,
+          34.000009,
+          6.000009
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 8e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          90.000045,
+          188.000053
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000075,
+          8.999999,
+          2.000012
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999999,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": 0.0
+          },
+          "axle": {
+            "x_mm": -6e-05,
+            "z_mm": -7e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": -6e-05,
+            "z_mm": -11.000013
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 11.99999
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 23,
+      "corner_id": "rear_corner_23",
+      "side_sign_y": -1,
+      "object_names": {
+        "wheel": "Rear_Compact_v2_Base_23",
+        "hub": "Rear_Compact_v2_Base_24",
+        "gearbox_envelope": "Rear_Compact_v2_Base_25",
+        "controller_envelope": "Rear_Compact_v2_Base_26",
+        "axle": "Rear_Compact_v2_Base_27"
+      },
+      "native_mesh_vertex_counts": {
+        "wheel": 160,
+        "hub": 160,
+        "gearbox_envelope": 24,
+        "controller_envelope": 24,
+        "axle": 160
+      },
+      "bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1134.999871,
+            -192.000017,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            1225.000024,
+            -148.000002,
+            89.999996
+          ],
+          "size_xyz_mm": [
+            90.000153,
+            44.000015,
+            90.000022
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -170.00001,
+            44.999985
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1160.999894,
+            -188.000008,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            1199.000001,
+            -180.000007,
+            63.999988
+          ],
+          "size_xyz_mm": [
+            38.000107,
+            8.000001,
+            38.00001
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -184.000008,
+            44.999983
+          ]
+        },
+        "gearbox_envelope": {
+          "min_xyz_mm": [
+            1137.499928,
+            -103.0,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            1222.499967,
+            -60.999986,
+            53.000003
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000014,
+            38.000015
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -81.999993,
+            33.999995
+          ]
+        },
+        "controller_envelope": {
+          "min_xyz_mm": [
+            1144.999981,
+            -98.999992,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            1214.999914,
+            -64.999983,
+            60.000002
+          ],
+          "size_xyz_mm": [
+            69.999933,
+            34.000009,
+            6.000008
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -81.999988,
+            56.999998
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1168.99991,
+            -149.000004,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            1190.999985,
+            -102.999993,
+            55.999994
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000011,
+            22.000007
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -125.999999,
+            44.99999
+          ]
+        }
+      },
+      "nominal_proxy_dimensions_mm": {
+        "wheel_outer_diameter": 90.000153,
+        "wheel_axial_width": 44.000015,
+        "hub_outer_diameter": 38.000107,
+        "hub_axial_width": 8.000001,
+        "axle_diameter": 22.000075,
+        "axle_axial_length": 46.000011,
+        "gearbox_envelope_xyz": [
+          85.000039,
+          42.000014,
+          38.000015
+        ],
+        "controller_envelope_xyz": [
+          69.999933,
+          34.000009,
+          6.000008
+        ]
+      },
+      "interface_diagnostics_mm": {
+        "existing_axle_to_hub_axial_gap": 31.000003,
+        "gearbox_to_axle_face_gap": 7e-06,
+        "hypothetical_continuous_shaft_bounds_y": [
+          -188.000008,
+          -90.0
+        ],
+        "hypothetical_shaft_controller_aabb_overlap_xyz": [
+          22.000075,
+          8.999992,
+          1.999999
+        ],
+        "hypothetical_shaft_controller_y_interval_gap": -8.999992,
+        "controller_clearance_screen_status": "AABB_OVERLAP",
+        "concentricity_errors_xz_mm": {
+          "hub": {
+            "x_mm": 0.0,
+            "z_mm": -2e-06
+          },
+          "axle": {
+            "x_mm": 0.0,
+            "z_mm": 5e-06
+          },
+          "gearbox_envelope": {
+            "x_mm": 0.0,
+            "z_mm": -10.99999
+          },
+          "controller_envelope": {
+            "x_mm": 0.0,
+            "z_mm": 12.000013
+          }
+        }
+      },
+      "checks": {
+        "wheel_hub_share_xz_axis_within_0p01mm": true,
+        "wheel_axle_share_xz_axis_within_0p01mm": true,
+        "hub_is_inside_wheel_axial_bounds": true,
+        "axle_to_hub_gap_closed": false,
+        "controller_clear_of_continuous_shaft_candidate": false
+      },
+      "all_interface_checks_passed": false,
+      "engineering_status": "BLOCKED_MISSING_SHAFT_HUB_BORE_OUTPUT_BEARING_AND_RETENTION_DEFINITION"
+    }
+  ],
+  "all_current_interfaces_accepted": false,
+  "authorizations": {
+    "traction_motor_selected": false,
+    "gear_ratio_selected": false,
+    "wheel_hub_fit_accepted": false,
+    "shaft_and_bearing_design_approved": false,
+    "axial_retention_approved": false,
+    "drive_torque_calculated_from_verified_loads": false,
+    "braking_and_fail_safe_hold_approved": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "All values are read from the existing compact V2 Blender scene and builder assumptions; none are physical measurements or selected manufacturing dimensions.",
+    "The hypothetical shaft overlap with the controller is a conservative AABB screen, not an exact Boolean collision result.",
+    "The 31 mm gap is a geometric omission in the current scene, not a target shaft extension length or accepted repair.",
+    "No material, fit class, shaft shoulder, output bearing, wheel bearing, coupling, spline/key, press fit, fastener, axial retention or motor specification is established.",
+    "No traction torque, wheel force, motor current, thermal duty, brake capacity, stability, fatigue, FEA or physical test is part of this audit."
+  ],
+  "next_step": "Resolve controller location and gearbox output/bearing interface, then define a measured or supplier-backed continuous axle/hub/wheel interface before generating a separate CAD scenario."
+}
