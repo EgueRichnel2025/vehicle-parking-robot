@@ -141,9 +141,35 @@ Le déroulé opérationnel des deux campagnes, les trois méthodes de mise en pa
 - Entrée : `simulation/inputs/mechanical-design/tr24x5_v3_cross_frame_repeatability_input_template_v1.json`
 - Estimateur : `simulation/experiments/mechanical-design/tr24x5_v3_cross_frame_repeatability_v1.py`
 - Tests : `tests/test_tr24x5_v3_cross_frame_repeatability.py`
+- Banc d’essai synthétique robuste : `simulation/experiments/mechanical-design/run_tr24x5_v3_robust_stress_scenarios_v1.py`
+- Tests du banc : `tests/test_tr24x5_v3_robust_stress_scenarios.py`
+- Résultats synthétiques : `simulation/results/tr24x5_v3_robust_stress_scenarios_v1/`
 
 ```bash
 python3 -m pytest -q tests/test_tr24x5_v3_cross_frame_repeatability.py
 ```
 
 Les données de test sont synthétiques. Elles vérifient l'algèbre, l'appariement par ID et les contrôles d'entrée ; elles ne constituent pas des mesures physiques du TR24×5 V3.
+
+## Banc d'essai synthétique OLS / Huber / RANSAC
+
+Le script `simulation/experiments/mechanical-design/run_tr24x5_v3_robust_stress_scenarios_v1.py` exécute cinq scénarios déterministes de 50 paires entièrement synthétiques. Il appelle le même estimateur et les mêmes validations chronologiques que le traitement normal ; il n'injecte aucune ligne dans une campagne réelle et n'altère pas les résultats de l'audit géométrique. Chaque scénario est évalué par OLS, Huber et RANSAC sur trois blocs chronologiques lorsque tous les prédicteurs sont disponibles. Les sorties comprennent les statuts par pli, les erreurs hors pli, le score par rapport à la moyenne d'entraînement propre au pli, et les diagnostics robustes calculés sur l'échantillon complet.
+
+| Scénario synthétique | OLS RMSE hors pli | Huber RMSE hors pli | RANSAC RMSE hors pli | Lecture limitée au scénario |
+|---|---:|---:|---:|---|
+| Référence sans perturbation ajoutée | 0,05684 mm | 0,06308 mm | 0,05731 mm | L'OLS est légèrement meilleur sur cette réalisation ; le coût et le gain robustes ne sont pas universels. |
+| Dérive quadratique progressive | 0,13051 mm | 0,13262 mm | 0,13762 mm | Les ajustements robustes ne corrigent pas une forme temporelle mal spécifiée. |
+| Changement vers des états de montage déjà observés | 0,27394 mm | 0,27530 mm | 0,27394 mm | Même avec des catégories connues, le saut physique peut dégrader les trois modèles. |
+| Nouvel état de setup absent du préfixe | Non agrégé | Non agrégé | Non agrégé | Premier pli bloqué par l'état inédit ; deux plis suivants calculables. Aucun score global sur seulement deux plis n'est publié. |
+| Perturbation isolée de la seule trame portail, paire P35 | 0,47816 mm | 0,09329 mm | 0,05870 mm | Huber réduit le poids de P35 à environ 0,093 ; RANSAC la place parmi les paires candidates non consensuelles. Toutes les paires test restent évaluées. |
+
+Reproduction :
+
+```bash
+python3 simulation/experiments/mechanical-design/run_tr24x5_v3_robust_stress_scenarios_v1.py
+python3 -m pytest -q tests/test_tr24x5_v3_robust_stress_scenarios.py
+```
+
+Les résultats sont exportés sous `simulation/results/tr24x5_v3_robust_stress_scenarios_v1/` en JSON détaillé et CSV de synthèse. Les tests fixent les comportements attendus du banc : les cinq cas doivent rester présents, un état inédit ne peut pas être appris avant son apparition, et la perturbation isolée doit rester dans le score test même lorsqu'elle est détectée en entraînement.
+
+Ces nombres quantifient uniquement le comportement logiciel face aux amplitudes et patterns construits dans le script. Ils ne sont ni des erreurs physiques estimées, ni des limites admissibles, ni un choix de méthode pour la campagne réelle. La dérive quadratique et les transitions de montage sont des signaux de défaut de spécification que la perte robuste ne sait pas nécessairement résoudre. Même le cas où RANSAC obtient le RMSE le plus bas ne suffit pas à autoriser l'exclusion d'une paire, l'adoption de RANSAC comme méthode primaire ou la correction d'une mesure. Tout diagnostic terrain doit être relié à des données natives, à une preuve de montage et à l'analyse métrologique.
