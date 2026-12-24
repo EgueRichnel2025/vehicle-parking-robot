@@ -82,6 +82,11 @@ def test_paired_campaign_estimates_cross_frame_covariance_by_pair_id_not_list_or
         "portal_global:P1:X", "portal_global:P1:Y", "portal_global:P1:Z",
     ]
     assert candidate["sample_covariance_rank_upper_bound"] == 3
+    assert candidate["sample_covariance_rank"] == 1
+    assert candidate["sample_covariance_rank_deficiency"] == 5
+    assert candidate["sample_covariance_rank_review_status"] == "RANK_DEFICIENT_REQUIRES_METROLOGIST_REVIEW"
+    assert candidate["minimum_paired_round_count_for_possible_full_rank"] == 7
+    assert candidate["sample_covariance_condition_number"] is None
     joint = np.asarray(candidate["joint_sample_covariance_mm2"])
     assert np.allclose(joint, joint.T)
     assert np.linalg.eigvalsh(joint).min() >= -1e-10
@@ -305,3 +310,34 @@ def test_acquisition_sequence_beyond_exact_float_integer_range_is_rejected():
     result = MODEL.estimate_paired_cross_frame_repeatability(data)
     assert result["candidate"] is None
     assert any(item.startswith("ACQUISITION_SEQUENCE_EXCEEDS_EXACT_FLOAT_INTEGER_RANGE:") for item in result["issues"])
+
+
+
+def test_full_rank_pair_set_reports_covariance_condition_number():
+    rng = np.random.default_rng(20261224)
+    pair_ids = tuple(f"PAIR-{index + 1}" for index in range(8))
+    data = {
+        "schema": MODEL.SCHEMA,
+        "campaign_id": "TR24-CROSS-FRAME-FULL-RANK-TEST",
+        "local_campaign": _campaign("LOCAL-FULL-RANK", MODEL.LOCAL_FRAME, "P1", (1, 2, 3), pair_ids),
+        "portal_global_campaign": _campaign("PORTAL-FULL-RANK", MODEL.PORTAL_FRAME, "P1", (3, 2, 1), pair_ids),
+        "pairing": {
+            "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "pairing_evidence_reference": "test-evidence/full-rank/pairing",
+            "paired_round_independence_evidence_reference": "test-evidence/full-rank/independence",
+        },
+    }
+    observations = rng.normal(size=(len(pair_ids), 6))
+    for index, pair_id in enumerate(pair_ids):
+        local_round = data["local_campaign"]["survey_rounds"][index]
+        portal_round = data["portal_global_campaign"]["survey_rounds"][index]
+        local_round["points"]["P1"] = observations[index, :3].tolist()
+        portal_round["points"]["P1"] = observations[index, 3:].tolist()
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    assert candidate["sample_covariance_rank"] == 6
+    assert candidate["sample_covariance_rank_deficiency"] == 0
+    assert candidate["sample_covariance_rank_review_status"] == "FULL_RANK_REQUIRES_METROLOGIST_REVIEW"
+    assert candidate["minimum_paired_round_count_for_possible_full_rank"] == 7
+    assert candidate["sample_covariance_condition_number"] is not None
+    assert candidate["sample_covariance_condition_number"] >= 1.0
+    assert candidate["promotion_status"] == "CANDIDATE_REQUIRES_METROLOGIST_REVIEW"

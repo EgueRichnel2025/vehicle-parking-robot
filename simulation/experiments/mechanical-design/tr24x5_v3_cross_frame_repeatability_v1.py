@@ -250,6 +250,18 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
     cross_covariance = covariance[:local_dimension, local_dimension:]
     cross_correlation = correlation[:local_dimension, local_dimension:]
     rank = int(np.linalg.matrix_rank(covariance))
+    maximum_eigenvalue = float(np.max(eigenvalues))
+    minimum_eigenvalue = float(np.min(eigenvalues))
+    covariance_condition_number = (
+        maximum_eigenvalue / minimum_eigenvalue
+        if rank == dimension and minimum_eigenvalue > 0.0
+        else None
+    )
+    rank_review_status = (
+        "RANK_DEFICIENT_REQUIRES_METROLOGIST_REVIEW"
+        if rank < dimension
+        else "FULL_RANK_REQUIRES_METROLOGIST_REVIEW"
+    )
 
     # Descriptive trend diagnostics help a reviewer assess stationarity. They do
     # not remove observations or apply an arbitrary pass/fail threshold.
@@ -328,6 +340,12 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "joint_coordinate_correlation_matrix": [[None if not math.isfinite(float(value)) else float(value) for value in row] for row in correlation],
         "sample_covariance_rank": rank,
         "sample_covariance_rank_upper_bound": min(sample_count - 1, dimension),
+        "sample_covariance_rank_deficiency": dimension - rank,
+        "sample_covariance_rank_review_status": rank_review_status,
+        "minimum_paired_round_count_for_possible_full_rank": dimension + 1,
+        "sample_covariance_minimum_eigenvalue_mm2": minimum_eigenvalue,
+        "sample_covariance_maximum_eigenvalue_mm2": maximum_eigenvalue,
+        "sample_covariance_condition_number": covariance_condition_number,
         "zero_observed_variance_parameter_indices": zero_variance_indices,
         "promotion_status": "BLOCKED_ZERO_OBSERVED_VARIANCE" if zero_variance_indices else "CANDIDATE_REQUIRES_METROLOGIST_REVIEW",
         "distribution_status": "NOT_ASSESSED",

@@ -30,7 +30,7 @@ Les définitions des axes, de l'origine et de la chiralité de chaque repère so
 
 ## Garde-fous et interprétation
 
-- Au moins deux paires complètes sont nécessaires. Le rang de la covariance ne peut pas dépasser `n - 1`; un résultat de rang faible ne devient pas une covariance de rang complet par ajout de zéros.
+- Au moins deux paires complètes sont nécessaires. Le rang de la covariance ne peut pas dépasser `n - 1`. Le résultat indique le déficit de rang, les valeurs propres minimale/maximale, le conditionnement (seulement si la matrice est de rang complet) et le nombre minimal de paires qui pourrait permettre ce rang (`dimension + 1`). Un déficit de rang reste explicite : aucune variance artificielle ni aucun terme diagonal ne sont ajoutés pour le combler. Le rang complet ne vaut pas validation métrologique et nécessite aussi une revue.
 - Une paire manquante, un datum absent, un `pair_id` dupliqué, un lot de coordonnées non fini, un changement de conditions intra-campagne, un repère inattendu ou une unité autre que `mm` bloque l'estimation.
 - Les identifiants de composantes locales et globales sont conservés. Une même composante primitive reçoit le même ID dans les deux campagnes et apparaît dans `shared_component_ids` ; elle ne doit pas être modélisée deux fois comme si elle était indépendante.
 - Une variance observée nulle bloque la promotion. Elle ne signifie jamais que l'incertitude réelle est nulle.
