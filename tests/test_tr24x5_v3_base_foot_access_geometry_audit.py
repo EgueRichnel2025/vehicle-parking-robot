@@ -109,6 +109,30 @@ def test_aabb_overlap_volume_overflow_is_reported_as_unavailable():
     assert result["aabb_overlap_volume_mm3"] is None
 
 
+def test_unrepresentable_aabb_intersection_extent_is_blocked():
+    check = valid_check()
+    check["access_region"]["bounds_min_xyz_mm"] = [-1e308, -1e308, -1e308]
+    check["access_region"]["bounds_max_xyz_mm"] = [1e308, 1e308, 1e308]
+    check["obstruction_region"]["bounds_min_xyz_mm"] = [-1e308, -1e308, -1e308]
+    check["obstruction_region"]["bounds_max_xyz_mm"] = [1e308, 1e308, 1e308]
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "AABB_DERIVED_GEOMETRY_NONFINITE" in result["issues"]
+    assert result["aabb_metrics"] is None
+
+
+def test_overlap_volume_overflow_never_turns_overlap_into_a_pass():
+    check = valid_check()
+    check["access_region"]["bounds_min_xyz_mm"] = [0, 0, 0]
+    check["access_region"]["bounds_max_xyz_mm"] = [1e200, 1e200, 1e200]
+    check["obstruction_region"]["bounds_min_xyz_mm"] = [1, 1, 1]
+    check["obstruction_region"]["bounds_max_xyz_mm"] = [1e200, 1e200, 1e200]
+    result = module().audit_check(check, "A", 0)
+    assert result["geometry_result"] == "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
+    assert result["aabb_metrics"]["relation"] == "AABB_OVERLAP"
+    assert result["aabb_metrics"]["aabb_overlap_volume_mm3"] is None
+
+
 def test_unrepresentable_aabb_separation_is_blocked_not_passed():
     check = valid_check()
     check["access_region"]["bounds_min_xyz_mm"] = [-1e308, -1e308, -1e308]
