@@ -29,6 +29,10 @@
   "invalid_repeatability_point_count": 0,
   "instrument_issues": [],
   "point_count": 0,
+  "repeatability_group_count": 0,
+  "repeatability_covariance_estimated_group_count": 0,
+  "repeatability_covariance_groups_with_zero_observed_variance_axes": 0,
+  "repeatability_covariance_not_computable_group_count": 0,
   "points_below_minimum_repetitions": 0,
   "records_exceeding_uncertainty_limit": 0,
   "records_outside_declared_coordinate_bounds": 0,
@@ -51,7 +55,9 @@
     "Estimated uncertainty is accepted as supplied with its basis and evidence; this script does not derive a metrological uncertainty budget.",
     "Repeatability groups require the same declared date, session, operator, instrument, method, operating-conditions reference and batch site. The audit cannot independently verify that those conditions were physically held constant or that the session was short.",
     "Measurements under changed conditions are not pooled as repeatability; this audit does not calculate intermediate precision or reproducibility.",
-    "Within-group coordinate spread is descriptive and is not a substitute for a measurement-system analysis or uncertainty evaluation.",
+    "Within-group covariance is estimated from repeated observations using the unbiased sample covariance (n-1). It describes within-session coordinate scatter only and does not include common calibration, datum, scale, alignment, thermal or other systematic effects.",
+    "The covariance of an arithmetic mean is reported as S/n, but it is applicable only when the registered coordinate is actually the arithmetic mean of the listed repeats and the observations can reasonably be treated as independent within that group.",
+    "No probability distribution or normality assumption is inferred from the repeatability sample covariance; an uncertainty source model requires separate technical review.",
     "Meeting declared data-quality limits is not metrology certification, geometric acceptance, structural validation, or engineering release."
   ]
 }
