@@ -44,6 +44,10 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_point_residuals_mm": [],
         "registration_local_datum_spread_index": None,
         "registration_portal_datum_spread_index": None,
+        "registration_local_datum_span_mm": None,
+        "registration_portal_datum_span_mm": None,
+        "registration_local_minimum_spacing_mm": None,
+        "registration_portal_minimum_spacing_mm": None,
     }
 
 
@@ -132,28 +136,43 @@ def _point3(value: Any) -> list[float] | None:
     return [float(item) for item in value]
 
 
-def _point_set_spread_index(points: list[list[float]]) -> float | None:
-    """Return max centroid-based double-area / point-set diameter squared.
+def _point_set_diagnostics(points: list[list[float]]) -> dict[str, float | None]:
+    """Return spread, physical span and minimum pair spacing for one datum set.
 
-    The dimensionless value describes datum-point spread without imposing an engineering
-    acceptance threshold. A value near zero indicates a nearly collinear point set; the value is
-    scale-, translation- and order-invariant. The calculation is quadratic in the point count.
-    ``None`` means there are too few points or no finite non-zero point-set span.
+    The dimensionless spread index is the maximum centroid-based double-area divided by the
+    point-set diameter squared. It has no engineering acceptance threshold. Span and minimum
+    spacing retain physical millimetres so reviewers can interpret the scale of the datum set.
     """
-    if len(points) < 3:
-        return None
-    span = max(
-        math.dist(points[first], points[second])
-        for first in range(len(points) - 1)
-        for second in range(first + 1, len(points))
-    )
-    if not math.isfinite(span) or span <= 0.0:
-        return None
-    centroid = [math.fsum(point[axis] for point in points) / len(points) for axis in range(3)]
+    diagnostics: dict[str, float | None] = {
+        "spread_index": None,
+        "span_mm": None,
+        "minimum_spacing_mm": None,
+    }
+    if len(points) < 2:
+        return diagnostics
+    span = 0.0
+    minimum_spacing = math.inf
+    for first in range(len(points) - 1):
+        for second in range(first + 1, len(points)):
+            distance = math.dist(points[first], points[second])
+            if not math.isfinite(distance):
+                return diagnostics
+            span = max(span, distance)
+            minimum_spacing = min(minimum_spacing, distance)
+    diagnostics["span_mm"] = span
+    diagnostics["minimum_spacing_mm"] = minimum_spacing
+    if len(points) < 3 or span <= 0.0:
+        return diagnostics
+    try:
+        centroid = [math.fsum(point[axis] for point in points) / len(points) for axis in range(3)]
+    except OverflowError:
+        return diagnostics
     normalized = [
         [(point[axis] - centroid[axis]) / span for axis in range(3)]
         for point in points
     ]
+    if not all(math.isfinite(value) for point in normalized for value in point):
+        return diagnostics
     maximum_double_area = 0.0
     for index_a in range(len(normalized) - 1):
         a = normalized[index_a]
@@ -165,7 +184,13 @@ def _point_set_spread_index(points: list[list[float]]) -> float | None:
                 a[0] * b[1] - a[1] * b[0],
             ]
             maximum_double_area = max(maximum_double_area, math.hypot(*cross))
-    return maximum_double_area
+    diagnostics["spread_index"] = maximum_double_area
+    return diagnostics
+
+
+def _point_set_spread_index(points: list[list[float]]) -> float | None:
+    """Return the dimensionless centroid-based datum spread index."""
+    return _point_set_diagnostics(points)["spread_index"]
 
 
 def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
@@ -188,6 +213,10 @@ def verify_transform_registration(
         "registration_point_residuals_mm": [],
         "registration_local_datum_spread_index": None,
         "registration_portal_datum_spread_index": None,
+        "registration_local_datum_span_mm": None,
+        "registration_portal_datum_span_mm": None,
+        "registration_local_minimum_spacing_mm": None,
+        "registration_portal_minimum_spacing_mm": None,
     }
     missing: list[str] = []
     issues: list[str] = []
@@ -236,11 +265,23 @@ def verify_transform_registration(
         issues.append("DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
     metrics["registration_point_count"] = len(local_points)
     metrics["registration_point_ids"] = point_ids
-    metrics["registration_local_datum_spread_index"] = _point_set_spread_index(local_points)
-    metrics["registration_portal_datum_spread_index"] = _point_set_spread_index(portal_points)
-    if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
+    local_diagnostics = _point_set_diagnostics(local_points)
+    portal_diagnostics = _point_set_diagnostics(portal_points)
+    metrics["registration_local_datum_spread_index"] = local_diagnostics["spread_index"]
+    metrics["registration_portal_datum_spread_index"] = portal_diagnostics["spread_index"]
+    metrics["registration_local_datum_span_mm"] = local_diagnostics["span_mm"]
+    metrics["registration_portal_datum_span_mm"] = portal_diagnostics["span_mm"]
+    metrics["registration_local_minimum_spacing_mm"] = local_diagnostics["minimum_spacing_mm"]
+    metrics["registration_portal_minimum_spacing_mm"] = portal_diagnostics["minimum_spacing_mm"]
+    local_spread = local_diagnostics["spread_index"]
+    portal_spread = portal_diagnostics["spread_index"]
+    if 3 <= len(local_points) and (
+        local_spread is None or local_spread <= 64.0 * math.ulp(1.0)
+    ):
         issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
-    if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
+    if 3 <= len(portal_points) and (
+        portal_spread is None or portal_spread <= 64.0 * math.ulp(1.0)
+    ):
         issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
     if len(local_points) < 3 or len(portal_points) < 3:
         missing.append("at_least_three_valid_non_collinear_registration_point_pairs")
@@ -369,6 +410,10 @@ def parse_bounds(
                 "registration_point_residuals_mm": [],
                 "registration_local_datum_spread_index": None,
                 "registration_portal_datum_spread_index": None,
+                "registration_local_datum_span_mm": None,
+                "registration_portal_datum_span_mm": None,
+                "registration_local_minimum_spacing_mm": None,
+                "registration_portal_minimum_spacing_mm": None,
             }
             registration_missing, registration_issues = [], []
         missing.extend(f"{label}.{item}" for item in registration_missing)
@@ -646,6 +691,10 @@ def build() -> dict[str, Any]:
             "access_registration_point_residuals_mm",
             "access_registration_local_datum_spread_index",
             "access_registration_portal_datum_spread_index",
+            "access_registration_local_datum_span_mm",
+            "access_registration_portal_datum_span_mm",
+            "access_registration_local_minimum_spacing_mm",
+            "access_registration_portal_minimum_spacing_mm",
             "access_registration_rms_residual_mm",
             "obstruction_source_coordinate_frame",
             "obstruction_transform_applied",
@@ -661,6 +710,10 @@ def build() -> dict[str, Any]:
             "obstruction_registration_point_residuals_mm",
             "obstruction_registration_local_datum_spread_index",
             "obstruction_registration_portal_datum_spread_index",
+            "obstruction_registration_local_datum_span_mm",
+            "obstruction_registration_portal_datum_span_mm",
+            "obstruction_registration_local_minimum_spacing_mm",
+            "obstruction_registration_portal_minimum_spacing_mm",
             "obstruction_registration_rms_residual_mm",
             "missing_fields",
             "issues",
@@ -695,6 +748,18 @@ def build() -> dict[str, Any]:
                     "access_registration_portal_datum_spread_index": (
                         check["access_coordinate_transform"]["registration_portal_datum_spread_index"]
                     ),
+                    "access_registration_local_datum_span_mm": (
+                        check["access_coordinate_transform"]["registration_local_datum_span_mm"]
+                    ),
+                    "access_registration_portal_datum_span_mm": (
+                        check["access_coordinate_transform"]["registration_portal_datum_span_mm"]
+                    ),
+                    "access_registration_local_minimum_spacing_mm": (
+                        check["access_coordinate_transform"]["registration_local_minimum_spacing_mm"]
+                    ),
+                    "access_registration_portal_minimum_spacing_mm": (
+                        check["access_coordinate_transform"]["registration_portal_minimum_spacing_mm"]
+                    ),
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
                     "obstruction_transform_applied": check["obstruction_coordinate_transform"]["transform_applied"],
                     "obstruction_transform_reference": check["obstruction_coordinate_transform"]["transform_reference"],
@@ -713,6 +778,18 @@ def build() -> dict[str, Any]:
                     ),
                     "obstruction_registration_portal_datum_spread_index": (
                         check["obstruction_coordinate_transform"]["registration_portal_datum_spread_index"]
+                    ),
+                    "obstruction_registration_local_datum_span_mm": (
+                        check["obstruction_coordinate_transform"]["registration_local_datum_span_mm"]
+                    ),
+                    "obstruction_registration_portal_datum_span_mm": (
+                        check["obstruction_coordinate_transform"]["registration_portal_datum_span_mm"]
+                    ),
+                    "obstruction_registration_local_minimum_spacing_mm": (
+                        check["obstruction_coordinate_transform"]["registration_local_minimum_spacing_mm"]
+                    ),
+                    "obstruction_registration_portal_minimum_spacing_mm": (
+                        check["obstruction_coordinate_transform"]["registration_portal_minimum_spacing_mm"]
                     ),
                     "missing_fields": ";".join(check["missing_fields"]),
                     "issues": ";".join(check["issues"]),

@@ -523,8 +523,16 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_point_ids", "access_registration_point_residuals_mm",
         "access_registration_local_datum_spread_index",
         "access_registration_portal_datum_spread_index",
+        "access_registration_local_datum_span_mm",
+        "access_registration_portal_datum_span_mm",
+        "access_registration_local_minimum_spacing_mm",
+        "access_registration_portal_minimum_spacing_mm",
         "obstruction_registration_local_datum_spread_index",
         "obstruction_registration_portal_datum_spread_index",
+        "obstruction_registration_local_datum_span_mm",
+        "obstruction_registration_portal_datum_span_mm",
+        "obstruction_registration_local_minimum_spacing_mm",
+        "obstruction_registration_portal_minimum_spacing_mm",
     ):
         assert name in rows[0]
     assert rows[0]["access_registration_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
@@ -558,6 +566,52 @@ def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidd
     assert abs(info["registration_rms_residual_mm"] - 0.0025) < 1e-12
     assert info["registration_point_residuals_mm"][-1]["point_id"] == "P4"
     assert abs(info["registration_point_residuals_mm"][-1]["residual_mm"] - 0.005) < 1e-12
+
+
+
+
+def test_registration_reports_physical_datum_span_and_minimum_spacing():
+    check = valid_check()
+    check["access_region"] = _local_registration_region()
+    result = module().audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    expected_span = math.sqrt(200.0)
+    for key in (
+        "registration_local_datum_span_mm",
+        "registration_portal_datum_span_mm",
+    ):
+        assert abs(info[key] - expected_span) < 1e-12
+    for key in (
+        "registration_local_minimum_spacing_mm",
+        "registration_portal_minimum_spacing_mm",
+    ):
+        assert info[key] == 10.0
+
+
+def test_registration_physical_datum_metrics_are_order_independent():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    forward = audit._point_set_diagnostics(points)
+    reversed_points = audit._point_set_diagnostics(list(reversed(points)))
+    assert forward == reversed_points
+    assert abs(forward["span_mm"] - math.sqrt(200.0)) < 1e-12
+    assert forward["minimum_spacing_mm"] == 10.0
+
+
+def test_registration_duplicate_points_report_zero_minimum_spacing():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 0.0]]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert diagnostics["minimum_spacing_mm"] == 0.0
+
+
+def test_registration_span_and_minimum_spacing_are_null_for_global_frames():
+    result = module().audit_check(valid_check(), "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_local_datum_span_mm"] is None
+    assert info["registration_portal_datum_span_mm"] is None
+    assert info["registration_local_minimum_spacing_mm"] is None
+    assert info["registration_portal_minimum_spacing_mm"] is None
 
 
 def test_registration_datum_spread_index_is_scale_and_translation_invariant():
