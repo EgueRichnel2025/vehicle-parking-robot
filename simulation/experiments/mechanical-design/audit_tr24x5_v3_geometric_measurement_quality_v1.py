@@ -428,6 +428,26 @@ def audit(data: Any) -> dict[str, Any]:
         and _iso_date(metadata.get("survey_date")) is None
     ):
         batch_issues.append("INVALID_SURVEY_DATE")
+    coordinate_estimator = metadata.get("coordinate_estimator")
+    coordinate_estimator_evidence = metadata.get("coordinate_estimator_evidence_reference")
+    supported_coordinate_estimators = {"SINGLE_OBSERVATION", "ARITHMETIC_MEAN"}
+    if _filled(coordinate_estimator) and (
+        not isinstance(coordinate_estimator, str)
+        or coordinate_estimator not in supported_coordinate_estimators
+    ):
+        batch_issues.append("UNSUPPORTED_COORDINATE_ESTIMATOR")
+    if coordinate_estimator == "ARITHMETIC_MEAN":
+        if coordinate_estimator_evidence is None or (
+            isinstance(coordinate_estimator_evidence, str) and not coordinate_estimator_evidence.strip()
+        ):
+            batch_missing.append("survey_metadata.coordinate_estimator_evidence_reference")
+        elif not isinstance(coordinate_estimator_evidence, str):
+            batch_issues.append("INVALID_COORDINATE_ESTIMATOR_EVIDENCE_REFERENCE_TYPE")
+    elif _filled(coordinate_estimator_evidence):
+        if not isinstance(coordinate_estimator_evidence, str):
+            batch_issues.append("INVALID_COORDINATE_ESTIMATOR_EVIDENCE_REFERENCE_TYPE")
+        else:
+            batch_issues.append("COORDINATE_ESTIMATOR_EVIDENCE_WITHOUT_ARITHMETIC_MEAN")
     if data.get("schema") != "tr24x5_v3_geometric_measurement_batch_v1":
         batch_issues.append("UNKNOWN_MEASUREMENT_BATCH_SCHEMA")
 
@@ -889,6 +909,11 @@ def audit(data: Any) -> dict[str, Any]:
         "survey_date": metadata.get("survey_date"),
         "surveyor": metadata.get("surveyed_by"),
         "coordinate_frame": metadata.get("coordinate_frame"),
+        "coordinate_estimator": coordinate_estimator or None,
+        "coordinate_estimator_evidence_reference": (
+            coordinate_estimator_evidence.strip()
+            if isinstance(coordinate_estimator_evidence, str) else None
+        ),
         "unit": data.get("unit"),
         "batch_status": batch_status,
         "batch_missing_fields": sorted(set(batch_missing)),

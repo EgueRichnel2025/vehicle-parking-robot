@@ -84,6 +84,11 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_point_portal_global_evidence_references": [],
         "registration_point_local_measurement_ids": [],
         "registration_point_portal_global_measurement_ids": [],
+        "registration_point_local_measurement_id_sets": [],
+        "registration_point_portal_global_measurement_id_sets": [],
+        "registration_point_repeatability_covariance_candidates": [],
+        "registration_repeatability_covariance_candidate_count": 0,
+        "registration_repeatability_covariance_source_model_status": "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA",
         "registration_measurement_quality_status": "NOT_EVALUATED",
         "local_measurement_batch_id": None,
         "portal_global_measurement_batch_id": None,
@@ -93,6 +98,10 @@ def empty_frame_info() -> dict[str, Any]:
         "portal_global_measurement_batch_input_reference": None,
         "local_measurement_condition_signature": None,
         "portal_global_measurement_condition_signature": None,
+        "local_coordinate_estimator": None,
+        "local_coordinate_estimator_evidence_reference": None,
+        "portal_global_coordinate_estimator": None,
+        "portal_global_coordinate_estimator_evidence_reference": None,
         "local_maximum_estimated_uncertainty_mm": None,
         "local_maximum_estimated_uncertainty_type": None,
         "local_uncertainty_limit_source_reference": None,
@@ -259,13 +268,22 @@ def _read_batch_input(reference: Any, label: str) -> tuple[dict[str, Any] | None
 def _measurement_records_by_datum(
     audit_result: dict[str, Any], label: str,
 ) -> tuple[dict[tuple[str, str], dict[str, Any]], list[str], list[str]]:
+    """Reduce qualified readings to one registration coordinate per datum.
+
+    Repeated readings are usable only when the batch explicitly declares an
+    evidence-backed arithmetic-mean coordinate estimator and all readings for
+    a datum belong to exactly one fixed repeatability group.
+    """
+    from collections import defaultdict
+
     missing: list[str] = []
     issues: list[str] = []
     records = audit_result.get("measurement_results")
     if not isinstance(records, list):
         return {}, missing, [f"{label.upper()}_QUALITY_AUDIT_MEASUREMENT_RESULTS_INVALID"]
     by_datum: dict[tuple[str, str], dict[str, Any]] = {}
-    seen_point_ids: set[str] = set()
+    raw_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    seen_point_features: dict[str, str] = {}
     for index, record in enumerate(records):
         if not isinstance(record, dict):
             issues.append(f"{label.upper()}_QUALITY_AUDIT_RECORD_{index}_INVALID")
@@ -276,12 +294,11 @@ def _measurement_records_by_datum(
             issues.append(f"{label.upper()}_QUALITY_AUDIT_RECORD_{index}_DATUM_ID_INVALID")
             continue
         key = (point_id.strip(), feature_id.strip())
-        if key in by_datum:
-            issues.append(f"{label.upper()}_MULTIPLE_MEASUREMENTS_FOR_DATUM:{key[0]}:{key[1]}")
-            continue
-        if key[0] in seen_point_ids:
+        previous_feature = seen_point_features.get(key[0])
+        if previous_feature is not None and previous_feature != key[1]:
             issues.append(f"{label.upper()}_DUPLICATE_POINT_ID_ACROSS_FEATURES:{key[0]}")
-        seen_point_ids.add(key[0])
+        else:
+            seen_point_features[key[0]] = key[1]
         if record.get("record_status") != "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED":
             if record.get("missing_fields"):
                 missing.append(f"{label}.measurement[{index}].quality_record_incomplete")
@@ -296,7 +313,124 @@ def _measurement_records_by_datum(
         if not isinstance(evidence, str) or not evidence.strip():
             missing.append(f"{label}.measurement[{index}].evidence_reference")
         if record.get("record_status") == "MEASUREMENT_RECORD_COMPLETE_REVIEW_REQUIRED" and xyz is not None:
-            by_datum[key] = {**record, "xyz_mm": xyz}
+            raw_groups[key].append({**record, "xyz_mm": xyz})
+
+    point_results = audit_result.get("point_results")
+    point_result_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    if isinstance(point_results, list):
+        for point_result in point_results:
+            if isinstance(point_result, dict):
+                point_key = (point_result.get("point_id"), point_result.get("feature_id"))
+                if all(isinstance(value, str) for value in point_key):
+                    point_result_by_key[point_key] = point_result
+
+    estimator = audit_result.get("coordinate_estimator")
+    estimator_evidence = audit_result.get("coordinate_estimator_evidence_reference")
+    for key, datum_records in sorted(raw_groups.items()):
+        point_id, feature_id = key
+        if len(datum_records) == 1:
+            if estimator == "ARITHMETIC_MEAN":
+                issues.append(
+                    f"{label.upper()}_ARITHMETIC_MEAN_ESTIMATOR_REQUIRES_REPEATED_OBSERVATIONS:{point_id}"
+                )
+                continue
+            if estimator not in (None, "SINGLE_OBSERVATION"):
+                issues.append(f"{label.upper()}_UNSUPPORTED_COORDINATE_ESTIMATOR:{point_id}")
+                continue
+            record = datum_records[0]
+            by_datum[key] = {
+                **record,
+                "measurement_ids": [record["measurement_id"]],
+                "coordinate_estimator": "SINGLE_OBSERVATION",
+                "coordinate_estimator_evidence_reference": None,
+                "repeatability_group_count": 0,
+                "repeatability_sample_covariance_mm2": None,
+                "arithmetic_mean_covariance_mm2": None,
+                "coordinate_correlation_matrix": None,
+                "zero_observed_variance_axes": [],
+                "covariance_source_model_eligibility": "NOT_COMPUTABLE_SINGLE_OBSERVATION",
+            }
+            continue
+
+        if estimator != "ARITHMETIC_MEAN":
+            issues.append(
+                f"{label.upper()}_REPEATED_MEASUREMENTS_REQUIRE_DECLARED_ARITHMETIC_MEAN:{point_id}:{feature_id}"
+            )
+            continue
+        if not isinstance(estimator_evidence, str) or not estimator_evidence.strip():
+            missing.append(f"{label}.coordinate_estimator_evidence_reference")
+            continue
+        point_result = point_result_by_key.get(key)
+        repeatability_groups = (
+            point_result.get("repeatability_group_results", [])
+            if isinstance(point_result, dict) else []
+        )
+        if not isinstance(repeatability_groups, list) or len(repeatability_groups) != 1:
+            issues.append(
+                f"{label.upper()}_REPEATED_MEASUREMENTS_SPAN_MULTIPLE_CONDITION_GROUPS:{point_id}:{feature_id}"
+            )
+            continue
+        repeatability_group = repeatability_groups[0]
+        ids_in_group = repeatability_group.get("measurement_ids")
+        record_ids = [record.get("measurement_id") for record in datum_records]
+        if (
+            not isinstance(ids_in_group, list)
+            or sorted(ids_in_group) != sorted(record_ids)
+            or repeatability_group.get("measurement_count") != len(datum_records)
+            or repeatability_group.get("repeatability_status") != "REPEATABILITY_COMPUTED"
+        ):
+            issues.append(
+                f"{label.upper()}_REPEATED_MEASUREMENTS_NOT_ONE_COMPLETE_REPEATABILITY_GROUP:{point_id}:{feature_id}"
+            )
+            continue
+        mean_xyz = _point3(repeatability_group.get("observed_arithmetic_mean_xyz_mm"))
+        mean_covariance = repeatability_group.get("arithmetic_mean_covariance_mm2")
+        sample_covariance = repeatability_group.get("repeatability_sample_covariance_mm2")
+        if mean_xyz is None or not isinstance(mean_covariance, list) or not isinstance(sample_covariance, list):
+            issues.append(
+                f"{label.upper()}_REPEATABILITY_COVARIANCE_NOT_COMPUTABLE:{point_id}:{feature_id}"
+            )
+            continue
+        if repeatability_group.get("covariance_source_model_eligibility") == "BLOCKED_ZERO_OBSERVED_VARIANCE_AXES":
+            # The arithmetic mean remains a usable point estimate, but this group
+            # must not be promoted as a complete 3D uncertainty source block.
+            covariance_eligibility = "BLOCKED_ZERO_OBSERVED_VARIANCE_AXES"
+        else:
+            covariance_eligibility = repeatability_group.get("covariance_source_model_eligibility")
+        by_datum[key] = {
+            "measurement_id": None,
+            "measurement_ids": record_ids,
+            "point_id": point_id,
+            "feature_id": feature_id,
+            "measured_at": repeatability_group.get("measured_at"),
+            "measurement_session_id": repeatability_group.get("measurement_session_id"),
+            "operating_conditions_reference": repeatability_group.get("operating_conditions_reference"),
+            "measured_by": repeatability_group.get("measured_by"),
+            "instrument_id": repeatability_group.get("instrument_id"),
+            "measurement_method": repeatability_group.get("measurement_method"),
+            "xyz_mm": mean_xyz,
+            "estimated_uncertainty_mm": None,
+            "uncertainty_type": None,
+            "uncertainty_coverage_factor": None,
+            "evidence_reference": ";".join(
+                str(record["evidence_reference"]) for record in datum_records
+            ),
+            "coordinate_estimator": "ARITHMETIC_MEAN",
+            "coordinate_estimator_evidence_reference": estimator_evidence.strip(),
+            "repeatability_group_count": 1,
+            "repeatability_measurement_count": len(datum_records),
+            "repeatability_sample_covariance_mm2": sample_covariance,
+            "arithmetic_mean_covariance_mm2": mean_covariance,
+            "coordinate_correlation_matrix": repeatability_group.get("coordinate_correlation_matrix"),
+            "repeatability_sample_standard_deviation_xyz_mm": repeatability_group.get("repeatability_sample_standard_deviation_xyz_mm"),
+            "arithmetic_mean_standard_error_xyz_mm": repeatability_group.get("arithmetic_mean_standard_error_xyz_mm"),
+            "zero_observed_variance_axes": repeatability_group.get("zero_observed_variance_axes", []),
+            "covariance_source_model_eligibility": covariance_eligibility,
+            "repeatability_covariance_evidence_reference": (
+                f"{label}.measurement_quality_audit#point={point_id};feature={feature_id};"
+                f"session={repeatability_group.get('measurement_session_id')}"
+            ),
+        }
     return by_datum, missing, issues
 
 
@@ -314,6 +448,10 @@ def build_quality_gated_registration_pairs(
         "portal_global_measurement_batch_input_reference": None,
         "local_measurement_condition_signature": None,
         "portal_global_measurement_condition_signature": None,
+        "local_coordinate_estimator": None,
+        "local_coordinate_estimator_evidence_reference": None,
+        "portal_global_coordinate_estimator": None,
+        "portal_global_coordinate_estimator_evidence_reference": None,
         "local_maximum_estimated_uncertainty_mm": None,
         "local_maximum_estimated_uncertainty_type": None,
         "local_uncertainty_limit_source_reference": None,
@@ -359,6 +497,10 @@ def build_quality_gated_registration_pairs(
         "portal_global_measurement_batch_id": portal_batch_id,
         "local_measurement_batch_status": local_status,
         "portal_global_measurement_batch_status": portal_status,
+        "local_coordinate_estimator": local_audit.get("coordinate_estimator"),
+        "local_coordinate_estimator_evidence_reference": local_audit.get("coordinate_estimator_evidence_reference"),
+        "portal_global_coordinate_estimator": portal_audit.get("coordinate_estimator"),
+        "portal_global_coordinate_estimator_evidence_reference": portal_audit.get("coordinate_estimator_evidence_reference"),
     })
     if local_batch_id is not None and portal_batch_id is not None and local_batch_id == portal_batch_id:
         issues.append(f"{label.upper()}_LOCAL_AND_PORTAL_BATCH_IDS_MUST_BE_DISTINCT")
@@ -513,14 +655,30 @@ def build_quality_gated_registration_pairs(
             "point_id": point_id,
             "local_xyz_mm": local_record["xyz_mm"],
             "portal_global_xyz_mm": portal_record["xyz_mm"],
-            "local_measurement_id": local_record["measurement_id"],
-            "portal_global_measurement_id": portal_record["measurement_id"],
-            "local_estimated_uncertainty_mm": local_record["estimated_uncertainty_mm"],
-            "portal_global_estimated_uncertainty_mm": portal_record["estimated_uncertainty_mm"],
-            "local_uncertainty_type": local_record["uncertainty_type"],
-            "portal_global_uncertainty_type": portal_record["uncertainty_type"],
-            "local_uncertainty_coverage_factor": local_record["uncertainty_coverage_factor"],
-            "portal_global_uncertainty_coverage_factor": portal_record["uncertainty_coverage_factor"],
+            "local_measurement_id": local_record.get("measurement_id"),
+            "portal_global_measurement_id": portal_record.get("measurement_id"),
+            "local_measurement_ids": local_record.get("measurement_ids", []),
+            "portal_global_measurement_ids": portal_record.get("measurement_ids", []),
+            "local_coordinate_estimator": local_record.get("coordinate_estimator"),
+            "portal_global_coordinate_estimator": portal_record.get("coordinate_estimator"),
+            "local_coordinate_estimator_evidence_reference": local_record.get("coordinate_estimator_evidence_reference"),
+            "portal_global_coordinate_estimator_evidence_reference": portal_record.get("coordinate_estimator_evidence_reference"),
+            "local_estimated_uncertainty_mm": local_record.get("estimated_uncertainty_mm"),
+            "portal_global_estimated_uncertainty_mm": portal_record.get("estimated_uncertainty_mm"),
+            "local_uncertainty_type": local_record.get("uncertainty_type"),
+            "portal_global_uncertainty_type": portal_record.get("uncertainty_type"),
+            "local_uncertainty_coverage_factor": local_record.get("uncertainty_coverage_factor"),
+            "portal_global_uncertainty_coverage_factor": portal_record.get("uncertainty_coverage_factor"),
+            "local_repeatability_sample_covariance_mm2": local_record.get("repeatability_sample_covariance_mm2"),
+            "portal_global_repeatability_sample_covariance_mm2": portal_record.get("repeatability_sample_covariance_mm2"),
+            "local_arithmetic_mean_covariance_mm2": local_record.get("arithmetic_mean_covariance_mm2"),
+            "portal_global_arithmetic_mean_covariance_mm2": portal_record.get("arithmetic_mean_covariance_mm2"),
+            "local_coordinate_correlation_matrix": local_record.get("coordinate_correlation_matrix"),
+            "portal_global_coordinate_correlation_matrix": portal_record.get("coordinate_correlation_matrix"),
+            "local_covariance_source_model_eligibility": local_record.get("covariance_source_model_eligibility"),
+            "portal_global_covariance_source_model_eligibility": portal_record.get("covariance_source_model_eligibility"),
+            "local_repeatability_covariance_evidence_reference": local_record.get("repeatability_covariance_evidence_reference"),
+            "portal_global_repeatability_covariance_evidence_reference": portal_record.get("repeatability_covariance_evidence_reference"),
             "local_evidence_reference": local_evidence,
             "portal_global_evidence_reference": portal_evidence,
             "evidence_reference": f"local:{local_evidence}|portal_global:{portal_evidence}",
@@ -938,6 +1096,13 @@ def verify_transform_registration(
         "registration_point_evidence_references": [],
         "registration_point_local_evidence_references": [],
         "registration_point_portal_global_evidence_references": [],
+        "registration_point_local_measurement_ids": [],
+        "registration_point_portal_global_measurement_ids": [],
+        "registration_point_local_measurement_id_sets": [],
+        "registration_point_portal_global_measurement_id_sets": [],
+        "registration_point_repeatability_covariance_candidates": [],
+        "registration_repeatability_covariance_candidate_count": 0,
+        "registration_repeatability_covariance_source_model_status": "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA",
         "registration_point_residuals_mm": [],
     }
     missing: list[str] = []
@@ -971,6 +1136,13 @@ def verify_transform_registration(
     point_portal_evidence_references: list[str] = []
     point_local_measurement_ids: list[str | None] = []
     point_portal_measurement_ids: list[str | None] = []
+    point_local_measurement_id_sets: list[list[str]] = []
+    point_portal_measurement_id_sets: list[list[str]] = []
+    point_repeatability_covariance_candidates: list[dict[str, Any]] = []
+    point_local_coordinate_estimators: list[str | None] = []
+    point_portal_coordinate_estimators: list[str | None] = []
+    point_local_estimator_evidence_references: list[str | None] = []
+    point_portal_estimator_evidence_references: list[str | None] = []
     point_local_uncertainties: list[float | None] = []
     point_portal_uncertainties: list[float | None] = []
     point_local_uncertainty_types: list[str | None] = []
@@ -1003,6 +1175,28 @@ def verify_transform_registration(
         point_portal_evidence_references.append(portal_evidence.strip() if isinstance(portal_evidence, str) else "")
         point_local_measurement_ids.append(pair.get("local_measurement_id"))
         point_portal_measurement_ids.append(pair.get("portal_global_measurement_id"))
+        point_local_measurement_id_sets.append(pair.get("local_measurement_ids", []))
+        point_portal_measurement_id_sets.append(pair.get("portal_global_measurement_ids", []))
+        point_local_coordinate_estimators.append(pair.get("local_coordinate_estimator"))
+        point_portal_coordinate_estimators.append(pair.get("portal_global_coordinate_estimator"))
+        point_local_estimator_evidence_references.append(pair.get("local_coordinate_estimator_evidence_reference"))
+        point_portal_estimator_evidence_references.append(pair.get("portal_global_coordinate_estimator_evidence_reference"))
+        point_repeatability_covariance_candidates.append({
+            "local": {
+                "sample_covariance_mm2": pair.get("local_repeatability_sample_covariance_mm2"),
+                "arithmetic_mean_covariance_mm2": pair.get("local_arithmetic_mean_covariance_mm2"),
+                "correlation_matrix": pair.get("local_coordinate_correlation_matrix"),
+                "source_model_eligibility": pair.get("local_covariance_source_model_eligibility"),
+                "evidence_reference": pair.get("local_repeatability_covariance_evidence_reference"),
+            },
+            "portal_global": {
+                "sample_covariance_mm2": pair.get("portal_global_repeatability_sample_covariance_mm2"),
+                "arithmetic_mean_covariance_mm2": pair.get("portal_global_arithmetic_mean_covariance_mm2"),
+                "correlation_matrix": pair.get("portal_global_coordinate_correlation_matrix"),
+                "source_model_eligibility": pair.get("portal_global_covariance_source_model_eligibility"),
+                "evidence_reference": pair.get("portal_global_repeatability_covariance_evidence_reference"),
+            },
+        })
         point_local_uncertainties.append(pair.get("local_estimated_uncertainty_mm"))
         point_portal_uncertainties.append(pair.get("portal_global_estimated_uncertainty_mm"))
         point_local_uncertainty_types.append(pair.get("local_uncertainty_type"))
@@ -1024,6 +1218,20 @@ def verify_transform_registration(
     metrics["registration_point_portal_global_evidence_references"] = point_portal_evidence_references
     metrics["registration_point_local_measurement_ids"] = point_local_measurement_ids
     metrics["registration_point_portal_global_measurement_ids"] = point_portal_measurement_ids
+    metrics["registration_point_local_measurement_id_sets"] = point_local_measurement_id_sets
+    metrics["registration_point_portal_global_measurement_id_sets"] = point_portal_measurement_id_sets
+    metrics["registration_point_repeatability_covariance_candidates"] = point_repeatability_covariance_candidates
+    repeatability_covariance_candidate_count = sum(
+        candidate.get(frame, {}).get("arithmetic_mean_covariance_mm2") is not None
+        for candidate in point_repeatability_covariance_candidates
+        for frame in ("local", "portal_global")
+    )
+    metrics["registration_repeatability_covariance_candidate_count"] = repeatability_covariance_candidate_count
+    metrics["registration_repeatability_covariance_source_model_status"] = (
+        "CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW"
+        if repeatability_covariance_candidate_count
+        else "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA"
+    )
     if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
         issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
     if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
@@ -1074,6 +1282,13 @@ def verify_transform_registration(
             "portal_global_evidence_reference": portal_evidence_reference,
             "local_measurement_id": local_measurement_id,
             "portal_global_measurement_id": portal_measurement_id,
+            "local_measurement_ids": local_measurement_id_set,
+            "portal_global_measurement_ids": portal_measurement_id_set,
+            "local_coordinate_estimator": local_coordinate_estimator,
+            "portal_global_coordinate_estimator": portal_coordinate_estimator,
+            "local_coordinate_estimator_evidence_reference": local_estimator_evidence_reference,
+            "portal_global_coordinate_estimator_evidence_reference": portal_estimator_evidence_reference,
+            "repeatability_covariance_candidates": repeatability_covariance_candidate,
             "local_estimated_uncertainty_mm": local_uncertainty,
             "portal_global_estimated_uncertainty_mm": portal_uncertainty,
             "local_uncertainty_type": local_uncertainty_type,
@@ -1085,12 +1300,20 @@ def verify_transform_registration(
         for (
             point_id, evidence_reference, local_evidence_reference,
             portal_evidence_reference, local_measurement_id, portal_measurement_id,
+            local_measurement_id_set, portal_measurement_id_set,
+            local_coordinate_estimator, portal_coordinate_estimator,
+            local_estimator_evidence_reference, portal_estimator_evidence_reference,
+            repeatability_covariance_candidate,
             local_uncertainty, portal_uncertainty, local_uncertainty_type,
             portal_uncertainty_type, local_coverage_factor, portal_coverage_factor, residual,
         ) in zip(
             point_ids, point_evidence_references, point_local_evidence_references,
             point_portal_evidence_references, point_local_measurement_ids,
-            point_portal_measurement_ids, point_local_uncertainties, point_portal_uncertainties,
+            point_portal_measurement_ids, point_local_measurement_id_sets,
+            point_portal_measurement_id_sets, point_local_coordinate_estimators,
+            point_portal_coordinate_estimators, point_local_estimator_evidence_references,
+            point_portal_estimator_evidence_references, point_repeatability_covariance_candidates,
+            point_local_uncertainties, point_portal_uncertainties,
             point_local_uncertainty_types, point_portal_uncertainty_types,
             point_local_coverage_factors, point_portal_coverage_factors, residuals,
         )
@@ -1495,6 +1718,7 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
             "Access and obstruction bounds are normalized into V3_PORTAL_GLOBAL; non-global inputs require a traceable, verified rigid 4x4 local-to-portal transform and four or more corresponding registration-point pairs.",
             "Transforms accept rotation plus translation in millimetres only; scale, shear, reflection and projective transforms are rejected. Registration point residuals are checked against a sourced tolerance before all eight AABB corners are transformed.",
             "The audit propagates a declared joint multivariate-normal mean/covariance model through the nonlinear rigid-transform residual model by Monte Carlo; the model must include local/global point errors and all six rigid-transform perturbations, with justified cross-correlations.",
+            "Repeated-observation arithmetic means require an explicit evidence-backed estimator declaration and a single fixed repeatability group per datum. Per-point S and S/n matrices are exported only as candidates; they are not inserted as independent source blocks because cross-datum and local/global common-source covariance must be established separately.",
             "The audit checks covariance symmetry, positive semidefiniteness, parameter ordering and numerical propagation, but does not independently establish the physical validity of the covariance, corrections, distributional assumption, source evidence or reviewer authority.",
             "Registration acceptance compares the nominal maximum residual and a one-sided finite-sample upper confidence bound for the requested quantile of the joint maximum residual distribution against the sourced tolerance; coverage and confidence levels must be justified for the intended false-acceptance risk.",
             "The audit reports maximum and RMS registration residuals but cannot independently certify datum identity, calibration or the provenance of physical measurements.",
@@ -1569,6 +1793,11 @@ def build() -> dict[str, Any]:
             "access_registration_point_portal_global_evidence_references",
             "access_registration_point_local_measurement_ids",
             "access_registration_point_portal_global_measurement_ids",
+            "access_registration_point_local_measurement_id_sets",
+            "access_registration_point_portal_global_measurement_id_sets",
+            "access_registration_point_repeatability_covariance_candidates",
+            "access_registration_repeatability_covariance_candidate_count",
+            "access_registration_repeatability_covariance_source_model_status",
             "access_registration_point_residuals_mm",
             "obstruction_source_coordinate_frame", "obstruction_transform_applied",
             "obstruction_transform_reference", "obstruction_registration_status",
@@ -1624,6 +1853,11 @@ def build() -> dict[str, Any]:
             "obstruction_registration_point_portal_global_evidence_references",
             "obstruction_registration_point_local_measurement_ids",
             "obstruction_registration_point_portal_global_measurement_ids",
+            "obstruction_registration_point_local_measurement_id_sets",
+            "obstruction_registration_point_portal_global_measurement_id_sets",
+            "obstruction_registration_point_repeatability_covariance_candidates",
+            "obstruction_registration_repeatability_covariance_candidate_count",
+            "obstruction_registration_repeatability_covariance_source_model_status",
             "obstruction_registration_point_residuals_mm", "missing_fields", "issues",
         ]
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
@@ -1708,6 +1942,11 @@ def build() -> dict[str, Any]:
                     "access_registration_point_portal_global_measurement_ids": ";".join(
                         str(item) for item in check["access_coordinate_transform"]["registration_point_portal_global_measurement_ids"]
                     ),
+                    "access_registration_point_local_measurement_id_sets": json.dumps(check["access_coordinate_transform"]["registration_point_local_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_point_portal_global_measurement_id_sets": json.dumps(check["access_coordinate_transform"]["registration_point_portal_global_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_point_repeatability_covariance_candidates": json.dumps(check["access_coordinate_transform"]["registration_point_repeatability_covariance_candidates"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_repeatability_covariance_candidate_count": check["access_coordinate_transform"]["registration_repeatability_covariance_candidate_count"],
+                    "access_registration_repeatability_covariance_source_model_status": check["access_coordinate_transform"]["registration_repeatability_covariance_source_model_status"],
                     "access_registration_point_residuals_mm": json.dumps(check["access_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_rms_residual_mm": check["access_coordinate_transform"]["registration_rms_residual_mm"],
                     "obstruction_source_coordinate_frame": check["obstruction_coordinate_transform"]["source_coordinate_frame"],
@@ -1781,6 +2020,11 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_point_portal_global_measurement_ids": ";".join(
                         str(item) for item in check["obstruction_coordinate_transform"]["registration_point_portal_global_measurement_ids"]
                     ),
+                    "obstruction_registration_point_local_measurement_id_sets": json.dumps(check["obstruction_coordinate_transform"]["registration_point_local_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_point_portal_global_measurement_id_sets": json.dumps(check["obstruction_coordinate_transform"]["registration_point_portal_global_measurement_id_sets"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_point_repeatability_covariance_candidates": json.dumps(check["obstruction_coordinate_transform"]["registration_point_repeatability_covariance_candidates"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_repeatability_covariance_candidate_count": check["obstruction_coordinate_transform"]["registration_repeatability_covariance_candidate_count"],
+                    "obstruction_registration_repeatability_covariance_source_model_status": check["obstruction_coordinate_transform"]["registration_repeatability_covariance_source_model_status"],
                     "obstruction_registration_point_residuals_mm": json.dumps(check["obstruction_coordinate_transform"]["registration_point_residuals_mm"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_rms_residual_mm": check["obstruction_coordinate_transform"]["registration_rms_residual_mm"],
                     "missing_fields": ";".join(check["missing_fields"]),

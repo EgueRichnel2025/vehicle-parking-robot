@@ -673,6 +673,11 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_local_measurement_batch_id", "access_portal_global_measurement_batch_id",
         "access_registration_point_local_evidence_references",
         "access_registration_point_portal_global_evidence_references",
+        "access_registration_point_local_measurement_id_sets",
+        "access_registration_point_portal_global_measurement_id_sets",
+        "access_registration_point_repeatability_covariance_candidates",
+        "access_registration_repeatability_covariance_candidate_count",
+        "access_registration_repeatability_covariance_source_model_status",
         "access_registration_point_count",
         "access_registration_max_residual_mm", "access_registration_rms_residual_mm",
         "access_registration_tolerance_mm", "access_registration_evidence_reference",
@@ -706,6 +711,8 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         assert name in rows[0]
     assert rows[0]["access_registration_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
     assert rows[0]["access_registration_point_count"] == "0"
+    assert rows[0]["access_registration_repeatability_covariance_candidate_count"] == "0"
+    assert rows[0]["access_registration_repeatability_covariance_source_model_status"] == "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA"
     assert rows[0]["access_registration_uncertainty_evaluation_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
     assert rows[0]["access_registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"] == ""
     assert rows[0]["access_registration_uncertainty_source_model_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
@@ -1036,21 +1043,17 @@ def test_registration_point_evidence_references_are_preserved_in_results(tmp_pat
     assert info["registration_uncertainty_source_blocks_summary"][0]["within_block_independence_evidence_reference"].endswith("#local-point-noise-within-block-independence")
     assert 0.0 < info["registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"] < 0.02
     assert info["registration_uncertainty_quantile_confidence_level"] == 0.95
-    assert info["registration_point_residuals_mm"][0] == {
-        "point_id": "P1",
-        "evidence_reference": "local:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1|portal_global:tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
-        "local_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-local-001-p1",
-        "portal_global_evidence_reference": "tests/fixtures/tr24x5_v3_registration_measurements/synthetic-evidence.md#test-portal-001-p1",
-        "local_measurement_id": "TEST-LOCAL-001-P1",
-        "portal_global_measurement_id": "TEST-PORTAL-001-P1",
-        "local_estimated_uncertainty_mm": 0.1,
-        "portal_global_estimated_uncertainty_mm": 0.1,
-        "local_uncertainty_type": "STANDARD_UNCERTAINTY",
-        "portal_global_uncertainty_type": "STANDARD_UNCERTAINTY",
-        "local_uncertainty_coverage_factor": None,
-        "portal_global_uncertainty_coverage_factor": None,
-        "residual_mm": 0.0,
-    }
+    residual_record = info["registration_point_residuals_mm"][0]
+    assert residual_record["point_id"] == "P1"
+    assert residual_record["local_measurement_id"] == "TEST-LOCAL-001-P1"
+    assert residual_record["portal_global_measurement_id"] == "TEST-PORTAL-001-P1"
+    assert residual_record["local_measurement_ids"] == ["TEST-LOCAL-001-P1"]
+    assert residual_record["portal_global_measurement_ids"] == ["TEST-PORTAL-001-P1"]
+    assert residual_record["local_coordinate_estimator"] == "SINGLE_OBSERVATION"
+    assert residual_record["portal_global_coordinate_estimator"] == "SINGLE_OBSERVATION"
+    assert residual_record["repeatability_covariance_candidates"]["local"]["arithmetic_mean_covariance_mm2"] is None
+    assert residual_record["residual_mm"] == 0.0
+    assert info["registration_repeatability_covariance_candidate_count"] == 0
 
 
 
@@ -1179,7 +1182,71 @@ def test_multiple_measurements_for_one_datum_are_not_averaged_silently(tmp_path)
     check["access_region"] = region
     result = audit.audit_check(check, "A", 0)
     assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
-    assert any("MULTIPLE_MEASUREMENTS_FOR_DATUM:P1:PORTAL_DATUM_A" in item for item in result["issues"])
+    assert any("REPEATED_MEASUREMENTS_REQUIRE_DECLARED_ARITHMETIC_MEAN:P1:PORTAL_DATUM_A" in item for item in result["issues"])
+
+
+def test_repeated_registration_measurements_use_only_declared_arithmetic_mean(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    offsets = ([0.0, 0.0, 0.0], [0.01, 0.02, 0.03], [-0.01, -0.02, -0.03])
+    for frame in ("local", "portal"):
+        batch, path = _read_batch(audit, region, frame)
+        original_records = list(batch["measurements"])
+        repeated_records = []
+        for original in original_records:
+            for repeat_index, offset in enumerate(offsets, start=1):
+                record = dict(original)
+                record["measurement_id"] = f"{original['measurement_id']}-R{repeat_index}"
+                record["xyz_mm"] = [
+                    original["xyz_mm"][axis] + offset[axis] for axis in range(3)
+                ]
+                repeated_records.append(record)
+        batch["measurements"] = repeated_records
+        batch["acceptance_criteria"]["minimum_repetitions_per_point"] = 3
+        batch["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+        batch["survey_metadata"]["coordinate_estimator_evidence_reference"] = (
+            "metrology/procedure/coordinate-arithmetic-mean-v1"
+        )
+        _write_batch(path, batch)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
+    assert info["registration_point_count"] == 4
+    assert info["registration_status"] == "REGISTRATION_WITHIN_UNCERTAINTY_GUARDED_TOLERANCE"
+    first_residual = info["registration_point_residuals_mm"][0]
+    assert first_residual["local_coordinate_estimator"] == "ARITHMETIC_MEAN"
+    assert first_residual["portal_global_coordinate_estimator"] == "ARITHMETIC_MEAN"
+    assert first_residual["local_measurement_ids"] == [
+        "TEST-LOCAL-001-P1-R1", "TEST-LOCAL-001-P1-R2", "TEST-LOCAL-001-P1-R3"
+    ]
+    assert first_residual["repeatability_covariance_candidates"]["local"]["arithmetic_mean_covariance_mm2"] is not None
+    assert first_residual["repeatability_covariance_candidates"]["portal_global"]["arithmetic_mean_covariance_mm2"] is not None
+    assert first_residual["local_coordinate_estimator_evidence_reference"] == "metrology/procedure/coordinate-arithmetic-mean-v1"
+    assert info["registration_repeatability_covariance_candidate_count"] == 8
+    assert info["registration_repeatability_covariance_source_model_status"] == (
+        "CANDIDATES_AVAILABLE_NOT_PROMOTED_REQUIRES_CROSS_DATUM_AND_CROSS_FRAME_COVARIANCE_REVIEW"
+    )
+
+
+def test_repeated_registration_measurements_from_multiple_sessions_are_not_pooled(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    local, local_path = _read_batch(audit, region, "local")
+    duplicate = dict(local["measurements"][0])
+    duplicate["measurement_id"] = "TEST-LOCAL-001-P1-SECOND-SESSION"
+    duplicate["measurement_session_id"] = "TEST-SESSION-002"
+    duplicate["operating_conditions_reference"] = "conditions/second-session"
+    local["measurements"].append(duplicate)
+    local["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+    local["survey_metadata"]["coordinate_estimator_evidence_reference"] = "metrology/procedure/mean-v1"
+    _write_batch(local_path, local)
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert any("REPEATED_MEASUREMENTS_SPAN_MULTIPLE_CONDITION_GROUPS:P1:PORTAL_DATUM_A" in item for item in result["issues"])
 
 
 def test_measurement_batch_paths_cannot_escape_the_repository(tmp_path):

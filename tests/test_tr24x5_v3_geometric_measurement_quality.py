@@ -106,6 +106,40 @@ def test_template_documents_covariance_and_common_effect_capture_rules():
     assert "multivariate-normal" in instructions
 
 
+def test_arithmetic_mean_coordinate_estimator_requires_a_procedure_reference():
+    data = valid_batch()
+    data["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+    data["survey_metadata"]["coordinate_estimator_evidence_reference"] = None
+    result = module().audit(data)
+    assert result["batch_status"] == "BLOCKED_INCOMPLETE_MEASUREMENT_DATA"
+    assert "survey_metadata.coordinate_estimator_evidence_reference" in result["batch_missing_fields"]
+
+
+def test_unsupported_coordinate_estimator_is_invalid():
+    data = valid_batch()
+    data["survey_metadata"]["coordinate_estimator"] = "MEDIAN"
+    result = module().audit(data)
+    assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
+    assert "UNSUPPORTED_COORDINATE_ESTIMATOR" in result["batch_issues"]
+
+
+def test_coordinate_estimator_evidence_reference_must_be_a_string():
+    data = valid_batch()
+    data["survey_metadata"]["coordinate_estimator"] = "ARITHMETIC_MEAN"
+    data["survey_metadata"]["coordinate_estimator_evidence_reference"] = {"path": "procedure.md"}
+    result = module().audit(data)
+    assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
+    assert "INVALID_COORDINATE_ESTIMATOR_EVIDENCE_REFERENCE_TYPE" in result["batch_issues"]
+
+
+def test_coordinate_estimator_evidence_without_arithmetic_mean_is_invalid():
+    data = valid_batch()
+    data["survey_metadata"]["coordinate_estimator_evidence_reference"] = "procedure/mean-v1"
+    result = module().audit(data)
+    assert result["batch_status"] == "INVALID_MEASUREMENT_DATA"
+    assert "COORDINATE_ESTIMATOR_EVIDENCE_WITHOUT_ARITHMETIC_MEAN" in result["batch_issues"]
+
+
 def test_complete_measurements_meeting_declared_limits_remain_review_required():
     result = module().audit(valid_batch())
     assert result["batch_status"] == "MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED"
