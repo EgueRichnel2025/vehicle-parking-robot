@@ -1017,6 +1017,14 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_cross_frame_repeatability_status",
         "access_registration_paired_cross_frame_repeatability_status",
         "access_registration_paired_cross_frame_repeatability_campaign_id",
+        "access_registration_paired_cross_frame_repeatability_pairing_method",
+        "access_registration_paired_cross_frame_repeatability_approved_protocol_reference",
+        "access_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference",
+        "access_registration_paired_cross_frame_repeatability_pairing_evidence_reference",
+        "access_registration_paired_cross_frame_repeatability_independence_evidence_reference",
+        "access_registration_paired_cross_frame_repeatability_protocol_approved_by",
+        "access_registration_paired_cross_frame_repeatability_protocol_approved_at",
+        "access_registration_paired_cross_frame_repeatability_first_acquisition_started_at",
         "access_registration_paired_cross_frame_repeatability_pair_count",
         "access_registration_paired_cross_frame_repeatability_covariance_rank",
         "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
@@ -1032,6 +1040,14 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_paired_cross_frame_repeatability_trend_diagnostics",
         "obstruction_registration_paired_cross_frame_repeatability_status",
         "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
+        "obstruction_registration_paired_cross_frame_repeatability_pairing_method",
+        "obstruction_registration_paired_cross_frame_repeatability_approved_protocol_reference",
+        "obstruction_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference",
+        "obstruction_registration_paired_cross_frame_repeatability_pairing_evidence_reference",
+        "obstruction_registration_paired_cross_frame_repeatability_independence_evidence_reference",
+        "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_by",
+        "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_at",
+        "obstruction_registration_paired_cross_frame_repeatability_first_acquisition_started_at",
         "obstruction_registration_paired_cross_frame_repeatability_pair_count",
         "obstruction_registration_paired_cross_frame_repeatability_covariance_rank",
         "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
@@ -2198,6 +2214,11 @@ def _paired_cross_frame_campaign_input():
         "portal_global_campaign": campaign("PORTAL-TEST-001", "V3_PORTAL_GLOBAL", 100.0),
         "pairing": {
             "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "approved_protocol_reference": "docs/mechanical/tr24x5-v3-paired-cross-frame-field-protocol-v1.md#rev-1",
+            "protocol_approval_evidence_reference": "test-evidence/pairing/approval",
+            "protocol_approved_by": "synthetic test authority",
+            "protocol_approved_at": "2026-12-24T08:00:00Z",
+            "first_paired_acquisition_started_at": "2026-12-24T08:30:00Z",
             "pairing_evidence_reference": "test-evidence/pairing/protocol",
             "paired_round_independence_evidence_reference": "test-evidence/pairing/independent-cycles",
         },
@@ -2219,6 +2240,12 @@ def test_main_access_audit_exposes_optional_paired_covariance_candidate():
     assert len(metrics["registration_paired_cross_frame_repeatability_cross_covariance_mm2"]) == 3
     assert metrics["registration_paired_cross_frame_repeatability_stationarity_diagnostic_status"] == "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION"
     assert len(metrics["registration_paired_cross_frame_repeatability_trend_diagnostics"]) == 6
+    assert metrics["registration_paired_cross_frame_repeatability_candidate"]["approved_protocol_reference"].endswith("#rev-1")
+    assert metrics["registration_paired_cross_frame_repeatability_protocol_approved_at"] == "2026-12-24T08:00:00Z"
+    assert metrics["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"] == "test-evidence/pairing/approval"
+    assert metrics["registration_paired_cross_frame_repeatability_pairing_evidence_reference"] == "test-evidence/pairing/protocol"
+    assert metrics["registration_paired_cross_frame_repeatability_independence_evidence_reference"] == "test-evidence/pairing/independent-cycles"
+    assert metrics["registration_paired_cross_frame_repeatability_first_acquisition_started_at"] == "2026-12-24T08:30:00Z"
     assert metrics["registration_paired_cross_frame_repeatability_candidate"]["propagation_status"] == "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL"
     assert missing == []
     assert issues == []
