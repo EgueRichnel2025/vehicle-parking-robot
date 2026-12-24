@@ -41,6 +41,14 @@ Les définitions des axes, de l'origine et de la chiralité de chaque repère so
 
 Cet estimateur mesure une covariance de répétabilité sous le protocole effectivement observé. Il ne permet pas, à lui seul, d'identifier les erreurs d'étalonnage, d'échelle, de datum, les corrections communes ou les autres effets systématiques. Une covariance empirique de quelques reacquisitions ne doit pas être interprétée comme une preuve universelle de corrélation physique.
 
+## Contexte environnemental et événements d'acquisition
+
+Chaque `survey_round` peut porter un objet facultatif `acquisition_context`, distinct des conditions de campagne qui doivent rester constantes. Il peut contenir la température ambiante (`ambient_temperature_c`), l'humidité relative (`relative_humidity_percent`, de 0 à 100 %), la pression ambiante (`ambient_pressure_kpa`, strictement positive), la température de l'instrument (`instrument_temperature_c`), ainsi que `setup_state_id` et `mounting_state_id`. Une valeur environnementale exige une référence du ou des capteurs (`environmental_sensor_reference`), une référence du journal (`environmental_evidence_reference`) et un horodatage de relevé avec décalage UTC (`environmental_recorded_at`). Tout état de montage ou de setup exige `setup_state_evidence_reference`.
+
+Un changement depuis la paire précédente peut être déclaré avec `intervention_since_previous_pair: true` et une `intervention_evidence_reference` obligatoire. L'estimateur rapporte les transitions de setup/montage, les interventions déclarées, la couverture et l'étendue des valeurs environnementales, les différences environnementales appariées entre repères et les associations linéaires descriptives entre variables environnementales et coordonnées. Les associations exigent au moins trois paires et une variation de la variable ; les données incomplètes restent explicitement partielles, sans imputation.
+
+Ces résultats ne sont ni une correction thermique, ni une analyse causale : température, humidité, pression, ordre d'acquisition et changements de montage peuvent être confondus. Le logiciel ne recentre, ne corrige et ne rejette aucune coordonnée. Une transition de configuration doit être examinée au regard du protocole ; si elle modifie l'instrument, la méthode, le repère ou les conditions fixes de campagne, elle exige l'arrêt et la création d'une campagne distincte selon la revue métrologique.
+
 ## Incertitude bootstrap facultative de la covariance croisée
 
 Une configuration `bootstrap` facultative peut demander des intervalles percentile pour chaque entrée de la covariance croisée local/portail-global. Elle est désactivée par défaut (`enabled: false`) et n'est jamais déduite automatiquement de la simple présence d'une preuve d'indépendance.
