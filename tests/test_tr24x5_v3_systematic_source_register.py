@@ -16,10 +16,10 @@ def _source_model():
             "source_parameter_ids": ["bias_x"],
             "source_mean_vector": [0.015],
             "effects": [
-                {"target_parameter": "local:P1:X_mm"},
-                {"target_parameter": "local:P2:X_mm"},
-                {"target_parameter": "portal_global:P1:X_mm"},
-                {"target_parameter": "portal_global:P2:X_mm"},
+                {"target_parameter": "local:P1:X_mm", "sensitivity_coefficients": [1.0]},
+                {"target_parameter": "local:P2:X_mm", "sensitivity_coefficients": [1.0]},
+                {"target_parameter": "portal_global:P1:X_mm", "sensitivity_coefficients": [1.0]},
+                {"target_parameter": "portal_global:P2:X_mm", "sensitivity_coefficients": [1.0]},
             ],
         }],
     }
@@ -140,6 +140,7 @@ def test_blank_field_template_keeps_all_systematic_categories_unassessed():
     assert data["systematic_effect_correction_mapping_shape"]["correction_source_parameter_ids"] == []
     assert any("correction_source_parameter_ids" in item for item in data["instructions"])
     assert any("source_mean_vector" in item and "nonzero" in item.lower() for item in data["instructions"])
+    assert any("nonzero sensitivity coefficient" in item for item in data["instructions"])
 
 
 def _mean_record(mean, semantics, applied, correction_reference=None):
@@ -163,6 +164,18 @@ def test_correction_effect_must_explicitly_map_to_source_parameter_ids():
         ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
     )
     assert "systematic_effects[0].correction_source_parameter_ids" in result["missing"]
+
+
+def test_correction_parameter_mapping_requires_nonzero_sensitivity_in_effect_scope():
+    register, source = _register()
+    for block_effect in source["source_blocks"][0]["effects"]:
+        block_effect["sensitivity_coefficients"] = [0.0]
+    register["source_model_sha256"] = MODEL._canonical_sha256(source)
+    result = MODEL.audit_systematic_source_register(
+        register, source,
+        ["local:P1:X_mm", "local:P2:X_mm", "portal_global:P1:X_mm", "portal_global:P2:X_mm"],
+    )
+    assert "CORRECTION_PARAMETER_HAS_NO_NONZERO_SENSITIVITY_IN_EFFECT_SCOPE:calibration-bias-x:bias_x" in result["issues"]
 
 
 def test_correction_parameter_mapping_rejects_unknown_source_parameter():

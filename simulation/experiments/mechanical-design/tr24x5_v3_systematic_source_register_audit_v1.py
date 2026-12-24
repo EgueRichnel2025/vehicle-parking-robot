@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from typing import Any
 
 SCHEMA = "tr24x5_v3_systematic_source_register_v1"
@@ -262,6 +263,45 @@ def audit_systematic_source_register(
                 if isinstance(item, dict) and _text(item.get("target_parameter"))
             }
             target_set = set(target_parameter_order) if isinstance(target_parameter_order, list) else set()
+            for parameter_id in correction_parameter_ids:
+                if parameter_id not in source_parameter_ids:
+                    continue
+                parameter_index = source_parameter_ids.index(parameter_id)
+                relevant_nonzero_sensitivity = False
+                for block_effect in block_effects:
+                    if not isinstance(block_effect, dict) or not _text(block_effect.get("target_parameter")):
+                        continue
+                    target = block_effect["target_parameter"].strip()
+                    if target not in target_set:
+                        continue
+                    target_frame_match = (
+                        ("LOCAL" in frames and target.startswith("local:"))
+                        or ("PORTAL_GLOBAL" in frames and target.startswith("portal_global:"))
+                        or ("GLOBAL_TRANSFORM" in frames and target.startswith(("transform_rotation_global:", "transform_translation_global:")))
+                    )
+                    target_datum_match = (
+                        target.startswith(("transform_rotation_global:", "transform_translation_global:"))
+                        if "GLOBAL_TRANSFORM" in frames and target.startswith(("transform_rotation_global:", "transform_translation_global:"))
+                        else any(f":{datum_id}:" in target for datum_id in datum_ids)
+                    )
+                    if not target_frame_match or not target_datum_match:
+                        continue
+                    coefficients = block_effect.get("sensitivity_coefficients")
+                    if not isinstance(coefficients, list) or len(coefficients) != len(source_parameter_ids):
+                        continue
+                    coefficient = coefficients[parameter_index]
+                    if (
+                        not isinstance(coefficient, bool)
+                        and isinstance(coefficient, (int, float))
+                        and math.isfinite(float(coefficient))
+                        and float(coefficient) != 0.0
+                    ):
+                        relevant_nonzero_sensitivity = True
+                        break
+                if not relevant_nonzero_sensitivity:
+                    issues.append(
+                        f"CORRECTION_PARAMETER_HAS_NO_NONZERO_SENSITIVITY_IN_EFFECT_SCOPE:{effect_id}:{parameter_id}"
+                    )
             for frame in frames:
                 if frame == "LOCAL" and not any(target.startswith("local:") for target in block_targets & target_set):
                     issues.append(f"SYSTEMATIC_BLOCK_HAS_NO_LOCAL_FRAME_EFFECT:{effect_id}")
