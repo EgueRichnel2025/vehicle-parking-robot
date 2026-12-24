@@ -18,7 +18,12 @@
     "For every off-diagonal entry in every FULL_COVARIANCE_MATRIX source block, supply exactly one covariance_evidence_records entry using the source block's parameter order (i < j). This includes exact zero entries: a zero covariance is a claim requiring evidence, not an omitted field.",
     "Record the signed covariance value with compound unit unit(parameter_a)*unit(parameter_b), for example mm*rad or mm*mm. The reported value and unit must match the exact source_covariance_matrix[i][j] entry; do not use a correlation coefficient in place of covariance.",
     "Use NONZERO_COVARIANCE_MODELLED for non-zero signed covariance terms and ZERO_COVARIANCE_SUPPORTED only for a matrix entry exactly equal to zero with a covariance_basis_reference that supports the zero relation. Supply a traceable evidence type/reference, document locator, reviewer and assessment date for every pair.",
-    "Every pair in a full covariance block must be represented exactly once. Missing, duplicate, reversed, extra, unsupported or numerically different pairs block the entire evidence batch. Covariance evidence is distinct from marginal standard uncertainty evidence and cannot be inferred from it."
+    "Every pair in a full covariance block must be represented exactly once. Missing, duplicate, reversed, extra, unsupported or numerically different pairs block the entire evidence batch. Covariance evidence is distinct from marginal standard uncertainty evidence and cannot be inferred from it.",
+    "For every sensitivity coefficient in every source block effect, supply exactly one sensitivity_evidence_records entry. This includes zero coefficients; a zero sensitivity is a physical/model claim and needs explicit support rather than omission.",
+    "Record source_id, target_parameter, source_parameter_id, signed numeric reported_sensitivity_coefficient and the exact coefficient unit already declared in sensitivity_coefficient_units (target-unit/source-unit, such as mm/rad). The value and unit must match the source model exactly.",
+    "Use NONZERO_SENSITIVITY_MODELLED for a nonzero coefficient and ZERO_SENSITIVITY_SUPPORTED for an exact zero coefficient. Attach the model/equation or physical derivation reference, document locator, evidence type, reviewer and assessment date.",
+    "Every source-parameter-to-target coefficient must be represented exactly once. Missing, duplicate, extra, reversed/unknown or numerically different terms block the evidence batch. The evidence record documents the sensitivity; it does not estimate or modify the coefficient.",
+    "The three arrays are complementary: evidence_records normalizes each marginal standard uncertainty; covariance_evidence_records documents each off-diagonal term for FULL_COVARIANCE_MATRIX blocks; sensitivity_evidence_records documents every source-to-target influence coefficient in every source block. A local registration cannot omit any required array or expected record."
   ],
   "record_shape": {
     "evidence_record_id": null,
@@ -49,6 +54,22 @@
     "evidence_reference": null,
     "document_locator": null,
     "covariance_basis_reference": null,
+    "assessed_by": null,
+    "assessed_on": null
+  },
+  "sensitivity_evidence_records": [],
+  "sensitivity_record_shape": {
+    "sensitivity_evidence_record_id": null,
+    "source_id": null,
+    "target_parameter": null,
+    "source_parameter_id": null,
+    "reported_sensitivity_coefficient": null,
+    "coefficient_relationship": "NONZERO_SENSITIVITY_MODELLED",
+    "unit": null,
+    "evidence_type": "ENGINEERING_MODEL",
+    "evidence_reference": null,
+    "document_locator": null,
+    "sensitivity_basis_reference": null,
     "assessed_by": null,
     "assessed_on": null
   }
