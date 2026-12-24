@@ -87,6 +87,12 @@ def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
         "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": None,
         "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": None,
         "registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": None,
         "registration_paired_cross_frame_repeatability_change_point_status": None,
         "registration_paired_cross_frame_repeatability_change_point_diagnostics": None,
         "registration_paired_cross_frame_repeatability_sequential_dependence_status": None,
@@ -1079,6 +1085,30 @@ def _evaluate_optional_paired_cross_frame_repeatability_campaign(
         ),
         "registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": (
             candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("holdout_cross_frame_residual_covariance_rank")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("pooled_metrics") or {}).get("rmse_skill_vs_fold_specific_training_mean_baseline")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("fold_rmse_summary_mm") or {}).get("range")
             if isinstance(candidate, dict) else None
         ),
         "registration_paired_cross_frame_repeatability_change_point_status": candidate.get("change_point_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
@@ -2659,6 +2689,12 @@ def build() -> dict[str, Any]:
             "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm",
             "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline",
             "access_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm",
             "access_registration_paired_cross_frame_repeatability_change_point_status",
             "access_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "access_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -2827,6 +2863,12 @@ def build() -> dict[str, Any]:
             "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm",
             "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline",
             "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_status",
             "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics",
             "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status",
@@ -3034,6 +3076,12 @@ def build() -> dict[str, Any]:
                     "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm"],
                     "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline"],
                     "access_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"],
                     "access_registration_paired_cross_frame_repeatability_change_point_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "access_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
@@ -3230,6 +3278,12 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm"],
                     "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline"],
                     "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
                     "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],

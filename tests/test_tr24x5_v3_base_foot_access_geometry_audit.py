@@ -2416,6 +2416,12 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert metrics["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm"] is None
     assert metrics["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline"] is None
     assert metrics["registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_status"] == "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE"
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_fold_count"] == 3
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count"] == 0
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"] is None
+    assert metrics["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"] is None
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
