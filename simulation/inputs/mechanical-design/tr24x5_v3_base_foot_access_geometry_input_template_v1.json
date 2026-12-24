@@ -11,6 +11,7 @@
   "instructions": [
     "For each non-global region, do not type registration_point_pairs manually. Populate registration_measurement_batch_inputs with repository-relative paths to two distinct measurement-batch JSON files: one local batch and one V3_PORTAL_GLOBAL batch.",
     "Both files must use the geometric-measurement batch schema and pass its shared quality audit with MEETS_DECLARED_QUALITY_LIMITS_REVIEW_REQUIRED. Each batch must have a sourced uncertainty limit and explicit uncertainty type; complete records without declared quality limits are not eligible for registration.",
+    "Each referenced measurement batch must be homogeneous across its registration datums: same measured_at date, measurement_session_id, measured_by, instrument_id, measurement_method and operating_conditions_reference. The local and portal-global batches may have different signatures from each other, but neither batch may mix signatures internally.",
     "The local batch coordinate_frame must exactly match the region coordinate_frame; the second batch must declare V3_PORTAL_GLOBAL. Both batches must use mm.",
     "The two files must measure the same physical datum points. Pairing uses the exact (point_id, feature_id) key; at least four shared pairs, unique point IDs and non-collinear points in both frames are required.",
     "The current integration accepts exactly one qualified observation per datum in each frame. Repeated observations for a datum are blocked; no averaging or first-record selection is performed automatically.",

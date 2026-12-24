@@ -55,6 +55,7 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "maximum residual above tolerance" in instructions
     assert "registration_measurement_batch_inputs" in instructions
     assert "quality audit" in instructions
+    assert "homogeneous across its registration datums" in instructions
     assert "registration_point_pairs manually" in instructions
     assert "requirement_source_reference" in json.dumps(data)
     assert "false positive" in instructions
