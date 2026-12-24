@@ -51,6 +51,7 @@ def test_geometry_template_has_all_21_access_checks_and_no_invented_bounds():
                     "sample_count": None,
                     "random_seed": None,
                     "quantile_confidence_level": None,
+                    "systematic_source_register": None,
                     "uncertainty_source_model": {
                         "schema": None,
                         "model_reference": None,
@@ -75,6 +76,9 @@ def test_instructions_require_swept_geometry_and_cite_the_clearance_requirement(
     assert "maximum residual above tolerance" in instructions
     assert "registration_residual_uncertainty_evaluation" in instructions
     assert "uncertainty_source_model" in instructions
+    assert "systematic_source_register" in instructions
+    assert "instrument calibration" in instructions
+    assert "source_model_sha256" in instructions
     assert "source_covariance_matrix" in instructions
     assert "source_standard_uncertainties" in instructions
     assert "independent_source_parameters" in instructions

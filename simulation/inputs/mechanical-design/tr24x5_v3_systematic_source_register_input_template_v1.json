@@ -1,0 +1,68 @@
+{
+  "schema": "tr24x5_v3_systematic_source_register_v1",
+  "review_authority": null,
+  "source_model_sha256": null,
+  "category_assessments": [
+    {
+      "category": "INSTRUMENT_CALIBRATION",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    },
+    {
+      "category": "INSTRUMENT_SCALE",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    },
+    {
+      "category": "DATUM_REALIZATION",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    },
+    {
+      "category": "REPOSITIONING_AND_SETUP",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    },
+    {
+      "category": "THERMAL_AND_ENVIRONMENT",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    },
+    {
+      "category": "OTHER_SYSTEMATIC_EFFECTS",
+      "assessment_status": "NOT_ASSESSED",
+      "assessment_reference": null,
+      "review_authority": null,
+      "no_material_contribution_rationale": null,
+      "no_material_contribution_evidence_reference": null
+    }
+  ],
+  "systematic_effects": [],
+  "source_blocks_outside_systematic_scope": [],
+  "instructions": [
+    "Copy this object into registration_residual_uncertainty_evaluation.systematic_source_register for each non-global registration. This blank template deliberately leaves every category NOT_ASSESSED; it cannot pass the audit unchanged.",
+    "Replace source_model_sha256 with the SHA-256 digest of the exact canonical uncertainty_source_model object. The audit rejects a digest mismatch; any edit to means, covariance, source IDs, sensitivities or evidence references requires updating the digest and conducting a new review.",
+    "Assess all six categories. Use MODELLED when an effect is represented by one or more systematic_effects records. Use ASSESSED_NO_MATERIAL_CONTRIBUTION only with a written rationale, evidence reference, assessment reference and reviewer. NOT_ASSESSED blocks the registration.",
+    "Each effect requires unique effect_id and physical_source_id, an existing source_block_id, category, effect_scope, affected_datum_ids and affected_coordinate_frames, plus effect/influence/covariance evidence and a correction_status with its evidence. The referenced source block must contain actual nonzero sensitivity effects on the declared datums and frames.",
+    "INSTRUMENT_CALIBRATION requires instrument_id, calibration_certificate_reference and measurand_or_parameter. INSTRUMENT_SCALE requires instrument_id, scale_basis_reference and scale_definition. DATUM_REALIZATION requires datum_id and realization_method_reference. REPOSITIONING_AND_SETUP requires station_or_setup_id and repositioning_protocol_reference. THERMAL_AND_ENVIRONMENT requires temperature_observation_reference, thermal_model_reference and material_or_component_reference. OTHER_SYSTEMATIC_EFFECTS requires source_type_detail and applicability_rationale_reference.",
+    "effect_scope is DATUM_SPECIFIC, MULTI_DATUM, CROSS_FRAME or NETWORK_WIDE. DATUM_SPECIFIC names one datum; MULTI_DATUM and NETWORK_WIDE name at least two; CROSS_FRAME must include both LOCAL and PORTAL_GLOBAL. GLOBAL_TRANSFORM identifies transform rotation/translation targets.",
+    "A physical_source_id may not be split across separate independent source blocks. Correlated effects belong in a common joint source block with a justified covariance model. Do not treat two documents describing the same physical cause as independent sources.",
+    "Every uncertainty source block must either be linked from systematic_effects or appear in source_blocks_outside_systematic_scope with rationale, evidence_reference and review_authority. This is accounting only; exclusion from systematic scope does not mean the block is negligible or exact.",
+    "The register validates traceability and bookkeeping only. It does not calculate standard uncertainties, covariance, thermal coefficients, scale factors, sensitivities or distributions. Obtain numerical inputs and physical models from source evidence and a metrology review."
+  ]
+}
