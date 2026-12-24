@@ -247,6 +247,8 @@ def test_blank_campaign_template_blocks_without_fabricating_measurements():
     assert result["status"] == "BLOCKED_INCOMPLETE_OR_INVALID_INPUT"
     assert result["candidate"] is None
     assert "at_least_two_complete_paired_reacquisitions" in result["missing"]
+    assert any("acquisition-sequence prefixes" in item for item in template["instructions"])
+    assert sum("leave-one-pair-out sensitivity analysis" in item for item in template["instructions"]) == 1
 
 
 
@@ -395,3 +397,149 @@ def test_protocol_approval_must_precede_first_acquisition():
     result = MODEL.estimate_paired_cross_frame_repeatability(data)
     assert result["candidate"] is None
     assert "PROTOCOL_APPROVAL_MUST_PRECEDE_FIRST_ACQUISITION" in result["issues"]
+
+
+
+def test_leave_one_pair_out_recomputes_joint_and_cross_covariance_exactly():
+    data = _input()
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["leave_one_pair_out_sensitivity"]
+    assert sensitivity["status"] == "LEAVE_ONE_OUT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert sensitivity["available"] is True
+    assert sensitivity["omission_count"] == 4
+    assert len(sensitivity["pair_diagnostics"]) == 4
+    assert sensitivity["interpretation"] == "DESCRIPTIVE_ONLY_NO_OUTLIER_REJECTION"
+    joint = np.asarray([
+        [*data["local_campaign"]["survey_rounds"][i]["points"]["P1"],
+         *next(item for item in data["portal_global_campaign"]["survey_rounds"] if item["pair_id"] == data["local_campaign"]["survey_rounds"][i]["pair_id"])["points"]["P1"]]
+        for i in range(4)
+    ])
+    for entry in sensitivity["pair_diagnostics"]:
+        omitted = entry["omitted_pair_id"]
+        reduced = np.asarray([
+            row for index, row in enumerate(joint)
+            if data["local_campaign"]["survey_rounds"][index]["pair_id"] != omitted
+        ])
+        expected = np.cov(reduced, rowvar=False, ddof=1)
+        actual_delta = expected - np.asarray(candidate["joint_sample_covariance_mm2"])
+        assert entry["joint_covariance_frobenius_change_mm2"] == pytest.approx(np.linalg.norm(actual_delta, ord="fro"))
+        expected_cross = expected[:3, 3:]
+        actual_cross = np.asarray(candidate["cross_frame_sample_covariance_mm2"])
+        assert entry["cross_frame_covariance_frobenius_change_mm2"] == pytest.approx(np.linalg.norm(expected_cross - actual_cross, ord="fro"))
+        assert entry["remaining_pair_count"] == 3
+        assert entry["joint_covariance_rank_upper_bound"] == 2
+
+
+def test_leave_one_pair_out_reports_unavailable_with_only_two_pairs():
+    data = _input()
+    retained_pair_ids = {"P1", "P2"}
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"] = [
+            record for record in campaign["survey_rounds"] if record["pair_id"] in retained_pair_ids
+        ]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["leave_one_pair_out_sensitivity"]
+    assert sensitivity["status"] == "NOT_COMPUTABLE_LEAVE_ONE_OUT_REQUIRES_THREE_PAIRS"
+    assert sensitivity["available"] is False
+    assert sensitivity["omission_count"] == 0
+    assert sensitivity["pair_count_after_each_omission"] == 1
+    assert sensitivity["pair_diagnostics"] == []
+
+
+def test_leave_one_pair_out_identifies_influential_cycle_without_rejecting_it():
+    rng = np.random.default_rng(7142026)
+    pair_ids = tuple(f"PAIR-{index + 1}" for index in range(8))
+    data = {
+        "schema": MODEL.SCHEMA,
+        "campaign_id": "TR24-CROSS-FRAME-INFLUENCE-TEST",
+        "local_campaign": _campaign("LOCAL-INFLUENCE", MODEL.LOCAL_FRAME, "P1", (1, 2, 3), pair_ids),
+        "portal_global_campaign": _campaign("PORTAL-INFLUENCE", MODEL.PORTAL_FRAME, "P1", (3, 2, 1), pair_ids),
+        "pairing": {
+            "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "approved_protocol_reference": "test-protocol/influence#rev-1",
+            "protocol_approval_evidence_reference": "test-evidence/influence/approval",
+            "protocol_approved_by": "synthetic test authority",
+            "protocol_approved_at": "2026-12-24T08:00:00Z",
+            "first_paired_acquisition_started_at": "2026-12-24T08:30:00Z",
+            "pairing_evidence_reference": "test-evidence/influence/pairing",
+            "paired_round_independence_evidence_reference": "test-evidence/influence/independence",
+        },
+    }
+    observations = rng.normal(scale=0.2, size=(8, 6))
+    observations[-1] += 25.0
+    for index in range(8):
+        data["local_campaign"]["survey_rounds"][index]["points"]["P1"] = observations[index, :3].tolist()
+        data["portal_global_campaign"]["survey_rounds"][index]["points"]["P1"] = observations[index, 3:].tolist()
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["leave_one_pair_out_sensitivity"]
+    assert sensitivity["most_influential_pair_id_joint_covariance"] == "PAIR-8"
+    assert sensitivity["most_influential_pair_id_cross_frame_covariance"] == "PAIR-8"
+    assert sensitivity["maximum_joint_covariance_relative_frobenius_change"] > 0.0
+    assert sensitivity["maximum_cross_frame_covariance_relative_frobenius_change"] > 0.0
+    assert sensitivity["interpretation"] == "DESCRIPTIVE_ONLY_NO_OUTLIER_REJECTION"
+    assert "PAIR-8" in candidate["pair_ids"]
+
+
+def test_leave_one_pair_out_relative_change_is_undefined_for_zero_covariance():
+    data = _input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["points"]["P1"] = [1.0, 2.0, 3.0]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["leave_one_pair_out_sensitivity"]
+    assert sensitivity["status"] == "LEAVE_ONE_OUT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert sensitivity["maximum_joint_covariance_relative_frobenius_change"] is None
+    assert sensitivity["maximum_cross_frame_covariance_relative_frobenius_change"] is None
+    assert sensitivity["most_influential_pair_id_joint_covariance"] is None
+    assert sensitivity["most_influential_pair_id_cross_frame_covariance"] is None
+    assert all(entry["joint_covariance_relative_frobenius_change"] is None for entry in sensitivity["pair_diagnostics"])
+
+
+
+def test_sample_count_prefix_sensitivity_reports_each_acquisition_prefix():
+    data = _input()
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["sample_count_sensitivity"]
+    assert sensitivity["status"] == "PREFIX_SAMPLE_COUNT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED"
+    assert sensitivity["available"] is True
+    assert sensitivity["full_pair_count"] == 4
+    assert [item["paired_round_count"] for item in sensitivity["prefix_diagnostics"]] == [2, 3, 4]
+    assert sensitivity["prefix_diagnostics"][0]["included_pair_ids"] == ["P1", "P2"]
+    assert sensitivity["prefix_diagnostics"][-1]["joint_covariance_frobenius_change_vs_full_mm2"] == pytest.approx(0.0)
+    assert sensitivity["prefix_diagnostics"][-1]["cross_frame_covariance_frobenius_change_vs_full_mm2"] == pytest.approx(0.0)
+    assert sensitivity["interpretation"] == "DESCRIPTIVE_ONLY_NOT_A_CONVERGENCE_CERTIFICATE"
+
+
+def test_sample_count_prefix_sensitivity_is_independent_of_json_array_order():
+    data = _input()
+    expected = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sample_count_sensitivity"]
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"].reverse()
+    actual = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["sample_count_sensitivity"]
+    assert actual == expected
+
+
+def test_sample_count_prefix_sensitivity_unavailable_with_two_pairs():
+    data = _input()
+    retained_pair_ids = {"P1", "P2"}
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        campaign["survey_rounds"] = [
+            record for record in campaign["survey_rounds"] if record["pair_id"] in retained_pair_ids
+        ]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["sample_count_sensitivity"]
+    assert sensitivity["status"] == "NOT_COMPUTABLE_SAMPLE_COUNT_SENSITIVITY_REQUIRES_THREE_PAIRS"
+    assert sensitivity["available"] is False
+    assert sensitivity["prefix_diagnostics"] == []
+
+
+def test_sample_count_prefix_sensitivity_relative_change_is_undefined_for_zero_covariance():
+    data = _input()
+    for campaign in (data["local_campaign"], data["portal_global_campaign"]):
+        for record in campaign["survey_rounds"]:
+            record["points"]["P1"] = [1.0, 2.0, 3.0]
+    candidate = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]
+    sensitivity = candidate["sample_count_sensitivity"]
+    assert sensitivity["available"] is True
+    assert all(item["joint_covariance_relative_frobenius_change_vs_full"] is None for item in sensitivity["prefix_diagnostics"])
+    assert all(item["cross_frame_covariance_relative_frobenius_change_vs_full"] is None for item in sensitivity["prefix_diagnostics"])

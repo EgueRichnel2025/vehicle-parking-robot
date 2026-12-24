@@ -333,6 +333,189 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
             "fit_residual_standard_deviation_mm": float(np.sqrt(residual_sum_squares / max(sample_count - 2, 1))),
         })
 
+    # Leave-one-pair-out sensitivity is descriptive influence analysis. It
+    # identifies estimates that depend heavily on one complete reacquisition;
+    # it does not label, delete, or automatically reject any observation.
+    loo_pair_diagnostics: list[dict[str, Any]] = []
+    if sample_count < 3:
+        loo_sensitivity = {
+            "status": "NOT_COMPUTABLE_LEAVE_ONE_OUT_REQUIRES_THREE_PAIRS",
+            "available": False,
+            "method": "RECOMPUTE_UNBIASED_SAMPLE_COVARIANCE_AFTER_OMITTING_ONE_COMPLETE_PAIR",
+            "omission_count": 0,
+            "pair_count_after_each_omission": sample_count - 1,
+            "full_covariance_rank": rank,
+            "minimum_leave_one_out_covariance_rank": None,
+            "maximum_leave_one_out_covariance_rank": None,
+            "rank_changed_omission_count": None,
+            "maximum_joint_covariance_frobenius_change_mm2": None,
+            "maximum_joint_covariance_relative_frobenius_change": None,
+            "most_influential_pair_id_joint_covariance": None,
+            "maximum_cross_frame_covariance_frobenius_change_mm2": None,
+            "maximum_cross_frame_covariance_relative_frobenius_change": None,
+            "most_influential_pair_id_cross_frame_covariance": None,
+            "interpretation": "DESCRIPTIVE_ONLY_NO_OUTLIER_REJECTION",
+            "pair_diagnostics": [],
+        }
+    else:
+        joint_covariance_norm = float(np.linalg.norm(covariance, ord="fro"))
+        cross_covariance_norm = float(np.linalg.norm(cross_covariance, ord="fro"))
+        for omitted_index, pair_id in enumerate(pair_order):
+            reduced_observations = np.delete(joint_observations, omitted_index, axis=0)
+            reduced_mean = reduced_observations.mean(axis=0)
+            reduced_covariance = np.atleast_2d(np.cov(reduced_observations, rowvar=False, ddof=1))
+            if reduced_covariance.shape != (dimension, dimension) or not np.isfinite(reduced_covariance).all():
+                return {
+                    "status": "INVALID_NUMERICAL_RESULT",
+                    "issues": [f"INVALID_LEAVE_ONE_PAIR_OUT_COVARIANCE:{pair_id}"],
+                    "missing": [],
+                    "candidate": None,
+                }
+            reduced_covariance = (reduced_covariance + reduced_covariance.T) / 2.0
+            joint_delta = reduced_covariance - covariance
+            joint_delta_norm = float(np.linalg.norm(joint_delta, ord="fro"))
+            joint_relative_change = (
+                joint_delta_norm / joint_covariance_norm
+                if joint_covariance_norm > 0.0
+                else None
+            )
+            reduced_cross_covariance = reduced_covariance[:local_dimension, local_dimension:]
+            cross_delta = reduced_cross_covariance - cross_covariance
+            cross_delta_norm = float(np.linalg.norm(cross_delta, ord="fro"))
+            cross_relative_change = (
+                cross_delta_norm / cross_covariance_norm
+                if cross_covariance_norm > 0.0
+                else None
+            )
+            loo_pair_diagnostics.append({
+                "omitted_pair_id": pair_id,
+                "omitted_acquisition_sequence": local["pair_sequences"][pair_id],
+                "omitted_local_round_id": local["pair_round_ids"][pair_id],
+                "omitted_portal_global_round_id": portal["pair_round_ids"][pair_id],
+                "remaining_pair_count": sample_count - 1,
+                "joint_covariance_rank": int(np.linalg.matrix_rank(reduced_covariance)),
+                "joint_covariance_rank_upper_bound": min(sample_count - 2, dimension),
+                "joint_covariance_frobenius_change_mm2": joint_delta_norm,
+                "joint_covariance_relative_frobenius_change": joint_relative_change,
+                "joint_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(joint_delta))),
+                "cross_frame_covariance_frobenius_change_mm2": cross_delta_norm,
+                "cross_frame_covariance_relative_frobenius_change": cross_relative_change,
+                "cross_frame_covariance_maximum_absolute_entry_change_mm2": float(np.max(np.abs(cross_delta))),
+                "joint_mean_shift_norm_mm": float(np.linalg.norm(reduced_mean - mean)),
+            })
+        joint_influence = max(loo_pair_diagnostics, key=lambda item: item["joint_covariance_frobenius_change_mm2"])
+        cross_influence = max(loo_pair_diagnostics, key=lambda item: item["cross_frame_covariance_frobenius_change_mm2"])
+        loo_ranks = [item["joint_covariance_rank"] for item in loo_pair_diagnostics]
+        joint_relative_changes = [
+            item["joint_covariance_relative_frobenius_change"]
+            for item in loo_pair_diagnostics
+            if item["joint_covariance_relative_frobenius_change"] is not None
+        ]
+        cross_relative_changes = [
+            item["cross_frame_covariance_relative_frobenius_change"]
+            for item in loo_pair_diagnostics
+            if item["cross_frame_covariance_relative_frobenius_change"] is not None
+        ]
+        loo_sensitivity = {
+            "status": "LEAVE_ONE_OUT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+            "available": True,
+            "method": "RECOMPUTE_UNBIASED_SAMPLE_COVARIANCE_AFTER_OMITTING_ONE_COMPLETE_PAIR",
+            "omission_count": sample_count,
+            "pair_count_after_each_omission": sample_count - 1,
+            "full_covariance_rank": rank,
+            "minimum_leave_one_out_covariance_rank": min(loo_ranks),
+            "maximum_leave_one_out_covariance_rank": max(loo_ranks),
+            "rank_changed_omission_count": sum(value != rank for value in loo_ranks),
+            "maximum_joint_covariance_frobenius_change_mm2": joint_influence["joint_covariance_frobenius_change_mm2"],
+            "maximum_joint_covariance_relative_frobenius_change": max(joint_relative_changes) if joint_relative_changes else None,
+            "most_influential_pair_id_joint_covariance": (
+                joint_influence["omitted_pair_id"]
+                if joint_influence["joint_covariance_frobenius_change_mm2"] > 0.0
+                else None
+            ),
+            "maximum_cross_frame_covariance_frobenius_change_mm2": cross_influence["cross_frame_covariance_frobenius_change_mm2"],
+            "maximum_cross_frame_covariance_relative_frobenius_change": max(cross_relative_changes) if cross_relative_changes else None,
+            "most_influential_pair_id_cross_frame_covariance": (
+                cross_influence["omitted_pair_id"]
+                if cross_influence["cross_frame_covariance_frobenius_change_mm2"] > 0.0
+                else None
+            ),
+            "interpretation": "DESCRIPTIVE_ONLY_NO_OUTLIER_REJECTION",
+            "pair_diagnostics": loo_pair_diagnostics,
+        }
+
+    # Prefix sensitivity follows the declared acquisition sequence. Each
+    # prefix covariance is compared with the final full-campaign covariance;
+    # this is a descriptive accumulation path, not a convergence certificate.
+    prefix_diagnostics: list[dict[str, Any]] = []
+    if sample_count < 3:
+        sample_count_sensitivity = {
+            "status": "NOT_COMPUTABLE_SAMPLE_COUNT_SENSITIVITY_REQUIRES_THREE_PAIRS",
+            "available": False,
+            "method": "ACQUISITION_SEQUENCE_PREFIX_COVARIANCE_COMPARED_WITH_FULL_CAMPAIGN",
+            "full_pair_count": sample_count,
+            "full_covariance_rank": rank,
+            "first_prefix_pair_count_matching_final_covariance_rank": None,
+            "maximum_joint_covariance_relative_frobenius_change_vs_full": None,
+            "maximum_cross_frame_covariance_relative_frobenius_change_vs_full": None,
+            "prefix_diagnostics": [],
+            "interpretation": "DESCRIPTIVE_ONLY_NOT_A_CONVERGENCE_CERTIFICATE",
+        }
+    else:
+        first_prefix_matching_rank: int | None = None
+        prefix_joint_relative_changes: list[float] = []
+        prefix_cross_relative_changes: list[float] = []
+        for prefix_count in range(2, sample_count + 1):
+            prefix_observations = joint_observations[:prefix_count]
+            prefix_covariance = np.atleast_2d(np.cov(prefix_observations, rowvar=False, ddof=1))
+            if prefix_covariance.shape != (dimension, dimension) or not np.isfinite(prefix_covariance).all():
+                return {
+                    "status": "INVALID_NUMERICAL_RESULT",
+                    "issues": [f"INVALID_PREFIX_SAMPLE_COUNT_COVARIANCE:{prefix_count}"],
+                    "missing": [],
+                    "candidate": None,
+                }
+            prefix_covariance = (prefix_covariance + prefix_covariance.T) / 2.0
+            prefix_delta = prefix_covariance - covariance
+            prefix_cross_covariance = prefix_covariance[:local_dimension, local_dimension:]
+            prefix_cross_delta = prefix_cross_covariance - cross_covariance
+            prefix_rank = int(np.linalg.matrix_rank(prefix_covariance))
+            if first_prefix_matching_rank is None and prefix_rank == rank:
+                first_prefix_matching_rank = prefix_count
+            prefix_joint_delta_norm = float(np.linalg.norm(prefix_delta, ord="fro"))
+            prefix_cross_delta_norm = float(np.linalg.norm(prefix_cross_delta, ord="fro"))
+            prefix_joint_relative = prefix_joint_delta_norm / joint_covariance_norm if joint_covariance_norm > 0.0 else None
+            prefix_cross_relative = prefix_cross_delta_norm / cross_covariance_norm if cross_covariance_norm > 0.0 else None
+            if prefix_joint_relative is not None:
+                prefix_joint_relative_changes.append(prefix_joint_relative)
+            if prefix_cross_relative is not None:
+                prefix_cross_relative_changes.append(prefix_cross_relative)
+            prefix_diagnostics.append({
+                "paired_round_count": prefix_count,
+                "included_pair_ids": pair_order[:prefix_count],
+                "acquisition_sequence_start": local["pair_sequences"][pair_order[0]],
+                "acquisition_sequence_end": local["pair_sequences"][pair_order[prefix_count - 1]],
+                "joint_covariance_rank": prefix_rank,
+                "joint_covariance_rank_upper_bound": min(prefix_count - 1, dimension),
+                "joint_covariance_frobenius_change_vs_full_mm2": prefix_joint_delta_norm,
+                "joint_covariance_relative_frobenius_change_vs_full": prefix_joint_relative,
+                "cross_frame_covariance_frobenius_change_vs_full_mm2": prefix_cross_delta_norm,
+                "cross_frame_covariance_relative_frobenius_change_vs_full": prefix_cross_relative,
+                "joint_mean_shift_norm_vs_full_mm": float(np.linalg.norm(prefix_observations.mean(axis=0) - mean)),
+            })
+        sample_count_sensitivity = {
+            "status": "PREFIX_SAMPLE_COUNT_SENSITIVITY_AVAILABLE_REVIEW_REQUIRED",
+            "available": True,
+            "method": "ACQUISITION_SEQUENCE_PREFIX_COVARIANCE_COMPARED_WITH_FULL_CAMPAIGN",
+            "full_pair_count": sample_count,
+            "full_covariance_rank": rank,
+            "first_prefix_pair_count_matching_final_covariance_rank": first_prefix_matching_rank,
+            "maximum_joint_covariance_relative_frobenius_change_vs_full": max(prefix_joint_relative_changes) if prefix_joint_relative_changes else None,
+            "maximum_cross_frame_covariance_relative_frobenius_change_vs_full": max(prefix_cross_relative_changes) if prefix_cross_relative_changes else None,
+            "prefix_diagnostics": prefix_diagnostics,
+            "interpretation": "DESCRIPTIVE_ONLY_NOT_A_CONVERGENCE_CERTIFICATE",
+        }
+
     local_order = [f"local:{target}:{axis}" for target in local["target_ids"] for axis in "XYZ"]
     portal_order = [f"portal_global:{target}:{axis}" for target in portal["target_ids"] for axis in "XYZ"]
     candidate = {
@@ -370,6 +553,8 @@ def estimate_paired_cross_frame_repeatability(data: dict[str, Any]) -> dict[str,
         "stationarity_diagnostic_status": "TREND_DIAGNOSTICS_REVIEW_REQUIRED_NO_AUTOMATIC_DECISION",
         "stationarity_diagnostics_method": "ORDINARY_LEAST_SQUARES_VS_EXPLICIT_ACQUISITION_SEQUENCE",
         "stationarity_trend_diagnostics": trend_diagnostics,
+        "leave_one_pair_out_sensitivity": loo_sensitivity,
+        "sample_count_sensitivity": sample_count_sensitivity,
         "sample_covariance_degrees_of_freedom": sample_count - 1,
         "target_parameter_order": local_order + portal_order,
         "local_mean_vector_mm": mean[:local_dimension].tolist(),
