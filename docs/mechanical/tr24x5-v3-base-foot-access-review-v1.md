@@ -31,3 +31,7 @@ Régénération :
 python3 simulation/experiments/mechanical-design/build_tr24x5_v3_base_foot_access_review_v1.py
 python3 -m pytest -q tests/test_tr24x5_v3_base_foot_access_review.py
 ```
+
+## Suite — relevé vérifiable des enveloppes d’accès
+
+Les 21 contrôles ouverts disposent maintenant d’un modèle d’entrée et d’un audit de complétude dédiés. Voir `docs/mechanical/tr24x5-v3-base-foot-access-envelope-input-v1.md`. Le modèle vierge donne `0/21` fiche complète et bloque la revue tant que les outils, géométries et preuves réelles ne sont pas renseignés.
