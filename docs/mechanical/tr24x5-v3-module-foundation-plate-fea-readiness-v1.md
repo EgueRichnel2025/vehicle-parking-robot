@@ -22,9 +22,9 @@ Un modèle avec quatre encastrements arbitraires et une charge répartie invent�
 
 ## Porte de préparation
 
-Le gabarit `simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json` recense 56 entrées requises. L'audit `simulation/experiments/mechanical-design/audit_tr24x5_v3_module_foundation_plate_fea_readiness_v1.py` vérifie ces entrées et bloque l'étude tant que les efforts, les connexions, le matériau et les conditions aux limites ne sont pas définis.
+Le gabarit `simulation/inputs/mechanical-design/tr24x5_v3_module_foundation_plate_fea_input_template_v1.json` recense 57 entrées requises. L'audit `simulation/experiments/mechanical-design/audit_tr24x5_v3_module_foundation_plate_fea_readiness_v1.py` vérifie ces entrées et bloque l'étude tant que les efforts, les connexions, le matériau et les conditions aux limites ne sont pas définis.
 
-Résultat actualisé : 56/56 entrées requises manquantes. La porte n'autorise pas encore le calcul local. Même complète, elle n'autorise qu'une revue indépendante de la formulation du modèle avant lancement du solveur.
+Résultat actualisé : 57/57 entrées requises manquantes. La porte n'autorise pas encore le calcul local. Même complète, elle n'autorise qu'une revue indépendante de la formulation du modèle avant lancement du solveur.
 
 Le rapport expose également les constats géométriques du registre des interfaces : neuf empreintes de pieds, un dégagement plan minimal de 15 mm autour de la réservation du réducteur, deux interpénétrations de 80 × 680 × 15 mm entre pieds inférieurs visuels et traverses, ainsi qu'un écart de 11 mm entre ces pieds et le plan décoratif `STUDIO FLOOR`. Ces valeurs décrivent des enveloppes de CAO ; elles ne définissent aucun appui physique au sol.
 
