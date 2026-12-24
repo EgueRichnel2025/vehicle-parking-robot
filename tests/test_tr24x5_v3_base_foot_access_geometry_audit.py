@@ -1015,6 +1015,20 @@ def test_csv_exports_registration_residual_and_evidence_fields():
         "access_registration_repeatability_covariance_candidate_count",
         "access_registration_repeatability_covariance_source_model_status",
         "access_registration_cross_frame_repeatability_status",
+        "access_registration_paired_cross_frame_repeatability_status",
+        "access_registration_paired_cross_frame_repeatability_campaign_id",
+        "access_registration_paired_cross_frame_repeatability_pair_count",
+        "access_registration_paired_cross_frame_repeatability_covariance_rank",
+        "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+        "access_registration_paired_cross_frame_repeatability_shared_component_ids",
+        "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
+        "obstruction_registration_paired_cross_frame_repeatability_status",
+        "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
+        "obstruction_registration_paired_cross_frame_repeatability_pair_count",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_rank",
+        "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+        "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids",
+        "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
         "access_registration_cross_frame_repeatability_source_model_sha256",
         "access_registration_cross_frame_repeatability_relationship_counts",
         "access_registration_repeatability_component_accounting_status",
@@ -1055,6 +1069,13 @@ def test_csv_exports_registration_residual_and_evidence_fields():
     assert rows[0]["access_registration_point_count"] == "0"
     assert rows[0]["access_registration_repeatability_covariance_candidate_count"] == "0"
     assert rows[0]["access_registration_repeatability_covariance_source_model_status"] == "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA"
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
+    assert rows[0]["access_registration_paired_cross_frame_repeatability_pair_count"] == "0"
+    assert rows[0]["obstruction_registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
+    stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    stored_info = stored["architecture_results"][0]["checks"][0]["access_coordinate_transform"]
+    assert stored_info["registration_paired_cross_frame_repeatability_status"] == "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN"
+    assert stored_info["registration_paired_cross_frame_repeatability_candidate"] is None
     assert rows[0]["access_registration_uncertainty_evaluation_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
     assert rows[0]["access_registration_uncertainty_joint_maximum_residual_upper_coverage_limit_mm"] == ""
     assert rows[0]["access_registration_uncertainty_source_model_status"] == "NOT_REQUIRED_GLOBAL_FRAME"
@@ -2120,3 +2141,86 @@ def test_local_and_global_batches_may_have_different_homogeneous_sessions(tmp_pa
     assert info["registration_measurement_quality_status"] == "BOTH_BATCHES_MEET_DECLARED_QUALITY_LIMITS"
     assert info["local_measurement_condition_signature"]["measurement_session_id"] == "TEST-SESSION-001"
     assert info["portal_global_measurement_condition_signature"]["measurement_session_id"] == "PORTAL-GLOBAL-SESSION-002"
+
+
+def _paired_cross_frame_campaign_input():
+    schema = "tr24x5_v3_cross_frame_repeatability_v1"
+    def campaign(campaign_id, frame, base):
+        conditions = {
+            "survey_date": "2026-12-24",
+            "measurement_session_id": f"session-{frame}",
+            "measured_by": "synthetic test operator",
+            "instrument_id": f"tracker-{frame}",
+            "measurement_method": "synthetic paired reacquisition",
+            "operating_conditions_reference": f"test-evidence/{frame}/conditions",
+            "coordinate_frame": frame,
+        }
+        rounds = []
+        for index, pair_id in enumerate(("PAIR-1", "PAIR-2", "PAIR-3", "PAIR-4")):
+            delta = float(index)
+            rounds.append({
+                "round_id": f"{campaign_id}-ROUND-{index + 1}",
+                "pair_id": pair_id,
+                "conditions": dict(conditions),
+                "points": {"P1": [base + delta, base + 2 * delta, base - delta]},
+            })
+        return {
+            "campaign_id": campaign_id,
+            "unit": "mm",
+            "coordinate_frame_definition_reference": f"test-evidence/{frame}/frame-definition",
+            "target_parameter_ids": ["P1"],
+            "repeatability_component_ids": [f"{frame}-repeatability"],
+            "component_scope_evidence_reference": f"test-evidence/{frame}/component-scope",
+            "survey_rounds": rounds,
+        }
+    return {
+        "schema": schema,
+        "campaign_id": "TR24-CROSS-FRAME-PAIRED-TEST-001",
+        "local_campaign": campaign("LOCAL-TEST-001", "TOOL_CAD_LOCAL", 0.0),
+        "portal_global_campaign": campaign("PORTAL-TEST-001", "V3_PORTAL_GLOBAL", 100.0),
+        "pairing": {
+            "pairing_method": "SYNCHRONIZED_REACQUISITION",
+            "pairing_evidence_reference": "test-evidence/pairing/protocol",
+            "paired_round_independence_evidence_reference": "test-evidence/pairing/independent-cycles",
+        },
+    }
+
+
+def test_main_access_audit_exposes_optional_paired_covariance_candidate():
+    metrics, missing, issues = module()._evaluate_optional_paired_cross_frame_repeatability_campaign({
+        "paired_cross_frame_repeatability_campaign": _paired_cross_frame_campaign_input(),
+    })
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "CANDIDATE_COMPUTED"
+    assert metrics["registration_paired_cross_frame_repeatability_campaign_id"] == "TR24-CROSS-FRAME-PAIRED-TEST-001"
+    assert metrics["registration_paired_cross_frame_repeatability_pair_count"] == 4
+    assert metrics["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"] == 3
+    assert len(metrics["registration_paired_cross_frame_repeatability_cross_covariance_mm2"]) == 3
+    assert metrics["registration_paired_cross_frame_repeatability_candidate"]["propagation_status"] == "NOT_ADDED_TO_REGISTRATION_UNCERTAINTY_SOURCE_MODEL"
+    assert missing == []
+    assert issues == []
+
+
+def test_main_access_audit_blocks_supplied_but_incomplete_paired_candidate():
+    data = _paired_cross_frame_campaign_input()
+    data["portal_global_campaign"]["survey_rounds"].pop()
+    metrics, missing, issues = module()._evaluate_optional_paired_cross_frame_repeatability_campaign({
+        "paired_cross_frame_repeatability_campaign": data,
+    })
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "BLOCKED_INCOMPLETE_OR_INVALID_INPUT"
+    assert "registration_residual_uncertainty_evaluation.paired_cross_frame_repeatability_campaign.matching_complete_pair_id_set_between_local_and_portal_campaigns" in missing
+    assert issues == []
+
+
+def test_registration_uncertainty_validator_carries_paired_campaign_candidate():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    metrics, missing, issues = audit.validate_registration_residual_uncertainty_evaluation(
+        {"paired_cross_frame_repeatability_campaign": _paired_cross_frame_campaign_input()},
+        ["P1", "P2", "P3", "P4"], points, points,
+        [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]],
+    )
+    assert metrics["registration_paired_cross_frame_repeatability_status"] == "CANDIDATE_COMPUTED"
+    assert metrics["registration_paired_cross_frame_repeatability_pair_count"] == 4
+    assert metrics["registration_paired_cross_frame_repeatability_candidate"]["paired_rounds"]
+    assert missing
+    assert issues == []

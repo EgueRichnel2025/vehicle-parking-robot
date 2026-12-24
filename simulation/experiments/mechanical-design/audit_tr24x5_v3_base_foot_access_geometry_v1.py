@@ -30,6 +30,22 @@ TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 _MEASUREMENT_QUALITY_AUDITOR = None
 _REGISTRATION_UNCERTAINTY_MODEL_BUILDER = None
+_PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR = None
+
+
+def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
+    return {
+        "registration_paired_cross_frame_repeatability_status": "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN",
+        "registration_paired_cross_frame_repeatability_campaign_id": None,
+        "registration_paired_cross_frame_repeatability_pair_count": 0,
+        "registration_paired_cross_frame_repeatability_covariance_rank": None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": None,
+        "registration_paired_cross_frame_repeatability_shared_component_ids": [],
+        "registration_paired_cross_frame_repeatability_cross_covariance_mm2": None,
+        "registration_paired_cross_frame_repeatability_candidate": None,
+        "registration_paired_cross_frame_repeatability_missing": [],
+        "registration_paired_cross_frame_repeatability_issues": [],
+    }
 
 
 def empty_frame_info() -> dict[str, Any]:
@@ -151,6 +167,7 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_cross_frame_repeatability_independent_component_pair_count": 0,
         "registration_cross_frame_repeatability_unresolved_component_pair_count": 0,
         "registration_cross_frame_repeatability_assessment_summaries": [],
+        **_empty_paired_cross_frame_repeatability_metrics(),
         "registration_measurement_quality_status": "NOT_EVALUATED",
         "local_measurement_batch_id": None,
         "portal_global_measurement_batch_id": None,
@@ -886,6 +903,61 @@ def _joint_datum_repeatability_auditor():
     return module
 
 
+def _paired_cross_frame_repeatability_estimator():
+    """Load the paired-campaign cross-frame covariance estimator once per process."""
+    global _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR
+    if _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR is not None:
+        return _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR
+    script = Path(__file__).resolve().with_name("tr24x5_v3_cross_frame_repeatability_v1.py")
+    spec = importlib.util.spec_from_file_location("tr24x5_cross_frame_repeatability", script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Cannot load paired cross-frame repeatability estimator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR = module
+    return module
+
+
+def _evaluate_optional_paired_cross_frame_repeatability_campaign(
+    evaluation: Any,
+) -> tuple[dict[str, Any], list[str], list[str]]:
+    """Estimate an optional paired campaign without promoting it to propagation."""
+    metrics = _empty_paired_cross_frame_repeatability_metrics()
+    if not isinstance(evaluation, dict):
+        return metrics, [], []
+    campaign_input = evaluation.get("paired_cross_frame_repeatability_campaign")
+    if campaign_input is None:
+        return metrics, [], []
+    try:
+        estimator = _paired_cross_frame_repeatability_estimator()
+        result = estimator.estimate_paired_cross_frame_repeatability(campaign_input)
+    except (RuntimeError, ImportError, AttributeError, OSError, ValueError) as exc:
+        result = {
+            "status": "INVALID_PAIRED_CROSS_FRAME_REPEATABILITY_CAMPAIGN",
+            "issues": [f"PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR_UNAVAILABLE:{type(exc).__name__}"],
+            "missing": [],
+            "candidate": None,
+        }
+    candidate = result.get("candidate")
+    metrics.update({
+        "registration_paired_cross_frame_repeatability_status": result.get("status"),
+        "registration_paired_cross_frame_repeatability_campaign_id": candidate.get("campaign_id") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_pair_count": candidate.get("paired_round_count", 0) if isinstance(candidate, dict) else 0,
+        "registration_paired_cross_frame_repeatability_covariance_rank": candidate.get("sample_covariance_rank") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": candidate.get("sample_covariance_rank_upper_bound") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_shared_component_ids": candidate.get("shared_component_ids", []) if isinstance(candidate, dict) else [],
+        "registration_paired_cross_frame_repeatability_cross_covariance_mm2": candidate.get("cross_frame_sample_covariance_mm2") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_candidate": candidate,
+        "registration_paired_cross_frame_repeatability_missing": result.get("missing", []),
+        "registration_paired_cross_frame_repeatability_issues": result.get("issues", []),
+    })
+    missing = [
+        f"registration_residual_uncertainty_evaluation.paired_cross_frame_repeatability_campaign.{item}"
+        for item in result.get("missing", [])
+    ]
+    return metrics, missing, list(result.get("issues", []))
+
+
 def _registration_uncertainty_model_builder():
     """Load the structured source-block covariance builder once per process."""
     global _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
@@ -995,6 +1067,7 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_cross_frame_repeatability_independent_component_pair_count": 0,
         "registration_cross_frame_repeatability_unresolved_component_pair_count": 0,
         "registration_cross_frame_repeatability_assessment_summaries": [],
+        **_empty_paired_cross_frame_repeatability_metrics(),
         "registration_systematic_source_register_status": "BLOCKED_MISSING_SYSTEMATIC_SOURCE_REGISTER",
         "registration_systematic_source_register_sha256": None,
         "registration_systematic_source_register_category_statuses": {},
@@ -1351,6 +1424,13 @@ def validate_registration_residual_uncertainty_evaluation(
             "missing": [],
             "issues": [],
         }
+    paired_campaign_metrics, paired_campaign_missing, paired_campaign_issues = (
+        _evaluate_optional_paired_cross_frame_repeatability_campaign(evaluation)
+    )
+    metrics.update(paired_campaign_metrics)
+    missing.extend(paired_campaign_missing)
+    issues.extend(paired_campaign_issues)
+
     metrics.update({
         "registration_cross_frame_repeatability_status": cross_frame_summary.get("status"),
         "registration_cross_frame_repeatability_assessment_count": cross_frame_summary.get("assessment_count", 0),
@@ -1776,6 +1856,12 @@ def verify_transform_registration(
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     if len(point_pairs) < 4:
+        paired_campaign_metrics, paired_campaign_missing, paired_campaign_issues = (
+            _evaluate_optional_paired_cross_frame_repeatability_campaign(uncertainty_evaluation)
+        )
+        metrics.update(paired_campaign_metrics)
+        missing.extend(paired_campaign_missing)
+        issues.extend(paired_campaign_issues)
         metrics["registration_uncertainty_evaluation_status"] = (
             "NOT_EVALUATED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
         )
@@ -2383,6 +2469,13 @@ def build() -> dict[str, Any]:
             "access_registration_cross_frame_repeatability_independent_component_pair_count",
             "access_registration_cross_frame_repeatability_unresolved_component_pair_count",
             "access_registration_cross_frame_repeatability_assessment_summaries",
+            "access_registration_paired_cross_frame_repeatability_status",
+            "access_registration_paired_cross_frame_repeatability_campaign_id",
+            "access_registration_paired_cross_frame_repeatability_pair_count",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+            "access_registration_paired_cross_frame_repeatability_shared_component_ids",
+            "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
             "access_registration_repeatability_component_accounting_status",
             "access_registration_repeatability_component_campaign_id",
             "access_registration_repeatability_component_candidate_use",
@@ -2495,6 +2588,13 @@ def build() -> dict[str, Any]:
             "obstruction_registration_cross_frame_repeatability_independent_component_pair_count",
             "obstruction_registration_cross_frame_repeatability_unresolved_component_pair_count",
             "obstruction_registration_cross_frame_repeatability_assessment_summaries",
+            "obstruction_registration_paired_cross_frame_repeatability_status",
+            "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+            "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids",
+            "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
             "obstruction_registration_repeatability_component_accounting_status",
             "obstruction_registration_repeatability_component_campaign_id",
             "obstruction_registration_repeatability_component_candidate_use",
@@ -2646,6 +2746,13 @@ def build() -> dict[str, Any]:
                     "access_registration_cross_frame_repeatability_independent_component_pair_count": check["access_coordinate_transform"]["registration_cross_frame_repeatability_independent_component_pair_count"],
                     "access_registration_cross_frame_repeatability_unresolved_component_pair_count": check["access_coordinate_transform"]["registration_cross_frame_repeatability_unresolved_component_pair_count"],
                     "access_registration_cross_frame_repeatability_assessment_summaries": json.dumps(check["access_coordinate_transform"]["registration_cross_frame_repeatability_assessment_summaries"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_status"],
+                    "access_registration_paired_cross_frame_repeatability_campaign_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_campaign_id"],
+                    "access_registration_paired_cross_frame_repeatability_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"],
+                    "access_registration_paired_cross_frame_repeatability_shared_component_ids": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_shared_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_cross_covariance_mm2"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_repeatability_component_accounting_status": check["access_coordinate_transform"]["registration_repeatability_component_accounting_status"],
                     "access_registration_repeatability_component_campaign_id": check["access_coordinate_transform"]["registration_repeatability_component_campaign_id"],
                     "access_registration_repeatability_component_candidate_use": check["access_coordinate_transform"]["registration_repeatability_component_candidate_use"],
@@ -2786,6 +2893,13 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_cross_frame_repeatability_independent_component_pair_count": check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_independent_component_pair_count"],
                     "obstruction_registration_cross_frame_repeatability_unresolved_component_pair_count": check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_unresolved_component_pair_count"],
                     "obstruction_registration_cross_frame_repeatability_assessment_summaries": json.dumps(check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_assessment_summaries"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_campaign_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_campaign_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"],
+                    "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_shared_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_cross_covariance_mm2"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_repeatability_component_accounting_status": check["obstruction_coordinate_transform"]["registration_repeatability_component_accounting_status"],
                     "obstruction_registration_repeatability_component_campaign_id": check["obstruction_coordinate_transform"]["registration_repeatability_component_campaign_id"],
                     "obstruction_registration_repeatability_component_candidate_use": check["obstruction_coordinate_transform"]["registration_repeatability_component_candidate_use"],
