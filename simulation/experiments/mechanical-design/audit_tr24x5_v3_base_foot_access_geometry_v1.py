@@ -30,6 +30,103 @@ TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
 _MEASUREMENT_QUALITY_AUDITOR = None
 _REGISTRATION_UNCERTAINTY_MODEL_BUILDER = None
+_PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR = None
+
+
+def _empty_paired_cross_frame_repeatability_metrics() -> dict[str, Any]:
+    return {
+        "registration_paired_cross_frame_repeatability_status": "NOT_PROVIDED_NO_PAIRED_CROSS_FRAME_CAMPAIGN",
+        "registration_paired_cross_frame_repeatability_campaign_id": None,
+        "registration_paired_cross_frame_repeatability_pairing_method": None,
+        "registration_paired_cross_frame_repeatability_approved_protocol_reference": None,
+        "registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference": None,
+        "registration_paired_cross_frame_repeatability_pairing_evidence_reference": None,
+        "registration_paired_cross_frame_repeatability_independence_evidence_reference": None,
+        "registration_paired_cross_frame_repeatability_protocol_approved_by": None,
+        "registration_paired_cross_frame_repeatability_protocol_approved_at": None,
+        "registration_paired_cross_frame_repeatability_first_acquisition_started_at": None,
+        "registration_paired_cross_frame_repeatability_pair_count": 0,
+        "registration_paired_cross_frame_repeatability_covariance_rank": None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_deficiency": None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_review_status": None,
+        "registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank": None,
+        "registration_paired_cross_frame_repeatability_covariance_condition_number": None,
+        "registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2": None,
+        "registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2": None,
+        "registration_paired_cross_frame_repeatability_shared_component_ids": [],
+        "registration_paired_cross_frame_repeatability_cross_covariance_mm2": None,
+        "registration_paired_cross_frame_repeatability_stationarity_diagnostic_status": None,
+        "registration_paired_cross_frame_repeatability_trend_diagnostics": [],
+        "registration_paired_cross_frame_repeatability_loo_sensitivity_status": None,
+        "registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id": None,
+        "registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id": None,
+        "registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count": None,
+        "registration_paired_cross_frame_repeatability_sample_count_sensitivity_status": None,
+        "registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank": None,
+        "registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_bootstrap_status": None,
+        "registration_paired_cross_frame_repeatability_bootstrap_replicate_count": None,
+        "registration_paired_cross_frame_repeatability_bootstrap_confidence_level": None,
+        "registration_paired_cross_frame_repeatability_bootstrap_diagnostics": None,
+        "registration_paired_cross_frame_repeatability_acquisition_context_status": None,
+        "registration_paired_cross_frame_repeatability_acquisition_context_diagnostics": None,
+        "registration_paired_cross_frame_repeatability_combined_context_covariance_status": None,
+        "registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": None,
+        "registration_paired_cross_frame_repeatability_residual_diagnostics_status": None,
+        "registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": None,
+        "registration_paired_cross_frame_repeatability_residual_nonlinearity_status": None,
+        "registration_paired_cross_frame_repeatability_residual_interaction_status": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_status": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pair_count": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": None,
+        "registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_regime_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": None,
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_status": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": None,
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": None,
+        "registration_paired_cross_frame_repeatability_robust_regression_status": None,
+        "registration_paired_cross_frame_repeatability_huber_status": None,
+        "registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": None,
+        "registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": None,
+        "registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": None,
+        "registration_paired_cross_frame_repeatability_ransac_status": None,
+        "registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": None,
+        "registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": None,
+        "registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": None,
+        "registration_paired_cross_frame_repeatability_change_point_status": None,
+        "registration_paired_cross_frame_repeatability_change_point_diagnostics": None,
+        "registration_paired_cross_frame_repeatability_sequential_dependence_status": None,
+        "registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics": None,
+        "registration_paired_cross_frame_repeatability_candidate": None,
+        "registration_paired_cross_frame_repeatability_missing": [],
+        "registration_paired_cross_frame_repeatability_issues": [],
+    }
 
 
 def empty_frame_info() -> dict[str, Any]:
@@ -151,6 +248,7 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_cross_frame_repeatability_independent_component_pair_count": 0,
         "registration_cross_frame_repeatability_unresolved_component_pair_count": 0,
         "registration_cross_frame_repeatability_assessment_summaries": [],
+        **_empty_paired_cross_frame_repeatability_metrics(),
         "registration_measurement_quality_status": "NOT_EVALUATED",
         "local_measurement_batch_id": None,
         "portal_global_measurement_batch_id": None,
@@ -886,6 +984,278 @@ def _joint_datum_repeatability_auditor():
     return module
 
 
+def _paired_cross_frame_repeatability_estimator():
+    """Load the paired-campaign cross-frame covariance estimator once per process."""
+    global _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR
+    if _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR is not None:
+        return _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR
+    script = Path(__file__).resolve().with_name("tr24x5_v3_cross_frame_repeatability_v1.py")
+    spec = importlib.util.spec_from_file_location("tr24x5_cross_frame_repeatability", script)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Cannot load paired cross-frame repeatability estimator")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR = module
+    return module
+
+
+def _evaluate_optional_paired_cross_frame_repeatability_campaign(
+    evaluation: Any,
+) -> tuple[dict[str, Any], list[str], list[str]]:
+    """Estimate an optional paired campaign without promoting it to propagation."""
+    metrics = _empty_paired_cross_frame_repeatability_metrics()
+    if not isinstance(evaluation, dict):
+        return metrics, [], []
+    campaign_input = evaluation.get("paired_cross_frame_repeatability_campaign")
+    if campaign_input is None:
+        return metrics, [], []
+    try:
+        estimator = _paired_cross_frame_repeatability_estimator()
+        result = estimator.estimate_paired_cross_frame_repeatability(campaign_input)
+    except (RuntimeError, ImportError, AttributeError, OSError, ValueError) as exc:
+        result = {
+            "status": "INVALID_PAIRED_CROSS_FRAME_REPEATABILITY_CAMPAIGN",
+            "issues": [f"PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR_UNAVAILABLE:{type(exc).__name__}"],
+            "missing": [],
+            "candidate": None,
+        }
+    candidate = result.get("candidate")
+    bootstrap = candidate.get("bootstrap_cross_frame_covariance_uncertainty", {}) if isinstance(candidate, dict) else {}
+    metrics.update({
+        "registration_paired_cross_frame_repeatability_status": result.get("status"),
+        "registration_paired_cross_frame_repeatability_campaign_id": candidate.get("campaign_id") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_pairing_method": candidate.get("pairing_method") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_approved_protocol_reference": candidate.get("approved_protocol_reference") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference": candidate.get("protocol_approval_evidence_reference") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_pairing_evidence_reference": candidate.get("pairing_evidence_reference") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_independence_evidence_reference": candidate.get("paired_round_independence_evidence_reference") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_protocol_approved_by": candidate.get("protocol_approved_by") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_protocol_approved_at": candidate.get("protocol_approved_at") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_first_acquisition_started_at": candidate.get("first_paired_acquisition_started_at") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_pair_count": candidate.get("paired_round_count", 0) if isinstance(candidate, dict) else 0,
+        "registration_paired_cross_frame_repeatability_covariance_rank": candidate.get("sample_covariance_rank") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": candidate.get("sample_covariance_rank_upper_bound") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_deficiency": candidate.get("sample_covariance_rank_deficiency") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_rank_review_status": candidate.get("sample_covariance_rank_review_status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank": candidate.get("minimum_paired_round_count_for_possible_full_rank") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_condition_number": candidate.get("sample_covariance_condition_number") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2": candidate.get("sample_covariance_minimum_eigenvalue_mm2") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2": candidate.get("sample_covariance_maximum_eigenvalue_mm2") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_shared_component_ids": candidate.get("shared_component_ids", []) if isinstance(candidate, dict) else [],
+        "registration_paired_cross_frame_repeatability_cross_covariance_mm2": candidate.get("cross_frame_sample_covariance_mm2") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_stationarity_diagnostic_status": candidate.get("stationarity_diagnostic_status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_trend_diagnostics": candidate.get("stationarity_trend_diagnostics", []) if isinstance(candidate, dict) else [],
+        "registration_paired_cross_frame_repeatability_loo_sensitivity_status": candidate.get("leave_one_pair_out_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change": candidate.get("leave_one_pair_out_sensitivity", {}).get("maximum_joint_covariance_relative_frobenius_change") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id": candidate.get("leave_one_pair_out_sensitivity", {}).get("most_influential_pair_id_joint_covariance") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change": candidate.get("leave_one_pair_out_sensitivity", {}).get("maximum_cross_frame_covariance_relative_frobenius_change") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id": candidate.get("leave_one_pair_out_sensitivity", {}).get("most_influential_pair_id_cross_frame_covariance") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count": candidate.get("leave_one_pair_out_sensitivity", {}).get("rank_changed_omission_count") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_sample_count_sensitivity_status": candidate.get("sample_count_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank": candidate.get("sample_count_sensitivity", {}).get("first_prefix_pair_count_matching_final_covariance_rank") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change": candidate.get("sample_count_sensitivity", {}).get("maximum_joint_covariance_relative_frobenius_change_vs_full") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change": candidate.get("sample_count_sensitivity", {}).get("maximum_cross_frame_covariance_relative_frobenius_change_vs_full") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_bootstrap_status": bootstrap.get("status"),
+        "registration_paired_cross_frame_repeatability_bootstrap_replicate_count": bootstrap.get("replicate_count", bootstrap.get("requested_replicate_count")),
+        "registration_paired_cross_frame_repeatability_bootstrap_confidence_level": bootstrap.get("confidence_level", bootstrap.get("requested_confidence_level")),
+        "registration_paired_cross_frame_repeatability_bootstrap_diagnostics": bootstrap if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_acquisition_context_status": candidate.get("acquisition_context_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_acquisition_context_diagnostics": candidate.get("acquisition_context_sensitivity") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_combined_context_covariance_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("covariance_comparison") or {}).get("joint_covariance_relative_frobenius_change")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("covariance_comparison") or {}).get("cross_frame_covariance_relative_frobenius_change")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_diagnostics_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("heteroscedasticity_screen", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_nonlinearity_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("nonlinearity_screen", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_residual_interaction_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("residual_diagnostics", {}).get("interaction_screen", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("training_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("holdout_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("pooled_metrics") or {}).get("rmse_skill_vs_training_mean_baseline")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("blocked_holdout_validation", {}).get("holdout_cross_frame_residual_covariance_rank")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("pooled_metrics") or {}).get("rmse_skill_vs_fold_specific_training_mean_baseline")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("fold_rmse_summary_mm") or {}).get("range")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_regime_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("configuration_transition_window", {}).get("group_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("declared_intervention", {}).get("group_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("environmental_deviation", {}).get("group_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": (
+            len(candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity", {}).get("configuration_state_by_frame", {}))
+            if isinstance(candidate, dict) and candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("regime_sensitivity") else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_status": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": (
+            (((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("huber") or {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": (
+            ((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("successful_fold_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": (
+            (((candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("rolling_origin_validation", {}).get("robust_prediction_sensitivity") or {}).get("ransac") or {}).get("pooled_metrics") or {}).get("rmse_mm")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("available_pair_omission_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("maximum_leverage")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("maximum_generalized_cook_distance_pair_id")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("maximum_relative_coefficient_change_pair_id")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("pair_influence_diagnostics", {}).get("maximum_cross_frame_residual_covariance_change_pair_id")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_robust_regression_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("downweighted_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": (
+            min((item.get("weight", 1.0) for item in candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("pair_weights", [])), default=None)
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("huber", {}).get("relative_coefficient_frobenius_change_vs_ols")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_status": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("status")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("consensus_pair_count")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": (
+            candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("candidate_non_consensus_pair_ids", [])
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": (
+            (candidate.get("acquisition_context_sensitivity", {}).get("combined_condition_covariance_sensitivity", {}).get("robust_regression_sensitivity", {}).get("ransac", {}).get("refitted_model") or {}).get("relative_coefficient_frobenius_change_vs_ols")
+            if isinstance(candidate, dict) else None
+        ),
+        "registration_paired_cross_frame_repeatability_change_point_status": candidate.get("change_point_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_change_point_diagnostics": candidate.get("change_point_sensitivity") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_sequential_dependence_status": candidate.get("sequential_dependence_sensitivity", {}).get("status") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics": candidate.get("sequential_dependence_sensitivity") if isinstance(candidate, dict) else None,
+        "registration_paired_cross_frame_repeatability_candidate": candidate,
+        "registration_paired_cross_frame_repeatability_missing": result.get("missing", []),
+        "registration_paired_cross_frame_repeatability_issues": result.get("issues", []),
+    })
+    missing = [
+        f"registration_residual_uncertainty_evaluation.paired_cross_frame_repeatability_campaign.{item}"
+        for item in result.get("missing", [])
+    ]
+    return metrics, missing, list(result.get("issues", []))
+
+
 def _registration_uncertainty_model_builder():
     """Load the structured source-block covariance builder once per process."""
     global _REGISTRATION_UNCERTAINTY_MODEL_BUILDER
@@ -995,6 +1365,7 @@ def validate_registration_residual_uncertainty_evaluation(
         "registration_cross_frame_repeatability_independent_component_pair_count": 0,
         "registration_cross_frame_repeatability_unresolved_component_pair_count": 0,
         "registration_cross_frame_repeatability_assessment_summaries": [],
+        **_empty_paired_cross_frame_repeatability_metrics(),
         "registration_systematic_source_register_status": "BLOCKED_MISSING_SYSTEMATIC_SOURCE_REGISTER",
         "registration_systematic_source_register_sha256": None,
         "registration_systematic_source_register_category_statuses": {},
@@ -1351,6 +1722,13 @@ def validate_registration_residual_uncertainty_evaluation(
             "missing": [],
             "issues": [],
         }
+    paired_campaign_metrics, paired_campaign_missing, paired_campaign_issues = (
+        _evaluate_optional_paired_cross_frame_repeatability_campaign(evaluation)
+    )
+    metrics.update(paired_campaign_metrics)
+    missing.extend(paired_campaign_missing)
+    issues.extend(paired_campaign_issues)
+
     metrics.update({
         "registration_cross_frame_repeatability_status": cross_frame_summary.get("status"),
         "registration_cross_frame_repeatability_assessment_count": cross_frame_summary.get("assessment_count", 0),
@@ -1776,6 +2154,12 @@ def verify_transform_registration(
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     if len(point_pairs) < 4:
+        paired_campaign_metrics, paired_campaign_missing, paired_campaign_issues = (
+            _evaluate_optional_paired_cross_frame_repeatability_campaign(uncertainty_evaluation)
+        )
+        metrics.update(paired_campaign_metrics)
+        missing.extend(paired_campaign_missing)
+        issues.extend(paired_campaign_issues)
         metrics["registration_uncertainty_evaluation_status"] = (
             "NOT_EVALUATED_INSUFFICIENT_REGISTRATION_REDUNDANCY"
         )
@@ -2383,6 +2767,94 @@ def build() -> dict[str, Any]:
             "access_registration_cross_frame_repeatability_independent_component_pair_count",
             "access_registration_cross_frame_repeatability_unresolved_component_pair_count",
             "access_registration_cross_frame_repeatability_assessment_summaries",
+            "access_registration_paired_cross_frame_repeatability_status",
+            "access_registration_paired_cross_frame_repeatability_campaign_id",
+            "access_registration_paired_cross_frame_repeatability_pairing_method",
+            "access_registration_paired_cross_frame_repeatability_approved_protocol_reference",
+            "access_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference",
+            "access_registration_paired_cross_frame_repeatability_pairing_evidence_reference",
+            "access_registration_paired_cross_frame_repeatability_independence_evidence_reference",
+            "access_registration_paired_cross_frame_repeatability_protocol_approved_by",
+            "access_registration_paired_cross_frame_repeatability_protocol_approved_at",
+            "access_registration_paired_cross_frame_repeatability_first_acquisition_started_at",
+            "access_registration_paired_cross_frame_repeatability_pair_count",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank_deficiency",
+            "access_registration_paired_cross_frame_repeatability_covariance_rank_review_status",
+            "access_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank",
+            "access_registration_paired_cross_frame_repeatability_covariance_condition_number",
+            "access_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2",
+            "access_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2",
+            "access_registration_paired_cross_frame_repeatability_shared_component_ids",
+            "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
+            "access_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
+            "access_registration_paired_cross_frame_repeatability_trend_diagnostics",
+            "access_registration_paired_cross_frame_repeatability_loo_sensitivity_status",
+            "access_registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id",
+            "access_registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id",
+            "access_registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count",
+            "access_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status",
+            "access_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank",
+            "access_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_bootstrap_status",
+            "access_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
+            "access_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
+            "access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
+            "access_registration_paired_cross_frame_repeatability_acquisition_context_status",
+            "access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
+            "access_registration_paired_cross_frame_repeatability_combined_context_covariance_status",
+            "access_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change",
+            "access_registration_paired_cross_frame_repeatability_residual_diagnostics_status",
+            "access_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status",
+            "access_registration_paired_cross_frame_repeatability_residual_nonlinearity_status",
+            "access_registration_paired_cross_frame_repeatability_residual_interaction_status",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_status",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_pair_count",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline",
+            "access_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_regime_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count",
+            "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_status",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id",
+            "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id",
+            "access_registration_paired_cross_frame_repeatability_robust_regression_status",
+            "access_registration_paired_cross_frame_repeatability_huber_status",
+            "access_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count",
+            "access_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight",
+            "access_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change",
+            "access_registration_paired_cross_frame_repeatability_ransac_status",
+            "access_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count",
+            "access_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids",
+            "access_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change",
+            "access_registration_paired_cross_frame_repeatability_change_point_status",
+            "access_registration_paired_cross_frame_repeatability_change_point_diagnostics",
+            "access_registration_paired_cross_frame_repeatability_sequential_dependence_status",
+            "access_registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics",
             "access_registration_repeatability_component_accounting_status",
             "access_registration_repeatability_component_campaign_id",
             "access_registration_repeatability_component_candidate_use",
@@ -2495,6 +2967,94 @@ def build() -> dict[str, Any]:
             "obstruction_registration_cross_frame_repeatability_independent_component_pair_count",
             "obstruction_registration_cross_frame_repeatability_unresolved_component_pair_count",
             "obstruction_registration_cross_frame_repeatability_assessment_summaries",
+            "obstruction_registration_paired_cross_frame_repeatability_status",
+            "obstruction_registration_paired_cross_frame_repeatability_campaign_id",
+            "obstruction_registration_paired_cross_frame_repeatability_pairing_method",
+            "obstruction_registration_paired_cross_frame_repeatability_approved_protocol_reference",
+            "obstruction_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference",
+            "obstruction_registration_paired_cross_frame_repeatability_pairing_evidence_reference",
+            "obstruction_registration_paired_cross_frame_repeatability_independence_evidence_reference",
+            "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_by",
+            "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_at",
+            "obstruction_registration_paired_cross_frame_repeatability_first_acquisition_started_at",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_deficiency",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_review_status",
+            "obstruction_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_condition_number",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2",
+            "obstruction_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2",
+            "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids",
+            "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2",
+            "obstruction_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status",
+            "obstruction_registration_paired_cross_frame_repeatability_trend_diagnostics",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_sensitivity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count",
+            "obstruction_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_bootstrap_status",
+            "obstruction_registration_paired_cross_frame_repeatability_bootstrap_replicate_count",
+            "obstruction_registration_paired_cross_frame_repeatability_bootstrap_confidence_level",
+            "obstruction_registration_paired_cross_frame_repeatability_bootstrap_diagnostics",
+            "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_status",
+            "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics",
+            "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_status",
+            "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_diagnostics_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_nonlinearity_status",
+            "obstruction_registration_paired_cross_frame_repeatability_residual_interaction_status",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_status",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline",
+            "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_regime_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count",
+            "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_status",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id",
+            "obstruction_registration_paired_cross_frame_repeatability_robust_regression_status",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_status",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight",
+            "obstruction_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_status",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids",
+            "obstruction_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change",
+            "obstruction_registration_paired_cross_frame_repeatability_change_point_status",
+            "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics",
+            "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status",
+            "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics",
             "obstruction_registration_repeatability_component_accounting_status",
             "obstruction_registration_repeatability_component_campaign_id",
             "obstruction_registration_repeatability_component_candidate_use",
@@ -2646,6 +3206,94 @@ def build() -> dict[str, Any]:
                     "access_registration_cross_frame_repeatability_independent_component_pair_count": check["access_coordinate_transform"]["registration_cross_frame_repeatability_independent_component_pair_count"],
                     "access_registration_cross_frame_repeatability_unresolved_component_pair_count": check["access_coordinate_transform"]["registration_cross_frame_repeatability_unresolved_component_pair_count"],
                     "access_registration_cross_frame_repeatability_assessment_summaries": json.dumps(check["access_coordinate_transform"]["registration_cross_frame_repeatability_assessment_summaries"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_status"],
+                    "access_registration_paired_cross_frame_repeatability_campaign_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_campaign_id"],
+                    "access_registration_paired_cross_frame_repeatability_pairing_method": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pairing_method"],
+                    "access_registration_paired_cross_frame_repeatability_approved_protocol_reference": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_approved_protocol_reference"],
+                    "access_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"],
+                    "access_registration_paired_cross_frame_repeatability_pairing_evidence_reference": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pairing_evidence_reference"],
+                    "access_registration_paired_cross_frame_repeatability_independence_evidence_reference": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_independence_evidence_reference"],
+                    "access_registration_paired_cross_frame_repeatability_protocol_approved_by": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approved_by"],
+                    "access_registration_paired_cross_frame_repeatability_protocol_approved_at": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approved_at"],
+                    "access_registration_paired_cross_frame_repeatability_first_acquisition_started_at": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_first_acquisition_started_at"],
+                    "access_registration_paired_cross_frame_repeatability_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank_deficiency": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_deficiency"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_rank_review_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_review_status"],
+                    "access_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_condition_number": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_condition_number"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2"],
+                    "access_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2"],
+                    "access_registration_paired_cross_frame_repeatability_shared_component_ids": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_shared_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_cross_covariance_mm2": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_cross_covariance_mm2"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_stationarity_diagnostic_status"],
+                    "access_registration_paired_cross_frame_repeatability_trend_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_trend_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_loo_sensitivity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_sensitivity_status"],
+                    "access_registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count"],
+                    "access_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_sensitivity_status"],
+                    "access_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank"],
+                    "access_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_bootstrap_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_status"],
+                    "access_registration_paired_cross_frame_repeatability_bootstrap_replicate_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_replicate_count"],
+                    "access_registration_paired_cross_frame_repeatability_bootstrap_confidence_level": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_confidence_level"],
+                    "access_registration_paired_cross_frame_repeatability_bootstrap_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_acquisition_context_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_acquisition_context_status"],
+                    "access_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_combined_context_covariance_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_status"],
+                    "access_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"],
+                    "access_registration_paired_cross_frame_repeatability_residual_diagnostics_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_diagnostics_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_nonlinearity_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_nonlinearity_status"],
+                    "access_registration_paired_cross_frame_repeatability_residual_interaction_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_interaction_status"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_status"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline"],
+                    "access_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_regime_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_regime_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_status"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count"],
+                    "access_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_status"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_available_omission_count"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id"],
+                    "access_registration_paired_cross_frame_repeatability_robust_regression_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_robust_regression_status"],
+                    "access_registration_paired_cross_frame_repeatability_huber_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_status"],
+                    "access_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_downweighted_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_minimum_pair_weight"],
+                    "access_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_relative_coefficient_change"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_status"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_consensus_pair_count"],
+                    "access_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"], ensure_ascii=False, separators=(",", ":")) if check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"] is not None else "",
+                    "access_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change"],
+                    "access_registration_paired_cross_frame_repeatability_change_point_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
+                    "access_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "access_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
+                    "access_registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics": json.dumps(check["access_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "access_registration_repeatability_component_accounting_status": check["access_coordinate_transform"]["registration_repeatability_component_accounting_status"],
                     "access_registration_repeatability_component_campaign_id": check["access_coordinate_transform"]["registration_repeatability_component_campaign_id"],
                     "access_registration_repeatability_component_candidate_use": check["access_coordinate_transform"]["registration_repeatability_component_candidate_use"],
@@ -2786,6 +3434,94 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_cross_frame_repeatability_independent_component_pair_count": check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_independent_component_pair_count"],
                     "obstruction_registration_cross_frame_repeatability_unresolved_component_pair_count": check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_unresolved_component_pair_count"],
                     "obstruction_registration_cross_frame_repeatability_assessment_summaries": json.dumps(check["obstruction_coordinate_transform"]["registration_cross_frame_repeatability_assessment_summaries"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_campaign_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_campaign_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pairing_method": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pairing_method"],
+                    "obstruction_registration_paired_cross_frame_repeatability_approved_protocol_reference": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_approved_protocol_reference"],
+                    "obstruction_registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approval_evidence_reference"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pairing_evidence_reference": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pairing_evidence_reference"],
+                    "obstruction_registration_paired_cross_frame_repeatability_independence_evidence_reference": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_independence_evidence_reference"],
+                    "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_by": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approved_by"],
+                    "obstruction_registration_paired_cross_frame_repeatability_protocol_approved_at": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_protocol_approved_at"],
+                    "obstruction_registration_paired_cross_frame_repeatability_first_acquisition_started_at": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_first_acquisition_started_at"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_upper_bound": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_upper_bound"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_deficiency": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_deficiency"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_rank_review_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_rank_review_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_minimum_pair_count_for_full_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_condition_number": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_condition_number"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_minimum_eigenvalue_mm2"],
+                    "obstruction_registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_covariance_maximum_eigenvalue_mm2"],
+                    "obstruction_registration_paired_cross_frame_repeatability_shared_component_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_shared_component_ids"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_cross_covariance_mm2": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_cross_covariance_mm2"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_stationarity_diagnostic_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_stationarity_diagnostic_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_trend_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_trend_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_sensitivity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_sensitivity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_max_joint_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_most_influential_joint_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_max_cross_frame_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_most_influential_cross_frame_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_loo_rank_changed_omission_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_sample_count_sensitivity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_sensitivity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_first_prefix_pair_count_matching_final_covariance_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_max_joint_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sample_count_max_cross_frame_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_bootstrap_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_bootstrap_replicate_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_replicate_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_bootstrap_confidence_level": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_confidence_level"],
+                    "obstruction_registration_paired_cross_frame_repeatability_bootstrap_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_bootstrap_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_acquisition_context_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_acquisition_context_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_acquisition_context_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_combined_context_cross_covariance_relative_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_diagnostics_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_diagnostics_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_heteroscedasticity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_nonlinearity_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_nonlinearity_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_residual_interaction_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_residual_interaction_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_training_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_pooled_rmse_skill_vs_mean_baseline"],
+                    "obstruction_registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_blocked_holdout_cross_covariance_rank"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_pooled_rmse_skill_vs_baseline"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_fold_rmse_range_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_regime_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_regime_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_transition_group_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_intervention_group_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_environmental_deviation_group_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_configuration_state_field_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_huber_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_successful_fold_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_rolling_origin_ransac_pooled_rmse_mm"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_available_omission_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_available_omission_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_leverage"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cook_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_coefficient_change_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_pair_influence_maximum_cross_covariance_change_pair_id"],
+                    "obstruction_registration_paired_cross_frame_repeatability_robust_regression_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_robust_regression_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_downweighted_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_downweighted_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_minimum_pair_weight": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_minimum_pair_weight"],
+                    "obstruction_registration_paired_cross_frame_repeatability_huber_relative_coefficient_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_huber_relative_coefficient_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_consensus_pair_count": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_consensus_pair_count"],
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"], ensure_ascii=False, separators=(",", ":")) if check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_candidate_non_consensus_pair_ids"] is not None else "",
+                    "obstruction_registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_ransac_relative_coefficient_change"],
+                    "obstruction_registration_paired_cross_frame_repeatability_change_point_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_change_point_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_change_point_diagnostics"], ensure_ascii=False, separators=(",", ":")),
+                    "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_status": check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_status"],
+                    "obstruction_registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics": json.dumps(check["obstruction_coordinate_transform"]["registration_paired_cross_frame_repeatability_sequential_dependence_diagnostics"], ensure_ascii=False, separators=(",", ":")),
                     "obstruction_registration_repeatability_component_accounting_status": check["obstruction_coordinate_transform"]["registration_repeatability_component_accounting_status"],
                     "obstruction_registration_repeatability_component_campaign_id": check["obstruction_coordinate_transform"]["registration_repeatability_component_campaign_id"],
                     "obstruction_registration_repeatability_component_candidate_use": check["obstruction_coordinate_transform"]["registration_repeatability_component_candidate_use"],

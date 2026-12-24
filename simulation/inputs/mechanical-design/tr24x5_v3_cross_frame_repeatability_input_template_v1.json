@@ -1,0 +1,69 @@
+{
+  "schema": "tr24x5_v3_cross_frame_repeatability_v1",
+  "campaign_id": null,
+  "pairing": {
+    "pairing_method": null,
+    "pairing_evidence_reference": null,
+    "paired_round_independence_evidence_reference": null,
+    "approved_protocol_reference": null,
+    "protocol_approval_evidence_reference": null,
+    "protocol_approved_by": null,
+    "protocol_approved_at": null,
+    "first_paired_acquisition_started_at": null
+  },
+  "local_campaign": {
+    "campaign_id": null,
+    "unit": "mm",
+    "coordinate_frame_definition_reference": null,
+    "target_parameter_ids": [],
+    "repeatability_component_ids": [],
+    "component_scope_evidence_reference": null,
+    "survey_rounds": []
+  },
+  "portal_global_campaign": {
+    "campaign_id": null,
+    "unit": "mm",
+    "coordinate_frame_definition_reference": null,
+    "target_parameter_ids": [],
+    "repeatability_component_ids": [],
+    "component_scope_evidence_reference": null,
+    "survey_rounds": []
+  },
+  "instructions": [
+    "This estimator requires two distinct campaigns: one in TOOL_CAD_LOCAL and one in V3_PORTAL_GLOBAL. All coordinates are millimetres.",
+    "Declare a controlled coordinate-frame definition reference for each campaign. The basis, axes, handedness and origin must remain fixed throughout that campaign; the cross-frame covariance depends on both declared coordinate bases.",
+    "Each survey_round requires a unique round_id, a pair_id and a positive integer acquisition_sequence. Pair IDs and acquisition_sequence values must form matching one-to-one pairs across both campaigns. acquisition_sequence describes the documented paired reacquisition-cycle order; it is not a timestamp or elapsed-time measure.",
+    "Pair IDs are the only matching key between records, and acquisition_sequence is the only ordering key for trend and sequential-dependence diagnostics. Never pair by list position, timestamp proximity or matching round numbers.",
+    "A pair_id means that the local and portal-global round are matched observations from the same documented reacquisition cycle or common controlled condition. Describe the pairing protocol and its evidence in pairing_evidence_reference. Both frames must assign the same acquisition_sequence to a matched pair.",
+    "Use pairing_method SYNCHRONIZED_REACQUISITION, SAME_CONTROLLED_ENVIRONMENTAL_CYCLE or COMMON_REFERENCE_REACQUISITION. If the measurements cannot be defensibly paired, do not estimate cross-frame covariance from these campaigns.",
+    "Every round must contain exactly one XYZ observation for every target_parameter_id in its campaign. Do not interpolate, reuse earlier coordinates or omit failed observations; an incomplete pair blocks the entire estimate.",
+    "Within each campaign, all rounds must share survey_date, measurement_session_id, measured_by, instrument_id, measurement_method, operating_conditions_reference and coordinate_frame. Start a separate campaign when these conditions change.",
+    "Provide at least two complete paired reacquisitions. The sample covariance uses the same paired rows and denominator n-1. Its rank cannot exceed paired_round_count-1; report and review rank before use.",
+    "paired_round_independence_evidence_reference must explain why the complete paired reacquisitions are independent. Repeatedly reading a stationary target without reacquiring the setup is not automatically an independent pair.",
+    "Declare repeatability_component_ids and component_scope_evidence_reference separately for each frame. Reuse the same stable component ID in both lists when the same primitive random component affects both frames; do not duplicate it as two independent sources.",
+    "The estimator reports per-coordinate linear trend diagnostics versus acquisition_sequence, but does not remove observations or decide stationarity automatically. A metrologist must review these diagnostics and the acquisition protocol; acquisition_sequence is ordinal and must not be interpreted as elapsed time.",
+    "The result is always VALIDATION_ONLY_NOT_ADDED_TO_PROPAGATION. It is not automatically merged into the registration uncertainty source model, does not establish a probability distribution, and requires metrologist review before any later model change.",
+    "An observed zero variance in any coordinate blocks promotion; it is not proof of zero uncertainty. The estimate covers observed repeatability only and does not identify calibration, datum, scale, thermal, correction or other systematic effects.",
+    "The joint covariance dimension is three times the number of target points in each frame, combined across both frames. A sample covariance cannot have rank greater than paired_round_count-1; the report exposes rank deficiency, eigenvalue extrema, condition number when full-rank, and the minimum pair count that could permit full rank. Rank deficiency is not silently repaired with zeros and requires metrologist review; even a full-rank matrix is not automatically accepted.",
+    "The local and portal-global campaigns must contain exactly the same target_parameter_id set: each ID must identify the same physical datum/feature in both frames. A matching pair_id alone does not make different physical targets comparable.",
+    "Before acquisition, the field protocol must be approved. Fill approved_protocol_reference with the exact controlled document/revision, protocol_approval_evidence_reference with the approval record, protocol_approved_by with the responsible authority, protocol_approved_at with an ISO 8601 timestamp including UTC offset, and first_paired_acquisition_started_at with the first cycle's timestamp including UTC offset. The first acquisition must occur strictly after protocol approval; an unapproved, untraceable or post-dated approval blocks candidate estimation.",
+    "For three or more complete paired reacquisitions, the estimator performs leave-one-pair-out sensitivity analysis: it recomputes the joint and cross-frame covariance after omitting each complete pair once, and reports matrix changes, rank changes, mean shifts and the most influential pair. With only two pairs this diagnostic is unavailable. Influence is a review signal, not an outlier classification; no pair is removed automatically and all accepted original pairs remain in the primary estimate.",
+    "For three or more complete pairs, the report also compares acquisition-sequence prefixes (2 pairs, 3 pairs, and so on) with the full-campaign covariance. This describes how the estimate changes as pairs accumulate; it is not a convergence certificate or a statistical confidence interval. Acquisition sequence is ordinal and the prefix path depends on the predeclared campaign order.",
+    "Bootstrap intervals are optional and are not computed unless bootstrap.enabled is true. When enabled, provide 200–10000 replicates, an explicit uint32 random_seed, a confidence_level strictly between 0.5 and 1, resampling_unit COMPLETE_PAIRED_ROUND, exchangeability_review_approved true, and exchangeability_approval_evidence_reference. The exchangeability approval is separate from paired_round_independence_evidence_reference: independence alone does not establish identically distributed/exchangeable cycles. The analysis uses the same resampled complete pair rows for both frames and every coordinate; it never resamples the frames independently. At least five complete pairs is an analysis guardrail, not an acceptance criterion. Output intervals are entrywise percentile intervals for the cross-frame covariance block, not simultaneous intervals or proof of physical coverage. The report also records interval widths, singleton-pair resamples, and centered-observation-matrix rank changes across replicates; those are review diagnostics, not acceptance thresholds. A resource guard may decline repeated rank calculations for large matrices. Each survey_round may include acquisition_context with ambient_temperature_c, relative_humidity_percent (0–100), ambient_pressure_kpa (>0), instrument_temperature_c, environmental_sensor_reference, environmental_evidence_reference and environmental_recorded_at (ISO 8601 with UTC offset). Any environmental value requires all three traceability fields. Optional setup_state_id and mounting_state_id require setup_state_evidence_reference. intervention_since_previous_pair is boolean and requires intervention_evidence_reference when true. Missing context is reported as unavailable; no values are imputed. The result remains validation-only.",
+    "For six or more complete paired rounds, the estimator screens each coordinate for one possible level break with at least three pairs on each side. It reports the best split by piecewise-constant residual sum of squares, compares that residual with a linear trend fit, and checks whether a declared intervention or setup/mounting-state transition begins at the first post-break pair. This is a descriptive screen only: no p-value, significance threshold, automatic segmentation, correction, or point exclusion is applied. Fewer than six pairs yields NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS.",
+    "For sequential-dependence diagnostics, at least six complete paired rounds and five truly adjacent sequence links are required. A link is adjacent only when consecutive observed acquisition_sequence values differ by exactly 1; missing sequence numbers are reported and never bridged. The report exposes coordinate-wise lag-one Pearson correlations on raw values and after a linear trend is removed. These are descriptive only: no significance test, threshold, or independence verdict is produced, and near-zero correlation does not prove independence. The documented physical independence justification remains mandatory.",
+    "The acquisition-context report also compares the raw joint and cross-frame covariance with a descriptive linear-context residual covariance for each numeric environmental field and campaign. This requires at least six complete context records and three distinct context values; the raw and residual matrices use the same complete paired rounds. It reports covariance rank and Frobenius changes plus per-coordinate slopes and R-squared. This is a sensitivity scenario only, never a corrected covariance or replacement for the primary estimate. For setup_state_id and mounting_state_id, a pooled within-state covariance comparison is reported only with at least six complete state records, at least two states, and at least two paired rounds in every state. Missing records are not imputed; no covariance sensitivity applies an acceptance threshold, rejects a pair, or changes the primary estimate.",
+    "The combined condition covariance sensitivity is a joint additive OLS model over the same complete paired observation rows. It includes a linear acquisition-sequence term, only fully covered and varying numeric context fields, sufficiently represented setup/mounting categorical states, and fully documented intervention-boundary flags. Numeric predictors are centered and scaled; categorical predictors use an explicit reference state. The model requires at least eight paired rounds and at least three residual degrees of freedom. Rank-deficient designs are reported as not computable and are not silently regularized or simplified. Partially recorded predictors are omitted with a coverage reason; no pairs are imputed or dropped. The report compares the raw joint/cross-frame covariance with the residual covariance, with design rank, residual degrees of freedom and coordinate R-squared. The model is additive only: it does not estimate interactions or nonlinear effects, make causal claims, change the primary covariance, correct coordinates, or reject observations. Strong confounding between sequence and context may make the design rank deficient; collect a better-balanced acquisition campaign rather than interpreting unidentifiable effects.",
+    "Coordinate-wise candidate change points from the separate change-point screen are not automatically inserted as regression predictors. Only explicit intervention_since_previous_pair flags with complete boolean coverage may add a documented event-boundary predictor; setup and mounting state levels are modeled separately as categorical fixed effects.",
+    "When the combined additive context model is computable, residual screens report (1) Spearman rank associations of absolute residuals with fitted values and included predictors as a descriptive residual-scale/heteroscedasticity screen, (2) one-at-a-time centered quadratic extensions for continuous predictors, requiring at least ten paired rounds and at least three residual degrees of freedom after the added term, and (3) one-at-a-time same-campaign environmental-by-setup/mounting-state interactions, requiring at least twelve paired rounds and at least three residual degrees of freedom after the added term. Each extension must preserve full design rank; rank-deficient or underpowered candidates are marked not computable. These in-sample screens have no p-values, multiplicity correction, significance or acceptance thresholds, and do not automatically select terms, correct observations, exclude pairs, or replace the primary or additive covariance. If the combined base model is unavailable, all residual screens are explicitly marked not computable."
+  ],
+  "bootstrap": {
+    "enabled": false,
+    "replicate_count": 2000,
+    "random_seed": null,
+    "confidence_level": 0.95,
+    "resampling_unit": "COMPLETE_PAIRED_ROUND",
+    "exchangeability_review_approved": false,
+    "exchangeability_approval_evidence_reference": null
+  }
+}

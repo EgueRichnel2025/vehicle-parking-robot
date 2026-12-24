@@ -1,0 +1,304 @@
+{
+  "case": "compact_v2_mecanum_pivot_elevator_guide_study_v1",
+  "status": "TWIN_GUIDE_CARRIAGE_GEOMETRY_BUILT_PENDING_INDEPENDENT_REOPEN_VALIDATION",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_pivot_lift_arm_path_study_v1.blend",
+  "source_scene_sha256": "89890c8fa4d6ce61bbd8c36d514eda68067987a524573773deaa605025852ba8",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_pivot_elevator_guide_study_v1.blend",
+  "output_scene_sha256": "8d29154a269c303469a2e090cbf171efc4bec4ffa3d563dba257d5c72b38a7c4",
+  "output_render": "assets/renders/compact_v2_mecanum_pivot_elevator_guide_study_v1/guided_pivot_elevator_module.png",
+  "units": "mm",
+  "design_scenario": {
+    "pivot_lift_stroke_mm": 47.0,
+    "internal_anchor_plate_centre_z_mm": 60.0,
+    "fixed_base_plate_centre_z_mm": 68.0,
+    "guide_rod_diameter_mm": 12.0,
+    "guide_rod_spacing_mm": 68.0,
+    "guide_rod_length_mm": 81.0,
+    "guide_rod_z_range_mm": [
+      58.0,
+      139.0
+    ],
+    "yoke_bore_diameter_mm": 12.6,
+    "nominal_guide_radial_clearance_mm": 0.3,
+    "lead_screw_diameter_mm": 12.0,
+    "lead_screw_z_range_mm": [
+      58.0,
+      139.0
+    ],
+    "nut_bore_diameter_mm": 12.6,
+    "nominal_nut_radial_clearance_mm": 0.3,
+    "base_plate_dimensions_mm": [
+      112.0,
+      34.0,
+      6.0
+    ],
+    "internal_anchor_plate_dimensions_mm": [
+      112.0,
+      34.0,
+      4.0
+    ],
+    "carriage_plate_dimensions_mm": [
+      112.0,
+      34.0,
+      6.0
+    ],
+    "guide_boss_dimensions_mm": [
+      24.0,
+      24.0,
+      14.0
+    ],
+    "nut_boss_dimensions_mm": [
+      18.0,
+      18.0,
+      14.0
+    ],
+    "riser_web_dimensions_mm": [
+      14.0,
+      22.0,
+      18.2
+    ],
+    "riser_web_rail_slot_mm": [
+      16.0,
+      24.0
+    ],
+    "lead_screw_offset_from_pivot_mm": 18.0,
+    "upper_stop_collar_position_z_mm": 138.0,
+    "lower_stop_collar_position_z_mm": 75.0
+  },
+  "system": {
+    "robots": 2,
+    "pivot_modules": 8,
+    "fixed_base_plates": 8,
+    "internal_anchor_plates": 8,
+    "guide_rods": 16,
+    "lead_screws": 8,
+    "travel_stop_collars": 32,
+    "moving_yokes": 8,
+    "modules": [
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": -1,
+        "pivot_x_mm": -1152.0,
+        "pivot_y_mm": -120.0,
+        "rail_y_mm": -124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Front | RIGHT",
+        "web_y_mm": -122.0,
+        "screw_x_mm": -1134.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Front | sx-1 sy-1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Front | sx-1 sy-1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Front | sx-1 sy-1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Front | sx-1 sy-1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx-1 sy-1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Front | sx-1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx-1 sy-1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Front | sx-1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx-1 sy-1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": 1,
+        "pivot_x_mm": -1152.0,
+        "pivot_y_mm": 120.0,
+        "rail_y_mm": 124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Front | LEFT",
+        "web_y_mm": 122.0,
+        "screw_x_mm": -1134.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Front | sx-1 sy+1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Front | sx-1 sy+1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Front | sx-1 sy+1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Front | sx-1 sy+1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx-1 sy+1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Front | sx-1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx-1 sy+1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Front | sx-1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx-1 sy+1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": -1,
+        "pivot_x_mm": -1568.0,
+        "pivot_y_mm": -120.0,
+        "rail_y_mm": -124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Front | RIGHT",
+        "web_y_mm": -122.0,
+        "screw_x_mm": -1586.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Front | sx+1 sy-1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Front | sx+1 sy-1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy-1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Front | sx+1 sy-1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy-1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Front | sx+1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy-1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Front | sx+1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy-1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": 1,
+        "pivot_x_mm": -1568.0,
+        "pivot_y_mm": 120.0,
+        "rail_y_mm": 124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Front | LEFT",
+        "web_y_mm": 122.0,
+        "screw_x_mm": -1586.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Front | sx+1 sy+1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Front | sx+1 sy+1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy+1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Front | sx+1 sy+1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy+1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Front | sx+1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy+1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Front | sx+1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy+1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": -1,
+        "pivot_x_mm": 1568.0,
+        "pivot_y_mm": -120.0,
+        "rail_y_mm": -124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Rear | RIGHT",
+        "web_y_mm": -122.0,
+        "screw_x_mm": 1586.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Rear | sx-1 sy-1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Rear | sx-1 sy-1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Rear | sx-1 sy-1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Rear | sx-1 sy-1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Rear | sx-1 sy-1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Rear | sx-1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Rear | sx-1 sy-1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Rear | sx-1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Rear | sx-1 sy-1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": 1,
+        "pivot_x_mm": 1568.0,
+        "pivot_y_mm": 120.0,
+        "rail_y_mm": 124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Rear | LEFT",
+        "web_y_mm": 122.0,
+        "screw_x_mm": 1586.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Rear | sx-1 sy+1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Rear | sx-1 sy+1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Rear | sx-1 sy+1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Rear | sx-1 sy+1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Rear | sx-1 sy+1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Rear | sx-1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Rear | sx-1 sy+1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Rear | sx-1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Rear | sx-1 sy+1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": -1,
+        "pivot_x_mm": 1152.0,
+        "pivot_y_mm": -120.0,
+        "rail_y_mm": -124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Rear | RIGHT",
+        "web_y_mm": -122.0,
+        "screw_x_mm": 1134.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Rear | sx+1 sy-1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Rear | sx+1 sy-1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Rear | sx+1 sy-1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Rear | sx+1 sy-1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Rear | sx+1 sy-1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Rear | sx+1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Rear | sx+1 sy-1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Rear | sx+1 sy-1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Rear | sx+1 sy-1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": 1,
+        "pivot_x_mm": 1152.0,
+        "pivot_y_mm": 120.0,
+        "rail_y_mm": 124.0,
+        "rail_name": "HOLLOW_SIDE_RAIL | Rear | LEFT",
+        "web_y_mm": 122.0,
+        "screw_x_mm": 1134.0,
+        "base_plate": "PIVOT_LIFT_BASE_PLATE | Rear | sx+1 sy+1",
+        "internal_anchor_plate": "PIVOT_LIFT_INTERNAL_ANCHOR_PLATE | Rear | sx+1 sy+1",
+        "guide_rods": [
+          "PIVOT_LIFT_GUIDE_ROD_A | Rear | sx+1 sy+1",
+          "PIVOT_LIFT_GUIDE_ROD_B | Rear | sx+1 sy+1"
+        ],
+        "lead_screw": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Rear | sx+1 sy+1",
+        "moving_yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+        "stop_collars": [
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_A | Rear | sx+1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Rear | sx+1 sy+1",
+          "PIVOT_LIFT_LOWER_STOP_COLLAR_B | Rear | sx+1 sy+1",
+          "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Rear | sx+1 sy+1"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "The 112x34mm plates, \u00d812 guide rods at 68mm spacing, \u00d812 lead-screw proxy and 0.3mm radial clearances are packaging assumptions, not load-selected dimensions.",
+    "The carriage yoke is a monolithic Boolean proxy; no material, heat treatment, machining tolerance, surface finish, lubrication or wear pair is selected.",
+    "The guide rods are supported by plates at z=60 and z=68 and project from z=58 to z=139; no rod strength, buckling, bending, anchor weld or fastener calculation is performed.",
+    "The M12 lead-screw proxy has no thread, nut supplier, pitch, efficiency, motor, reducer, thrust bearings, end support, brake or anti-backdrive device.",
+    "The stop collars are geometric travel stops but are not retained to the guide rods; they are not positive deployed-position load locks.",
+    "The riser web passes through a 16x24mm slot in the rail roof and base plate. Slot reinforcement, stress concentration, water sealing and cable routing are unaddressed.",
+    "The yaw bearing and its load path between the moving web and arm beam are not defined; the original pivot remains a kinematic datum.",
+    "No measured arm or vehicle loads, sidewall contact forces, stability, FEA, fatigue, physical test, loaded motion, vehicle lifting or manufacturing release is established."
+  ],
+  "authorizations": {
+    "guide_rod_size_selected": false,
+    "guide_liner_or_bearing_selected": false,
+    "lead_screw_and_drive_selected": false,
+    "yaw_bearing_selected": false,
+    "rail_slot_reinforcement_approved": false,
+    "guide_rod_anchor_joint_approved": false,
+    "positive_deployed_lock_approved": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}

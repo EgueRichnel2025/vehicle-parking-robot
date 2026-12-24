@@ -1,0 +1,1300 @@
+{
+  "case": "compact_v2_traction_drive_continuity_study_v1",
+  "status": "GEOMETRY_VARIANT_BUILT_PENDING_INDEPENDENT_VALIDATION",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_platforms_only_v1.blend",
+  "source_scene_sha256": "dc58f8c5c8771c3b6f9a8398a79975cf7667e6b2162a8775f63c7db24ef8e15a",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_drive_continuity_study_v1.blend",
+  "output_render": "assets/renders/compact_v2_traction_drive_continuity_study_v1/drive_corner_front_positive_y.png",
+  "units": "mm",
+  "scope": "Separate packaging-only Blender variant for eight traction-drive corners across the front and rear compact robots.",
+  "scenario_parameters": {
+    "wheel_bore_diameter_mm": 38.2,
+    "hub_outer_diameter_mm": 38.0,
+    "hub_bore_diameter_mm": 22.2,
+    "shaft_diameter_mm": 22.0,
+    "nominal_wheel_to_hub_diametral_clearance_mm": 0.20000000000000284,
+    "nominal_hub_to_shaft_diametral_clearance_mm": 0.1999999999999993,
+    "controller_inboard_shift_mm": 24.0,
+    "gearbox_shaft_insertion_mm": 13.0,
+    "all_clearances_are_unselected_scenario_values": true
+  },
+  "corner_count": 8,
+  "corners": [
+    {
+      "robot": "Front",
+      "corner_base_index": 8,
+      "corner_id": "front_8",
+      "source_object_names": {
+        "wheel": "Front_Compact_v2_Base_08",
+        "hub": "Front_Compact_v2_Base_09",
+        "gearbox": "Front_Compact_v2_Base_10",
+        "controller": "Front_Compact_v2_Base_11",
+        "axle": "Front_Compact_v2_Base_12"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1225.000024,
+            148.000017,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            -1134.999871,
+            192.000031,
+            90.000041
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            170.000024,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            90.000153,
+            44.000014,
+            90.000021
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1199.000001,
+            180.000022,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            -1160.999894,
+            188.000023,
+            64.000033
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            184.000023,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            38.000107,
+            8.000001,
+            38.000005
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            -1222.499967,
+            60.999993,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            -1137.499928,
+            103.000008,
+            53.000025
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            82.0,
+            34.000018
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000015,
+            38.000014
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            -1214.999914,
+            64.999998,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            -1144.999981,
+            99.000007,
+            60.000025
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            82.000002,
+            57.000021
+          ],
+          "size_xyz_mm": [
+            69.999933,
+            34.000009,
+            6.000009
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1190.999985,
+            103.0,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            -1168.99991,
+            149.000019,
+            56.000028
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            126.00001,
+            45.000024
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000019,
+            22.000008
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 8",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Front | 8 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Front | 8",
+        "hub": "WHEEL_HUB_RING | Front | 8",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000153,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000107,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000075,
+        "wheel_hub_diametral_clearance_mm": 0.199893,
+        "hub_shaft_diametral_clearance_mm": 0.199925,
+        "shaft_length_mm": 98.000015,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 13,
+      "corner_id": "front_13",
+      "source_object_names": {
+        "wheel": "Front_Compact_v2_Base_13",
+        "hub": "Front_Compact_v2_Base_14",
+        "gearbox": "Front_Compact_v2_Base_15",
+        "controller": "Front_Compact_v2_Base_16",
+        "axle": "Front_Compact_v2_Base_17"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1225.000024,
+            -192.000046,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            -1134.99999,
+            -148.000032,
+            89.999996
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -170.000039,
+            44.999985
+          ],
+          "size_xyz_mm": [
+            90.000034,
+            44.000014,
+            90.000022
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1199.000001,
+            -188.000038,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            -1161.000013,
+            -180.000037,
+            63.999988
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -184.000037,
+            44.999983
+          ],
+          "size_xyz_mm": [
+            37.999988,
+            8.000001,
+            38.00001
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            -1222.499967,
+            -103.00003,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            -1137.499928,
+            -61.000016,
+            53.000003
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            -82.000023,
+            33.999995
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000014,
+            38.000015
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            -1215.000033,
+            -99.000029,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            -1144.999981,
+            -65.00002,
+            60.000002
+          ],
+          "center_xyz_mm": [
+            -1180.000007,
+            -82.000024,
+            56.999998
+          ],
+          "size_xyz_mm": [
+            70.000052,
+            34.000009,
+            6.000008
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1190.999985,
+            -149.000034,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            -1168.99991,
+            -103.000022,
+            55.999994
+          ],
+          "center_xyz_mm": [
+            -1179.999947,
+            -126.000028,
+            44.99999
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000012,
+            22.000007
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 13",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Front | 13 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Front | 13",
+        "hub": "WHEEL_HUB_RING | Front | 13",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 13"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000034,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.00001,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000075,
+        "wheel_hub_diametral_clearance_mm": 0.19999,
+        "hub_shaft_diametral_clearance_mm": 0.199925,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 18,
+      "corner_id": "front_18",
+      "source_object_names": {
+        "wheel": "Front_Compact_v2_Base_18",
+        "hub": "Front_Compact_v2_Base_19",
+        "gearbox": "Front_Compact_v2_Base_20",
+        "controller": "Front_Compact_v2_Base_21",
+        "axle": "Front_Compact_v2_Base_22"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1585.000038,
+            148.000047,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            -1495.000005,
+            192.000061,
+            90.000041
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            170.000054,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            90.000033,
+            44.000014,
+            90.000021
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1559.000015,
+            180.000052,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            -1521.000028,
+            188.000053,
+            64.000033
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            184.000053,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            37.999987,
+            8.000001,
+            38.000005
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            -1582.5001,
+            61.000027,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            -1497.500062,
+            103.000045,
+            53.000025
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            82.000036,
+            34.000018
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000018,
+            38.000014
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            -1575.000048,
+            65.000035,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            -1504.999995,
+            99.000044,
+            60.000025
+          ],
+          "center_xyz_mm": [
+            -1540.000022,
+            82.000039,
+            57.000021
+          ],
+          "size_xyz_mm": [
+            70.000053,
+            34.000009,
+            6.000009
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1551.000118,
+            103.000037,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            -1529.000044,
+            149.000049,
+            56.000028
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            126.000043,
+            45.000024
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000012,
+            22.000008
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 18",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Front | 18 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Front | 18",
+        "hub": "WHEEL_HUB_RING | Front | 18",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 18"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000033,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000005,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000074,
+        "wheel_hub_diametral_clearance_mm": 0.199995,
+        "hub_shaft_diametral_clearance_mm": 0.199926,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Front",
+      "corner_base_index": 23,
+      "corner_id": "front_23",
+      "source_object_names": {
+        "wheel": "Front_Compact_v2_Base_23",
+        "hub": "Front_Compact_v2_Base_24",
+        "gearbox": "Front_Compact_v2_Base_25",
+        "controller": "Front_Compact_v2_Base_26",
+        "axle": "Front_Compact_v2_Base_27"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            -1585.000157,
+            -192.000017,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            -1495.000005,
+            -148.000002,
+            89.999996
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -170.00001,
+            44.999985
+          ],
+          "size_xyz_mm": [
+            90.000152,
+            44.000015,
+            90.000022
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            -1559.000134,
+            -188.000008,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            -1521.000028,
+            -180.000007,
+            63.999988
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -184.000008,
+            44.999983
+          ],
+          "size_xyz_mm": [
+            38.000106,
+            8.000001,
+            38.00001
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            -1582.5001,
+            -103.0,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            -1497.500062,
+            -60.999986,
+            53.000003
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -81.999993,
+            33.999995
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000014,
+            38.000015
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            -1575.000048,
+            -98.999992,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            -1505.000114,
+            -64.999983,
+            60.000002
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -81.999988,
+            56.999998
+          ],
+          "size_xyz_mm": [
+            69.999934,
+            34.000009,
+            6.000008
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            -1551.000118,
+            -149.000004,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            -1529.000044,
+            -102.999993,
+            55.999994
+          ],
+          "center_xyz_mm": [
+            -1540.000081,
+            -125.999999,
+            44.99999
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000011,
+            22.000007
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 23",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Front | 23 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Front | 23",
+        "hub": "WHEEL_HUB_RING | Front | 23",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 23"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000152,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000106,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000074,
+        "wheel_hub_diametral_clearance_mm": 0.199894,
+        "hub_shaft_diametral_clearance_mm": 0.199926,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000008
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 8,
+      "corner_id": "rear_8",
+      "source_object_names": {
+        "wheel": "Rear_Compact_v2_Base_08",
+        "hub": "Rear_Compact_v2_Base_09",
+        "gearbox": "Rear_Compact_v2_Base_10",
+        "controller": "Rear_Compact_v2_Base_11",
+        "axle": "Rear_Compact_v2_Base_12"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1495.000005,
+            148.000017,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            1585.000157,
+            192.000031,
+            90.000041
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            170.000024,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            90.000152,
+            44.000014,
+            90.000021
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1521.000028,
+            180.000022,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            1559.000134,
+            188.000023,
+            64.000033
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            184.000023,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            38.000106,
+            8.000001,
+            38.000005
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            1497.500062,
+            60.999993,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            1582.5001,
+            103.000008,
+            53.000025
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            82.0,
+            34.000018
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000015,
+            38.000014
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            1505.000114,
+            64.999998,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            1575.000048,
+            99.000007,
+            60.000025
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            82.000002,
+            57.000021
+          ],
+          "size_xyz_mm": [
+            69.999934,
+            34.000009,
+            6.000009
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1529.000044,
+            103.0,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            1551.000118,
+            149.000019,
+            56.000028
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            126.00001,
+            45.000024
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000019,
+            22.000008
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 8",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Rear | 8 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Rear | 8",
+        "hub": "WHEEL_HUB_RING | Rear | 8",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000152,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000106,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000074,
+        "wheel_hub_diametral_clearance_mm": 0.199894,
+        "hub_shaft_diametral_clearance_mm": 0.199926,
+        "shaft_length_mm": 98.000015,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 13,
+      "corner_id": "rear_13",
+      "source_object_names": {
+        "wheel": "Rear_Compact_v2_Base_13",
+        "hub": "Rear_Compact_v2_Base_14",
+        "gearbox": "Rear_Compact_v2_Base_15",
+        "controller": "Rear_Compact_v2_Base_16",
+        "axle": "Rear_Compact_v2_Base_17"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1495.000005,
+            -192.000046,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            1585.000038,
+            -148.000032,
+            89.999996
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -170.000039,
+            44.999985
+          ],
+          "size_xyz_mm": [
+            90.000033,
+            44.000014,
+            90.000022
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1521.000028,
+            -188.000038,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            1559.000015,
+            -180.000037,
+            63.999988
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -184.000037,
+            44.999983
+          ],
+          "size_xyz_mm": [
+            37.999987,
+            8.000001,
+            38.00001
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            1497.500062,
+            -103.00003,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            1582.5001,
+            -61.000016,
+            53.000003
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            -82.000023,
+            33.999995
+          ],
+          "size_xyz_mm": [
+            85.000038,
+            42.000014,
+            38.000015
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            1504.999995,
+            -99.000029,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            1575.000048,
+            -65.00002,
+            60.000002
+          ],
+          "center_xyz_mm": [
+            1540.000022,
+            -82.000024,
+            56.999998
+          ],
+          "size_xyz_mm": [
+            70.000053,
+            34.000009,
+            6.000008
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1529.000044,
+            -149.000034,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            1551.000118,
+            -103.000022,
+            55.999994
+          ],
+          "center_xyz_mm": [
+            1540.000081,
+            -126.000028,
+            44.99999
+          ],
+          "size_xyz_mm": [
+            22.000074,
+            46.000012,
+            22.000007
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 13",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Rear | 13 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Rear | 13",
+        "hub": "WHEEL_HUB_RING | Rear | 13",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000033,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.00001,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000074,
+        "wheel_hub_diametral_clearance_mm": 0.19999,
+        "hub_shaft_diametral_clearance_mm": 0.199926,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 18,
+      "corner_id": "rear_18",
+      "source_object_names": {
+        "wheel": "Rear_Compact_v2_Base_18",
+        "hub": "Rear_Compact_v2_Base_19",
+        "gearbox": "Rear_Compact_v2_Base_20",
+        "controller": "Rear_Compact_v2_Base_21",
+        "axle": "Rear_Compact_v2_Base_22"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1134.99999,
+            148.000047,
+            2e-05
+          ],
+          "max_xyz_mm": [
+            1225.000024,
+            192.000061,
+            90.000041
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            170.000054,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            90.000034,
+            44.000014,
+            90.000021
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1161.000013,
+            180.000052,
+            26.000028
+          ],
+          "max_xyz_mm": [
+            1199.000001,
+            188.000053,
+            64.000033
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            184.000053,
+            45.000031
+          ],
+          "size_xyz_mm": [
+            37.999988,
+            8.000001,
+            38.000005
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            1137.499928,
+            61.000027,
+            15.000011
+          ],
+          "max_xyz_mm": [
+            1222.499967,
+            103.000045,
+            53.000025
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            82.000036,
+            34.000018
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000018,
+            38.000014
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            1144.999981,
+            65.000035,
+            54.000016
+          ],
+          "max_xyz_mm": [
+            1215.000033,
+            99.000044,
+            60.000025
+          ],
+          "center_xyz_mm": [
+            1180.000007,
+            82.000039,
+            57.000021
+          ],
+          "size_xyz_mm": [
+            70.000052,
+            34.000009,
+            6.000009
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1168.99991,
+            103.000037,
+            34.00002
+          ],
+          "max_xyz_mm": [
+            1190.999985,
+            149.000049,
+            56.000028
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            126.000043,
+            45.000024
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000012,
+            22.000008
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 18",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Rear | 18 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Rear | 18",
+        "hub": "WHEEL_HUB_RING | Rear | 18",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000034,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000005,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000075,
+        "wheel_hub_diametral_clearance_mm": 0.199995,
+        "hub_shaft_diametral_clearance_mm": 0.199925,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000001
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "Rear",
+      "corner_base_index": 23,
+      "corner_id": "rear_23",
+      "source_object_names": {
+        "wheel": "Rear_Compact_v2_Base_23",
+        "hub": "Rear_Compact_v2_Base_24",
+        "gearbox": "Rear_Compact_v2_Base_25",
+        "controller": "Rear_Compact_v2_Base_26",
+        "axle": "Rear_Compact_v2_Base_27"
+      },
+      "source_bounds_mm": {
+        "wheel": {
+          "min_xyz_mm": [
+            1134.999871,
+            -192.000017,
+            -2.6e-05
+          ],
+          "max_xyz_mm": [
+            1225.000024,
+            -148.000002,
+            89.999996
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -170.00001,
+            44.999985
+          ],
+          "size_xyz_mm": [
+            90.000153,
+            44.000015,
+            90.000022
+          ]
+        },
+        "hub": {
+          "min_xyz_mm": [
+            1160.999894,
+            -188.000008,
+            25.999978
+          ],
+          "max_xyz_mm": [
+            1199.000001,
+            -180.000007,
+            63.999988
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -184.000008,
+            44.999983
+          ],
+          "size_xyz_mm": [
+            38.000107,
+            8.000001,
+            38.00001
+          ]
+        },
+        "gearbox": {
+          "min_xyz_mm": [
+            1137.499928,
+            -103.0,
+            14.999988
+          ],
+          "max_xyz_mm": [
+            1222.499967,
+            -60.999986,
+            53.000003
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -81.999993,
+            33.999995
+          ],
+          "size_xyz_mm": [
+            85.000039,
+            42.000014,
+            38.000015
+          ]
+        },
+        "controller": {
+          "min_xyz_mm": [
+            1144.999981,
+            -98.999992,
+            53.999994
+          ],
+          "max_xyz_mm": [
+            1214.999914,
+            -64.999983,
+            60.000002
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -81.999988,
+            56.999998
+          ],
+          "size_xyz_mm": [
+            69.999933,
+            34.000009,
+            6.000008
+          ]
+        },
+        "axle": {
+          "min_xyz_mm": [
+            1168.99991,
+            -149.000004,
+            33.999987
+          ],
+          "max_xyz_mm": [
+            1190.999985,
+            -102.999993,
+            55.999994
+          ],
+          "center_xyz_mm": [
+            1179.999947,
+            -125.999999,
+            44.99999
+          ],
+          "size_xyz_mm": [
+            22.000075,
+            46.000011,
+            22.000007
+          ]
+        }
+      },
+      "study_object_names": {
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 23",
+        "controller_envelope": "CONTROLLER_ENVELOPE | Rear | 23 | shifted_inboard_24mm",
+        "wheel": "DRIVE_WHEEL_RING | Rear | 23",
+        "hub": "WHEEL_HUB_RING | Rear | 23",
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23"
+      },
+      "scenario": {
+        "wheel_outer_diameter_mm": 90.000153,
+        "wheel_bore_diameter_mm": 38.2,
+        "hub_outer_diameter_mm": 38.000107,
+        "hub_bore_diameter_mm": 22.2,
+        "shaft_diameter_mm": 22.000075,
+        "wheel_hub_diametral_clearance_mm": 0.199893,
+        "hub_shaft_diametral_clearance_mm": 0.199925,
+        "shaft_length_mm": 98.000008,
+        "gearbox_insertion_mm": 13.0,
+        "hub_engagement_mm": 8.000001,
+        "controller_inboard_shift_mm": 24.0,
+        "controller_to_shaft_y_gap_mm": 15.000008
+      },
+      "scope": {
+        "physical_component": false,
+        "fit_selected": false,
+        "bearing_selected": false,
+        "coupling_selected": false,
+        "retention_selected": false,
+        "motor_selected": false,
+        "torque_rating_calculated": false,
+        "manufacturing_release": false
+      }
+    }
+  ],
+  "preservation": {
+    "source_scene_modified": false,
+    "original_wheel_hub_controller_axle_and_gearbox_objects_retained_hidden_in_variant": true,
+    "legacy_collection": "90 | Original solid wheel, hub and short axle proxies | hidden reference"
+  },
+  "limitations": [
+    "This is a packaging geometry scenario, not a validated shaft/hub design. The 0.2 mm diametral clearances and 24 mm controller shift are scenario values, not tolerance or placement selections.",
+    "The generic gearbox envelope is still a solid proxy. Its 13 mm shaft insertion is not a designed output bearing, seal, rotor support or coupling.",
+    "No motor model, rated torque, speed, voltage, gear ratio, efficiency, controller current, battery or braking specification is selected.",
+    "No bearing seat, wheel bearing, keyway, spline, press fit, bolt pattern, circlip, nut or axial-retention hardware is modeled.",
+    "No materials, heat treatment, fatigue, shaft bending, wheel impact, torque transfer, structural analysis, FEA, loaded movement or manufacturing release are established.",
+    "The vehicle underbody and arm geometry remain the original compact V2 reference/presentation proxies."
+  ],
+  "authorizations": {
+    "traction_motor_selected": false,
+    "gearbox_selected": false,
+    "wheel_hub_fit_accepted": false,
+    "output_bearing_selected": false,
+    "wheel_bearing_selected": false,
+    "torque_transfer_approved": false,
+    "axial_retention_approved": false,
+    "drive_torque_calculated_from_verified_loads": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "output_scene_sha256": "903a44e6bf6b7838514dd7526143c325f3cacf67546b9ffcf3377378b191bc37"
+}
