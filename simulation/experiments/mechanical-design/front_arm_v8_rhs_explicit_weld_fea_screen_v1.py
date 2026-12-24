@@ -11,7 +11,7 @@ import numpy as np
 from scipy.sparse import coo_matrix, csr_matrix
 from scipy.sparse.linalg import cg, LinearOperator
 
-ROOT=Path('/media/richnel/Richnel_disque/Projet/vehicle-parking-robot')
+ROOT=Path(__file__).resolve().parents[3]
 V8_CAD=ROOT/'cad/reports/robot/front_arm_v8_rhs_wraparound_saddle_concept.json'
 CAD=ROOT/'cad/reports/robot/front_arm_v8_machined_saddle_c_weld_concept.json'
 VALIDATION=ROOT/'cad/reports/robot/front_arm_v8_machined_saddle_c_weld_concept_validation.json'

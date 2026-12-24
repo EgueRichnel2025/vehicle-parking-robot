@@ -1,10 +1,34 @@
 import json
+import math
 import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = runpy.run_path(str(ROOT / "simulation/experiments/mechanical-design/build_tr24x5_v3_interface_load_evidence_register_v1.py"))
 RESULT = json.loads((ROOT / "simulation/results/tr24x5_v3_interface_load_evidence_register_v1/tr24x5_v3_interface_load_evidence_register_v1.json").read_text())
+
+
+def _assert_nested_numeric_close(actual, expected, path="$", *, rel_tol=1e-12, abs_tol=1e-12):
+    """Compare rebuilt JSON with tolerance for floating-point solver round-off."""
+    if isinstance(expected, dict):
+        assert isinstance(actual, dict), path
+        assert actual.keys() == expected.keys(), path
+        for key in expected:
+            _assert_nested_numeric_close(
+                actual[key], expected[key], f"{path}.{key}", rel_tol=rel_tol, abs_tol=abs_tol
+            )
+    elif isinstance(expected, list):
+        assert isinstance(actual, list), path
+        assert len(actual) == len(expected), path
+        for index, (actual_item, expected_item) in enumerate(zip(actual, expected)):
+            _assert_nested_numeric_close(
+                actual_item, expected_item, f"{path}[{index}]", rel_tol=rel_tol, abs_tol=abs_tol
+            )
+    elif isinstance(expected, float):
+        assert isinstance(actual, (int, float)) and not isinstance(actual, bool), path
+        assert math.isclose(actual, expected, rel_tol=rel_tol, abs_tol=abs_tol), path
+    else:
+        assert actual == expected, path
 
 
 def test_v3_cross_shaft_geometry_matches_current_assembly_but_only_as_beam_evidence():
@@ -77,4 +101,4 @@ def test_builder_fails_closed_and_rebuilds_same_structural_inventory():
     rebuilt = BUILDER["build_register"]()
     assert rebuilt["status"] == RESULT["status"]
     assert rebuilt["completion_gate"] == RESULT["completion_gate"]
-    assert rebuilt["geometry_applicability_audit"] == RESULT["geometry_applicability_audit"]
+    _assert_nested_numeric_close(rebuilt["geometry_applicability_audit"], RESULT["geometry_applicability_audit"])
