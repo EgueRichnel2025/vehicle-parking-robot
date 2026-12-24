@@ -28,6 +28,8 @@ Résultat actualisé : 57/57 entrées requises manquantes. La porte n'autorise p
 
 Le rapport expose également les constats géométriques du registre des interfaces : neuf empreintes de pieds, un dégagement plan minimal de 15 mm autour de la réservation du réducteur, deux interpénétrations de 80 × 680 × 15 mm entre pieds inférieurs visuels et traverses, ainsi qu'un écart de 11 mm entre ces pieds et le plan décoratif `STUDIO FLOOR`. Ces valeurs décrivent des enveloppes de CAO ; elles ne définissent aucun appui physique au sol.
 
+Un audit de sensibilité séparé (`tr24x5-v3-base-foot-fitup-sensitivity-v1.md`) chiffre un simple décalage vertical diagnostic des enveloppes de pied : −15 mm donnerait une coïncidence nominale à Z = 10 mm, mais provoquerait 4 mm d'interpénétration avec le plan décoratif et laisserait les marqueurs 14,5 mm au-dessus de la face candidate. La CAO reste inchangée ; ce scénario n'est pas une définition de platine.
+
 Le rapport sépare maintenant explicitement le recensement géométrique des définitions de liaison. Il suit 9 fiches pieds–plaque, 8 fiches de liaison des entretoises, 4 jonctions longeron–traverse, 2 jonctions traverse–montant, 2 jonctions traverse haute–montants et 2 fiches d'interface pied de base–bâti. Toutes ont encore leur méthode de connexion non définie. Les 6 interpénétrations des pieds de base restent des conflits d'enveloppes visuelles distincts des deux fiches d'interface ; elles ne sont pas comptées comme six liaisons. Les 4 marqueurs ne constituent pas des ancrages réels. Aucune section structurale n'est sélectionnée parmi les 9 enveloppes proxy recensées.
 
 ## Données à obtenir
