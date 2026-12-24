@@ -293,6 +293,10 @@ def _blocked_holdout_prediction_diagnostics(
     portal_campaign: dict[str, Any],
     pair_order: list[str],
     parameter_names: list[str],
+    *,
+    training_pair_count: int | None = None,
+    minimum_holdout_pair_count: int = 6,
+    method: str = "CHRONOLOGICAL_BLOCKED_HOLDOUT_ADDITIVE_OLS",
 ) -> dict[str, Any]:
     """Evaluate the additive context model on a chronological pair holdout.
 
@@ -300,16 +304,20 @@ def _blocked_holdout_prediction_diagnostics(
     The final acquisition block is never used to fit coefficients.
     """
     pair_count = len(pair_order)
-    holdout_count = max(6, int(math.ceil(pair_count * 0.25)))
-    train_count = pair_count - holdout_count
+    if training_pair_count is None:
+        holdout_count = max(minimum_holdout_pair_count, int(math.ceil(pair_count * 0.25)))
+        train_count = pair_count - holdout_count
+    else:
+        train_count = int(training_pair_count)
+        holdout_count = pair_count - train_count
     result: dict[str, Any] = {
-        "method": "CHRONOLOGICAL_BLOCKED_HOLDOUT_ADDITIVE_OLS",
-        "status": "NOT_COMPUTABLE_REQUIRES_SIX_HOLDOUT_PAIRS_AND_TRAINING_RESIDUAL_DF",
+        "method": method,
+        "status": "NOT_COMPUTABLE_INSUFFICIENT_TRAINING_OR_HOLDOUT_PAIRS",
         "available": False,
         "paired_round_count": pair_count,
         "training_pair_count": train_count,
         "holdout_pair_count": holdout_count,
-        "minimum_holdout_pair_count": 6,
+        "minimum_holdout_pair_count": minimum_holdout_pair_count,
         "minimum_training_residual_degrees_of_freedom": 3,
         "training_pair_ids": pair_order[:train_count],
         "holdout_pair_ids": pair_order[train_count:],
@@ -328,7 +336,7 @@ def _blocked_holdout_prediction_diagnostics(
             "TRAINING_ONLY_SCALING_AND_COEFFICIENTS; NOT_A_COVARIANCE_ACCEPTANCE_TEST"
         ),
     }
-    if train_count < 8 or holdout_count < 6:
+    if train_count < 8 or holdout_count < minimum_holdout_pair_count or train_count >= pair_count:
         return result
 
     training_indices = np.arange(train_count, dtype=int)
@@ -546,6 +554,7 @@ def _blocked_holdout_prediction_diagnostics(
             "pair_id": pair_id,
             "observed_mm": holdout_targets[row_index].tolist(),
             "predicted_mm": predictions[row_index].tolist(),
+            "baseline_predicted_mm": baseline_predictions[row_index].tolist(),
             "residual_mm": residuals[row_index].tolist(),
         })
     result.update({
@@ -571,6 +580,155 @@ def _blocked_holdout_prediction_diagnostics(
         ),
     })
     return result
+
+
+
+def _rolling_origin_prediction_diagnostics(
+    joint_observations: np.ndarray,
+    local_dimension: int,
+    local_campaign: dict[str, Any],
+    portal_campaign: dict[str, Any],
+    pair_order: list[str],
+    parameter_names: list[str],
+    full_design_column_count: int,
+) -> dict[str, Any]:
+    """Run three expanding-window forecasts on consecutive future pair blocks."""
+    pair_count = len(pair_order)
+    fold_count = 3
+    minimum_holdout_pairs_per_fold = 3
+    minimum_initial_training_pairs = max(8, full_design_column_count + 3)
+    remaining_pairs = pair_count - minimum_initial_training_pairs
+    result: dict[str, Any] = {
+        "method": "THREE_FOLD_EXPANDING_WINDOW_ROLLING_ORIGIN_ADDITIVE_OLS",
+        "status": "NOT_COMPUTABLE_REQUIRES_THREE_CHRONOLOGICAL_HOLDOUT_BLOCKS",
+        "available": False,
+        "paired_round_count": pair_count,
+        "fold_count": fold_count,
+        "successful_fold_count": 0,
+        "minimum_initial_training_pair_count": minimum_initial_training_pairs,
+        "minimum_holdout_pairs_per_fold": minimum_holdout_pairs_per_fold,
+        "initial_training_pair_count": minimum_initial_training_pairs,
+        "folds": [],
+        "coordinate_metrics": [],
+        "pooled_metrics": None,
+        "fold_rmse_summary_mm": None,
+        "out_of_fold_pair_predictions": [],
+        "out_of_fold_cross_frame_residual_covariance_mm2": None,
+        "out_of_fold_cross_frame_residual_covariance_rank": None,
+        "interpretation": (
+            "EXPANDING_TRAINING_PREFIXES_AND_SUCCESSIVE_CHRONOLOGICAL_TEST_BLOCKS; "
+            "EACH_FOLD_REFITS_FEATURE_ELIGIBILITY_SCALING_AND_COEFFICIENTS_ON_PAST_PAIRS_ONLY; "
+            "OUT_OF_FOLD_METRICS_DESCRIBE_THE_OBSERVED_SEQUENCE_NOT_RANDOM_IID_PERFORMANCE"
+        ),
+    }
+    if remaining_pairs < fold_count * minimum_holdout_pairs_per_fold:
+        result.update({
+            "status": "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_FOR_THREE_ROLLING_ORIGIN_FOLDS",
+            "remaining_pairs_after_initial_training": max(0, remaining_pairs),
+            "minimum_total_pair_count": minimum_initial_training_pairs + fold_count * minimum_holdout_pairs_per_fold,
+        })
+        return result
+
+    future_indices = np.arange(minimum_initial_training_pairs, pair_count, dtype=int)
+    blocks = [block for block in np.array_split(future_indices, fold_count)]
+    fold_results: list[dict[str, Any]] = []
+    all_predictions: list[dict[str, Any]] = []
+    all_available = True
+    for fold_index, block in enumerate(blocks, start=1):
+        block_start = int(block[0])
+        block_end = int(block[-1]) + 1
+        prefix_pair_order = pair_order[:block_end]
+        fold = _blocked_holdout_prediction_diagnostics(
+            joint_observations[:block_end, :],
+            local_dimension,
+            local_campaign,
+            portal_campaign,
+            prefix_pair_order,
+            parameter_names,
+            training_pair_count=block_start,
+            minimum_holdout_pair_count=minimum_holdout_pairs_per_fold,
+            method="EXPANDING_WINDOW_ROLLING_ORIGIN_FOLD_ADDITIVE_OLS",
+        )
+        fold_summary = {
+            "fold_index": fold_index,
+            "status": fold["status"],
+            "available": fold["available"],
+            "training_pair_count": fold["training_pair_count"],
+            "holdout_pair_count": fold["holdout_pair_count"],
+            "training_first_pair_id": pair_order[0] if block_start else None,
+            "training_last_pair_id": pair_order[block_start - 1] if block_start else None,
+            "holdout_first_pair_id": pair_order[block_start],
+            "holdout_last_pair_id": pair_order[block_end - 1],
+            "training_residual_degrees_of_freedom": fold.get("training_residual_degrees_of_freedom"),
+            "predictor_names": fold.get("predictor_names", []),
+            "predictor_coverage": fold.get("predictor_coverage", []),
+            "pooled_metrics": fold.get("pooled_metrics"),
+        }
+        fold_results.append(fold_summary)
+        if fold["available"]:
+            all_predictions.extend(fold["pair_predictions"])
+        else:
+            all_available = False
+
+    result["folds"] = fold_results
+    result["successful_fold_count"] = sum(item["available"] for item in fold_results)
+    if not all_available:
+        result["status"] = "NOT_COMPUTABLE_ONE_OR_MORE_ROLLING_ORIGIN_FOLDS"
+        return result
+
+    observed = np.asarray([item["observed_mm"] for item in all_predictions], dtype=float)
+    predicted = np.asarray([item["predicted_mm"] for item in all_predictions], dtype=float)
+    baseline = np.asarray([item["baseline_predicted_mm"] for item in all_predictions], dtype=float)
+    residuals = observed - predicted
+    baseline_errors = observed - baseline
+    coordinate_metrics: list[dict[str, Any]] = []
+    for index, parameter_name in enumerate(parameter_names):
+        mse = float(np.mean(residuals[:, index] ** 2))
+        baseline_mse = float(np.mean(baseline_errors[:, index] ** 2))
+        coordinate_metrics.append({
+            "parameter": parameter_name,
+            "rmse_mm": float(math.sqrt(mse)),
+            "mae_mm": float(np.mean(np.abs(residuals[:, index]))),
+            "fold_specific_training_mean_baseline_rmse_mm": float(math.sqrt(baseline_mse)),
+            "rmse_skill_vs_fold_specific_training_mean_baseline": (
+                None if baseline_mse <= 0.0 else float(1.0 - mse / baseline_mse)
+            ),
+        })
+    pooled_mse = float(np.mean(residuals ** 2))
+    baseline_mse = float(np.mean(baseline_errors ** 2))
+    fold_rmses = np.asarray([item["pooled_metrics"]["rmse_mm"] for item in fold_results], dtype=float)
+    centered_residuals = residuals - residuals.mean(axis=0, keepdims=True)
+    cross_covariance = centered_residuals[:, :local_dimension].T @ centered_residuals[:, local_dimension:] / (len(all_predictions) - 1)
+    result.update({
+        "status": "ROLLING_ORIGIN_PREDICTION_AVAILABLE_REVIEW_REQUIRED",
+        "available": True,
+        "successful_fold_count": len(fold_results),
+        "out_of_fold_pair_predictions": all_predictions,
+        "coordinate_metrics": coordinate_metrics,
+        "pooled_metrics": {
+            "rmse_mm": float(math.sqrt(pooled_mse)),
+            "mae_mm": float(np.mean(np.abs(residuals))),
+            "fold_specific_training_mean_baseline_rmse_mm": float(math.sqrt(baseline_mse)),
+            "rmse_skill_vs_fold_specific_training_mean_baseline": (
+                None if baseline_mse <= 0.0 else float(1.0 - pooled_mse / baseline_mse)
+            ),
+        },
+        "fold_rmse_summary_mm": {
+            "minimum": float(np.min(fold_rmses)),
+            "median": float(np.median(fold_rmses)),
+            "maximum": float(np.max(fold_rmses)),
+            "range": float(np.max(fold_rmses) - np.min(fold_rmses)),
+        },
+        "out_of_fold_cross_frame_residual_covariance_mm2": cross_covariance.tolist(),
+        "out_of_fold_cross_frame_residual_covariance_rank": int(np.linalg.matrix_rank(cross_covariance)),
+        "interpretation": (
+            "THREE_SUCCESSIVE_EXPANDING_WINDOW_FOLDS; ALL_OUT_OF_FOLD_PREDICTIONS_ARE_FROM_MODELS_FIT_ON_EARLIER_PAIRS; "
+            "BASELINE_USES_EACH_FOLD_TRAINING_COORDINATE_MEAN; FOLD_RMSE_RANGE_IS_DESCRIPTIVE_NOT_A_STABILITY_TEST; "
+            "NO_P_VALUES_NO_ACCEPTANCE_THRESHOLDS_NO_AUTOMATIC_MODEL_SELECTION"
+        ),
+    })
+    return result
+
 
 
 def _acquisition_context_diagnostics(
@@ -1336,6 +1494,15 @@ def _acquisition_context_diagnostics(
             pair_order,
             parameter_names,
         )
+        combined_diagnostic["rolling_origin_validation"] = _rolling_origin_prediction_diagnostics(
+            joint_observations,
+            local_dimension,
+            local_campaign,
+            portal_campaign,
+            pair_order,
+            parameter_names,
+            int(combined_design.shape[1]),
+        )
     else:
         combined_diagnostic["blocked_holdout_validation"] = {
             "method": "CHRONOLOGICAL_BLOCKED_HOLDOUT_ADDITIVE_OLS",
@@ -1343,6 +1510,17 @@ def _acquisition_context_diagnostics(
             "available": False,
             "paired_round_count": combined_pair_count,
             "interpretation": "NO_HOLDOUT_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
+        }
+        combined_diagnostic["rolling_origin_validation"] = {
+            "method": "THREE_FOLD_EXPANDING_WINDOW_ROLLING_ORIGIN_ADDITIVE_OLS",
+            "status": "NOT_COMPUTABLE_COMBINED_MODEL_UNAVAILABLE",
+            "available": False,
+            "paired_round_count": combined_pair_count,
+            "fold_count": 3,
+            "successful_fold_count": 0,
+            "folds": [],
+            "pooled_metrics": None,
+            "interpretation": "NO_ROLLING_ORIGIN_FIT_WITHOUT_A_FULL_RANK_COMBINED_BASE_MODEL",
         }
 
     return {

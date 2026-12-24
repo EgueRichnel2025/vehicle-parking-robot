@@ -1046,6 +1046,64 @@ def test_blocked_holdout_validation_reports_training_degrees_of_freedom_limit():
     assert holdout["available"] is False
 
 
+
+def test_rolling_origin_validation_uses_three_expanding_chronological_folds():
+    data = _combined_context_input(32)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    rolling = combined["rolling_origin_validation"]
+    assert rolling["status"] == "ROLLING_ORIGIN_PREDICTION_AVAILABLE_REVIEW_REQUIRED"
+    assert rolling["available"] is True
+    assert rolling["fold_count"] == 3
+    assert rolling["successful_fold_count"] == 3
+    assert [item["training_pair_count"] for item in rolling["folds"]] == [20, 24, 28]
+    assert [item["holdout_pair_count"] for item in rolling["folds"]] == [4, 4, 4]
+    assert [item["holdout_first_pair_id"] for item in rolling["folds"]] == ["P21", "P25", "P29"]
+    assert [item["holdout_last_pair_id"] for item in rolling["folds"]] == ["P24", "P28", "P32"]
+    assert all(item["available"] for item in rolling["folds"])
+    assert all(item["training_residual_degrees_of_freedom"] >= 3 for item in rolling["folds"])
+    assert len(rolling["out_of_fold_pair_predictions"]) == 12
+    assert len(rolling["coordinate_metrics"]) == 6
+    assert rolling["pooled_metrics"]["rmse_mm"] >= 0.0
+    assert rolling["fold_rmse_summary_mm"]["maximum"] >= rolling["fold_rmse_summary_mm"]["minimum"]
+    assert len(rolling["out_of_fold_cross_frame_residual_covariance_mm2"]) == 3
+
+
+def test_rolling_origin_validation_does_not_leak_current_fold_targets():
+    data = _combined_context_input(32)
+    original = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["rolling_origin_validation"]
+    altered = copy.deepcopy(data)
+    for campaign in (altered["local_campaign"], altered["portal_global_campaign"]):
+        record = next(item for item in campaign["survey_rounds"] if item["pair_id"] == "P32")
+        record["points"]["P1"] = [value + shift for value, shift in zip(record["points"]["P1"], (120.0, -70.0, 55.0))]
+    changed = MODEL.estimate_paired_cross_frame_repeatability(altered)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]["rolling_origin_validation"]
+    original_rows = {item["pair_id"]: item["predicted_mm"] for item in original["out_of_fold_pair_predictions"]}
+    changed_rows = {item["pair_id"]: item["predicted_mm"] for item in changed["out_of_fold_pair_predictions"]}
+    assert np.allclose(original_rows["P32"], changed_rows["P32"], rtol=0.0, atol=1e-10)
+    assert not np.allclose(original["out_of_fold_pair_predictions"][-1]["observed_mm"], changed["out_of_fold_pair_predictions"][-1]["observed_mm"])
+
+
+def test_rolling_origin_validation_rejects_new_configuration_level_in_future_block():
+    data = _combined_context_input(32)
+    record = next(item for item in data["local_campaign"]["survey_rounds"] if item["pair_id"] == "P22")
+    record["acquisition_context"]["setup_state_id"] = "UNSEEN-ROLLING-STATE"
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    rolling = combined["rolling_origin_validation"]
+    assert rolling["status"] == "NOT_COMPUTABLE_ONE_OR_MORE_ROLLING_ORIGIN_FOLDS"
+    assert rolling["available"] is False
+    first_fold = rolling["folds"][0]
+    assert first_fold["status"] == "NOT_COMPUTABLE_UNSEEN_HOLDOUT_CONFIGURATION_STATE"
+
+
+def test_rolling_origin_validation_requires_three_future_blocks_after_training_prefix():
+    data = _combined_context_input(24)
+    combined = MODEL.estimate_paired_cross_frame_repeatability(data)["candidate"]["acquisition_context_sensitivity"]["combined_condition_covariance_sensitivity"]
+    rolling = combined["rolling_origin_validation"]
+    assert rolling["status"] == "NOT_COMPUTABLE_INSUFFICIENT_PAIRS_FOR_THREE_ROLLING_ORIGIN_FOLDS"
+    assert rolling["minimum_initial_training_pair_count"] == 20
+    assert rolling["minimum_total_pair_count"] == 29
+    assert rolling["available"] is False
+
+
 def test_quadratic_residual_screen_detects_injected_context_curvature_descriptively():
     data = _combined_context_input()
     for record in data["local_campaign"]["survey_rounds"]:
