@@ -369,6 +369,12 @@ def build():
                  [round(portal_c[0]+half[0],3),round(portal_c[1]+half[1],3)]]
         standoff_bottom=round(portal_c[2]-half[2],3)
         rail_top=rail_bounds[1][2]
+        rail_footprint_clearance={
+          "x_negative":round(foot_xy[0][0]-rail_bounds[0][0],3),
+          "x_positive":round(rail_bounds[1][0]-foot_xy[1][0],3),
+          "y_negative":round(foot_xy[0][1]-rail_bounds[0][1],3),
+          "y_positive":round(rail_bounds[1][1]-foot_xy[1][1],3)
+        }
         standoffs.append({
           "id":f"module_standoff_{i}",
           "module_centre_xyz_mm":p["module_xyz_mm"],
@@ -387,7 +393,11 @@ def build():
             "nominal_vertical_gap_mm":round(standoff_bottom-rail_top,3),
             "standoff_footprint_bounds_xy_portal_mm":foot_xy,
             "base_member_bounds_xy_portal_mm":[rail_bounds[0][:2],rail_bounds[1][:2]],
+            "footprint_within_base_member_planform":all(v>=0 for v in rail_footprint_clearance.values()),
+            "base_member_edge_clearance_xy_mm":rail_footprint_clearance,
+            "minimum_base_member_edge_clearance_mm":min(rail_footprint_clearance.values()),
             "nominal_footprint_area_mm2":round(fea["geometry"]["standoff_envelope_mm"][0]*fea["geometry"]["standoff_envelope_mm"][1],3),
+            "calculation":"AABB_PLAN_VIEW_ONLY_NO_TOLERANCE_OR_STRESS_CHECK",
             "interpretation":"GEOMETRIC_ENVELOPE_CONTACT_ONLY_NOT_A_BOLTED_OR_WELDED_JOINT"
           },
           "plate_to_standoff_joint":empty_joint(),

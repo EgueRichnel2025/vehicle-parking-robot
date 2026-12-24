@@ -72,6 +72,10 @@ def test_standoffs_are_explicitly_mapped_to_the_correct_base_member_proxy():
         assert contact["base_member_top_z_portal_mm"]==60.0
         assert contact["nominal_vertical_gap_mm"]==0.0
         assert contact["nominal_footprint_area_mm2"]==1764.0
+        assert contact["footprint_within_base_member_planform"]
+        assert contact["minimum_base_member_edge_clearance_mm"]==19.0
+        assert min(contact["base_member_edge_clearance_xy_mm"].values())==19.0
+        assert contact["calculation"]=="AABB_PLAN_VIEW_ONLY_NO_TOLERANCE_OR_STRESS_CHECK"
         assert contact["interpretation"]=="GEOMETRIC_ENVELOPE_CONTACT_ONLY_NOT_A_BOLTED_OR_WELDED_JOINT"
         expected="front_base_longitudinal_proxy" if standoff["portal_centre_xyz_mm"][1] < 0 else "rear_base_longitudinal_proxy"
         assert ref["member_id"]==expected

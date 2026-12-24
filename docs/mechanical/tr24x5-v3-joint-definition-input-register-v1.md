@@ -27,6 +27,8 @@ Le registre contient aussi, pour chacun des neuf pieds, la boîte englobante tra
 5. Torseur de calcul simultané à six composantes au plan d'interface, avec cas de charge, repère et conventions de signe.
 6. Tolérances, état des surfaces, accès d'assemblage et raideur/contact justifiés.
 
+Pour chaque entretoise, le registre vérifie aussi que son empreinte 42 × 42 mm reste dans le contour XY du longeron correspondant. La marge minimale calculée au bord de l'enveloppe du longeron est de 19 mm, sur les côtés Y. C'est une vérification d'enveloppes nominales seulement ; elle ne couvre ni les tolérances, ni les rayons de profilés, ni les soudures, ni le perçage.
+
 ## Informations à renseigner pour les quatre entretoises
 
 Définir séparément la liaison entretoise-plaque et la liaison entretoise-traverse du portique. Le fait que l'enveloppe 42 × 42 × 16 mm soit en contact dans la CAO ne définit ni les trous ni les soudures. La fiche contient donc huit blocs de définition d'assemblage, deux par entretoise.
