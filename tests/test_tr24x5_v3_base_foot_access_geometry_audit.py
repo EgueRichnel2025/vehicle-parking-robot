@@ -555,6 +555,44 @@ def test_small_measured_residual_within_tolerance_is_recorded_without_being_hidd
     assert abs(info["registration_point_residuals_mm"][-1]["residual_mm"] - 0.005) < 1e-12
 
 
+def test_registration_datum_spread_index_is_scale_and_translation_invariant():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    translated_scaled = [[1000.0 + 3.0 * x, -500.0 + 3.0 * y, 250.0 + 3.0 * z]
+                         for x, y, z in points]
+    original_index = audit._point_set_spread_index(points)
+    transformed_index = audit._point_set_spread_index(translated_scaled)
+    assert original_index is not None and 0.0 < original_index <= 1.0
+    assert transformed_index is not None
+    assert abs(original_index - transformed_index) < 1e-12
+
+
+def test_registration_spread_diagnostic_is_reported_for_both_coordinate_frames():
+    check = valid_check()
+    check["access_region"] = _local_registration_region()
+    result = module().audit_check(check, "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_status"] == "REGISTRATION_WITHIN_TOLERANCE"
+    assert 0.0 < info["registration_local_datum_spread_index"] <= 1.0
+    assert 0.0 < info["registration_portal_datum_spread_index"] <= 1.0
+    assert abs(info["registration_local_datum_spread_index"] -
+               info["registration_portal_datum_spread_index"]) < 1e-12
+
+
+def test_registration_non_collinearity_check_scales_to_small_coordinate_sets():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [1e-6, 0.0, 0.0], [0.0, 1e-6, 0.0], [0.0, 0.0, 1e-6]]
+    assert audit._has_non_collinear_triplet(points)
+    assert audit._point_set_spread_index(points) is not None
+
+
+def test_registration_numerically_indistinguishable_from_collinear_is_rejected():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 1e-16, 0.0], [3.0, 0.0, 0.0]]
+    assert audit._point_set_spread_index(points) is not None
+    assert not audit._has_non_collinear_triplet(points)
+
+
 def test_registration_point_pairs_must_be_a_list():
     check = valid_check()
     region = _local_registration_region()

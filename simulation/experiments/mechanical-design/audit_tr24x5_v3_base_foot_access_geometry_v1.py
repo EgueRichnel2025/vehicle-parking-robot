@@ -42,6 +42,8 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_tolerance_source_reference": None,
         "registration_point_ids": [],
         "registration_point_residuals_mm": [],
+        "registration_local_datum_spread_index": None,
+        "registration_portal_datum_spread_index": None,
     }
 
 
@@ -130,18 +132,45 @@ def _point3(value: Any) -> list[float] | None:
     return [float(item) for item in value]
 
 
-def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
+def _point_set_spread_index(points: list[list[float]]) -> float | None:
+    """Return max triangle double-area / point-set diameter squared (dimensionless).
+
+    The value describes datum-point spread without imposing an engineering acceptance threshold.
+    A value near zero indicates a nearly collinear point set; values are scale- and translation-
+    invariant. ``None`` means there are too few points or no finite non-zero point-set span.
+    """
     if len(points) < 3:
-        return False
+        return None
+    span = max(
+        math.dist(points[first], points[second])
+        for first in range(len(points) - 1)
+        for second in range(first + 1, len(points))
+    )
+    if not math.isfinite(span) or span <= 0.0:
+        return None
     origin = points[0]
-    for index_a in range(1, len(points) - 1):
-        a = [points[index_a][axis] - origin[axis] for axis in range(3)]
-        for index_b in range(index_a + 1, len(points)):
-            b = [points[index_b][axis] - origin[axis] for axis in range(3)]
-            cross = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-            if math.sqrt(sum(item * item for item in cross)) > 1e-9:
-                return True
-    return False
+    normalized = [
+        [(point[axis] - origin[axis]) / span for axis in range(3)]
+        for point in points
+    ]
+    maximum_double_area = 0.0
+    for index_a in range(1, len(normalized) - 1):
+        a = [normalized[index_a][axis] - normalized[0][axis] for axis in range(3)]
+        for index_b in range(index_a + 1, len(normalized)):
+            b = [normalized[index_b][axis] - normalized[0][axis] for axis in range(3)]
+            cross = [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ]
+            maximum_double_area = max(maximum_double_area, math.hypot(*cross))
+    return maximum_double_area
+
+
+def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
+    spread_index = _point_set_spread_index(points)
+    # Use a floating-point resolution guard, not an arbitrary physical datum-spacing limit.
+    return spread_index is not None and spread_index > 64.0 * math.ulp(1.0)
 
 
 def verify_transform_registration(
@@ -156,6 +185,8 @@ def verify_transform_registration(
         "registration_tolerance_mm": None,
         "registration_point_ids": [],
         "registration_point_residuals_mm": [],
+        "registration_local_datum_spread_index": None,
+        "registration_portal_datum_spread_index": None,
     }
     missing: list[str] = []
     issues: list[str] = []
@@ -204,6 +235,8 @@ def verify_transform_registration(
         issues.append("DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
     metrics["registration_point_count"] = len(local_points)
     metrics["registration_point_ids"] = point_ids
+    metrics["registration_local_datum_spread_index"] = _point_set_spread_index(local_points)
+    metrics["registration_portal_datum_spread_index"] = _point_set_spread_index(portal_points)
     if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
         issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
     if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
@@ -330,6 +363,8 @@ def parse_bounds(
                 "registration_tolerance_mm": None,
                 "registration_point_ids": [],
                 "registration_point_residuals_mm": [],
+                "registration_local_datum_spread_index": None,
+                "registration_portal_datum_spread_index": None,
             }
             registration_missing, registration_issues = [], []
         missing.extend(f"{label}.{item}" for item in registration_missing)
