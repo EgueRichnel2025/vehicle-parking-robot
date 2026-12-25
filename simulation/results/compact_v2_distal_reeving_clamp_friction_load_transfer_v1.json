@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_distal_reeving_clamp_friction_load_transfer_v1",
+  "status": "PARAMETRIC_CLAMP_FRICTION_AND_ROOT_SUPPORT_LOAD_SCREEN_ONLY",
+  "geometry_assumptions": {
+    "clamp_bolt_count": 4,
+    "nominal_fastener_label": "M6 placeholders; grade and proof strength not selected",
+    "contact_faces_count": 2,
+    "contact_patch_mm": [
+      34.0,
+      54.0
+    ],
+    "uniform_pressure_mean_friction_radius_mm": 17.098091878336383,
+    "load_line_offset_from_clamp_centre_mm": 32.0,
+    "support_booms": {
+      "section_mm": [
+        14.0,
+        14.0
+      ],
+      "lengths_mm": {
+        "extension": 251.0,
+        "retraction": 451.0
+      },
+      "local_rope_lane_eccentricity_mm": 16.0
+    }
+  },
+  "model_assumptions": {
+    "support_boom_model": "Euler-Bernoulli cantilever with axial force and eccentric end moment",
+    "elastic_modulus_mpa_placeholder": 200000.0,
+    "yield_strength_mpa_placeholder": 250.0,
+    "allowable_stress_screen_mpa_placeholder": 150.0,
+    "boom_deflection_screen_limit_mm": 2.0,
+    "block_reaction_factors_are_sensitivity_cases_not_derived_loads": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "load_imbalance_definition": "Rext=Rnom*(1+d), Rret=Rnom*(1-d), mirrored for retraction-heavy; total axial clamp load remains 2*Rnom",
+    "force_vector_assumption": "Both fixed-block resultant forces act in the same axial direction; the resulting clamp torque is the difference of reactions times the 32mm lane-centre offset.",
+    "friction_model": "Two rectangular contact faces, uniform normal-pressure assumption, Coulomb friction, translation-plus-torsion linear interaction.",
+    "friction_interaction": "U = F/F_axial_capacity + |Mz|/M_torsion_capacity; U<=1 is only an idealized screen, not a joint qualification.",
+    "contact_pressure_assumption": "The total bolt preload is treated as normal load on each of the two clamp contact faces; cap/side-contact pressure is not separately solved."
+  },
+  "sweeps": {
+    "rope_tension_per_strand_n": [
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      100.0,
+      250.0
+    ],
+    "block_reaction_factors": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "load_imbalance_fractions": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "friction_coefficients": [
+      0.08,
+      0.1,
+      0.12,
+      0.16,
+      0.2
+    ],
+    "illustrative_preload_per_bolt_n": [
+      1000.0,
+      2000.0,
+      3000.0,
+      4000.0,
+      5000.0,
+      6000.0,
+      8000.0
+    ]
+  },
+  "summary": {
+    "100n_per_strand_6t_balanced": {
+      "max_boom_deflection_mm": 1.5317751978342355,
+      "max_boom_stress_mpa": 24.052478134110785,
+      "clamp_axial_load_n": 1200.0,
+      "clamp_torsion_nmm": 0.0,
+      "required_preload_per_bolt_at_mu0p12_n": 1250.0
+    },
+    "250n_per_strand_6t_balanced": {
+      "max_boom_deflection_mm": 3.829437994585589,
+      "max_boom_stress_mpa": 60.13119533527696,
+      "clamp_axial_load_n": 3000.0,
+      "clamp_torsion_nmm": 0.0,
+      "required_preload_per_bolt_at_mu0p12_n": 3125.0
+    },
+    "250n_per_strand_6t_half_imbalance_retraction_heavy": {
+      "retraction_boom_reaction_n": 2250.0,
+      "retraction_boom_deflection_mm": 5.744156991878383,
+      "clamp_axial_load_n": 3000.0,
+      "clamp_torsion_nmm": 48000.0,
+      "required_preload_per_bolt_at_mu0p12_n": 6049.302919634616
+    },
+    "250n_per_strand_6t_one_side_heavy_retraction": {
+      "retraction_boom_reaction_n": 3000.0,
+      "retraction_boom_deflection_mm": 7.658875989171178,
+      "retraction_boom_stress_mpa": 120.26239067055393,
+      "clamp_axial_load_n": 3000.0,
+      "clamp_torsion_nmm": 96000.0,
+      "required_preload_per_bolt_at_mu0p12_n": 8973.605839269232
+    }
+  },
+  "limitations": [
+    "This screen exposes the friction dependence of the smooth-beam clamp; no positive axial stop or key is present in the current CAD concept.",
+    "No bolt grade, proof strength, thread engagement, torque/preload relationship, lubrication, surface finish, coating or friction coefficient has been selected.",
+    "The two-contact-face uniform-pressure assumption is idealized; the clamp cap and side-cheek bending, contact pressure distribution, prying and load sharing are not modeled.",
+    "The linear translation-plus-torsion interaction is a screening approximation, not a validated friction-joint design rule.",
+    "The actual continuous-rope path, sheave wrap angles, fleet angle, rope tension and block reaction vectors are not yet defined; factors 2/4/6 are sensitivity multipliers only.",
+    "The two fixed-block forces are assumed to act in the same axial direction; the real sign and vector directions must be extracted from the final continuous rope topology.",
+    "The 14mm boom screen omits shear, torsion, local plate/joint stress, buckling, dynamic shock, fatigue, welds, bolts and chassis flexibility.",
+    "Generic steel E=200GPa and yield strength 250MPa are placeholders; no material or fastener selection is made.",
+    "No FEA, loaded motion, structural qualification, manufacturing release or vehicle lifting is authorized."
+  ],
+  "authorizations": {
+    "positive_axial_stop_designed": false,
+    "bolt_grade_selected": false,
+    "bolt_preload_selected": false,
+    "friction_coefficient_measured": false,
+    "continuous_rope_load_vector_derived": false,
+    "support_reaction_verified": false,
+    "support_section_selected": false,
+    "structural_release": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "outputs": {
+    "report": "simulation/results/compact_v2_distal_reeving_clamp_friction_load_transfer_v1.json",
+    "csv": "simulation/results/compact_v2_distal_reeving_clamp_friction_load_transfer_v1.csv"
+  },
+  "case_count": 90
+}
