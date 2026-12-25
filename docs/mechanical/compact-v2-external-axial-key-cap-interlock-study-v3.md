@@ -62,6 +62,8 @@ The nominal land is sensitive to relative XY position and feature-size tolerance
 
 For an illustrative ±0.01 mm per-feature XY position band, ±0.01 mm mortise-size band and ±0.01 mm headwell-diameter band, the worst-case residual land is about **0.483 mm**, the inboard cheek ligament about **0.475 mm**, and radial head clearance to the 11.54 mm metadata envelope about **0.22 mm**. These remain positive but reduce the nominal margins. This is a tolerance sensitivity example, not a released machining specification.
 
+The rounded-root-flare V2 concept is now subject to an explicit source/scene provenance gate (`ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`); the earlier under-sampled contour cannot be treated as a validated rounded rectangle. Any report with a mismatched scene hash is stale. See `compact-v2-external-axial-key-rounded-root-flare-profile-integrity-v1.md`.
+
 ## Follow-on V3 fit, contact and tool-access screens
 
 The geometry revision has since received several independent sensitivity studies. They are retained as screening evidence, not design release:
