@@ -83,7 +83,7 @@ Run the full repository suite with:
 python3 -m pytest -q
 ```
 
-Latest verification on this branch: **1,267 passed** in the full repository suite. The axial-key family accounts for **165 passed**.
+Latest verification on this branch: **1,289 passed** in the full repository suite. The axial-key family accounts for **194 passed**. The V3 sensitivity scripts, tapered-flare builder and independent reopen validator pass Python bytecode compilation.
 
 ## Interpretation boundary
 
