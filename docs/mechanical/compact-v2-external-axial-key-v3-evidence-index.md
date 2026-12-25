@@ -46,6 +46,15 @@ Rounded-corner successor concept V2:
 - Vehicle proxy tests: `test_compact_v2_external_axial_key_rounded_root_flare_vehicle_envelope_v1.py`
 - Vehicle proxy note: `compact-v2-external-axial-key-rounded-root-flare-vehicle-envelope-v1.md`
 
+## Sharp-sided tapered-root-flare all-telescope and vehicle envelope
+
+- Telescope note: `compact-v2-external-axial-key-tapered-root-flare-all-telescope-envelope-v1.md`
+- Telescope audit/report: `audit_compact_v2_external_axial_key_tapered_root_flare_all_telescope_envelope_v1.py` and `compact_v2_external_axial_key_tapered_root_flare_all_telescope_envelope_v1.json`
+- Telescope tests: `test_compact_v2_external_axial_key_tapered_root_flare_all_telescope_envelope_v1.py`
+- Vehicle note: `compact-v2-external-axial-key-tapered-root-flare-vehicle-envelope-v1.md`
+- Vehicle audit/report: `audit_compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.py` and `compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.json`
+- Vehicle tests: `test_compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.py`
+
 ## Sharp-sided tapered-root-flare geometric size variation
 
 - Design note: `compact-v2-external-axial-key-tapered-root-flare-geometry-variation-v1.md`
