@@ -16,6 +16,9 @@ This page collects the V3 cheek/cap interlock geometry, verification artefacts a
 
 ## Separate tapered-root-flare CAD concept
 
+Rounded-root V2 source/scene provenance gate: `compact-v2-external-axial-key-rounded-root-flare-profile-integrity-v1.md` (current gate: `ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`).
+
+
 - Geometry sizing: `compact-v2-external-axial-key-v3-tapered-root-flare-sizing-screen-v1.md`
 - CAD concept: `compact-v2-external-axial-key-tapered-root-flare-cad-study-v1.md`
 - Builder: `build_compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.py`
