@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_external_axial_key_v3_mortise_headwell_boolean_land_v1",
+  "status": "V3_MORTISE_AND_HEADWELL_VOID_CUTS_EXACTLY_DISJOINT",
+  "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_external_axial_key_cap_interlock_study_v3.blend",
+  "scene_sha256": "ebe92aef441879f190f26b8ce82ae586bfde90d8ea1ae838e47e4cdb947fa49e",
+  "base_report": "cad/reports/robot/compact_v2_external_axial_key_cap_interlock_study_v3_base.json",
+  "tested_pair_count": 4,
+  "results": [
+    {
+      "side": "positive",
+      "slot_x_mm": 118.0,
+      "slot_y_mm": 29.5,
+      "headwell_x_mm": 112.0,
+      "headwell_y_mm": 36.0,
+      "slot_bounds_xy_z_mm": [
+        115.8,
+        120.2,
+        28.3,
+        30.7,
+        7.95,
+        10.75
+      ],
+      "headwell_diameter_mm": 12.0,
+      "minimum_planar_land_mm": 0.5215028942721478,
+      "exact_void_intersection_volume_mm3": 0.0,
+      "voids_disjoint": true
+    },
+    {
+      "side": "positive",
+      "slot_x_mm": 124.0,
+      "slot_y_mm": 29.5,
+      "headwell_x_mm": 130.0,
+      "headwell_y_mm": 36.0,
+      "slot_bounds_xy_z_mm": [
+        121.8,
+        126.2,
+        28.3,
+        30.7,
+        7.95,
+        10.75
+      ],
+      "headwell_diameter_mm": 12.0,
+      "minimum_planar_land_mm": 0.5215028942721478,
+      "exact_void_intersection_volume_mm3": 0.0,
+      "voids_disjoint": true
+    },
+    {
+      "side": "negative",
+      "slot_x_mm": 118.0,
+      "slot_y_mm": -29.5,
+      "headwell_x_mm": 112.0,
+      "headwell_y_mm": -36.0,
+      "slot_bounds_xy_z_mm": [
+        115.8,
+        120.2,
+        -30.7,
+        -28.3,
+        7.95,
+        10.75
+      ],
+      "headwell_diameter_mm": 12.0,
+      "minimum_planar_land_mm": 0.5215028942721478,
+      "exact_void_intersection_volume_mm3": 0.0,
+      "voids_disjoint": true
+    },
+    {
+      "side": "negative",
+      "slot_x_mm": 124.0,
+      "slot_y_mm": -29.5,
+      "headwell_x_mm": 130.0,
+      "headwell_y_mm": -36.0,
+      "slot_bounds_xy_z_mm": [
+        121.8,
+        126.2,
+        -30.7,
+        -28.3,
+        7.95,
+        10.75
+      ],
+      "headwell_diameter_mm": 12.0,
+      "minimum_planar_land_mm": 0.5215028942721478,
+      "exact_void_intersection_volume_mm3": 0.0,
+      "voids_disjoint": true
+    }
+  ],
+  "summary": {
+    "minimum_planar_land_mm": 0.5215028942721478,
+    "maximum_exact_void_intersection_volume_mm3": 0.0,
+    "disjoint_pair_count": 4
+  },
+  "authorizations": {
+    "continuous_physical_land_verified": false,
+    "cap_local_strength_verified": false,
+    "counterbore_fit_to_actual_head_verified": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "The Boolean audit tests the nominal proxy cutter volumes only; no tolerance stack is applied.",
+    "Planar land is the minimum distance from a rectangular mortise footprint to the circular headwell cutter.",
+    "No cap bending, local tear-out, fatigue or physical head fit is calculated.",
+    "The 0.522 mm value is geometric nominal land, not a structural wall-thickness allowable."
+  ]
+}
