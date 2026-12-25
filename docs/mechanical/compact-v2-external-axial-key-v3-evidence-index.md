@@ -21,12 +21,14 @@ This page collects the V3 cheek/cap interlock geometry, verification artefacts a
 | Four-tongue V3 elastic group reactions | `screen_compact_v2_external_axial_key_v3_cheek_cap_tongue_group_v1.py` | `compact_v2_external_axial_key_v3_cheek_cap_tongue_group_v1.json` and `.csv` |
 | Partial contact subsets and equilibrium rank | `screen_compact_v2_external_axial_key_v3_tongue_contact_sequence_v1.py` | `compact_v2_external_axial_key_v3_tongue_contact_sequence_v1.json` and `.csv` |
 | Nominal root-section stress proxy | `screen_compact_v2_external_axial_key_v3_tongue_root_section_demand_v1.py` | `compact_v2_external_axial_key_v3_tongue_root_section_demand_v1.json` and `.csv` |
+| Four-tongue relative stiffness imbalance | `screen_compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.py` | `compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.json` and `.csv` |
 
 Full documentation:
 
 - `compact-v2-external-axial-key-v3-tongue-group-demand-v1.md`
 - `compact-v2-external-axial-key-v3-tongue-contact-sequence-screen-v1.md`
 - `compact-v2-external-axial-key-v3-tongue-root-section-demand-screen-v1.md`
+- `compact-v2-external-axial-key-v3-tongue-stiffness-imbalance-screen-v1.md`
 
 ## Fit tolerance, shimming and M6 tool-access sensitivity
 
@@ -56,6 +58,7 @@ The V3-specific test modules are named:
 - `test_compact_v2_external_axial_key_v3_selective_shim_stack_v1.py`
 - `test_compact_v2_external_axial_key_v3_m6_axial_tool_access_v1.py`
 - `test_compact_v2_external_axial_key_v3_tongue_root_section_demand_v1.py`
+- `test_compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.py`
 
 Run the axial-key family with:
 
