@@ -93,4 +93,5 @@ No rope, sheave, fixed block, support arm, anchor, actuator, material or fastene
 - Analytical builder: simulation/experiments/mechanical-design/screen_compact_v2_telescopic_distal_anchor_reeving_v1.py
 - Analytical report and sweep: simulation/results/compact_v2_telescopic_distal_anchor_reeving_v1.json, simulation/results/compact_v2_telescopic_distal_anchor_reeving_sweep_v1.csv
 - Full-vehicle proxy screen: simulation/experiments/mechanical-design/screen_compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.py, simulation/results/compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.json
+- Integrated one-arm CAD scene and independent reopen validation: docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-vehicle-study-v1.md
 - Tests: tests/test_compact_v2_telescopic_distal_anchor_reeving_v1.py
