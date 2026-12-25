@@ -14,6 +14,17 @@ This page collects the V3 cheek/cap interlock geometry, verification artefacts a
 | Exact mortise/headwell cutter separation | `simulation/experiments/mechanical-design/audit_compact_v2_external_axial_key_v3_mortise_headwell_boolean_land_v1.py` | `cad/reports/robot/compact_v2_external_axial_key_v3_mortise_headwell_boolean_land_v1.json` |
 | Exact Boolean land sensitivity | `simulation/experiments/mechanical-design/screen_compact_v2_external_axial_key_v3_land_tolerance_v1.py` | `simulation/results/compact_v2_external_axial_key_v3_land_tolerance_v1.json` and `.csv` |
 
+## Separate tapered-root-flare CAD concept
+
+- Geometry sizing: `compact-v2-external-axial-key-v3-tapered-root-flare-sizing-screen-v1.md`
+- CAD concept: `compact-v2-external-axial-key-tapered-root-flare-cad-study-v1.md`
+- Builder: `build_compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.py`
+- Independent reopen validator: `validate_compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.py`
+- Scene: `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.blend`
+- Builder report: `cad/reports/robot/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.json`
+- Reopen validation: `cad/reports/robot/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1_validation.json`
+- Render: `assets/renders/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1/tapered_root_flare.png`
+
 ## Tongue reactions, contact and root-section demand
 
 | Purpose | Screen | Result |
