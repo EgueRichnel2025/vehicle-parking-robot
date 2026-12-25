@@ -23,6 +23,9 @@ def test_existing_four_m5_pad_beam_pattern_is_reused():
     build=read(BUILD);validation=read(VALIDATION)
     assert build['existing_root_fastener_pattern']['pattern']=='4x_M5_clearance_24x30mm_pitch'
     assert build['existing_root_fastener_pattern']['pitch_mm']==[24.0,30.0]
+    assert build['geometry_mm']['backing_plate']['x']==[-1.0,39.0]
+    assert build['geometry_mm']['clamp_cheeks']['x']==[100.0,140.0]
+    assert build['geometry_mm']['side_straps']['x']==[32.0,140.75]
     assert validation['checks']['existing_pad_bolt_pattern_metadata_corrected_to_actual_coordinates'] is True
     assert validation['checks']['m5_pattern_coordinate_pitch_is_24x30mm'] is True
     assert len(build['existing_root_fastener_pattern']['centres_root_local_mm'])==4
@@ -43,6 +46,18 @@ def test_u_bracket_is_one_connected_body_and_bypasses_clamp_friction():
     assert build['load_path']['clamp_friction_required_for_positive_axial_retention'] is False
     assert validation['checks']['recorded_load_path_bypasses_clamp_friction'] is True
     assert validation['checks']['four_m6_side_screws_connect_both_cheeks_to_bracket'] is True
+    assert validation['checks']['m5_backing_plate_edge_distance_at_least_1p5d'] is True
+    assert validation['checks']['m6_cheek_edge_distance_at_least_1p5d'] is True
+    assert validation['checks']['m6_strap_edge_distance_at_least_1p5d'] is True
+    assert validation['checks']['inherited_m5_beam_root_edge_shortfall_is_recorded'] is True
+    assert validation['checks']['m6_screw_spacing_below_4d_nominal_is_recorded'] is True
+    edges=read(BUILD)['fastener_edge_distances_mm']
+    assert edges['m5_backing_plate_min_centerline_to_edge']>=7.98
+    assert edges['m6_cheek_min_centerline_to_edge']>=9.98
+    assert edges['m6_strap_min_centerline_to_edge']>=10.73
+    assert abs(edges['m5_beam_root_edge_shortfall']-0.5)<0.02
+    assert edges['m6_screw_pitch_mm']==20.0
+    assert edges['m6_nominal_4d_pitch_mm']==24.0
 
 
 def test_vehicle_proxy_screen_has_no_collisions_and_retains_margin():

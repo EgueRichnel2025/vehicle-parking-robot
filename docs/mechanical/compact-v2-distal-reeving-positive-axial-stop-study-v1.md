@@ -27,7 +27,7 @@ The scene already contains the matching root attachment pattern:
 
 No new beam holes are added. The backing plate repeats the existing hole pattern, and the adapter pad receives four Ø9 × 1.5 mm nominal counterbores for flush low-profile M5 head envelopes.
 
-The backing plate is a 38 × 82 × 4 mm envelope at the underside of the beam root. Its side risers and twin straps are boolean-fused into one connected bracket body. The two straps run to the clamp and sit outboard of the beam.
+The backing plate is now a 40 × 82 × 4 mm envelope (x = −1…39 mm) at the underside of the beam root, giving 8 mm centreline-to-edge distance at the existing M5 holes. Its side risers and twin straps are boolean-fused into one connected bracket body. The two straps run to the clamp and sit outboard of the beam. The clamp cheeks now span x = 100…140 mm, and the tie straps span x = 32…140.75 mm, providing 10 mm M6 tapped-hole edge distance and 10.75 mm M6 strap-hole edge distance.
 
 ## 3. Clamp-side interface
 
@@ -48,7 +48,7 @@ The builder creates one fused U-shaped reaction bracket and the fastener envelop
 - The modified adapter pad remains a closed manifold mesh after the head-recess cuts.
 - Structural and manufacturing-release flags remain false.
 
-The independent validation status is `POSITIVE_AXIAL_STOP_SCENE_REOPENED_AND_VEHICLE_PROXY_SCREEN_PASSED_STUDY_ONLY`.
+The independent validation status is `POSITIVE_AXIAL_STOP_SCENE_REOPENED_AND_VEHICLE_PROXY_SCREEN_PASSED_STUDY_ONLY`. The backing-plate M5 holes and both M6 hole sets also meet a 1.5D centreline-to-edge geometric screen. The original M5 holes in the beam itself remain 7 mm from the beam root edge, 0.5 mm below the 1.5D reference for a 5 mm fastener; this needs a local beam-root detail check.
 
 ## 5. Vehicle packaging screen
 
@@ -81,7 +81,7 @@ These are demand estimates only. They use gross shank areas, assume ideal equal 
 
 ## 7. What remains unresolved
 
-The bracket removes the clamp-friction-only axial retention conceptually, but does not yet establish that the M5 or M6 connections are strong enough. The critical next engineering checks are:
+The bracket removes the clamp-friction-only axial retention conceptually, but does not yet establish that the M5 or M6 connections are strong enough. A follow-on sensitivity screen separates transverse M6 screw shear from axial tapped-hole pull-out, and shows the effect of effective beam-wall thickness on M5 hole-bearing demand. See `compact-v2-distal-reeving-positive-axial-stop-joint-strength-screen-v1.md`. The critical next engineering checks are:
 
 - Actual beam and adapter-pad material, section, wall thickness and hole locations.
 - M5 bolt grade, length, preload, locking and root bolt-group shear/bearing capacity.
@@ -104,4 +104,5 @@ No structural release, loaded motion, vehicle lifting or manufacturing release i
 - Vehicle screen: `cad/reports/robot/compact_v2_distal_reeving_positive_axial_stop_vehicle_clearance_v1.json`
 - Demand screen: `simulation/results/compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.json` and `.csv`
 - Render: `assets/renders/compact_v2_distal_reeving_positive_axial_stop_study_v1/positive_axial_stop_root_anchor_closeup.png`
-- Tests: `tests/test_compact_v2_distal_reeving_positive_axial_stop_study_v1.py`, `tests/test_compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.py`
+- Tests: `tests/test_compact_v2_distal_reeving_positive_axial_stop_study_v1.py`, `tests/test_compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.py`, `tests/test_compact_v2_distal_reeving_positive_axial_stop_joint_strength_v1.py`
+- Joint strength sensitivity screen: `simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_positive_axial_stop_joint_strength_v1.py` and JSON/CSV under `simulation/results/`.

@@ -43,3 +43,4 @@ The 5–250 N line-tension values and 2/4/6 reaction factors are sensitivity inp
 - JSON: `simulation/results/compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.json`
 - CSV: `simulation/results/compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.csv`
 - Tests: `tests/test_compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.py`
+- Follow-on joint strength screen: `simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_positive_axial_stop_joint_strength_v1.py` and `simulation/results/compact_v2_distal_reeving_positive_axial_stop_joint_strength_v1.json` / `.csv`.
