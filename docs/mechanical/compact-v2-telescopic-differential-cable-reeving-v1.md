@@ -1,6 +1,6 @@
 # Compact V2 — paired differential cable reeving for the two-stage telescope (V1)
 
-**Status:** kinematic and one-arm proxy-clearance study; not a selected or released drive.  
+**Status:** kinematic and proxy-clearance study; the proximal-anchor route is blocked by attachment access and is superseded by the distal-anchor alternative documented separately.  
 **Integrated module:** front-left arm only.  
 **Integrated cable-track vertical offset:** −12 mm in the root/yaw-rotor coordinate frame.
 
@@ -124,7 +124,7 @@ The underbody minimum is a proxy lower-bound calculation; where broadphase separ
 
 ## 7. What is still not designed
 
-The current CAD is not yet a mountable cable assembly. The anchor blocks and sheave discs are envelope proxies. In particular, the proximal Stage-1/Stage-2 anchor attachment path through or around the nested guide walls has not been designed, nor have the moving Stage-1 sheave supports, root sheave brackets or the root return-lane bracket. No slot, strap, end cap, standoff, fastener or structural load path is specified. A CAD collision-free centreline does not prove that these supports can be attached without weakening or fouling the telescopic guide.
+The current CAD is not a mountable cable assembly. A separate 97-position anchor-access audit showed that the Stage-1 proximal extension anchor and proximal return sheave remain hidden inside the root guide for the full stroke, while the Stage-2 proximal anchor remains inside the Stage-1 member for the full stroke. That means the current proximal-anchor route requires at least a 96 mm root access window and a 192 mm Stage-1 access window, before end margins and hardware footprints. Those slots would change the guide/load sections and have not been designed or strength-checked. The collision-free cable centreline therefore does not establish physical mountability. A distal-anchor route that avoids those hidden attachment points has since been derived and screened; see docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-v1.md.
 
 The following remain open:
 
