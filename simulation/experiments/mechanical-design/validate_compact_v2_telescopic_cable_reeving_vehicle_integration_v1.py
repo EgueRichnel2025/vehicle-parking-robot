@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[3]
 SCENE=ROOT/'cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_cable_reeving_vehicle_integration_v1.blend'
 BUILD=ROOT/'cad/reports/robot/compact_v2_telescopic_cable_reeving_vehicle_integration_v1.json'
 KINEMATICS=ROOT/'simulation/results/compact_v2_telescopic_differential_cable_reeving_v1.json'
+ANCHOR_ACCESS=ROOT/'simulation/results/compact_v2_telescopic_cable_anchor_access_audit_v1.json'
 OUTPUT=ROOT/'cad/reports/robot/compact_v2_telescopic_cable_reeving_vehicle_integration_v1_validation.json'
 PREFIX='FRONT_LEFT_CABLE_REEVING_'
 SAMPLE_FRAMES=list(range(1,242,12));KEY_FRAMES=(1,61,121,181,241)
@@ -106,9 +107,9 @@ def clear_temp(objects):
   if mesh.users==0:bpy.data.meshes.remove(mesh)
 
 def main():
- for p in (SCENE,BUILD,KINEMATICS):
+ for p in (SCENE,BUILD,KINEMATICS,ANCHOR_ACCESS):
   if not p.is_file():raise FileNotFoundError(p)
- build=json.loads(BUILD.read_text());kin=json.loads(KINEMATICS.read_text())
+ build=json.loads(BUILD.read_text());kin=json.loads(KINEMATICS.read_text());anchor_access=json.loads(ANCHOR_ACCESS.read_text())
  if not kin['screen_results']['both_paths_impose_same_3_to_1_absolute_kinematic_ratio']:
   raise RuntimeError('Cable kinematic screen did not pass before CAD integration')
  if sha256(SCENE)!=build['output_scene_sha256']:raise RuntimeError('Integrated scene hash mismatch')
@@ -222,9 +223,15 @@ def main():
  }
  report={
   'schema_version':'1.0','study':'compact_v2_telescopic_cable_reeving_vehicle_integration_v1_validation',
-  'status':'FRONT_LEFT_PAIRED_CABLE_REEVING_CLEARANCE_SCREEN_PASSED_2P5MM_MARGIN_STUDY_ONLY' if all(checks.values()) else 'FRONT_LEFT_PAIRED_CABLE_REEVING_REQUIRES_REPACKAGING',
+  'status':'PROXY_CLEARANCE_PASSED_BUT_PROXIMAL_ANCHOR_ACCESS_BLOCKED_STUDY_ONLY' if all(checks.values()) else 'FRONT_LEFT_PAIRED_CABLE_REEVING_PROXY_CLEARANCE_FAILED',
   'source_scene':str(SCENE.relative_to(ROOT)),'source_scene_sha256':sha256(SCENE),'build_report':str(BUILD.relative_to(ROOT)),
   'cable_track_vertical_offset_mm':CABLE_TRACK_VERTICAL_OFFSET_MM,'required_underbody_margin_mm':REQUIRED_UNDERBODY_MARGIN_MM,
+  'anchor_accessibility_audit':str(ANCHOR_ACCESS.relative_to(ROOT)),
+  'architecture_gate':{'ideal_3_to_1_kinematics_proven':kin['screen_results']['both_paths_impose_same_3_to_1_absolute_kinematic_ratio'],
+    'proxy_vehicle_clearance_passed':all(checks.values()),
+    'all_moving_cable_anchor_and_sheave_mounts_accessible_without_slots':anchor_access['architecture_gate']['all_moving_cable_anchor_and_sheave_mounts_accessible_without_slots'],
+    'requires_root_and_stage1_access_windows_or_new_distal_anchorage_topology':anchor_access['architecture_gate']['requires_root_and_stage1_access_windows_or_new_distal_anchorage_topology'],
+    'overall_physical_mountability_proven':False,'cable_architecture_selected':False},
   'inventory':{'dynamic_cable_paths':2,'dynamic_sheaves':4,'dynamic_anchor_blocks':5,'front_left_lock_pin_shafts':len(pins),'front_left_lock_pin_heads':len(pin_heads),'mecanum_drive_meshes':len(drive),
                'rail_and_access_cover_meshes':len(rails),'underbody_proxy_models':len(under),'sampled_frames':len(SAMPLE_FRAMES),
                'underbody_part_pair_checks':underbody_pair_checks,'refined_tube_sample_checks':len(under_samples)},
@@ -243,6 +250,7 @@ def main():
    'Mecanum and rail checks use conservative AABB overlaps; underbody checks use proxy tube/box/ellipsoid methods.',
    'The minimum 2.5 mm threshold is a geometric concept-screen margin only; it is not a dynamic tolerance or validated service clearance.',
    'The return cable uses a separate lane with a short crossover guide; full groove and fleet-angle contact geometry is not modelled.',
+   'The Stage-1 proximal extension anchor and Stage-1 proximal return sheave are hidden inside the root guide; the Stage-2 proximal anchor is hidden inside Stage 1 throughout its travel. The present cable route therefore needs root/Stage-1 access windows or must be replaced with a distal-end anchorage topology.',
    'No minimum rope bend ratio, cable construction, preload/tensioner, anchor strength, fatigue, sheave bearing design or root-side Stage-1 actuator is selected.',
    'The motion profile is simultaneous and differs from the earlier sequential telescope sequence.',
    'The front-left lock pins are retimed to engage at stow and full extension only; pin actuation, sensor confirmation, preload and safety interlocking are not designed.',
