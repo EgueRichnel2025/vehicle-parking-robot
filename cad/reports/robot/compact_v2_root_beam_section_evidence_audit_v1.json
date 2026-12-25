@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "study": "compact_v2_root_beam_section_evidence_audit_v1",
-  "status": "HOLLOW_BEAM_PROXY_SECTION_GEOMETRY_AUDITED_PHYSICAL_GAUGE_UNVERIFIED",
+  "status": "ROOT_GUIDE_CHANNEL_PROXY_AUDITED_PHYSICAL_SECTION_UNVERIFIED",
   "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_positive_axial_stop_study_v1.blend",
   "scene_sha256": "f3501600b5ca5183616eec628253b4bbbbc21a538f168d60e850dc2785ca9622",
   "beam_count": 8,
@@ -1111,6 +1111,13 @@
       "wall_thickness_metadata_present": false
     }
   ],
+  "source_evidence": {
+    "upstream_beam_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+    "telescopic_builder": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.py",
+    "construction": "The telescope builder starts from a 146 × 54 × 16 mm solid beam proxy and subtracts a longitudinal 40 × 12 mm root guide channel, centred 1 mm below the beam mid-height. Later stop-ring unions extend the observed beam envelope to 149 mm.",
+    "section_class": "Channelled solid proxy; not a standard RHS tube and not a measured physical section.",
+    "physical_drawing_or_measurement_found": false
+  },
   "representative_section_summary": {
     "outer_width_mm": 54.0,
     "outer_height_mm": 16.0,
@@ -1129,14 +1136,20 @@
     "note": "Values are sampled from the Blender proxy mesh at beam stations and adjacent to the existing M5 bore locations; they are not physical measurements."
   },
   "load_path_observation": {
-    "m5_bolt_axis": "Beam-local Z, through the top and bottom skins.",
+    "root_channel_proxy_mm": [
+      40.0,
+      12.0
+    ],
+    "root_channel_builder_operation": "Boolean subtraction from the original solid beam proxy to create the sliding Stage 1 guide passage.",
+    "m5_bolt_axis": "Beam-local Z, through the top and bottom channel skins.",
     "m5_hole_transverse_locations_root_local_y_mm": [
       -15.0,
       15.0
     ],
     "hole_locations_relative_to_section": "The ±15 mm rows lie inside the central cavity, not in the thick side webs.",
     "missing_interface_detail": "No crush sleeve or internal compression spacer is represented between the two skins.",
-    "implication": "The 16 mm outer depth is not a valid single bearing-thickness input. Top and bottom skin engagement, local crushing and bolt bending must be considered separately."
+    "implication": "The 16 mm outer depth is not a valid single bearing-thickness input. Top and bottom skin engagement, local crushing and bolt bending must be considered separately.",
+    "telescope_interference": "The M5 rows occupy the 40 × 12 mm sliding guide channel. Exact Boolean audits show the vertical M5 shafts intersect Stage 1 and (at the inner row) Stage 2 in the stowed end states."
   },
   "checks": {
     "eight_beam_proxy_meshes_present": true,
@@ -1158,6 +1171,8 @@
   },
   "limitations": [
     "This measures only the Blender proxy geometry, not a manufactured arm, drawing or supplier section.",
+    "The cavity is a machined-guide-channel proxy cut into a solid beam envelope; it must not be described as a standard hollow structural section.",
+    "The original M5 through-bolt/vertical sleeve arrangement intersects the moving telescope in stowed end states and is not a compatible final attachment layout.",
     "The unusual proxy skin thicknesses (approximately 1 mm and 3 mm) must not be assumed to be actual material gauges.",
     "The M5 holes are bores through both separated skins; no internal crush sleeve is represented.",
     "No material, local bearing, tear-out, bolt bending, panel buckling, fatigue or nonlinear contact capacity is calculated."
