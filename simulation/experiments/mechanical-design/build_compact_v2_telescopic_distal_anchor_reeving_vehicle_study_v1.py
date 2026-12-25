@@ -144,13 +144,13 @@ def main():
  m_anchor=mat('Distal anchors | gold',(0.90,0.68,0.16,1),0.35,0.28)
  # Stationary support booms/plates, reflecting the proxy envelope screen (8x8mm boom sections).
  for name,x0,x1,y in (('EXTENSION',ROOT_RETURN,FIXED_EXT,48.0),('RETRACTION',ROOT_RETURN,FIXED_RET,-48.0)):
-  box_local(f'{name}_FIXED_SUPPORT_BOOM',( (x0+x1)/2.0,y,Z),(x1-x0,8.0,8.0),M,col,m_support,'STATIONARY_REEVING_SUPPORT_BOOM_PROXY')
+  box_local(f'{name}_FIXED_SUPPORT_BOOM',( (x0+x1)/2.0,y,Z),(x1-x0,14.0,14.0),M,col,m_support,'STATIONARY_REEVING_SUPPORT_BOOM_PROXY')
   root_plate_y=42.0 if y>0 else -42.0
-  box_local(f'{name}_ROOT_MOUNT_PLATE',(ROOT_RETURN,root_plate_y,Z),(14.0,14.0,14.0),M,col,m_plate,'ROOT_REEVING_SUPPORT_PLATE_PROXY')
+  box_local(f'{name}_ROOT_MOUNT_PLATE',(ROOT_RETURN,root_plate_y,Z),(18.0,18.0,18.0),M,col,m_plate,'ROOT_REEVING_SUPPORT_PLATE_PROXY')
   tie_y=34.0 if y>0 else -34.0
   box_local(f'{name}_ROOT_SADDLE_TIE',(ROOT_RETURN-10.0,tie_y,Z),(28.0,22.0,20.0),M,col,m_support,'ROOT_BEAM_TO_REEVING_BOOM_SADDLE_PROXY')
   distal_y=45.0 if y>0 else -45.0
-  box_local(f'{name}_DISTAL_MOUNT_PLATE',(x1,distal_y,Z),(16.0,16.0,16.0),M,col,m_plate,'DISTAL_FIXED_REEVING_SUPPORT_PLATE_PROXY')
+  box_local(f'{name}_DISTAL_MOUNT_PLATE',(x1,distal_y,Z),(20.0,20.0,20.0),M,col,m_plate,'DISTAL_FIXED_REEVING_SUPPORT_PLATE_PROXY')
  # Fixed multi-groove block housings and sheaves; dimensions match the vehicle-envelope screen.
  box_local('EXTENSION_FIXED_MULTIGROOVE_BLOCK_HOUSING',(FIXED_EXT,32.0,Z),(24.0,18.0,18.0),M,col,m_anchor,'FIXED_EXTENSION_REEVING_BLOCK_PROXY')
  box_local('RETRACTION_FIXED_MULTIGROOVE_BLOCK_HOUSING',(FIXED_RET,-32.0,Z),(24.0,18.0,18.0),M,col,m_anchor,'FIXED_RETRACTION_REEVING_BLOCK_PROXY')
@@ -181,6 +181,13 @@ def main():
  # End clamps / anchor plates at the distal Stage-2 station.
  box_local('STAGE2_EXTENSION_DEAD_END_CLAMP',(p2,LANES_EXT[0],Z),(10.0,8.0,8.0),M,col,m_anchor,'STAGE2_DISTAL_EXTENSION_CABLE_TERMINATION_PROXY')
  box_local('STAGE2_RETRACTION_DEAD_END_CLAMP',(p2,LANES_RET[0],Z),(10.0,8.0,8.0),M,col,m_anchor,'STAGE2_DISTAL_RETRACTION_CABLE_TERMINATION_PROXY')
+ # Make the full cable/support assembly follow the arm's yaw rotor while preserving its current world pose.
+ for obj in list(col.objects):
+  world=obj.matrix_world.copy()
+  obj.parent=rotor
+  obj.matrix_parent_inverse=rotor.matrix_world.inverted()
+  obj.matrix_world=world
+  obj['rotor_attached']=True
 
  # Studio lights and render views of the full vehicle integrated arm.
  studio=bpy.data.collections.new('96 | Distal reeving studio');scene.collection.children.link(studio)
@@ -216,10 +223,11 @@ def main():
    'stage1_distal_crosshead':1,'stage2_distal_crosshead':1,
    'rope_spans':len(ext_segments)+len(ret_segments),'stage2_distal_termination_clamps':2,
    'stage1_and_stage2_lock_pin_shafts_retimed':len(pin_sched),
+   'yaw_rotor_parented_hardware_meshes':len([o for o in col.objects if o.parent==rotor]),
   },
   'fixed_support_geometry_mm':{'extension_block_x':FIXED_EXT,'retraction_block_x':FIXED_RET,
    'extension_boom_length_mm':FIXED_EXT-ROOT_RETURN,'retraction_boom_length_mm':FIXED_RET-ROOT_RETURN,
-   'boom_section_mm':[8.0,8.0],'root_mount_plate_mm':[14.0,14.0,14.0],'root_saddle_tie_mm':[28.0,22.0,20.0],'distal_mount_plate_mm':[16.0,16.0,16.0]},
+   'boom_section_mm':[14.0,14.0],'root_mount_plate_mm':[18.0,18.0,18.0],'root_saddle_tie_mm':[28.0,22.0,20.0],'distal_mount_plate_mm':[20.0,20.0,20.0]},
   'vehicle_proxy_screen':screen['clearance_results'],
   'renders':[str((RENDER_DIR/n).relative_to(ROOT)) for n in ('distal_reeving_integrated_full_extension.png','distal_reeving_fixed_support_booms.png','distal_reeving_top_layout.png')],
   'lock_pin_schedule':pin_sched,
@@ -227,6 +235,7 @@ def main():
    'sheaves_selected':False,'tensioning_and_equalization_designed':False,'stage1_actuator_selected':False,
    'full_vehicle_clearance_validated':False,'loaded_motion_authorized':False,'vehicle_lifting_authorized':False,'manufacturing_release_authorized':False},
   'limitations':[
+   'The cable/support assembly is parented to the front-left yaw rotor, but dynamic yaw-angle motion is not animated or collision-checked.',
    'This scene shows a front-left only full-vehicle distal reeving mock-up; other seven arms are still the original sequential reference geometry.',
    'Stationary 8x8mm support booms and 14/16mm support plates are envelope proxies only; no weld/bolt/fitting or chassis datum has been measured.',
    'Fixed pulley blocks at400 and600mm are schematic; no actual multi-groove reeving block or continuous rope crossover is designed.',
