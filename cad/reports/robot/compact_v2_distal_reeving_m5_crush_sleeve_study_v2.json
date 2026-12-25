@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_distal_reeving_m5_crush_sleeve_study_v2",
+  "status": "FOUR_M5_CRUSH_SLEEVE_PACKAGING_GEOMETRY_BUILT_STUDY_ONLY",
+  "input_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_positive_axial_stop_study_v1.blend",
+  "input_scene_sha256": "f3501600b5ca5183616eec628253b4bbbbc21a538f168d60e850dc2785ca9622",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_m5_crush_sleeve_study_v2.blend",
+  "output_scene_sha256": "957969e105bbc88ab1f896b3c66c9ca4bba3d39ecd4ec9a2276a7de7a25f3068",
+  "render": "assets/renders/compact_v2_distal_reeving_m5_crush_sleeve_study_v2/m5_internal_crush_sleeves.png",
+  "geometry_mm": {
+    "outer_diameter": 8.0,
+    "inner_diameter": 5.8,
+    "radial_wall_thickness": 1.1,
+    "bottom_inner_contact_z": -7.04,
+    "top_inner_contact_z": 5.024,
+    "sleeve_length": 12.064,
+    "inner_gap": 12.064,
+    "centres_root_local_mm": [
+      [
+        7.0,
+        -15.0,
+        -1.008
+      ],
+      [
+        7.0,
+        15.0,
+        -1.008
+      ],
+      [
+        31.0,
+        -15.0,
+        -1.008
+      ],
+      [
+        31.0,
+        15.0,
+        -1.008
+      ]
+    ],
+    "m5_shank_diameter_mm": 5.0,
+    "m5_hole_diameter_mm": 5.5,
+    "minimum_radial_clearance_to_inner_side_web_mm": 1.088000000000001,
+    "radial_clearance_between_sleeve_id_and_m5_shank_mm": 0.3999999999999999,
+    "annular_end_contact_area_mm2": 23.844688240746528
+  },
+  "mesh_quality": {
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X7_Y-15": {
+      "closed_manifold": true,
+      "components": 1,
+      "signed_volume_local_units3": 2.872004425146241e-07,
+      "vertices": 256,
+      "faces": 256
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X7_Y+15": {
+      "closed_manifold": true,
+      "components": 1,
+      "signed_volume_local_units3": 2.872004626764047e-07,
+      "vertices": 256,
+      "faces": 256
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X31_Y-15": {
+      "closed_manifold": true,
+      "components": 1,
+      "signed_volume_local_units3": 2.8720031727751485e-07,
+      "vertices": 256,
+      "faces": 256
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X31_Y+15": {
+      "closed_manifold": true,
+      "components": 1,
+      "signed_volume_local_units3": 2.8720033743937593e-07,
+      "vertices": 256,
+      "faces": 256
+    }
+  },
+  "root_bounds_mm": {
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X7_Y-15": {
+      "x": [
+        -117.99995042383671,
+        -109.99995656311512
+      ],
+      "y": [
+        1171.9999415799975,
+        1179.999957792461
+      ],
+      "z": [
+        -137.03999668359756,
+        -124.97599422931671
+      ]
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X7_Y+15": {
+      "x": [
+        -147.9999516159296,
+        -139.99995030462742
+      ],
+      "y": [
+        1171.9999415799975,
+        1179.999957792461
+      ],
+      "z": [
+        -137.03999668359756,
+        -124.97599422931671
+      ]
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X31_Y-15": {
+      "x": [
+        -117.99995042383671,
+        -109.99994911253452
+      ],
+      "y": [
+        1195.9998710080981,
+        1203.9998872205615
+      ],
+      "z": [
+        -137.03999668359756,
+        -124.97599422931671
+      ]
+    },
+    "ROOT_STOP_M5_CRUSH_SLEEVE_X31_Y+15": {
+      "x": [
+        -147.9999516159296,
+        -139.99995030462742
+      ],
+      "y": [
+        1195.9998710080981,
+        1203.9998872205615
+      ],
+      "z": [
+        -137.03999668359756,
+        -124.97599422931671
+      ]
+    }
+  },
+  "checks": {
+    "four_sleeves_created": true,
+    "all_sleeves_closed_single_component_positive_volume": true,
+    "all_sleeves_have_8mm_od": true,
+    "all_sleeves_span_measured_inner_skin_gap": true,
+    "sleeve_id_clears_5mm_m5_shank": true,
+    "sleeves_clear_inner_side_webs": true,
+    "sleeve_starts_clear_of_root_beam_end": true,
+    "all_sleeves_parented_to_front_left_yaw_rotor": true,
+    "scene_render_exists": true
+  },
+  "limitations": [
+    "Sleeves are packaging proxies only; OD, ID, material, finish and tolerance are not selected for fabrication.",
+    "The skin gauges and internal gap are read from the Blender proxy, not verified physical hardware.",
+    "Sleeve end contact is nominally coincident with the two inner skin surfaces; contact flatness and interference are not analysed.",
+    "No preload, compression strength, local skin bearing, tube crushing, bolt bending, fatigue or corrosion check is included.",
+    "No load is assigned to the sleeve and no structural or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "sleeve_material_selected": false,
+    "sleeve_dimensions_released": false,
+    "bolt_preload_selected": false,
+    "tube_crushing_capacity_verified": false,
+    "M5_joint_capacity_verified": false,
+    "structural_release": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}
