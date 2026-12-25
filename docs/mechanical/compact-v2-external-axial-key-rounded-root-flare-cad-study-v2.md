@@ -2,6 +2,9 @@
 
 **Status:** separate V3-derived CAD concept with independent reopen validation. This scene does not replace either the V3 baseline or the sharp-sided tapered-root concept V1. No structural, loaded-operation or manufacturing release is authorized.
 
+
+> **Profile integrity gate:** `ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`. The earlier arc generator omitted quarter-arc endpoints; prior rounded-geometry evidence is not accepted as evidence of a true rounded-rectangle profile unless the current source/scene/independent-validation hashes all pass. See `compact-v2-external-axial-key-rounded-root-flare-profile-integrity-v1.md`.
+
 ## Geometry
 
 The V2 concept retains a nominal 0.5 mm flare height and the same plan dimensions as the sharp-sided study, while radiusing the plan corners of both flares and mortise-entry reliefs:
@@ -30,7 +33,7 @@ The matching mortise-entry reliefs are still applied as exact separate DIFFERENC
 | Root flares | 8 |
 | Matching rounded entry reliefs | 8 |
 | Web between the two X-station reliefs | 0.60 mm |
-| Vertical separation from entry-relief top to M6 headwell start | 0.90 mm |
+| Vertical separation from entry-relief top to M6 headwell start | 0.70 mm |
 | Four cheek/cap exact Boolean intersections | 0 mm³ |
 | Twelve M6 shaft/head/nut proxy intersections with upper cap | 0 mm³ |
 | Modified structural solids | 4 closed, single-component, positive-volume solids |
