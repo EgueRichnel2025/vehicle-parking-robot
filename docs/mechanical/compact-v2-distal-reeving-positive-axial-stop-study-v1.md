@@ -23,7 +23,7 @@ The scene already contains the matching root attachment pattern:
 - 4 × Ø5.5 mm M5 clearance holes in the adapter pad.
 - Matching 4 × Ø5.5 mm holes in the root beam proxy.
 - Pattern coordinates in the beam-root frame: (7,−15), (7,+15), (31,−15), (31,+15) mm.
-- Rectangular group pitch: 24 × 30 mm.
+- Rectangular group pitch: 24 × 30 mm. The source scene's older text label said 32 × 30 mm; this variant corrects that metadata to match the actual stored coordinates without moving the holes.
 
 No new beam holes are added. The backing plate repeats the existing hole pattern, and the adapter pad receives four Ø9 × 1.5 mm nominal counterbores for flush low-profile M5 head envelopes.
 

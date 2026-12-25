@@ -21,7 +21,10 @@ def test_positive_axial_stop_scene_reopened_and_validated():
 
 def test_existing_four_m5_pad_beam_pattern_is_reused():
     build=read(BUILD);validation=read(VALIDATION)
-    assert build['existing_root_fastener_pattern']['pattern']=='4x_M5_clearance_32x30mm_pitch'
+    assert build['existing_root_fastener_pattern']['pattern']=='4x_M5_clearance_24x30mm_pitch'
+    assert build['existing_root_fastener_pattern']['pitch_mm']==[24.0,30.0]
+    assert validation['checks']['existing_pad_bolt_pattern_metadata_corrected_to_actual_coordinates'] is True
+    assert validation['checks']['m5_pattern_coordinate_pitch_is_24x30mm'] is True
     assert len(build['existing_root_fastener_pattern']['centres_root_local_mm'])==4
     assert build['geometry_mm']['m5_stack']['shaft_diameter_mm']==5.0
     assert build['geometry_mm']['m5_stack']['head_recess_depth_mm']==1.5
