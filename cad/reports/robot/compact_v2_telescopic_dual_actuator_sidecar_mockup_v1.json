@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_dual_actuator_sidecar_mockup_v1",
+  "status": "EXTERNAL_DUAL_ACTUATOR_SIDECAR_PACKAGING_MOCKUP_ONLY",
+  "source_geometry": "compact_v2_mecanum_arm_telescopic_stops_locks_study_v2",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_dual_actuator_sidecar_mockup_v1.blend",
+  "output_scene_sha256": "18eac4e96cefd38b0c51cae6d020f614bbc44eab0a455aa075d0ed43d29016a0",
+  "drive_layout": {
+    "arm_modules_modelled": 1,
+    "stage1_actuator": "root-fixed screw shaft and motor; translating Stage-1 nut",
+    "stage2_actuator": "motor and screw shaft carried by Stage 1; translating Stage-2 nut",
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "total_tip_stroke_mm": 288.0,
+    "stage1_lead_candidate_mm_per_rev": 4.0,
+    "stage2_lead_candidate_mm_per_rev": 8.0,
+    "stage1_screw_revolutions": 24.0,
+    "stage2_screw_revolutions": 24.0,
+    "stage1_and_stage2_motor_envelopes_per_arm": 2,
+    "equivalent_motor_envelopes_for_8_arms": 16,
+    "stage2_motor_translation_with_stage1_mm": 96.0,
+    "required_flexible_service_loop_translation_mm": 96.0
+  },
+  "geometry_mm": {
+    "root_interval_stowed": [
+      0.0,
+      149.0
+    ],
+    "stage1_interval_stowed": [
+      -115.0,
+      146.0
+    ],
+    "stage1_interval_full_extension": [
+      -211.0,
+      50.0
+    ],
+    "stage2_interval_stowed": [
+      -115.0,
+      146.0
+    ],
+    "stage2_interval_full_extension": [
+      -403.0,
+      -142.0
+    ],
+    "root_section_outer_mm": [
+      54.0,
+      16.0
+    ],
+    "root_channel_mm": [
+      40.0,
+      12.0
+    ],
+    "stage1_outer_mm": [
+      38.0,
+      10.0
+    ],
+    "stage1_channel_mm": [
+      28.0,
+      5.5
+    ],
+    "stage2_outer_mm": [
+      26.0,
+      4.5
+    ],
+    "screw_shaft_diameter_mm": 8.0,
+    "stage1_screw_axis_yz_mm": [
+      36.0,
+      11.0
+    ],
+    "stage2_screw_axis_yz_mm": [
+      -36.0,
+      11.0
+    ],
+    "motor_envelope_mm": [
+      32.0,
+      18.0,
+      18.0
+    ],
+    "bearing_block_mm": [
+      12.0,
+      18.0,
+      16.0
+    ],
+    "nut_block_mm": [
+      14.0,
+      18.0,
+      12.0
+    ],
+    "external_sidecar_total_width_mm": 90.0,
+    "base_root_beam_width_mm": 54.0,
+    "additional_width_vs_root_beam_mm": 36.0,
+    "external_package_height_mm": 28.0
+  },
+  "renders": [
+    "assets/renders/compact_v2_telescopic_dual_actuator_sidecar_mockup_v1/dual_actuator_stowed_iso.png",
+    "assets/renders/compact_v2_telescopic_dual_actuator_sidecar_mockup_v1/dual_actuator_fully_extended_iso.png",
+    "assets/renders/compact_v2_telescopic_dual_actuator_sidecar_mockup_v1/dual_actuator_cross_section.png"
+  ],
+  "authorizations": {
+    "actuator_topology_selected": false,
+    "motor_selected": false,
+    "screw_selected": false,
+    "bearing_supports_selected": false,
+    "external_sidecar_package_validated_in_vehicle": false,
+    "flexible_service_harness_designed": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "Screw shafts are smooth Ø8 mm envelope proxies; no thread form, root diameter, nut, lubrication or lead profile is modelled.",
+    "Motor, bearing, nut and bracket blocks are packaging boxes, not selected components or validated support designs.",
+    "The external sidecar increases the nominal cross-section envelope and has not been checked against the complete vehicle, suspension, underbody, yaw bearings or wheel modules.",
+    "No 96 mm flexible service harness, bend radius, strain relief, pinch protection or connector arrangement is modelled.",
+    "No screw force, torque, buckling, shaft torsion, bearing life, braking, thermal duty, fatigue, loaded motion or manufacturing qualification is included.",
+    "The scene is a one-arm packaging mockup, not a complete eight-arm robot drivetrain."
+  ]
+}
