@@ -18,6 +18,17 @@ A compatible two-tongue solution for one specific wrench does not imply that two
 
 The JSON report gives the rank, compatibility count, residual and worst active-tongue demand by number of engaged tongues (one, two, three or four), and stores the critical high asymmetric retraction case. These V3 results supersede the V2 contact-sequence report for the shifted geometry.
 
+The regenerated sweep contains **2,700 subset cases**. Its rank/compatibility summary is:
+
+| Active tongues | Matrix rank | Wrench-compatible cases | Total cases |
+|---:|---:|---:|---:|
+| 1 | 3 | 0 | 720 |
+| 2 | 5 | 360 | 1,080 |
+| 3 | 6 | 720 | 720 |
+| 4 | 6 | 180 | 180 |
+
+The highest compatible partial-contact result occurs with two active tongues for one extension-heavy hypothetical wrench: approximately **5.704 kN** maximum reaction and **672.3 MPa** maximum nominal projected-face demand. The all-four-tongue baseline for the same complete source sweep reaches about **1.015 kN** and **169.9 MPa**. A three-tongue subset reaches at most about **1.686 kN** in the compatible cases. This is a mathematical concentration sensitivity; it is not a force capacity, a local finite-element stress, or evidence that the assembly will engage in that order.
+
 The qualitative engineering concern remains: a clearance joint can engage only a subset first, and the first engaged tongues may temporarily carry a disproportionate part of the cheek wrench. The new report quantifies this for the V3 lever arms, but it must not be interpreted as a predicted real assembly sequence.
 
 ## Limitations
