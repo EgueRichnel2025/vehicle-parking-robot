@@ -11,6 +11,7 @@ This register keeps the two CAD concepts separate. Sharp V1 is a distinct geomet
 |---|---|
 | Sharp V1 builder report exists | PASS |
 | Independent Blender reopen validation | PASS |
+| Scene hash alignment across builder, reopen, telescope, vehicle and M6 audits | PASS |
 | All-telescope envelope screen | PASS |
 | Selected vehicle-proxy envelope screen | PASS |
 | Anisotropic beam load sharing (180 groups) | PASS |
@@ -19,13 +20,21 @@ This register keeps the two CAD concepts separate. Sharp V1 is a distinct geomet
 | Partial contact subsets (2,700 cases) | FAIL |
 | Rank tolerance robustness (3 SVD thresholds) | FAIL |
 
-### Analytical load studies
+#### M6 service-access check
+
+Four vertical access corridors for an assumed 5 mm AF hex key are clear of the saved clamp solids. The installed fastener head type, recess engagement and torque-tool swing remain unverified. See `compact-v2-external-axial-key-tapered-root-flare-m6-tool-access-v1.md`.
+
+## Analytical load studies
 
 - Anisotropic beam model groups: 180.
 - Geometry variation cases: 1.2209135416345538 maximum amplification reported across the 14,580-case screen.
 - Section/web candidates: n/a.
 - Partial contact subsets: n/a; compatible n/a, incompatible n/a.
 - Rank tolerance status: None.
+
+### Independent X/Y section sweep
+
+The root width and thickness are varied independently in nine candidates, with all 180 source load groups re-solved for each. This separates their effects on directional section stiffness from the X-station ligament width. See `compact-v2-external-axial-key-tapered-root-flare-xy-tradeoff-v1.md`.
 
 ## Rounded-corner V2 gate
 
