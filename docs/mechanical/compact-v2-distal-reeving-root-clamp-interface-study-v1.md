@@ -75,7 +75,7 @@ This is not a qualified clamp or a released mechanical joint. The M6 items are p
 
 The beam itself is still a packaging proxy. Its real cross-section, internal guide channels, wall thickness, material, surface condition and allowable clamp pressure must be measured before a clamp concept can be engineered. The nominal zero-clearance cap faces and 1 mm side gaps are not manufacturing tolerances.
 
-The bridges are shown at the current CAD locations only. Their connection into the 14 × 14 mm support booms, distal block plates and full rope reaction path still need detail design. The full route, sheave grooves, rope terminations, equalization, tensioning and load cases remain open.
+This original collar-only scene predates the later positive-axial-stop candidate. In this scene, axial retention still depends on friction. The follow-on `compact-v2-distal-reeving-positive-axial-stop-study-v1.md` introduces a separate U-shaped M5/M6 bolted reaction bracket that bypasses friction kinematically; its fastener capacities remain unqualified. The bridges are still only packaging envelopes, and the connection into the distal block plates and full rope reaction path needs detail design. The full route, sheave grooves, rope terminations, equalization, tensioning and load cases remain open.
 
 This scene covers one front-left arm only. No dynamic yaw-angle envelope, loaded motion, eight-arm replication, structural release, manufacturing release or vehicle lifting is authorized.
 

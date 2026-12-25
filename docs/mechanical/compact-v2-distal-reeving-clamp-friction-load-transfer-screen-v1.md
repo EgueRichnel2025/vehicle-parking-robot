@@ -8,7 +8,7 @@
 
 The updated CAD bridge rails now physically overlap their support booms and the clamp cap/bridge links. That only solves geometric connectivity. The present clamp surrounds a smooth, continuous root-beam section and has no positive axial stop, key or shoulder. Therefore the longitudinal reaction from the two fixed reeving blocks would be resisted by friction at the clamp/beam interface unless a separate positive restraint is designed.
 
-This screen does not select friction, bolts, preload or a material. It calculates the sensitivity to those unknowns so the next design decision is grounded in a load envelope rather than a guessed bolt torque.
+This screen does not select friction, bolts, preload or a material. It calculates the sensitivity to those unknowns so the next design decision is grounded in a load envelope rather than a guessed bolt torque. A follow-on concept now exists in `compact-v2-distal-reeving-positive-axial-stop-study-v1.md`: it routes the axial reaction through a four-bolt M5 root group and twin side straps instead of relying on collar friction alone. The separate M5/M6 demand screen for that bracket is documented in `compact-v2-distal-reeving-positive-stop-fastener-demand-screen-v1.md`.
 
 ## 2. Model inputs
 
