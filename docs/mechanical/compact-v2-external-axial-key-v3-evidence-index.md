@@ -69,6 +69,8 @@ Run the full repository suite with:
 python3 -m pytest -q
 ```
 
+Latest verification on this branch: **1,267 passed** in the full repository suite. The axial-key family accounts for **165 passed**.
+
 ## Interpretation boundary
 
 The CAD checks establish only the geometric properties explicitly reported (discrete telescope clearances, selected proxy envelopes, topology, and exact Boolean intersections). The load screens use hypothetical source cases and idealized point supports. Fit and shim studies use synthetic tolerances and idealized rigid shim thicknesses. The M6 access study uses two unresolved head envelopes and a hypothetical tubular tool. None of these checks establishes actual fastener fit, real contact order, material capacity, fatigue life, manufacturing capability or safe lifting.
