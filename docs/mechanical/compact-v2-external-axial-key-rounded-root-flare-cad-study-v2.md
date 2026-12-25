@@ -41,6 +41,8 @@ The reopen validator checks the saved-scene hash, corner radii, topology, exact 
 
 A follow-on all-telescope envelope audit extends this to every saved front/rear stage at all four corners. It screens 1,280 clamp/stage pairs across the same five frames, using AABB separation for all pairs and exact Boolean intersections for the nine candidates; all nine are collision-free. See `compact-v2-external-axial-key-rounded-root-flare-all-telescope-envelope-v1.md`.
 
+A separate vehicle proxy audit checks all four modified clamp solids against fourteen selected front chassis/underbody/rail/body proxies at frame 121. All 56 AABB pairs are disjoint; the nearest selected proxy remains the front yaw-bearing housing at 108 mm. See `compact-v2-external-axial-key-rounded-root-flare-vehicle-envelope-v1.md`.
+
 ## Interpretation and limitations
 
 The rounded plan corners improve the geometric detail of the concept but do not demonstrate a safer or stronger root. The 0.60 mm cap web between entry reliefs is narrow and has not been strength-qualified. The 0.90 mm Z separation to the headwell start is a geometric dimension, not an allowable wall thickness.
