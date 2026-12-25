@@ -65,10 +65,10 @@ def main():
    ymid=sum(ys)/len(ys);width=(max(ys)-min(ys))+10.0
    objects.append(add_temp(name,val.box_mesh(name,(x,ymid,Z),(24.0,width,18.0),M)))
   # Long stationary support booms from the root-end mounting plates to the distal fixed blocks.
-  objects.append(add_temp('EXTENSION_FIXED_SUPPORT_BOOM',val.box_mesh('EXTENSION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_EXT)/2.0,48.0,Z),(FIXED_EXT-ROOT_RETURN,8.0,8.0),M)))
-  objects.append(add_temp('RETRACTION_FIXED_SUPPORT_BOOM',val.box_mesh('RETRACTION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_RET)/2.0,-48.0,Z),(FIXED_RET-ROOT_RETURN,8.0,8.0),M)))
-  objects.append(add_temp('ROOT_EXTENSION_SUPPORT_PLATE',val.box_mesh('ROOT_EXTENSION_SUPPORT_PLATE',(ROOT_RETURN,42.0,Z),(14.0,14.0,14.0),M)))
-  objects.append(add_temp('ROOT_RETRACTION_SUPPORT_PLATE',val.box_mesh('ROOT_RETRACTION_SUPPORT_PLATE',(ROOT_RETURN,-42.0,Z),(14.0,14.0,14.0),M)))
+  objects.append(add_temp('EXTENSION_FIXED_SUPPORT_BOOM',val.box_mesh('EXTENSION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_EXT)/2.0,48.0,Z),(FIXED_EXT-ROOT_RETURN,14.0,14.0),M)))
+  objects.append(add_temp('RETRACTION_FIXED_SUPPORT_BOOM',val.box_mesh('RETRACTION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_RET)/2.0,-48.0,Z),(FIXED_RET-ROOT_RETURN,14.0,14.0),M)))
+  objects.append(add_temp('ROOT_EXTENSION_SUPPORT_PLATE',val.box_mesh('ROOT_EXTENSION_SUPPORT_PLATE',(ROOT_RETURN,42.0,Z),(18.0,18.0,18.0),M)))
+  objects.append(add_temp('ROOT_RETRACTION_SUPPORT_PLATE',val.box_mesh('ROOT_RETRACTION_SUPPORT_PLATE',(ROOT_RETURN,-42.0,Z),(18.0,18.0,18.0),M)))
   objects.append(add_temp('ROOT_EXTENSION_SADDLE_TIE',val.box_mesh('ROOT_EXTENSION_SADDLE_TIE',(ROOT_RETURN-10.0,34.0,Z),(28.0,22.0,20.0),M)))
   objects.append(add_temp('ROOT_RETRACTION_SADDLE_TIE',val.box_mesh('ROOT_RETRACTION_SADDLE_TIE',(ROOT_RETURN-10.0,-34.0,Z),(28.0,22.0,20.0),M)))
   objects.append(add_temp('EXTENSION_ROOT_RETURN_BLOCK_HOUSING',val.box_mesh('EXTENSION_ROOT_RETURN_BLOCK_HOUSING',(ROOT_RETURN,32.0,Z),(14.0,18.0,18.0),M)))
