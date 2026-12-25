@@ -52,6 +52,13 @@ Rounded-corner successor concept V2:
 - Vehicle proxy tests: `test_compact_v2_external_axial_key_rounded_root_flare_vehicle_envelope_v1.py`
 - Vehicle proxy note: `compact-v2-external-axial-key-rounded-root-flare-vehicle-envelope-v1.md`
 
+## Sharp-sided tapered-root-flare M6 tool-access corridor
+
+- Serviceability note: `compact-v2-external-axial-key-tapered-root-flare-m6-tool-access-v1.md`
+- Audit/report: `audit_compact_v2_external_axial_key_tapered_root_flare_m6_tool_access_v1.py` / `compact_v2_external_axial_key_tapered_root_flare_m6_tool_access_v1.json`
+- Tests: `test_compact_v2_external_axial_key_tapered_root_flare_m6_tool_access_v1.py`
+- Four vertical 5 mm AF assumed-key corridors; actual head style, key engagement and torque-tool swing remain unverified.
+
 ## Sharp-sided tapered-root-flare all-telescope and vehicle envelope
 
 - Telescope note: `compact-v2-external-axial-key-tapered-root-flare-all-telescope-envelope-v1.md`
