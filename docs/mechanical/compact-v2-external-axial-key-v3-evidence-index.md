@@ -46,6 +46,15 @@ Rounded-corner successor concept V2:
 - Vehicle proxy tests: `test_compact_v2_external_axial_key_rounded_root_flare_vehicle_envelope_v1.py`
 - Vehicle proxy note: `compact-v2-external-axial-key-rounded-root-flare-vehicle-envelope-v1.md`
 
+## Sharp-sided tapered-root-flare anisotropic beam sensitivity
+
+- Design note: `compact-v2-external-axial-key-tapered-root-flare-anisotropic-load-share-v1.md`
+- Screen: `screen_compact_v2_external_axial_key_tapered_root_flare_anisotropic_load_share_v1.py`
+- JSON: `compact_v2_external_axial_key_tapered_root_flare_anisotropic_load_share_v1.json`
+- CSV: `compact_v2_external_axial_key_tapered_root_flare_anisotropic_load_share_v1.csv`
+- Tests: `test_compact_v2_external_axial_key_tapered_root_flare_anisotropic_load_share_v1.py`
+- This model is tied to the sharp-sided CAD concept V1, not the currently gated rounded-root V2 profile.
+
 ## Tongue reactions, contact and root-section demand
 
 | Purpose | Screen | Result |
