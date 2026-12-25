@@ -64,6 +64,17 @@ def main():
   for name,x,ys in (('FIXED_EXTENSION_BLOCK',FIXED_EXT,LANES_EXT),('FIXED_RETRACTION_BLOCK',FIXED_RET,LANES_RET)):
    ymid=sum(ys)/len(ys);width=(max(ys)-min(ys))+10.0
    objects.append(add_temp(name,val.box_mesh(name,(x,ymid,Z),(24.0,width,18.0),M)))
+  # Long stationary support booms from the root-end mounting plates to the distal fixed blocks.
+  objects.append(add_temp('EXTENSION_FIXED_SUPPORT_BOOM',val.box_mesh('EXTENSION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_EXT)/2.0,48.0,Z),(FIXED_EXT-ROOT_RETURN,8.0,8.0),M)))
+  objects.append(add_temp('RETRACTION_FIXED_SUPPORT_BOOM',val.box_mesh('RETRACTION_FIXED_SUPPORT_BOOM',((ROOT_RETURN+FIXED_RET)/2.0,-48.0,Z),(FIXED_RET-ROOT_RETURN,8.0,8.0),M)))
+  objects.append(add_temp('ROOT_EXTENSION_SUPPORT_PLATE',val.box_mesh('ROOT_EXTENSION_SUPPORT_PLATE',(ROOT_RETURN,42.0,Z),(14.0,14.0,14.0),M)))
+  objects.append(add_temp('ROOT_RETRACTION_SUPPORT_PLATE',val.box_mesh('ROOT_RETRACTION_SUPPORT_PLATE',(ROOT_RETURN,-42.0,Z),(14.0,14.0,14.0),M)))
+  objects.append(add_temp('ROOT_EXTENSION_SADDLE_TIE',val.box_mesh('ROOT_EXTENSION_SADDLE_TIE',(ROOT_RETURN-10.0,34.0,Z),(28.0,22.0,20.0),M)))
+  objects.append(add_temp('ROOT_RETRACTION_SADDLE_TIE',val.box_mesh('ROOT_RETRACTION_SADDLE_TIE',(ROOT_RETURN-10.0,-34.0,Z),(28.0,22.0,20.0),M)))
+  objects.append(add_temp('EXTENSION_ROOT_RETURN_BLOCK_HOUSING',val.box_mesh('EXTENSION_ROOT_RETURN_BLOCK_HOUSING',(ROOT_RETURN,32.0,Z),(14.0,18.0,18.0),M)))
+  objects.append(add_temp('RETRACTION_ROOT_RETURN_BLOCK_HOUSING',val.box_mesh('RETRACTION_ROOT_RETURN_BLOCK_HOUSING',(ROOT_RETURN,-32.0,Z),(14.0,18.0,18.0),M)))
+  objects.append(add_temp('EXTENSION_DISTAL_SUPPORT_PLATE',val.box_mesh('EXTENSION_DISTAL_SUPPORT_PLATE',(FIXED_EXT,45.0,Z),(16.0,16.0,16.0),M)))
+  objects.append(add_temp('RETRACTION_DISTAL_SUPPORT_PLATE',val.box_mesh('RETRACTION_DISTAL_SUPPORT_PLATE',(FIXED_RET,-45.0,Z),(16.0,16.0,16.0),M)))
   # Distal moving block envelopes and Stage-2 terminations.
   for name,x,ys in (('STAGE1_DISTAL_MOVING_BLOCK',p1,LANES_EXT+LANES_RET),('STAGE2_DISTAL_ANCHOR_BLOCK',p2,LANES_EXT+LANES_RET)):
    ymid=sum(ys)/len(ys);width=(max(ys)-min(ys))+8.0
@@ -112,11 +123,15 @@ def main():
   'fixed_support_gate':{'extension_block_at_400mm_requires_chassis_mount_beyond_root_beam':True,
     'retraction_block_at_600mm_requires_chassis_mount_beyond_root_beam':True,
     'fixed_blocks_stationary_relative_to_root_frame':True,
+    'two_long_stationary_support_booms_included':True,
+    'root_and_distal_support_plates_included':True,
+    'root_beam_saddle_ties_included':True,
+    'root_return_block_housings_included':True,
     'full_vehicle_clearance_screen_passed':len(drive_coll)==0 and len(rail_coll)==0 and len(under_coll)==0,
     'support_structure_designed':False},
   'limitations':['Rope paths are straight line centreline proxies; no detailed wrap arcs, grooves, rope crossover or fleet angles are represented.',
    'Three parallel strands are represented geometrically, not as a complete continuous rope topology with a selected reeving block.',
-   'The fixed blocks at400mm and600mm have schematic 24x(width)x18mm support envelopes but no attachment to a chassis crossmember or validated load path.',
+   'The fixed blocks at400mm and600mm have schematic sheave-block and 16x16mm plate envelopes; the two 8x8mm support booms are simple static beams and their attachment to chassis crossmembers is not designed.',
    'Stage1/Stage2 moving blocks are envelope proxies at the distal member ends; real anchor/fastener interfaces are not designed.',
    'The screen uses 21 sampled positions and proxy vehicle surfaces; no actual OEM scan, dynamic cable sag or loaded motion is included.',
    'No wire-rope selection, tensioner, actuator, strength, fatigue, FEA or manufacturing release is included.'],
