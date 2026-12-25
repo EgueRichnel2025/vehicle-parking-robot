@@ -116,6 +116,11 @@ def main():
       'four_m5_bolts_stack_through_pad_beam_and_backing_plate':len([n for n in names if n.startswith('ROOT_STOP_M5_BOLT_SHAFT_')])==4 and len([n for n in names if n.startswith('ROOT_STOP_M5_NUT_')])==4,
       'four_m6_side_screws_connect_both_cheeks_to_bracket':len([n for n in names if 'ROOT_STOP_M6_' in n and '_SHAFT_' in n])==4,
       'positive_and_negative_strap_cheek_overlap_is_nonzero':overlaps['positive_strap_to_cheek_y_mm']>0 and overlaps['negative_strap_to_cheek_y_mm']>0 and overlaps['positive_strap_to_cheek_x_mm']>0 and overlaps['negative_strap_to_cheek_x_mm']>0 and overlaps['positive_strap_to_cheek_z_mm']>0 and overlaps['negative_strap_to_cheek_z_mm']>0,
+      'm5_backing_plate_edge_distance_at_least_1p5d':build['fastener_edge_distances_mm']['m5_backing_plate_min_centerline_to_edge']>=build['fastener_edge_distances_mm']['m5_backing_plate_required_1p5d']-0.02,
+      'm6_cheek_edge_distance_at_least_1p5d':build['fastener_edge_distances_mm']['m6_cheek_min_centerline_to_edge']>=build['fastener_edge_distances_mm']['m6_cheek_required_1p5d'],
+      'm6_strap_edge_distance_at_least_1p5d':build['fastener_edge_distances_mm']['m6_strap_min_centerline_to_edge']>=build['fastener_edge_distances_mm']['m6_strap_required_1p5d'],
+      'inherited_m5_beam_root_edge_shortfall_is_recorded':build['fastener_edge_distances_mm']['m5_beam_root_edge_shortfall']>0 and any('0.5mm short' in item for item in build['limitations']),
+      'm6_screw_spacing_below_4d_nominal_is_recorded':build['fastener_edge_distances_mm']['m6_screw_pitch_mm']<build['fastener_edge_distances_mm']['m6_nominal_4d_pitch_mm'] and any('below the generic 4D nominal spacing guidance' in item for item in build['limitations']),
       'backing_bracket_is_recorded_as_positive_axial_restraint':bracket.get('positive_axial_restraint') is True and bpy.context.scene.get('positive_axial_restraint') is True,
       'recorded_load_path_bypasses_clamp_friction':build['load_path']['clamp_friction_required_for_positive_axial_retention'] is False,
       'vehicle_clearance_report_matches_scene_hash':clear['source_scene_sha256']==scene_hash,
@@ -132,7 +137,7 @@ def main():
       'root_frame_offset_to_rotor_local_mm':offset,'checks':checks,'all_checks_passed':all(checks.values()),
       'inventory':{'new_meshes':len(objects),'new_mesh_mesh_quality':new_q,'modified_pad_mesh_quality':pad_q},
       'm5_stack_bounds_root_local_mm':m5_stack_bounds,'m6_stack_bounds_root_local_mm':m6_stack_bounds,
-      'strap_cheek_overlap_mm':overlaps,'vehicle_clearance_results':clear['clearance_results'],
+      'strap_cheek_overlap_mm':overlaps,'fastener_edge_distances_mm':build['fastener_edge_distances_mm'],'vehicle_clearance_results':clear['clearance_results'],
       'authorizations':build['authorizations'],'limitations':build['limitations'],
     }
     REPORT.parent.mkdir(parents=True,exist_ok=True);REPORT.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
