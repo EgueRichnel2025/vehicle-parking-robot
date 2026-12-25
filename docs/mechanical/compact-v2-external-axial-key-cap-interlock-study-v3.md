@@ -25,7 +25,7 @@ V3 moves the cheek tongues and cap mortises 1 mm inboard and increases the M6 he
 
 The four existing vertical M6 through-bolts remain at X = 112/130 mm and Y = ±36 mm. The two bridge links and two lateral rails remain Boolean-unified with the upper cap proxy. The V2 two-millimetre roof doubler is retained.
 
-The inward mortise shift retains 0.5 mm nominal inboard cheek ligament at the 2 mm tongue width. This is a geometric minimum, not a strength-verified edge distance.
+The inward mortise shift retains 0.5 mm nominal inboard cheek ligament at the 2 mm tongue width. The builder derives this as `29.5 − 2.0/2 − 28.0 = 0.5 mm` relative to the Y = 28 mm root-beam reference plane. This is a geometric stand-off only; it is not, by itself, a verified tear-out section or a strength-verified edge distance.
 
 ## Nominal land and head fit
 
@@ -61,6 +61,17 @@ The separate vehicle-envelope audit includes 14 selected front chassis/underbody
 The nominal land is sensitive to relative XY position and feature-size tolerances. A separate worst-case sensitivity screen uses independent errors for the mortise and headwell centres, mortise size growth and headwell diameter growth.
 
 For an illustrative ±0.01 mm per-feature XY position band, ±0.01 mm mortise-size band and ±0.01 mm headwell-diameter band, the worst-case residual land is about **0.483 mm**, the inboard cheek ligament about **0.475 mm**, and radial head clearance to the 11.54 mm metadata envelope about **0.22 mm**. These remain positive but reduce the nominal margins. This is a tolerance sensitivity example, not a released machining specification.
+
+## Follow-on V3 fit, contact and tool-access screens
+
+The geometry revision has since received several independent sensitivity studies. They are retained as screening evidence, not design release:
+
+- The four-tongue elastic group model covers 180 cheek-group cases and 2,160 per-tongue rows. Its full-contact worst nominal projected-face demand is about 169.9 MPa; a separate partial-engagement point-support case reaches 5.704 kN and 672.3 MPa. These are idealized model outputs, not local finite-element stresses or material capacities. See `compact-v2-external-axial-key-v3-tongue-group-demand-v1.md` and `compact-v2-external-axial-key-v3-tongue-contact-sequence-screen-v1.md`.
+- Combined feature-position and size tolerance screening covers 126 V3 fit cases. At hypothetical ±0.01 mm position and ±0.01 mm size bands, the Z one-sided gap ranges from 0.095 to 0.155 mm; the across-interface spread is 0.06 mm. See `compact-v2-external-axial-key-v3-tongue-fit-tolerance-screen-v1.md`.
+- The V3 selective-shim sweep covers 768 cases. One illustrative parameter set (±0.05 mm position, ±0.01 mm size, 0.025 mm shim increment and ±0.005 mm measurement uncertainty) gives a 0.035 mm conservative residual bound. It is not a released tolerance or shim schedule. See `compact-v2-external-axial-key-v3-selective-shim-stack-screen-v1.md`.
+- The M6 axial tubular-tool screen covers 80 envelopes. With the inherited 11.54 mm across-corners head metadata and 0.05 mm inner radial clearance, only 0.18 mm radial tool-wall thickness remains before nominal contact with the Ø12 mm bore. The actual through-bolt head and installation tool are still unselected. See `compact-v2-external-axial-key-v3-m6-axial-tool-access-screen-v1.md`.
+
+Regression evidence: all 165 tests matching the axial-key studies pass, and the full repository suite passes **1,260 tests**. Passing software checks do not establish physical strength, fastener fit or manufacturing readiness.
 
 ## What remains unresolved
 
