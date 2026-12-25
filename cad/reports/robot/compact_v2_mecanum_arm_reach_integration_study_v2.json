@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_arm_reach_integration_study_v2",
+  "status": "DEPLOYED_ARM_REACH_GEOMETRY_STUDY_ONLY",
+  "pose": "static deployed configuration at V5 frame 51; full extension/retraction sequence not represented",
+  "source_scenes": {
+    "yaw_root_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_beam_root_fastener_interface_study_v5.blend",
+    "yaw_root_scene_sha256": "41c83da031ad3975627f65e2e675c7885ac5f19c8a0e103db3c84a25c1e7d8ed",
+    "contact_shoe_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_compact_v2_contact_shoes_prototype_v6.blend",
+    "contact_shoe_scene_sha256": "18aa513a50060d35ff629b9c32360fe28f1ebec12e59fccb71dda2e58a6e26cc"
+  },
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+  "output_scene_sha256": "a1039884df0bfe76b8946856c28b52168c95487476d85f0544f2e82a0f1197e0",
+  "output_render": "assets/renders/compact_v2_mecanum_arm_reach_integration_study_v2/front_left_deployed_reach.png",
+  "design_scenario": {
+    "root_beam_nominal_section_mm": [
+      54.0,
+      16.0
+    ],
+    "root_beam_length_mm": 146.0,
+    "slider_section_mm": [
+      30.0,
+      6.0
+    ],
+    "guide_channel_mm": [
+      40.0,
+      10.0
+    ],
+    "slider_overlap_mm": 30.0,
+    "guide_clearance_mm": [
+      5.0,
+      1.0,
+      3.0
+    ],
+    "front_right_lower_arm_relief_radial_margin_mm": 4.0,
+    "distal_drop_plane_local_z_mm": -66.0,
+    "contact_shoe_source": "V6 axle-specific 70x50mm conformal pads with 2mm nominal central stand-off"
+  },
+  "system": {
+    "robots": 2,
+    "arms": 8,
+    "tyre_contact_shoes": 8,
+    "telescopic_sliders": 8,
+    "distal_brackets": 8,
+    "modules": [
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "shoe_sx": 1,
+        "shoe_tag": "Front_Left_sx+1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+        "arm_beam": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+        "contact_rubber": "Front_Left_sx+1_Contact_Rubber",
+        "contact_backing": "Front_Left_sx+1_Contact_Backing",
+        "contact_stem": "Front_Left_sx+1_Lift_Stem",
+        "contact_seat": "Front_Left_sx+1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          -4.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          557.897,
+          -108.17,
+          -45.069
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 525.897,
+        "slider_length_mm": 396.897,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 398.897,
+        "target_offset_local_y_mm": -108.17,
+        "offset_link_delta_mm": -104.17,
+        "offset_link_length_mm": 104.17,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          -1260.17,
+          -677.897,
+          84.931
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 525.897,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 563.9,
+        "support_source_telescope_length_mm": 503.9
+      },
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "shoe_sx": 1,
+        "shoe_tag": "Front_Right_sx+1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+        "arm_beam": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy+1",
+        "contact_rubber": "Front_Right_sx+1_Contact_Rubber",
+        "contact_backing": "Front_Right_sx+1_Contact_Backing",
+        "contact_stem": "Front_Right_sx+1_Lift_Stem",
+        "contact_seat": "Front_Right_sx+1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          48.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          557.923,
+          108.17,
+          -45.069
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 525.923,
+        "slider_length_mm": 396.923,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 398.923,
+        "target_offset_local_y_mm": 108.17,
+        "offset_link_delta_mm": 60.17,
+        "offset_link_length_mm": 60.17,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          -1260.17,
+          677.923,
+          84.931
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": {
+          "obstacle": "front_right_lower_arm_outer",
+          "radius_mm": 34.0,
+          "cutter_diameter_mm": 76.0,
+          "local_centerline_mm": [
+            [
+              190.0,
+              -42.0,
+              60.0
+            ],
+            [
+              390.0,
+              48.0,
+              55.0
+            ],
+            [
+              630.0,
+              198.0,
+              50.0
+            ]
+          ],
+          "segment_count": 2,
+          "radial_clearance_margin_mm": 4.0
+        },
+        "distal_post_start_local_x_mm": 525.923,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 563.92,
+        "support_source_telescope_length_mm": 503.92
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "shoe_sx": -1,
+        "shoe_tag": "Front_Left_sx-1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+        "arm_beam": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "contact_rubber": "Front_Left_sx-1_Contact_Rubber",
+        "contact_backing": "Front_Left_sx-1_Contact_Backing",
+        "contact_stem": "Front_Left_sx-1_Lift_Stem",
+        "contact_seat": "Front_Left_sx-1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          4.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          557.923,
+          7.83,
+          -45.069
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 525.923,
+        "slider_length_mm": 396.923,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 398.923,
+        "target_offset_local_y_mm": 7.83,
+        "offset_link_delta_mm": 3.83,
+        "offset_link_length_mm": 8.0,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          -1460.17,
+          -677.923,
+          84.931
+        ],
+        "module_relocation_world_x_mm": 100.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 525.923,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 563.92,
+        "support_source_telescope_length_mm": 503.92
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "shoe_sx": -1,
+        "shoe_tag": "Front_Right_sx-1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+        "arm_beam": "Front_Arm_1_1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy+1",
+        "contact_rubber": "Front_Right_sx-1_Contact_Rubber",
+        "contact_backing": "Front_Right_sx-1_Contact_Backing",
+        "contact_stem": "Front_Right_sx-1_Lift_Stem",
+        "contact_seat": "Front_Right_sx-1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          -48.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          557.898,
+          -7.83,
+          -45.069
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 525.898,
+        "slider_length_mm": 396.898,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 398.898,
+        "target_offset_local_y_mm": -7.83,
+        "offset_link_delta_mm": 40.17,
+        "offset_link_length_mm": 40.17,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          -1460.17,
+          677.898,
+          84.931
+        ],
+        "module_relocation_world_x_mm": 100.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 525.898,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 563.9,
+        "support_source_telescope_length_mm": 503.9
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "shoe_sx": 1,
+        "shoe_tag": "Rear_Left_sx+1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+        "arm_beam": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "contact_rubber": "Rear_Left_sx+1_Contact_Rubber",
+        "contact_backing": "Rear_Left_sx+1_Contact_Backing",
+        "contact_stem": "Rear_Left_sx+1_Lift_Stem",
+        "contact_seat": "Rear_Left_sx+1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Rear | sx-1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          -4.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          562.335,
+          -107.83,
+          -45.082
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 530.335,
+        "slider_length_mm": 401.335,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 403.335,
+        "target_offset_local_y_mm": -107.83,
+        "offset_link_delta_mm": -103.83,
+        "offset_link_length_mm": 103.83,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          1460.17,
+          -682.335,
+          84.918
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 530.335,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 568.34,
+        "support_source_telescope_length_mm": 508.34
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "shoe_sx": 1,
+        "shoe_tag": "Rear_Right_sx+1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+        "arm_beam": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy+1",
+        "contact_rubber": "Rear_Right_sx+1_Contact_Rubber",
+        "contact_backing": "Rear_Right_sx+1_Contact_Backing",
+        "contact_stem": "Rear_Right_sx+1_Lift_Stem",
+        "contact_seat": "Rear_Right_sx+1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Rear | sx-1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          48.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          562.418,
+          107.83,
+          -45.082
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 530.418,
+        "slider_length_mm": 401.418,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 403.418,
+        "target_offset_local_y_mm": 107.83,
+        "offset_link_delta_mm": 59.83,
+        "offset_link_length_mm": 59.83,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          1460.17,
+          682.418,
+          84.918
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 530.418,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 568.42,
+        "support_source_telescope_length_mm": 508.42
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "shoe_sx": -1,
+        "shoe_tag": "Rear_Left_sx-1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+        "arm_beam": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx+1 sy-1",
+        "contact_rubber": "Rear_Left_sx-1_Contact_Rubber",
+        "contact_backing": "Rear_Left_sx-1_Contact_Backing",
+        "contact_stem": "Rear_Left_sx-1_Lift_Stem",
+        "contact_seat": "Rear_Left_sx-1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Rear | sx+1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          4.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          562.417,
+          108.17,
+          -45.082
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 530.417,
+        "slider_length_mm": 401.417,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 403.417,
+        "target_offset_local_y_mm": 108.17,
+        "offset_link_delta_mm": 104.17,
+        "offset_link_length_mm": 104.17,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          1260.17,
+          -682.417,
+          84.918
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 530.417,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 568.42,
+        "support_source_telescope_length_mm": 508.42
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "shoe_sx": -1,
+        "shoe_tag": "Rear_Right_sx-1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+        "arm_beam": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "root_pad": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx+1 sy+1",
+        "contact_rubber": "Rear_Right_sx-1_Contact_Rubber",
+        "contact_backing": "Rear_Right_sx-1_Contact_Backing",
+        "contact_stem": "Rear_Right_sx-1_Lift_Stem",
+        "contact_seat": "Rear_Right_sx-1_Spherical_Seat",
+        "slider": "ARM_REACH_TELESCOPIC_SLIDER | Rear | sx+1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "beam_section_mm": [
+          54.0,
+          16.0
+        ],
+        "beam_length_mm": 146.0,
+        "beam_local_centre_mm": [
+          86.0,
+          -48.0,
+          17.5
+        ],
+        "beam_tip_local_x_mm": 159.0,
+        "target_seat_local_mm": [
+          562.357,
+          -108.17,
+          -45.082
+        ],
+        "slider_start_local_x_mm": 129.0,
+        "slider_end_local_x_mm": 530.357,
+        "slider_length_mm": 401.357,
+        "slider_overlap_mm": 30.0,
+        "extension_beyond_beam_tip_mm": 403.357,
+        "target_offset_local_y_mm": -108.17,
+        "offset_link_delta_mm": -60.17,
+        "offset_link_length_mm": 60.17,
+        "distal_drop_mm": 83.5,
+        "world_seat_centre_mm": [
+          1260.17,
+          682.357,
+          84.918
+        ],
+        "module_relocation_world_x_mm": 0.0,
+        "suspension_clearance_relief": null,
+        "distal_post_start_local_x_mm": 530.357,
+        "distal_bridge_length_mm": 20.0,
+        "channel_clearance_y_mm": 5.0,
+        "channel_clearance_z_mm": 1.0,
+        "contact_reference_clearance_mm": {
+          "min": 2.0,
+          "p95": 5.74,
+          "max": 6.0
+        },
+        "support_source_outer_arm_length_mm": 568.36,
+        "support_source_telescope_length_mm": 508.36
+      }
+    ],
+    "frozen_pivot_roots": [
+      "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+      "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+      "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+      "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+      "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+      "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+      "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+      "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+      "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1"
+    ]
+  },
+  "limitations": [
+    "Deployed-pose packaging only; slider deployment/retraction, stowage and the complete 181-frame mechanism cycle are not integrated.",
+    "The 146x54x16mm root beam is a solid proxy converted to an internally guided channel; wall thicknesses and section choice are not load-sized.",
+    "The 30x8mm slider, 40x10mm channel and 12mm distal support are geometry-only assumptions; bearing pads, positive stops and anti-rotation features are not designed.",
+    "Contact shoes reuse idealized 195/65 R15 tyre meshes and V6 geometric clearances; no measured tyre scan, pressure distribution or sidewall deformation is represented.",
+    "The 100mm front pivot relocation is a packaging candidate only; vehicle dimensions and underbody envelopes remain partially schematic.",
+    "No material, fastener, fatigue, beam bending, joint strength, stability or complete vehicle load path is qualified.",
+    "No FEA, loaded motion, vehicle lifting or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "beam_section_selected": false,
+    "slider_section_selected": false,
+    "fasteners_selected": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_reach_integration_study_v2.py",
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+    "report": "cad/reports/robot/compact_v2_mecanum_arm_reach_integration_study_v2.json",
+    "render": "assets/renders/compact_v2_mecanum_arm_reach_integration_study_v2/front_left_deployed_reach.png"
+  }
+}
