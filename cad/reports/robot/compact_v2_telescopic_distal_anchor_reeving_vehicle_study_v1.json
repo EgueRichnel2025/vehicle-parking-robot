@@ -6,7 +6,7 @@
   "source_vehicle_scene_sha256": "55a6c7723a32e5f3240c338fec215e0cc61e31f9ac4f101b50dfccb30834b99c",
   "source_proxy_screen": "simulation/results/compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.json",
   "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.blend",
-  "output_scene_sha256": "07c520c86e976362751c9cf319382f02d923ef9e9ab7836b3ed66d71ef8506ae",
+  "output_scene_sha256": "65d5e246bb14e331c49bf6195390673a3d379fc4d581ae5017ef7751440a018a",
   "integrated_module": "Front_-1_-1",
   "root_beam": "Front_Arm_-1_-1_RAISED_PATH_beam",
   "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
@@ -76,7 +76,8 @@
     "stage2_distal_crosshead": 1,
     "rope_spans": 10,
     "stage2_distal_termination_clamps": 2,
-    "stage1_and_stage2_lock_pin_shafts_retimed": 8
+    "stage1_and_stage2_lock_pin_shafts_retimed": 8,
+    "yaw_rotor_parented_hardware_meshes": 44
   },
   "fixed_support_geometry_mm": {
     "extension_block_x": 400.0,
@@ -84,13 +85,13 @@
     "extension_boom_length_mm": 251.0,
     "retraction_boom_length_mm": 451.0,
     "boom_section_mm": [
-      8.0,
-      8.0
-    ],
-    "root_mount_plate_mm": [
-      14.0,
       14.0,
       14.0
+    ],
+    "root_mount_plate_mm": [
+      18.0,
+      18.0,
+      18.0
     ],
     "root_saddle_tie_mm": [
       28.0,
@@ -98,9 +99,9 @@
       20.0
     ],
     "distal_mount_plate_mm": [
-      16.0,
-      16.0,
-      16.0
+      20.0,
+      20.0,
+      20.0
     ]
   },
   "vehicle_proxy_screen": {
@@ -210,6 +211,7 @@
     "manufacturing_release_authorized": false
   },
   "limitations": [
+    "The cable/support assembly is parented to the front-left yaw rotor, but dynamic yaw-angle motion is not animated or collision-checked.",
     "This scene shows a front-left only full-vehicle distal reeving mock-up; other seven arms are still the original sequential reference geometry.",
     "Stationary 8x8mm support booms and 14/16mm support plates are envelope proxies only; no weld/bolt/fitting or chassis datum has been measured.",
     "Fixed pulley blocks at400 and600mm are schematic; no actual multi-groove reeving block or continuous rope crossover is designed.",
