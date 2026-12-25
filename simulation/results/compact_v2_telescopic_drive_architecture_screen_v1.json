@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_drive_architecture_screen_v1",
+  "status": "IDEAL_3_TO_1_KINEMATICS_PROVEN_BUT_REJECTED_BY_FULL_STROKE_ENGAGEMENT_SCREEN",
+  "source_geometry": {
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "total_tip_stroke_mm": 288.0,
+    "root_channel_mm": [
+      40.0,
+      12.0
+    ],
+    "stage1_outer_section_mm": [
+      38.0,
+      10.0
+    ],
+    "stage1_internal_channel_mm": [
+      28.0,
+      5.5
+    ],
+    "stage2_outer_section_mm": [
+      26.0,
+      4.5
+    ],
+    "stage1_member_length_mm": 261.0,
+    "stage2_member_length_mm": 261.0,
+    "minimum_stage2_overlap_mm": 69.0,
+    "root_fixed_beam_length_mm": 149.0,
+    "nominal_side_bay_per_side_mm": 8.0
+  },
+  "nested_screw_screen": {
+    "status": "NOT_FEASIBLE_INSIDE_CURRENT_NESTED_CHANNEL_ENVELOPE",
+    "internal_channel_width_gap_mm": 2.0,
+    "internal_channel_height_gap_mm": 1.0,
+    "shaft_diameter_screen": [
+      {
+        "shaft_diameter_mm": 4.0,
+        "fits_channel_height_without_clearance": true,
+        "fits_without_intersecting_stage2_envelope": false,
+        "reason": "Stage 2 occupies 26 x 4.5 mm inside a 28 x 5.5 mm channel; a longitudinal shaft has no dedicated side pocket or independent bearing/nut envelope."
+      },
+      {
+        "shaft_diameter_mm": 5.0,
+        "fits_channel_height_without_clearance": true,
+        "fits_without_intersecting_stage2_envelope": false,
+        "reason": "Stage 2 occupies 26 x 4.5 mm inside a 28 x 5.5 mm channel; a longitudinal shaft has no dedicated side pocket or independent bearing/nut envelope."
+      },
+      {
+        "shaft_diameter_mm": 6.0,
+        "fits_channel_height_without_clearance": false,
+        "fits_without_intersecting_stage2_envelope": false,
+        "reason": "Stage 2 occupies 26 x 4.5 mm inside a 28 x 5.5 mm channel; a longitudinal shaft has no dedicated side pocket or independent bearing/nut envelope."
+      },
+      {
+        "shaft_diameter_mm": 8.0,
+        "fits_channel_height_without_clearance": false,
+        "fits_without_intersecting_stage2_envelope": false,
+        "reason": "Stage 2 occupies 26 x 4.5 mm inside a 28 x 5.5 mm channel; a longitudinal shaft has no dedicated side pocket or independent bearing/nut envelope."
+      }
+    ],
+    "conclusion": "The inner member nearly fills the outer-stage channel. Even a shaft that passes the channel-height arithmetic has no dedicated pocket clear of the stage-2 member; a nut, bearing supports and sliding torque spline cannot be packaged in this channel."
+  },
+  "screened_compound_rack_candidate": {
+    "architecture": "One root-mounted motor and input pinion drive a rack fixed to stage 1. A compound 1:2 pinion carried by stage 1 was screened to roll on a fixed root rack and drive a rack attached to stage 2 in the opposite direction.",
+    "stage1_input_pinion": {
+      "module_mm": 0.5,
+      "teeth": 16,
+      "pitch_diameter_mm": 8.0,
+      "outside_diameter_mm": 9.0,
+      "pitch_radius_mm": 4.0,
+      "circular_pitch_mm": 1.5707963267948966
+    },
+    "stage1_translation_per_input_pinion_revolution_mm": 25.132741228718345,
+    "input_pinion_revolutions_for_96mm": 3.819718634205488,
+    "compound_small_gear": {
+      "module_mm": 0.4,
+      "teeth": 16,
+      "pitch_diameter_mm": 6.4,
+      "outside_diameter_mm": 7.2,
+      "pitch_radius_mm": 3.2,
+      "circular_pitch_mm": 1.2566370614359172
+    },
+    "compound_large_gear": {
+      "module_mm": 0.4,
+      "teeth": 32,
+      "pitch_diameter_mm": 12.8,
+      "outside_diameter_mm": 13.600000000000001,
+      "pitch_radius_mm": 6.4,
+      "circular_pitch_mm": 1.2566370614359172
+    },
+    "large_to_small_pitch_radius_ratio": 2.0,
+    "opposed_rack_pitch_line_spacing_mm": 9.600000000000001,
+    "gear_face_width_each_mm": 3.0,
+    "axial_gear_face_stack_mm_before_bearings_and_end_retention": 6.5,
+    "nominal_side_bay_per_side_mm": 8.0,
+    "side_bay_margin_before_bearings_mm": 1.5,
+    "fixed_root_rack_engagement_length_mm": 129.6,
+    "stage2_rack_length_mm": 225.6,
+    "stage1_drive_rack_length_mm": 125.0,
+    "rack_length_checks": [
+      {
+        "rack": "stage1_drive_rack",
+        "module_mm": 0.5,
+        "minimum_length_mm": 125.0,
+        "available_member_length_mm": 261.0,
+        "length_margin_mm": 136.0
+      },
+      {
+        "rack": "fixed_root_reaction_rack",
+        "module_mm": 0.4,
+        "minimum_length_mm": 129.6,
+        "available_member_length_mm": 261.0,
+        "length_margin_mm": 131.4
+      },
+      {
+        "rack": "stage2_output_rack",
+        "module_mm": 0.4,
+        "minimum_length_mm": 225.6,
+        "available_member_length_mm": 261.0,
+        "length_margin_mm": 35.400000000000006
+      }
+    ],
+    "physical_overlap_screen": {
+      "root_interval_at_stroke_start_mm": [
+        0.0,
+        149.0
+      ],
+      "root_interval_at_full_extension_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_at_full_extension_mm": [
+        96.0,
+        357.0
+      ],
+      "stage2_interval_at_full_extension_mm": [
+        288.0,
+        549.0
+      ],
+      "minimum_axial_window_for_gear_and_engagement_margins_mm": 23.6,
+      "maximum_stage1_position_with_required_window_mm": 41.0,
+      "first_integer_stage1_position_with_no_common_overlap_mm": 50.0,
+      "common_overlap_at_full_extension_mm": 0.0,
+      "full_stroke_common_engagement_window_present": false,
+      "reason_rejected": "The carrier-mounted compound gear would need to engage both a root-fixed rack and a stage-2 rack at the same axial location. At full extension the root/stage-1 overlap is near the proximal end while the stage-1/stage-2 overlap is near the distal end; their three-member common overlap is zero."
+    },
+    "kinematic_relationship": {
+      "small_compound_gear_rolling_on_fixed_rack": "omega = v1 / r_small",
+      "stage2_absolute_velocity": "v2 = v1 + (r_large / r_small) * v1",
+      "stage2_relative_velocity": "v2_relative = v2 - v1",
+      "expected_stage2_absolute_ratio": 3.0,
+      "expected_stage2_relative_ratio": 2.0,
+      "stage1_stroke_mm": 96.0,
+      "stage2_absolute_stroke_mm": 288.0,
+      "stage2_relative_stroke_mm": 192.0
+    },
+    "ratio_sensitivity": [
+      {
+        "large_to_small_pitch_radius_ratio": 1.0,
+        "stage2_absolute_stroke_mm": 192.0,
+        "stage2_relative_stroke_mm": 96.0,
+        "matches_required_288mm_total_tip_stroke": false
+      },
+      {
+        "large_to_small_pitch_radius_ratio": 1.5,
+        "stage2_absolute_stroke_mm": 240.0,
+        "stage2_relative_stroke_mm": 144.0,
+        "matches_required_288mm_total_tip_stroke": false
+      },
+      {
+        "large_to_small_pitch_radius_ratio": 2.0,
+        "stage2_absolute_stroke_mm": 288.0,
+        "stage2_relative_stroke_mm": 192.0,
+        "matches_required_288mm_total_tip_stroke": true
+      },
+      {
+        "large_to_small_pitch_radius_ratio": 2.5,
+        "stage2_absolute_stroke_mm": 336.0,
+        "stage2_relative_stroke_mm": 240.0,
+        "matches_required_288mm_total_tip_stroke": false
+      }
+    ]
+  },
+  "candidate_status": {
+    "kinematic_ratio_proven_analytically": true,
+    "full_stroke_common_engagement_window_present": false,
+    "compound_rack_candidate_passes_full_stroke_physical_engagement": false,
+    "input_rack_length_fits_member_length": true,
+    "fixed_root_rack_length_fits_member_length": true,
+    "stage2_rack_length_fits_member_length": true,
+    "compound_gear_stack_fits_nominal_side_bay_before_supports": true,
+    "bearings_and_retention_packaged": false,
+    "rack_root_attachment_designed": false,
+    "rack_stage2_attachment_designed": false,
+    "stage1_input_motor_and_reducer_selected": false,
+    "drive_force_and_torque_sized": false,
+    "eight_module_synchronization_solved": false,
+    "collision_sweep_in_full_vehicle_scene_done": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "recommended_next_direction": "Do not package the compound rack cascade as drawn: its gear carrier cannot remain in the root/stage-1 and stage-1/stage-2 engagement regions simultaneously. Next compare a stage-2 actuator carried by stage 1 (with a 96 mm flexible electrical service loop) against a cable/chain transmission explicitly routed from the root to the distal stage overlap.",
+  "required_next_checks": [
+    "Develop a physically continuous root-to-distal drive path, or place the second actuator on stage 1; do not rely on a gear carrier with no common overlap.",
+    "Check any external drive cassette against the underbody, suspension, yaw cartridge, rails and wheel envelopes through the full 288 mm tip travel.",
+    "Size rack tooth root strength, gear bending/contact stress, shaft torsion, bearing reactions and bracket fasteners from measured deployment loads.",
+    "Define how eight arm modules are synchronized and how skew, jam, sensor disagreement and power loss are handled.",
+    "Select the input motor, reducer, brake and position sensing only after a deployment-force model is available.",
+    "Keep positive mechanical stops and independent lock pins; do not use the rack teeth or motor as the vehicle-lift load path."
+  ],
+  "limitations": [
+    "Rack-and-pinion motion is ideal no-slip kinematics; backlash, tooth compliance, friction and manufacturing tolerances are not modelled.",
+    "Module, tooth counts and face widths are illustrative geometric assumptions, not strength selections.",
+    "The nominal 8 mm side bay is a simple envelope difference, not verified free space or a mounting datum.",
+    "The compound gear face stack excludes bearings, end retainers, shaft shoulders, seals and a structural cassette.",
+    "No forces, torques, motor power, thermal duty, impact, wear, fatigue, material or fastener ratings are qualified.",
+    "The 3:1 compound rack cascade is kinematically exact but is rejected for the current member lengths because the gear carrier has no common root/stage-1/stage-2 engagement window at full extension.",
+    "No full-scene Blender integration, collision sweep, FEA, loaded motion or vehicle lifting is authorized."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_telescopic_drive_architecture_screen_v1.json",
+    "sweep": "simulation/results/compact_v2_telescopic_drive_architecture_sweep_v1.csv"
+  }
+}
