@@ -25,6 +25,16 @@ This page collects the V3 cheek/cap interlock geometry, verification artefacts a
 - Reopen validation: `cad/reports/robot/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1_validation.json`
 - Render: `assets/renders/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1/tapered_root_flare.png`
 
+Rounded-corner successor concept V2:
+
+- Design note: `compact-v2-external-axial-key-rounded-root-flare-cad-study-v2.md`
+- Builder: `build_compact_v2_external_axial_key_cap_rounded_root_flare_study_v2.py`
+- Independent reopen validator: `validate_compact_v2_external_axial_key_cap_rounded_root_flare_study_v2.py`
+- Scene: `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2.blend`
+- Builder report: `cad/reports/robot/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2.json`
+- Reopen validation: `cad/reports/robot/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2_validation.json`
+- Render: `assets/renders/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2/rounded_root_flare.png`
+
 ## Tongue reactions, contact and root-section demand
 
 | Purpose | Screen | Result |
