@@ -2,7 +2,7 @@
   "study_id": "compact_v2_distal_reeving_root_clamp_interface_study_v1",
   "status": "ROOT_CLAMP_SCENE_REOPENED_GEOMETRY_AND_INTERFACE_SCREEN_PASSED_STUDY_ONLY",
   "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_root_clamp_interface_study_v1.blend",
-  "scene_sha256": "b19e65232adbef4c316f106227c190581bdb4fdc838a7c67ccc40cc6281b270d",
+  "scene_sha256": "cf7a0176f6a8497226e63ec6bffc7ebb3c466920e356c957e6496f4c93d6d745",
   "source_scene_sha256": "65d5e246bb14e331c49bf6195390673a3d379fc4d581ae5017ef7751440a018a",
   "root_frame_offset_to_rotor_mm": [
     13.00000585615635,
@@ -20,15 +20,40 @@
     "two_caps_and_two_side_cheeks_present": true,
     "two_lateral_bridges_and_two_links_present": true,
     "four_clearance_bores_recorded_on_both_caps": true,
+    "four_low_profile_head_recesses_recorded_on_top_cap": true,
+    "bolt_stack_spans_both_caps_and_heads_are_flush": true,
+    "top_cap_retains_at_least_1p5mm_beneath_head_recess": true,
     "root_return_block_housings_remain_present": true,
-    "bridge_and_root_block_nominal_clearances_at_least_4mm": true,
+    "bridge_and_root_block_nominal_clearances_nonnegative": true,
+    "clamp_and_root_block_nominal_clearances_at_least_3p9mm": true,
+    "both_bridges_overlap_support_booms_in_x_y_z": true,
+    "bridge_links_overlap_bridges_and_top_cap_in_x_y_z": true,
     "clearance_hole_edge_margin_at_least_4p5mm": true,
     "nominal_side_clearance_is_1mm": true,
     "cap_contact_faces_align_to_beam_nominally": true,
     "render_exists_and_is_nonempty": true,
-    "new_scene_does_not_claim_structural_or_manufacturing_release": true
+    "new_scene_does_not_claim_structural_or_manufacturing_release": true,
+    "no_positive_axial_stop_limitation_is_recorded": true
   },
   "all_checks_passed": true,
+  "fastener_stack_root_local_z_mm": {
+    "bolt_shaft": [
+      -17.5,
+      9.5
+    ],
+    "low_profile_head": [
+      9.5,
+      11.0
+    ],
+    "head_recess": [
+      9.5,
+      13.0
+    ],
+    "nut": [
+      -17.5,
+      -13.0
+    ]
+  },
   "inventory": {
     "generated_meshes": 20,
     "bolt_shafts": 4,
@@ -36,8 +61,8 @@
     "nuts": 4
   },
   "root_interface_clearances_mm": {
-    "positive_bridge_to_extension_return_housing_y_mm": 6.000041961669922,
-    "negative_bridge_to_retraction_return_housing_y_mm": 6.000038236379623,
+    "positive_bridge_to_extension_return_housing_y_mm": 1.000046730041504,
+    "negative_bridge_to_retraction_return_housing_y_mm": 1.0000430047512054,
     "clamp_to_extension_return_housing_x_mm": 4.0000081062316895,
     "clamp_to_retraction_return_housing_x_mm": 3.9999932050704956,
     "clamp_negative_cheek_to_beam_y_mm": 1.0000055208802223,
@@ -45,14 +70,49 @@
     "top_cap_to_beam_z_mm": 1.3113021850585938e-06,
     "bottom_cap_to_beam_z_mm": 1.3113021850585938e-06
   },
+  "axial_load_transfer_status": "FRICTION_ONLY_IN_CURRENT_CONCEPT_NO_POSITIVE_STOP_DESIGNED",
+  "bridge_support_contact_overlap_mm": {
+    "extension": {
+      "x": 13.000011444091797,
+      "y": 13.000011444091797,
+      "z": 13.999998569488525
+    },
+    "retraction": {
+      "x": 13.000011444091797,
+      "y": 12.99992948770523,
+      "z": 13.999998569488525
+    }
+  },
+  "bridge_link_contact_overlap_mm": {
+    "positive_link_bridge": {
+      "x": 9.999990463256836,
+      "y": 6.9999732077121735,
+      "z": 8.000001311302185
+    },
+    "negative_link_bridge": {
+      "x": 9.999990463256836,
+      "y": 6.999969482421875,
+      "z": 8.000001311302185
+    },
+    "positive_link_cap": {
+      "x": 9.999990463256836,
+      "y": 8.000016212463379,
+      "z": 2.9999911785125732
+    },
+    "negative_link_cap": {
+      "x": 9.999990463256836,
+      "y": 8.000016212463379,
+      "z": 2.9999911785125732
+    }
+  },
   "minimum_clearance_hole_edge_margin_mm": 4.75,
   "mesh_quality": {
     "ROOT_CLAMP_TOP_CAP": {
       "closed_manifold": true,
       "single_component": true,
       "positive_volume": true,
-      "vertices": 264,
-      "faces": 138
+      "vertices": 524,
+      "faces": 274
     },
     "ROOT_CLAMP_BOTTOM_CAP": {
       "closed_manifold": true,
@@ -114,8 +174,8 @@
       "closed_manifold": true,
       "single_component": true,
       "positive_volume": true,
-      "vertices": 12,
-      "faces": 8
+      "vertices": 64,
+      "faces": 34
     },
     "ROOT_CLAMP_M6_NUT_1N": {
       "closed_manifold": true,
@@ -135,8 +195,8 @@
       "closed_manifold": true,
       "single_component": true,
       "positive_volume": true,
-      "vertices": 12,
-      "faces": 8
+      "vertices": 64,
+      "faces": 34
     },
     "ROOT_CLAMP_M6_NUT_1P": {
       "closed_manifold": true,
@@ -156,8 +216,8 @@
       "closed_manifold": true,
       "single_component": true,
       "positive_volume": true,
-      "vertices": 12,
-      "faces": 8
+      "vertices": 64,
+      "faces": 34
     },
     "ROOT_CLAMP_M6_NUT_2N": {
       "closed_manifold": true,
@@ -177,8 +237,8 @@
       "closed_manifold": true,
       "single_component": true,
       "positive_volume": true,
-      "vertices": 12,
-      "faces": 8
+      "vertices": 64,
+      "faces": 34
     },
     "ROOT_CLAMP_M6_NUT_2P": {
       "closed_manifold": true,
@@ -199,7 +259,9 @@
     "This is a geometric packaging/interface candidate, not a selected clamp design.",
     "No clamp preload, friction coefficient, bolt grade, bolt torque, local tube-wall stress, slip capacity or fatigue strength is calculated.",
     "The actual root-beam wall thickness, coating, weldability, dimensional tolerance and internal guide clearance require measurement.",
-    "The 1 mm side-cheek clearances and zero-clearance top/bottom contact faces are nominal CAD assumptions, not manufacturing tolerances.",
+    "The 1 mm side-cheek and bridge-to-return-housing clearances and zero-clearance top/bottom contact faces are nominal CAD assumptions, not manufacturing tolerances.",
+    "No positive axial stop exists between this smooth-beam clamp and the arm root; axial support reaction would depend on clamp friction unless a separate mechanical stop/key is designed.",
+    "Bridge/boom AABB overlap demonstrates geometric contact only; no weld, bolt or machined joint is selected to transfer the support reaction.",
     "Lateral bridge rails pass 1 mm clear of the root-return block housings in the current envelope only; cable fleet-angle and service access remain open.",
     "No dynamic yaw sweep, loaded motion, full eight-arm replication, FEA or vehicle lifting validation is included."
   ]

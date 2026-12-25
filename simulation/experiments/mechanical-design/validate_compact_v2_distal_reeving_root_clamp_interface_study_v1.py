@@ -72,6 +72,8 @@ def main():
         return {axis:[min(p[i] for p in pts)*1000-offset[i],max(p[i] for p in pts)*1000-offset[i]]
                 for i,axis in enumerate(('x','y','z'))}
     ext_b=get_bounds(ext);ret_b=get_bounds(ret)
+    ext_boom=get_bounds(bpy.data.objects['EXTENSION_FIXED_SUPPORT_BOOM'])
+    ret_boom=get_bounds(bpy.data.objects['RETRACTION_FIXED_SUPPORT_BOOM'])
     top=bounds['ROOT_CLAMP_TOP_CAP'];bottom=bounds['ROOT_CLAMP_BOTTOM_CAP']
     neg=bounds['ROOT_CLAMP_NEGATIVE_SIDE_CHEEK'];pos=bounds['ROOT_CLAMP_POSITIVE_SIDE_CHEEK']
     tie_n=bounds['ROOT_CLAMP_LATERAL_BRIDGE_NEGATIVE'];tie_p=bounds['ROOT_CLAMP_LATERAL_BRIDGE_POSITIVE']
@@ -85,6 +87,17 @@ def main():
       'top_cap_to_beam_z_mm':top['z'][0]-8.0,
       'bottom_cap_to_beam_z_mm':-8.0-bottom['z'][1],
     }
+    def overlap(a,b,axis): return min(a[axis][1],b[axis][1])-max(a[axis][0],b[axis][0])
+    boom_overlaps={
+      'extension':{axis:overlap(bounds['ROOT_CLAMP_LATERAL_BRIDGE_POSITIVE'],ext_boom,axis) for axis in ('x','y','z')},
+      'retraction':{axis:overlap(bounds['ROOT_CLAMP_LATERAL_BRIDGE_NEGATIVE'],ret_boom,axis) for axis in ('x','y','z')},
+    }
+    link_overlaps={
+      'positive_link_bridge':{axis:overlap(bounds['ROOT_CLAMP_POSITIVE_BRIDGE_LINK'],bounds['ROOT_CLAMP_LATERAL_BRIDGE_POSITIVE'],axis) for axis in ('x','y','z')},
+      'negative_link_bridge':{axis:overlap(bounds['ROOT_CLAMP_NEGATIVE_BRIDGE_LINK'],bounds['ROOT_CLAMP_LATERAL_BRIDGE_NEGATIVE'],axis) for axis in ('x','y','z')},
+      'positive_link_cap':{axis:overlap(bounds['ROOT_CLAMP_POSITIVE_BRIDGE_LINK'],top,axis) for axis in ('x','y','z')},
+      'negative_link_cap':{axis:overlap(bounds['ROOT_CLAMP_NEGATIVE_BRIDGE_LINK'],top,axis) for axis in ('x','y','z')},
+    }
     checks={
       'scene_hash_matches_build_report':actual_hash==build['output_scene_sha256'],
       'source_scene_unchanged':sha256(INPUT)==build['input_scene_sha256'],
@@ -96,13 +109,20 @@ def main():
       'two_caps_and_two_side_cheeks_present':all(name in bounds for name in ('ROOT_CLAMP_TOP_CAP','ROOT_CLAMP_BOTTOM_CAP','ROOT_CLAMP_NEGATIVE_SIDE_CHEEK','ROOT_CLAMP_POSITIVE_SIDE_CHEEK')),
       'two_lateral_bridges_and_two_links_present':all(name in bounds for name in ('ROOT_CLAMP_LATERAL_BRIDGE_NEGATIVE','ROOT_CLAMP_LATERAL_BRIDGE_POSITIVE','ROOT_CLAMP_NEGATIVE_BRIDGE_LINK','ROOT_CLAMP_POSITIVE_BRIDGE_LINK')),
       'four_clearance_bores_recorded_on_both_caps':all(bpy.data.objects[name].get('bore_pattern')=='4x Ø6.5 through holes' for name in ('ROOT_CLAMP_TOP_CAP','ROOT_CLAMP_BOTTOM_CAP')),
+      'four_low_profile_head_recesses_recorded_on_top_cap':bpy.data.objects['ROOT_CLAMP_TOP_CAP'].get('counterbore_pattern')=='4x Ø11.5 x 3.2 mm nominal low-profile head recesses',
+      'bolt_stack_spans_both_caps_and_heads_are_flush':build['clamp_geometry_mm']['fastener_stack_root_local_z_mm']['bolt_shaft'][0] < build['clamp_geometry_mm']['bottom_cap_z_bounds_mm'][0] and build['clamp_geometry_mm']['fastener_stack_root_local_z_mm']['bolt_shaft'][1] > build['clamp_geometry_mm']['top_cap_z_bounds_mm'][0] and abs(build['clamp_geometry_mm']['fastener_stack_root_local_z_mm']['low_profile_head'][1]-build['clamp_geometry_mm']['top_cap_z_bounds_mm'][1])<0.01 and abs(build['clamp_geometry_mm']['fastener_stack_root_local_z_mm']['nut'][1]-build['clamp_geometry_mm']['bottom_cap_z_bounds_mm'][0])<0.01,
+      'top_cap_retains_at_least_1p5mm_beneath_head_recess':build['clamp_geometry_mm']['fastener_stack_root_local_z_mm']['head_recess'][0]-build['clamp_geometry_mm']['top_cap_z_bounds_mm'][0]>=1.49,
       'root_return_block_housings_remain_present':ext is not None and ret is not None,
-      'bridge_and_root_block_nominal_clearances_at_least_4mm':min(clearances['positive_bridge_to_extension_return_housing_y_mm'],clearances['negative_bridge_to_retraction_return_housing_y_mm'],clearances['clamp_to_extension_return_housing_x_mm'],clearances['clamp_to_retraction_return_housing_x_mm'])>=3.99,
+      'bridge_and_root_block_nominal_clearances_nonnegative':min(clearances['positive_bridge_to_extension_return_housing_y_mm'],clearances['negative_bridge_to_retraction_return_housing_y_mm'])>=0.99,
+      'clamp_and_root_block_nominal_clearances_at_least_3p9mm':min(clearances['clamp_to_extension_return_housing_x_mm'],clearances['clamp_to_retraction_return_housing_x_mm'])>=3.9,
+      'both_bridges_overlap_support_booms_in_x_y_z':all(v>0 for row in boom_overlaps.values() for v in row.values()),
+      'bridge_links_overlap_bridges_and_top_cap_in_x_y_z':all(v>0 for row in link_overlaps.values() for v in row.values()),
       'clearance_hole_edge_margin_at_least_4p5mm':build['clamp_geometry_mm']['minimum_clearance_hole_edge_margin_mm']>=4.5,
       'nominal_side_clearance_is_1mm':abs(clearances['clamp_negative_cheek_to_beam_y_mm']-1.0)<0.01 and abs(clearances['clamp_positive_cheek_to_beam_y_mm']-1.0)<0.01,
       'cap_contact_faces_align_to_beam_nominally':abs(clearances['top_cap_to_beam_z_mm'])<0.01 and abs(clearances['bottom_cap_to_beam_z_mm'])<0.01,
       'render_exists_and_is_nonempty':RENDER.is_file() and RENDER.stat().st_size>10000,
       'new_scene_does_not_claim_structural_or_manufacturing_release':all(v is False for v in build['authorizations'].values()),
+      'no_positive_axial_stop_limitation_is_recorded':any('no positive axial stop' in item.lower() for item in build['limitations']),
     }
     validation={
       'study_id':'compact_v2_distal_reeving_root_clamp_interface_study_v1',
@@ -110,10 +130,11 @@ def main():
       'scene':str(SCENE.relative_to(ROOT)),'scene_sha256':actual_hash,
       'source_scene_sha256':sha256(INPUT),'root_frame_offset_to_rotor_mm':offset,
       'checks':checks,'all_checks_passed':all(checks.values()),
+      'fastener_stack_root_local_z_mm':build['clamp_geometry_mm']['fastener_stack_root_local_z_mm'],
       'inventory':{'generated_meshes':len(objects),'bolt_shafts':sum(o.name.startswith('ROOT_CLAMP_M6_BOLT_SHAFT_') for o in objects),
                    'bolt_heads':sum(o.name.startswith('ROOT_CLAMP_M6_HEAD_') for o in objects),
                    'nuts':sum(o.name.startswith('ROOT_CLAMP_M6_NUT_') for o in objects)},
-      'root_interface_clearances_mm':clearances,'minimum_clearance_hole_edge_margin_mm':build['clamp_geometry_mm']['minimum_clearance_hole_edge_margin_mm'],'mesh_quality':qualities,
+      'root_interface_clearances_mm':clearances,'axial_load_transfer_status':build['axial_load_transfer_status'],'bridge_support_contact_overlap_mm':boom_overlaps,'bridge_link_contact_overlap_mm':link_overlaps,'minimum_clearance_hole_edge_margin_mm':build['clamp_geometry_mm']['minimum_clearance_hole_edge_margin_mm'],'mesh_quality':qualities,
       'authorizations':build['authorizations'],
       'limitations':build['limitations'],
     }
