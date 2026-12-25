@@ -1,12 +1,21 @@
 {
   "schema_version": "1.0",
   "study": "compact_v2_telescopic_cable_reeving_vehicle_integration_v1_validation",
-  "status": "FRONT_LEFT_PAIRED_CABLE_REEVING_CLEARANCE_SCREEN_PASSED_2P5MM_MARGIN_STUDY_ONLY",
+  "status": "PROXY_CLEARANCE_PASSED_BUT_PROXIMAL_ANCHOR_ACCESS_BLOCKED_STUDY_ONLY",
   "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_cable_reeving_vehicle_integration_v1.blend",
   "source_scene_sha256": "6d44c91b9d8aa67d7f47e373b844a083354466b6e006d034ffc21aada0e62c0a",
   "build_report": "cad/reports/robot/compact_v2_telescopic_cable_reeving_vehicle_integration_v1.json",
   "cable_track_vertical_offset_mm": -12.0,
   "required_underbody_margin_mm": 2.5,
+  "anchor_accessibility_audit": "simulation/results/compact_v2_telescopic_cable_anchor_access_audit_v1.json",
+  "architecture_gate": {
+    "ideal_3_to_1_kinematics_proven": true,
+    "proxy_vehicle_clearance_passed": true,
+    "all_moving_cable_anchor_and_sheave_mounts_accessible_without_slots": false,
+    "requires_root_and_stage1_access_windows_or_new_distal_anchorage_topology": true,
+    "overall_physical_mountability_proven": false,
+    "cable_architecture_selected": false
+  },
   "inventory": {
     "dynamic_cable_paths": 2,
     "dynamic_sheaves": 4,
@@ -726,6 +735,7 @@
     "Mecanum and rail checks use conservative AABB overlaps; underbody checks use proxy tube/box/ellipsoid methods.",
     "The minimum 2.5 mm threshold is a geometric concept-screen margin only; it is not a dynamic tolerance or validated service clearance.",
     "The return cable uses a separate lane with a short crossover guide; full groove and fleet-angle contact geometry is not modelled.",
+    "The Stage-1 proximal extension anchor and Stage-1 proximal return sheave are hidden inside the root guide; the Stage-2 proximal anchor is hidden inside Stage 1 throughout its travel. The present cable route therefore needs root/Stage-1 access windows or must be replaced with a distal-end anchorage topology.",
     "No minimum rope bend ratio, cable construction, preload/tensioner, anchor strength, fatigue, sheave bearing design or root-side Stage-1 actuator is selected.",
     "The motion profile is simultaneous and differs from the earlier sequential telescope sequence.",
     "The front-left lock pins are retimed to engage at stow and full extension only; pin actuation, sensor confirmation, preload and safety interlocking are not designed.",
