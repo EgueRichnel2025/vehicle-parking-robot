@@ -33,7 +33,10 @@ def test_hole_rows_are_inside_the_proxy_cavity_and_sleeves_are_not_defined():
  assert d['authorizations']['crush_sleeves_selected'] is False
 
 def test_proxy_geometry_is_not_misrepresented_as_a_physical_section():
- d=read();assert d['status']=='HOLLOW_BEAM_PROXY_SECTION_GEOMETRY_AUDITED_PHYSICAL_GAUGE_UNVERIFIED'
+ d=read();assert d['status']=='ROOT_GUIDE_CHANNEL_PROXY_AUDITED_PHYSICAL_SECTION_UNVERIFIED'
  assert all(v is False for v in d['authorizations'].values())
  assert any('manufactured arm' in x for x in d['limitations'])
- assert any('physical measurements' in x for x in d['representative_section_summary']['note'] for x in [d['representative_section_summary']['note']])
+ assert d['source_evidence']['section_class']=='Channelled solid proxy; not a standard RHS tube and not a measured physical section.'
+ assert d['source_evidence']['physical_drawing_or_measurement_found'] is False
+ assert d['load_path_observation']['root_channel_proxy_mm']==[40.0,12.0]
+ assert 'intersect Stage 1' in d['load_path_observation']['telescope_interference']
