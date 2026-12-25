@@ -8,7 +8,7 @@
 
 The scene retains the complete Compact V2 proxy vehicle and adds the distal-anchor cable system to the actual front-left arm coordinate frame:
 
-- Two stationary 8 × 8 mm support booms: the extension boom runs from the root return station at x=149 mm to the fixed extension block at x=400 mm; the retraction boom runs from x=149 mm to the fixed retraction block at x=600 mm.
+- Two stationary 14 × 14 mm support-boom envelope candidates: the extension boom runs from the root return station at x=149 mm to the fixed extension block at x=400 mm; the retraction boom runs from x=149 mm to the fixed retraction block at x=600 mm.
 - Root-end and distal-end mounting plates for both booms.
 - Two root-beam saddle/tie envelope blocks intended to connect the root plates to the fixed root guide.
 - Fixed multi-groove block housings at x=400 and x=600 mm, plus the two root return block housings at x=149 mm.
@@ -62,7 +62,7 @@ The two fixed pulley blocks are located well beyond the root beam:
 - Extension fixed block x=400 mm, 251 mm beyond the root beam distal face and 43 mm beyond the fully extended Stage-1 tip.
 - Retraction fixed block x=600 mm, 451 mm beyond the root beam distal face and 51 mm beyond the fully extended Stage-2 tip.
 
-The scene contains simple 8 × 8 mm boom and plate envelopes. It does not identify real chassis crossmembers or provide a measured mounting datum, weld group, bolt pattern, gusset, local reinforcement or load path. The root saddle ties only illustrate how a support might meet the root beam; they are not approved attachments. If the long stationary booms cannot be attached rigidly to the chassis without excessive bending or interference, the distal reeving topology must be rejected or redesigned.
+The current package mock-up uses 14 × 14 mm square boom envelopes, 18 × 18 × 18 mm root mounting plates, 20 × 20 × 20 mm distal mounting plates and 28 × 22 × 20 mm root saddle ties. These are package/stiffness study assumptions, not selected structural components. It does not identify real chassis crossmembers or provide a measured mounting datum, weld group, bolt pattern, gusset, local reinforcement or load path. The root saddle ties only illustrate how a support might meet the root beam; they are not approved attachments. If the long stationary booms cannot be attached rigidly to the chassis without excessive bending or interference, the distal reeving topology must be rejected or redesigned.
 
 ## 5. Remaining mechanical design gates
 
@@ -77,7 +77,21 @@ The scene contains simple 8 × 8 mm boom and plate envelopes. It does not identi
 
 The 3:1 relation gives an ideal Stage-1 reaction about three times the Stage-2 cable tension. The drive load path must be calculated from actual deployment forces; motor torque or cable tension is not to replace the independent mechanical locks as the vehicle-lift safety path.
 
-## 6. Evidence files
+## 6. Support boom stiffness screen
+
+A separate first-order Euler–Bernoulli cantilever screen treats each long support boom as an axially loaded member with a 16 mm eccentric end-moment arm. It samples illustrative rope tensions of 5–250 N per strand, reaction multipliers of 2/4/6 and sections of 8–40 mm. With the long 451 mm retraction boom and one boom sharing a 6T resultant:
+
+| Assumed rope tension per strand | Resultant on boom | 8 × 8 mm deflection | 14 × 14 mm deflection |
+|---:|---:|---:|---:|
+| 10 N | 60 N | 1.43 mm | — |
+| 25 N | 150 N | 3.58 mm | — |
+| 100 N | 600 N | — | 1.53 mm |
+
+For the 14 × 14 mm case at 600 N, the estimated combined normal stress is 24.05 MPa in this simplified model, below the study's illustrative 150 MPa screening limit. This does not qualify the beam: actual rope tension and block reaction are unknown, the eccentricity is only a packaging estimate, and the E=200 GPa / Fy=250 MPa values are generic placeholders. Joints, plate bending, torsion, buckling, dynamic shock, fatigue, welds, bolts and chassis flexibility are omitted.
+
+The 14 × 14 mm size is therefore retained as the current CAD envelope for further investigation, not selected as a finished section. Higher tension assumptions may require a larger section; the screen shows approximately 16.5 mm square to keep the 451 mm retraction boom below 2 mm deflection at 250 N/strand and a 6T reaction. The section sweep indicates a 24 mm section still clears the proxy margin, but leaves only about 2.95 mm of underbody allowance.
+
+## 7. Evidence files
 
 - Builder: simulation/experiments/mechanical-design/build_compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.py
 - Validator: simulation/experiments/mechanical-design/validate_compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.py
@@ -86,8 +100,10 @@ The 3:1 relation gives an ideal Stage-1 reaction about three times the Stage-2 c
 - Validation: cad/reports/robot/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1_validation.json
 - Renders: assets/renders/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1/
 - Dynamic envelope screen: simulation/experiments/mechanical-design/screen_compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.py and simulation/results/compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.json
-- Tests: tests/test_compact_v2_telescopic_distal_anchor_vehicle_study_v1.py
+- Support stiffness screen: simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_support_boom_stiffness_v1.py and its JSON/CSV under simulation/results/
+- Support section/vehicle clearance sweep: simulation/experiments/mechanical-design/sweep_compact_v2_distal_reeving_support_boom_sections_v1.py and its JSON/CSV under simulation/results/
+- Tests: tests/test_compact_v2_telescopic_distal_anchor_vehicle_study_v1.py, tests/test_compact_v2_distal_reeving_support_boom_stiffness_v1.py
 
-## 7. Release limits
+## 8. Release limits
 
 No wire rope, sheave, multigroove block, bearing, tensioner, actuator, support weld/bolt, material or fastener is selected. The booms and plates are package envelopes only. No cable strength/fatigue, support stress, weld/bolt group, FEA, loaded motion, vehicle lifting or manufacturing release is authorized.
