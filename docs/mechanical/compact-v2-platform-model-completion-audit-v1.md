@@ -75,3 +75,9 @@ Une scène dérivée de l'élévateur guidé remplace les huit webs pleins par h
 La réouverture indépendante de la scène valide 112 maillages (104 nouveaux composants et huit chapes modifiées), 144 interfaces booléennes et un balayage de 181 images. Les collisions AABB détectées contre 176 maillages Mecanum et les 25 enveloppes de sous-caisse utilisées sont nulles ; les jeux minimaux sont de 2,823 mm et 3,000 mm. Le détail est dans `compact-v2-mecanum-yaw-bearing-cartridge-study-v1.md`.
 
 La variante reste un conditionnement géométrique. Les roulements catalogue, les ajustements, la retenue axiale des bagues et de l'arbre, les fixations pont/chape et pied/poutre, la section constante de la poutre, les efforts, les matériaux, le frein/motorisation de lacet et la qualification structurelle restent non définis. Aucune FEA, aucun mouvement chargé, aucun levage réel et aucune fabrication ne sont autorisés.
+
+## Mise à jour — interface racine poutre/pivot de lacet (25 décembre 2026)
+
+Une variante à section constante 146 ×54 ×16 mm et quatre passages Ø5,5 mm (motif 32 ×30 mm) a été générée pour huit bras. Elle intègre géométriquement un patin, un pont de transfert 22 ×18 ×5 mm, un moyeu OD24/ID10,2 et un arbre proxy Ø10 ×39 mm.
+
+**Décision : variante bloquée.** Le dépistage sur 181 images ne détecte pas de collision des nouvelles pièces avec les maillages d'entraînement Mecanum, mais il conserve des recouvrements avec les enveloppes de sous-caisse/échappement et des interfaces exactes non résolues à la racine. Le rapport détaillé et les paires fautives sont dans `compact-v2-mecanum-yaw-beam-root-fastener-interface-study-v1.md` et son JSON de validation. La cartouche de lacet reste une étude de conditionnement ; le raccord de poutre doit être redessiné avec l'implantation du pivot avant toute qualification.
