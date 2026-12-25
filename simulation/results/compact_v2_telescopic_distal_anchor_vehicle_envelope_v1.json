@@ -41,20 +41,20 @@
     "drive_aabb_collision_pairs": 0,
     "rail_aabb_collision_pairs": 0,
     "underbody_collision_pairs": 0,
-    "minimum_drive_aabb_gap_mm": 90.9381,
-    "minimum_rail_aabb_gap_mm": 148.25399,
+    "minimum_drive_aabb_gap_mm": 71.69421,
+    "minimum_rail_aabb_gap_mm": 129.05909,
     "minimum_underbody_proxy_gap_mm": 7.65799,
     "worst_drive_pair": {
       "frame": 241,
-      "part": "DISTAL_SHEAVE_12",
+      "part": "ROOT_EXTENSION_SADDLE_TIE",
       "obstacle": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
-      "gap_mm": 90.9381
+      "gap_mm": 71.69421
     },
     "worst_rail_pair": {
       "frame": 241,
-      "part": "DISTAL_SHEAVE_0",
+      "part": "ROOT_EXTENSION_SADDLE_TIE",
       "obstacle": "HOLLOW_SIDE_RAIL | Front | RIGHT",
-      "gap_mm": 148.25399
+      "gap_mm": 129.05909
     },
     "worst_underbody_pair": {
       "frame": 193,
@@ -306,13 +306,17 @@
     "extension_block_at_400mm_requires_chassis_mount_beyond_root_beam": true,
     "retraction_block_at_600mm_requires_chassis_mount_beyond_root_beam": true,
     "fixed_blocks_stationary_relative_to_root_frame": true,
+    "two_long_stationary_support_booms_included": true,
+    "root_and_distal_support_plates_included": true,
+    "root_beam_saddle_ties_included": true,
+    "root_return_block_housings_included": true,
     "full_vehicle_clearance_screen_passed": true,
     "support_structure_designed": false
   },
   "limitations": [
     "Rope paths are straight line centreline proxies; no detailed wrap arcs, grooves, rope crossover or fleet angles are represented.",
     "Three parallel strands are represented geometrically, not as a complete continuous rope topology with a selected reeving block.",
-    "The fixed blocks at400mm and600mm have schematic 24x(width)x18mm support envelopes but no attachment to a chassis crossmember or validated load path.",
+    "The fixed blocks at400mm and600mm have schematic sheave-block and 16x16mm plate envelopes; the two 8x8mm support booms are simple static beams and their attachment to chassis crossmembers is not designed.",
     "Stage1/Stage2 moving blocks are envelope proxies at the distal member ends; real anchor/fastener interfaces are not designed.",
     "The screen uses 21 sampled positions and proxy vehicle surfaces; no actual OEM scan, dynamic cable sag or loaded motion is included.",
     "No wire-rope selection, tensioner, actuator, strength, fatigue, FEA or manufacturing release is included."
