@@ -1,0 +1,3105 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_cable_anchor_access_audit_v1",
+  "status": "KINEMATIC_AND_PROXY_CLEARANCE_PASS_BUT_PROXIMAL_ANCHOR_ACCESS_BLOCKED_STUDY_ONLY",
+  "source_kinematic_report": "simulation/results/compact_v2_telescopic_differential_cable_reeving_v1.json",
+  "samples": 97,
+  "stage1_stroke_mm": 96.0,
+  "stage2_relative_stroke_mm": 192.0,
+  "member_sections_mm": {
+    "root_outer_width_x_height": [
+      54.0,
+      16.0
+    ],
+    "root_guide_channel": [
+      40.0,
+      12.0
+    ],
+    "stage1_outer_width_x_height": [
+      38.0,
+      10.0
+    ],
+    "stage1_internal_channel": [
+      28.0,
+      5.5
+    ],
+    "stage2_member": [
+      26.0,
+      4.5
+    ]
+  },
+  "moving_point_sweeps_mm": {
+    "stage1_proximal_extension_anchor": {
+      "start": 0.0,
+      "end": 96.0,
+      "travel": 96.0
+    },
+    "stage1_proximal_retraction_sheave": {
+      "start": 0.0,
+      "end": 96.0,
+      "travel": 96.0
+    },
+    "stage1_distal_extension_sheave": {
+      "start": 261.0,
+      "end": 357.0,
+      "travel": 96.0
+    },
+    "stage2_proximal_extension_anchor": {
+      "start": 0.0,
+      "end": 288.0,
+      "travel": 288.0
+    },
+    "stage2_distal_retraction_anchor": {
+      "start": 261.0,
+      "end": 549.0,
+      "travel": 288.0
+    }
+  },
+  "checks": {
+    "stage1_proximal_extension_anchor_hidden_inside_root_for_entire_stroke": true,
+    "stage1_proximal_retraction_sheave_hidden_inside_root_for_entire_stroke": true,
+    "stage2_proximal_extension_anchor_hidden_inside_stage1_for_entire_stroke": true,
+    "stage1_distal_extension_sheave_accessible_beyond_root_rear_face": true,
+    "stage2_distal_retraction_anchor_accessible_at_or_beyond_stage1_distal_mouth": true
+  },
+  "accessibility_conclusion": {
+    "stage1_proximal_anchor": "BLOCKED: x1 remains inside the fixed root interval [0,149] mm for the full 96 mm Stage-1 stroke.",
+    "stage1_proximal_retraction_sheave": "BLOCKED: same moving station as the Stage-1 proximal anchor; it remains inside the root guide envelope throughout the stroke.",
+    "stage2_proximal_anchor": "BLOCKED: x2=3*x1 remains inside the Stage-1 interval [x1,x1+261] for all x1 in [0,96] mm; its relative position travels 0..192 mm inside Stage 1.",
+    "stage1_distal_sheave": "ACCESSIBLE_IN_AXIAL_DIRECTION: Stage 1 extends to x1+261=261..357 mm, always beyond the 149 mm root-beam distal end.",
+    "stage2_distal_anchor": "ACCESSIBLE_IN_AXIAL_DIRECTION: Stage 2 extends to x2+261=261..549 mm, at or beyond the Stage-1 distal mouth."
+  },
+  "minimum_access_windows_required_before_this_route_can_be_packaged": {
+    "root_longitudinal_side_access_window_for_stage1_proximal_points_minimum_travel_mm": 96.0,
+    "stage1_longitudinal_side_access_window_for_stage2_proximal_anchor_minimum_travel_mm": 192.0,
+    "note": "These are minimum travel spans only; actual slot lengths must include anchor/sheave footprints, end margins, tolerance, retention and structural reinforcement."
+  },
+  "architecture_gate": {
+    "ideal_3_to_1_kinematics_proven": true,
+    "proxy_vehicle_clearance_passed_at_minus12mm": true,
+    "all_moving_cable_anchor_and_sheave_mounts_accessible_without_slots": false,
+    "requires_root_and_stage1_access_windows_or_new_distal_anchorage_topology": true,
+    "cable_architecture_selected": false,
+    "manufacturing_release_authorized": false
+  },
+  "recommended_next_direction": [
+    "Do not promote the present proximal-anchor cable route as a mountable design.",
+    "Compare a distal-end reeving topology whose moving anchors/sheaves are outside the root and Stage-1 overlap regions.",
+    "If the proximal route is retained, explicitly design root and Stage-1 access windows with reinforced lips and then re-run section strength, guide stiffness, wear and full-stroke clearance checks."
+  ],
+  "limitations": [
+    "This audit classifies axial concealment using the member interval envelopes; it does not design a slot or attachment bracket.",
+    "The root and Stage-1 guide geometry is represented by packaging assumptions, not a fully measured fabrication section.",
+    "No structural effect of a longitudinal access slot, fastener, end cap or reinforcement has been evaluated.",
+    "No cable preload, tensioner, sheave bearing, fatigue, motor, force, loaded movement or safety interlock is selected."
+  ],
+  "sample_results": [
+    {
+      "stage1_mm": 0.0,
+      "stage2_absolute_mm": 0.0,
+      "stage2_relative_mm": 0.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        0.0,
+        261.0
+      ],
+      "stage2_interval_mm": [
+        0.0,
+        261.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 0.0,
+        "stage1_proximal_retraction_sheave": 0.0,
+        "stage1_distal_extension_sheave": 261.0,
+        "stage2_proximal_extension_anchor": 0.0,
+        "stage2_distal_retraction_anchor": 261.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 1.0,
+      "stage2_absolute_mm": 3.0,
+      "stage2_relative_mm": 2.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        1.0,
+        262.0
+      ],
+      "stage2_interval_mm": [
+        3.0,
+        264.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 1.0,
+        "stage1_proximal_retraction_sheave": 1.0,
+        "stage1_distal_extension_sheave": 262.0,
+        "stage2_proximal_extension_anchor": 3.0,
+        "stage2_distal_retraction_anchor": 264.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 2.0,
+      "stage2_absolute_mm": 6.0,
+      "stage2_relative_mm": 4.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        2.0,
+        263.0
+      ],
+      "stage2_interval_mm": [
+        6.0,
+        267.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 2.0,
+        "stage1_proximal_retraction_sheave": 2.0,
+        "stage1_distal_extension_sheave": 263.0,
+        "stage2_proximal_extension_anchor": 6.0,
+        "stage2_distal_retraction_anchor": 267.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 3.0,
+      "stage2_absolute_mm": 9.0,
+      "stage2_relative_mm": 6.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        3.0,
+        264.0
+      ],
+      "stage2_interval_mm": [
+        9.0,
+        270.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 3.0,
+        "stage1_proximal_retraction_sheave": 3.0,
+        "stage1_distal_extension_sheave": 264.0,
+        "stage2_proximal_extension_anchor": 9.0,
+        "stage2_distal_retraction_anchor": 270.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 4.0,
+      "stage2_absolute_mm": 12.0,
+      "stage2_relative_mm": 8.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        4.0,
+        265.0
+      ],
+      "stage2_interval_mm": [
+        12.0,
+        273.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 4.0,
+        "stage1_proximal_retraction_sheave": 4.0,
+        "stage1_distal_extension_sheave": 265.0,
+        "stage2_proximal_extension_anchor": 12.0,
+        "stage2_distal_retraction_anchor": 273.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 5.0,
+      "stage2_absolute_mm": 15.0,
+      "stage2_relative_mm": 10.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        5.0,
+        266.0
+      ],
+      "stage2_interval_mm": [
+        15.0,
+        276.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 5.0,
+        "stage1_proximal_retraction_sheave": 5.0,
+        "stage1_distal_extension_sheave": 266.0,
+        "stage2_proximal_extension_anchor": 15.0,
+        "stage2_distal_retraction_anchor": 276.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 6.0,
+      "stage2_absolute_mm": 18.0,
+      "stage2_relative_mm": 12.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        6.0,
+        267.0
+      ],
+      "stage2_interval_mm": [
+        18.0,
+        279.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 6.0,
+        "stage1_proximal_retraction_sheave": 6.0,
+        "stage1_distal_extension_sheave": 267.0,
+        "stage2_proximal_extension_anchor": 18.0,
+        "stage2_distal_retraction_anchor": 279.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 7.0,
+      "stage2_absolute_mm": 21.0,
+      "stage2_relative_mm": 14.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        7.0,
+        268.0
+      ],
+      "stage2_interval_mm": [
+        21.0,
+        282.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 7.0,
+        "stage1_proximal_retraction_sheave": 7.0,
+        "stage1_distal_extension_sheave": 268.0,
+        "stage2_proximal_extension_anchor": 21.0,
+        "stage2_distal_retraction_anchor": 282.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 8.0,
+      "stage2_absolute_mm": 24.0,
+      "stage2_relative_mm": 16.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        8.0,
+        269.0
+      ],
+      "stage2_interval_mm": [
+        24.0,
+        285.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 8.0,
+        "stage1_proximal_retraction_sheave": 8.0,
+        "stage1_distal_extension_sheave": 269.0,
+        "stage2_proximal_extension_anchor": 24.0,
+        "stage2_distal_retraction_anchor": 285.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 9.0,
+      "stage2_absolute_mm": 27.0,
+      "stage2_relative_mm": 18.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        9.0,
+        270.0
+      ],
+      "stage2_interval_mm": [
+        27.0,
+        288.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 9.0,
+        "stage1_proximal_retraction_sheave": 9.0,
+        "stage1_distal_extension_sheave": 270.0,
+        "stage2_proximal_extension_anchor": 27.0,
+        "stage2_distal_retraction_anchor": 288.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 10.0,
+      "stage2_absolute_mm": 30.0,
+      "stage2_relative_mm": 20.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        10.0,
+        271.0
+      ],
+      "stage2_interval_mm": [
+        30.0,
+        291.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 10.0,
+        "stage1_proximal_retraction_sheave": 10.0,
+        "stage1_distal_extension_sheave": 271.0,
+        "stage2_proximal_extension_anchor": 30.0,
+        "stage2_distal_retraction_anchor": 291.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 11.0,
+      "stage2_absolute_mm": 33.0,
+      "stage2_relative_mm": 22.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        11.0,
+        272.0
+      ],
+      "stage2_interval_mm": [
+        33.0,
+        294.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 11.0,
+        "stage1_proximal_retraction_sheave": 11.0,
+        "stage1_distal_extension_sheave": 272.0,
+        "stage2_proximal_extension_anchor": 33.0,
+        "stage2_distal_retraction_anchor": 294.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 12.0,
+      "stage2_absolute_mm": 36.0,
+      "stage2_relative_mm": 24.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        12.0,
+        273.0
+      ],
+      "stage2_interval_mm": [
+        36.0,
+        297.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 12.0,
+        "stage1_proximal_retraction_sheave": 12.0,
+        "stage1_distal_extension_sheave": 273.0,
+        "stage2_proximal_extension_anchor": 36.0,
+        "stage2_distal_retraction_anchor": 297.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 13.0,
+      "stage2_absolute_mm": 39.0,
+      "stage2_relative_mm": 26.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        13.0,
+        274.0
+      ],
+      "stage2_interval_mm": [
+        39.0,
+        300.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 13.0,
+        "stage1_proximal_retraction_sheave": 13.0,
+        "stage1_distal_extension_sheave": 274.0,
+        "stage2_proximal_extension_anchor": 39.0,
+        "stage2_distal_retraction_anchor": 300.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 14.0,
+      "stage2_absolute_mm": 42.0,
+      "stage2_relative_mm": 28.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        14.0,
+        275.0
+      ],
+      "stage2_interval_mm": [
+        42.0,
+        303.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 14.0,
+        "stage1_proximal_retraction_sheave": 14.0,
+        "stage1_distal_extension_sheave": 275.0,
+        "stage2_proximal_extension_anchor": 42.0,
+        "stage2_distal_retraction_anchor": 303.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 15.0,
+      "stage2_absolute_mm": 45.0,
+      "stage2_relative_mm": 30.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        15.0,
+        276.0
+      ],
+      "stage2_interval_mm": [
+        45.0,
+        306.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 15.0,
+        "stage1_proximal_retraction_sheave": 15.0,
+        "stage1_distal_extension_sheave": 276.0,
+        "stage2_proximal_extension_anchor": 45.0,
+        "stage2_distal_retraction_anchor": 306.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 16.0,
+      "stage2_absolute_mm": 48.0,
+      "stage2_relative_mm": 32.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        16.0,
+        277.0
+      ],
+      "stage2_interval_mm": [
+        48.0,
+        309.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 16.0,
+        "stage1_proximal_retraction_sheave": 16.0,
+        "stage1_distal_extension_sheave": 277.0,
+        "stage2_proximal_extension_anchor": 48.0,
+        "stage2_distal_retraction_anchor": 309.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 17.0,
+      "stage2_absolute_mm": 51.0,
+      "stage2_relative_mm": 34.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        17.0,
+        278.0
+      ],
+      "stage2_interval_mm": [
+        51.0,
+        312.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 17.0,
+        "stage1_proximal_retraction_sheave": 17.0,
+        "stage1_distal_extension_sheave": 278.0,
+        "stage2_proximal_extension_anchor": 51.0,
+        "stage2_distal_retraction_anchor": 312.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 18.0,
+      "stage2_absolute_mm": 54.0,
+      "stage2_relative_mm": 36.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        18.0,
+        279.0
+      ],
+      "stage2_interval_mm": [
+        54.0,
+        315.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 18.0,
+        "stage1_proximal_retraction_sheave": 18.0,
+        "stage1_distal_extension_sheave": 279.0,
+        "stage2_proximal_extension_anchor": 54.0,
+        "stage2_distal_retraction_anchor": 315.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 19.0,
+      "stage2_absolute_mm": 57.0,
+      "stage2_relative_mm": 38.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        19.0,
+        280.0
+      ],
+      "stage2_interval_mm": [
+        57.0,
+        318.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 19.0,
+        "stage1_proximal_retraction_sheave": 19.0,
+        "stage1_distal_extension_sheave": 280.0,
+        "stage2_proximal_extension_anchor": 57.0,
+        "stage2_distal_retraction_anchor": 318.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 20.0,
+      "stage2_absolute_mm": 60.0,
+      "stage2_relative_mm": 40.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        20.0,
+        281.0
+      ],
+      "stage2_interval_mm": [
+        60.0,
+        321.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 20.0,
+        "stage1_proximal_retraction_sheave": 20.0,
+        "stage1_distal_extension_sheave": 281.0,
+        "stage2_proximal_extension_anchor": 60.0,
+        "stage2_distal_retraction_anchor": 321.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 21.0,
+      "stage2_absolute_mm": 63.0,
+      "stage2_relative_mm": 42.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        21.0,
+        282.0
+      ],
+      "stage2_interval_mm": [
+        63.0,
+        324.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 21.0,
+        "stage1_proximal_retraction_sheave": 21.0,
+        "stage1_distal_extension_sheave": 282.0,
+        "stage2_proximal_extension_anchor": 63.0,
+        "stage2_distal_retraction_anchor": 324.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 22.0,
+      "stage2_absolute_mm": 66.0,
+      "stage2_relative_mm": 44.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        22.0,
+        283.0
+      ],
+      "stage2_interval_mm": [
+        66.0,
+        327.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 22.0,
+        "stage1_proximal_retraction_sheave": 22.0,
+        "stage1_distal_extension_sheave": 283.0,
+        "stage2_proximal_extension_anchor": 66.0,
+        "stage2_distal_retraction_anchor": 327.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 23.0,
+      "stage2_absolute_mm": 69.0,
+      "stage2_relative_mm": 46.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        23.0,
+        284.0
+      ],
+      "stage2_interval_mm": [
+        69.0,
+        330.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 23.0,
+        "stage1_proximal_retraction_sheave": 23.0,
+        "stage1_distal_extension_sheave": 284.0,
+        "stage2_proximal_extension_anchor": 69.0,
+        "stage2_distal_retraction_anchor": 330.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 24.0,
+      "stage2_absolute_mm": 72.0,
+      "stage2_relative_mm": 48.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        24.0,
+        285.0
+      ],
+      "stage2_interval_mm": [
+        72.0,
+        333.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 24.0,
+        "stage1_proximal_retraction_sheave": 24.0,
+        "stage1_distal_extension_sheave": 285.0,
+        "stage2_proximal_extension_anchor": 72.0,
+        "stage2_distal_retraction_anchor": 333.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 25.0,
+      "stage2_absolute_mm": 75.0,
+      "stage2_relative_mm": 50.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        25.0,
+        286.0
+      ],
+      "stage2_interval_mm": [
+        75.0,
+        336.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 25.0,
+        "stage1_proximal_retraction_sheave": 25.0,
+        "stage1_distal_extension_sheave": 286.0,
+        "stage2_proximal_extension_anchor": 75.0,
+        "stage2_distal_retraction_anchor": 336.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 26.0,
+      "stage2_absolute_mm": 78.0,
+      "stage2_relative_mm": 52.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        26.0,
+        287.0
+      ],
+      "stage2_interval_mm": [
+        78.0,
+        339.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 26.0,
+        "stage1_proximal_retraction_sheave": 26.0,
+        "stage1_distal_extension_sheave": 287.0,
+        "stage2_proximal_extension_anchor": 78.0,
+        "stage2_distal_retraction_anchor": 339.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 27.0,
+      "stage2_absolute_mm": 81.0,
+      "stage2_relative_mm": 54.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        27.0,
+        288.0
+      ],
+      "stage2_interval_mm": [
+        81.0,
+        342.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 27.0,
+        "stage1_proximal_retraction_sheave": 27.0,
+        "stage1_distal_extension_sheave": 288.0,
+        "stage2_proximal_extension_anchor": 81.0,
+        "stage2_distal_retraction_anchor": 342.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 28.0,
+      "stage2_absolute_mm": 84.0,
+      "stage2_relative_mm": 56.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        28.0,
+        289.0
+      ],
+      "stage2_interval_mm": [
+        84.0,
+        345.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 28.0,
+        "stage1_proximal_retraction_sheave": 28.0,
+        "stage1_distal_extension_sheave": 289.0,
+        "stage2_proximal_extension_anchor": 84.0,
+        "stage2_distal_retraction_anchor": 345.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 29.0,
+      "stage2_absolute_mm": 87.0,
+      "stage2_relative_mm": 58.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        29.0,
+        290.0
+      ],
+      "stage2_interval_mm": [
+        87.0,
+        348.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 29.0,
+        "stage1_proximal_retraction_sheave": 29.0,
+        "stage1_distal_extension_sheave": 290.0,
+        "stage2_proximal_extension_anchor": 87.0,
+        "stage2_distal_retraction_anchor": 348.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 30.0,
+      "stage2_absolute_mm": 90.0,
+      "stage2_relative_mm": 60.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        30.0,
+        291.0
+      ],
+      "stage2_interval_mm": [
+        90.0,
+        351.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 30.0,
+        "stage1_proximal_retraction_sheave": 30.0,
+        "stage1_distal_extension_sheave": 291.0,
+        "stage2_proximal_extension_anchor": 90.0,
+        "stage2_distal_retraction_anchor": 351.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 31.0,
+      "stage2_absolute_mm": 93.0,
+      "stage2_relative_mm": 62.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        31.0,
+        292.0
+      ],
+      "stage2_interval_mm": [
+        93.0,
+        354.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 31.0,
+        "stage1_proximal_retraction_sheave": 31.0,
+        "stage1_distal_extension_sheave": 292.0,
+        "stage2_proximal_extension_anchor": 93.0,
+        "stage2_distal_retraction_anchor": 354.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 32.0,
+      "stage2_absolute_mm": 96.0,
+      "stage2_relative_mm": 64.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        32.0,
+        293.0
+      ],
+      "stage2_interval_mm": [
+        96.0,
+        357.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 32.0,
+        "stage1_proximal_retraction_sheave": 32.0,
+        "stage1_distal_extension_sheave": 293.0,
+        "stage2_proximal_extension_anchor": 96.0,
+        "stage2_distal_retraction_anchor": 357.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 33.0,
+      "stage2_absolute_mm": 99.0,
+      "stage2_relative_mm": 66.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        33.0,
+        294.0
+      ],
+      "stage2_interval_mm": [
+        99.0,
+        360.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 33.0,
+        "stage1_proximal_retraction_sheave": 33.0,
+        "stage1_distal_extension_sheave": 294.0,
+        "stage2_proximal_extension_anchor": 99.0,
+        "stage2_distal_retraction_anchor": 360.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 34.0,
+      "stage2_absolute_mm": 102.0,
+      "stage2_relative_mm": 68.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        34.0,
+        295.0
+      ],
+      "stage2_interval_mm": [
+        102.0,
+        363.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 34.0,
+        "stage1_proximal_retraction_sheave": 34.0,
+        "stage1_distal_extension_sheave": 295.0,
+        "stage2_proximal_extension_anchor": 102.0,
+        "stage2_distal_retraction_anchor": 363.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 35.0,
+      "stage2_absolute_mm": 105.0,
+      "stage2_relative_mm": 70.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        35.0,
+        296.0
+      ],
+      "stage2_interval_mm": [
+        105.0,
+        366.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 35.0,
+        "stage1_proximal_retraction_sheave": 35.0,
+        "stage1_distal_extension_sheave": 296.0,
+        "stage2_proximal_extension_anchor": 105.0,
+        "stage2_distal_retraction_anchor": 366.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 36.0,
+      "stage2_absolute_mm": 108.0,
+      "stage2_relative_mm": 72.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        36.0,
+        297.0
+      ],
+      "stage2_interval_mm": [
+        108.0,
+        369.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 36.0,
+        "stage1_proximal_retraction_sheave": 36.0,
+        "stage1_distal_extension_sheave": 297.0,
+        "stage2_proximal_extension_anchor": 108.0,
+        "stage2_distal_retraction_anchor": 369.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 37.0,
+      "stage2_absolute_mm": 111.0,
+      "stage2_relative_mm": 74.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        37.0,
+        298.0
+      ],
+      "stage2_interval_mm": [
+        111.0,
+        372.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 37.0,
+        "stage1_proximal_retraction_sheave": 37.0,
+        "stage1_distal_extension_sheave": 298.0,
+        "stage2_proximal_extension_anchor": 111.0,
+        "stage2_distal_retraction_anchor": 372.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 38.0,
+      "stage2_absolute_mm": 114.0,
+      "stage2_relative_mm": 76.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        38.0,
+        299.0
+      ],
+      "stage2_interval_mm": [
+        114.0,
+        375.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 38.0,
+        "stage1_proximal_retraction_sheave": 38.0,
+        "stage1_distal_extension_sheave": 299.0,
+        "stage2_proximal_extension_anchor": 114.0,
+        "stage2_distal_retraction_anchor": 375.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 39.0,
+      "stage2_absolute_mm": 117.0,
+      "stage2_relative_mm": 78.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        39.0,
+        300.0
+      ],
+      "stage2_interval_mm": [
+        117.0,
+        378.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 39.0,
+        "stage1_proximal_retraction_sheave": 39.0,
+        "stage1_distal_extension_sheave": 300.0,
+        "stage2_proximal_extension_anchor": 117.0,
+        "stage2_distal_retraction_anchor": 378.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 40.0,
+      "stage2_absolute_mm": 120.0,
+      "stage2_relative_mm": 80.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        40.0,
+        301.0
+      ],
+      "stage2_interval_mm": [
+        120.0,
+        381.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 40.0,
+        "stage1_proximal_retraction_sheave": 40.0,
+        "stage1_distal_extension_sheave": 301.0,
+        "stage2_proximal_extension_anchor": 120.0,
+        "stage2_distal_retraction_anchor": 381.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 41.0,
+      "stage2_absolute_mm": 123.0,
+      "stage2_relative_mm": 82.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        41.0,
+        302.0
+      ],
+      "stage2_interval_mm": [
+        123.0,
+        384.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 41.0,
+        "stage1_proximal_retraction_sheave": 41.0,
+        "stage1_distal_extension_sheave": 302.0,
+        "stage2_proximal_extension_anchor": 123.0,
+        "stage2_distal_retraction_anchor": 384.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 42.0,
+      "stage2_absolute_mm": 126.0,
+      "stage2_relative_mm": 84.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        42.0,
+        303.0
+      ],
+      "stage2_interval_mm": [
+        126.0,
+        387.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 42.0,
+        "stage1_proximal_retraction_sheave": 42.0,
+        "stage1_distal_extension_sheave": 303.0,
+        "stage2_proximal_extension_anchor": 126.0,
+        "stage2_distal_retraction_anchor": 387.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 43.0,
+      "stage2_absolute_mm": 129.0,
+      "stage2_relative_mm": 86.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        43.0,
+        304.0
+      ],
+      "stage2_interval_mm": [
+        129.0,
+        390.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 43.0,
+        "stage1_proximal_retraction_sheave": 43.0,
+        "stage1_distal_extension_sheave": 304.0,
+        "stage2_proximal_extension_anchor": 129.0,
+        "stage2_distal_retraction_anchor": 390.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 44.0,
+      "stage2_absolute_mm": 132.0,
+      "stage2_relative_mm": 88.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        44.0,
+        305.0
+      ],
+      "stage2_interval_mm": [
+        132.0,
+        393.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 44.0,
+        "stage1_proximal_retraction_sheave": 44.0,
+        "stage1_distal_extension_sheave": 305.0,
+        "stage2_proximal_extension_anchor": 132.0,
+        "stage2_distal_retraction_anchor": 393.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 45.0,
+      "stage2_absolute_mm": 135.0,
+      "stage2_relative_mm": 90.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        45.0,
+        306.0
+      ],
+      "stage2_interval_mm": [
+        135.0,
+        396.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 45.0,
+        "stage1_proximal_retraction_sheave": 45.0,
+        "stage1_distal_extension_sheave": 306.0,
+        "stage2_proximal_extension_anchor": 135.0,
+        "stage2_distal_retraction_anchor": 396.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 46.0,
+      "stage2_absolute_mm": 138.0,
+      "stage2_relative_mm": 92.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        46.0,
+        307.0
+      ],
+      "stage2_interval_mm": [
+        138.0,
+        399.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 46.0,
+        "stage1_proximal_retraction_sheave": 46.0,
+        "stage1_distal_extension_sheave": 307.0,
+        "stage2_proximal_extension_anchor": 138.0,
+        "stage2_distal_retraction_anchor": 399.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 47.0,
+      "stage2_absolute_mm": 141.0,
+      "stage2_relative_mm": 94.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        47.0,
+        308.0
+      ],
+      "stage2_interval_mm": [
+        141.0,
+        402.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 47.0,
+        "stage1_proximal_retraction_sheave": 47.0,
+        "stage1_distal_extension_sheave": 308.0,
+        "stage2_proximal_extension_anchor": 141.0,
+        "stage2_distal_retraction_anchor": 402.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 48.0,
+      "stage2_absolute_mm": 144.0,
+      "stage2_relative_mm": 96.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        48.0,
+        309.0
+      ],
+      "stage2_interval_mm": [
+        144.0,
+        405.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 48.0,
+        "stage1_proximal_retraction_sheave": 48.0,
+        "stage1_distal_extension_sheave": 309.0,
+        "stage2_proximal_extension_anchor": 144.0,
+        "stage2_distal_retraction_anchor": 405.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 49.0,
+      "stage2_absolute_mm": 147.0,
+      "stage2_relative_mm": 98.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        49.0,
+        310.0
+      ],
+      "stage2_interval_mm": [
+        147.0,
+        408.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 49.0,
+        "stage1_proximal_retraction_sheave": 49.0,
+        "stage1_distal_extension_sheave": 310.0,
+        "stage2_proximal_extension_anchor": 147.0,
+        "stage2_distal_retraction_anchor": 408.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 50.0,
+      "stage2_absolute_mm": 150.0,
+      "stage2_relative_mm": 100.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        50.0,
+        311.0
+      ],
+      "stage2_interval_mm": [
+        150.0,
+        411.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 50.0,
+        "stage1_proximal_retraction_sheave": 50.0,
+        "stage1_distal_extension_sheave": 311.0,
+        "stage2_proximal_extension_anchor": 150.0,
+        "stage2_distal_retraction_anchor": 411.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 51.0,
+      "stage2_absolute_mm": 153.0,
+      "stage2_relative_mm": 102.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        51.0,
+        312.0
+      ],
+      "stage2_interval_mm": [
+        153.0,
+        414.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 51.0,
+        "stage1_proximal_retraction_sheave": 51.0,
+        "stage1_distal_extension_sheave": 312.0,
+        "stage2_proximal_extension_anchor": 153.0,
+        "stage2_distal_retraction_anchor": 414.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 52.0,
+      "stage2_absolute_mm": 156.0,
+      "stage2_relative_mm": 104.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        52.0,
+        313.0
+      ],
+      "stage2_interval_mm": [
+        156.0,
+        417.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 52.0,
+        "stage1_proximal_retraction_sheave": 52.0,
+        "stage1_distal_extension_sheave": 313.0,
+        "stage2_proximal_extension_anchor": 156.0,
+        "stage2_distal_retraction_anchor": 417.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 53.0,
+      "stage2_absolute_mm": 159.0,
+      "stage2_relative_mm": 106.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        53.0,
+        314.0
+      ],
+      "stage2_interval_mm": [
+        159.0,
+        420.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 53.0,
+        "stage1_proximal_retraction_sheave": 53.0,
+        "stage1_distal_extension_sheave": 314.0,
+        "stage2_proximal_extension_anchor": 159.0,
+        "stage2_distal_retraction_anchor": 420.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 54.0,
+      "stage2_absolute_mm": 162.0,
+      "stage2_relative_mm": 108.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        54.0,
+        315.0
+      ],
+      "stage2_interval_mm": [
+        162.0,
+        423.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 54.0,
+        "stage1_proximal_retraction_sheave": 54.0,
+        "stage1_distal_extension_sheave": 315.0,
+        "stage2_proximal_extension_anchor": 162.0,
+        "stage2_distal_retraction_anchor": 423.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 55.0,
+      "stage2_absolute_mm": 165.0,
+      "stage2_relative_mm": 110.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        55.0,
+        316.0
+      ],
+      "stage2_interval_mm": [
+        165.0,
+        426.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 55.0,
+        "stage1_proximal_retraction_sheave": 55.0,
+        "stage1_distal_extension_sheave": 316.0,
+        "stage2_proximal_extension_anchor": 165.0,
+        "stage2_distal_retraction_anchor": 426.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 56.0,
+      "stage2_absolute_mm": 168.0,
+      "stage2_relative_mm": 112.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        56.0,
+        317.0
+      ],
+      "stage2_interval_mm": [
+        168.0,
+        429.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 56.0,
+        "stage1_proximal_retraction_sheave": 56.0,
+        "stage1_distal_extension_sheave": 317.0,
+        "stage2_proximal_extension_anchor": 168.0,
+        "stage2_distal_retraction_anchor": 429.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 57.0,
+      "stage2_absolute_mm": 171.0,
+      "stage2_relative_mm": 114.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        57.0,
+        318.0
+      ],
+      "stage2_interval_mm": [
+        171.0,
+        432.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 57.0,
+        "stage1_proximal_retraction_sheave": 57.0,
+        "stage1_distal_extension_sheave": 318.0,
+        "stage2_proximal_extension_anchor": 171.0,
+        "stage2_distal_retraction_anchor": 432.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 58.0,
+      "stage2_absolute_mm": 174.0,
+      "stage2_relative_mm": 116.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        58.0,
+        319.0
+      ],
+      "stage2_interval_mm": [
+        174.0,
+        435.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 58.0,
+        "stage1_proximal_retraction_sheave": 58.0,
+        "stage1_distal_extension_sheave": 319.0,
+        "stage2_proximal_extension_anchor": 174.0,
+        "stage2_distal_retraction_anchor": 435.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 59.0,
+      "stage2_absolute_mm": 177.0,
+      "stage2_relative_mm": 118.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        59.0,
+        320.0
+      ],
+      "stage2_interval_mm": [
+        177.0,
+        438.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 59.0,
+        "stage1_proximal_retraction_sheave": 59.0,
+        "stage1_distal_extension_sheave": 320.0,
+        "stage2_proximal_extension_anchor": 177.0,
+        "stage2_distal_retraction_anchor": 438.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 60.0,
+      "stage2_absolute_mm": 180.0,
+      "stage2_relative_mm": 120.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        60.0,
+        321.0
+      ],
+      "stage2_interval_mm": [
+        180.0,
+        441.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 60.0,
+        "stage1_proximal_retraction_sheave": 60.0,
+        "stage1_distal_extension_sheave": 321.0,
+        "stage2_proximal_extension_anchor": 180.0,
+        "stage2_distal_retraction_anchor": 441.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 61.0,
+      "stage2_absolute_mm": 183.0,
+      "stage2_relative_mm": 122.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        61.0,
+        322.0
+      ],
+      "stage2_interval_mm": [
+        183.0,
+        444.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 61.0,
+        "stage1_proximal_retraction_sheave": 61.0,
+        "stage1_distal_extension_sheave": 322.0,
+        "stage2_proximal_extension_anchor": 183.0,
+        "stage2_distal_retraction_anchor": 444.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 62.0,
+      "stage2_absolute_mm": 186.0,
+      "stage2_relative_mm": 124.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        62.0,
+        323.0
+      ],
+      "stage2_interval_mm": [
+        186.0,
+        447.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 62.0,
+        "stage1_proximal_retraction_sheave": 62.0,
+        "stage1_distal_extension_sheave": 323.0,
+        "stage2_proximal_extension_anchor": 186.0,
+        "stage2_distal_retraction_anchor": 447.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 63.0,
+      "stage2_absolute_mm": 189.0,
+      "stage2_relative_mm": 126.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        63.0,
+        324.0
+      ],
+      "stage2_interval_mm": [
+        189.0,
+        450.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 63.0,
+        "stage1_proximal_retraction_sheave": 63.0,
+        "stage1_distal_extension_sheave": 324.0,
+        "stage2_proximal_extension_anchor": 189.0,
+        "stage2_distal_retraction_anchor": 450.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 64.0,
+      "stage2_absolute_mm": 192.0,
+      "stage2_relative_mm": 128.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        64.0,
+        325.0
+      ],
+      "stage2_interval_mm": [
+        192.0,
+        453.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 64.0,
+        "stage1_proximal_retraction_sheave": 64.0,
+        "stage1_distal_extension_sheave": 325.0,
+        "stage2_proximal_extension_anchor": 192.0,
+        "stage2_distal_retraction_anchor": 453.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 65.0,
+      "stage2_absolute_mm": 195.0,
+      "stage2_relative_mm": 130.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        65.0,
+        326.0
+      ],
+      "stage2_interval_mm": [
+        195.0,
+        456.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 65.0,
+        "stage1_proximal_retraction_sheave": 65.0,
+        "stage1_distal_extension_sheave": 326.0,
+        "stage2_proximal_extension_anchor": 195.0,
+        "stage2_distal_retraction_anchor": 456.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 66.0,
+      "stage2_absolute_mm": 198.0,
+      "stage2_relative_mm": 132.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        66.0,
+        327.0
+      ],
+      "stage2_interval_mm": [
+        198.0,
+        459.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 66.0,
+        "stage1_proximal_retraction_sheave": 66.0,
+        "stage1_distal_extension_sheave": 327.0,
+        "stage2_proximal_extension_anchor": 198.0,
+        "stage2_distal_retraction_anchor": 459.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 67.0,
+      "stage2_absolute_mm": 201.0,
+      "stage2_relative_mm": 134.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        67.0,
+        328.0
+      ],
+      "stage2_interval_mm": [
+        201.0,
+        462.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 67.0,
+        "stage1_proximal_retraction_sheave": 67.0,
+        "stage1_distal_extension_sheave": 328.0,
+        "stage2_proximal_extension_anchor": 201.0,
+        "stage2_distal_retraction_anchor": 462.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 68.0,
+      "stage2_absolute_mm": 204.0,
+      "stage2_relative_mm": 136.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        68.0,
+        329.0
+      ],
+      "stage2_interval_mm": [
+        204.0,
+        465.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 68.0,
+        "stage1_proximal_retraction_sheave": 68.0,
+        "stage1_distal_extension_sheave": 329.0,
+        "stage2_proximal_extension_anchor": 204.0,
+        "stage2_distal_retraction_anchor": 465.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 69.0,
+      "stage2_absolute_mm": 207.0,
+      "stage2_relative_mm": 138.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        69.0,
+        330.0
+      ],
+      "stage2_interval_mm": [
+        207.0,
+        468.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 69.0,
+        "stage1_proximal_retraction_sheave": 69.0,
+        "stage1_distal_extension_sheave": 330.0,
+        "stage2_proximal_extension_anchor": 207.0,
+        "stage2_distal_retraction_anchor": 468.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 70.0,
+      "stage2_absolute_mm": 210.0,
+      "stage2_relative_mm": 140.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        70.0,
+        331.0
+      ],
+      "stage2_interval_mm": [
+        210.0,
+        471.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 70.0,
+        "stage1_proximal_retraction_sheave": 70.0,
+        "stage1_distal_extension_sheave": 331.0,
+        "stage2_proximal_extension_anchor": 210.0,
+        "stage2_distal_retraction_anchor": 471.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 71.0,
+      "stage2_absolute_mm": 213.0,
+      "stage2_relative_mm": 142.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        71.0,
+        332.0
+      ],
+      "stage2_interval_mm": [
+        213.0,
+        474.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 71.0,
+        "stage1_proximal_retraction_sheave": 71.0,
+        "stage1_distal_extension_sheave": 332.0,
+        "stage2_proximal_extension_anchor": 213.0,
+        "stage2_distal_retraction_anchor": 474.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 72.0,
+      "stage2_absolute_mm": 216.0,
+      "stage2_relative_mm": 144.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        72.0,
+        333.0
+      ],
+      "stage2_interval_mm": [
+        216.0,
+        477.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 72.0,
+        "stage1_proximal_retraction_sheave": 72.0,
+        "stage1_distal_extension_sheave": 333.0,
+        "stage2_proximal_extension_anchor": 216.0,
+        "stage2_distal_retraction_anchor": 477.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 73.0,
+      "stage2_absolute_mm": 219.0,
+      "stage2_relative_mm": 146.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        73.0,
+        334.0
+      ],
+      "stage2_interval_mm": [
+        219.0,
+        480.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 73.0,
+        "stage1_proximal_retraction_sheave": 73.0,
+        "stage1_distal_extension_sheave": 334.0,
+        "stage2_proximal_extension_anchor": 219.0,
+        "stage2_distal_retraction_anchor": 480.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 74.0,
+      "stage2_absolute_mm": 222.0,
+      "stage2_relative_mm": 148.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        74.0,
+        335.0
+      ],
+      "stage2_interval_mm": [
+        222.0,
+        483.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 74.0,
+        "stage1_proximal_retraction_sheave": 74.0,
+        "stage1_distal_extension_sheave": 335.0,
+        "stage2_proximal_extension_anchor": 222.0,
+        "stage2_distal_retraction_anchor": 483.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 75.0,
+      "stage2_absolute_mm": 225.0,
+      "stage2_relative_mm": 150.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        75.0,
+        336.0
+      ],
+      "stage2_interval_mm": [
+        225.0,
+        486.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 75.0,
+        "stage1_proximal_retraction_sheave": 75.0,
+        "stage1_distal_extension_sheave": 336.0,
+        "stage2_proximal_extension_anchor": 225.0,
+        "stage2_distal_retraction_anchor": 486.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 76.0,
+      "stage2_absolute_mm": 228.0,
+      "stage2_relative_mm": 152.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        76.0,
+        337.0
+      ],
+      "stage2_interval_mm": [
+        228.0,
+        489.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 76.0,
+        "stage1_proximal_retraction_sheave": 76.0,
+        "stage1_distal_extension_sheave": 337.0,
+        "stage2_proximal_extension_anchor": 228.0,
+        "stage2_distal_retraction_anchor": 489.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 77.0,
+      "stage2_absolute_mm": 231.0,
+      "stage2_relative_mm": 154.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        77.0,
+        338.0
+      ],
+      "stage2_interval_mm": [
+        231.0,
+        492.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 77.0,
+        "stage1_proximal_retraction_sheave": 77.0,
+        "stage1_distal_extension_sheave": 338.0,
+        "stage2_proximal_extension_anchor": 231.0,
+        "stage2_distal_retraction_anchor": 492.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 78.0,
+      "stage2_absolute_mm": 234.0,
+      "stage2_relative_mm": 156.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        78.0,
+        339.0
+      ],
+      "stage2_interval_mm": [
+        234.0,
+        495.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 78.0,
+        "stage1_proximal_retraction_sheave": 78.0,
+        "stage1_distal_extension_sheave": 339.0,
+        "stage2_proximal_extension_anchor": 234.0,
+        "stage2_distal_retraction_anchor": 495.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 79.0,
+      "stage2_absolute_mm": 237.0,
+      "stage2_relative_mm": 158.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        79.0,
+        340.0
+      ],
+      "stage2_interval_mm": [
+        237.0,
+        498.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 79.0,
+        "stage1_proximal_retraction_sheave": 79.0,
+        "stage1_distal_extension_sheave": 340.0,
+        "stage2_proximal_extension_anchor": 237.0,
+        "stage2_distal_retraction_anchor": 498.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 80.0,
+      "stage2_absolute_mm": 240.0,
+      "stage2_relative_mm": 160.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        80.0,
+        341.0
+      ],
+      "stage2_interval_mm": [
+        240.0,
+        501.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 80.0,
+        "stage1_proximal_retraction_sheave": 80.0,
+        "stage1_distal_extension_sheave": 341.0,
+        "stage2_proximal_extension_anchor": 240.0,
+        "stage2_distal_retraction_anchor": 501.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 81.0,
+      "stage2_absolute_mm": 243.0,
+      "stage2_relative_mm": 162.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        81.0,
+        342.0
+      ],
+      "stage2_interval_mm": [
+        243.0,
+        504.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 81.0,
+        "stage1_proximal_retraction_sheave": 81.0,
+        "stage1_distal_extension_sheave": 342.0,
+        "stage2_proximal_extension_anchor": 243.0,
+        "stage2_distal_retraction_anchor": 504.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 82.0,
+      "stage2_absolute_mm": 246.0,
+      "stage2_relative_mm": 164.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        82.0,
+        343.0
+      ],
+      "stage2_interval_mm": [
+        246.0,
+        507.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 82.0,
+        "stage1_proximal_retraction_sheave": 82.0,
+        "stage1_distal_extension_sheave": 343.0,
+        "stage2_proximal_extension_anchor": 246.0,
+        "stage2_distal_retraction_anchor": 507.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 83.0,
+      "stage2_absolute_mm": 249.0,
+      "stage2_relative_mm": 166.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        83.0,
+        344.0
+      ],
+      "stage2_interval_mm": [
+        249.0,
+        510.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 83.0,
+        "stage1_proximal_retraction_sheave": 83.0,
+        "stage1_distal_extension_sheave": 344.0,
+        "stage2_proximal_extension_anchor": 249.0,
+        "stage2_distal_retraction_anchor": 510.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 84.0,
+      "stage2_absolute_mm": 252.0,
+      "stage2_relative_mm": 168.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        84.0,
+        345.0
+      ],
+      "stage2_interval_mm": [
+        252.0,
+        513.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 84.0,
+        "stage1_proximal_retraction_sheave": 84.0,
+        "stage1_distal_extension_sheave": 345.0,
+        "stage2_proximal_extension_anchor": 252.0,
+        "stage2_distal_retraction_anchor": 513.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 85.0,
+      "stage2_absolute_mm": 255.0,
+      "stage2_relative_mm": 170.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        85.0,
+        346.0
+      ],
+      "stage2_interval_mm": [
+        255.0,
+        516.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 85.0,
+        "stage1_proximal_retraction_sheave": 85.0,
+        "stage1_distal_extension_sheave": 346.0,
+        "stage2_proximal_extension_anchor": 255.0,
+        "stage2_distal_retraction_anchor": 516.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 86.0,
+      "stage2_absolute_mm": 258.0,
+      "stage2_relative_mm": 172.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        86.0,
+        347.0
+      ],
+      "stage2_interval_mm": [
+        258.0,
+        519.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 86.0,
+        "stage1_proximal_retraction_sheave": 86.0,
+        "stage1_distal_extension_sheave": 347.0,
+        "stage2_proximal_extension_anchor": 258.0,
+        "stage2_distal_retraction_anchor": 519.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 87.0,
+      "stage2_absolute_mm": 261.0,
+      "stage2_relative_mm": 174.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        87.0,
+        348.0
+      ],
+      "stage2_interval_mm": [
+        261.0,
+        522.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 87.0,
+        "stage1_proximal_retraction_sheave": 87.0,
+        "stage1_distal_extension_sheave": 348.0,
+        "stage2_proximal_extension_anchor": 261.0,
+        "stage2_distal_retraction_anchor": 522.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 88.0,
+      "stage2_absolute_mm": 264.0,
+      "stage2_relative_mm": 176.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        88.0,
+        349.0
+      ],
+      "stage2_interval_mm": [
+        264.0,
+        525.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 88.0,
+        "stage1_proximal_retraction_sheave": 88.0,
+        "stage1_distal_extension_sheave": 349.0,
+        "stage2_proximal_extension_anchor": 264.0,
+        "stage2_distal_retraction_anchor": 525.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 89.0,
+      "stage2_absolute_mm": 267.0,
+      "stage2_relative_mm": 178.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        89.0,
+        350.0
+      ],
+      "stage2_interval_mm": [
+        267.0,
+        528.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 89.0,
+        "stage1_proximal_retraction_sheave": 89.0,
+        "stage1_distal_extension_sheave": 350.0,
+        "stage2_proximal_extension_anchor": 267.0,
+        "stage2_distal_retraction_anchor": 528.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 90.0,
+      "stage2_absolute_mm": 270.0,
+      "stage2_relative_mm": 180.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        90.0,
+        351.0
+      ],
+      "stage2_interval_mm": [
+        270.0,
+        531.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 90.0,
+        "stage1_proximal_retraction_sheave": 90.0,
+        "stage1_distal_extension_sheave": 351.0,
+        "stage2_proximal_extension_anchor": 270.0,
+        "stage2_distal_retraction_anchor": 531.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 91.0,
+      "stage2_absolute_mm": 273.0,
+      "stage2_relative_mm": 182.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        91.0,
+        352.0
+      ],
+      "stage2_interval_mm": [
+        273.0,
+        534.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 91.0,
+        "stage1_proximal_retraction_sheave": 91.0,
+        "stage1_distal_extension_sheave": 352.0,
+        "stage2_proximal_extension_anchor": 273.0,
+        "stage2_distal_retraction_anchor": 534.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 92.0,
+      "stage2_absolute_mm": 276.0,
+      "stage2_relative_mm": 184.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        92.0,
+        353.0
+      ],
+      "stage2_interval_mm": [
+        276.0,
+        537.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 92.0,
+        "stage1_proximal_retraction_sheave": 92.0,
+        "stage1_distal_extension_sheave": 353.0,
+        "stage2_proximal_extension_anchor": 276.0,
+        "stage2_distal_retraction_anchor": 537.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 93.0,
+      "stage2_absolute_mm": 279.0,
+      "stage2_relative_mm": 186.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        93.0,
+        354.0
+      ],
+      "stage2_interval_mm": [
+        279.0,
+        540.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 93.0,
+        "stage1_proximal_retraction_sheave": 93.0,
+        "stage1_distal_extension_sheave": 354.0,
+        "stage2_proximal_extension_anchor": 279.0,
+        "stage2_distal_retraction_anchor": 540.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 94.0,
+      "stage2_absolute_mm": 282.0,
+      "stage2_relative_mm": 188.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        94.0,
+        355.0
+      ],
+      "stage2_interval_mm": [
+        282.0,
+        543.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 94.0,
+        "stage1_proximal_retraction_sheave": 94.0,
+        "stage1_distal_extension_sheave": 355.0,
+        "stage2_proximal_extension_anchor": 282.0,
+        "stage2_distal_retraction_anchor": 543.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 95.0,
+      "stage2_absolute_mm": 285.0,
+      "stage2_relative_mm": 190.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        95.0,
+        356.0
+      ],
+      "stage2_interval_mm": [
+        285.0,
+        546.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 95.0,
+        "stage1_proximal_retraction_sheave": 95.0,
+        "stage1_distal_extension_sheave": 356.0,
+        "stage2_proximal_extension_anchor": 285.0,
+        "stage2_distal_retraction_anchor": 546.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    },
+    {
+      "stage1_mm": 96.0,
+      "stage2_absolute_mm": 288.0,
+      "stage2_relative_mm": 192.0,
+      "root_interval_mm": [
+        0.0,
+        149.0
+      ],
+      "stage1_interval_mm": [
+        96.0,
+        357.0
+      ],
+      "stage2_interval_mm": [
+        288.0,
+        549.0
+      ],
+      "moving_points_mm": {
+        "stage1_proximal_extension_anchor": 96.0,
+        "stage1_proximal_retraction_sheave": 96.0,
+        "stage1_distal_extension_sheave": 357.0,
+        "stage2_proximal_extension_anchor": 288.0,
+        "stage2_distal_retraction_anchor": 549.0
+      },
+      "access_checks": {
+        "stage1_proximal_extension_anchor_inside_root": true,
+        "stage1_proximal_retraction_sheave_inside_root": true,
+        "stage1_distal_extension_sheave_outside_root": true,
+        "stage2_proximal_extension_anchor_inside_stage1": true,
+        "stage2_distal_retraction_anchor_at_or_beyond_stage1_distal_mouth": true
+      }
+    }
+  ]
+}
