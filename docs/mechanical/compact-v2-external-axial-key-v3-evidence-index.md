@@ -1,3 +1,9 @@
+## Root-flare evidence and decision register
+
+- Decision note: `docs/mechanical/compact-v2-external-axial-key-root-flare-decision-record-v1.md`
+- Aggregator/report: `assemble_compact_v2_external_axial_key_root_flare_decision_record_v1.py` / `cad/reports/robot/compact_v2_external_axial_key_root_flare_decision_record_v1.json`
+- Tests: `test_compact_v2_external_axial_key_root_flare_decision_record_v1.py`
+
 # Compact V2 — V3 external axial-key evidence index
 
 This page collects the V3 cheek/cap interlock geometry, verification artefacts and follow-on sensitivity studies. All V3 items remain study-only: no structural release, loaded motion, vehicle lifting or manufacturing release is authorized.
