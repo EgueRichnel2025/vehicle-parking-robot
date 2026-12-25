@@ -64,6 +64,8 @@ For an illustrative ±0.01 mm per-feature XY position band, ±0.01 mm mortise-si
 
 The rounded-root-flare V2 concept is now subject to an explicit source/scene provenance gate (`ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`); the earlier under-sampled contour cannot be treated as a validated rounded rectangle. Any report with a mismatched scene hash is stale. See `compact-v2-external-axial-key-rounded-root-flare-profile-integrity-v1.md`.
 
+The sharp-sided V1 root-flare workstreams and the separately gated rounded V2 profile are consolidated in `compact-v2-external-axial-key-root-flare-decision-record-v1.md`. The register distinguishes geometric verification, analytical load sensitivity and the absence of structural/manufacturing release.
+
 ## Follow-on V3 fit, contact and tool-access screens
 
 The geometry revision has since received several independent sensitivity studies. They are retained as screening evidence, not design release:
