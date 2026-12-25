@@ -46,6 +46,14 @@ Rounded-corner successor concept V2:
 - Vehicle proxy tests: `test_compact_v2_external_axial_key_rounded_root_flare_vehicle_envelope_v1.py`
 - Vehicle proxy note: `compact-v2-external-axial-key-rounded-root-flare-vehicle-envelope-v1.md`
 
+## Sharp-sided tapered-root-flare geometric size variation
+
+- Design note: `compact-v2-external-axial-key-tapered-root-flare-geometry-variation-v1.md`
+- Screen: `screen_compact_v2_external_axial_key_tapered_root_flare_geometry_variation_v1.py`
+- JSON/CSV: `compact_v2_external_axial_key_tapered_root_flare_geometry_variation_v1.json` and `.csv`
+- Tests: `test_compact_v2_external_axial_key_tapered_root_flare_geometry_variation_v1.py`
+- 14,580 geometry-derived per-tongue load-sharing combinations; tolerance factors are illustrative, not production values.
+
 ## Sharp-sided tapered-root-flare anisotropic beam sensitivity
 
 - Design note: `compact-v2-external-axial-key-tapered-root-flare-anisotropic-load-share-v1.md`
