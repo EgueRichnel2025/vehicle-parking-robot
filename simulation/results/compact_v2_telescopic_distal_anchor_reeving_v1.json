@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_distal_anchor_reeving_v1",
+  "status": "DISTAL_MOVING_ATTACHMENTS_ACCESSIBLE_3_TO_1_KINEMATICS_PROVEN_FIXED_BLOCK_PACKAGE_OPEN_STUDY_ONLY",
+  "motion": {
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "stage2_absolute_stroke_mm": 288.0,
+    "constraint": "x2=3*x1",
+    "profile": "simultaneous Stage 1 and Stage 2 motion",
+    "not_equivalent_to_previous_sequential_motion_profile": true
+  },
+  "route_geometry_mm": {
+    "stage1_length": 261.0,
+    "stage2_length": 261.0,
+    "root_length": 149.0,
+    "root_fixed_sheave": 149.0,
+    "fixed_extension_multigroove_block": 400.0,
+    "fixed_retraction_multigroove_block": 600.0,
+    "stage1_moving_block_position": "x1+261mm (distal Stage-1 end)",
+    "stage2_moving_anchor_position": "x2+261mm (distal Stage-2 end)"
+  },
+  "extension_path": {
+    "route": [
+      "Stage-2 distal anchor at x2+261",
+      "root fixed sheave at149",
+      "fixed extension block at400",
+      "three reeved strands between fixed block at400 and Stage-1 distal moving block at x1+261"
+    ],
+    "equation_mm": "(x2+261-149) + (400-149) + 3*(400-(x1+261)) = x2 - 3*x1 + 780",
+    "fixed_length_constraint": "x2=3*x1",
+    "total_variable_length_at_stow_mm": 780.0,
+    "total_variable_length_at_full_extension_mm": 780.0,
+    "max_length_variation_mm": 0.0,
+    "minimum_stage1_three_strand_span_mm": 43.0
+  },
+  "retraction_path": {
+    "route": [
+      "Stage-2 distal anchor at x2+261",
+      "fixed retraction block at600",
+      "root fixed block at149",
+      "three reeved strands between root block at149 and Stage-1 distal moving block at x1+261"
+    ],
+    "equation_mm": "(600-(x2+261)) + (600-149) + 3*((x1+261)-149) = 3*x1 - x2 + 1126",
+    "fixed_length_constraint": "x2=3*x1",
+    "total_variable_length_at_stow_mm": 1126.0,
+    "total_variable_length_at_full_extension_mm": 1126.0,
+    "max_length_variation_mm": 0.0,
+    "minimum_stage2_to_fixed_retraction_block_span_mm": 51.0
+  },
+  "distal_attachment_accessibility": {
+    "stage1_distal_attachment_axial_interval_mm": [
+      261.0,
+      357.0
+    ],
+    "stage1_minimum_exposure_beyond_root_distal_face_mm": 112.0,
+    "stage2_distal_attachment_axial_interval_mm": [
+      261.0,
+      549.0
+    ],
+    "stage2_minimum_exposure_beyond_stage1_distal_mouth_mm": 0.0,
+    "stage2_distal_attachment_moves_outboard_of_stage1_distal_mouth_after_stroke_starts": true,
+    "no_proximal_anchor_inside_root_or_stage1_channel_required": true,
+    "three_strand_stage1_moving_block_and_stage2_anchor_can_mount_at_distal_ends_in_principle": true
+  },
+  "fixed_support_reach": {
+    "extension_fixed_block_x_mm": 400.0,
+    "extension_block_beyond_root_distal_face_mm": 251.0,
+    "extension_block_beyond_fully_extended_stage1_tip_mm": 43.0,
+    "retraction_fixed_block_x_mm": 600.0,
+    "retraction_block_beyond_root_distal_face_mm": 451.0,
+    "retraction_block_beyond_fully_extended_stage2_tip_mm": 51.0,
+    "warning": "These stationary pulley blocks are far beyond the root beam; a chassis-fixed support structure and its full-vehicle clearance must be proven."
+  },
+  "screen_results": {
+    "samples": 97,
+    "max_extension_length_variation_mm": 0.0,
+    "max_retraction_length_variation_mm": 0.0,
+    "minimum_root_stage1_overlap_mm": 53.0,
+    "minimum_stage1_stage2_overlap_mm": 69.0,
+    "minimum_extension_stage1_span_mm": 43.0,
+    "minimum_retraction_stage2_span_mm": 51.0,
+    "all_variable_spans_positive": true,
+    "both_paths_impose_3_to_1_absolute_motion": true
+  },
+  "mechanical_force_ratio": {
+    "stage1_reaction_per_stage2_cable_tension": 3.0,
+    "stage2_output_per_cable_tension": 1.0,
+    "stage1_actuator_load_implication": "root-side Stage-1 actuator must be sized against approximately 3*T reaction plus losses"
+  },
+  "required_next_checks": [
+    "Model a three-groove fixed/moving reeving block at x400 and x600, with two Stage-1 sheaves and dead-end anchors at the Stage-1 distal end.",
+    "Prove that the stationary fixed block supports can be mounted to the chassis while remaining fixed relative to the root frame; their 400/600 mm axial reach may be an integration blocker.",
+    "Build a complete 3D rope centreline with wrap arcs, groove fleet angles, a separate return lane and rope crossover transfer.",
+    "Run a full vehicle swept clearance screen for the stationary support booms, sheaves, cable runs and distal moving blocks.",
+    "Prove anchor bracket access/fastening at the distal ends and evaluate Stage-1/Stage-2 distal block collision with tyre contact pad and stop locks.",
+    "Size rope tension, sheave bearings, cable fatigue, anchors and root-side Stage-1 actuator from the real load envelope."
+  ],
+  "authorizations": {
+    "cable_architecture_selected": false,
+    "fixed_chassis_pulley_support_designed": false,
+    "wire_rope_selected": false,
+    "sheaves_and_reeving_blocks_selected": false,
+    "distal_anchors_designed": false,
+    "stage1_actuator_selected": false,
+    "full_vehicle_clearance_validated": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "This is a one-dimensional length-derivative proof, not a full continuous cable topology or CAD scene.",
+    "Three parallel strands are treated as a reeved block; the actual single-rope routing, groove count, rope crossover and end terminations are not drawn.",
+    "The fixed blocks at400 and600mm are stationary support candidates, not existing chassis attachment points.",
+    "No full vehicle clearance, motor, cable force, fatigue, sheave bearing, structural, FEA or manufacturing assessment is included."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_telescopic_distal_anchor_reeving_v1.json",
+    "sweep": "simulation/results/compact_v2_telescopic_distal_anchor_reeving_sweep_v1.csv"
+  }
+}
