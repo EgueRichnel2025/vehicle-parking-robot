@@ -38,6 +38,7 @@ This is a simultaneous-motion law, not the original sequential V2 profile. At fu
 The independent validator reopens the saved .blend file and checks:
 
 - 44 generated hardware meshes are closed, single-component and positive-volume.
+- All 44 cable/support hardware meshes are parented to the front-left yaw rotor, so they inherit its coordinate transform.
 - The Stage-1/Stage-2 carrier positions match the five round-trip poses.
 - The front-left pins match their inserted/withdrawn states at all five poses.
 - The generated hardware geometry has no AABB overlap with the 176 Mecanum meshes or 8 rail/access-cover meshes.
@@ -53,7 +54,7 @@ The static full-extension CAD scene reports:
 
 A separate dynamic proxy envelope screen reconstructs the rope paths and block envelopes at 21 frames, including the complete round trip. With the two support booms, plates, root saddle ties and return block housings included, it reports no Mecanum, rail or underbody proxy collisions. Its minima are 71.694 mm, 129.059 mm and 7.658 mm respectively.
 
-These are geometry/proxy results only. They are not measurements against a scanned production vehicle and do not establish dynamic cable sag, service tolerances or structural capacity.
+These are geometry/proxy results only. They are not measurements against a scanned production vehicle and do not establish dynamic cable sag, service tolerances or structural capacity. The current Blender source has static ±90° yaw-root orientations but no yaw animation/action or defined operating-angle range. Therefore no dynamic yaw-angle clearance sweep is claimed; the cable package only inherits the rotor transform through parenting.
 
 ## 4. Structural support is still the largest open issue
 
@@ -102,7 +103,8 @@ The 14 × 14 mm size is therefore retained as the current CAD envelope for furth
 - Dynamic envelope screen: simulation/experiments/mechanical-design/screen_compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.py and simulation/results/compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.json
 - Support stiffness screen: simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_support_boom_stiffness_v1.py and its JSON/CSV under simulation/results/
 - Support section/vehicle clearance sweep: simulation/experiments/mechanical-design/sweep_compact_v2_distal_reeving_support_boom_sections_v1.py and its JSON/CSV under simulation/results/
-- Tests: tests/test_compact_v2_telescopic_distal_anchor_vehicle_study_v1.py, tests/test_compact_v2_distal_reeving_support_boom_stiffness_v1.py
+- Yaw parenting/range audit: simulation/experiments/mechanical-design/audit_compact_v2_distal_reeving_yaw_motion_readiness_v1.py and cad/reports/robot/compact_v2_distal_reeving_yaw_motion_readiness_v1.json
+- Tests: tests/test_compact_v2_telescopic_distal_anchor_vehicle_study_v1.py, tests/test_compact_v2_distal_reeving_support_boom_stiffness_v1.py, tests/test_compact_v2_distal_reeving_yaw_motion_readiness_v1.py
 
 ## 8. Release limits
 
