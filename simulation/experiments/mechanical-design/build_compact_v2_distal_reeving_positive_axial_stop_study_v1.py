@@ -18,14 +18,14 @@ NEW_COLLECTION='97 | Positive axial stop and root reaction bracket candidate'
 
 # Dimensions in the front-left arm beam-root frame, millimetres.
 ROOT_BEAM={'x':(0.0,149.0),'y':(-27.0,27.0),'z':(-8.0,8.0)}
-CLAMP_X=(104.0,138.0)
+CLAMP_X=(100.0,140.0)
 CHEEK_NEG_Y=(-36.0,-28.0)
 CHEEK_POS_Y=(28.0,36.0)
 CHEEK_Z=(-8.0,8.0)
-BACKING_X=(0.0,38.0)
+BACKING_X=(-1.0,39.0)
 BACKING_Y=(-41.0,41.0)
 BACKING_Z=(-12.0,-8.0)
-STRAP_X=(32.0,138.0)
+STRAP_X=(32.0,140.75)
 STRAP_NEG_Y=(-40.5,-35.5)
 STRAP_POS_Y=(35.5,40.5)
 STRAP_Z=(-8.0,8.0)
@@ -227,6 +227,10 @@ def main():
     # Existing common pad/beam bolt pattern, expressed in this beam-root frame.
     pad_centres=pad['bolt_hole_centres_rotor_local_mm']
     m5_xy=[(float(p[0])-offset[0],float(p[1])-offset[1]) for p in pad_centres]
+    m5_backing_edge_distance=min(min(x-BACKING_X[0],BACKING_X[1]-x,y-BACKING_Y[0],BACKING_Y[1]-y) for x,y in m5_xy)
+    m5_beam_edge_distance=min(min(x-ROOT_BEAM['x'][0],ROOT_BEAM['x'][1]-x,y-ROOT_BEAM['y'][0],ROOT_BEAM['y'][1]-y) for x,y in m5_xy)
+    m6_cheek_edge_distance=min(min(x-CLAMP_X[0],CLAMP_X[1]-x) for x in M6_CENTRES_X)
+    m6_strap_edge_distance=min(min(x-STRAP_X[0],STRAP_X[1]-x) for x in M6_CENTRES_X)
     if len(m5_xy)!=4:raise RuntimeError(f'Expected four existing M5 pad holes, got {len(m5_xy)}')
     pitch_x=max(x for x,y in m5_xy)-min(x for x,y in m5_xy)
     pitch_y=max(y for x,y in m5_xy)-min(y for x,y in m5_xy)
@@ -288,6 +292,10 @@ def main():
       'all_new_parts_follow_front_left_rotor':all(o.parent==rotor and o.get('rotor_attached') is True for o in new_objects),
       'all_new_parts_are_study_only':all(o.get('structural_release') is False and o.get('manufacturing_release_authorized') is False for o in new_objects),
       'positive_axial_load_path_bypasses_clamp_friction':True,
+      'm5_backing_plate_edge_distance_at_least_1p5d':m5_backing_edge_distance>=1.5*5.0-0.02,
+      'm6_cheek_tapped_hole_edge_distance_at_least_1p5d':m6_cheek_edge_distance>=1.5*6.0,
+      'm6_strap_clearance_hole_edge_distance_at_least_1p5d':m6_strap_edge_distance>=1.5*6.5,
+      'inherited_m5_beam_root_edge_shortfall_is_explicit':m5_beam_edge_distance<1.5*5.0,
     }
     if not all(checks.values()):raise RuntimeError(f'Positive axial stop checks failed: {checks}; contact={contact}')
     scene['study']='compact_v2_distal_reeving_positive_axial_stop_study_v1'
@@ -306,8 +314,9 @@ def main():
       'output_scene':str(OUTPUT.relative_to(ROOT)),'output_scene_sha256':digest(OUTPUT),
       'module':'front-left only; uses current rotating root adapter pad and root beam fastener pattern',
       'root_frame_offset_to_rotor_local_mm':offset,
+      'fastener_edge_distances_mm':{'m5_backing_plate_min_centerline_to_edge':m5_backing_edge_distance,'m5_backing_plate_required_1p5d':7.5,'m5_beam_root_min_centerline_to_edge':m5_beam_edge_distance,'m5_beam_root_required_1p5d':7.5,'m5_beam_root_edge_shortfall':max(0.0,7.5-m5_beam_edge_distance),'m6_cheek_min_centerline_to_edge':m6_cheek_edge_distance,'m6_cheek_required_1p5d':9.0,'m6_strap_min_centerline_to_edge':m6_strap_edge_distance,'m6_strap_required_1p5d':9.75,'m6_screw_pitch_mm':M6_CENTRES_X[1]-M6_CENTRES_X[0],'m6_nominal_4d_pitch_mm':4.0*6.0},
       'existing_root_fastener_pattern':{'pattern':beam['root_fastener_pattern'],'hole_diameter_mm':float(beam['root_fastener_hole_diameter_mm']),'pitch_mm':[pitch_x,pitch_y],'centres_root_local_mm':[list(xy) for xy in m5_xy],'source_metadata_corrected_from':'4x_M5_clearance_32x30mm_pitch'},
-      'geometry_mm':{'root_beam_bounds':ROOT_BEAM,'backing_plate':{'x':list(BACKING_X),'y':list(BACKING_Y),'z':list(BACKING_Z)},
+      'geometry_mm':{'root_beam_bounds':ROOT_BEAM,'backing_plate':{'x':list(BACKING_X),'y':list(BACKING_Y),'z':list(BACKING_Z),'axial_length_mm':BACKING_X[1]-BACKING_X[0]},
         'side_straps':{'x':list(STRAP_X),'negative_y':list(STRAP_NEG_Y),'positive_y':list(STRAP_POS_Y),'z':list(STRAP_Z)},
         'anchor_risers':{'x':list(LUG_X),'negative_y':list(STRAP_NEG_Y),'positive_y':list(STRAP_POS_Y),'z':list(LUG_Z)},
         'clamp_cheeks':{'x':list(CLAMP_X),'negative_y':list(CHEEK_NEG_Y),'positive_y':list(CHEEK_POS_Y),'z':list(CHEEK_Z)},
@@ -330,6 +339,8 @@ def main():
         'This is a geometric positive-axial-stop candidate, not a qualified bracket or released mechanical joint.',
         'The current beam, pad and clamp are proxy geometry. The four Ø5.5 M5 mounting bores are inherited from the existing root interface study, but the real beam/pad dimensions and hole positions must be measured.',
         'M5 and M6 fastener shapes are envelopes only; no fastener grade, proof load, thread class, length standard, preload, torque, locking method or fatigue life is selected.',
+        'The inherited M5 root holes in the beam are 7.0mm from the beam edge, 0.5mm short of the generic 1.5D centreline-to-edge screening distance for a 5mm fastener.',
+        'The two M6 side screws are spaced 20mm apart (3.33D), below the generic 4D nominal spacing guidance; the packaging layout has not yet been optimized for this guideline.',
         'The M6 tap-drill geometry does not model threads; 8mm nominal thread engagement is a concept target and must be checked against actual material and thread capacity.',
         'The U bracket is modeled as one fused component; bend radii, thickness transitions, forming/weld details, residual stresses and manufacturing method are not defined.',
         'No bolt-group shear/bearing calculation, net-section check, tear-out, block shear, local pad/beam stress, bracket bending, weld analysis, fatigue or FEA is included.',

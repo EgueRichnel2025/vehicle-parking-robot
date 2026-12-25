@@ -5,13 +5,26 @@
   "input_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_root_clamp_interface_study_v1.blend",
   "input_scene_sha256": "cf7a0176f6a8497226e63ec6bffc7ebb3c466920e356c957e6496f4c93d6d745",
   "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_positive_axial_stop_study_v1.blend",
-  "output_scene_sha256": "731bc9bb0af469a61ef2ecc55b4ca21f6aa6d79d61820d7a181e30ff71a22e1a",
+  "output_scene_sha256": "f3501600b5ca5183616eec628253b4bbbbc21a538f168d60e850dc2785ca9622",
   "module": "front-left only; uses current rotating root adapter pad and root beam fastener pattern",
   "root_frame_offset_to_rotor_local_mm": [
     13.00000585615635,
     -3.999958746135235,
     17.499998211860657
   ],
+  "fastener_edge_distances_mm": {
+    "m5_backing_plate_min_centerline_to_edge": 7.999994143843651,
+    "m5_backing_plate_required_1p5d": 7.5,
+    "m5_beam_root_min_centerline_to_edge": 6.999994143843651,
+    "m5_beam_root_required_1p5d": 7.5,
+    "m5_beam_root_edge_shortfall": 0.5000058561563492,
+    "m6_cheek_min_centerline_to_edge": 10.0,
+    "m6_cheek_required_1p5d": 9.0,
+    "m6_strap_min_centerline_to_edge": 10.75,
+    "m6_strap_required_1p5d": 9.75,
+    "m6_screw_pitch_mm": 20.0,
+    "m6_nominal_4d_pitch_mm": 24.0
+  },
   "existing_root_fastener_pattern": {
     "pattern": "4x_M5_clearance_24x30mm_pitch",
     "hole_diameter_mm": 5.5,
@@ -56,8 +69,8 @@
     },
     "backing_plate": {
       "x": [
-        0.0,
-        38.0
+        -1.0,
+        39.0
       ],
       "y": [
         -41.0,
@@ -66,12 +79,13 @@
       "z": [
         -12.0,
         -8.0
-      ]
+      ],
+      "axial_length_mm": 40.0
     },
     "side_straps": {
       "x": [
         32.0,
-        138.0
+        140.75
       ],
       "negative_y": [
         -40.5,
@@ -106,8 +120,8 @@
     },
     "clamp_cheeks": {
       "x": [
-        104.0,
-        138.0
+        100.0,
+        140.0
       ],
       "negative_y": [
         -36.0,
@@ -166,22 +180,22 @@
   },
   "interface_overlaps_mm": {
     "negative_strap_to_negative_cheek_mm": {
-      "x": 33.99999971687794,
-      "y": 0.5000217333436012,
+      "x": 39.99999910593033,
+      "y": 0.5000254586338997,
       "z": 16.0
     },
     "positive_strap_to_positive_cheek_mm": {
-      "x": 33.99999226629734,
+      "x": 40.000006556510925,
       "y": 0.5000049695372581,
       "z": 16.0
     },
     "negative_riser_to_backing_plate_mm": {
-      "x": 6.0,
+      "x": 7.0,
       "y": 5.0,
       "z": 4.0
     },
     "positive_riser_to_backing_plate_mm": {
-      "x": 6.0,
+      "x": 7.0,
       "y": 5.0,
       "z": 4.0
     }
@@ -197,7 +211,11 @@
     "all_new_meshes_closed_single_component_positive_volume": true,
     "all_new_parts_follow_front_left_rotor": true,
     "all_new_parts_are_study_only": true,
-    "positive_axial_load_path_bypasses_clamp_friction": true
+    "positive_axial_load_path_bypasses_clamp_friction": true,
+    "m5_backing_plate_edge_distance_at_least_1p5d": true,
+    "m6_cheek_tapped_hole_edge_distance_at_least_1p5d": true,
+    "m6_strap_clearance_hole_edge_distance_at_least_1p5d": true,
+    "inherited_m5_beam_root_edge_shortfall_is_explicit": true
   },
   "all_checks_passed": true,
   "inventory": {
@@ -230,7 +248,7 @@
       "components": 1,
       "positive_volume": true,
       "vertices": 711,
-      "faces": 371
+      "faces": 375
     },
     "ROOT_STOP_M5_BOLT_SHAFT_1": {
       "closed_manifold": true,
@@ -398,6 +416,8 @@
     "This is a geometric positive-axial-stop candidate, not a qualified bracket or released mechanical joint.",
     "The current beam, pad and clamp are proxy geometry. The four Ø5.5 M5 mounting bores are inherited from the existing root interface study, but the real beam/pad dimensions and hole positions must be measured.",
     "M5 and M6 fastener shapes are envelopes only; no fastener grade, proof load, thread class, length standard, preload, torque, locking method or fatigue life is selected.",
+    "The inherited M5 root holes in the beam are 7.0mm from the beam edge, 0.5mm short of the generic 1.5D centreline-to-edge screening distance for a 5mm fastener.",
+    "The two M6 side screws are spaced 20mm apart (3.33D), below the generic 4D nominal spacing guidance; the packaging layout has not yet been optimized for this guideline.",
     "The M6 tap-drill geometry does not model threads; 8mm nominal thread engagement is a concept target and must be checked against actual material and thread capacity.",
     "The U bracket is modeled as one fused component; bend radii, thickness transitions, forming/weld details, residual stresses and manufacturing method are not defined.",
     "No bolt-group shear/bearing calculation, net-section check, tear-out, block shear, local pad/beam stress, bracket bending, weld analysis, fatigue or FEA is included.",
