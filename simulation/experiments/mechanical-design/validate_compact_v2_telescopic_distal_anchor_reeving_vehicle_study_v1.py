@@ -31,7 +31,7 @@ def main():
  if sha256(SCENE)!=build['output_scene_sha256']:raise RuntimeError('Integrated distal reeving scene hash mismatch')
  bpy.ops.wm.open_mainfile(filepath=str(SCENE));scene=bpy.context.scene;scene.frame_set(121);bpy.context.view_layer.update()
  if COLLECTION not in bpy.data.collections:raise RuntimeError('Distal reeving collection missing')
- col=bpy.data.collections[COLLECTION];parts=[o for o in col.objects if o.type=='MESH']
+ col=bpy.data.collections[COLLECTION];rotor=bpy.data.objects[build['rotor']];parts=[o for o in col.objects if o.type=='MESH']
  required=[
   'EXTENSION_FIXED_SUPPORT_BOOM','RETRACTION_FIXED_SUPPORT_BOOM',
   'EXTENSION_ROOT_MOUNT_PLATE','RETRACTION_ROOT_MOUNT_PLATE',
@@ -100,6 +100,7 @@ def main():
  checks={
   'all_required_support_blocks_booms_plates_and_anchors_present':all(n in objects for n in required),
   'all_generated_hardware_meshes_closed_connected_positive':len(parts)>0 and mesh_pass,
+  'all_generated_hardware_meshes_follow_the_front_left_yaw_rotor':len(parts)==44 and all(o.parent==rotor and o.get('rotor_attached') is True for o in parts),
   'full_round_trip_stage_motion_matches_the_3_to_1_schedule':len(pose_rows)==5 and all(r['passed'] for r in pose_rows),
   'eight_front_left_cross_pins_relock_at_stow_and_full_extension':len(pin_rows)==40 and all(r['passed'] for r in pin_rows) and sum(r['inserted'] for r in pin_rows)==12,
   'static_distal_reeving_hardware_clear_of_mecanum_meshes':len(drive)==176 and len(drive_coll)==0,
@@ -111,7 +112,7 @@ def main():
   'schema_version':'1.0','study':'compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1_validation',
   'status':'DISTAL_REEVING_CAD_SCENE_REOPENED_GEOMETRY_AND_PROXY_SCREEN_PASSED_STUDY_ONLY' if all(checks.values()) else 'DISTAL_REEVING_CAD_SCENE_VALIDATION_BLOCKED',
   'source_scene':str(SCENE.relative_to(ROOT)),'source_scene_sha256':sha256(SCENE),'build_report':str(BUILD.relative_to(ROOT)),
-  'inventory':{'generated_hardware_meshes':len(parts),'front_left_lock_pin_shafts':len(pins),'front_left_lock_pin_heads':len(heads),
+  'inventory':{'generated_hardware_meshes':len(parts),'yaw_rotor_parented_hardware_meshes':sum(o.parent==rotor for o in parts),'front_left_lock_pin_shafts':len(pins),'front_left_lock_pin_heads':len(heads),
    'mecanum_drive_meshes':len(drive),'rail_access_meshes':len(rails),'underbody_proxy_models':len(under)},
   'mesh_quality':mesh_stats,'round_trip_pose_checks':pose_rows,'lock_pin_checks':pin_rows,
   'static_scene_clearance':{'drive_collision_pairs':len(drive_coll),'rail_collision_pairs':len(rail_coll),'underbody_collision_pairs':len(under_coll),
