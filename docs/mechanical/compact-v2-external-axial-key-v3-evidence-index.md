@@ -34,6 +34,10 @@ Rounded-corner successor concept V2:
 - Builder report: `cad/reports/robot/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2.json`
 - Reopen validation: `cad/reports/robot/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2_validation.json`
 - Render: `assets/renders/compact_v2_external_axial_key_cap_rounded_root_flare_study_v2/rounded_root_flare.png`
+- All-telescope screen: `audit_compact_v2_external_axial_key_rounded_root_flare_all_telescope_envelope_v1.py`
+- All-telescope report: `cad/reports/robot/compact_v2_external_axial_key_rounded_root_flare_all_telescope_envelope_v1.json`
+- All-telescope tests: `test_compact_v2_external_axial_key_rounded_root_flare_all_telescope_envelope_v1.py`
+- All-telescope note: `compact-v2-external-axial-key-rounded-root-flare-all-telescope-envelope-v1.md`
 
 ## Tongue reactions, contact and root-section demand
 
