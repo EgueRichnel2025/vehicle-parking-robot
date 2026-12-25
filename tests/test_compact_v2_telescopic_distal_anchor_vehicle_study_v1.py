@@ -30,7 +30,11 @@ def test_distal_vehicle_scene_is_reproducible_and_has_three_renders():
 
 
 def test_stationary_supports_and_return_blocks_are_present_in_the_scene_inventory():
-    inventory = read(BUILD)["hardware_inventory"]
+    build = read(BUILD)
+    inventory = build["hardware_inventory"]
+    assert build["fixed_support_geometry_mm"]["boom_section_mm"] == [14.0, 14.0]
+    assert build["fixed_support_geometry_mm"]["root_mount_plate_mm"] == [18.0, 18.0, 18.0]
+    assert build["fixed_support_geometry_mm"]["distal_mount_plate_mm"] == [20.0, 20.0, 20.0]
     assert inventory["stationary_support_booms"] == 2
     assert inventory["root_mount_plates"] == 2
     assert inventory["distal_fixed_mount_plates"] == 2
@@ -50,6 +54,8 @@ def test_reopened_cad_validation_passes_topology_motion_and_proxy_clearance():
     assert data["all_checks_passed"] is True
     assert all(data["checks"].values())
     assert data["inventory"]["generated_hardware_meshes"] == 44
+    assert data["inventory"]["yaw_rotor_parented_hardware_meshes"] == 44
+    assert data["checks"]["all_generated_hardware_meshes_follow_the_front_left_yaw_rotor"] is True
     assert data["inventory"]["front_left_lock_pin_shafts"] == 8
     assert data["inventory"]["front_left_lock_pin_heads"] == 8
     assert len(data["round_trip_pose_checks"]) == 5
@@ -102,3 +108,22 @@ def test_no_structural_or_manufacturing_release_is_claimed():
     assert "support booms" in limits
     assert "no continuous-rope topology" in limits
     assert "no fea" in limits
+
+
+def test_support_boom_stiffness_screen_is_parameterized_and_14mm_case_is_recorded():
+    stiffness = read(ROOT / "simulation/results/compact_v2_distal_reeving_support_boom_stiffness_v1.json")
+    summary = stiffness["summary"]
+    assert summary["8x8_retraction_boom_deflection_at_25n_per_strand_and_6t_reaction_mm"] > 2.0
+    assert summary["14x14_retraction_boom_deflection_at_100n_per_strand_and_6t_reaction_mm"] < 2.0
+    assert summary["14x14_retraction_boom_combined_stress_at_100n_per_strand_and_6t_reaction_mpa"] < 150.0
+    assert all(value is False for value in stiffness["authorizations"].values())
+
+
+def test_14mm_support_boom_keeps_the_vehicle_proxy_margin_gate():
+    sweep = read(ROOT / "simulation/results/compact_v2_distal_reeving_support_boom_section_sweep_v1.json")
+    row = next(item for item in sweep["results"] if item["square_section_side_mm"] == 14.0)
+    assert row["drive_aabb_collision_pairs"] == 0
+    assert row["rail_aabb_collision_pairs"] == 0
+    assert row["underbody_collision_pairs"] == 0
+    assert row["minimum_underbody_proxy_gap_mm"] >= 2.5
+    assert row["passes_2p5mm_proxy_margin"] is True
