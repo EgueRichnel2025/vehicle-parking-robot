@@ -72,7 +72,7 @@ The geometry revision has since received several independent sensitivity studies
 - The M6 axial tubular-tool screen covers 80 envelopes. With the inherited 11.54 mm across-corners head metadata and 0.05 mm inner radial clearance, only 0.18 mm radial tool-wall thickness remains before nominal contact with the Ø12 mm bore. The actual through-bolt head and installation tool are still unselected. See `compact-v2-external-axial-key-v3-m6-axial-tool-access-screen-v1.md`.
 - The tongue-root nominal section screen evaluates 2,700 support subsets. The simple 4 × 2 mm rectangle gives 444.5 MPa corner-normal proxy under the full-contact worst case and 1,519.5 MPa for a compatible two-tongue partial-contact point-support case. The latter is particularly sensitive to the idealized contact assumptions; this is not a physical stress prediction. See `compact-v2-external-axial-key-v3-tongue-root-section-demand-screen-v1.md`.
 
-Regression evidence: all 165 tests matching the axial-key studies pass, and the full repository suite passes **1,260 tests**. Passing software checks do not establish physical strength, fastener fit or manufacturing readiness.
+Regression evidence: all 165 tests matching the axial-key studies pass, and the full repository suite now passes **1,267 tests** (including the V3 tongue-root section screen). The four new V3 sensitivity scripts also pass Python bytecode compilation. Passing software checks do not establish physical strength, fastener fit or manufacturing readiness.
 
 ## What remains unresolved
 
