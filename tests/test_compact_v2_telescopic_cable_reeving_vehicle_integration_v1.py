@@ -59,9 +59,13 @@ def test_cable_kinematic_law_is_explicitly_distinct_from_old_sequential_profile(
 
 def test_vehicle_clearance_screen_passes_with_at_least_2p5mm_proxy_margin():
     data = read(VALIDATION)
-    assert data["status"] == "FRONT_LEFT_PAIRED_CABLE_REEVING_CLEARANCE_SCREEN_PASSED_2P5MM_MARGIN_STUDY_ONLY"
+    assert data["status"] == "PROXY_CLEARANCE_PASSED_BUT_PROXIMAL_ANCHOR_ACCESS_BLOCKED_STUDY_ONLY"
     assert data["all_checks_passed"] is True
     assert all(data["checks"].values())
+    gate = data["architecture_gate"]
+    assert gate["proxy_vehicle_clearance_passed"] is True
+    assert gate["all_moving_cable_anchor_and_sheave_mounts_accessible_without_slots"] is False
+    assert gate["overall_physical_mountability_proven"] is False
     assert data["inventory"]["sampled_frames"] == 21
     assert data["inventory"]["mecanum_drive_meshes"] == 176
     assert data["inventory"]["rail_and_access_cover_meshes"] == 8
