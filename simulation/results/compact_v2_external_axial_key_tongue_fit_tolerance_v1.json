@@ -1,0 +1,550 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_external_axial_key_tongue_fit_tolerance_v1",
+  "status": "FOUR_TONGUE_FIT_AND_ENGAGEMENT_TOLERANCE_SENSITIVITY_ONLY",
+  "source_geometry_report": "cad/reports/robot/compact_v2_external_axial_key_cap_interlock_study_v1.json",
+  "nominal_geometry": {
+    "total_clearance_mm": {
+      "X": 0.40000000000000036,
+      "Y": 0.3999999999999999,
+      "Z": 0.25
+    },
+    "tongue_size_mm": [
+      4.0,
+      2.0,
+      2.55
+    ],
+    "mortise_size_mm": [
+      4.4,
+      2.4,
+      2.8
+    ],
+    "tongues_per_cheek": 4,
+    "total_tongues": 8
+  },
+  "model": {
+    "feature_location_tolerance": "Independent tongue and mortise location errors are each bounded by ±t per axis.",
+    "relative_gap_variation": "The one-sided gap at one tongue is bounded by nominal_gap ±2t.",
+    "four_tongue_gap_spread": "Worst-case spread across the four interfaces is 4t if their errors occur at opposite extremes.",
+    "interference": "Negative minimum one-sided gap indicates possible geometric interference before assembly.",
+    "shim": "Maximum selective shim thickness equals the largest possible one-sided gap and is a geometric fit-up budget, not a selected shim design.",
+    "targets": "0.05 and 0.10 mm gap-spread targets are internal comparison bands only, not a standard or proof of equal load sharing."
+  },
+  "feature_tolerance_sweep_mm": [
+    0.005,
+    0.01,
+    0.0125,
+    0.025,
+    0.05,
+    0.0625,
+    0.075,
+    0.1,
+    0.125,
+    0.15
+  ],
+  "target_gap_spreads_mm": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "axis_summary": {
+    "X": {
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "maximum_feature_tolerance_for_no_interference_mm": 0.10000000000000009,
+      "maximum_feature_tolerance_for_0p05mm_gap_spread_mm": 0.0125,
+      "maximum_feature_tolerance_for_0p10mm_gap_spread_mm": 0.025,
+      "one_sided_gap_if_feature_tolerance_0p05mm_mm": [
+        0.10000000000000017,
+        0.30000000000000016
+      ],
+      "one_sided_gap_if_feature_tolerance_0p10mm_mm": [
+        1.6653345369377348e-16,
+        0.4000000000000002
+      ]
+    },
+    "Y": {
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "maximum_feature_tolerance_for_no_interference_mm": 0.09999999999999998,
+      "maximum_feature_tolerance_for_0p05mm_gap_spread_mm": 0.0125,
+      "maximum_feature_tolerance_for_0p10mm_gap_spread_mm": 0.025,
+      "one_sided_gap_if_feature_tolerance_0p05mm_mm": [
+        0.09999999999999995,
+        0.29999999999999993
+      ],
+      "one_sided_gap_if_feature_tolerance_0p10mm_mm": [
+        -5.551115123125783e-17,
+        0.39999999999999997
+      ]
+    },
+    "Z": {
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "maximum_feature_tolerance_for_no_interference_mm": 0.0625,
+      "maximum_feature_tolerance_for_0p05mm_gap_spread_mm": 0.0125,
+      "maximum_feature_tolerance_for_0p10mm_gap_spread_mm": 0.025,
+      "one_sided_gap_if_feature_tolerance_0p05mm_mm": [
+        0.024999999999999994,
+        0.225
+      ],
+      "one_sided_gap_if_feature_tolerance_0p10mm_mm": [
+        -0.07500000000000001,
+        0.325
+      ]
+    }
+  },
+  "rows": [
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.005,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.19000000000000017,
+      "worst_case_maximum_one_sided_gap_mm": 0.2100000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.02,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.2100000000000002,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.01,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.1800000000000002,
+      "worst_case_maximum_one_sided_gap_mm": 0.22000000000000017,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.04,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.22000000000000017,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.0125,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.17500000000000018,
+      "worst_case_maximum_one_sided_gap_mm": 0.22500000000000017,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.05,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.22500000000000017,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.025,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.1500000000000002,
+      "worst_case_maximum_one_sided_gap_mm": 0.25000000000000017,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.1,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.25000000000000017,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.05,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.10000000000000017,
+      "worst_case_maximum_one_sided_gap_mm": 0.30000000000000016,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.2,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.30000000000000016,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.0625,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.07500000000000018,
+      "worst_case_maximum_one_sided_gap_mm": 0.3250000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.25,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.3250000000000002,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.075,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 0.05000000000000018,
+      "worst_case_maximum_one_sided_gap_mm": 0.3500000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.3,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.3500000000000002,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.1,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": 1.6653345369377348e-16,
+      "worst_case_maximum_one_sided_gap_mm": 0.4000000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.4,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.4000000000000002,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.125,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": -0.04999999999999982,
+      "worst_case_maximum_one_sided_gap_mm": 0.4500000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.5,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.4500000000000002,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "X",
+      "feature_location_tolerance_plus_minus_mm": 0.15,
+      "nominal_total_clearance_mm": 0.40000000000000036,
+      "nominal_one_sided_gap_mm": 0.20000000000000018,
+      "worst_case_minimum_one_sided_gap_mm": -0.09999999999999981,
+      "worst_case_maximum_one_sided_gap_mm": 0.5000000000000002,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.6,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.5000000000000002,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.005,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.18999999999999995,
+      "worst_case_maximum_one_sided_gap_mm": 0.20999999999999996,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.02,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.20999999999999996,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.01,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.17999999999999997,
+      "worst_case_maximum_one_sided_gap_mm": 0.21999999999999995,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.04,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.21999999999999995,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.0125,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.17499999999999996,
+      "worst_case_maximum_one_sided_gap_mm": 0.22499999999999995,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.05,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.22499999999999995,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.025,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.14999999999999997,
+      "worst_case_maximum_one_sided_gap_mm": 0.24999999999999994,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.1,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.24999999999999994,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.05,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.09999999999999995,
+      "worst_case_maximum_one_sided_gap_mm": 0.29999999999999993,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.2,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.29999999999999993,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.0625,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.07499999999999996,
+      "worst_case_maximum_one_sided_gap_mm": 0.32499999999999996,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.25,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.32499999999999996,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.075,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": 0.04999999999999996,
+      "worst_case_maximum_one_sided_gap_mm": 0.35,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.3,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.35,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.1,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": -5.551115123125783e-17,
+      "worst_case_maximum_one_sided_gap_mm": 0.39999999999999997,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.4,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.39999999999999997,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.125,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": -0.050000000000000044,
+      "worst_case_maximum_one_sided_gap_mm": 0.44999999999999996,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.5,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.44999999999999996,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Y",
+      "feature_location_tolerance_plus_minus_mm": 0.15,
+      "nominal_total_clearance_mm": 0.3999999999999999,
+      "nominal_one_sided_gap_mm": 0.19999999999999996,
+      "worst_case_minimum_one_sided_gap_mm": -0.10000000000000003,
+      "worst_case_maximum_one_sided_gap_mm": 0.49999999999999994,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.6,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.49999999999999994,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.005,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.115,
+      "worst_case_maximum_one_sided_gap_mm": 0.135,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.02,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.135,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.01,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.105,
+      "worst_case_maximum_one_sided_gap_mm": 0.145,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.04,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.145,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.0125,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.1,
+      "worst_case_maximum_one_sided_gap_mm": 0.15,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.05,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.15,
+      "meets_0p05mm_gap_spread_target": true,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.025,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.075,
+      "worst_case_maximum_one_sided_gap_mm": 0.175,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.1,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.175,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": true
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.05,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.024999999999999994,
+      "worst_case_maximum_one_sided_gap_mm": 0.225,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.2,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.225,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.0625,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": 0.0,
+      "worst_case_maximum_one_sided_gap_mm": 0.25,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.25,
+      "interference_possible": false,
+      "all_four_can_be_clear_without_selective_fit": true,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.25,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.075,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": -0.024999999999999994,
+      "worst_case_maximum_one_sided_gap_mm": 0.275,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.3,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.275,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.1,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": -0.07500000000000001,
+      "worst_case_maximum_one_sided_gap_mm": 0.325,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.4,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.325,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.125,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": -0.125,
+      "worst_case_maximum_one_sided_gap_mm": 0.375,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.5,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.375,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    },
+    {
+      "axis": "Z",
+      "feature_location_tolerance_plus_minus_mm": 0.15,
+      "nominal_total_clearance_mm": 0.25,
+      "nominal_one_sided_gap_mm": 0.125,
+      "worst_case_minimum_one_sided_gap_mm": -0.175,
+      "worst_case_maximum_one_sided_gap_mm": 0.425,
+      "worst_case_gap_spread_between_four_tongues_mm": 0.6,
+      "interference_possible": true,
+      "all_four_can_be_clear_without_selective_fit": false,
+      "maximum_selective_shim_thickness_to_remove_backlash_mm": 0.425,
+      "meets_0p05mm_gap_spread_target": false,
+      "meets_0p10mm_gap_spread_target": false
+    }
+  ],
+  "case_count": 30,
+  "design_implications": {
+    "no_interference_limits_by_axis_mm": {
+      "X": 0.10000000000000009,
+      "Y": 0.09999999999999998,
+      "Z": 0.0625
+    },
+    "shared_feature_tolerance_for_no_interference_all_axes_mm": 0.0625,
+    "shared_feature_tolerance_for_0p05mm_gap_spread_all_axes_mm": 0.0125,
+    "shared_feature_tolerance_for_0p10mm_gap_spread_all_axes_mm": 0.025,
+    "selective_assembly_or_shimming_needed_for_tighter_gap_spread": true
+  },
+  "authorizations": {
+    "manufacturing_tolerances_selected": false,
+    "selective_fit_process_selected": false,
+    "shim_geometry_selected": false,
+    "simultaneous_four_tongue_contact_verified": false,
+    "equal_load_sharing_verified": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "Only independent location errors are modelled; size, flatness, angularity, burr, coating and thermal effects are omitted.",
+    "The four interfaces are treated independently; cap/cheek deformation and datum correlations are not modelled.",
+    "A small geometric gap spread does not guarantee equal reaction without known joint stiffness and contact preload.",
+    "Shim thickness is a fit-up allowance only; shim material, retention, contact pressure and fatigue are not checked."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_external_axial_key_tongue_fit_tolerance_v1.json",
+    "csv": "simulation/results/compact_v2_external_axial_key_tongue_fit_tolerance_v1.csv"
+  }
+}
