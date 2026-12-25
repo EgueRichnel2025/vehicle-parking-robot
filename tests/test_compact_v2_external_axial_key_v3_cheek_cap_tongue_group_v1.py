@@ -36,4 +36,4 @@ def test_v3_face_areas_and_reaction_components_remain_explicit():
 
 def test_v3_group_screen_does_not_claim_stiffness_or_material_capacity():
  d=read();assert all(v is False for v in d['authorizations'].values())
- assert 'equal stiffness' in d['model']['contact_assumption'].lower()
+ assert 'equal isotropic stiffness' in d['model']['contact_assumption'].lower()

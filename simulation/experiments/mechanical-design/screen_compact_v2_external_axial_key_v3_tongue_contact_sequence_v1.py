@@ -90,7 +90,7 @@ def main():
     'contact_sequence':'The active set represents tongues that have made contact; unengaged tongues contribute no reaction.',
     'bearing':'Per-tongue component reactions are divided by the same nominal X/Y/Z projected face areas used in the full-group screen.',
     'scope':'This tests support-set sufficiency and load redistribution. It does not model unilateral contact, stiffness variation, actual gaps, preload or nonlinear mortise compliance.'},
-  'geometry':{'tongue_ids':list((1,2,3,4)),'tongue_positions':'X=118/124 mm, Z=±9.225 mm; Y fixed at ±30.5 mm per cheek.',
+  'geometry':{'tongue_ids':list((1,2,3,4)),'tongue_positions':'X=118/124 mm, Z=±9.225 mm; Y fixed at ±29.5 mm per cheek.',
     'nominal_tongue_to_mortise_clearance_mm':{'X':0.20,'Y':0.20,'Z':0.125},
     'screening_factor_for_required_face_strength':SF},
   'sweeps':{'source_group_count':len(source['groups']),'subsets_per_group':len(subsets),

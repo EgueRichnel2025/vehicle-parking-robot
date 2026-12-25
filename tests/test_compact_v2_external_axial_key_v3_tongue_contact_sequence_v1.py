@@ -10,7 +10,7 @@ def test_v3_contact_sequence_screen_covers_all_fifteen_subsets_per_side_group():
  with CSV.open(newline='',encoding='utf-8') as f:assert len(list(csv.DictReader(f)))==2700
 
 def test_v3_contact_sequence_uses_shifted_tongue_positions_and_clearance():
- g=read()['geometry'];assert 'Y=±29.5 mm' in g['tongue_positions']
+ g=read()['geometry'];assert '±29.5 mm' in g['tongue_positions'] and '±30.5 mm' not in g['tongue_positions']
  assert g['nominal_tongue_to_mortise_clearance_mm']=={'X':0.2,'Y':0.2,'Z':0.125}
 
 def test_v3_active_subset_ranks_are_classified_for_each_contact_count():
