@@ -1,0 +1,88 @@
+# Compact V2 — distal reeving root-clamp interface study (V1)
+
+**Status:** reopened Blender geometry and nominal interface screen passed; packaging study only.  
+**Module:** front-left arm only.  
+**Parent design:** distal-anchor 3:1 cable reeving vehicle study V1.
+
+## 1. Why this variant exists
+
+The previous distal-reeving mock-up used two simple root saddle/tie envelope blocks to connect the long fixed-support booms to the arm-root region. Those blocks did not define a credible attachment interface: they had no fastener layout, no clamp faces and no explicit clearance around the root return-block housings.
+
+This variant replaces those two placeholder ties with a four-sided root-beam clamp and two outboard lateral bridge rails. The earlier distal-reeving scene is left unchanged and remains available as the parent study.
+
+## 2. Reference beam and clamp envelope
+
+The front-left raised-path arm beam proxy is a 149 × 54 × 16 mm rectangular envelope. In the beam-root coordinate frame used by the cable study its nominal section bounds are:
+
+- Axial span: x = 0…149 mm.
+- Width: y = −27…+27 mm.
+- Height: z = −8…+8 mm.
+
+The candidate clamp sits at x = 104…138 mm, giving a 34 mm axial length. It consists of:
+
+- A 5 mm top cap, z = +8…+13 mm, across y = −44…+44 mm.
+- A 5 mm bottom cap, z = −13…−8 mm, across y = −44…+44 mm.
+- A 5 mm negative-side cheek, y = −33…−28 mm.
+- A 5 mm positive-side cheek, y = +28…+33 mm.
+- Four illustrative M6 fastener envelopes at x = 112/130 mm and y = −36/+36 mm.
+- Four Ø6.5 mm clearance bores in each cap, generated as actual boolean cuts in the CAD mesh.
+
+The nominal side-cheek to beam gap is 1 mm on each side. The cap faces touch the beam proxy at their nominal top and bottom faces. With Ø6.5 mm holes, the nearest nominal cap-edge margin is 4.75 mm in both the axial and width directions. These are only geometric assumptions; they are not tolerance specifications.
+
+## 3. Lateral support bridge interface
+
+Two 34 mm-long bridge envelopes leave the clamp near its distal end and run outboard toward the two stationary reeving support-boom roots:
+
+- Positive-Y bridge: x = 128…162 mm, y = +47…+65 mm, z = −18…−6 mm.
+- Negative-Y bridge: x = 128…162 mm, y = −65…−47 mm, z = −18…−6 mm.
+
+Short links tie each bridge back to the bottom-cap region. The existing extension and retraction root-return-block housings remain in place.
+
+The independent reopen screen measured these nominal AABB clearances in the beam-root frame:
+
+| Interface | Minimum gap |
+|---|---:|
+| Positive bridge to extension root-return housing | 6.00 mm |
+| Negative bridge to retraction root-return housing | 6.00 mm |
+| Clamp axial end to either root-return housing | 4.00 mm |
+| Negative side cheek to beam side | 1.00 mm |
+| Positive side cheek to beam side | 1.00 mm |
+| Top/bottom cap to beam | nominal contact |
+
+AABB separation is a packaging check only. It does not establish rope fleet-angle clearance, maintenance access, local wall strength or load transfer.
+
+## 4. Reopened scene validation
+
+The independent validator opens the saved `.blend` file rather than relying only on the build-time checks. It confirms:
+
+- The saved scene hash matches the build report, and the parent scene is unchanged.
+- The root-clamp collection contains 20 generated meshes.
+- All 20 meshes are closed, single-component and positive-volume.
+- All generated parts are parented to the front-left yaw rotor.
+- Four bolt shafts, four heads and four nut placeholders are present.
+- Both cap meshes retain four Ø6.5 mm clearance bores.
+- The two root-return-block housings remain present.
+- The nominal 1 mm side clearances, 4–6 mm block/bridge clearances and 4.75 mm minimum hole-edge margin are reproduced on reopen.
+- The scene is saved at frame 121 (full extension).
+
+The independent validation status is `ROOT_CLAMP_SCENE_REOPENED_GEOMETRY_AND_INTERFACE_SCREEN_PASSED_STUDY_ONLY`.
+
+## 5. What this does not prove
+
+This is not a qualified clamp or a released mechanical joint. The M6 items are placeholders; no bolt grade, grip length, thread engagement, torque, preload, friction coefficient, anti-slip capacity or fatigue life has been selected or calculated. No local beam-wall stress, clamp bending, bridge bending, fastener-group action, contact-pressure distribution, fretting, weld detail or FEA is included.
+
+The beam itself is still a packaging proxy. Its real cross-section, internal guide channels, wall thickness, material, surface condition and allowable clamp pressure must be measured before a clamp concept can be engineered. The nominal zero-clearance cap faces and 1 mm side gaps are not manufacturing tolerances.
+
+The bridges are shown at the current CAD locations only. Their connection into the 14 × 14 mm support booms, distal block plates and full rope reaction path still need detail design. The full route, sheave grooves, rope terminations, equalization, tensioning and load cases remain open.
+
+This scene covers one front-left arm only. No dynamic yaw-angle envelope, loaded motion, eight-arm replication, structural release, manufacturing release or vehicle lifting is authorized.
+
+## 6. Evidence files
+
+- Builder: `simulation/experiments/mechanical-design/build_compact_v2_distal_reeving_root_clamp_interface_study_v1.py`
+- Independent validator: `simulation/experiments/mechanical-design/validate_compact_v2_distal_reeving_root_clamp_interface_study_v1.py`
+- New scene: `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_distal_reeving_root_clamp_interface_study_v1.blend`
+- Build report: `cad/reports/robot/compact_v2_distal_reeving_root_clamp_interface_study_v1.json`
+- Reopen validation: `cad/reports/robot/compact_v2_distal_reeving_root_clamp_interface_study_v1_validation.json`
+- Render: `assets/renders/compact_v2_distal_reeving_root_clamp_interface_study_v1/root_clamp_lateral_bridge_closeup.png`
+- Test: `tests/test_compact_v2_distal_reeving_root_clamp_interface_study_v1.py`
