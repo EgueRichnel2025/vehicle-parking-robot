@@ -45,12 +45,19 @@ def test_root_clamp_packaging_clearances_are_reproduced_on_reopen():
     data = read(VALIDATION)["root_interface_clearances_mm"]
     assert 4.0 - 0.02 <= data["clamp_to_extension_return_housing_x_mm"] <= 4.0 + 0.02
     assert 4.0 - 0.02 <= data["clamp_to_retraction_return_housing_x_mm"] <= 4.0 + 0.02
-    assert 6.0 - 0.02 <= data["positive_bridge_to_extension_return_housing_y_mm"] <= 6.0 + 0.02
-    assert 6.0 - 0.02 <= data["negative_bridge_to_retraction_return_housing_y_mm"] <= 6.0 + 0.02
+    assert 1.0 - 0.02 <= data["positive_bridge_to_extension_return_housing_y_mm"] <= 1.0 + 0.02
+    assert 1.0 - 0.02 <= data["negative_bridge_to_retraction_return_housing_y_mm"] <= 1.0 + 0.02
     assert abs(data["clamp_negative_cheek_to_beam_y_mm"] - 1.0) < 0.02
     assert abs(data["clamp_positive_cheek_to_beam_y_mm"] - 1.0) < 0.02
     assert abs(data["top_cap_to_beam_z_mm"]) < 0.02
     assert abs(data["bottom_cap_to_beam_z_mm"]) < 0.02
+    overlaps = read(VALIDATION)["bridge_support_contact_overlap_mm"]
+    assert all(value > 0 for branch in overlaps.values() for value in branch.values())
+    assert overlaps["extension"]["x"] >= 12.9
+    assert overlaps["extension"]["y"] >= 12.9
+    assert overlaps["extension"]["z"] >= 13.9
+    link_overlaps = read(VALIDATION)["bridge_link_contact_overlap_mm"]
+    assert all(value > 0 for branch in link_overlaps.values() for value in branch.values())
 
 
 def test_candidate_hardware_inventory_and_no_release_flags():
@@ -66,9 +73,18 @@ def test_candidate_hardware_inventory_and_no_release_flags():
     assert build["inventory"]["m6_nuts"] == 4
     assert build["clamp_geometry_mm"]["minimum_clearance_hole_edge_margin_mm"] >= 4.5
     assert validation["checks"]["clearance_hole_edge_margin_at_least_4p5mm"] is True
+    assert validation["checks"]["four_low_profile_head_recesses_recorded_on_top_cap"] is True
+    assert validation["checks"]["bolt_stack_spans_both_caps_and_heads_are_flush"] is True
+    assert validation["checks"]["top_cap_retains_at_least_1p5mm_beneath_head_recess"] is True
+    stack=build["clamp_geometry_mm"]["fastener_stack_root_local_z_mm"]
+    assert stack["bolt_shaft"][0] <= stack["nut"][0] < stack["nut"][1]
+    assert stack["low_profile_head"][0] < stack["low_profile_head"][1]
     assert all(value is False for value in build["authorizations"].values())
     assert all(value is False for value in validation["authorizations"].values())
     limitations = " ".join(build["limitations"]).lower()
     assert "packaging/interface candidate" in limitations
     assert "no clamp preload" in limitations
+    assert "no positive axial stop" in limitations
+    assert build["axial_load_transfer_status"] == "FRICTION_ONLY_IN_CURRENT_CONCEPT_NO_POSITIVE_STOP_DESIGNED"
+    assert validation["checks"]["no_positive_axial_stop_limitation_is_recorded"] is True
     assert "no dynamic yaw sweep" in limitations

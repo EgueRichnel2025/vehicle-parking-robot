@@ -20,36 +20,36 @@ The front-left raised-path arm beam proxy is a 149 × 54 × 16 mm rectangular en
 
 The candidate clamp sits at x = 104…138 mm, giving a 34 mm axial length. It consists of:
 
-- A 5 mm top cap, z = +8…+13 mm, across y = −44…+44 mm.
+- A 3 mm top cap, z = +8…+11 mm, across y = −44…+44 mm.
 - A 5 mm bottom cap, z = −13…−8 mm, across y = −44…+44 mm.
 - A 5 mm negative-side cheek, y = −33…−28 mm.
 - A 5 mm positive-side cheek, y = +28…+33 mm.
-- Four illustrative M6 fastener envelopes at x = 112/130 mm and y = −36/+36 mm.
-- Four Ø6.5 mm clearance bores in each cap, generated as actual boolean cuts in the CAD mesh.
+- Four M6 placeholder stacks at x = 112/130 mm and y = −36/+36 mm: Ø6 mm shafts from z = −17.5…+9.5 mm, low-profile Ø11 mm heads from z = +9.5…+11 mm, and nuts from z = −17.5…−13 mm.
+- Four Ø6.5 mm clearance bores in each cap, plus four Ø11.5 mm low-profile head recesses in the top cap. The recesses are 1.5 mm deep and leave 1.5 mm nominal material below them.
 
 The nominal side-cheek to beam gap is 1 mm on each side. The cap faces touch the beam proxy at their nominal top and bottom faces. With Ø6.5 mm holes, the nearest nominal cap-edge margin is 4.75 mm in both the axial and width directions. These are only geometric assumptions; they are not tolerance specifications.
 
 ## 3. Lateral support bridge interface
 
-Two 34 mm-long bridge envelopes leave the clamp near its distal end and run outboard toward the two stationary reeving support-boom roots:
+Two bridge rails leave the clamp near its distal end and overlap the existing 14 × 14 mm stationary support booms in all three axes:
 
-- Positive-Y bridge: x = 128…162 mm, y = +47…+65 mm, z = −18…−6 mm.
-- Negative-Y bridge: x = 128…162 mm, y = −65…−47 mm, z = −18…−6 mm.
+- Positive-Y bridge: x = 128…162 mm, y = +42…+60 mm, z = −19…−5 mm.
+- Negative-Y bridge: x = 128…162 mm, y = −60…−42 mm, z = −19…−5 mm.
 
-Short links tie each bridge back to the bottom-cap region. The existing extension and retraction root-return-block housings remain in place.
+The bridge rails have 13 mm of axial overlap with their support booms, 13 mm of lateral overlap on the extension side (about 13 mm on the retraction side), and 14 mm of vertical overlap. Two 10 mm-long link webs join the rails back into the cap region; they overlap both the bridge and top cap in all three axes. The extension and retraction root-return-block housings remain in place.
 
-The independent reopen screen measured these nominal AABB clearances in the beam-root frame:
+The independent reopen screen measured these nominal AABB gaps and contact overlaps in the beam-root frame:
 
 | Interface | Minimum gap |
 |---|---:|
-| Positive bridge to extension root-return housing | 6.00 mm |
-| Negative bridge to retraction root-return housing | 6.00 mm |
+| Positive bridge to extension root-return housing | 1.00 mm |
+| Negative bridge to retraction root-return housing | 1.00 mm |
 | Clamp axial end to either root-return housing | 4.00 mm |
 | Negative side cheek to beam side | 1.00 mm |
 | Positive side cheek to beam side | 1.00 mm |
 | Top/bottom cap to beam | nominal contact |
 
-AABB separation is a packaging check only. It does not establish rope fleet-angle clearance, maintenance access, local wall strength or load transfer.
+AABB intersection of the bridge/boom and bridge-link/cap pairs now proves that the CAD envelopes actually touch/overlap rather than merely appear connected. The remaining 1 mm bridge-to-return-housing gaps are tight packaging margins, not manufacturing tolerances. Geometric overlap does not specify whether the real connection will be welded, bolted or machined, and it does not establish local strength, rope fleet-angle clearance or maintenance access.
 
 ## 4. Reopened scene validation
 
@@ -59,17 +59,19 @@ The independent validator opens the saved `.blend` file rather than relying only
 - The root-clamp collection contains 20 generated meshes.
 - All 20 meshes are closed, single-component and positive-volume.
 - All generated parts are parented to the front-left yaw rotor.
-- Four bolt shafts, four heads and four nut placeholders are present.
-- Both cap meshes retain four Ø6.5 mm clearance bores.
+- Four bolt shafts, four low-profile heads and four nut placeholders are present. Each shaft spans both cap interfaces, the head is flush with the 3 mm top cap, and the nut sits below the bottom cap.
+- Both cap meshes retain four Ø6.5 mm clearance bores; the top cap also has four Ø11.5 mm head recesses with 1.5 mm nominal residual thickness.
 - The two root-return-block housings remain present.
-- The nominal 1 mm side clearances, 4–6 mm block/bridge clearances and 4.75 mm minimum hole-edge margin are reproduced on reopen.
+- Both bridge rails overlap their respective 14 × 14 mm support booms in X/Y/Z (about 13 × 13 × 14 mm).
+- Both link webs overlap their bridge rail and the top cap in X/Y/Z.
+- The nominal 1 mm side and bridge/housing gaps, 4 mm clamp/housing axial gap and 4.75 mm minimum clearance-hole edge margin are reproduced on reopen.
 - The scene is saved at frame 121 (full extension).
 
-The independent validation status is `ROOT_CLAMP_SCENE_REOPENED_GEOMETRY_AND_INTERFACE_SCREEN_PASSED_STUDY_ONLY`.
+The independent validation status is `ROOT_CLAMP_SCENE_REOPENED_GEOMETRY_AND_INTERFACE_SCREEN_PASSED_STUDY_ONLY`. A separate 21-frame proxy screen also reports zero Mecanum, rail/access or underbody collisions for the 20 clamp meshes; the minimum underbody proxy margin is 3.50 mm. This is a proxy-only screen, not a production-vehicle fit certification.
 
 ## 5. What this does not prove
 
-This is not a qualified clamp or a released mechanical joint. The M6 items are placeholders; no bolt grade, grip length, thread engagement, torque, preload, friction coefficient, anti-slip capacity or fatigue life has been selected or calculated. No local beam-wall stress, clamp bending, bridge bending, fastener-group action, contact-pressure distribution, fretting, weld detail or FEA is included.
+This is not a qualified clamp or a released mechanical joint. The M6 items are placeholders; the low-profile head/recess dimensions are packaging assumptions, not a selected fastener standard. No bolt grade, grip length, thread engagement, torque, preload, friction coefficient, anti-slip capacity or fatigue life has been selected or calculated. No local beam-wall stress, clamp bending, bridge bending, fastener-group action, contact-pressure distribution, fretting, weld detail or FEA is included.
 
 The beam itself is still a packaging proxy. Its real cross-section, internal guide channels, wall thickness, material, surface condition and allowable clamp pressure must be measured before a clamp concept can be engineered. The nominal zero-clearance cap faces and 1 mm side gaps are not manufacturing tolerances.
 
@@ -85,4 +87,7 @@ This scene covers one front-left arm only. No dynamic yaw-angle envelope, loaded
 - Build report: `cad/reports/robot/compact_v2_distal_reeving_root_clamp_interface_study_v1.json`
 - Reopen validation: `cad/reports/robot/compact_v2_distal_reeving_root_clamp_interface_study_v1_validation.json`
 - Render: `assets/renders/compact_v2_distal_reeving_root_clamp_interface_study_v1/root_clamp_lateral_bridge_closeup.png`
-- Test: `tests/test_compact_v2_distal_reeving_root_clamp_interface_study_v1.py`
+- Vehicle proxy clearance screen: `simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_root_clamp_vehicle_clearance_v1.py` and `cad/reports/robot/compact_v2_distal_reeving_root_clamp_vehicle_clearance_v1.json`
+- Tests: `tests/test_compact_v2_distal_reeving_root_clamp_interface_study_v1.py`, `tests/test_compact_v2_distal_reeving_root_clamp_vehicle_clearance_v1.py`
+- Clamp friction/load-transfer sensitivity screen: `simulation/experiments/mechanical-design/screen_compact_v2_distal_reeving_clamp_friction_load_transfer_v1.py` and JSON/CSV under `simulation/results/`
+- Load-transfer note: `docs/mechanical/compact-v2-distal-reeving-clamp-friction-load-transfer-screen-v1.md`
