@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_arm_telescopic_stops_locks_study_v2",
+  "status": "CAPTURED_HARD_STOPS_AND_REMOVABLE_LOCK_PINS_GEOMETRY_STUDY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.blend",
+  "source_scene_sha256": "56f09d5f6fe30243141206530f4e0f6a47f444396ac966b0c73f8783be295d3e",
+  "source_report": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.json",
+  "source_validation": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1_validation.json",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2.blend",
+  "output_scene_sha256": "55a6c7723a32e5f3240c338fec215e0cc61e31f9ac4f101b50dfccb30834b99c",
+  "timeline": {
+    "frame_start": 1,
+    "frame_end": 241,
+    "poses": {
+      "stowed": 1,
+      "stage1_extended": 61,
+      "fully_extended": 121,
+      "stage2_retracted": 181,
+      "fully_retracted": 241
+    },
+    "interpolation": "LINEAR_STAGE_TRANSLATION_CONSTANT_PIN_STATE",
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "total_tip_stroke_mm": 288.0
+  },
+  "design_scenario": {
+    "stage_length_mm": 261.0,
+    "stage1_section_mm": [
+      34.0,
+      7.0
+    ],
+    "stage1_channel_mm": [
+      28.0,
+      5.5
+    ],
+    "stage2_section_mm": [
+      22.0,
+      3.0
+    ],
+    "root_channel_mm": [
+      40.0,
+      12.0
+    ],
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "total_tip_stroke_mm": 288.0,
+    "root_minimum_overlap_mm": 50.0,
+    "interstage_minimum_overlap_mm": 69.0,
+    "outer_capture_collar_mm": [
+      6.0,
+      38.0,
+      10.0
+    ],
+    "inner_capture_collar_mm": [
+      6.0,
+      26.0,
+      4.5
+    ],
+    "root_stop_aperture_mm": [
+      36.0,
+      8.0
+    ],
+    "inner_stop_lugs_mm": [
+      2.0,
+      3.0,
+      3.0
+    ],
+    "root_lock_pin_diameter_mm": 4.0,
+    "inner_lock_pin_diameter_mm": 3.0
+  },
+  "system": {
+    "robots": 2,
+    "arms": 8,
+    "root_hard_stop_rings_fused": 16,
+    "inner_stage_hard_stop_lugs_fused": 32,
+    "removable_lock_pin_shafts": 64,
+    "lock_pin_heads": 64,
+    "modules": [
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "arm_beam": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Front | sx-1 sy-1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "arm_beam": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Front | sx-1 sy+1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Front | sx-1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Front | sx-1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Front | sx-1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Front | sx-1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Front | sx-1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Front | sx-1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Front | sx-1 sy+1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "arm_beam": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Front | sx+1 sy-1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Front | sx+1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Front | sx+1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Front | sx+1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Front | sx+1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Front | sx+1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Front | sx+1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Front | sx+1 sy-1"
+        ]
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "arm_beam": "Front_Arm_1_1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Front | sx+1 sy+1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Front | sx+1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Front | sx+1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Front | sx+1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Front | sx+1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Front | sx+1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Front | sx+1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Front | sx+1 sy+1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "arm_beam": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Rear | sx-1 sy-1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Rear | sx-1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Rear | sx-1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Rear | sx-1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Rear | sx-1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Rear | sx-1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Rear | sx-1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Rear | sx-1 sy-1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "arm_beam": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Rear | sx-1 sy+1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Rear | sx-1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Rear | sx-1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Rear | sx-1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Rear | sx-1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Rear | sx-1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Rear | sx-1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Rear | sx-1 sy+1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": -1,
+        "wheel_side": "Left",
+        "arm_beam": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Rear | sx+1 sy-1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Rear | sx+1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Rear | sx+1 sy-1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Rear | sx+1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Rear | sx+1 sy-1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Rear | sx+1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Rear | sx+1 sy-1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Rear | sx+1 sy-1"
+        ]
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": 1,
+        "wheel_side": "Right",
+        "arm_beam": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "stage1": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+        "stage2": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+        "distal_bracket": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "root_stop_rings": 2,
+        "root_stop_ring_outer_mm": [
+          4.0,
+          42.0,
+          14.0
+        ],
+        "root_stop_ring_aperture_mm": [
+          36.0,
+          8.0
+        ],
+        "outer_capture_collar": {
+          "center_x_mm": 59.0,
+          "dimensions_mm": [
+            6.0,
+            38.0,
+            10.0
+          ],
+          "stowed_interval_mm": [
+            57.0,
+            61.0
+          ],
+          "extended_interval_mm": [
+            153.0,
+            157.0
+          ],
+          "stop_planes_mm": [
+            56.0,
+            158.0
+          ]
+        },
+        "inner_stop_lug_pairs": 2,
+        "inner_stop_lug_dimensions_mm": [
+          2.0,
+          3.0,
+          3.0
+        ],
+        "inner_capture_collar": {
+          "center_x_mm": 17.0,
+          "dimensions_mm": [
+            6.0,
+            26.0,
+            4.5
+          ],
+          "stowed_interval_mm": [
+            15.0,
+            19.0
+          ],
+          "extended_interval_mm": [
+            207.0,
+            211.0
+          ],
+          "stop_planes_mm": [
+            15.0,
+            213.0
+          ]
+        },
+        "outer_lock_bore_stations_mm": [
+          59.0,
+          155.0
+        ],
+        "inner_lock_bore_stations_mm": [
+          17.0,
+          209.0
+        ],
+        "lock_pins": [
+          "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Rear | sx+1 sy+1",
+          "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Rear | sx+1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Rear | sx+1 sy+1",
+          "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Rear | sx+1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_-1 | Rear | sx+1 sy+1",
+          "INNER_STAGE_NESTED_LOCK_PIN_+1 | Rear | sx+1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Rear | sx+1 sy+1",
+          "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Rear | sx+1 sy+1"
+        ]
+      }
+    ]
+  },
+  "drive_synchronization_candidate": {
+    "candidate_architecture": "single motor input; two lead screws on a shared telescopic torque path",
+    "outer_stage_screw_lead_mm_per_revolution": 4.0,
+    "inner_stage_screw_lead_mm_per_revolution": 8.0,
+    "common_input_revolutions": 24.0,
+    "outer_stage_translation_mm": 96.0,
+    "inner_stage_translation_relative_to_outer_mm": 192.0,
+    "total_tip_translation_mm": 288.0,
+    "kinematic_ratio_outer_to_inner_relative": 2.0,
+    "drive_train_selected": false,
+    "motor_selected": false,
+    "screw_diameters_selected": false,
+    "nut_design_selected": false,
+    "bearing_supports_selected": false,
+    "sliding_spline_shaft_modelled": false,
+    "torque_path_verified": false,
+    "critical_speed_or_buckling_verified": false,
+    "note": "This is a lead/revolution coordination proposal only. The two screws, shared telescopic spline, bearings, motor, nuts and anti-rotation support have not been packaged or load-qualified."
+  },
+  "authorizations": {
+    "mechanical_stop_geometry_modelled": true,
+    "anti_extraction_collar_geometry_modelled": true,
+    "removable_lock_pin_geometry_modelled": true,
+    "drive_train_selected": false,
+    "spline_torque_path_modelled": false,
+    "bearing_supports_selected": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "Stop rings and shoulders are idealized geometric hard stops; their material, fastening and impact load capacity are not designed.",
+    "Lock pins are manually removable cross-pin proxies. Spring detents, secondary retainers, handles, insertion-force limits and pin shear/bearing strength are not qualified.",
+    "Pin insertion/removal is a discrete animation state, not an actuated or interlocked safety system.",
+    "The 4mm/rev and 8mm/rev common-input lead proposal is a kinematic calculation only; no screw shafts, nuts, motor, bearings or sliding spline are packaged in this scene.",
+    "No torque sharing, screw buckling, critical speed, backlash, efficiency, motor sizing, duty cycle or synchronization fault response has been evaluated.",
+    "Stage sections, stop collars, guide clearances and pin sizes are packaging assumptions rather than manufacturing specifications.",
+    "No FEA, loaded motion, vehicle lifting or manufacturing release is authorized."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_telescopic_stops_locks_study_v2.py",
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2.blend",
+    "report": "cad/reports/robot/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2.json",
+    "renders": [
+      "assets/renders/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2/stowed_locked.png",
+      "assets/renders/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2/outer_stage_locked.png",
+      "assets/renders/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2/fully_extended_locked.png"
+    ]
+  }
+}
