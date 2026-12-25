@@ -28,6 +28,8 @@ The V3 JSON and CSV retain, for every source load case:
 
 This new report is the reference for V3. The older `compact_v2_external_axial_key_cheek_cap_tongue_group_v1` results describe the |Y|=30.5 mm V2 geometry and remain historical only.
 
+The regenerated V3 sweep contains **180 cheek-group cases** and **2,160 per-tongue rows**. The maximum four-tongue reaction magnitude is approximately **1.015 kN**, with a maximum nominal projected-face demand of **169.9 MPa**. At a demand multiplier of 2, the corresponding back-calculated face-strength requirement is **339.8 MPa**. These are elastic point-support screening outputs, not stress predictions or material allowables.
+
 ## Important limitations
 
 The four-point distribution assumes equal tongue stiffness and simultaneous engagement. The V3 mortises retain nominal clearances of 0.20 mm in X, 0.20 mm in Y and 0.125 mm in Z; tolerance and contact sequence may prevent equal load sharing. The model does not include nonlinear or unilateral contact, friction, preload, cap/cheek flexibility, local stress concentration or actual fit-up shims.
