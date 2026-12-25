@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1",
+  "status": "V3_FOUR_TONGUE_RELATIVE_STIFFNESS_LOAD_SHARING_SENSITIVITY_ONLY",
+  "source_group_report": "simulation/results/compact_v2_external_axial_key_v3_cheek_cap_tongue_group_v1.json",
+  "geometry": {
+    "tongue_centres_x_mm": [
+      118.0,
+      124.0
+    ],
+    "tongue_centres_y_abs_mm": 29.5,
+    "tongue_centres_z_abs_mm": 9.225,
+    "root_section_proxy_mm": [
+      4.0,
+      2.0
+    ],
+    "root_plane_abs_z_mm": 8.0,
+    "root_load_lever_mm": 1.225
+  },
+  "model": {
+    "support_type": "Four engaged, three-dimensional isotropic linear point springs; each tongue has one scalar translational stiffness factor applied equally in X/Y/Z.",
+    "relative_stiffness_only": "Only stiffness ratios matter; the 81 patterns exhaust all four-tongue assignments from factors 0.5, 1 and 2.",
+    "equilibrium": "Rigid-body generalized translation/rotation is solved from the assembled 6×6 stiffness matrix; tongue forces are recovered from each support displacement.",
+    "baseline": "Equal stiffness (1,1,1,1) is recomputed independently and checked against the previous V3 group report.",
+    "stress_proxy": "Same nominal 4×2 mm rectangular root-section corner-normal proxy used in the companion V3 root-section screen."
+  },
+  "sweeps": {
+    "source_group_count": 180,
+    "stiffness_patterns_per_group": 81,
+    "rows": 14580,
+    "stiffness_levels": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "max_to_min_ratio_categories": [
+      1,
+      2,
+      4
+    ]
+  },
+  "summary_by_max_to_min_stiffness_ratio": {
+    "1": {
+      "pattern_rows": 540,
+      "max_root_normal_stress_proxy_mpa": 444.4785201075855,
+      "max_reaction_n": 1014.6641230734942,
+      "maximum_amplification_vs_equal": 1.0,
+      "mean_amplification_vs_equal": 1.0,
+      "worst_case": {
+        "source_group_index": 177,
+        "side": "negative",
+        "rope_tension_per_strand_n": 250.0,
+        "block_reaction_factor": 6.0,
+        "load_imbalance_fraction": 1.0,
+        "imbalance_direction": "extension_heavy",
+        "k_tongue_1": 0.5,
+        "k_tongue_2": 0.5,
+        "k_tongue_3": 0.5,
+        "k_tongue_4": 0.5,
+        "max_to_min_stiffness_ratio": 1.0,
+        "max_reaction_n": 1014.6641230734942,
+        "max_root_normal_stress_proxy_mpa": 444.4785201075855,
+        "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 444.4785201075855,
+        "root_normal_stress_amplification_vs_equal": 1.0,
+        "worst_tongue_id": 2,
+        "force_equilibrium_error_n": 4.547473508864641e-13,
+        "moment_equilibrium_error_nmm": 0.0
+      }
+    },
+    "2": {
+      "pattern_rows": 5040,
+      "max_root_normal_stress_proxy_mpa": 550.4508897391894,
+      "max_reaction_n": 1321.2176354301146,
+      "maximum_amplification_vs_equal": 1.3188677216573597,
+      "mean_amplification_vs_equal": 1.1466473600156444,
+      "worst_case": {
+        "source_group_index": 177,
+        "side": "negative",
+        "rope_tension_per_strand_n": 250.0,
+        "block_reaction_factor": 6.0,
+        "load_imbalance_fraction": 1.0,
+        "imbalance_direction": "extension_heavy",
+        "k_tongue_1": 0.5,
+        "k_tongue_2": 0.5,
+        "k_tongue_3": 0.5,
+        "k_tongue_4": 1.0,
+        "max_to_min_stiffness_ratio": 2.0,
+        "max_reaction_n": 1321.2176354301146,
+        "max_root_normal_stress_proxy_mpa": 550.4508897391894,
+        "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 444.4785201075855,
+        "root_normal_stress_amplification_vs_equal": 1.2384195519863443,
+        "worst_tongue_id": 4,
+        "force_equilibrium_error_n": 4.687563034070918e-13,
+        "moment_equilibrium_error_nmm": 3.749942721349417e-12
+      }
+    },
+    "4": {
+      "pattern_rows": 9000,
+      "max_root_normal_stress_proxy_mpa": 653.5611426798935,
+      "max_reaction_n": 1582.2161809449835,
+      "maximum_amplification_vs_equal": 1.5798566411348933,
+      "mean_amplification_vs_equal": 1.2820645752613073,
+      "worst_case": {
+        "source_group_index": 177,
+        "side": "negative",
+        "rope_tension_per_strand_n": 250.0,
+        "block_reaction_factor": 6.0,
+        "load_imbalance_fraction": 1.0,
+        "imbalance_direction": "extension_heavy",
+        "k_tongue_1": 0.5,
+        "k_tongue_2": 1.0,
+        "k_tongue_3": 0.5,
+        "k_tongue_4": 2.0,
+        "max_to_min_stiffness_ratio": 4.0,
+        "max_reaction_n": 1447.25240147487,
+        "max_root_normal_stress_proxy_mpa": 653.5611426798935,
+        "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 444.4785201075855,
+        "root_normal_stress_amplification_vs_equal": 1.470399835118466,
+        "worst_tongue_id": 4,
+        "force_equilibrium_error_n": 4.547473508864641e-13,
+        "moment_equilibrium_error_nmm": 2.7284841053187847e-12
+      }
+    }
+  },
+  "summary": {
+    "max_root_normal_stress_proxy_mpa": 653.5611426798935,
+    "max_reaction_n": 1582.2161809449835,
+    "max_amplification_case": {
+      "source_group_index": 156,
+      "side": "positive",
+      "rope_tension_per_strand_n": 250.0,
+      "block_reaction_factor": 2.0,
+      "load_imbalance_fraction": 1.0,
+      "imbalance_direction": "extension_heavy",
+      "k_tongue_1": 0.5,
+      "k_tongue_2": 2.0,
+      "k_tongue_3": 0.5,
+      "k_tongue_4": 2.0,
+      "max_to_min_stiffness_ratio": 4.0,
+      "max_reaction_n": 205.9331228316756,
+      "max_root_normal_stress_proxy_mpa": 98.3940769333087,
+      "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 62.280383150857986,
+      "root_normal_stress_amplification_vs_equal": 1.5798566411348933,
+      "worst_tongue_id": 2,
+      "force_equilibrium_error_n": 0.0,
+      "moment_equilibrium_error_nmm": 2.2737367544323206e-13
+    },
+    "max_amplification_vs_equal": 1.5798566411348933,
+    "amplification_case_count_over_1p25": 5976,
+    "amplification_case_count_over_1p5": 144,
+    "amplification_case_count_over_2": 0,
+    "max_force_equilibrium_error_n": 2.0463754147632924e-12,
+    "max_moment_equilibrium_error_nmm": 7.677018864403241e-12,
+    "max_equal_stiffness_reproduction_error_mpa": 0.0
+  },
+  "worst_case": {
+    "source_group_index": 177,
+    "side": "negative",
+    "rope_tension_per_strand_n": 250.0,
+    "block_reaction_factor": 6.0,
+    "load_imbalance_fraction": 1.0,
+    "imbalance_direction": "extension_heavy",
+    "k_tongue_1": 0.5,
+    "k_tongue_2": 1.0,
+    "k_tongue_3": 0.5,
+    "k_tongue_4": 2.0,
+    "max_to_min_stiffness_ratio": 4.0,
+    "max_reaction_n": 1447.25240147487,
+    "max_root_normal_stress_proxy_mpa": 653.5611426798935,
+    "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 444.4785201075855,
+    "root_normal_stress_amplification_vs_equal": 1.470399835118466,
+    "worst_tongue_id": 4,
+    "force_equilibrium_error_n": 4.547473508864641e-13,
+    "moment_equilibrium_error_nmm": 2.7284841053187847e-12
+  },
+  "max_amplification_case": {
+    "source_group_index": 156,
+    "side": "positive",
+    "rope_tension_per_strand_n": 250.0,
+    "block_reaction_factor": 2.0,
+    "load_imbalance_fraction": 1.0,
+    "imbalance_direction": "extension_heavy",
+    "k_tongue_1": 0.5,
+    "k_tongue_2": 2.0,
+    "k_tongue_3": 0.5,
+    "k_tongue_4": 2.0,
+    "max_to_min_stiffness_ratio": 4.0,
+    "max_reaction_n": 205.9331228316756,
+    "max_root_normal_stress_proxy_mpa": 98.3940769333087,
+    "equal_stiffness_baseline_root_normal_stress_proxy_mpa": 62.280383150857986,
+    "root_normal_stress_amplification_vs_equal": 1.5798566411348933,
+    "worst_tongue_id": 2,
+    "force_equilibrium_error_n": 0.0,
+    "moment_equilibrium_error_nmm": 2.2737367544323206e-13
+  },
+  "authorizations": {
+    "actual_tongue_stiffness_measured": false,
+    "all_four_tongues_engage_simultaneously_verified": false,
+    "unilateral_contact_and_clearance_takeup_verified": false,
+    "cap_and_cheek_flexibility_verified": false,
+    "material_capacity_verified": false,
+    "structural_release": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "All four tongue supports are assumed engaged; this does not model contact loss or sequential engagement.",
+    "Each tongue stiffness is isotropic and linear with one scalar factor; actual mortise contact is anisotropic, unilateral and nonlinear.",
+    "Stiffness factors are normalized sensitivity inputs, not measured material or geometry-derived stiffness values.",
+    "Rigid cap and cheek bodies are assumed; local bending and deformation of the interlock are omitted.",
+    "The root stress remains the nominal rectangular-section proxy, not FEA or a notch stress.",
+    "No material strength, fatigue allowable, preload or safe operating envelope is established."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.json",
+    "csv": "simulation/results/compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.csv"
+  }
+}
