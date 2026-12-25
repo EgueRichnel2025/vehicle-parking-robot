@@ -228,6 +228,13 @@ def main():
     pad_centres=pad['bolt_hole_centres_rotor_local_mm']
     m5_xy=[(float(p[0])-offset[0],float(p[1])-offset[1]) for p in pad_centres]
     if len(m5_xy)!=4:raise RuntimeError(f'Expected four existing M5 pad holes, got {len(m5_xy)}')
+    pitch_x=max(x for x,y in m5_xy)-min(x for x,y in m5_xy)
+    pitch_y=max(y for x,y in m5_xy)-min(y for x,y in m5_xy)
+    if abs(pitch_x-24.0)>0.02 or abs(pitch_y-30.0)>0.02:
+        raise RuntimeError(f'Existing M5 pattern coordinates do not match expected 24x30mm: {m5_xy}')
+    corrected_pattern='4x_M5_clearance_24x30mm_pitch'
+    pad['bolt_pattern']=corrected_pattern
+    beam['root_fastener_pattern']=corrected_pattern
     # Cut the matching M5 clearance bores through the new backing plate.
     boolean_cylinder(backing,'CUT_ROOT_STOP_M5_CLEARANCE',m5_xy,'z',M5_HOLE_R,(-13.0,-7.0),collection,rotor,offset)
     backing['m5_hole_pattern']='4x Ø5.5 mm, aligned to existing adapter-pad and beam holes'
@@ -299,7 +306,7 @@ def main():
       'output_scene':str(OUTPUT.relative_to(ROOT)),'output_scene_sha256':digest(OUTPUT),
       'module':'front-left only; uses current rotating root adapter pad and root beam fastener pattern',
       'root_frame_offset_to_rotor_local_mm':offset,
-      'existing_root_fastener_pattern':{'pattern':beam['root_fastener_pattern'],'hole_diameter_mm':float(beam['root_fastener_hole_diameter_mm']),'centres_root_local_mm':[list(xy) for xy in m5_xy]},
+      'existing_root_fastener_pattern':{'pattern':beam['root_fastener_pattern'],'hole_diameter_mm':float(beam['root_fastener_hole_diameter_mm']),'pitch_mm':[pitch_x,pitch_y],'centres_root_local_mm':[list(xy) for xy in m5_xy],'source_metadata_corrected_from':'4x_M5_clearance_32x30mm_pitch'},
       'geometry_mm':{'root_beam_bounds':ROOT_BEAM,'backing_plate':{'x':list(BACKING_X),'y':list(BACKING_Y),'z':list(BACKING_Z)},
         'side_straps':{'x':list(STRAP_X),'negative_y':list(STRAP_NEG_Y),'positive_y':list(STRAP_POS_Y),'z':list(STRAP_Z)},
         'anchor_risers':{'x':list(LUG_X),'negative_y':list(STRAP_NEG_Y),'positive_y':list(STRAP_POS_Y),'z':list(LUG_Z)},
