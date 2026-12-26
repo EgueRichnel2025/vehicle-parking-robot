@@ -1,6 +1,6 @@
 # Compact V2 — root-flare evidence and decision record V1
 
-**Sharp-sided V1 evidence status:** `SHARP_V1_EVIDENCE_ASSEMBLED` (all 12 machine-readable checks pass).  
+**Sharp-sided V1 evidence status:** `SHARP_V1_EVIDENCE_ASSEMBLED` (all 15 machine-readable checks pass).  
 **Rounded-corner V2 profile status:** `ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`.
 
 This register keeps the sharp-sided V1 study and rounded-corner V2 successor separate. Sharp V1 is a distinct geometry/analysis concept and is not a replacement for the V3 baseline assembly. Rounded V2 is not admitted as a current rounded-profile concept unless its independent source/scene/validation provenance gate is green.
@@ -19,6 +19,15 @@ The new analytical outputs cover:
 - Rank robustness: all 2,700 subsets retain the same numerical rank and wrench-compatibility labels at relative SVD thresholds 1e-12, 1e-10 and 1e-8.
 
 The geometry-variation model uses its own geometry-derived anisotropic beam compliance. Its equal-geometry reaction split is therefore not expected to match the older V3 equal-isotropic point-support model; the report records that difference explicitly. The model's force/moment equilibrium checks remain separate from that reaction-comparison caveat.
+
+## Expanded sampled-motion envelope evidence
+
+Two follow-on audits increase the saved-scene motion coverage without changing the V3 baseline or the sharp V1 geometry:
+
+- All 241 integer frames of the saved telescope animation are screened across 61,696 component/stage pairs. The 377 AABB-overlap candidates all receive exact Boolean tests; no exact intersection exceeds 0.001 mm³. The smallest positive AABB separation is 1.199991 mm at frame 69 between the upper cap/bridge and the front-left Stage 2 proxy. This remains integer-frame sampling, not sub-frame continuous collision detection.
+- The 16 clamp/fastener components are screened against 14 selected vehicle proxies at 91 integer-degree yaw offsets. All 20,384 pairs have disjoint AABBs; the minimum positive AABB distance is 75.644446 mm at a 72° offset. The sweep applies a 0°–90° offset to the saved approximately −90° rotor pose, but the range is borrowed as an exploratory scenario from a separate yaw-bearing study. It is not an established operating range or hard-stop definition for this root clamp.
+
+Both reports share the current sharp V1 scene hash and have dedicated automated tests. The evidence index validator checks that their scripts, reports, tests and notes are present and linked.
 
 ## Engineering boundaries
 

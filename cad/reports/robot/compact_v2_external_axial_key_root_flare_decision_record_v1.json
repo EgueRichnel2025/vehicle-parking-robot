@@ -6,6 +6,26 @@
     "geometry": "Separate sharp-sided tapered-root-flare study V1; not the V3 baseline assembly.",
     "geometry_status": "INDEPENDENT_REOPEN_VALIDATION_PASSED_GEOMETRY_STUDY_ONLY",
     "telescope_status": "SHARP_TAPERED_FLARE_CLEAR_OF_ALL_SAVED_TELESCOPE_STAGE_PROXIES_AT_FIVE_FRAMES",
+    "all_241_frame_telescope_status": "SHARP_TAPERED_FLARE_CLEAR_OF_SAVED_TELESCOPE_PROXIES_AT_ALL_241_INTEGER_FRAMES",
+    "all_241_frame_summary": {
+      "frames": 241,
+      "pairs": 61696,
+      "exact_tests": 377,
+      "collisions": 0,
+      "minimum_positive_aabb_gap_mm": 1.199991
+    },
+    "yaw_scenario_status": "SHARP_FLARE_CLEAR_OF_SELECTED_VEHICLE_PROXIES_FOR_SAMPLED_0_TO_90_DEG_YAW",
+    "yaw_scenario_summary": {
+      "offsets": [
+        0,
+        90
+      ],
+      "samples": 91,
+      "pairs": 20384,
+      "exact_collisions": 0,
+      "minimum_positive_aabb_gap_mm": 75.644446,
+      "operating_range_established": false
+    },
     "vehicle_status": "SHARP_TAPERED_FLARE_CLEAR_OF_SELECTED_VEHICLE_PROXIES",
     "m6_tool_access_status": "ASSUMED_5MM_HEX_KEY_STRAIGHT_ACCESS_CORRIDORS_CLEAR",
     "anisotropic_beam_summary": {
@@ -72,6 +92,9 @@
     "sharp_independent_geometry_validation_passes": true,
     "sharp_scene_hashes_aligned_across_build_validation_and_audits": true,
     "sharp_all_telescope_envelope_passes": true,
+    "sharp_all_241_frame_envelope_passes": true,
+    "sharp_yaw_envelope_integrity_passes": true,
+    "sharp_yaw_selected_proxy_samples_collision_free": true,
     "sharp_vehicle_envelope_passes": true,
     "sharp_m6_tool_access_corridors_clear": true,
     "sharp_anisotropic_beam_has_180_groups": true,
@@ -93,6 +116,14 @@
     },
     "sharp_telescope_envelope": {
       "path": "cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_all_telescope_envelope_v1.json",
+      "exists": true
+    },
+    "sharp_all_frame_envelope": {
+      "path": "cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.json",
+      "exists": true
+    },
+    "sharp_yaw_envelope": {
+      "path": "cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.json",
       "exists": true
     },
     "sharp_vehicle_envelope": {
@@ -135,7 +166,9 @@
   "engineering_decision_limits": [
     "The sharp V1 is a separate geometric/analytical study concept, not a released replacement for the V3 baseline.",
     "The load-sharing models are analytical sensitivities, not FEA, local contact mechanics or material capacity verification.",
-    "AABB and exact Boolean collision screens cover saved CAD proxies and discrete frames; no continuous motion, dynamic yaw or loaded deflection is certified.",
+    "The 241-frame telescope audit samples every saved integer frame but does not prove sub-frame continuous motion.",
+    "The 0..90 degree yaw screen is an exploratory offset scenario over selected proxies, not an established operating range or continuous yaw certificate.",
+    "AABB and exact Boolean collision screens cover saved CAD proxies; no loaded deflection is certified.",
     "No physical M6 fastener/tool qualification, material allowable, structural release, loaded motion, vehicle lifting or manufacturing release is authorized.",
     "The rounded V2 concept remains separately gated by its own current source/scene/independent-validation provenance status."
   ]

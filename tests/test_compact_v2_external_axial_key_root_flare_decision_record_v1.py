@@ -26,6 +26,20 @@ def test_sharp_geometry_and_discrete_envelope_checks_pass_independently():
     assert c['sharp_m6_tool_access_corridors_clear'] is True
 
 
+def test_expanded_sampled_envelope_evidence_is_included_in_the_decision_record():
+    d = read()
+    c = d['checks']
+    assert c['sharp_all_241_frame_envelope_passes'] is True
+    assert c['sharp_yaw_envelope_integrity_passes'] is True
+    assert c['sharp_yaw_selected_proxy_samples_collision_free'] is True
+    assert d['sharp_v1']['all_241_frame_summary']['frames'] == 241
+    assert d['sharp_v1']['all_241_frame_summary']['pairs'] == 61_696
+    assert d['sharp_v1']['all_241_frame_summary']['collisions'] == 0
+    assert d['sharp_v1']['yaw_scenario_summary']['samples'] == 91
+    assert d['sharp_v1']['yaw_scenario_summary']['pairs'] == 20_384
+    assert d['sharp_v1']['yaw_scenario_summary']['operating_range_established'] is False
+
+
 def test_sharp_analytical_workstreams_have_expected_case_coverage():
     c = read()['checks']
     assert c['sharp_anisotropic_beam_has_180_groups'] is True
