@@ -28,6 +28,10 @@ The machine-readable register is `cad/reports/robot/compact_v2_mecanum_yaw_stop_
 
 The next computational study uses explicitly hypothetical values for polar inertia, contact speed, output drive torque and equivalent torsional stiffness. These axes are only there to show how the equations respond to changing assumptions. They do not represent the robot, a supplier rating, a safety case or a design envelope.
 
+## Exploratory energy model
+
+An undamped first-peak energy sensitivity screen now spans 256 hypothetical combinations of inertia, contact speed, equivalent stop stiffness and continuing drive torque, applied to all three CAD dog sections (768 cases). See `compact-v2-mecanum-yaw-stop-impact-energy-v1.md`. The screen does not replace any missing physical input in this register.
+
 ## Decision gate
 
 Until the missing inputs are supplied and the dog-to-boss-to-bridge-to-spindle load path is defined, the 4×2, 6×3 and 8×4 candidates remain packaging studies. No variant is selected, and no impact capacity, material strength, structural release, loaded movement, vehicle lifting or manufacturing release is approved.

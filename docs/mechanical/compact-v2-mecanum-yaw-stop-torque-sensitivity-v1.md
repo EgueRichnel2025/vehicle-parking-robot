@@ -37,6 +37,10 @@ The idealized static model is useful for exposing the effect of dog width and th
 
 The calculated nominal stresses are not compared to any material allowable. No pass/fail strength statement, safety factor or allowable torque is issued.
 
+## Dynamic energy follow-on
+
+A separate undamped first-peak energy sensitivity screen now accounts for hypothetical yaw inertia, contact speed, continuing drive torque and equivalent stop stiffness across the 4×2, 6×3 and 8×4 dog sections. It calculates kinetic energy, first-peak torque, tangential force and equivalent compression, but remains a one-degree-of-freedom scenario model rather than transient FEA. See `compact-v2-mecanum-yaw-stop-impact-energy-v1.md` and `compact-v2-mecanum-yaw-stop-load-inputs-v1.md`.
+
 ## Limitations and authorization
 
 - Torque cases (1, 2, 5, 10, 15 and 20 Nm) are sensitivity inputs, not specified or measured system loads.

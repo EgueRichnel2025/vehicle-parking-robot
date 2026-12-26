@@ -59,6 +59,10 @@ A separate 54-case analytical screen examines six hypothetical yaw torque inputs
 
 The 6 × 3 mm and 8 × 4 mm dog sections have now been regenerated as separate Blender scenes and independently validated. Both preserve the nominal 0.25 mm tangential gap, show no stop interference over the 181-frame packaging scenario, and block 1° prohibited overtravel on all eight modules. Their static section sensitivity is compared against this 4 × 2 mm baseline in `compact-v2-mecanum-yaw-stop-cad-variants-v1.md`. Neither larger section is selected or structurally rated.
 
+## Dynamic impact-energy sensitivity follow-on
+
+A 768-case undamped first-peak energy screen now explores how hypothetical inertia, angular speed, continuing drive torque and equivalent stop stiffness influence the three dog sections. The load-input register remains `NOT_SPECIFIED` for the actual mechanism. See `compact-v2-mecanum-yaw-stop-load-inputs-v1.md` and `compact-v2-mecanum-yaw-stop-impact-energy-v1.md`.
+
 ## Limits and unresolved design work
 
 - The 0–90° travel remains an inherited simulation scenario; the required operating range and end angles still need a system-level definition.
