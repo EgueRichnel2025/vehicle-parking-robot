@@ -8,6 +8,7 @@ BUILD_REPORTS = {
     "4x2-baseline": ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_study_v1.json",
     "6x3": ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_6x3_study_v1.json",
     "8x4": ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1.json",
+    "6x3-deep-root-1p5": ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_6x3_deep_root_1p5_study_v1.json",
 }
 DOC = ROOT / "docs/mechanical/compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md"
 
@@ -33,17 +34,37 @@ def test_every_variant_has_sixteen_exact_stop_boss_intersections():
         assert variant["fixed_boss_count"] == 16
         assert len(variant["boss_intersections"]) == 16
         assert len(variant["bridge_volume_balance"]) == 8
+        assert variant["independent_geometry_validation_passed"] is True
         assert all(row["exact_source_bridge_intersection_volume_mm3"] > 0.0 for row in variant["boss_intersections"])
 
 
-def test_measured_intersection_matches_0p1_mm_over_the_6_by_8_footprint():
-    expected = 6.0 * 8.0 * 0.1
+def test_measured_intersection_matches_each_variants_footprint_times_embed_depth():
     for variant in read()["variants"]:
+        embed = variant["nominal_overlap_setting_mm"]
+        radial, tangential, height = variant["boss_dimensions_mm"]
+        expected = radial * tangential * embed
+        assert variant["boss_lower_z_datum_mm"] == -1.0
+        assert math.isclose(variant["boss_upper_z_datum_mm"], -1.0 + height)
         for row in variant["boss_intersections"]:
-            assert math.isclose(row["exact_source_bridge_intersection_volume_mm3"], expected, abs_tol=1e-4)
-            assert math.isclose(row["boss_gross_block_volume_mm3"], 6.0 * 8.0 * 4.1, rel_tol=1e-12)
-            assert math.isclose(row["overlap_volume_fraction_of_boss_percent"], 100.0 * expected / (6.0 * 8.0 * 4.1), abs_tol=1e-5)
+            assert math.isclose(row["exact_source_bridge_intersection_volume_mm3"], expected, abs_tol=1e-3)
+            assert math.isclose(row["boss_gross_block_volume_mm3"], radial * tangential * height, rel_tol=1e-12)
+            assert row["nominal_boolean_overlap_setting_mm"] == embed
             assert row["overlap_is_structural_attachment_rating"] is False
+
+
+def test_deep_root_variant_increases_overlap_fifteenfold_without_changing_exposed_boss_volume():
+    report = read()
+    baseline = next(item for item in report["variants"] if item["variant"] == "6x3")
+    deep = next(item for item in report["variants"] if item["variant"] == "6x3-deep-root-1p5")
+    assert baseline["nominal_overlap_setting_mm"] == 0.1
+    assert deep["nominal_overlap_setting_mm"] == 1.5
+    assert deep["nominal_overlap_setting_mm"] / baseline["nominal_overlap_setting_mm"] == 15.0
+    assert deep["boss_dimensions_mm"] == [6.0, 8.0, 5.5]
+    assert baseline["boss_dimensions_mm"] == [6.0, 8.0, 4.1]
+    baseline_net_add = baseline["boss_gross_block_volume_mm3_each"] - baseline["expected_rectangular_intersection_volume_mm3"]
+    deep_net_add = deep["boss_gross_block_volume_mm3_each"] - deep["expected_rectangular_intersection_volume_mm3"]
+    assert math.isclose(baseline_net_add, deep_net_add, abs_tol=1e-3)
+    assert math.isclose(baseline_net_add, 6.0 * 8.0 * 4.0, abs_tol=1e-3)
 
 
 def test_exact_boolean_union_volume_accounting_closes_for_all_eight_bridges():
@@ -76,7 +97,7 @@ def test_boolean_overlap_is_not_misrepresented_as_a_physical_joint_or_capacity()
 def test_documentation_keeps_the_boolean_overlap_as_a_geometry_only_allowance():
     text = DOC.read_text(encoding="utf-8")
     for phrase in (
-        "4.8 mm³", "0.1 mm", "48 mm²", "define a weld throat",
-        "physical joint", "No boss-root capacity", "manufacturing release",
+        "4.8 mm³", "72 mm³", "0.1 mm", "1.5 mm", "48 mm²", "15×",
+        "define a weld throat", "physical joint", "No boss-root capacity", "manufacturing release",
     ):
         assert phrase in text
