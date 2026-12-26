@@ -430,6 +430,7 @@ def main() -> None:
             "measured_radius_min_mm": min(item["measured_root_fillet_radius_mm"] for item in radius_audits) if radius_audits else None,
             "measured_radius_max_mm": max(item["measured_root_fillet_radius_mm"] for item in radius_audits) if radius_audits else None,
             "maximum_radius_deviation_mm": max(abs(item["measured_root_fillet_radius_mm"] - radius_mm) for item in radius_audits) if radius_audits else None,
+            "maximum_circle_fit_residual_mm": max(item["maximum_absolute_radial_fit_residual_mm"] for item in radius_audits) if radius_audits else None,
             "minimum_contact_area_margin_mm2": validation["fillet_geometry"]["minimum_contact_area_margin_mm2"],
             "total_bridge_volume_increment_mm3": volume_increment,
             "minimum_drive_gap_mm": base_validation["dynamic_clearance"]["minimum_drive_aabb_gap_mm"],
