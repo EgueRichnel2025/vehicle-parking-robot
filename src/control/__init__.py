@@ -16,3 +16,7 @@ __all__ = [
     "MecanumPlatformController",
     "PlatformDriveCommand",
 ]
+
+from .dual_platform_trajectory import DualPlatformTrajectoryController, TrajectoryStep
+
+__all__ += ["DualPlatformTrajectoryController", "TrajectoryStep"]

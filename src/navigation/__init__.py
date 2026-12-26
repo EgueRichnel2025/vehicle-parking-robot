@@ -1,2 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Mapping, localization and motion-planning interfaces (implementation pending)."""
+"""Navigation and trajectory tracking primitives."""
+
+from .pose_tracking import MecanumPoseController, PoseTrackingLimits, PoseTrackingResult
+
+__all__ = ["MecanumPoseController", "PoseTrackingLimits", "PoseTrackingResult"]

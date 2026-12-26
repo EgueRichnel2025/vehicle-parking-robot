@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Coordinated two-platform pose tracking with divergence fault handling."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+
+from src.mobility import BodyTwist, Pose2D, WheelSpeeds
+from src.navigation import MecanumPoseController, PoseTrackingResult
+from .dual_platform_mobility import DualPlatformDriveCommand, DualPlatformMobilityController, DualPlatformOdometry
+
+
+@dataclass(frozen=True, slots=True)
+class TrajectoryStep:
+    tracking: PoseTrackingResult
+    drive: DualPlatformDriveCommand
+    faulted: bool
+    fault_reason: str
+
+
+class DualPlatformTrajectoryController:
+    """Track a shared pose target; latch faults and ramp both drives toward zero.
+
+    This software layer is a simulation/reference controller, not a certified
+    safety system. A latched fault requests a coordinated deceleration; it is
+    not an instantaneous hardware emergency stop.
+    """
+
+    def __init__(self, mobility: DualPlatformMobilityController,
+                 pose_controller: MecanumPoseController | None = None,
+                 maximum_position_disagreement_m: float = 0.04,
+                 maximum_heading_disagreement_rad: float = math.radians(4.0),
+                 maximum_twist_disagreement_m_s: float = 0.06,
+                 maximum_yaw_rate_disagreement_rad_s: float = 0.08) -> None:
+        self.mobility = mobility
+        self.pose_controller = pose_controller or MecanumPoseController()
+        self.thresholds = tuple(float(v) for v in (
+            maximum_position_disagreement_m, maximum_heading_disagreement_rad,
+            maximum_twist_disagreement_m_s, maximum_yaw_rate_disagreement_rad_s))
+        if any(not math.isfinite(v) or v <= 0.0 for v in self.thresholds):
+            raise ValueError("all disagreement thresholds must be finite and greater than zero")
+        self.fault_reason = ""
+        self.last_odometry: DualPlatformOdometry | None = None
+
+    @property
+    def faulted(self) -> bool:
+        return bool(self.fault_reason)
+
+    def _latch_fault(self, reason: str) -> None:
+        if not self.faulted:
+            self.fault_reason = reason
+
+    def command(self, target: Pose2D, dt_s: float) -> TrajectoryStep:
+        if self.faulted:
+            tracking = PoseTrackingResult(BodyTwist(), math.inf, math.inf, False)
+            return TrajectoryStep(tracking, self.mobility.command(BodyTwist(), dt_s), True, self.fault_reason)
+        front_pose = self.mobility.front.odometry.pose
+        rear_pose = self.mobility.rear.odometry.pose
+        # Average the two estimates only after pair disagreement has been checked.
+        current = Pose2D((front_pose.x_m + rear_pose.x_m) / 2.0,
+                         (front_pose.y_m + rear_pose.y_m) / 2.0,
+                         front_pose.yaw_rad + 0.5 * ((rear_pose.yaw_rad - front_pose.yaw_rad + math.pi) % (2.0 * math.pi) - math.pi))
+        tracking = self.pose_controller.update(current, target)
+        drive = self.mobility.command(tracking.command, dt_s)
+        return TrajectoryStep(tracking, drive, False, "")
+
+    def observe(self, front_wheels: WheelSpeeds | None, rear_wheels: WheelSpeeds | None,
+                dt_s: float) -> DualPlatformOdometry | None:
+        if front_wheels is None or rear_wheels is None:
+            self._latch_fault("retour encodeur absent sur une plateforme")
+            return None
+        reading = self.mobility.observe(front_wheels, rear_wheels, dt_s)
+        self.last_odometry = reading
+        limits = self.thresholds
+        checks = (
+            (reading.displacement_disagreement_m, limits[0], "divergence de position entre plateformes"),
+            (reading.heading_disagreement_rad, limits[1], "divergence de cap entre plateformes"),
+            (reading.twist_disagreement_m_s, limits[2], "divergence de vitesse entre plateformes"),
+            (reading.yaw_rate_disagreement_rad_s, limits[3], "divergence de vitesse angulaire entre plateformes"),
+        )
+        for measured, threshold, reason in checks:
+            if measured > threshold:
+                self._latch_fault(f"{reason}: {measured:.4f} > {threshold:.4f}")
+                break
+        return reading
+
+    def reset_fault(self, *, feedback_verified: bool = False) -> None:
+        if not feedback_verified:
+            raise RuntimeError("réarmement refusé sans vérification explicite des retours capteurs")
+        self.fault_reason = ""
+        self.last_odometry = None
