@@ -2,6 +2,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from src.mobility.layout import ROLLER_HAND_BY_WHEEL
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_drive_continuity_study_v1.blend"
 SCENE = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_packaging_study_v1.blend"
@@ -34,8 +36,10 @@ def test_mecanum_scene_is_a_separate_variant_and_preserves_its_source():
 
 def test_four_wheel_hand_pattern_matches_the_kinematic_x_layout_on_both_robots():
     for corner in build_report()["corners"]:
-        expected = {"front_left": "LEFT", "front_right": "RIGHT", "rear_left": "RIGHT", "rear_right": "LEFT"}
+        expected = {name: ("LEFT" if hand < 0 else "RIGHT") for name, hand in ROLLER_HAND_BY_WHEEL.items()}
         assert corner["handedness"] == expected[corner["wheel_position"]]
+        assert corner["kinematic_coefficients"]["vy"] == (-1 if expected[corner["wheel_position"]] == "RIGHT" else 1)
+        assert abs(corner["kinematic_coefficients"]["yaw_rate"]) == 0.35
         assert corner["geometry_mm"]["roller_count"] == 9
         assert len(corner["object_names"]["rollers"]) == 9
         assert len(corner["object_names"]["side_plates"]) == 2
@@ -65,6 +69,9 @@ def test_independent_reopen_validator_reports_all_eight_corners_and_meshes_pass(
     data = validation_report()
     assert data["status"] == "INDEPENDENT_REOPEN_GEOMETRY_SCREEN_PASSED_PACKAGING_STUDY_ONLY"
     assert data["all_checks_passed"] is True
+    assert data["kinematic_sign_audit"]["all_corners_use_full_L_plus_W_yaw_lever"] is True
+    assert data["kinematic_sign_audit"]["yaw_lever_min_m"] == 0.35
+    assert data["kinematic_sign_audit"]["yaw_lever_max_m"] == 0.35
     assert len(data["corners"]) == 8
     for corner in data["corners"]:
         assert corner["all_checks_passed"] is True

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +23,9 @@ import bmesh
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from src.mobility.layout import ROLLER_HAND_BY_WHEEL, WHEEL_POSITION_SIGNS
+
 SCENE_PATH = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_packaging_study_v1.blend"
 BUILD_REPORT = ROOT / "cad/reports/robot/compact_v2_mecanum_drive_packaging_study_v1.json"
 OUTPUT_REPORT = ROOT / "cad/reports/robot/compact_v2_mecanum_drive_packaging_study_v1_validation.json"
@@ -176,7 +180,23 @@ def main() -> None:
         original_wheel_refs += sum(1 for obj in old_smooth if "DRIVE_WHEEL_RING" in obj.name or "WHEEL_HUB_RING" in obj.name)
 
         handedness = corner["handedness"]
-        expected_hand = {"front_left": "LEFT", "front_right": "RIGHT", "rear_left": "RIGHT", "rear_right": "LEFT"}[corner["wheel_position"]]
+        expected_hand_sign = ROLLER_HAND_BY_WHEEL[corner["wheel_position"]]
+        expected_hand = "LEFT" if expected_hand_sign < 0 else "RIGHT"
+        x_sign, y_sign = WHEEL_POSITION_SIGNS[corner["wheel_position"]]
+        x_m, y_m = x_sign * 0.180, y_sign * 0.170
+        expected_kinematic_coefficients = {
+            "vx": 1.0,
+            "vy": -float(expected_hand_sign),
+            "yaw_rate": -(y_m + expected_hand_sign * x_m),
+        }
+        stored_kinematics = corner.get("kinematic_coefficients", {})
+        roller_mesh_hands_match = all(
+            obj.get("roller_hand") == expected_hand for obj in rollers
+        )
+        kinematic_row_matches = all(
+            abs(float(stored_kinematics.get(key, float("inf"))) - value) < 1e-9
+            for key, value in expected_kinematic_coefficients.items()
+        )
         checks = {
             "nine_rollers_present": len(rollers) == 9,
             "two_side_plates_present": len(plates) == 2,
@@ -189,6 +209,9 @@ def main() -> None:
             "neighbour_roller_intersections_below_1e_6mm3": max(neighbour_intersections, default=0.0) < 1e-6,
             "pin_roller_intersections_below_1e_6mm3": max(pin_roller_intersections, default=0.0) < 1e-6,
             "roller_handedness_matches_X_pattern": handedness == expected_hand,
+            "roller_mesh_hands_match_shared_layout": roller_mesh_hands_match,
+            "kinematic_matrix_row_matches_wheel_geometry": kinematic_row_matches,
+            "yaw_lever_matches_full_L_plus_W": abs(abs(expected_kinematic_coefficients["yaw_rate"]) - 0.350) < 1e-9,
             "side_plate_minimum_hole_edge_ligament_at_least_3mm": min(ligaments) >= 3.0,
             "all_study_objects_nonphysical_and_not_released": all(obj.get("physical_component") is False and obj.get("manufacturing_release_authorized") is False for obj in rollers + plates + pins + [hub]),
         }
@@ -238,6 +261,7 @@ def main() -> None:
         "source_build_report": str(BUILD_REPORT.relative_to(ROOT)),
         "units": "mm",
         "object_counts": total_counts,
+        "kinematic_sign_audit": build.get("kinematic_sign_audit", {}),
         "system_summary": {
             "maximum_exact_neighbour_roller_intersection_mm3": maximum_neighbor_intersection,
             "maximum_exact_pin_roller_intersection_mm3": maximum_pin_roller_intersection,

@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,9 @@ import bmesh
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from src.mobility.layout import ROLLER_HAND_BY_WHEEL, WHEEL_ORDER, WHEEL_POSITION_SIGNS
+
 SOURCE_SCENE = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_drive_continuity_study_v1.blend"
 OUTPUT_SCENE = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_packaging_study_v1.blend"
 OUTPUT_REPORT = ROOT / "cad/reports/robot/compact_v2_mecanum_drive_packaging_study_v1.json"
@@ -49,12 +53,10 @@ ROLLER_AXLE_BORE_MM = 3.2
 ROLLER_AXLE_PIN_MM = 3.0
 ROLLER_STATIONS = 24
 ROLLER_CIRCUMFERENTIAL_SEGMENTS = 24
-ROLLER_HAND = {"front_left": -1, "front_right": +1, "rear_left": +1, "rear_right": -1}
-WHEEL_POSITIONS = (
-    ("front_left", +0.180, +0.170),
-    ("front_right", +0.180, -0.170),
-    ("rear_left", -0.180, +0.170),
-    ("rear_right", -0.180, -0.170),
+ROLLER_HAND = dict(ROLLER_HAND_BY_WHEEL)
+WHEEL_POSITIONS = tuple(
+    (name, x_sign * 0.180, y_sign * 0.170)
+    for name, (x_sign, y_sign) in WHEEL_POSITION_SIGNS.items()
 )
 SIDE_PLATE_THICKNESS_MM = 3.0
 SIDE_PLATE_OUTER_RADIUS_MM = 47.0
@@ -493,6 +495,13 @@ def main() -> None:
                 "robot": robot.lower(),
                 "wheel_position": wheel_position,
                 "handedness": "LEFT" if hand < 0 else "RIGHT",
+                "wheel_centre_xy_m": {"x": x, "y": y},
+                "kinematic_coefficients": {
+                    "vx": 1.0,
+                    "vy": -float(hand),
+                    "yaw_rate": -(y + hand * x),
+                    "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate",
+                },
                 "object_names": {
                     "rollers": [obj.name for obj in roller_objects],
                     "side_plates": [obj.name for obj in side_plates],
@@ -586,6 +595,19 @@ def main() -> None:
             "roller_axle_pin_count": len(corner_records) * ROLLER_COUNT,
         },
         "corners": corner_records,
+        "kinematic_sign_audit": {
+            "wheel_order": list(WHEEL_ORDER),
+            "positive_wheel_axis": "global +Y",
+            "roller_angle_deg": 45.0,
+            "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate",
+            "expected_full_yaw_lever_m": 0.180 + 0.170,
+            "yaw_lever_min_m": min(abs(item["kinematic_coefficients"]["yaw_rate"]) for item in corner_records),
+            "yaw_lever_max_m": max(abs(item["kinematic_coefficients"]["yaw_rate"]) for item in corner_records),
+            "all_corners_use_full_L_plus_W_yaw_lever": all(
+                abs(abs(item["kinematic_coefficients"]["yaw_rate"]) - (0.180 + 0.170)) < 1e-9
+                for item in corner_records
+            ),
+        },
         "packaging_summary": {
             "roller_core_axial_width_mm": max(item["geometry_mm"]["roller_axial_core_width_mm"] for item in corner_records),
             "complete_wheel_axial_width_mm": max(item["geometry_mm"]["complete_wheel_axial_width_mm"] for item in corner_records),
