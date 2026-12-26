@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_external_axial_key_m6_head_seat_clearance_v1",
+  "status": "M6_HEAD_PROXY_AND_STORED_ACROSS_CORNERS_METADATA_DISAGREE",
+  "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_external_axial_key_cap_interlock_study_v2.blend",
+  "scene_sha256": "bb4fd9d56f64031e6790a1872643afb5ee0de369af1790f9392d2fe0023e6aa4",
+  "source_hardware_report": "cad/reports/robot/compact_v2_distal_reeving_positive_axial_stop_study_v1.json",
+  "comparison": {
+    "counterbore_diameter_mm": 11.5,
+    "actual_saved_head_mesh_max_diameter_mm": 11.0,
+    "saved_head_mesh_radial_clearance_mm": 0.25,
+    "source_head_across_corners_metadata_mm": 11.54,
+    "clearance_if_metadata_represents_outer_head_envelope_mm": -0.03999999999999915,
+    "radial_clearance_if_metadata_represents_outer_head_envelope_mm": -0.019999999999999574,
+    "diameter_discrepancy_metadata_vs_saved_head_mesh_mm": 0.5399999999999991,
+    "head_mesh_z_bounds_mm": [
+      9.5,
+      11.0
+    ],
+    "counterbore_z_bounds_mm": [
+      9.5,
+      13.1
+    ],
+    "upper_cap_outer_top_z_mm": 13.0,
+    "head_top_recess_below_new_cap_surface_mm": 2.0,
+    "headwell_extra_depth_beyond_head_bottom_mm": 0.0
+  },
+  "head_meshes": [
+    {
+      "object": "ROOT_CLAMP_M6_HEAD_1N",
+      "bounds_root_local_mm": {
+        "x": [
+          106.5,
+          117.5
+        ],
+        "y": [
+          -41.5,
+          -30.5001
+        ],
+        "z": [
+          9.5,
+          11.0
+        ]
+      },
+      "mesh_diameter_x_mm": 11.0,
+      "mesh_diameter_y_mm": 10.9999,
+      "mesh_head_height_mm": 1.5,
+      "metadata": {
+        "topology_role": "ROOT_CLAMP_M6_LOW_PROFILE_HEAD_PROXY",
+        "diameter_mm": 11.0,
+        "axis": "Z"
+      }
+    },
+    {
+      "object": "ROOT_CLAMP_M6_HEAD_1P",
+      "bounds_root_local_mm": {
+        "x": [
+          106.5,
+          117.5
+        ],
+        "y": [
+          30.5,
+          41.5
+        ],
+        "z": [
+          9.5,
+          11.0
+        ]
+      },
+      "mesh_diameter_x_mm": 11.0,
+      "mesh_diameter_y_mm": 11.0,
+      "mesh_head_height_mm": 1.5,
+      "metadata": {
+        "topology_role": "ROOT_CLAMP_M6_LOW_PROFILE_HEAD_PROXY",
+        "diameter_mm": 11.0,
+        "axis": "Z"
+      }
+    },
+    {
+      "object": "ROOT_CLAMP_M6_HEAD_2N",
+      "bounds_root_local_mm": {
+        "x": [
+          124.5,
+          135.5
+        ],
+        "y": [
+          -41.5,
+          -30.5001
+        ],
+        "z": [
+          9.5,
+          11.0
+        ]
+      },
+      "mesh_diameter_x_mm": 11.0,
+      "mesh_diameter_y_mm": 10.9999,
+      "mesh_head_height_mm": 1.5,
+      "metadata": {
+        "topology_role": "ROOT_CLAMP_M6_LOW_PROFILE_HEAD_PROXY",
+        "diameter_mm": 11.0,
+        "axis": "Z"
+      }
+    },
+    {
+      "object": "ROOT_CLAMP_M6_HEAD_2P",
+      "bounds_root_local_mm": {
+        "x": [
+          124.5,
+          135.5
+        ],
+        "y": [
+          30.5,
+          41.5
+        ],
+        "z": [
+          9.5,
+          11.0
+        ]
+      },
+      "mesh_diameter_x_mm": 11.0,
+      "mesh_diameter_y_mm": 11.0,
+      "mesh_head_height_mm": 1.5,
+      "metadata": {
+        "topology_role": "ROOT_CLAMP_M6_LOW_PROFILE_HEAD_PROXY",
+        "diameter_mm": 11.0,
+        "axis": "Z"
+      }
+    }
+  ],
+  "checks": {
+    "all_four_head_meshes_are_11mm_diameter": true,
+    "all_head_meshes_have_1p5mm_height": true,
+    "counterbore_gives_positive_clearance_to_saved_proxy_mesh": true,
+    "stored_across_corners_metadata_exceeds_counterbore": true,
+    "head_top_is_recessed_about_2mm": true
+  },
+  "interpretation": {
+    "proxy_fit": "The saved cylindrical Ø11 mm head proxies have 0.25 mm radial clearance in the Ø11.5 mm counterbores.",
+    "physical_fit": "The source report separately stores 11.54 mm across-corners. If that value describes the maximum physical head envelope, it is 0.04 mm larger than the Ø11.5 mm recess before adding any required assembly clearance.",
+    "decision": "The physical head shape and dimension must be resolved against the selected M6 fastener drawing. Do not infer a fit from the simplified cylindrical mesh.",
+    "depth": "The V2 thickener extends the recess 2 mm above the original head top, leaving the current proxy head 2 mm below the new cap outer surface. Socket/driver access is not validated."
+  },
+  "authorizations": {
+    "M6_head_type_selected": false,
+    "physical_head_envelope_verified": false,
+    "counterbore_diameter_released": false,
+    "socket_or_driver_access_verified": false,
+    "head_bearing_verified": false,
+    "preload_or_torque_selected": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "The head meshes are simplified cylindrical proxies and are not real fastener models.",
+    "The 11.54 mm stored across-corners value has not been reconciled with a selected head type/drawing.",
+    "No head-seat flatness, local bearing, socket/driver clearance, tool swing, preload or installation access is checked.",
+    "No manufacturing fit class or assembly clearance is selected."
+  ]
+}

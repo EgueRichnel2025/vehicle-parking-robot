@@ -1,0 +1,1229 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_distal_reeving_support_boom_stiffness_v1",
+  "status": "PARAMETRIC_ECCENTRIC_CANTILEVER_STIFFNESS_SCREEN_ONLY",
+  "model": {
+    "beam_model": "Euler-Bernoulli cantilever, axial force plus eccentric end moment",
+    "modulus_mpa": 200000.0,
+    "yield_strength_placeholder_mpa": 250.0,
+    "allowable_stress_screen_mpa": 150.0,
+    "max_deflection_screen_mm": [
+      1.0,
+      2.0
+    ],
+    "boom_lengths_mm": {
+      "extension": 251.0,
+      "retraction": 451.0
+    },
+    "block_force_eccentricity_mm": 16.0,
+    "current_envelope_square_section_mm": [
+      8.0,
+      8.0
+    ],
+    "reason_for_eccentricity": "sheave/rope lane centre is approximately 16mm away from the support-boom neutral axis in the current package sketch"
+  },
+  "load_sweep": {
+    "rope_tension_per_strand_n": [
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      100.0,
+      250.0
+    ],
+    "block_reaction_multipliers": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "parallel_boom_counts": [
+      1,
+      2,
+      4
+    ],
+    "square_section_sides_mm": [
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      25.0,
+      30.0,
+      35.0,
+      40.0
+    ]
+  },
+  "current_8x8_reference_cases": [
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 10.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.15625,
+        "bending_stress_mpa": 1.875,
+        "combined_normal_stress_mpa": 2.03125,
+        "axial_deflection_mm": 0.00019609375,
+        "eccentric_moment_deflection_mm": 0.073829296875,
+        "combined_tip_deflection_mm": 0.074025390625,
+        "end_moment_nmm": 160.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 20.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.3125,
+        "bending_stress_mpa": 3.75,
+        "combined_normal_stress_mpa": 4.0625,
+        "axial_deflection_mm": 0.0003921875,
+        "eccentric_moment_deflection_mm": 0.14765859375,
+        "combined_tip_deflection_mm": 0.14805078125,
+        "end_moment_nmm": 320.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 30.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.46875,
+        "bending_stress_mpa": 5.625,
+        "combined_normal_stress_mpa": 6.09375,
+        "axial_deflection_mm": 0.00058828125,
+        "eccentric_moment_deflection_mm": 0.22148789062500004,
+        "combined_tip_deflection_mm": 0.22207617187500003,
+        "end_moment_nmm": 480.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 20.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.3125,
+        "bending_stress_mpa": 3.75,
+        "combined_normal_stress_mpa": 4.0625,
+        "axial_deflection_mm": 0.0003921875,
+        "eccentric_moment_deflection_mm": 0.14765859375,
+        "combined_tip_deflection_mm": 0.14805078125,
+        "end_moment_nmm": 320.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 40.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.625,
+        "bending_stress_mpa": 7.5,
+        "combined_normal_stress_mpa": 8.125,
+        "axial_deflection_mm": 0.000784375,
+        "eccentric_moment_deflection_mm": 0.2953171875,
+        "combined_tip_deflection_mm": 0.2961015625,
+        "end_moment_nmm": 640.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 60.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.9375,
+        "bending_stress_mpa": 11.25,
+        "combined_normal_stress_mpa": 12.1875,
+        "axial_deflection_mm": 0.0011765625,
+        "eccentric_moment_deflection_mm": 0.4429757812500001,
+        "combined_tip_deflection_mm": 0.44415234375000007,
+        "end_moment_nmm": 960.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 50.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.78125,
+        "bending_stress_mpa": 9.375,
+        "combined_normal_stress_mpa": 10.15625,
+        "axial_deflection_mm": 0.00098046875,
+        "eccentric_moment_deflection_mm": 0.36914648437500003,
+        "combined_tip_deflection_mm": 0.37012695312500005,
+        "end_moment_nmm": 800.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 100.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 1.5625,
+        "bending_stress_mpa": 18.75,
+        "combined_normal_stress_mpa": 20.3125,
+        "axial_deflection_mm": 0.0019609375,
+        "eccentric_moment_deflection_mm": 0.7382929687500001,
+        "combined_tip_deflection_mm": 0.7402539062500001,
+        "end_moment_nmm": 1600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 150.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 2.34375,
+        "bending_stress_mpa": 28.125,
+        "combined_normal_stress_mpa": 30.46875,
+        "axial_deflection_mm": 0.00294140625,
+        "eccentric_moment_deflection_mm": 1.1074394531250003,
+        "combined_tip_deflection_mm": 1.1103808593750002,
+        "end_moment_nmm": 2400.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 100.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 1.5625,
+        "bending_stress_mpa": 18.75,
+        "combined_normal_stress_mpa": 20.3125,
+        "axial_deflection_mm": 0.0019609375,
+        "eccentric_moment_deflection_mm": 0.7382929687500001,
+        "combined_tip_deflection_mm": 0.7402539062500001,
+        "end_moment_nmm": 1600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 200.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 3.125,
+        "bending_stress_mpa": 37.5,
+        "combined_normal_stress_mpa": 40.625,
+        "axial_deflection_mm": 0.003921875,
+        "eccentric_moment_deflection_mm": 1.4765859375000001,
+        "combined_tip_deflection_mm": 1.4805078125000002,
+        "end_moment_nmm": 3200.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 300.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 4.6875,
+        "bending_stress_mpa": 56.25,
+        "combined_normal_stress_mpa": 60.9375,
+        "axial_deflection_mm": 0.0058828125,
+        "eccentric_moment_deflection_mm": 2.2148789062500005,
+        "combined_tip_deflection_mm": 2.2207617187500004,
+        "end_moment_nmm": 4800.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 200.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 3.125,
+        "bending_stress_mpa": 37.5,
+        "combined_normal_stress_mpa": 40.625,
+        "axial_deflection_mm": 0.003921875,
+        "eccentric_moment_deflection_mm": 1.4765859375000001,
+        "combined_tip_deflection_mm": 1.4805078125000002,
+        "end_moment_nmm": 3200.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 400.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 6.25,
+        "bending_stress_mpa": 75.0,
+        "combined_normal_stress_mpa": 81.25,
+        "axial_deflection_mm": 0.00784375,
+        "eccentric_moment_deflection_mm": 2.9531718750000002,
+        "combined_tip_deflection_mm": 2.9610156250000004,
+        "end_moment_nmm": 6400.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 600.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 9.375,
+        "bending_stress_mpa": 112.5,
+        "combined_normal_stress_mpa": 121.875,
+        "axial_deflection_mm": 0.011765625,
+        "eccentric_moment_deflection_mm": 4.429757812500001,
+        "combined_tip_deflection_mm": 4.441523437500001,
+        "end_moment_nmm": 9600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 500.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 7.8125,
+        "bending_stress_mpa": 93.75,
+        "combined_normal_stress_mpa": 101.5625,
+        "axial_deflection_mm": 0.0098046875,
+        "eccentric_moment_deflection_mm": 3.6914648437500004,
+        "combined_tip_deflection_mm": 3.7012695312500004,
+        "end_moment_nmm": 8000.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 1000.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 15.625,
+        "bending_stress_mpa": 187.5,
+        "combined_normal_stress_mpa": 203.125,
+        "axial_deflection_mm": 0.019609375,
+        "eccentric_moment_deflection_mm": 7.382929687500001,
+        "combined_tip_deflection_mm": 7.402539062500001,
+        "end_moment_nmm": 16000.0
+      },
+      "passes_stress": false,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 1500.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 23.4375,
+        "bending_stress_mpa": 281.25,
+        "combined_normal_stress_mpa": 304.6875,
+        "axial_deflection_mm": 0.0294140625,
+        "eccentric_moment_deflection_mm": 11.074394531250002,
+        "combined_tip_deflection_mm": 11.103808593750003,
+        "end_moment_nmm": 24000.0
+      },
+      "passes_stress": false,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 10.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.15625,
+        "bending_stress_mpa": 1.875,
+        "combined_normal_stress_mpa": 2.03125,
+        "axial_deflection_mm": 0.00035234375,
+        "eccentric_moment_deflection_mm": 0.23836054687500002,
+        "combined_tip_deflection_mm": 0.23871289062500003,
+        "end_moment_nmm": 160.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 20.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.3125,
+        "bending_stress_mpa": 3.75,
+        "combined_normal_stress_mpa": 4.0625,
+        "axial_deflection_mm": 0.0007046875,
+        "eccentric_moment_deflection_mm": 0.47672109375000005,
+        "combined_tip_deflection_mm": 0.47742578125000007,
+        "end_moment_nmm": 320.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 30.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.46875,
+        "bending_stress_mpa": 5.625,
+        "combined_normal_stress_mpa": 6.09375,
+        "axial_deflection_mm": 0.00105703125,
+        "eccentric_moment_deflection_mm": 0.7150816406250001,
+        "combined_tip_deflection_mm": 0.7161386718750001,
+        "end_moment_nmm": 480.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 20.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.3125,
+        "bending_stress_mpa": 3.75,
+        "combined_normal_stress_mpa": 4.0625,
+        "axial_deflection_mm": 0.0007046875,
+        "eccentric_moment_deflection_mm": 0.47672109375000005,
+        "combined_tip_deflection_mm": 0.47742578125000007,
+        "end_moment_nmm": 320.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 40.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.625,
+        "bending_stress_mpa": 7.5,
+        "combined_normal_stress_mpa": 8.125,
+        "axial_deflection_mm": 0.001409375,
+        "eccentric_moment_deflection_mm": 0.9534421875000001,
+        "combined_tip_deflection_mm": 0.9548515625000001,
+        "end_moment_nmm": 640.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 60.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.9375,
+        "bending_stress_mpa": 11.25,
+        "combined_normal_stress_mpa": 12.1875,
+        "axial_deflection_mm": 0.0021140625,
+        "eccentric_moment_deflection_mm": 1.4301632812500003,
+        "combined_tip_deflection_mm": 1.4322773437500003,
+        "end_moment_nmm": 960.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 50.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.78125,
+        "bending_stress_mpa": 9.375,
+        "combined_normal_stress_mpa": 10.15625,
+        "axial_deflection_mm": 0.00176171875,
+        "eccentric_moment_deflection_mm": 1.1918027343750002,
+        "combined_tip_deflection_mm": 1.1935644531250003,
+        "end_moment_nmm": 800.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": true
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 100.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 1.5625,
+        "bending_stress_mpa": 18.75,
+        "combined_normal_stress_mpa": 20.3125,
+        "axial_deflection_mm": 0.0035234375,
+        "eccentric_moment_deflection_mm": 2.3836054687500003,
+        "combined_tip_deflection_mm": 2.3871289062500005,
+        "end_moment_nmm": 1600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 150.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 2.34375,
+        "bending_stress_mpa": 28.125,
+        "combined_normal_stress_mpa": 30.46875,
+        "axial_deflection_mm": 0.00528515625,
+        "eccentric_moment_deflection_mm": 3.5754082031250007,
+        "combined_tip_deflection_mm": 3.5806933593750006,
+        "end_moment_nmm": 2400.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 100.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 1.5625,
+        "bending_stress_mpa": 18.75,
+        "combined_normal_stress_mpa": 20.3125,
+        "axial_deflection_mm": 0.0035234375,
+        "eccentric_moment_deflection_mm": 2.3836054687500003,
+        "combined_tip_deflection_mm": 2.3871289062500005,
+        "end_moment_nmm": 1600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 200.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 3.125,
+        "bending_stress_mpa": 37.5,
+        "combined_normal_stress_mpa": 40.625,
+        "axial_deflection_mm": 0.007046875,
+        "eccentric_moment_deflection_mm": 4.767210937500001,
+        "combined_tip_deflection_mm": 4.774257812500001,
+        "end_moment_nmm": 3200.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 300.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 4.6875,
+        "bending_stress_mpa": 56.25,
+        "combined_normal_stress_mpa": 60.9375,
+        "axial_deflection_mm": 0.0105703125,
+        "eccentric_moment_deflection_mm": 7.1508164062500015,
+        "combined_tip_deflection_mm": 7.161386718750001,
+        "end_moment_nmm": 4800.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 200.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 3.125,
+        "bending_stress_mpa": 37.5,
+        "combined_normal_stress_mpa": 40.625,
+        "axial_deflection_mm": 0.007046875,
+        "eccentric_moment_deflection_mm": 4.767210937500001,
+        "combined_tip_deflection_mm": 4.774257812500001,
+        "end_moment_nmm": 3200.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 400.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 6.25,
+        "bending_stress_mpa": 75.0,
+        "combined_normal_stress_mpa": 81.25,
+        "axial_deflection_mm": 0.01409375,
+        "eccentric_moment_deflection_mm": 9.534421875000001,
+        "combined_tip_deflection_mm": 9.548515625000002,
+        "end_moment_nmm": 6400.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 600.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 9.375,
+        "bending_stress_mpa": 112.5,
+        "combined_normal_stress_mpa": 121.875,
+        "axial_deflection_mm": 0.021140625,
+        "eccentric_moment_deflection_mm": 14.301632812500003,
+        "combined_tip_deflection_mm": 14.322773437500002,
+        "end_moment_nmm": 9600.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 500.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 7.8125,
+        "bending_stress_mpa": 93.75,
+        "combined_normal_stress_mpa": 101.5625,
+        "axial_deflection_mm": 0.0176171875,
+        "eccentric_moment_deflection_mm": 11.918027343750001,
+        "combined_tip_deflection_mm": 11.935644531250002,
+        "end_moment_nmm": 8000.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 4.0,
+      "block_reaction_n": 1000.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 15.625,
+        "bending_stress_mpa": 187.5,
+        "combined_normal_stress_mpa": 203.125,
+        "axial_deflection_mm": 0.035234375,
+        "eccentric_moment_deflection_mm": 23.836054687500003,
+        "combined_tip_deflection_mm": 23.871289062500004,
+        "end_moment_nmm": 16000.0
+      },
+      "passes_stress": false,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 6.0,
+      "block_reaction_n": 1500.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 23.4375,
+        "bending_stress_mpa": 281.25,
+        "combined_normal_stress_mpa": 304.6875,
+        "axial_deflection_mm": 0.0528515625,
+        "eccentric_moment_deflection_mm": 35.75408203125001,
+        "combined_tip_deflection_mm": 35.80693359375001,
+        "end_moment_nmm": 24000.0
+      },
+      "passes_stress": false,
+      "passes_1mm_deflection": false,
+      "passes_2mm_deflection": false
+    }
+  ],
+  "required_section_sizing": [
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 10.0,
+      "min_square_side_for_1mm_deflection_mm": 4.170859172897028,
+      "min_square_side_for_2mm_deflection_mm": 3.5070751929558397,
+      "min_square_side_for_150mpa_stress_mm": 1.8686044503163244
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 20.0,
+      "min_square_side_for_1mm_deflection_mm": 4.960386095833714,
+      "min_square_side_for_2mm_deflection_mm": 4.170859172897028,
+      "min_square_side_for_150mpa_stress_mm": 2.3582135088921152
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 30.0,
+      "min_square_side_for_1mm_deflection_mm": 5.48988441433988,
+      "min_square_side_for_2mm_deflection_mm": 4.616001606285143,
+      "min_square_side_for_150mpa_stress_mm": 2.702627782621059
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 20.0,
+      "min_square_side_for_1mm_deflection_mm": 4.960386095833714,
+      "min_square_side_for_2mm_deflection_mm": 4.170859172897028,
+      "min_square_side_for_150mpa_stress_mm": 2.3582135088921152
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 40.0,
+      "min_square_side_for_1mm_deflection_mm": 5.899549921236723,
+      "min_square_side_for_2mm_deflection_mm": 4.960386095833714,
+      "min_square_side_for_150mpa_stress_mm": 2.977384352603656
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 60.0,
+      "min_square_side_for_1mm_deflection_mm": 6.529454735104672,
+      "min_square_side_for_2mm_deflection_mm": 5.48988441433988,
+      "min_square_side_for_150mpa_stress_mm": 3.413249911327644
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 50.0,
+      "min_square_side_for_1mm_deflection_mm": 6.238280248090618,
+      "min_square_side_for_2mm_deflection_mm": 5.245127678328343,
+      "min_square_side_for_150mpa_stress_mm": 3.209798508856618
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 100.0,
+      "min_square_side_for_1mm_deflection_mm": 7.419847072222161,
+      "min_square_side_for_2mm_deflection_mm": 6.238280248090618,
+      "min_square_side_for_150mpa_stress_mm": 4.055552032912447
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 150.0,
+      "min_square_side_for_1mm_deflection_mm": 8.212463592254446,
+      "min_square_side_for_2mm_deflection_mm": 6.904417956351448,
+      "min_square_side_for_150mpa_stress_mm": 4.6516493059628425
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 100.0,
+      "min_square_side_for_1mm_deflection_mm": 7.419847072222161,
+      "min_square_side_for_2mm_deflection_mm": 6.238280248090618,
+      "min_square_side_for_150mpa_stress_mm": 4.055552032912447
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 200.0,
+      "min_square_side_for_1mm_deflection_mm": 8.825820463512505,
+      "min_square_side_for_2mm_deflection_mm": 7.419847072222161,
+      "min_square_side_for_150mpa_stress_mm": 5.127864302870866
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 300.0,
+      "min_square_side_for_1mm_deflection_mm": 9.769147309512505,
+      "min_square_side_for_2mm_deflection_mm": 8.212463592254446,
+      "min_square_side_for_150mpa_stress_mm": 5.884543346860147
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 200.0,
+      "min_square_side_for_1mm_deflection_mm": 8.825820463512505,
+      "min_square_side_for_2mm_deflection_mm": 7.419847072222161,
+      "min_square_side_for_150mpa_stress_mm": 5.127864302870866
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 400.0,
+      "min_square_side_for_1mm_deflection_mm": 10.49923692274436,
+      "min_square_side_for_2mm_deflection_mm": 8.825820463512505,
+      "min_square_side_for_150mpa_stress_mm": 6.489573253064267
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 600.0,
+      "min_square_side_for_1mm_deflection_mm": 11.622295863481776,
+      "min_square_side_for_2mm_deflection_mm": 9.769147309512505,
+      "min_square_side_for_150mpa_stress_mm": 7.45188480897694
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 500.0,
+      "min_square_side_for_1mm_deflection_mm": 11.1030867492673,
+      "min_square_side_for_2mm_deflection_mm": 9.33305775500809,
+      "min_square_side_for_150mpa_stress_mm": 7.002319399180919
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 1000.0,
+      "min_square_side_for_1mm_deflection_mm": 13.21084907278951,
+      "min_square_side_for_2mm_deflection_mm": 11.1030867492673,
+      "min_square_side_for_150mpa_stress_mm": 8.875530145007252
+    },
+    {
+      "support": "extension",
+      "span_mm": 251.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 1500.0,
+      "min_square_side_for_1mm_deflection_mm": 14.626137301814794,
+      "min_square_side_for_2mm_deflection_mm": 12.29110899592739,
+      "min_square_side_for_150mpa_stress_mm": 10.202620779181794
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 10.0,
+      "min_square_side_for_1mm_deflection_mm": 5.590838363143766,
+      "min_square_side_for_2mm_deflection_mm": 4.701067506335441,
+      "min_square_side_for_150mpa_stress_mm": 1.8686044503163244
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 20.0,
+      "min_square_side_for_1mm_deflection_mm": 6.649161654942486,
+      "min_square_side_for_2mm_deflection_mm": 5.590838363143766,
+      "min_square_side_for_150mpa_stress_mm": 2.3582135088921152
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 30.0,
+      "min_square_side_for_1mm_deflection_mm": 7.358928968967663,
+      "min_square_side_for_2mm_deflection_mm": 6.187530624973553,
+      "min_square_side_for_150mpa_stress_mm": 2.702627782621059
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 20.0,
+      "min_square_side_for_1mm_deflection_mm": 6.649161654942486,
+      "min_square_side_for_2mm_deflection_mm": 5.590838363143766,
+      "min_square_side_for_150mpa_stress_mm": 2.3582135088921152
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 40.0,
+      "min_square_side_for_1mm_deflection_mm": 7.908066098051008,
+      "min_square_side_for_2mm_deflection_mm": 6.649161654942486,
+      "min_square_side_for_150mpa_stress_mm": 2.977384352603656
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 10.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 60.0,
+      "min_square_side_for_1mm_deflection_mm": 8.752423543966817,
+      "min_square_side_for_2mm_deflection_mm": 7.358928968967663,
+      "min_square_side_for_150mpa_stress_mm": 3.413249911327644
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 50.0,
+      "min_square_side_for_1mm_deflection_mm": 8.362117991828947,
+      "min_square_side_for_2mm_deflection_mm": 7.030844204508766,
+      "min_square_side_for_150mpa_stress_mm": 3.209798508856618
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 100.0,
+      "min_square_side_for_1mm_deflection_mm": 9.945952126507764,
+      "min_square_side_for_2mm_deflection_mm": 8.362117991828947,
+      "min_square_side_for_150mpa_stress_mm": 4.055552032912447
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 25.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 150.0,
+      "min_square_side_for_1mm_deflection_mm": 11.008416876277778,
+      "min_square_side_for_2mm_deflection_mm": 9.25504390951091,
+      "min_square_side_for_150mpa_stress_mm": 4.6516493059628425
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 100.0,
+      "min_square_side_for_1mm_deflection_mm": 9.945952126507764,
+      "min_square_side_for_2mm_deflection_mm": 8.362117991828947,
+      "min_square_side_for_150mpa_stress_mm": 4.055552032912447
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 200.0,
+      "min_square_side_for_1mm_deflection_mm": 11.830592592113689,
+      "min_square_side_for_2mm_deflection_mm": 9.945952126507764,
+      "min_square_side_for_150mpa_stress_mm": 5.127864302870866
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 50.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 300.0,
+      "min_square_side_for_1mm_deflection_mm": 13.095077366347137,
+      "min_square_side_for_2mm_deflection_mm": 11.008416876277778,
+      "min_square_side_for_150mpa_stress_mm": 5.884543346860147
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 200.0,
+      "min_square_side_for_1mm_deflection_mm": 11.830592592113689,
+      "min_square_side_for_2mm_deflection_mm": 9.945952126507764,
+      "min_square_side_for_150mpa_stress_mm": 5.127864302870866
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 400.0,
+      "min_square_side_for_1mm_deflection_mm": 14.07372777121187,
+      "min_square_side_for_2mm_deflection_mm": 11.830592592113689,
+      "min_square_side_for_150mpa_stress_mm": 6.489573253064267
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 100.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 600.0,
+      "min_square_side_for_1mm_deflection_mm": 15.579134870724447,
+      "min_square_side_for_2mm_deflection_mm": 13.095077366347137,
+      "min_square_side_for_150mpa_stress_mm": 7.45188480897694
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 2.0,
+      "total_block_reaction_n": 500.0,
+      "min_square_side_for_1mm_deflection_mm": 14.883159745717307,
+      "min_square_side_for_2mm_deflection_mm": 12.51052005812326,
+      "min_square_side_for_150mpa_stress_mm": 7.002319399180919
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 4.0,
+      "total_block_reaction_n": 1000.0,
+      "min_square_side_for_1mm_deflection_mm": 17.708514899234004,
+      "min_square_side_for_2mm_deflection_mm": 14.883159745717307,
+      "min_square_side_for_150mpa_stress_mm": 8.875530145007252
+    },
+    {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 250.0,
+      "reaction_factor": 6.0,
+      "total_block_reaction_n": 1500.0,
+      "min_square_side_for_1mm_deflection_mm": 19.60564146182766,
+      "min_square_side_for_2mm_deflection_mm": 16.475647067288033,
+      "min_square_side_for_150mpa_stress_mm": 10.202620779181794
+    }
+  ],
+  "summary": {
+    "8x8_retraction_boom_deflection_at_10n_per_strand_and_6t_reaction_mm": 1.4322773437500003,
+    "8x8_retraction_boom_stress_at_10n_per_strand_and_6t_reaction_mpa": 12.1875,
+    "8x8_retraction_boom_deflection_at_25n_per_strand_and_6t_reaction_mm": 3.5806933593750006,
+    "8x8_retraction_boom_stress_at_25n_per_strand_and_6t_reaction_mpa": 30.46875,
+    "14x14_retraction_boom_deflection_at_100n_per_strand_and_6t_reaction_mm": 1.5317751978342355,
+    "14x14_retraction_boom_combined_stress_at_100n_per_strand_and_6t_reaction_mpa": 24.052478134110785,
+    "first_retraction_case_passing_2mm_with_single_8x8_boom": {
+      "support": "retraction",
+      "span_mm": 451.0,
+      "tension_per_strand_n": 5.0,
+      "reaction_factor": 2.0,
+      "block_reaction_n": 10.0,
+      "single_8x8_boom": {
+        "area_mm2": 64.0,
+        "second_moment_mm4": 341.3333333333333,
+        "axial_stress_mpa": 0.15625,
+        "bending_stress_mpa": 1.875,
+        "combined_normal_stress_mpa": 2.03125,
+        "axial_deflection_mm": 0.00035234375,
+        "eccentric_moment_deflection_mm": 0.23836054687500002,
+        "combined_tip_deflection_mm": 0.23871289062500003,
+        "end_moment_nmm": 160.0
+      },
+      "passes_stress": true,
+      "passes_1mm_deflection": true,
+      "passes_2mm_deflection": true
+    }
+  },
+  "limitations": [
+    "Cable line tension is not yet known; the 5..250N values are illustrative only.",
+    "The actual fixed-block reaction vector and distribution among sheaves/booms depend on the final rope path, groove wrap and fleet angles; multipliers 2,4,6 are screening cases, not a calculated load.",
+    "The 16mm eccentricity is a current packaging estimate, not measured geometry.",
+    "Steel E=200GPa and yield strength 250MPa are placeholders only; no alloy, temper, weld or fastener is selected.",
+    "This simple cantilever model omits shear deformation, local plate bending, torsion, buckling, dynamic shock, fatigue, joints, welds, bolts and chassis flexibility.",
+    "No structural qualification, FEA, loaded motion or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "support_boom_section_selected": false,
+    "material_selected": false,
+    "cable_tension_known": false,
+    "support_reactions_verified": false,
+    "joint_and_fastener_design_complete": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "outputs": {
+    "report": "simulation/results/compact_v2_distal_reeving_support_boom_stiffness_v1.json",
+    "sweep": "simulation/results/compact_v2_distal_reeving_support_boom_stiffness_sweep_v1.csv"
+  }
+}

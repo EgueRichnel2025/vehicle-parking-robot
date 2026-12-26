@@ -2,5 +2,7 @@
 *.md  text eol=lf whitespace=-trailing-space
 *.py  text eol=lf
 *.json text eol=lf
-*.csv  text eol=lf
+# Keep legacy CSV artifacts byte-stable: existing reports include committed CRLF files.
+# New CSVs keep the line endings produced by their generating tool.
+*.csv  -text
 *.svg  text eol=lf

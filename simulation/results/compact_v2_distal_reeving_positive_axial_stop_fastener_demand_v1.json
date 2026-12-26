@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1",
+  "status": "PARAMETRIC_POSITIVE_STOP_BOLT_GROUP_DEMAND_SCREEN_ONLY",
+  "geometry_assumptions": {
+    "m5_group_points_root_local_mm": [
+      [
+        7.0,
+        -15.0
+      ],
+      [
+        7.0,
+        15.0
+      ],
+      [
+        31.0,
+        -15.0
+      ],
+      [
+        31.0,
+        15.0
+      ]
+    ],
+    "m5_count": 4,
+    "m5_nominal_shank_diameter_mm": 5.0,
+    "m6_side_screws_per_strap": 2,
+    "m6_nominal_shank_diameter_mm": 6.0,
+    "m6_nominal_thread_engagement_mm": 8.0,
+    "m6_tap_drill_placeholder_mm": 5.0,
+    "strap_cross_section_mm2": 80.0,
+    "beam_bearing_thickness_placeholder_mm": 16.0,
+    "strap_bearing_thickness_mm": 5.0,
+    "reaction_lane_centre_offset_mm": 32.0
+  },
+  "model_assumptions": {
+    "root_bolt_group": "Elastic in-plane bolt group with direct shear shared equally and torsional shear proportional to bolt radius.",
+    "root_bolt_group_polar_sum": "J = Σ(xi² + yi²) about the four-bolt group centroid.",
+    "torsional_shear_vector": "qtx = -Mz*yi/J ; qty = Mz*xi/J.",
+    "root_group_load": "Both support-block axial reactions are summed; imbalance creates Mz = |Rext-Rret|*32mm.",
+    "m6_screw_load_share": "Each side strap load is divided equally between its two side screws.",
+    "bolt_shear_area": "Gross circular shank area; thread-root reduction is not included.",
+    "bearing_stress": "Simple load/(nominal diameter × member thickness) estimate.",
+    "no_capacity_claim": "No fastener grade, material allowable, joint slip, prying, preload, thread-strip or fatigue capacity is checked."
+  },
+  "sweeps": {
+    "rope_tension_per_strand_n": [
+      5.0,
+      10.0,
+      25.0,
+      50.0,
+      100.0,
+      250.0
+    ],
+    "block_reaction_factors": [
+      2.0,
+      4.0,
+      6.0
+    ],
+    "load_imbalance_fractions": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "direction_cases": [
+      "balanced",
+      "extension_heavy",
+      "retraction_heavy"
+    ]
+  },
+  "summary": {
+    "100n_per_strand_6t_balanced": {
+      "rope_tension_per_strand_n": 100.0,
+      "block_reaction_factor": 6.0,
+      "nominal_single_block_reaction_n": 600.0,
+      "load_imbalance_fraction": 0.0,
+      "imbalance_direction": "balanced",
+      "extension_block_reaction_n": 600.0,
+      "retraction_block_reaction_n": 600.0,
+      "total_axial_load_to_root_group_n": 1200.0,
+      "root_group_torsion_nmm": 0.0,
+      "m5_direct_shear_per_bolt_n": 300.0,
+      "m5_max_bolt_resultant_shear_n": 300.0,
+      "m5_bolt_group": {
+        "bolt_pattern_centroid_mm": [
+          19.0,
+          0.0
+        ],
+        "polar_group_sum_mm2": 1476.0,
+        "direct_shear_per_bolt_n": 300.0,
+        "bolt_results": [
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              -15.0
+            ],
+            "direct_shear_n": 300.0,
+            "torsion_shear_x_n": 0.0,
+            "torsion_shear_y_n": -0.0,
+            "resultant_shear_n": 300.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              15.0
+            ],
+            "direct_shear_n": 300.0,
+            "torsion_shear_x_n": -0.0,
+            "torsion_shear_y_n": -0.0,
+            "resultant_shear_n": 300.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              -15.0
+            ],
+            "direct_shear_n": 300.0,
+            "torsion_shear_x_n": 0.0,
+            "torsion_shear_y_n": 0.0,
+            "resultant_shear_n": 300.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              15.0
+            ],
+            "direct_shear_n": 300.0,
+            "torsion_shear_x_n": -0.0,
+            "torsion_shear_y_n": 0.0,
+            "resultant_shear_n": 300.0
+          }
+        ],
+        "maximum_bolt_resultant_n": 300.0,
+        "maximum_bolt_xy_root_local_mm": [
+          7.0,
+          -15.0
+        ],
+        "maximum_nominal_M5_shank_shear_mpa": 15.278874536821952,
+        "maximum_nominal_M5_beam_hole_bearing_mpa": 3.75
+      },
+      "m5_max_bolt_shear_stress_mpa": 15.278874536821952,
+      "m5_max_beam_hole_bearing_stress_mpa": 3.75,
+      "m6_positive_strap_load_per_screw_n": 300.0,
+      "m6_negative_strap_load_per_screw_n": 300.0,
+      "m6_max_screw_shear_n": 300.0,
+      "m6_max_nominal_shank_shear_mpa": 10.61032953945969,
+      "m6_max_nominal_strap_hole_bearing_mpa": 10.0,
+      "max_nominal_strap_axial_stress_mpa": 7.5
+    },
+    "250n_per_strand_6t_balanced": {
+      "rope_tension_per_strand_n": 250.0,
+      "block_reaction_factor": 6.0,
+      "nominal_single_block_reaction_n": 1500.0,
+      "load_imbalance_fraction": 0.0,
+      "imbalance_direction": "balanced",
+      "extension_block_reaction_n": 1500.0,
+      "retraction_block_reaction_n": 1500.0,
+      "total_axial_load_to_root_group_n": 3000.0,
+      "root_group_torsion_nmm": 0.0,
+      "m5_direct_shear_per_bolt_n": 750.0,
+      "m5_max_bolt_resultant_shear_n": 750.0,
+      "m5_bolt_group": {
+        "bolt_pattern_centroid_mm": [
+          19.0,
+          0.0
+        ],
+        "polar_group_sum_mm2": 1476.0,
+        "direct_shear_per_bolt_n": 750.0,
+        "bolt_results": [
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 0.0,
+            "torsion_shear_y_n": -0.0,
+            "resultant_shear_n": 750.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -0.0,
+            "torsion_shear_y_n": -0.0,
+            "resultant_shear_n": 750.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 0.0,
+            "torsion_shear_y_n": 0.0,
+            "resultant_shear_n": 750.0
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -0.0,
+            "torsion_shear_y_n": 0.0,
+            "resultant_shear_n": 750.0
+          }
+        ],
+        "maximum_bolt_resultant_n": 750.0,
+        "maximum_bolt_xy_root_local_mm": [
+          7.0,
+          -15.0
+        ],
+        "maximum_nominal_M5_shank_shear_mpa": 38.19718634205488,
+        "maximum_nominal_M5_beam_hole_bearing_mpa": 9.375
+      },
+      "m5_max_bolt_shear_stress_mpa": 38.19718634205488,
+      "m5_max_beam_hole_bearing_stress_mpa": 9.375,
+      "m6_positive_strap_load_per_screw_n": 750.0,
+      "m6_negative_strap_load_per_screw_n": 750.0,
+      "m6_max_screw_shear_n": 750.0,
+      "m6_max_nominal_shank_shear_mpa": 26.525823848649225,
+      "m6_max_nominal_strap_hole_bearing_mpa": 25.0,
+      "max_nominal_strap_axial_stress_mpa": 18.75
+    },
+    "250n_per_strand_6t_half_imbalance_retraction_heavy": {
+      "rope_tension_per_strand_n": 250.0,
+      "block_reaction_factor": 6.0,
+      "nominal_single_block_reaction_n": 1500.0,
+      "load_imbalance_fraction": 0.5,
+      "imbalance_direction": "retraction_heavy",
+      "extension_block_reaction_n": 750.0,
+      "retraction_block_reaction_n": 2250.0,
+      "total_axial_load_to_root_group_n": 3000.0,
+      "root_group_torsion_nmm": 48000.0,
+      "m5_direct_shear_per_bolt_n": 750.0,
+      "m5_max_bolt_resultant_shear_n": 1297.8640990150684,
+      "m5_bolt_group": {
+        "bolt_pattern_centroid_mm": [
+          19.0,
+          0.0
+        ],
+        "polar_group_sum_mm2": 1476.0,
+        "direct_shear_per_bolt_n": 750.0,
+        "bolt_results": [
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 487.8048780487805,
+            "torsion_shear_y_n": -390.2439024390244,
+            "resultant_shear_n": 1297.8640990150684
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -487.8048780487805,
+            "torsion_shear_y_n": -390.2439024390244,
+            "resultant_shear_n": 470.1452811268594
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 487.8048780487805,
+            "torsion_shear_y_n": 390.2439024390244,
+            "resultant_shear_n": 1297.8640990150684
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -487.8048780487805,
+            "torsion_shear_y_n": 390.2439024390244,
+            "resultant_shear_n": 470.1452811268594
+          }
+        ],
+        "maximum_bolt_resultant_n": 1297.8640990150684,
+        "maximum_bolt_xy_root_local_mm": [
+          7.0,
+          -15.0
+        ],
+        "maximum_nominal_M5_shank_shear_mpa": 66.09967578232231,
+        "maximum_nominal_M5_beam_hole_bearing_mpa": 16.223301237688354
+      },
+      "m5_max_bolt_shear_stress_mpa": 66.09967578232231,
+      "m5_max_beam_hole_bearing_stress_mpa": 16.223301237688354,
+      "m6_positive_strap_load_per_screw_n": 375.0,
+      "m6_negative_strap_load_per_screw_n": 1125.0,
+      "m6_max_screw_shear_n": 1125.0,
+      "m6_max_nominal_shank_shear_mpa": 39.78873577297384,
+      "m6_max_nominal_strap_hole_bearing_mpa": 37.5,
+      "max_nominal_strap_axial_stress_mpa": 28.125
+    },
+    "250n_per_strand_6t_one_side_heavy_retraction": {
+      "rope_tension_per_strand_n": 250.0,
+      "block_reaction_factor": 6.0,
+      "nominal_single_block_reaction_n": 1500.0,
+      "load_imbalance_fraction": 1.0,
+      "imbalance_direction": "retraction_heavy",
+      "extension_block_reaction_n": 0.0,
+      "retraction_block_reaction_n": 3000.0,
+      "total_axial_load_to_root_group_n": 3000.0,
+      "root_group_torsion_nmm": 96000.0,
+      "m5_direct_shear_per_bolt_n": 750.0,
+      "m5_max_bolt_resultant_shear_n": 1893.9087211115636,
+      "m5_bolt_group": {
+        "bolt_pattern_centroid_mm": [
+          19.0,
+          0.0
+        ],
+        "polar_group_sum_mm2": 1476.0,
+        "direct_shear_per_bolt_n": 750.0,
+        "bolt_results": [
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 975.609756097561,
+            "torsion_shear_y_n": -780.4878048780488,
+            "resultant_shear_n": 1893.9087211115636
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              7.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -975.609756097561,
+            "torsion_shear_y_n": -780.4878048780488,
+            "resultant_shear_n": 812.4413674904523
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              -15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": 975.609756097561,
+            "torsion_shear_y_n": 780.4878048780488,
+            "resultant_shear_n": 1893.9087211115636
+          },
+          {
+            "bolt_xy_root_local_mm": [
+              31.0,
+              15.0
+            ],
+            "direct_shear_n": 750.0,
+            "torsion_shear_x_n": -975.609756097561,
+            "torsion_shear_y_n": 780.4878048780488,
+            "resultant_shear_n": 812.4413674904523
+          }
+        ],
+        "maximum_bolt_resultant_n": 1893.9087211115636,
+        "maximum_bolt_xy_root_local_mm": [
+          7.0,
+          -15.0
+        ],
+        "maximum_nominal_M5_shank_shear_mpa": 96.45597911352166,
+        "maximum_nominal_M5_beam_hole_bearing_mpa": 23.673859013894546
+      },
+      "m5_max_bolt_shear_stress_mpa": 96.45597911352166,
+      "m5_max_beam_hole_bearing_stress_mpa": 23.673859013894546,
+      "m6_positive_strap_load_per_screw_n": 0.0,
+      "m6_negative_strap_load_per_screw_n": 1500.0,
+      "m6_max_screw_shear_n": 1500.0,
+      "m6_max_nominal_shank_shear_mpa": 53.05164769729845,
+      "m6_max_nominal_strap_hole_bearing_mpa": 50.0,
+      "max_nominal_strap_axial_stress_mpa": 37.5
+    }
+  },
+  "limitations": [
+    "Cable tensions and true sheave-block force vectors remain unknown; reaction multipliers 2/4/6 and line tensions 5..250N are sensitivity inputs only.",
+    "The actual continuous rope path may create different force directions and load sharing from the same-direction axial resultant assumed here.",
+    "Four M5 bolts are assumed to share the in-plane force elastically; clearance, preload, slip, joint contact, bearing nonlinearities and uneven stiffness are omitted.",
+    "Two M6 screws per side are assumed to share each tie-strap reaction equally; the actual thread load distribution and local tapped-hole strength are not calculated.",
+    "The beam and strap bearing thicknesses and material properties are nominal geometry placeholders.",
+    "Gross-shank shear and simple hole-bearing stresses are demand estimates only; no allowable or safety factor is applied.",
+    "No thread stripping, proof load, bolt tension, combined stress, fatigue, prying, backing plate bending, local beam/pad stress or FEA is included.",
+    "No structural, loaded-motion, vehicle-lifting or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "m5_grade_selected": false,
+    "m6_grade_selected": false,
+    "M5_group_capacity_verified": false,
+    "M6_thread_capacity_verified": false,
+    "root_joint_preload_selected": false,
+    "load_vectors_derived_from_rope_topology": false,
+    "structural_release": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "case_count": 90,
+  "outputs": {
+    "report": "simulation/results/compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.json",
+    "csv": "simulation/results/compact_v2_distal_reeving_positive_axial_stop_fastener_demand_v1.csv"
+  }
+}

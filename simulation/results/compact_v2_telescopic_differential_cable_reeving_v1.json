@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_differential_cable_reeving_v1",
+  "status": "PAIRED_ANTAGONISTIC_CABLES_PROVE_3_TO_1_TELESCOPIC_KINEMATICS_STUDY_ONLY",
+  "target_motion": {
+    "stage1_stroke_mm": 96.0,
+    "stage2_relative_stroke_mm": 192.0,
+    "stage2_absolute_stroke_mm": 288.0,
+    "stage2_absolute_to_stage1_ratio": 3.0,
+    "stage2_relative_to_stage1_ratio": 2.0,
+    "deployment_sequence": [
+      "Stage 1 is driven distally by a separate root-side actuator.",
+      "The paired fixed-length cable paths constrain Stage 2 to move at 3x the Stage-1 absolute speed.",
+      "Stage 2 therefore moves 2x the Stage-1 stroke relative to Stage 1, simultaneously with Stage 1.",
+      "Retraction reverses the same relation; the opposing cable carries the reverse-direction tension."
+    ],
+    "motion_profile_comparison": {
+      "existing_v2_profile": "sequential: Stage 1 completes 96 mm before Stage 2 begins its 192 mm relative stroke",
+      "cable_reeving_profile": "simultaneous: Stage 2 absolute position is 3x Stage-1 position throughout the stroke",
+      "profiles_are_equivalent": false,
+      "example_at_50_percent_stage1_travel": {
+        "stage1_mm": 48.0,
+        "cable_stage2_absolute_mm": 144.0,
+        "cable_stage2_relative_mm": 96.0,
+        "existing_sequential_stage2_absolute_mm": 48.0,
+        "existing_sequential_stage2_relative_mm": 0.0
+      },
+      "sequential_operation_requires": "a two-phase mechanical latch/clutch or a second independently controlled drive; neither is included in this cable screen"
+    }
+  },
+  "member_geometry_mm": {
+    "root_fixed_guide_length": 149.0,
+    "stage1_member_length": 261.0,
+    "stage2_member_length": 261.0,
+    "root_rear_sheave_x": -30.0,
+    "root_front_sheave_x": 149.0,
+    "root_overlap_at_full_stage1_extension": 53.0,
+    "interstage_overlap_at_full_stage2_extension": 69.0
+  },
+  "sheave_and_cable_candidates": {
+    "wire_rope_diameter_mm": 1.0,
+    "sheave_pitch_diameter_mm": 10.0,
+    "sheave_radius_mm": 5.0,
+    "sheave_to_cable_diameter_ratio": 10.0,
+    "extension_path_180deg_wrap_count": 2,
+    "retraction_path_180deg_wrap_count": 3,
+    "retraction_root_block_crossover_transfer_length_mm": 6.0,
+    "status": "illustrative packaging values only; rope construction and minimum sheave diameter require supplier confirmation"
+  },
+  "extension_cable_path": {
+    "route": [
+      "Stage-1 proximal dead-end anchor at x1.",
+      "Root-fixed rear sheave at x=-30 mm.",
+      "Stage-1 distal sheave at x1+261 mm.",
+      "Stage-2 proximal dead-end anchor at x2."
+    ],
+    "centerline_length_equation_mm": "(x1+30) + (x1+291) + (261+x1-x2) = 3*x1 - x2 + 582",
+    "fixed_length_constraint": "x2 = 3*x1",
+    "stage2_force_direction": "+X_EXTENSION",
+    "stage1_force_coefficient_per_stage2_cable_tension": -3.0,
+    "length_at_stow_mm_including_wrap_arcs": 613.4159265358979,
+    "length_at_full_extension_mm_including_wrap_arcs": 613.4159265358979,
+    "max_length_variation_over_full_stroke_mm": 0.0,
+    "minimum_straight_tangent_span_mm_over_full_stroke": 30.0
+  },
+  "retraction_cable_path": {
+    "route": [
+      "Stage-2 distal dead-end anchor at x2+261 mm.",
+      "Stage-1 proximal moving sheave at x1.",
+      "Root-fixed distal reversing sheave block at x=149 mm.",
+      "Stage-1 proximal dead-end anchor through a separated return lane."
+    ],
+    "centerline_length_equation_mm": "(x2+261-x1) + (149-x1) + (149-x1) = x2 - 3*x1 + 559",
+    "fixed_length_constraint": "x2 = 3*x1",
+    "stage2_force_direction": "-X_RETRACTION",
+    "stage1_force_coefficient_per_stage2_cable_tension": 3.0,
+    "length_at_stow_mm_including_wrap_arcs_and_crossover": 612.1238898038469,
+    "length_at_full_extension_mm_including_wrap_arcs_and_crossover": 612.1238898038469,
+    "max_length_variation_over_full_stroke_mm": 0.0,
+    "minimum_straight_tangent_span_mm_over_full_stroke": 53.0,
+    "note": "The root reversing block needs separated inlet/return grooves so the parallel spans do not overlap; exact crossover geometry and sheave side plates remain to be designed."
+  },
+  "mechanical_ratio": {
+    "stage2_output_force_per_active_cable_tension": 1.0,
+    "stage1_reaction_force_per_active_cable_tension": 3.0,
+    "ideal_force_displacement_product_check": "F1*dx1 = F2*dx2 for dx2=3*dx1 implies F1=3*F2",
+    "paired_cables_are_antagonistic": true,
+    "preload_or_tension_equalizer_required": true,
+    "tensioner_design_complete": false
+  },
+  "screen_results": {
+    "samples": 97,
+    "max_extension_cable_length_variation_mm": 0.0,
+    "max_retraction_cable_length_variation_mm": 0.0,
+    "minimum_root_stage1_overlap_mm": 53.0,
+    "minimum_stage1_stage2_overlap_mm": 69.0,
+    "minimum_extension_tangent_span_mm": 30.0,
+    "minimum_retraction_tangent_span_mm": 53.0,
+    "all_extension_and_retraction_spans_positive": true,
+    "both_paths_impose_same_3_to_1_absolute_kinematic_ratio": true
+  },
+  "required_next_checks": [
+    "Create a three-dimensional pulley-block and cable layout on opposite faces of the telescopic member; verify the retraction root block has distinct inlet and return lanes.",
+    "Check sheave, anchor and cable sweep against the complete vehicle underbody, exhaust, control arms, yaw cartridge, Mecanum wheels and rails at all 21 or more sampled poses.",
+    "Select a wire-rope construction and supplier minimum D/d ratio; validate actual groove profile, fleet angle, wrap angle and terminations.",
+    "Define pre-tension, adjustment, equalization, cable stretch and replacement procedure so one cable cannot go slack or overload the other.",
+    "Design a root-side actuator for Stage 1's 96 mm motion and prove its mounting and reaction load path without an external sidecar motor.",
+    "Size cable tension, sheave bearing reactions, pins, anchors, brackets, cable fatigue and impact using the actual deployment load envelope."
+  ],
+  "authorizations": {
+    "cable_architecture_selected": false,
+    "wire_rope_selected": false,
+    "sheaves_selected": false,
+    "anchors_and_tensioners_designed": false,
+    "stage1_actuator_selected": false,
+    "full_vehicle_clearance_validated": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "Cable centerline lengths use collinear span equations with ideal 180-degree sheave wraps; lateral and vertical fleet-angle effects are excluded.",
+    "Sheave pitch diameter 10 mm and wire-rope diameter 1 mm are placeholders; D/d=10 is not approved until a rope supplier confirms its construction-specific minimum bend ratio.",
+    "The retraction route requires a multi-groove root reversing block and separated return lane; its three-dimensional crossover and side plates have not been packaged.",
+    "Cable compliance, stretch, pre-tension, friction, hysteresis, backlash, termination slip, sheave bearing losses and dynamic shock are not modelled.",
+    "The paired paths are unilateral tension members. A positive preload/equalization strategy is required for bidirectional motion and fault handling.",
+    "This cable topology produces simultaneous Stage-1 and Stage-2 motion, unlike the sequential V2 animation. It must not replace the sequential motion profile unless the control/mechanical requirement is deliberately changed.",
+    "No actuator for Stage 1, full-scene CAD integration, collision analysis, force sizing, FEA, loaded motion or manufacturing release is included."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_telescopic_differential_cable_reeving_v1.json",
+    "sweep": "simulation/results/compact_v2_telescopic_differential_cable_reeving_sweep_v1.csv"
+  }
+}

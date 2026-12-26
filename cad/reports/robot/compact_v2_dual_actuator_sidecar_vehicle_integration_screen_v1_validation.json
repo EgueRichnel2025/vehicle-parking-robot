@@ -1,0 +1,2766 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_dual_actuator_sidecar_vehicle_integration_screen_v1_validation",
+  "status": "FRONT_LEFT_SIDECAR_REQUIRES_REPACKAGING",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_dual_actuator_sidecar_vehicle_integration_screen_v1.blend",
+  "source_scene_sha256": "f4a5deb86bdf28de0166b19b2a3ad928ffb89f65ccaff8634f801e6b0d4c647c",
+  "build_report": "cad/reports/robot/compact_v2_dual_actuator_sidecar_vehicle_integration_screen_v1.json",
+  "inventory": {
+    "sidecar_mesh_components": 14,
+    "mecanum_drive_meshes": 176,
+    "rail_and_access_cover_meshes": 8,
+    "underbody_proxy_models": 25,
+    "sampled_frames": 21
+  },
+  "key_pose_checks": [
+    {
+      "frame": 1,
+      "stage1_carrier_rotor_local_x_mm": 13.0000039935112,
+      "stage2_carrier_rotor_local_x_mm": 13.0000039935112,
+      "stage2_relative_to_stage1_mm": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 61,
+      "stage1_carrier_rotor_local_x_mm": -82.99999684095383,
+      "stage2_carrier_rotor_local_x_mm": -82.99999684095383,
+      "stage2_relative_to_stage1_mm": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 121,
+      "stage1_carrier_rotor_local_x_mm": -82.99999684095383,
+      "stage2_carrier_rotor_local_x_mm": -275.0000059604645,
+      "stage2_relative_to_stage1_mm": -192.00000911951065,
+      "passed": true
+    },
+    {
+      "frame": 181,
+      "stage1_carrier_rotor_local_x_mm": -82.99999684095383,
+      "stage2_carrier_rotor_local_x_mm": -82.99999684095383,
+      "stage2_relative_to_stage1_mm": 0.0,
+      "passed": true
+    },
+    {
+      "frame": 241,
+      "stage1_carrier_rotor_local_x_mm": 13.0000039935112,
+      "stage2_carrier_rotor_local_x_mm": 13.0000039935112,
+      "stage2_relative_to_stage1_mm": 0.0,
+      "passed": true
+    }
+  ],
+  "checks": {
+    "all_14_sidecar_drive_components_present": true,
+    "176_mecanum_drive_meshes_loaded_for_screen": true,
+    "all_five_sidecar_carrier_pose_checks_pass": true,
+    "no_sidecar_aabb_overlap_with_mecanum_drive_proxies": true,
+    "no_sidecar_aabb_overlap_with_rails_or_access_covers": true,
+    "no_sidecar_collision_with_underbody_proxy_screen": false,
+    "underbody_clearance_measurements_computed": true
+  },
+  "all_checks_passed": false,
+  "drive_aabb_collision_pair_count": 0,
+  "drive_aabb_collision_pairs": [],
+  "rail_aabb_collision_pair_count": 0,
+  "rail_aabb_collision_pairs": [],
+  "underbody_collision_pair_count": 98,
+  "underbody_collision_pairs": [
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.014367,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.927481,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -1.175614,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.451148,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.814373,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -0.846179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.722608,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.170812,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -0.177563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.838504,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -1.149243,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -12.887777,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -8.925491,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -8.357249,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -10.070077,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -5.694179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -3.848595,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -10.070057,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -5.694162,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -3.848579,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -12.887784,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -8.925497,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -8.357254,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.838489,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -1.149243,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.722608,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.170812,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -0.177563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -3.451148,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -2.814373,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -0.846179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "gap_mm": -1.175614,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "gap_mm": -9.014367,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "gap_mm": -11.927481,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    }
+  ],
+  "minimum_drive_aabb_gap_mm": 57.50002,
+  "worst_drive_pair": {
+    "frame": 181,
+    "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+    "obstacle": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+    "aabb_gap_mm": 57.50002
+  },
+  "minimum_underbody_sampled_or_proxy_gap_mm": -12.887784,
+  "worst_underbody_pair": {
+    "frame": 145,
+    "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+    "obstacle": "exhaust_front_pipe",
+    "gap_mm": -12.887784,
+    "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+  },
+  "underbody_sampled_clearance_measurements": [
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_MOVING_NUT_BLOCK",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 6.152835,
+      "sampled_surface_gap_mm": 6.152846,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 17.078119,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 0.575582,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.01437,
+      "sampled_surface_gap_mm": -9.014367,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -11.927493,
+      "sampled_surface_gap_mm": -11.927481,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.796258,
+      "sampled_surface_gap_mm": 4.796257,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 5.545569,
+      "sampled_surface_gap_mm": 5.545563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 5.781154,
+      "sampled_surface_gap_mm": 5.781194,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 1,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.45381,
+      "sampled_surface_gap_mm": 4.453814,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 9.299541,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 17.733162,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.027782,
+      "sampled_surface_gap_mm": 1.027816,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 0.795616,
+      "sampled_surface_gap_mm": 0.795626,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": 4.388154,
+      "sampled_surface_gap_mm": 4.388165,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -1.175594,
+      "sampled_surface_gap_mm": -1.175614,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 0.296428,
+      "sampled_surface_gap_mm": 0.296406,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.46688,
+      "sampled_surface_gap_mm": 3.466893,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 13,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.860513,
+      "sampled_surface_gap_mm": 3.897025,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 3.810077,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 35.958136,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.451161,
+      "sampled_surface_gap_mm": -3.451148,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.845655,
+      "sampled_surface_gap_mm": -2.814373,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -0.851254,
+      "sampled_surface_gap_mm": -0.846179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.568993,
+      "sampled_surface_gap_mm": 3.569006,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 25,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.586239,
+      "sampled_surface_gap_mm": 4.586241,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.677566,
+      "sampled_surface_gap_mm": 1.807188,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 19.655124,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.842857,
+      "sampled_surface_gap_mm": -3.722608,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.31579,
+      "sampled_surface_gap_mm": -2.170812,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -0.319106,
+      "sampled_surface_gap_mm": -0.177563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 37,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.672593,
+      "sampled_surface_gap_mm": 4.808068,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.293902,
+      "sampled_surface_gap_mm": 3.925941,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 2.31062,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.842857,
+      "sampled_surface_gap_mm": -3.838504,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -1.149255,
+      "sampled_surface_gap_mm": -1.149243,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 0.838918,
+      "sampled_surface_gap_mm": 0.838923,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 49,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 6.879966,
+      "sampled_surface_gap_mm": 6.879987,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 61,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.762193,
+      "sampled_surface_gap_mm": 4.762204,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 73,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 85,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -12.887784,
+      "sampled_surface_gap_mm": -12.887777,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -8.925489,
+      "sampled_surface_gap_mm": -8.925491,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 97,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -8.357269,
+      "sampled_surface_gap_mm": -8.357249,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -10.070085,
+      "sampled_surface_gap_mm": -10.070077,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -5.694179,
+      "sampled_surface_gap_mm": -5.694179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 109,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -3.848605,
+      "sampled_surface_gap_mm": -3.848595,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 121,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -10.070065,
+      "sampled_surface_gap_mm": -10.070057,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -5.694162,
+      "sampled_surface_gap_mm": -5.694162,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 133,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -3.848586,
+      "sampled_surface_gap_mm": -3.848579,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -12.887791,
+      "sampled_surface_gap_mm": -12.887784,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -8.925495,
+      "sampled_surface_gap_mm": -8.925497,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 145,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -8.357274,
+      "sampled_surface_gap_mm": -8.357254,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 157,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 169,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": -11.273307,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.887911,
+      "sampled_surface_gap_mm": -2.823336,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 2.981645,
+      "sampled_surface_gap_mm": 2.981681,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 181,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.762193,
+      "sampled_surface_gap_mm": 4.762204,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.293905,
+      "sampled_surface_gap_mm": 3.925941,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 2.310614,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.842857,
+      "sampled_surface_gap_mm": -3.838489,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -1.149251,
+      "sampled_surface_gap_mm": -1.149243,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 0.838919,
+      "sampled_surface_gap_mm": 0.838923,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 193,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 6.879969,
+      "sampled_surface_gap_mm": 6.879987,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.677566,
+      "sampled_surface_gap_mm": 1.807188,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 19.655124,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.842857,
+      "sampled_surface_gap_mm": -3.722608,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.31579,
+      "sampled_surface_gap_mm": -2.170812,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -0.319106,
+      "sampled_surface_gap_mm": -0.177563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 205,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.672593,
+      "sampled_surface_gap_mm": 4.808068,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 3.810077,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 35.958136,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -3.451161,
+      "sampled_surface_gap_mm": -3.451148,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -2.845655,
+      "sampled_surface_gap_mm": -2.814373,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -0.851254,
+      "sampled_surface_gap_mm": -0.846179,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.568993,
+      "sampled_surface_gap_mm": 3.569006,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 217,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.586239,
+      "sampled_surface_gap_mm": 4.586241,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 9.299536,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 17.733167,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.027777,
+      "sampled_surface_gap_mm": 1.027816,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 0.795627,
+      "sampled_surface_gap_mm": 0.795626,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": 4.388161,
+      "sampled_surface_gap_mm": 4.388172,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": -1.175597,
+      "sampled_surface_gap_mm": -1.175614,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 0.296426,
+      "sampled_surface_gap_mm": 0.296406,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.46688,
+      "sampled_surface_gap_mm": 3.466893,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 229,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 3.860513,
+      "sampled_surface_gap_mm": 3.897025,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 5.701995,
+      "sampled_surface_gap_mm": 6.346957,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_LEADSCREW_SHAFT_D8_ROOT_FIXED",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 7.480831,
+      "sampled_surface_gap_mm": 7.661197,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": -11.606995,
+      "sampled_surface_gap_mm": -11.586453,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_MOTOR_ENVELOPE",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.499996,
+      "sampled_surface_gap_mm": -9.330318,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 2.568427,
+      "sampled_surface_gap_mm": 2.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_ROOT_BEARING_B",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": 4.568414,
+      "sampled_surface_gap_mm": 4.568432,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE1_MOVING_NUT_BLOCK",
+      "obstacle": "front_left_lower_arm_outer",
+      "broadphase_gap_mm": 6.152835,
+      "sampled_surface_gap_mm": 6.152846,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 1.517084,
+      "sampled_surface_gap_mm": 17.078119,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_LEADSCREW_SHAFT_D8_STAGE1_CARRIED",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -13.42083,
+      "sampled_surface_gap_mm": 0.575582,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOTOR_ENVELOPE_CARRIED_BY_STAGE1",
+      "obstacle": "front_left_lower_arm_inner",
+      "broadphase_gap_mm": -9.01437,
+      "sampled_surface_gap_mm": -9.014367,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_A",
+      "obstacle": "exhaust_front_pipe",
+      "broadphase_gap_mm": -11.927493,
+      "sampled_surface_gap_mm": -11.927481,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_STAGE1_BEARING_B",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.796258,
+      "sampled_surface_gap_mm": 4.796257,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_MOVING_NUT_BLOCK",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 5.545569,
+      "sampled_surface_gap_mm": 5.545563,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_BRIDGE",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 5.781154,
+      "sampled_surface_gap_mm": 5.781194,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    },
+    {
+      "frame": 241,
+      "sidecar_part": "FRONT_LEFT_SIDECAR_STAGE2_NUT_STANDOFF",
+      "obstacle": "front_subframe_center_brace",
+      "broadphase_gap_mm": 4.45381,
+      "sampled_surface_gap_mm": 4.453814,
+      "method": "MESH_VERTEX_EDGE_FACE_SAMPLES"
+    }
+  ],
+  "limitations": [
+    "Only the front-left sidecar is integrated; seven other arm modules are not replicated.",
+    "Mecanum and rail collision checks use conservative AABB overlaps, not exact mesh/mesh intersections.",
+    "Underbody tubes use mesh vertex/edge/face samples only when broadphase gap is <=8 mm; boxes use oriented-box SAT and ellipsoids use AABB proxies.",
+    "All suspension, exhaust, underbody and vehicle surfaces are reference proxies; this is not OEM fitment validation.",
+    "No flexible service harness, actuation force, motor, screw thread, bearing, structural, thermal or fatigue design is included.",
+    "No loaded motion, vehicle lifting or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "full_vehicle_clearance_passed": false,
+    "actuator_design_selected": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "outputs": {
+    "report": "cad/reports/robot/compact_v2_dual_actuator_sidecar_vehicle_integration_screen_v1_validation.json"
+  }
+}

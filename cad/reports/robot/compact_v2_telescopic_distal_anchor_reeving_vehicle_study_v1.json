@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1",
+  "status": "DISTAL_ANCHOR_REEVING_VEHICLE_SCENE_BUILT_STUDY_ONLY_SUPPORTS_UNQUALIFIED",
+  "source_vehicle_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_telescopic_stops_locks_study_v2.blend",
+  "source_vehicle_scene_sha256": "55a6c7723a32e5f3240c338fec215e0cc61e31f9ac4f101b50dfccb30834b99c",
+  "source_proxy_screen": "simulation/results/compact_v2_telescopic_distal_anchor_vehicle_envelope_v1.json",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.blend",
+  "output_scene_sha256": "65d5e246bb14e331c49bf6195390673a3d379fc4d581ae5017ef7751440a018a",
+  "integrated_module": "Front_-1_-1",
+  "root_beam": "Front_Arm_-1_-1_RAISED_PATH_beam",
+  "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+  "root_datum": {
+    "root_start_world_mm": [
+      -1155.9998989105225,
+      -133.00000131130219,
+      147.49999344348907
+    ],
+    "axis_x_world": [
+      7.549790126404332e-08,
+      -1.0,
+      0.0
+    ],
+    "axis_y_world": [
+      1.0,
+      7.549790126404332e-08,
+      0.0
+    ],
+    "axis_z_world": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "motion_schedule": {
+    "1": {
+      "stage1_mm": 0.0,
+      "stage2_absolute_mm": 0.0,
+      "stage2_relative_mm": 0.0
+    },
+    "61": {
+      "stage1_mm": 48.0,
+      "stage2_absolute_mm": 144.0,
+      "stage2_relative_mm": 96.0
+    },
+    "121": {
+      "stage1_mm": 96.0,
+      "stage2_absolute_mm": 288.0,
+      "stage2_relative_mm": 192.0
+    },
+    "181": {
+      "stage1_mm": 48.0,
+      "stage2_absolute_mm": 144.0,
+      "stage2_relative_mm": 96.0
+    },
+    "241": {
+      "stage1_mm": 0.0,
+      "stage2_absolute_mm": 0.0,
+      "stage2_relative_mm": 0.0
+    }
+  },
+  "hardware_inventory": {
+    "stationary_support_booms": 2,
+    "root_mount_plates": 2,
+    "distal_fixed_mount_plates": 2,
+    "fixed_extension_sheaves": 3,
+    "fixed_retraction_sheaves": 3,
+    "fixed_multigroove_block_housings": 2,
+    "root_return_block_housings": 2,
+    "root_beam_saddle_ties": 2,
+    "root_extension_return_sheaves": 3,
+    "root_retraction_return_sheaves": 3,
+    "stage1_extension_moving_sheaves": 3,
+    "stage1_retraction_moving_sheaves": 3,
+    "stage1_distal_crosshead": 1,
+    "stage2_distal_crosshead": 1,
+    "rope_spans": 10,
+    "stage2_distal_termination_clamps": 2,
+    "stage1_and_stage2_lock_pin_shafts_retimed": 8,
+    "yaw_rotor_parented_hardware_meshes": 44
+  },
+  "fixed_support_geometry_mm": {
+    "extension_block_x": 400.0,
+    "retraction_block_x": 600.0,
+    "extension_boom_length_mm": 251.0,
+    "retraction_boom_length_mm": 451.0,
+    "boom_section_mm": [
+      14.0,
+      14.0
+    ],
+    "root_mount_plate_mm": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "root_saddle_tie_mm": [
+      28.0,
+      22.0,
+      20.0
+    ],
+    "distal_mount_plate_mm": [
+      20.0,
+      20.0,
+      20.0
+    ]
+  },
+  "vehicle_proxy_screen": {
+    "drive_aabb_collision_pairs": 0,
+    "rail_aabb_collision_pairs": 0,
+    "underbody_collision_pairs": 0,
+    "minimum_drive_aabb_gap_mm": 71.69421,
+    "minimum_rail_aabb_gap_mm": 129.05909,
+    "minimum_underbody_proxy_gap_mm": 7.65799,
+    "worst_drive_pair": {
+      "frame": 241,
+      "part": "ROOT_EXTENSION_SADDLE_TIE",
+      "obstacle": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+      "gap_mm": 71.69421
+    },
+    "worst_rail_pair": {
+      "frame": 241,
+      "part": "ROOT_EXTENSION_SADDLE_TIE",
+      "obstacle": "HOLLOW_SIDE_RAIL | Front | RIGHT",
+      "gap_mm": 129.05909
+    },
+    "worst_underbody_pair": {
+      "frame": 193,
+      "part": "STAGE2_DISTAL_ANCHOR_BLOCK",
+      "obstacle": "front_left_lower_arm_outer",
+      "gap_mm": 7.65799,
+      "method": "SEGMENT_TO_ORIENTED_BOX"
+    }
+  },
+  "renders": [
+    "assets/renders/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1/distal_reeving_integrated_full_extension.png",
+    "assets/renders/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1/distal_reeving_fixed_support_booms.png",
+    "assets/renders/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1/distal_reeving_top_layout.png"
+  ],
+  "lock_pin_schedule": [
+    {
+      "pin": "INNER_STAGE_EXTENDED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+      "station": "INNER_STAGE_EXTENDED",
+      "inserted_frames": [
+        121
+      ]
+    },
+    {
+      "pin": "INNER_STAGE_EXTENDED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+      "station": "INNER_STAGE_EXTENDED",
+      "inserted_frames": [
+        121
+      ]
+    },
+    {
+      "pin": "INNER_STAGE_NESTED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+      "station": "INNER_STAGE_NESTED",
+      "inserted_frames": [
+        1,
+        241
+      ]
+    },
+    {
+      "pin": "INNER_STAGE_NESTED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+      "station": "INNER_STAGE_NESTED",
+      "inserted_frames": [
+        1,
+        241
+      ]
+    },
+    {
+      "pin": "OUTER_STAGE_DEPLOYED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+      "station": "OUTER_STAGE_DEPLOYED",
+      "inserted_frames": [
+        121
+      ]
+    },
+    {
+      "pin": "OUTER_STAGE_DEPLOYED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+      "station": "OUTER_STAGE_DEPLOYED",
+      "inserted_frames": [
+        121
+      ]
+    },
+    {
+      "pin": "OUTER_STAGE_STOWED_LOCK_PIN_+1 | Front | sx-1 sy-1",
+      "station": "OUTER_STAGE_STOWED",
+      "inserted_frames": [
+        1,
+        241
+      ]
+    },
+    {
+      "pin": "OUTER_STAGE_STOWED_LOCK_PIN_-1 | Front | sx-1 sy-1",
+      "station": "OUTER_STAGE_STOWED",
+      "inserted_frames": [
+        1,
+        241
+      ]
+    }
+  ],
+  "authorizations": {
+    "distal_reeving_selected": false,
+    "fixed_chassis_supports_designed": false,
+    "rope_selected": false,
+    "sheaves_selected": false,
+    "tensioning_and_equalization_designed": false,
+    "stage1_actuator_selected": false,
+    "full_vehicle_clearance_validated": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "The cable/support assembly is parented to the front-left yaw rotor, but dynamic yaw-angle motion is not animated or collision-checked.",
+    "This scene shows a front-left only full-vehicle distal reeving mock-up; other seven arms are still the original sequential reference geometry.",
+    "Stationary 8x8mm support booms and 14/16mm support plates are envelope proxies only; no weld/bolt/fitting or chassis datum has been measured.",
+    "Fixed pulley blocks at400 and600mm are schematic; no actual multi-groove reeving block or continuous rope crossover is designed.",
+    "Ropes are straight spans with schematic sheave discs; no wrap arcs, grooves, fleet angle, cable sag, tension or preload is represented.",
+    "Moving distal crossheads and anchors are envelope boxes without designed end-cap attachment, fastening, local reinforcement or structural verification.",
+    "The full-vehicle screen uses 21-position proxy obstacles and is not an OEM surface scan or dynamic clearance proof.",
+    "No wire-rope selection, fatigue, sheave bearing design, tensioner, root actuator, force sizing, FEA, loaded motion or manufacturing release is included."
+  ],
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.py",
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.blend",
+    "report": "cad/reports/robot/compact_v2_telescopic_distal_anchor_reeving_vehicle_study_v1.json"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_telescopic_differential_cable_reeving_study_v1",
+  "status": "TWO_OPPOSED_CABLE_PATHS_SCHEMATIC_BUILT_STUDY_ONLY",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_telescopic_differential_cable_reeving_study_v1.blend",
+  "output_scene_sha256": "4d95ba9e1223ce2833fc3e0be4df829f59df1ce9fa9610e058b7ba514a7a7e52",
+  "source_kinematic_report": "simulation/results/compact_v2_telescopic_differential_cable_reeving_v1.json",
+  "pose_groups": {
+    "stowed": {
+      "stage1_mm": 0.0,
+      "stage2_absolute_mm": 0.0,
+      "stage2_relative_mm": 0.0
+    },
+    "fully_extended": {
+      "stage1_mm": 96.0,
+      "stage2_absolute_mm": 288.0,
+      "stage2_relative_mm": 192.0
+    }
+  },
+  "hardware_proxy_inventory": {
+    "wire_rope_paths": 4,
+    "sheave_discs": 8,
+    "wire_rope_diameter_mm": 1.0,
+    "sheave_pitch_diameter_mm": 10.0,
+    "sheave_thickness_mm": 2.5,
+    "extension_root_rear_sheave_count_per_pose": 1,
+    "extension_stage1_distal_sheave_count_per_pose": 1,
+    "retraction_stage1_proximal_sheave_count_per_pose": 1,
+    "retraction_root_front_sheave_count_per_pose": 1,
+    "anchor_and_return_guide_blocks_per_pose": 5
+  },
+  "nominal_side_envelope_mm": {
+    "max_positive_y_mm": 31.25,
+    "max_negative_y_mm": -36.5,
+    "overall_width_mm": 67.75,
+    "root_beam_width_mm": 54.0
+  },
+  "renders": [
+    "assets/renders/compact_v2_telescopic_differential_cable_reeving_study_v1/differential_cables_full_extension.png",
+    "assets/renders/compact_v2_telescopic_differential_cable_reeving_study_v1/differential_cables_stowed.png",
+    "assets/renders/compact_v2_telescopic_differential_cable_reeving_study_v1/differential_cables_top_layout.png"
+  ],
+  "authorizations": {
+    "cable_architecture_selected": false,
+    "wire_rope_selected": false,
+    "sheaves_selected": false,
+    "anchors_and_tensioners_designed": false,
+    "stage1_actuator_selected": false,
+    "full_vehicle_clearance_validated": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "The scene is a schematic packaging drawing; cable curves are segmented cylinders and sheaves are solid discs without grooves, flanges, shafts or bearings.",
+    "The retracting cable uses a separate return lane and short root crossover guide; detailed groove-transfer and rope fleet-angle geometry is not resolved.",
+    "The sheave discs and cable tracks have not been integrated into the full vehicle scene or checked against underbody, suspension, Mecanum wheels or yaw pivot.",
+    "Both cables are tension-only. Preload, equalization, turnbuckles, tensioners and fail-safe retention are not designed.",
+    "The simultaneous 3:1 stage motion differs from the previous sequential telescope profile.",
+    "No Stage-1 actuator, cable tension, anchor strength, sheave bearing life, cable fatigue, FEA, loaded motion or manufacturing release is included."
+  ]
+}

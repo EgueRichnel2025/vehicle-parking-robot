@@ -1,0 +1,1148 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_distal_reeving_m5_sleeve_bore_clearance_v1",
+  "status": "M5_SLEEVE_BORE_DIAMETER_AND_CLEARANCE_TRADE_SCREEN_ONLY",
+  "source_section_audit": "cad/reports/robot/compact_v2_root_beam_section_evidence_audit_v1.json",
+  "model": {
+    "bore_radial_clearance": "(minimum sleeve ID − maximum M5 shank OD)/2",
+    "side_web_clearance": "uses worst proxy half-cavity width and combined symmetric width/web/row/OD tolerance bands.",
+    "annular_compression_area": "π/4 × (OD² − ID²).",
+    "tolerance_bands": "Illustrative equal per-feature sensitivity values, not manufacturing process capabilities."
+  },
+  "sweeps": {
+    "OD_mm": [
+      7.0,
+      8.0,
+      9.0
+    ],
+    "ID_mm": [
+      5.5,
+      5.7,
+      5.8,
+      6.0,
+      6.2
+    ],
+    "per_feature_tolerance_mm": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "compression_load_per_sleeve_n": [
+      1000.0,
+      3000.0,
+      5000.0
+    ]
+  },
+  "summary": {
+    "od8_id_comparison": [
+      {
+        "ID_mm": 5.5,
+        "radial_wall_mm": 1.25,
+        "annular_area_mm2": 26.50718801466388,
+        "stress_at_5kn_mpa": 188.6280807015056,
+        "worst_bore_clearance_at_0p2mm_each_mm": 0.04999999999999999
+      },
+      {
+        "ID_mm": 5.7,
+        "radial_wall_mm": 1.15,
+        "annular_area_mm2": 24.747896128653593,
+        "stress_at_5kn_mpa": 202.03737618774403,
+        "worst_bore_clearance_at_0p2mm_each_mm": 0.15000000000000008
+      },
+      {
+        "ID_mm": 5.8,
+        "radial_wall_mm": 1.1,
+        "annular_area_mm2": 23.844688240746528,
+        "stress_at_5kn_mpa": 209.69030710394645,
+        "worst_bore_clearance_at_0p2mm_each_mm": 0.1999999999999999
+      },
+      {
+        "ID_mm": 6.0,
+        "radial_wall_mm": 1.0,
+        "annular_area_mm2": 21.991148575128552,
+        "stress_at_5kn_mpa": 227.36420441699335,
+        "worst_bore_clearance_at_0p2mm_each_mm": 0.3
+      },
+      {
+        "ID_mm": 6.2,
+        "radial_wall_mm": 0.8999999999999999,
+        "annular_area_mm2": 20.074777056438773,
+        "stress_at_5kn_mpa": 249.06876853191767,
+        "worst_bore_clearance_at_0p2mm_each_mm": 0.4000000000000001
+      }
+    ],
+    "od8_fit_status_by_tolerance": {
+      "0.05": {
+        "5.5": true,
+        "5.7": true,
+        "5.8": true,
+        "6.0": true,
+        "6.2": true
+      },
+      "0.1": {
+        "5.5": true,
+        "5.7": true,
+        "5.8": true,
+        "6.0": true,
+        "6.2": true
+      },
+      "0.2": {
+        "5.5": false,
+        "5.7": true,
+        "5.8": true,
+        "6.0": true,
+        "6.2": true
+      },
+      "0.3": {
+        "5.5": false,
+        "5.7": false,
+        "5.8": false,
+        "6.0": true,
+        "6.2": true
+      }
+    },
+    "preferred_bore_candidate_for_next_geometry_iteration_mm": 5.8
+  },
+  "rows": [
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 0.75,
+      "annular_area_mm2": 14.726215563702155,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": 1.3630000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 67.906109052542,
+        "3000.0": 203.71832715762605,
+        "5000.0": 339.53054526271006
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 0.75,
+      "annular_area_mm2": 14.726215563702155,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15,
+      "worst_case_side_web_radial_clearance_mm": 1.2380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 67.906109052542,
+        "3000.0": 203.71832715762605,
+        "5000.0": 339.53054526271006
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 0.75,
+      "annular_area_mm2": 14.726215563702155,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.988000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 67.906109052542,
+        "3000.0": 203.71832715762605,
+        "5000.0": 339.53054526271006
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 0.75,
+      "annular_area_mm2": 14.726215563702155,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": -0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.738000000000001,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 67.906109052542,
+        "3000.0": 203.71832715762605,
+        "5000.0": 339.53054526271006
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 0.6499999999999999,
+      "annular_area_mm2": 12.96692367769187,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 1.3630000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 77.1192940481625,
+        "3000.0": 231.3578821444875,
+        "5000.0": 385.5964702408125
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 0.6499999999999999,
+      "annular_area_mm2": 12.96692367769187,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2500000000000001,
+      "worst_case_side_web_radial_clearance_mm": 1.2380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 77.1192940481625,
+        "3000.0": 231.3578821444875,
+        "5000.0": 385.5964702408125
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 0.6499999999999999,
+      "annular_area_mm2": 12.96692367769187,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15000000000000008,
+      "worst_case_side_web_radial_clearance_mm": 0.988000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 77.1192940481625,
+        "3000.0": 231.3578821444875,
+        "5000.0": 385.5964702408125
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 0.6499999999999999,
+      "annular_area_mm2": 12.96692367769187,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.0500000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.738000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 77.1192940481625,
+        "3000.0": 231.3578821444875,
+        "5000.0": 385.5964702408125
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 0.6000000000000001,
+      "annular_area_mm2": 12.063715789784805,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3499999999999999,
+      "worst_case_side_web_radial_clearance_mm": 1.3630000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 82.89319952702883,
+        "3000.0": 248.67959858108648,
+        "5000.0": 414.46599763514416
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 0.6000000000000001,
+      "annular_area_mm2": 12.063715789784805,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.29999999999999993,
+      "worst_case_side_web_radial_clearance_mm": 1.2380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 82.89319952702883,
+        "3000.0": 248.67959858108648,
+        "5000.0": 414.46599763514416
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 0.6000000000000001,
+      "annular_area_mm2": 12.063715789784805,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.1999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.988000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 82.89319952702883,
+        "3000.0": 248.67959858108648,
+        "5000.0": 414.46599763514416
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 0.6000000000000001,
+      "annular_area_mm2": 12.063715789784805,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.09999999999999992,
+      "worst_case_side_web_radial_clearance_mm": 0.738000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 82.89319952702883,
+        "3000.0": 248.67959858108648,
+        "5000.0": 414.46599763514416
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 0.5,
+      "annular_area_mm2": 10.210176124166829,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.45,
+      "worst_case_side_web_radial_clearance_mm": 1.3630000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 97.94150344116636,
+        "3000.0": 293.82451032349906,
+        "5000.0": 489.7075172058318
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 0.5,
+      "annular_area_mm2": 10.210176124166829,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4,
+      "worst_case_side_web_radial_clearance_mm": 1.2380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 97.94150344116636,
+        "3000.0": 293.82451032349906,
+        "5000.0": 489.7075172058318
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 0.5,
+      "annular_area_mm2": 10.210176124166829,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3,
+      "worst_case_side_web_radial_clearance_mm": 0.988000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 97.94150344116636,
+        "3000.0": 293.82451032349906,
+        "5000.0": 489.7075172058318
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 0.5,
+      "annular_area_mm2": 10.210176124166829,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": 0.738000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 97.94150344116636,
+        "3000.0": 293.82451032349906,
+        "5000.0": 489.7075172058318
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.3999999999999999,
+      "annular_area_mm2": 8.29380460547705,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.55,
+      "worst_case_side_web_radial_clearance_mm": 1.3630000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 120.57192658476926,
+        "3000.0": 361.7157797543078,
+        "5000.0": 602.8596329238463
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.3999999999999999,
+      "annular_area_mm2": 8.29380460547705,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.5000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 1.2380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 120.57192658476926,
+        "3000.0": 361.7157797543078,
+        "5000.0": 602.8596329238463
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.3999999999999999,
+      "annular_area_mm2": 8.29380460547705,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.988000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 120.57192658476926,
+        "3000.0": 361.7157797543078,
+        "5000.0": 602.8596329238463
+      }
+    },
+    {
+      "outer_diameter_mm": 7.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.3999999999999999,
+      "annular_area_mm2": 8.29380460547705,
+      "nominal_side_web_clearance_mm": 1.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.738000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 120.57192658476926,
+        "3000.0": 361.7157797543078,
+        "5000.0": 602.8596329238463
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.25,
+      "annular_area_mm2": 26.50718801466388,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": 0.863000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 37.72561614030112,
+        "3000.0": 113.17684842090335,
+        "5000.0": 188.6280807015056
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.25,
+      "annular_area_mm2": 26.50718801466388,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15,
+      "worst_case_side_web_radial_clearance_mm": 0.7380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 37.72561614030112,
+        "3000.0": 113.17684842090335,
+        "5000.0": 188.6280807015056
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.25,
+      "annular_area_mm2": 26.50718801466388,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.488000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 37.72561614030112,
+        "3000.0": 113.17684842090335,
+        "5000.0": 188.6280807015056
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.25,
+      "annular_area_mm2": 26.50718801466388,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": -0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.238000000000001,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 37.72561614030112,
+        "3000.0": 113.17684842090335,
+        "5000.0": 188.6280807015056
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.15,
+      "annular_area_mm2": 24.747896128653593,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.863000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 40.4074752375488,
+        "3000.0": 121.22242571264641,
+        "5000.0": 202.03737618774403
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.15,
+      "annular_area_mm2": 24.747896128653593,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2500000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.7380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 40.4074752375488,
+        "3000.0": 121.22242571264641,
+        "5000.0": 202.03737618774403
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.15,
+      "annular_area_mm2": 24.747896128653593,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15000000000000008,
+      "worst_case_side_web_radial_clearance_mm": 0.488000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 40.4074752375488,
+        "3000.0": 121.22242571264641,
+        "5000.0": 202.03737618774403
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.15,
+      "annular_area_mm2": 24.747896128653593,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.0500000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.238000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 40.4074752375488,
+        "3000.0": 121.22242571264641,
+        "5000.0": 202.03737618774403
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.1,
+      "annular_area_mm2": 23.844688240746528,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3499999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.863000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 41.93806142078929,
+        "3000.0": 125.81418426236787,
+        "5000.0": 209.69030710394645
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.1,
+      "annular_area_mm2": 23.844688240746528,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.29999999999999993,
+      "worst_case_side_web_radial_clearance_mm": 0.7380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 41.93806142078929,
+        "3000.0": 125.81418426236787,
+        "5000.0": 209.69030710394645
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.1,
+      "annular_area_mm2": 23.844688240746528,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.1999999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.488000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 41.93806142078929,
+        "3000.0": 125.81418426236787,
+        "5000.0": 209.69030710394645
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.1,
+      "annular_area_mm2": 23.844688240746528,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.09999999999999992,
+      "worst_case_side_web_radial_clearance_mm": 0.238000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 41.93806142078929,
+        "3000.0": 125.81418426236787,
+        "5000.0": 209.69030710394645
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.0,
+      "annular_area_mm2": 21.991148575128552,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.45,
+      "worst_case_side_web_radial_clearance_mm": 0.863000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 45.47284088339867,
+        "3000.0": 136.418522650196,
+        "5000.0": 227.36420441699335
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.0,
+      "annular_area_mm2": 21.991148575128552,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4,
+      "worst_case_side_web_radial_clearance_mm": 0.7380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 45.47284088339867,
+        "3000.0": 136.418522650196,
+        "5000.0": 227.36420441699335
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.0,
+      "annular_area_mm2": 21.991148575128552,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3,
+      "worst_case_side_web_radial_clearance_mm": 0.488000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 45.47284088339867,
+        "3000.0": 136.418522650196,
+        "5000.0": 227.36420441699335
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.0,
+      "annular_area_mm2": 21.991148575128552,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": 0.238000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 45.47284088339867,
+        "3000.0": 136.418522650196,
+        "5000.0": 227.36420441699335
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.8999999999999999,
+      "annular_area_mm2": 20.074777056438773,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.55,
+      "worst_case_side_web_radial_clearance_mm": 0.863000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 49.81375370638353,
+        "3000.0": 149.4412611191506,
+        "5000.0": 249.06876853191767
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.8999999999999999,
+      "annular_area_mm2": 20.074777056438773,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.5000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.7380000000000009,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 49.81375370638353,
+        "3000.0": 149.4412611191506,
+        "5000.0": 249.06876853191767
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.8999999999999999,
+      "annular_area_mm2": 20.074777056438773,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.488000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 49.81375370638353,
+        "3000.0": 149.4412611191506,
+        "5000.0": 249.06876853191767
+      }
+    },
+    {
+      "outer_diameter_mm": 8.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 0.8999999999999999,
+      "annular_area_mm2": 20.074777056438773,
+      "nominal_side_web_clearance_mm": 1.088000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.238000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 49.81375370638353,
+        "3000.0": 149.4412611191506,
+        "5000.0": 249.06876853191767
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.75,
+      "annular_area_mm2": 39.8589567924205,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": 0.363000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 25.08846393566823,
+        "3000.0": 75.26539180700469,
+        "5000.0": 125.44231967834116
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.75,
+      "annular_area_mm2": 39.8589567924205,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15,
+      "worst_case_side_web_radial_clearance_mm": 0.23800000000000093,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 25.08846393566823,
+        "3000.0": 75.26539180700469,
+        "5000.0": 125.44231967834116
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.75,
+      "annular_area_mm2": 39.8589567924205,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": -0.011999999999999011,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 25.08846393566823,
+        "3000.0": 75.26539180700469,
+        "5000.0": 125.44231967834116
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.5,
+      "radial_wall_mm": 1.75,
+      "annular_area_mm2": 39.8589567924205,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": -0.04999999999999999,
+      "worst_case_side_web_radial_clearance_mm": -0.261999999999999,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 25.08846393566823,
+        "3000.0": 75.26539180700469,
+        "5000.0": 125.44231967834116
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.65,
+      "annular_area_mm2": 38.09966490641021,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.363000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.24695000484772,
+        "3000.0": 78.74085001454316,
+        "5000.0": 131.2347500242386
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.65,
+      "annular_area_mm2": 38.09966490641021,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2500000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.23800000000000093,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.24695000484772,
+        "3000.0": 78.74085001454316,
+        "5000.0": 131.2347500242386
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.65,
+      "annular_area_mm2": 38.09966490641021,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.15000000000000008,
+      "worst_case_side_web_radial_clearance_mm": -0.011999999999999011,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.24695000484772,
+        "3000.0": 78.74085001454316,
+        "5000.0": 131.2347500242386
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.7,
+      "radial_wall_mm": 1.65,
+      "annular_area_mm2": 38.09966490641021,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.0500000000000001,
+      "worst_case_side_web_radial_clearance_mm": -0.261999999999999,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.24695000484772,
+        "3000.0": 78.74085001454316,
+        "5000.0": 131.2347500242386
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.6,
+      "annular_area_mm2": 37.19645701850315,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3499999999999999,
+      "worst_case_side_web_radial_clearance_mm": 0.363000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.884280927685023,
+        "3000.0": 80.65284278305506,
+        "5000.0": 134.42140463842512
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.6,
+      "annular_area_mm2": 37.19645701850315,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.29999999999999993,
+      "worst_case_side_web_radial_clearance_mm": 0.23800000000000093,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.884280927685023,
+        "3000.0": 80.65284278305506,
+        "5000.0": 134.42140463842512
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.6,
+      "annular_area_mm2": 37.19645701850315,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.1999999999999999,
+      "worst_case_side_web_radial_clearance_mm": -0.011999999999999011,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.884280927685023,
+        "3000.0": 80.65284278305506,
+        "5000.0": 134.42140463842512
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 5.8,
+      "radial_wall_mm": 1.6,
+      "annular_area_mm2": 37.19645701850315,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.09999999999999992,
+      "worst_case_side_web_radial_clearance_mm": -0.261999999999999,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 26.884280927685023,
+        "3000.0": 80.65284278305506,
+        "5000.0": 134.42140463842512
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.5,
+      "annular_area_mm2": 35.34291735288517,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.45,
+      "worst_case_side_web_radial_clearance_mm": 0.363000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 28.29421210522584,
+        "3000.0": 84.88263631567752,
+        "5000.0": 141.47106052612918
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.5,
+      "annular_area_mm2": 35.34291735288517,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4,
+      "worst_case_side_web_radial_clearance_mm": 0.23800000000000093,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 28.29421210522584,
+        "3000.0": 84.88263631567752,
+        "5000.0": 141.47106052612918
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.5,
+      "annular_area_mm2": 35.34291735288517,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3,
+      "worst_case_side_web_radial_clearance_mm": -0.011999999999999011,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 28.29421210522584,
+        "3000.0": 84.88263631567752,
+        "5000.0": 141.47106052612918
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.0,
+      "radial_wall_mm": 1.5,
+      "annular_area_mm2": 35.34291735288517,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.2,
+      "worst_case_side_web_radial_clearance_mm": -0.261999999999999,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 28.29421210522584,
+        "3000.0": 84.88263631567752,
+        "5000.0": 141.47106052612918
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 1.4,
+      "annular_area_mm2": 33.426545834195394,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.05,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.55,
+      "worst_case_side_web_radial_clearance_mm": 0.363000000000001,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 29.916342686446498,
+        "3000.0": 89.7490280593395,
+        "5000.0": 149.58171343223248
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 1.4,
+      "annular_area_mm2": 33.426545834195394,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.1,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.5000000000000001,
+      "worst_case_side_web_radial_clearance_mm": 0.23800000000000093,
+      "assembly_fit_no_interference": true,
+      "fit_with_0p1mm_radial_bore_margin": true,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 29.916342686446498,
+        "3000.0": 89.7490280593395,
+        "5000.0": 149.58171343223248
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 1.4,
+      "annular_area_mm2": 33.426545834195394,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.2,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.4000000000000001,
+      "worst_case_side_web_radial_clearance_mm": -0.011999999999999011,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 29.916342686446498,
+        "3000.0": 89.7490280593395,
+        "5000.0": 149.58171343223248
+      }
+    },
+    {
+      "outer_diameter_mm": 9.0,
+      "inner_diameter_mm": 6.2,
+      "radial_wall_mm": 1.4,
+      "annular_area_mm2": 33.426545834195394,
+      "nominal_side_web_clearance_mm": 0.588000000000001,
+      "tolerance_band_per_feature_mm": 0.3,
+      "worst_case_sleeve_to_m5_radial_clearance_mm": 0.3000000000000001,
+      "worst_case_side_web_radial_clearance_mm": -0.261999999999999,
+      "assembly_fit_no_interference": false,
+      "fit_with_0p1mm_radial_bore_margin": false,
+      "compression_stress_by_load_mpa": {
+        "1000.0": 29.916342686446498,
+        "3000.0": 89.7490280593395,
+        "5000.0": 149.58171343223248
+      }
+    }
+  ],
+  "case_count": 60,
+  "authorizations": {
+    "bore_diameter_selected_for_manufacture": false,
+    "sleeve_material_selected": false,
+    "manufacturing_tolerances_selected": false,
+    "physical_m5_shank_verified": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "limitations": [
+    "The M5 shank is represented by a nominal 5mm envelope; actual fastener tolerances are not selected.",
+    "The inner side-web geometry is from the Blender proxy, not a physical section measurement.",
+    "A larger bore reduces annular compression area; compressive capacity is not verified.",
+    "The suggested 5.8mm bore is only a candidate for a next CAD variant and is not a final fit selection."
+  ],
+  "outputs": {
+    "report": "simulation/results/compact_v2_distal_reeving_m5_sleeve_bore_clearance_v1.json",
+    "csv": "simulation/results/compact_v2_distal_reeving_m5_sleeve_bore_clearance_v1.csv"
+  }
+}
