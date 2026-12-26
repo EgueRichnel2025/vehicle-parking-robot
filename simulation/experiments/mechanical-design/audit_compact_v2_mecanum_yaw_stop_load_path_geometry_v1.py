@@ -70,6 +70,10 @@ def object_record(obj: bpy.types.Object) -> dict[str, Any]:
         "material_names": [material.name if material else None for material in getattr(obj.data, "materials", [])],
         "vertex_count": len(obj.data.vertices) if obj.type == "MESH" else 0,
         "polygon_count": len(obj.data.polygons) if obj.type == "MESH" else 0,
+        "joint_definition_metadata_keys_present": sorted(
+            key for key in obj.keys()
+            if key.lower() in {"joint_type", "physical_joint_type", "joint_definition", "joint_geometry", "joint_dimensions", "fastener_spec", "bolt_spec", "weld_spec", "press_fit_spec", "spline_spec", "keyway_spec"}
+        ),
         "metadata": {
             key: json_safe(obj[key])
             for key in obj.keys()
@@ -115,6 +119,10 @@ def main() -> None:
                 "sy": module["sy"],
                 "support_bridge": object_record(bridge),
                 "lift_yoke": object_record(yoke),
+                "lift_yoke_release_metadata": {
+                    key: json_safe(yoke.get(key))
+                    for key in ("physical_component", "dimensioned_for_fabrication", "structural_release", "bearing_or_liner_selected", "manufacturing_release_authorized", "rotary_joint_structurally_approved")
+                },
                 "rotating_spindle": object_record(spindle),
                 "rotor_root": {
                     "name": rotor.name,
@@ -153,6 +161,23 @@ def main() -> None:
         checks[variant["tag"] + "_two_stop_bosses_boolean_integrated"] = all_bosses_integrated
         checks[variant["tag"] + "_rotating_flag_boolean_integrated"] = all_flags_integrated
         checks[variant["tag"] + "_bridge_and_yoke_envelopes_are_consistent_across_modules"] = len(bridge_dims) == 1 and len(yoke_dims) == 1
+        checks[variant["tag"] + "_no_explicit_bridge_to_yoke_joint_metadata"] = all(
+            not item["support_bridge"]["joint_definition_metadata_keys_present"]
+            and not item["lift_yoke"]["joint_definition_metadata_keys_present"]
+            for item in records
+        )
+        checks[variant["tag"] + "_no_explicit_spindle_to_rotor_joint_metadata"] = all(
+            not item["rotating_spindle"]["joint_definition_metadata_keys_present"]
+            for item in records
+        )
+        checks[variant["tag"] + "_yoke_rotary_joint_and_structural_release_remain_false"] = all(
+            item["lift_yoke_release_metadata"].get("physical_component") is False
+            and item["lift_yoke_release_metadata"].get("dimensioned_for_fabrication") is False
+            and item["lift_yoke_release_metadata"].get("structural_release") is False
+            and item["lift_yoke_release_metadata"].get("rotary_joint_structurally_approved") is False
+            and item["lift_yoke_release_metadata"].get("manufacturing_release_authorized") is False
+            for item in records
+        )
 
         variant_records.append({
             "variant": variant["tag"],
@@ -170,14 +195,17 @@ def main() -> None:
             "modules": records,
         })
 
-    checks["physical_bridge_to_yoke_fastener_or_joint_definition_is_absent"] = True
-    checks["physical_spindle_to_rotor_torque_joint_definition_is_absent"] = True
-    checks["material_names_identify_proxy_geometry_not_selected_structural_material"] = True
+    checks["bridge_and_spindle_material_labels_are_explicit_proxies"] = all(
+        all(any("proxy" in (name or "").lower() for name in item[part]["material_names"])
+            for item in variant["modules"] for part in ("support_bridge", "rotating_spindle"))
+        for variant in variant_records
+    )
     limitations = [
         "Blender parent relationships are transform hierarchy, not evidence of bolts, welds, press fits, keys, splines, bearing contact or a physically qualified load path.",
         "The bridge and yoke dimensions are overall mesh bounding-box envelopes, not effective net sections, section moduli, fastener-group geometry or local fillet measurements.",
         "The spindle bounding box includes the stop dog/collar and is not the shaft cross-section; no torsional section modulus is inferred from the overall object dimensions.",
-        "Material names in the scene are proxy labels. No structural alloy, heat treatment, allowable, joint preload, fastener grade or manufacturing process is selected.",
+        "The yoke's rotary_joint_structurally_approved, physical_component, dimensioned_for_fabrication and structural_release flags are explicitly false; the bridge and spindle material labels explicitly say proxy, while the yoke's 'alloy' label does not identify a grade or allowable.",
+        "No structural alloy grade, heat treatment, allowable, joint preload, fastener grade or manufacturing process is selected for the load path.",
         "The audit confirms geometry/assembly metadata only and does not calculate stress, capacity, deflection, fatigue or impact survival.",
     ]
     result = {
