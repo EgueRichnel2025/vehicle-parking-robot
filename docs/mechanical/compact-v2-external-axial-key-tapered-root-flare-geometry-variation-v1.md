@@ -44,3 +44,8 @@ Poisson ratio 0.30 and shear correction 5/6 are assumptions. No actual Young's m
 - Tests: `tests/test_compact_v2_external_axial_key_tapered_root_flare_geometry_variation_v1.py`
 - Geometry source: `cad/reports/robot/compact_v2_external_axial_key_cap_tapered_root_flare_study_v1.json`
 - Load source: `simulation/results/compact_v2_external_axial_key_v3_cheek_cap_tongue_group_v1.json`
+
+
+## Reference-model distinction
+
+The equal-geometry baseline is the geometry-derived anisotropic beam model with all four tongue scales set to 1.0. Its individual support reactions are not expected to reproduce the older V3 equal-isotropic point-support split; the current report records a maximum per-tongue delta of 44.34 N. The source V3 six-component wrench is still balanced, and the separate force/moment residual checks remain near numerical precision. This distinction prevents the two different compliance assumptions from being conflated.
