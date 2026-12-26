@@ -1,0 +1,126 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Mecanum wheel plant with command latency, actuator lag, slip and encoder noise.
+
+The model is deliberately compact and deterministic under a fixed seed. It is
+an integration-test plant, not a validated tire/vehicle dynamics model.
+"""
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+import math
+import random
+
+from src.control.dual_platform_mobility import DualPlatformDriveCommand
+from src.mobility import MecanumGeometry, MecanumKinematics, MecanumOdometry, Pose2D, WheelSpeeds
+
+
+def _finite(value: float, name: str) -> float:
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError(f"{name} must be finite")
+    return result
+
+
+@dataclass(frozen=True, slots=True)
+class MecanumPlantConfig:
+    actuator_time_constant_s: float = 0.08
+    command_delay_s: float = 0.0
+    encoder_noise_std_rad_s: float = 0.0
+    wheel_slip_ratios: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+
+    def __post_init__(self) -> None:
+        tau = _finite(self.actuator_time_constant_s, "actuator_time_constant_s")
+        delay = _finite(self.command_delay_s, "command_delay_s")
+        noise = _finite(self.encoder_noise_std_rad_s, "encoder_noise_std_rad_s")
+        if tau <= 0.0 or delay < 0.0 or noise < 0.0:
+            raise ValueError("time constant must be positive; delay and encoder noise must be nonnegative")
+        slips = tuple(_finite(value, "wheel_slip_ratio") for value in self.wheel_slip_ratios)
+        if len(slips) != 4 or any(value < 0.0 or value >= 1.0 for value in slips):
+            raise ValueError("wheel_slip_ratios must contain four values in [0, 1)")
+        object.__setattr__(self, "actuator_time_constant_s", tau)
+        object.__setattr__(self, "command_delay_s", delay)
+        object.__setattr__(self, "encoder_noise_std_rad_s", noise)
+        object.__setattr__(self, "wheel_slip_ratios", slips)
+
+
+@dataclass(frozen=True, slots=True)
+class PlantFeedback:
+    front_encoder_wheels: WheelSpeeds
+    rear_encoder_wheels: WheelSpeeds
+    front_true_pose: Pose2D
+    rear_true_pose: Pose2D
+    front_actual_wheels: WheelSpeeds
+    rear_actual_wheels: WheelSpeeds
+
+
+class _SingleMecanumPlant:
+    def __init__(self, geometry: MecanumGeometry, config: MecanumPlantConfig,
+                 rng: random.Random) -> None:
+        self.kinematics = MecanumKinematics(geometry)
+        self.truth = MecanumOdometry(self.kinematics)
+        self.config = config
+        self.rng = rng
+        self.actual = WheelSpeeds(0.0, 0.0, 0.0, 0.0)
+        self._delay_steps: int | None = None
+        self._delay_queue: deque[WheelSpeeds] = deque()
+
+    @staticmethod
+    def _zero() -> WheelSpeeds:
+        return WheelSpeeds(0.0, 0.0, 0.0, 0.0)
+
+    def step(self, command: WheelSpeeds, dt_s: float) -> tuple[WheelSpeeds, WheelSpeeds, Pose2D]:
+        dt = _finite(dt_s, "dt_s")
+        if dt <= 0.0:
+            raise ValueError("dt_s must be greater than zero")
+        delay_steps = int(math.ceil(self.config.command_delay_s / dt - 1e-12))
+        if delay_steps != self._delay_steps:
+            self._delay_steps = delay_steps
+            self._delay_queue = deque(self._zero() for _ in range(delay_steps))
+        if delay_steps:
+            delayed = self._delay_queue.popleft()
+            self._delay_queue.append(command)
+        else:
+            delayed = command
+
+        alpha = 1.0 - math.exp(-dt / self.config.actuator_time_constant_s)
+        old_values = self.actual.as_dict()
+        requested = delayed.as_dict()
+        new_values = {
+            name: old_values[name] + alpha * (requested[name] - old_values[name])
+            for name in old_values
+        }
+        self.actual = WheelSpeeds.from_mapping(new_values)
+
+        # Slip reduces ground-effective rolling speed but does not reduce the
+        # motor-shaft encoder rate, exposing the wheel-odometry blind spot.
+        ground_values = {
+            name: self.actual.as_dict()[name] * (1.0 - slip)
+            for name, slip in zip(self.actual.as_dict(), self.config.wheel_slip_ratios, strict=True)
+        }
+        ground_wheels = WheelSpeeds.from_mapping(ground_values)
+        self.truth.update(ground_wheels, dt)
+        sigma = self.config.encoder_noise_std_rad_s
+        measured = WheelSpeeds.from_mapping({
+            name: value + (self.rng.gauss(0.0, sigma) if sigma else 0.0)
+            for name, value in self.actual.as_dict().items()
+        })
+        return measured, self.actual, self.truth.pose
+
+
+class DualMecanumPlant:
+    """Two independent wheel plants driven by the paired mobility controller."""
+
+    def __init__(self, front_geometry: MecanumGeometry, rear_geometry: MecanumGeometry,
+                 front_config: MecanumPlantConfig = MecanumPlantConfig(),
+                 rear_config: MecanumPlantConfig = MecanumPlantConfig(),
+                 seed: int = 20261227) -> None:
+        randomizer = random.Random(seed)
+        self.front = _SingleMecanumPlant(front_geometry, front_config, randomizer)
+        self.rear = _SingleMecanumPlant(rear_geometry, rear_config, randomizer)
+
+    def step(self, command: DualPlatformDriveCommand, dt_s: float) -> PlantFeedback:
+        front_encoder, front_actual, front_truth = self.front.step(command.front.wheel_speeds, dt_s)
+        rear_encoder, rear_actual, rear_truth = self.rear.step(command.rear.wheel_speeds, dt_s)
+        return PlantFeedback(front_encoder, rear_encoder, front_truth, rear_truth,
+                             front_actual, rear_actual)
