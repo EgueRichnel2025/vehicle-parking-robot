@@ -100,13 +100,87 @@
       "status": "NOT_SPECIFIED",
       "needed_for": "local bearing, tear-out, fastener, weld and stress-concentration assessment",
       "preferred_evidence": "released drawings, material/process specification and complete assembly details"
+    },
+    {
+      "id": "boss_root_net_section_and_contact_centroid",
+      "quantity": "effective boss-root ligament/fillet section, support plane and stop-face contact-force centroid for both end-stop directions",
+      "symbol": "A_boss_root, Z_boss_root, r_contact",
+      "unit": "mm, mm^2, mm^3",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "local boss-root bending, shear and stress-concentration assessment",
+      "preferred_evidence": "dimensioned CAD section cuts and a defined physical stop-body/bridge connection, verified against the actual contact patch"
+    },
+    {
+      "id": "support_bridge_to_lift_yoke_joint",
+      "quantity": "physical connection between the 64 x 34 x 8 mm bridge envelope and the lift-yoke body",
+      "symbol": "J_bridge_yoke",
+      "unit": "design definition",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "transfer of stop force and yaw reaction from bridge into lift yoke",
+      "preferred_evidence": "released bolt/weld/integral-body definition, joint coordinates, engagement, fastener grades/preload or process specification"
+    },
+    {
+      "id": "spindle_to_rotor_root_torque_joint",
+      "quantity": "physical torque-transfer joint and net torsional section between spindle and rotor root",
+      "symbol": "J_spindle_rotor",
+      "unit": "design definition",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "transfer of peak yaw torque from stop dog into rotating arm/rotor assembly",
+      "preferred_evidence": "dimensioned shaft section and defined spline/key/press-fit/bolt or integral part, with material and engagement details"
+    },
+    {
+      "id": "yaw_bearing_pair_spacing_and_constraints",
+      "quantity": "bearing type, radial support spacing, locating/floating arrangement, preload and axial retention",
+      "symbol": "L_bearing, boundary_conditions",
+      "unit": "mm and design definition",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "radial/axial reaction distribution and torque reaction through the cartridge",
+      "preferred_evidence": "selected bearing arrangement with manufacturer data, exact support spacing, fits and retention details"
+    },
+    {
+      "id": "lift_yoke_to_carriage_physical_joint",
+      "quantity": "physical connection and reaction boundary between lift yoke and translating carriage/vehicle structure",
+      "symbol": "J_yoke_carriage",
+      "unit": "design definition",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "closure of stop force and yaw moment into the vehicle structure",
+      "preferred_evidence": "complete CAD joint, fastener group or integral geometry, support spacing, section properties and vehicle hardpoints"
+    },
+    {
+      "id": "yaw_stop_contact_face_orientation_and_distribution",
+      "quantity": "verified stop-face normals, contact patch centroid and load distribution for start and end stop directions",
+      "symbol": "n_contact, r_contact",
+      "unit": "unit vector and mm",
+      "status": "NOT_SPECIFIED",
+      "needed_for": "local boss-root bending/shear directions and interface wrench decomposition",
+      "preferred_evidence": "CAD face-normal/contact analysis followed by instrumented or validated nonlinear contact verification"
     }
   ],
   "screening_scenario_axes_not_design_inputs": {
-    "polar_inertia_kg_m2": [0.005, 0.02, 0.05, 0.1],
-    "angular_speed_deg_s": [30.0, 60.0, 90.0, 120.0],
-    "equivalent_stop_stiffness_nm_per_rad": [25.0, 50.0, 100.0, 250.0],
-    "drive_torque_into_stop_nm": [0.0, 1.0, 2.0, 5.0],
+    "polar_inertia_kg_m2": [
+      0.005,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "angular_speed_deg_s": [
+      30.0,
+      60.0,
+      90.0,
+      120.0
+    ],
+    "equivalent_stop_stiffness_nm_per_rad": [
+      25.0,
+      50.0,
+      100.0,
+      250.0
+    ],
+    "drive_torque_into_stop_nm": [
+      0.0,
+      1.0,
+      2.0,
+      5.0
+    ],
     "note": "Illustrative numerical axes only. They are not measured, specified, selected or claimed to bound the actual robot."
   },
   "not_authorized": [
@@ -117,5 +191,30 @@
     "vehicle lifting",
     "structural release",
     "manufacturing release"
+  ],
+  "geometry_inventory_facts": {
+    "source_report": "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_path_geometry_audit_v1.json",
+    "support_bridge_overall_bbox_mm": [
+      64.0,
+      34.0,
+      8.0
+    ],
+    "lift_yoke_overall_bbox_mm": [
+      112.0,
+      34.0,
+      14.0
+    ],
+    "bridge_is_parented_to_yoke_in_blender_transform_hierarchy": "8/8 modules across all three candidates",
+    "spindle_is_parented_to_rotor_root_in_blender_transform_hierarchy": "8/8 modules across all three candidates",
+    "interpretation": "These are object bounding-box envelopes and transform-parent relationships only; they are not effective structural sections or physical joint definitions."
+  },
+  "load_path_open_interfaces": [
+    "integral dog-root net section and spindle torsional section",
+    "dog-to-boss nonlinear contact patch and boss root",
+    "boss-to-bridge effective local ligament and fillet",
+    "bridge-to-yoke physical joint",
+    "spindle-to-rotor physical torque-transfer joint",
+    "bearing pair radial/axial reaction boundaries",
+    "yoke-to-lift-carriage physical joint"
   ]
 }
