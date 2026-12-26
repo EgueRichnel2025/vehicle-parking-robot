@@ -119,8 +119,9 @@ def test_documentation_records_radius_study_clamp_and_remaining_limits():
     text = DOC.read_text(encoding="utf-8")
     for phrase in (
         "0.5 mm", "1.0 mm", "1.5 mm", "92 edge segments", "64 side faces",
+        "0.499802–0.522383 mm", "0.999950–1.044395 mm", "1.499730–1.566781 mm",
         "24.514980 mm³", "100.976160 mm³", "233.757952 mm³",
-        "use_clamp_overlap = False", "7.323295 mm", "structural capacity",
+        "use_clamp_overlap = False", "7.323295 mm", "5 percent", "0.003 mm", "structural capacity",
         "physical joint", "manufacturing release",
     ):
         assert phrase in text
