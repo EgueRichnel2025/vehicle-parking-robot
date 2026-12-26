@@ -27,6 +27,7 @@ def test_aggregate_compares_three_radii_and_passes_all_geometry_checks():
     assert report["checks"]["measured_bridge_volume_increment_increases_with_requested_fillet_radius"] is True
     assert report["checks"]["all_variants_keep_all_64_flat_contact_face_areas"] is True
     assert [row["radius_mm"] for row in report["variants"]] == [0.5, 1.0, 1.5]
+    assert all(row["maximum_circle_fit_residual_mm"] <= 0.003 for row in report["variants"])
 
 
 def test_saved_scene_hashes_and_independent_validation_reports_are_current():
