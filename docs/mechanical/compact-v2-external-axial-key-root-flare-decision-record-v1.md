@@ -1,55 +1,35 @@
 # Compact V2 — root-flare evidence and decision record V1
 
-**Sharp-sided V1 evidence status:** `SHARP_V1_EVIDENCE_INCOMPLETE`  
-**Rounded-corner V2 profile status:** `ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`
+**Sharp-sided V1 evidence status:** `SHARP_V1_EVIDENCE_ASSEMBLED` (all 12 machine-readable checks pass).  
+**Rounded-corner V2 profile status:** `ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`.
 
-This register keeps the two CAD concepts separate. Sharp V1 is a distinct geometry study and has its own builder/reopen checks, discrete collision screens and analytical load studies. Rounded V2 is admitted as a current rounded-profile concept only when its source, saved scene and independent validation hashes all pass its provenance gate.
+This register keeps the sharp-sided V1 study and rounded-corner V2 successor separate. Sharp V1 is a distinct geometry/analysis concept and is not a replacement for the V3 baseline assembly. Rounded V2 is not admitted as a current rounded-profile concept unless its independent source/scene/validation provenance gate is green.
 
 ## Sharp-sided V1 evidence
 
-| Workstream | Current check |
-|---|---|
-| Sharp V1 builder report exists | PASS |
-| Independent Blender reopen validation | PASS |
-| Scene hash alignment across builder, reopen, telescope, vehicle and M6 audits | PASS |
-| All-telescope envelope screen | PASS |
-| Selected vehicle-proxy envelope screen | PASS |
-| Anisotropic beam load sharing (180 groups) | PASS |
-| Per-tongue geometry variation (14,580 cases) | PASS |
-| Section/web trade-off (6 candidates) | FAIL |
-| Partial contact subsets (2,700 cases) | FAIL |
-| Rank tolerance robustness (3 SVD thresholds) | FAIL |
+The current evidence set includes the sharp geometry builder and independent reopen validation, discrete all-telescope and selected vehicle-proxy audits, an assumed M6 service-tool corridor audit, anisotropic beam load sharing, per-tongue geometry variation, section/web and independent X/Y trade-offs, partial-contact subsets, and SVD rank-tolerance robustness.
 
-#### M6 service-access check
+The new analytical outputs cover:
 
-Four vertical access corridors for an assumed 5 mm AF hex key are clear of the saved clamp solids. The installed fastener head type, recess engagement and torque-tool swing remain unverified. See `compact-v2-external-axial-key-tapered-root-flare-m6-tool-access-v1.md`.
+- Anisotropic beam sensitivity: 180 V3 cheek-group wrench cases; the equal-isotropic reference reproduces the saved source reactions in this model.
+- Per-tongue geometry variation: 14,580 combinations (81 patterns × 180 groups). Illustrative 0.95/1.00/1.05 scales produce a maximum nominal root-stress amplification of about 1.221× relative to the equal-geometry beam baseline.
+- Section/web trade-off: six uniform root-size candidates; the assumed residual X web ranges from 0.10 to 1.35 mm.
+- Independent X/Y trade-off: nine candidates; the assumed residual X web ranges from 0.10 to 1.10 mm.
+- Partial contact: 2,700 non-empty subsets, with 1,260 compatible and 1,440 incompatible under the stated numerical wrench-residual criterion. The highest compatible reaction and root-section proxy are approximately 5.704 kN and 728.73 MPa.
+- Rank robustness: all 2,700 subsets retain the same numerical rank and wrench-compatibility labels at relative SVD thresholds 1e-12, 1e-10 and 1e-8.
 
-## Analytical load studies
-
-- Anisotropic beam model groups: 180.
-- Geometry variation cases: 1.2209135416345538 maximum amplification reported across the 14,580-case screen.
-- Section/web candidates: n/a.
-- Partial contact subsets: n/a; compatible n/a, incompatible n/a.
-- Rank tolerance status: None.
-
-### Independent X/Y section sweep
-
-The root width and thickness are varied independently in nine candidates, with all 180 source load groups re-solved for each. This separates their effects on directional section stiffness from the X-station ligament width. See `compact-v2-external-axial-key-tapered-root-flare-xy-tradeoff-v1.md`.
-
-## Rounded-corner V2 gate
-
-Rounded V2 status is **`ROUNDED_PROFILE_NOT_CURRENTLY_VALIDATED`**. It is not merged into the Sharp V1 evidence above. If the provenance gate is not green, its earlier Boolean or envelope reports must not be treated as evidence for the corrected arc profile.
+The geometry-variation model uses its own geometry-derived anisotropic beam compliance. Its equal-geometry reaction split is therefore not expected to match the older V3 equal-isotropic point-support model; the report records that difference explicitly. The model's force/moment equilibrium checks remain separate from that reaction-comparison caveat.
 
 ## Engineering boundaries
 
-- The sharp V1 is a separate geometric/analytical study concept, not a released replacement for the V3 baseline.
-- The load-sharing models are analytical sensitivities, not FEA, local contact mechanics or material capacity verification.
-- AABB and exact Boolean collision screens cover saved CAD proxies and discrete frames; no continuous motion, dynamic yaw or loaded deflection is certified.
-- No physical M6 fastener/tool qualification, material allowable, structural release, loaded motion, vehicle lifting or manufacturing release is authorized.
-- The rounded V2 concept remains separately gated by its own current source/scene/independent-validation provenance status.
+- The sharp V1 is a separate study concept, not a released replacement for the V3 baseline.
+- All load sharing and nominal section outputs are analytical sensitivities, not FEA, local contact stresses, fatigue results or material-capacity verification.
+- Discrete CAD envelope screens do not certify continuous swept motion, dynamic yaw or loaded deflection.
+- The M6 corridor represents an assumed straight 5 mm AF key; it does not verify the installed head style, actual engagement or torque-tool swing.
+- The partial-contact and rank studies do not model unilateral contact, initial gaps, preload, friction or flexible cap/cheek behavior.
+- Positive residual web is geometry only; no minimum structural web allowable or manufacturing tolerance has been established.
+- No structural release, loaded motion, vehicle lifting or manufacturing release is authorized.
 
-## Evidence register
+## Reproducibility
 
-- Aggregator: `simulation/experiments/mechanical-design/assemble_compact_v2_external_axial_key_root_flare_decision_record_v1.py`
-- JSON record: `cad/reports/robot/compact_v2_external_axial_key_root_flare_decision_record_v1.json`
-- Tests: `tests/test_compact_v2_external_axial_key_root_flare_decision_record_v1.py`
+The detailed reports, source scripts and tests are indexed in `compact-v2-external-axial-key-v3-evidence-index.md`. The machine-readable roll-up is `cad/reports/robot/compact_v2_external_axial_key_root_flare_decision_record_v1.json`; it is regenerated by `assemble_compact_v2_external_axial_key_root_flare_decision_record_v1.py` after the individual study reports and evidence-index validator are current.

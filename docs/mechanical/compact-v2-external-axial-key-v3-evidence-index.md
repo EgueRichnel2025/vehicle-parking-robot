@@ -85,6 +85,13 @@ Rounded-corner successor concept V2:
 - Tests: `test_compact_v2_external_axial_key_tapered_root_flare_anisotropic_load_share_v1.py`
 - This model is tied to the sharp-sided CAD concept V1, not the currently gated rounded-root V2 profile.
 
+## Sharp-sided tapered-root-flare analytical follow-on screens
+
+- Section/web trade-off: `compact-v2-external-axial-key-tapered-root-flare-section-tradeoff-v1.md` — six root-size candidates.
+- Independent X/Y trade-off: `compact-v2-external-axial-key-tapered-root-flare-xy-tradeoff-v1.md` — nine whole-design candidates.
+- Partial-contact subset screen: `compact-v2-external-axial-key-tapered-root-flare-partial-contact-v1.md` — 2,700 non-empty subsets from 180 wrench groups.
+- Rank tolerance robustness: `compact-v2-external-axial-key-tapered-root-flare-rank-tolerance-v1.md` — three SVD thresholds.
+
 ## Tongue reactions, contact and root-section demand
 
 | Purpose | Screen | Result |
