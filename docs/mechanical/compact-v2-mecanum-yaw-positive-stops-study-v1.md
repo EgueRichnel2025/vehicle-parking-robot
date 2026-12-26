@@ -63,6 +63,10 @@ The 6 × 3 mm and 8 × 4 mm dog sections have now been regenerated as separate B
 
 A 768-case undamped first-peak energy screen now explores how hypothetical inertia, angular speed, continuing drive torque and equivalent stop stiffness influence the three dog sections. The load-input register remains `NOT_SPECIFIED` for the actual mechanism. See `compact-v2-mecanum-yaw-stop-load-inputs-v1.md` and `compact-v2-mecanum-yaw-stop-impact-energy-v1.md`.
 
+## Load-path demand follow-on
+
+A separate audit has traced the 768 hypothetical first-peak cases through the known dog/contact geometry and marked the boss-root, bridge/yoke, spindle/rotor, bearing and yoke/carriage interfaces that still lack physical joint and section definitions. See `compact-v2-mecanum-yaw-stop-load-path-demands-v1.md`.
+
 ## Limits and unresolved design work
 
 - The 0–90° travel remains an inherited simulation scenario; the required operating range and end angles still need a system-level definition.

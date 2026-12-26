@@ -88,6 +88,10 @@ Increasing dog width and thickness reduces nominal root stress under the same as
 
 Increasing the assumed equivalent stop stiffness reduces compression but raises the first-peak spring torque. A soft stop can reduce force while allowing excessive deflection; a stiff stop can limit deflection while increasing peak force. Stiffness cannot be selected independently of the geometry, material, joints and controller response.
 
+## Downstream load-path demand follow-on
+
+The 768 first-peak cases are now mapped into an interface demand ledger covering the integral dog root, dog/stop contact, fixed boss, support bridge, lift yoke, spindle/rotor and bearing pair. The bridge/yoke and spindle/rotor physical joints remain undefined in the saved CAD tree. See `compact-v2-mecanum-yaw-stop-load-path-demands-v1.md`.
+
 ## Limitations and authorization
 
 - Every inertia, speed, stiffness and drive-torque value in the grid is illustrative; none is a measured or specified robot input.

@@ -32,6 +32,10 @@ The next computational study uses explicitly hypothetical values for polar inert
 
 An undamped first-peak energy sensitivity screen now spans 256 hypothetical combinations of inertia, contact speed, equivalent stop stiffness and continuing drive torque, applied to all three CAD dog sections (768 cases). See `compact-v2-mecanum-yaw-stop-impact-energy-v1.md`. The screen does not replace any missing physical input in this register.
 
+## Load-path geometry audit
+
+The 4×2, 6×3 and 8×4 scenes have been inspected across all eight modules. The audit records the bridge/yoke and spindle/rotor Blender parent relationships and confirms that the yoke physical-component, fabrication-dimensioning, structural-release and rotary-joint approval flags remain false. The overall bridge/yoke bounding boxes are not effective structural sections. See `compact-v2-mecanum-yaw-stop-load-path-demands-v1.md`.
+
 ## Decision gate
 
 Until the missing inputs are supplied and the dog-to-boss-to-bridge-to-spindle load path is defined, the 4×2, 6×3 and 8×4 candidates remain packaging studies. No variant is selected, and no impact capacity, material strength, structural release, loaded movement, vehicle lifting or manufacturing release is approved.
