@@ -8,6 +8,7 @@ REPORT = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_load_path_demand
 CSV = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_load_path_demands_v1.csv"
 IMPACT = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_impact_energy_v1.json"
 GEOMETRY = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_path_geometry_audit_v1.json"
+BOSS_OVERLAP = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json"
 REGISTER = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_input_register_v1.json"
 DOC = ROOT / "docs/mechanical/compact-v2-mecanum-yaw-stop-load-path-demands-v1.md"
 
@@ -19,10 +20,20 @@ def read():
 def test_load_path_demand_ledger_is_linked_to_passed_geometry_and_energy_screens():
     report = read()
     geometry = json.loads(GEOMETRY.read_text())
+    overlap = json.loads(BOSS_OVERLAP.read_text())
     impact = json.loads(IMPACT.read_text())
     assert report["geometry_audit_status"] == "LOAD_PATH_GEOMETRY_INVENTORY_PASS_PHYSICAL_JOINTS_UNQUALIFIED"
     assert geometry["all_checks_passed"] is True
+    assert overlap["all_checks_passed"] is True
     assert impact["all_checks_passed"] is True
+    assert report["boss_bridge_overlap_audit"].endswith("compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json")
+    overlap_geometry = report["boss_bridge_overlap_geometry"]
+    assert overlap_geometry["boss_nominal_footprint_mm2"] == 48.0
+    assert math.isclose(overlap_geometry["nominal_boolean_overlap_depth_mm"], 0.1)
+    assert all(
+        4.79 < bounds[0] < 4.81 and 4.79 < bounds[1] < 4.81
+        for bounds in overlap_geometry["measured_intersection_volume_range_by_variant_mm3"].values()
+    )
     assert report["case_count"] == len(impact["results"]) == 768
     assert report["all_checks_passed"] is True
 
