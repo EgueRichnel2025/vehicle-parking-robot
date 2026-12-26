@@ -220,6 +220,7 @@ def main() -> None:
     rotors: dict[str, bpy.types.Object] = {}
     yokes: dict[str, bpy.types.Object] = {}
     stop_pads: dict[str, dict[str, bpy.types.Object]] = {}
+    flag_envelopes: dict[str, bpy.types.Object] = {}
     topology: dict[str, Any] = {}
 
     for module in modules:
@@ -246,6 +247,19 @@ def main() -> None:
             pad.matrix_world = yoke.matrix_world.copy()
             pads[label] = pad
         stop_pads[key] = pads
+        # Use only the radial dog for the stop-contact broad/narrow phases.
+        # The full spindle's long vertical shaft would inflate its AABB and
+        # trigger thousands of irrelevant exact Boolean tests.
+        flag = bpy.data.objects.new(
+            f"_AUDIT_ONLY_STOP_FLAG_ENVELOPE_{module['robot']}_{sx}_{sy}",
+            box_mesh("_AUDIT_STOP_FLAG_ENVELOPE_MESH", ((FLAG_INNER_RADIUS_MM + FLAG_OUTER_RADIUS_MM) / 2.0, 0.0, 0.0),
+                     (FLAG_OUTER_RADIUS_MM - FLAG_INNER_RADIUS_MM, FLAG_WIDTH_MM, FLAG_THICKNESS_MM)),
+        )
+        scene.collection.objects.link(flag)
+        flag.matrix_world = rotor.matrix_world.copy()
+        flag.hide_render = True
+        flag.hide_set(True)
+        flag_envelopes[key] = flag
 
     topology_ok = len(topology) == 16 and all(
         item["closed_manifold"] and item["single_component"] and item["positive_volume"] for item in topology.values()
@@ -266,12 +280,13 @@ def main() -> None:
         frame_minimum = float("inf")
         for module in modules:
             key = module["rotor"]
-            spindle = spindles[key]
-            spindle_bounds = bounds_mm(spindle)
+            flag = flag_envelopes[key]
+            flag.matrix_world = rotors[key].matrix_world.copy()
+            flag_bounds = bounds_mm(flag)
             for label, pad in stop_pads[key].items():
                 pad.matrix_world = yokes[key].matrix_world.copy()
                 pad_bounds = bounds_mm(pad)
-                distance, delta = gap_mm(spindle_bounds, pad_bounds)
+                distance, delta = gap_mm(flag_bounds, pad_bounds)
                 frame_minimum = min(frame_minimum, distance)
                 if distance < minimum_stop_gap:
                     minimum_stop_gap = distance
@@ -287,7 +302,7 @@ def main() -> None:
                     aabb_stop_candidates += 1
                     frame_exact += 1
                     exact_stop_tests += 1
-                    volume = exact_intersection_mm3(spindle, pad)
+                    volume = exact_intersection_mm3(flag, pad)
                     if volume > BOOLEAN_THRESHOLD_MM3:
                         frame_collisions += 1
                         stop_collisions.append({
@@ -316,26 +331,35 @@ def main() -> None:
         initial = 0.0 if sx > 0 else math.pi
         start_pad, end_pad = stop_pads[key]["start"], stop_pads[key]["end"]
 
+        flag = flag_envelopes[key]
         scene.frame_set(1)
         bpy.context.view_layer.update()
         rotor.rotation_euler.z = initial + direction * math.radians(1.0)
         bpy.context.view_layer.update()
-        legal_start = exact_intersection_mm3(spindle, start_pad) + exact_intersection_mm3(spindle, end_pad)
+        flag.matrix_world = rotor.matrix_world.copy()
+        start_pad.matrix_world = yokes[key].matrix_world.copy()
+        end_pad.matrix_world = yokes[key].matrix_world.copy()
+        legal_start = exact_intersection_mm3(flag, start_pad) + exact_intersection_mm3(flag, end_pad)
         rotor.rotation_euler.z = initial - direction * math.radians(1.0)
         bpy.context.view_layer.update()
-        start_blocked = exact_intersection_mm3(spindle, start_pad)
-        start_other = exact_intersection_mm3(spindle, end_pad)
+        flag.matrix_world = rotor.matrix_world.copy()
+        start_blocked = exact_intersection_mm3(flag, start_pad)
+        start_other = exact_intersection_mm3(flag, end_pad)
 
         scene.frame_set(51)
         bpy.context.view_layer.update()
         end_base = initial + direction * math.radians(STOP_RANGE_DEG)
         rotor.rotation_euler.z = end_base - direction * math.radians(1.0)
         bpy.context.view_layer.update()
-        legal_end = exact_intersection_mm3(spindle, start_pad) + exact_intersection_mm3(spindle, end_pad)
+        flag.matrix_world = rotor.matrix_world.copy()
+        start_pad.matrix_world = yokes[key].matrix_world.copy()
+        end_pad.matrix_world = yokes[key].matrix_world.copy()
+        legal_end = exact_intersection_mm3(flag, start_pad) + exact_intersection_mm3(flag, end_pad)
         rotor.rotation_euler.z = end_base + direction * math.radians(1.0)
         bpy.context.view_layer.update()
-        end_blocked = exact_intersection_mm3(spindle, end_pad)
-        end_other = exact_intersection_mm3(spindle, start_pad)
+        flag.matrix_world = rotor.matrix_world.copy()
+        end_blocked = exact_intersection_mm3(flag, end_pad)
+        end_other = exact_intersection_mm3(flag, start_pad)
         overtravel_rows.append({
             "rotor": key,
             "start_inboard_intersection_mm3": round(legal_start, 6),
@@ -352,7 +376,9 @@ def main() -> None:
     # a representative symmetric module; binary search is a geometry metric only.
     representative = next(m for m in modules if m["robot"] == "Front" and int(m["sx"]) == -1 and int(m["sy"]) == 1)
     rep_key = representative["rotor"]
-    rep_rotor, rep_spindle = rotors[rep_key], spindles[rep_key]
+    rep_rotor = rotors[rep_key]
+    rep_flag = flag_envelopes[rep_key]
+    rep_yoke = yokes[rep_key]
     rep_start, rep_end = stop_pads[rep_key]["start"], stop_pads[rep_key]["end"]
     rep_direction = int(representative["sx"]) * int(representative["sy"])
     rep_initial = math.pi
@@ -365,7 +391,9 @@ def main() -> None:
             bpy.context.view_layer.update()
             rep_rotor.rotation_euler.z = base_angle + (-direction if at_start else direction) * math.radians(mid)
             bpy.context.view_layer.update()
-            volume = exact_intersection_mm3(rep_spindle, pad)
+            rep_flag.matrix_world = rep_rotor.matrix_world.copy()
+            pad.matrix_world = rep_yoke.matrix_world.copy()
+            volume = exact_intersection_mm3(rep_flag, pad)
             if volume > BOOLEAN_THRESHOLD_MM3:
                 high = mid
             else:
@@ -528,6 +556,11 @@ def main() -> None:
             bpy.data.objects.remove(pad, do_unlink=True)
             if mesh.users == 0:
                 bpy.data.meshes.remove(mesh)
+    for flag in flag_envelopes.values():
+        mesh = flag.data
+        bpy.data.objects.remove(flag, do_unlink=True)
+        if mesh.users == 0:
+            bpy.data.meshes.remove(mesh)
     print(json.dumps({
         "status": result["status"],
         "checks": checks,
