@@ -4,6 +4,27 @@
   "status": "LOAD_PATH_DEMAND_LEDGER_COMPLETE_STRUCTURAL_CAPACITY_UNRESOLVED",
   "input_register": "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_input_register_v1.json",
   "geometry_audit": "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_path_geometry_audit_v1.json",
+  "boss_bridge_overlap_audit": "cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json",
+  "boss_bridge_overlap_geometry": {
+    "boss_nominal_footprint_mm2": 48.0,
+    "nominal_boolean_overlap_depth_mm": 0.1,
+    "expected_rectangular_intersection_volume_mm3": 4.800000000000001,
+    "measured_intersection_volume_range_by_variant_mm3": {
+      "4x2-baseline": [
+        4.800003292,
+        4.800003757
+      ],
+      "6x3": [
+        4.800003292,
+        4.800004037
+      ],
+      "8x4": [
+        4.800002733,
+        4.800003478
+      ]
+    },
+    "interpretation": "Exact Boolean common volume is consistent with approximately 0.1 mm geometric overlap across the 6x8 mm footprint. This is a modelling overlap only, not a physical joint, weld throat or capacity rating."
+  },
   "impact_screen": "simulation/results/compact_v2_mecanum_yaw_stop_impact_energy_v1.json",
   "geometry_audit_status": "LOAD_PATH_GEOMETRY_INVENTORY_PASS_PHYSICAL_JOINTS_UNQUALIFIED",
   "scenario_count": 256,
@@ -20901,6 +20922,7 @@
   ],
   "checks": {
     "all_three_variants_have_independent_geometry_audit": true,
+    "all_48_fixed_bosses_have_exact_source_bridge_overlap_evidence": true,
     "all_768_dynamic_cases_are_mapped_into_load_path_rows": true,
     "peak_force_and_yaw_torque_are_consistent_at_13_mm_radius": true,
     "dog_root_and_contact_nominal_demands_match_source_energy_screen": true,
@@ -20912,6 +20934,7 @@
     "The upstream inertia, contact speed, stiffness and drive torque axes are hypothetical, not measured robot data.",
     "Peak forces and moments are first-peak results from a linear undamped single-degree-of-freedom model, not validated transient contact loads.",
     "Dog-root stress and projected stop-face pressure are nominal proxies inherited from the upstream screen; local 3D contact, notch, plasticity, fatigue and materials are excluded.",
+    "The measured ~4.8 mm3 source-bridge intersection corresponds to the intended 0.1 mm Boolean overlap across the gross 6x8 mm footprint; it is not a weld throat or physical attachment rating.",
     "No boss-root stress is reported because the effective local ligament, fillet and force distribution at the Boolean integration are not defined as a structural design feature.",
     "Bridge and yoke overall bounding boxes are not section moduli or connection geometry. Blender parent relations do not specify physical fasteners or joints.",
     "Spindle and rotor are transform-parented in the assembly; no physical torque-transfer joint or net torsional section is selected.",
