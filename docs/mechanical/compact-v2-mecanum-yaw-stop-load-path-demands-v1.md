@@ -39,6 +39,10 @@ The same assumed inertia, speed, drive torque and equivalent stop stiffness prod
 
 All values above are inherited from the hypothetical sensitivity grid, not measured vehicle loads. The dog bending and shear equations remain idealized rectangular-section proxies, and face pressure is an average over projected nominal areas.
 
+## Exact boss-to-bridge Boolean overlap
+
+A separate exact-Boolean audit measured all 48 fixed boss intersections against the source bridge meshes. Each is approximately 4.8 mm³, consistent with 0.1 mm penetration over the gross 6×8 mm² footprint. Final bridge-volume accounting closes below 0.00007 mm³ residual. This proves the Boolean union geometry, not a weld throat, physical joint, root section modulus or capacity. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md`. Per-boss measurements are retained in `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`.
+
 ## Load path and what remains uncalculated
 
 | Load-path segment | Demand trace available | Current capacity status | Missing design definition |

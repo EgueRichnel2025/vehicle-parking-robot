@@ -36,6 +36,10 @@ An undamped first-peak energy sensitivity screen now spans 256 hypothetical comb
 
 The 4×2, 6×3 and 8×4 scenes have been inspected across all eight modules. The audit records the bridge/yoke and spindle/rotor Blender parent relationships and confirms that the yoke physical-component, fabrication-dimensioning, structural-release and rotary-joint approval flags remain false. The overall bridge/yoke bounding boxes are not effective structural sections. See `compact-v2-mecanum-yaw-stop-load-path-demands-v1.md`.
 
+## Boss-to-bridge geometric overlap evidence
+
+The Boolean integration audit measured approximately 4.8 mm³ intersection volume per boss, consistent with the nominal 0.1 mm overlap across the 6×8 mm² gross footprint. This is only a CAD union allowance; the physical boss-root ligament, fillet, contact direction and manufacturing/joint definition remain `NOT_SPECIFIED`. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md`. Per-boss geometry is recorded in `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`.
+
 ## Decision gate
 
 Until the missing inputs are supplied and the dog-to-boss-to-bridge-to-spindle load path is defined, the 4×2, 6×3 and 8×4 candidates remain packaging studies. No variant is selected, and no impact capacity, material strength, structural release, loaded movement, vehicle lifting or manufacturing release is approved.
