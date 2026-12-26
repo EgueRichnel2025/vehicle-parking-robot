@@ -1,0 +1,2694 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_yaw_stop_load_path_geometry_audit_v1",
+  "status": "LOAD_PATH_GEOMETRY_INVENTORY_PASS_PHYSICAL_JOINTS_UNQUALIFIED",
+  "variants": [
+    {
+      "variant": "4x2-baseline",
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_study_v1.blend",
+      "scene_sha256": "d69902f90fc56918e0f24f75b812f431f324a5b9fd6501be80359982068ffdc9",
+      "independent_geometry_validation_report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_study_v1_validation.json",
+      "independent_geometry_validation_passed": true,
+      "module_count": 8,
+      "bridge_envelope_dimensions_mm_unique": [
+        [
+          64.000003,
+          34.000002,
+          8.0
+        ]
+      ],
+      "yoke_envelope_dimensions_mm_unique": [
+        [
+          112.000003,
+          34.000002,
+          14.0
+        ]
+      ],
+      "bridge_parent_relationship_is_transform_hierarchy_only": "all_bridges_parented_to_yokes",
+      "spindle_parent_relationship_is_transform_hierarchy_only": "all_spindles_parented_to_rotor_roots",
+      "all_fixed_bosses_boolean_integrated_into_bridge": true,
+      "all_rotating_flags_boolean_integrated_into_spindle": true,
+      "modules": [
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              10.25,
+              1.05
+            ],
+            "end": [
+              6.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -10.25,
+              1.05
+            ],
+            "end": [
+              6.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1199,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              10.25,
+              1.05
+            ],
+            "end": [
+              -6.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -10.25,
+              1.05
+            ],
+            "end": [
+              -6.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              10.25,
+              1.05
+            ],
+            "end": [
+              6.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -10.25,
+              1.05
+            ],
+            "end": [
+              6.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1199,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              10.25,
+              1.05
+            ],
+            "end": [
+              -6.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 697,
+            "polygon_count": 503,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 4.0,
+              "flag_thickness_mm": 2.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -10.25,
+              1.05
+            ],
+            "end": [
+              -6.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 6.25
+        }
+      ]
+    },
+    {
+      "variant": "6x3",
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_variant_6x3_study_v1.blend",
+      "scene_sha256": "1f327fdef990e9770136a926b054d8daffc7014bf95877d790ea744a7b4a0df3",
+      "independent_geometry_validation_report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_6x3_study_v1_validation.json",
+      "independent_geometry_validation_passed": true,
+      "module_count": 8,
+      "bridge_envelope_dimensions_mm_unique": [
+        [
+          64.000003,
+          34.000002,
+          8.0
+        ]
+      ],
+      "yoke_envelope_dimensions_mm_unique": [
+        [
+          112.000003,
+          34.000002,
+          14.0
+        ]
+      ],
+      "bridge_parent_relationship_is_transform_hierarchy_only": "all_bridges_parented_to_yokes",
+      "spindle_parent_relationship_is_transform_hierarchy_only": "all_spindles_parented_to_rotor_roots",
+      "all_fixed_bosses_boolean_integrated_into_bridge": true,
+      "all_rotating_flags_boolean_integrated_into_spindle": true,
+      "modules": [
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              11.25,
+              1.05
+            ],
+            "end": [
+              7.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -11.25,
+              1.05
+            ],
+            "end": [
+              7.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1200,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              11.25,
+              1.05
+            ],
+            "end": [
+              -7.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -11.25,
+              1.05
+            ],
+            "end": [
+              -7.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              11.25,
+              1.05
+            ],
+            "end": [
+              7.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -11.25,
+              1.05
+            ],
+            "end": [
+              7.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1200,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              11.25,
+              1.05
+            ],
+            "end": [
+              -7.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 670,
+            "polygon_count": 465,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 6.0,
+              "flag_thickness_mm": 3.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -11.25,
+              1.05
+            ],
+            "end": [
+              -7.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 7.25
+        }
+      ]
+    },
+    {
+      "variant": "8x4",
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_variant_8x4_study_v1.blend",
+      "scene_sha256": "81633e6ffff09fa9cc218b3d6adbb999b8852e70e0d0c9d1e374acdcc780e8d9",
+      "independent_geometry_validation_report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1_validation.json",
+      "independent_geometry_validation_passed": true,
+      "module_count": 8,
+      "bridge_envelope_dimensions_mm_unique": [
+        [
+          64.000003,
+          34.000002,
+          8.0
+        ]
+      ],
+      "yoke_envelope_dimensions_mm_unique": [
+        [
+          112.000003,
+          34.000002,
+          14.0
+        ]
+      ],
+      "bridge_parent_relationship_is_transform_hierarchy_only": "all_bridges_parented_to_yokes",
+      "spindle_parent_relationship_is_transform_hierarchy_only": "all_spindles_parented_to_rotor_roots",
+      "all_fixed_bosses_boolean_integrated_into_bridge": true,
+      "all_rotating_flags_boolean_integrated_into_spindle": true,
+      "modules": [
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              12.25,
+              1.05
+            ],
+            "end": [
+              8.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Front",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -12.25,
+              1.05
+            ],
+            "end": [
+              8.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1200,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              12.25,
+              1.05
+            ],
+            "end": [
+              -8.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Front",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1194,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -12.25,
+              1.05
+            ],
+            "end": [
+              -8.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1195,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              12.25,
+              1.05
+            ],
+            "end": [
+              8.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Rear",
+          "sx": -1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1196,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              -13.0,
+              -12.25,
+              1.05
+            ],
+            "end": [
+              8.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": -1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1200,
+            "polygon_count": 601,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 650,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy-1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              12.25,
+              1.05
+            ],
+            "end": [
+              -8.25,
+              -9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        },
+        {
+          "robot": "Rear",
+          "sx": 1,
+          "sy": 1,
+          "support_bridge": {
+            "name": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              64.000003,
+              34.000002,
+              8.0
+            ],
+            "parent_name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Yoke bridge proxy",
+              null
+            ],
+            "vertex_count": 1194,
+            "polygon_count": 604,
+            "metadata": {
+              "positive_yaw_stops_integrated": true,
+              "fixed_stop_boss_count": 2,
+              "stop_boss_union_overlap_mm": 0.1
+            }
+          },
+          "lift_yoke": {
+            "name": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              112.000003,
+              34.000002,
+              14.0
+            ],
+            "parent_name": null,
+            "parent_type": null,
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": false,
+            "material_names": [
+              "PIVOT ELEVATOR | Moving yoke alloy",
+              "TEMP_PIVOT_ELEVATOR_CUTTER",
+              null
+            ],
+            "vertex_count": 651,
+            "polygon_count": 342,
+            "metadata": {
+              "rotary_spindle_passage_diameter_mm": 12.4
+            }
+          },
+          "rotating_spindle": {
+            "name": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy+1",
+            "object_type": "MESH",
+            "dimensions_mm": [
+              22.700001,
+              13.0,
+              33.0
+            ],
+            "parent_name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "parent_type": "OBJECT",
+            "parent_is_transform_tree_only_not_a_physical_joint_definition": true,
+            "material_names": [
+              "YAW | Inner race and spindle proxy",
+              null
+            ],
+            "vertex_count": 662,
+            "polygon_count": 455,
+            "metadata": {
+              "integral_yaw_stop_flag": true,
+              "flag_radial_extent_mm": [
+                4.8,
+                16.2
+              ],
+              "flag_width_mm": 8.0,
+              "flag_thickness_mm": 4.0,
+              "stop_collar_od_bore_mm": [
+                13.0,
+                9.8
+              ]
+            }
+          },
+          "rotor_root": {
+            "name": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+            "object_type": "EMPTY",
+            "parent_name": null,
+            "parent_type": null
+          },
+          "stop_boss_centres_yoke_local_mm": {
+            "start": [
+              13.0,
+              -12.25,
+              1.05
+            ],
+            "end": [
+              -8.25,
+              9.0,
+              1.05
+            ]
+          },
+          "stop_boss_dimensions_mm": [
+            6.0,
+            8.0,
+            4.1
+          ],
+          "stop_tangential_offset_mm": 8.25
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "4x2-baseline_eight_modules_present": true,
+    "4x2-baseline_bridge_transform_parent_is_yoke": true,
+    "4x2-baseline_spindle_transform_parent_is_rotor": true,
+    "4x2-baseline_two_stop_bosses_boolean_integrated": true,
+    "4x2-baseline_rotating_flag_boolean_integrated": true,
+    "4x2-baseline_bridge_and_yoke_envelopes_are_consistent_across_modules": true,
+    "6x3_eight_modules_present": true,
+    "6x3_bridge_transform_parent_is_yoke": true,
+    "6x3_spindle_transform_parent_is_rotor": true,
+    "6x3_two_stop_bosses_boolean_integrated": true,
+    "6x3_rotating_flag_boolean_integrated": true,
+    "6x3_bridge_and_yoke_envelopes_are_consistent_across_modules": true,
+    "8x4_eight_modules_present": true,
+    "8x4_bridge_transform_parent_is_yoke": true,
+    "8x4_spindle_transform_parent_is_rotor": true,
+    "8x4_two_stop_bosses_boolean_integrated": true,
+    "8x4_rotating_flag_boolean_integrated": true,
+    "8x4_bridge_and_yoke_envelopes_are_consistent_across_modules": true,
+    "physical_bridge_to_yoke_fastener_or_joint_definition_is_absent": true,
+    "physical_spindle_to_rotor_torque_joint_definition_is_absent": true,
+    "material_names_identify_proxy_geometry_not_selected_structural_material": true
+  },
+  "all_checks_passed": true,
+  "load_path_interpretation": [
+    {
+      "segment": "rotating dog root into spindle",
+      "geometry_evidence": "integral exact-Boolean union; dog width/thickness and root lever recorded",
+      "demand_available_from_screen": "peak yaw torque and tangential force",
+      "capacity_status": "NOT_RATED_NO_SPINDLE_MATERIAL_OR_NET_SECTION_ALLOWABLE"
+    },
+    {
+      "segment": "dog to fixed stop face",
+      "geometry_evidence": "one dog between two fixed boss faces; radial overlap and thickness recorded",
+      "demand_available_from_screen": "nominal projected face pressure",
+      "capacity_status": "NOT_RATED_NO_LOCAL_CONTACT_OR_MATERIAL_ALLOWABLE"
+    },
+    {
+      "segment": "fixed boss root into support bridge",
+      "geometry_evidence": "6 x 8 x 4.1 mm boss envelope Boolean-integrated with 0.1 mm nominal overlap",
+      "demand_available_from_screen": "nominal gross-footprint shear and cantilever bending can be screened with explicit assumptions",
+      "capacity_status": "NOT_RATED_NO_FILLET_NET_SECTION_OR_MATERIAL_ALLOWABLE"
+    },
+    {
+      "segment": "support bridge to lift yoke",
+      "geometry_evidence": "bridge is parented to yoke in Blender; no physical joint definition is encoded",
+      "demand_available_from_screen": "transmitted force and yaw moment only",
+      "capacity_status": "NOT_CALCULABLE_JOINT_AND_BOUNDARY_CONDITIONS_UNDEFINED"
+    },
+    {
+      "segment": "spindle to rotor root",
+      "geometry_evidence": "spindle is parented to rotor root in Blender; no physical torque-transfer joint is encoded",
+      "demand_available_from_screen": "transmitted yaw torque only",
+      "capacity_status": "NOT_CALCULABLE_SHAFT_SECTION_AND_TORQUE_JOINT_UNDEFINED"
+    },
+    {
+      "segment": "lift yoke to carriage/chassis",
+      "geometry_evidence": "not represented by a qualified structural joint in this study",
+      "demand_available_from_screen": "transmitted force and yaw moment only",
+      "capacity_status": "NOT_CALCULABLE_INTERFACE_AND_REACTION_BOUNDARIES_UNDEFINED"
+    }
+  ],
+  "limitations": [
+    "Blender parent relationships are transform hierarchy, not evidence of bolts, welds, press fits, keys, splines, bearing contact or a physically qualified load path.",
+    "The bridge and yoke dimensions are overall mesh bounding-box envelopes, not effective net sections, section moduli, fastener-group geometry or local fillet measurements.",
+    "The spindle bounding box includes the stop dog/collar and is not the shaft cross-section; no torsional section modulus is inferred from the overall object dimensions.",
+    "Material names in the scene are proxy labels. No structural alloy, heat treatment, allowable, joint preload, fastener grade or manufacturing process is selected.",
+    "The audit confirms geometry/assembly metadata only and does not calculate stress, capacity, deflection, fatigue or impact survival."
+  ],
+  "authorizations": {
+    "geometry_and_assembly_metadata_audited": true,
+    "physical_joint_definitions_complete": false,
+    "structural_materials_selected": false,
+    "boss_bridge_capacity_verified": false,
+    "bridge_yoke_joint_capacity_verified": false,
+    "spindle_rotor_torque_capacity_verified": false,
+    "yoke_carriage_load_transfer_verified": false,
+    "impact_capacity_verified": false,
+    "structural_release_authorized": false,
+    "loaded_yaw_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}
