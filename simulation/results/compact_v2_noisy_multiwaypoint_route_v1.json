@@ -1,0 +1,122 @@
+{
+  "scenario": "compact_v2_noisy_multiwaypoint_route_v1",
+  "status": "COMPLETE",
+  "sample_period_s": 0.02,
+  "simulation_steps": 422,
+  "route_completion_time_s": 7.82,
+  "post_completion_hold_steps": 30,
+  "waypoints": [
+    {
+      "name": "approach_entry",
+      "pose": {
+        "x_m": 0.24,
+        "y_m": 0.0,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "name": "lateral_alignment",
+      "pose": {
+        "x_m": 0.24,
+        "y_m": 0.13,
+        "yaw_rad": 0.0
+      }
+    },
+    {
+      "name": "heading_alignment",
+      "pose": {
+        "x_m": 0.24,
+        "y_m": 0.13,
+        "yaw_rad": 0.28000000000000025
+      }
+    },
+    {
+      "name": "final_centering",
+      "pose": {
+        "x_m": 0.4,
+        "y_m": 0.04,
+        "yaw_rad": 0.41999999999999993
+      }
+    }
+  ],
+  "completed_waypoints": [
+    "approach_entry",
+    "lateral_alignment",
+    "heading_alignment",
+    "final_centering"
+  ],
+  "plant_model": {
+    "front": {
+      "actuator_time_constant_s": 0.09,
+      "command_delay_s": 0.04,
+      "encoder_noise_std_rad_s": 0.002,
+      "wheel_slip_ratios": [
+        0.015,
+        0.015,
+        0.015,
+        0.015
+      ]
+    },
+    "rear": {
+      "actuator_time_constant_s": 0.09,
+      "command_delay_s": 0.04,
+      "encoder_noise_std_rad_s": 0.002,
+      "wheel_slip_ratios": [
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ]
+    },
+    "seed": 20261227,
+    "description": "First-order wheel actuator lag, sample-quantized command delay, independent Gaussian shaft-encoder noise and per-wheel traction slip."
+  },
+  "controller_scenario": {
+    "linear_acceleration_limit_m_s2": 0.45,
+    "yaw_acceleration_limit_rad_s2": 0.65,
+    "maximum_wheel_speed_rad_s": 4.5,
+    "pose_limits": {
+      "maximum_linear_speed_m_s": 0.16,
+      "maximum_yaw_rate_rad_s": 0.22,
+      "position_tolerance_m": 0.018,
+      "heading_tolerance_rad": 0.025,
+      "settling_linear_speed_m_s": 0.012,
+      "settling_yaw_rate_rad_s": 0.018
+    },
+    "pair_disagreement_limits": {
+      "position_m": 0.12,
+      "heading_rad": 0.18,
+      "twist_m_s": 0.15,
+      "yaw_rate_rad_s": 0.2
+    }
+  },
+  "measured_results": {
+    "faulted": false,
+    "fault_reason": "",
+    "peak_pair_odometry_disagreement_m": 3.16559385464191e-05,
+    "peak_encoder_noise_rad_s": 0.006979949995744805,
+    "final_maximum_encoder_rate_rad_s": 0.002675009590353414,
+    "front_truth_error_to_final_target": {
+      "position_error_m": 0.01823637737464162,
+      "heading_error_rad": 0.008969352716236223
+    },
+    "rear_truth_error_to_final_target": {
+      "position_error_m": 0.02401099024916778,
+      "heading_error_rad": 0.015228702674865424
+    },
+    "front_estimated_vs_truth_position_error_m": 0.0064328376447228075,
+    "rear_estimated_vs_truth_position_error_m": 0.012877757993385563
+  },
+  "important_interpretation": [
+    "Encoder noise, command latency and a first-order motor-speed response are represented in this software plant.",
+    "Uniform wheel slip reduces ground travel but does not reduce shaft-encoder readings; wheel-only odometry therefore overestimates true travel.",
+    "The controller does not independently detect common-mode slip. That requires external localization, inertial sensing or another independent ground-motion measurement.",
+    "The pair drift monitor detects differential wheel-odometry disagreement, not equal slip on both platforms.",
+    "The simplified plant is not a validated tire model, rigid-body vehicle dynamics model, collision model or proof of physical stopping distance.",
+    "All motor, wheel, traction, encoder and platform parameters are illustrative and must be identified on hardware before any physical deployment."
+  ],
+  "outputs": {
+    "csv": "simulation/results/compact_v2_noisy_multiwaypoint_route_v1.csv",
+    "json": "simulation/results/compact_v2_noisy_multiwaypoint_route_v1.json"
+  }
+}
