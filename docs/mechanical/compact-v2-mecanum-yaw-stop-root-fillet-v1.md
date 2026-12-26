@@ -14,11 +14,11 @@ A root fillet of radius `r` is tangent to the boss side at `Z = 3.0 − r`. The 
 
 Three independently generated saved-scene candidates are compared:
 
-| Radius | Tangent plane (yoke-local Z) | Total bridge volume increment (8 bridges) | Minimum drive AABB gap | Minimum underbody AABB gap |
-|---:|---:|---:|---:|---:|
-| 0.5 mm | 2.5 mm | 24.514980 mm³ | 7.823303 mm | 3.000005 mm |
-| 1.0 mm | 2.0 mm | 100.976160 mm³ | 7.823303 mm | 3.000005 mm |
-| 1.5 mm | 1.5 mm | 233.757952 mm³ | 7.323295 mm | 3.000005 mm |
+| Requested radius | Measured saved-mesh radius range (16 bosses) | Tangent plane (yoke-local Z) | Total bridge volume increment (8 bridges) | Minimum drive AABB gap | Minimum underbody AABB gap |
+|---:|---:|---:|---:|---:|---:|
+| 0.5 mm | 0.499802–0.522383 mm | 2.5 mm | 24.514980 mm³ | 7.823303 mm | 3.000005 mm |
+| 1.0 mm | 0.999950–1.044395 mm | 2.0 mm | 100.976160 mm³ | 7.823303 mm | 3.000005 mm |
+| 1.5 mm | 1.499730–1.566781 mm | 1.5 mm | 233.757952 mm³ | 7.323295 mm | 3.000005 mm |
 
 Each candidate uses an eight-segment Blender Bevel modifier, limited to weighted concave root edges only. The short edge fragments at a few existing boss corners initially caused Blender's automatic overlap clamp to collapse the different requested radii to effectively the same geometry. The reproducible builder therefore sets `use_clamp_overlap = False`; the saved results are accepted only after mesh-manifold and contact-face checks, and their measured bridge volume increments must increase with requested radius.
 
@@ -29,6 +29,7 @@ The root-edge selection covers **92 edge segments** across the 16 boss perimeter
 The validator clips the saved mesh polygons to the nominal boss side planes and dog vertical band. It checks **64 side faces** (four sides × 16 bosses). Expected flat areas per boss are 20 mm² on each 8 mm side and 15 mm² on each 6 mm side, each measured over the 2.5 mm overlap band from Z = −1.0 to +1.5 mm.
 
 All 64 areas remain within 0.02 mm² of their nominal values for all three radii. The minimum reported numerical area margin is −0.000007 mm². The rotating spindle/dog mesh hashes are identical to the validated deep-root source.
+A second, independent radius check intersects a plane normal to the local root edge at the centre of each boss and fits a circle to the actual saved-mesh arc. All **16 bosses per candidate** are measured (48 transverse sections total). The measured radius must be within 5 percent of its requested value and the maximum radial fit residual must be below 0.003 mm. Across the 48 sections, the observed radius ranges are 0.499802–0.522383 mm, 0.999950–1.044395 mm and 1.499730–1.566781 mm for the three nominal candidates. The largest local value occurs at the start boss on the Front/Rear `sx+1 sy+1` modules; the report retains all section points, fit centres and residuals. These transitions are slightly non-ideal where the boss perimeter meets pre-existing bridge geometry. The criteria are CAD geometry-screen limits, not manufacturing tolerances.
 
 ## Saved-scene checks
 
