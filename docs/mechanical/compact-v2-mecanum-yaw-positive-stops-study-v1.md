@@ -1,0 +1,80 @@
+# Compact V2 — positive yaw-stop concept V1
+
+**Status:** `POSITIVE_YAW_STOPS_PASS_SAVED_SCENE_GEOMETRY_SCREEN_STUDY_ONLY`  
+**Input:** the independently validated two-row yaw-bearing cartridge V1 scene.  
+**Output:** `compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_study_v1.blend`.
+
+## Objective and architecture
+
+The cartridge V1 separated the rotating spindle from the lift yoke but left the yaw travel limits undefined. This follow-on adds a positive geometric stop pair to all eight yaw modules without modifying the cartridge V1 source scene:
+
+- Two fixed stop bosses are Boolean-integrated into the underside of each yoke-mounted support bridge.
+- One radial dog/flag is Boolean-integrated into each rotating spindle.
+- The dog travels between the two fixed bosses and is geometrically blocked if it is driven beyond either end.
+
+This is a CAD stop concept, not a qualified impact-load path. The stop bosses use the current bridge body as their support; no separate attachment or material has been selected.
+
+## Geometry assumptions
+
+| Feature | Nominal study geometry |
+|---|---:|
+| Travel scenario | 0° to 90° |
+| Stop contact radius | 13.0 mm |
+| Fixed boss radial × tangential × height | 6.0 × 8.0 × 4.1 mm |
+| Boss overlap into support bridge | 0.1 mm |
+| Integral dog radial extent | 4.8–16.2 mm |
+| Dog width × thickness | 4.0 × 2.0 mm |
+| Spindle collar OD / bore / height | 13.0 / 9.8 / 2.0 mm |
+| Nominal tangential end gap | 0.25 mm |
+
+The 90° span is inherited from the saved kinematic animation to test the geometry against the existing motion envelope. It is not an established operating range, a vehicle requirement or a hard-stop setting selected from system-level requirements.
+
+## Independent validation
+
+The validator reopens the saved scene and verifies the scene/source hashes, all sixteen modified bridge/spindle meshes, both stops on every module and the stop interface through the complete saved animation.
+
+| Check | Result |
+|---|---:|
+| Yaw modules | 8 |
+| Fixed stop bosses | 16 |
+| Integral rotating flags | 8 |
+| Stop-pad pairs across 181 frames | 2,896 |
+| AABB-overlap candidates in permitted motion | 0 |
+| Exact stop collisions during permitted motion | 0 |
+| Minimum positive stop AABB gap | 0.249982 mm |
+| Start stops blocking 1° prohibited overtravel | 8/8 |
+| End stops blocking 1° prohibited overtravel | 8/8 |
+| Modified bridge/spindle overlaps with selected Mecanum proxies | 0 |
+| Modified bridge/spindle overlaps with selected underbody proxies | 0 |
+
+For a representative module, the first exact Boolean contact appears at approximately **0.911°** beyond the start limit and **0.908°** beyond the end limit. At 1° prohibited overtravel, every module shows positive intersection with the matching stop and zero intersection with the opposite stop. This measures geometric lost motion only; it is not a rated stopping tolerance.
+
+The modified parts retain positive AABB separation from the selected drive and underbody proxy sets: **7.823 mm** minimum to the drive proxies and **3.000 mm** minimum to the underbody proxies. These are proxy-box results, not surface-metrology clearances.
+
+## Limits and unresolved design work
+
+- The 0–90° travel remains an inherited simulation scenario; the required operating range and end angles still need a system-level definition.
+- Integer-frame checks cover the 181 saved animation frames, not continuous-time interpolation or unsampled dynamic motion.
+- The 0.25 mm end gap and approximately 0.91° first-contact angle exclude manufacturing tolerance, wear, thermal growth and elastic deflection.
+- No stopping torque, inertia, impact energy, contact pressure, local bearing stress, boss shear-out, spindle torsion or fatigue calculation is performed.
+- No material, heat treatment, stop-face hardness, sacrificial bumper, fastener or manufacturing route is selected.
+- The bearing cartridge, axial retention, yaw motor/reducer, brake, position sensor, homing/indexing, cable routing and emergency-stop strategy remain unqualified.
+- No structural release, FEA approval, loaded motion, vehicle lifting or manufacturing release is authorized.
+
+## Reproduction
+
+```bash
+blender -b -t 2 --python simulation/experiments/mechanical-design/build_compact_v2_mecanum_yaw_positive_stops_study_v1.py
+blender -b -t 2 --python simulation/experiments/mechanical-design/validate_compact_v2_mecanum_yaw_positive_stops_study_v1.py
+python3 -m pytest -q tests/test_compact_v2_mecanum_yaw_positive_stops_study_v1.py
+```
+
+## Evidence
+
+- Builder: `simulation/experiments/mechanical-design/build_compact_v2_mecanum_yaw_positive_stops_study_v1.py`
+- Build report: `cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_study_v1.json`
+- Independent validator: `simulation/experiments/mechanical-design/validate_compact_v2_mecanum_yaw_positive_stops_study_v1.py`
+- Validation report: `cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_study_v1_validation.json`
+- Tests: `tests/test_compact_v2_mecanum_yaw_positive_stops_study_v1.py`
+- Scene: `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_study_v1.blend`
+- Render: `assets/renders/compact_v2_mecanum_yaw_positive_stops_study_v1/positive_yaw_stops_detail.png`

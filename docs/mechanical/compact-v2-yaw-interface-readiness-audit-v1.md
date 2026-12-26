@@ -50,3 +50,8 @@ Données détaillées : `simulation/results/compact_v2_yaw_interface_readiness_a
 ## Autorisations
 
 Aucun roulement, arbre, verrouillage axial, entraînement de lacet, fixation de poutre, matériau ou charge n'est sélectionné. Aucune approbation structurelle ou FEA n'est donnée. Le mouvement en charge, le levage de véhicule et la fabrication restent non autorisés.
+
+
+## Suivi des études de lacet
+
+Les études ultérieures ont ajouté une cartouche de palier à deux rangées, puis un concept distinct de butées positives sur les huit modules. Ces géométries restent des études de conditionnement : la plage de lacet 0–90° est héritée de l’animation, pas validée comme exigence ou limite opérationnelle. Voir `compact-v2-mecanum-yaw-bearing-cartridge-study-v1.md` et `compact-v2-mecanum-yaw-positive-stops-study-v1.md`.

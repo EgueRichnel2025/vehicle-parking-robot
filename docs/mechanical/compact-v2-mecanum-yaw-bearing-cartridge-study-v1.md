@@ -53,6 +53,10 @@ Le balayage limite les comparaisons aux candidats locaux de chaque module : 44 m
 
 La prochaine étape utile est l'interface mécanique du pied de poutre : figer une section constante, définir un motif de boulons cohérent entre la poutre et son patin, et ajouter les retenues axiales de palier/arbre avant de réexaminer les charges.
 
+## Étude successeur — butées positives de lacet
+
+Une étude distincte ajoute deux bossages fixes intégrés au pont et un doigt radial intégré à la broche sur les huit modules. Les 181 images de l'animation sont contrôlées ; les butées bloquent géométriquement 1° de dépassement aux deux extrémités. La plage 0–90° reste héritée de l'animation et ne constitue pas une plage opérationnelle sélectionnée. Voir `compact-v2-mecanum-yaw-positive-stops-study-v1.md`.
+
 ## Autorisations
 
 Tous les indicateurs d'approbation restent à `false` : roulement et arbre sélectionnés, retenue axiale, ancrage du pont, fixation du pied de poutre, entraînement/frein de lacet, conception structurelle, FEA, mouvement en charge, levage de véhicule et libération de fabrication.
