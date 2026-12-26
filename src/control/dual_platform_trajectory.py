@@ -52,15 +52,26 @@ class DualPlatformTrajectoryController:
 
     def command(self, target: Pose2D, dt_s: float) -> TrajectoryStep:
         if self.faulted:
-            tracking = PoseTrackingResult(BodyTwist(), math.inf, math.inf, False)
-            return TrajectoryStep(tracking, self.mobility.command(BodyTwist(), dt_s), True, self.fault_reason)
+            return self.stop(dt_s)
         front_pose = self.mobility.front.odometry.pose
         rear_pose = self.mobility.rear.odometry.pose
         # Average the two estimates only after pair disagreement has been checked.
         current = Pose2D((front_pose.x_m + rear_pose.x_m) / 2.0,
                          (front_pose.y_m + rear_pose.y_m) / 2.0,
                          front_pose.yaw_rad + 0.5 * ((rear_pose.yaw_rad - front_pose.yaw_rad + math.pi) % (2.0 * math.pi) - math.pi))
-        tracking = self.pose_controller.update(current, target)
+        if self.last_odometry is None:
+            current_twist = BodyTwist()
+        else:
+            front_twist = self.last_odometry.front.estimate.twist
+            rear_twist = self.last_odometry.rear.estimate.twist
+            # Conservative component-wise envelope prevents opposite platform
+            # velocities from cancelling and falsely satisfying the settle test.
+            current_twist = BodyTwist(
+                max((front_twist.vx_m_s, rear_twist.vx_m_s), key=abs),
+                max((front_twist.vy_m_s, rear_twist.vy_m_s), key=abs),
+                max((front_twist.yaw_rate_rad_s, rear_twist.yaw_rate_rad_s), key=abs),
+            )
+        tracking = self.pose_controller.update(current, target, current_twist)
         drive = self.mobility.command(tracking.command, dt_s)
         return TrajectoryStep(tracking, drive, False, "")
 
@@ -83,6 +94,12 @@ class DualPlatformTrajectoryController:
                 self._latch_fault(f"{reason}: {measured:.4f} > {threshold:.4f}")
                 break
         return reading
+
+    def stop(self, dt_s: float) -> TrajectoryStep:
+        """Request a rate-limited stop for both platforms, preserving any fault."""
+        tracking = PoseTrackingResult(BodyTwist(), 0.0, 0.0, not self.faulted)
+        drive = self.mobility.command(BodyTwist(), dt_s)
+        return TrajectoryStep(tracking, drive, self.faulted, self.fault_reason)
 
     def reset_fault(self, *, feedback_verified: bool = False) -> None:
         if not feedback_verified:

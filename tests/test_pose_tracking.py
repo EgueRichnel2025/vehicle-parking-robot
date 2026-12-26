@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from src.mobility import Pose2D, wrap_angle
+from src.mobility import BodyTwist, Pose2D, wrap_angle
 from src.navigation import MecanumPoseController, PoseTrackingLimits
 
 
@@ -45,3 +45,20 @@ def test_heading_error_uses_shortest_wrapped_direction():
 def test_invalid_tracking_limits_are_rejected():
     with pytest.raises(ValueError):
         PoseTrackingLimits(maximum_linear_speed_m_s=0.0)
+
+
+def test_pose_inside_deadband_waits_for_linear_and_yaw_motion_to_settle():
+    controller = MecanumPoseController(PoseTrackingLimits(
+        position_tolerance_m=0.02,
+        heading_tolerance_rad=0.04,
+        settling_linear_speed_m_s=0.01,
+        settling_yaw_rate_rad_s=0.015,
+    ))
+    moving = controller.update(Pose2D(), Pose2D(0.01, 0.0, 0.01),
+                               BodyTwist(0.08, 0.0, 0.03))
+    assert not moving.reached
+    assert moving.command == BodyTwist()
+    settled = controller.update(Pose2D(), Pose2D(0.01, 0.0, 0.01),
+                                 BodyTwist(0.005, 0.0, 0.01))
+    assert settled.reached
+    assert settled.command == BodyTwist()
