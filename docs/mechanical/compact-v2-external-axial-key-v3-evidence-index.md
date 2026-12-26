@@ -68,6 +68,22 @@ Rounded-corner successor concept V2:
 - Vehicle audit/report: `audit_compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.py` and `compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.json`
 - Vehicle tests: `test_compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.py`
 
+## Sharp-sided tapered-root-flare all-frame envelope extension
+
+- Design note: `compact-v2-external-axial-key-tapered-root-flare-all-frame-envelope-v2.md`
+- Audit: `audit_compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.py`
+- Report: `compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.json`
+- Tests: `test_compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.py`
+- Every integer frame from 1 to 241 is checked: 61,696 pairs, 377 exact Boolean tests, zero exact collisions. Sub-frame continuous detection remains out of scope.
+
+## Sharp-sided tapered-root-flare sampled yaw envelope
+
+- Design note: `compact-v2-external-axial-key-tapered-root-flare-yaw-envelope-v1.md`
+- Audit: `audit_compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.py`
+- Report: `compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.json`
+- Tests: `test_compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.py`
+- Sixteen clamp/fastener components are screened against fourteen selected vehicle proxies at 91 yaw offsets. The 0–90° offset is an exploratory scenario, not a defined operating range.
+
 ## Sharp-sided tapered-root-flare geometric size variation
 
 - Design note: `compact-v2-external-axial-key-tapered-root-flare-geometry-variation-v1.md`
@@ -137,6 +153,8 @@ The V3-specific test modules are named:
 - `test_compact_v2_external_axial_key_v3_m6_axial_tool_access_v1.py`
 - `test_compact_v2_external_axial_key_v3_tongue_root_section_demand_v1.py`
 - `test_compact_v2_external_axial_key_v3_tongue_stiffness_imbalance_v1.py`
+- `test_compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.py`
+- `test_compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.py`
 
 Run the axial-key family with:
 
