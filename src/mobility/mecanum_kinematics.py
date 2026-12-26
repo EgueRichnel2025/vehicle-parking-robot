@@ -11,9 +11,7 @@ from dataclasses import dataclass
 import math
 from typing import Mapping
 
-WHEEL_ORDER = ("front_left", "front_right", "rear_left", "rear_right")
-DEFAULT_LATERAL_SIGNS = (-1, +1, +1, -1)
-DEFAULT_YAW_SIGNS = (-1, +1, -1, +1)
+from .layout import DEFAULT_ROLLER_HANDS, WHEEL_ORDER, WHEEL_POSITION_SIGNS
 
 
 def _finite(value: float, name: str) -> float:
@@ -85,8 +83,7 @@ class MecanumGeometry:
     half_length_m: float
     half_width_m: float
     roller_angle_deg: float = 45.0
-    lateral_signs: tuple[int, int, int, int] = DEFAULT_LATERAL_SIGNS
-    yaw_signs: tuple[int, int, int, int] = DEFAULT_YAW_SIGNS
+    roller_hands: tuple[int, int, int, int] = DEFAULT_ROLLER_HANDS
 
     def __post_init__(self) -> None:
         for name in ("wheel_radius_m", "half_length_m", "half_width_m"):
@@ -95,16 +92,23 @@ class MecanumGeometry:
         if not math.isclose(angle, 45.0, abs_tol=1e-9):
             raise ValueError("this kinematic model currently supports 45-degree rollers only")
         object.__setattr__(self, "roller_angle_deg", angle)
-        for name in ("lateral_signs", "yaw_signs"):
-            signs = tuple(getattr(self, name))
-            if len(signs) != 4 or any(type(sign) is not int or sign not in (-1, +1) for sign in signs):
-                raise ValueError(f"{name} must contain four +1/-1 integer signs")
-            object.__setattr__(self, name, signs)
+        hands = tuple(self.roller_hands)
+        if len(hands) != 4 or any(type(hand) is not int or hand not in (-1, +1) for hand in hands):
+            raise ValueError("roller_hands must contain four +1/-1 integer signs")
+        object.__setattr__(self, "roller_hands", hands)
 
     @property
     def yaw_lever_m(self) -> float:
-        """Effective rotational lever arm for the rectangular wheel layout."""
-        return self.half_length_m + self.half_width_m
+        """Maximum yaw lever implied by this roller-hand pattern and wheel layout."""
+        return max(
+            abs(
+                y_sign * self.half_width_m
+                + hand * x_sign * self.half_length_m
+            )
+            for (x_sign, y_sign), hand in zip(
+                WHEEL_POSITION_SIGNS.values(), self.roller_hands, strict=True
+            )
+        )
 
 
 class MecanumKinematics:
@@ -113,8 +117,17 @@ class MecanumKinematics:
     def __init__(self, geometry: MecanumGeometry) -> None:
         self.geometry = geometry
         self._rows = tuple(
-            (1.0, float(lateral), float(yaw) * geometry.yaw_lever_m)
-            for lateral, yaw in zip(geometry.lateral_signs, geometry.yaw_signs, strict=True)
+            (
+                1.0,
+                -float(hand),
+                -(
+                    y_sign * geometry.half_width_m
+                    + hand * x_sign * geometry.half_length_m
+                ),
+            )
+            for (x_sign, y_sign), hand in zip(
+                WHEEL_POSITION_SIGNS.values(), geometry.roller_hands, strict=True
+            )
         )
 
     def inverse(self, twist: BodyTwist) -> WheelSpeeds:

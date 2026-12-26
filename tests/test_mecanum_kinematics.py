@@ -100,8 +100,18 @@ def test_geometry_rejects_unsupported_roller_angle():
 
 
 def test_geometry_rejects_invalid_sign_maps():
-    with pytest.raises(ValueError, match="lateral_signs"):
-        MecanumGeometry(0.05, 0.2, 0.2, lateral_signs=(-1, 1, 0, -1))
+    with pytest.raises(ValueError, match="roller_hands"):
+        MecanumGeometry(0.05, 0.2, 0.2, roller_hands=(1, -1, 0, 1))
+
+
+def test_default_roller_hand_pattern_has_full_l_plus_w_yaw_lever(kinematics):
+    assert kinematics.geometry.roller_hands == (1, -1, -1, 1)
+    assert kinematics.geometry.yaw_lever_m == pytest.approx(0.31 + 0.22)
+
+
+def test_previous_cad_hand_pattern_would_collapse_yaw_lever():
+    geometry = MecanumGeometry(0.045, 0.180, 0.170, roller_hands=(-1, 1, 1, -1))
+    assert geometry.yaw_lever_m == pytest.approx(0.010)
 
 
 def test_wheel_speed_mapping_requires_all_four_wheels():
