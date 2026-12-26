@@ -38,7 +38,7 @@ The 4×2, 6×3 and 8×4 scenes have been inspected across all eight modules. The
 
 ## Boss-to-bridge geometric overlap evidence
 
-The Boolean integration audit measured approximately 4.8 mm³ intersection volume per boss, consistent with the nominal 0.1 mm overlap across the 6×8 mm² gross footprint. This is only a CAD union allowance; the physical boss-root ligament, fillet, contact direction and manufacturing/joint definition remain `NOT_SPECIFIED`. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md`. Per-boss geometry is recorded in `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`.
+The Boolean integration audit measured approximately 4.8 mm³ intersection volume per standard boss (0.1 mm embed) and approximately 72 mm³ per boss in a separate 6×3 deep-root candidate (1.5 mm embed), both over the same 6×8 mm² footprint. These are CAD geometry settings only; the physical boss-root ligament, fillet, material, contact direction and manufacturing/joint definition remain `NOT_SPECIFIED`. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md` and `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`.
 
 ## Decision gate
 

@@ -41,7 +41,7 @@ All values above are inherited from the hypothetical sensitivity grid, not measu
 
 ## Exact boss-to-bridge Boolean overlap
 
-A separate exact-Boolean audit measured all 48 fixed boss intersections against the source bridge meshes. Each is approximately 4.8 mm³, consistent with 0.1 mm penetration over the gross 6×8 mm² footprint. Final bridge-volume accounting closes below 0.00007 mm³ residual. This proves the Boolean union geometry, not a weld throat, physical joint, root section modulus or capacity. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md`. Per-boss measurements are retained in `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`.
+The exact-Boolean audit now covers 64 fixed boss intersections across four geometry candidates. The 48 standard bosses intersect by about 4.8 mm³ each (0.1 mm embed); the 16 bosses in the separate 6×3 deep-root study intersect by about 72 mm³ each (1.5 mm embed). Final bridge-volume accounting closes below 0.00007 mm³ residual. This proves Boolean union geometry, not a physical joint, boss-root capacity or a weld throat. See `compact-v2-mecanum-yaw-stop-boss-bridge-overlap-v1.md` and `cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json`. The 768-case load ledger still covers three dog sections; the deep-root variant does not change the dog section or assumed dynamic load case.
 
 ## Load path and what remains uncalculated
 
