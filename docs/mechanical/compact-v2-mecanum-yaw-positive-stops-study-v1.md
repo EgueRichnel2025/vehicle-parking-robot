@@ -51,6 +51,10 @@ For a representative module, the first exact Boolean contact appears at approxim
 
 The modified parts retain positive AABB separation from the selected drive and underbody proxy sets: **7.823 mm** minimum to the drive proxies and **3.000 mm** minimum to the underbody proxies. These are proxy-box results, not surface-metrology clearances.
 
+## Static torque sensitivity follow-on
+
+A separate 54-case analytical screen examines six hypothetical yaw torque inputs and nine dog section variants. For the present 4 × 2 mm dog, the nominal cantilever-root bending proxy is 118.3 MPa at 1 Nm, 591.3 MPa at 5 Nm and 1,182.7 MPa at 10 Nm. These are sensitivity results only; the yaw torque is not specified, no material allowable is selected and the model is not FEA. The result points to the dog root section as a critical follow-up, but does not select a new geometry. See `compact-v2-mecanum-yaw-stop-torque-sensitivity-v1.md`.
+
 ## Limits and unresolved design work
 
 - The 0–90° travel remains an inherited simulation scenario; the required operating range and end angles still need a system-level definition.
