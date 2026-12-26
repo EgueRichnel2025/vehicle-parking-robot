@@ -18,6 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 INPUT_REGISTER = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_input_register_v1.json"
 GEOMETRY_AUDIT = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_load_path_geometry_audit_v1.json"
+BOSS_OVERLAP_AUDIT = ROOT / "cad/reports/robot/compact_v2_mecanum_yaw_stop_boss_bridge_union_overlap_v1.json"
 IMPACT_REPORT = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_impact_energy_v1.json"
 OUTPUT = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_load_path_demands_v1.json"
 CSV = ROOT / "simulation/results/compact_v2_mecanum_yaw_stop_load_path_demands_v1.csv"
@@ -82,37 +83,47 @@ INTERFACES = [
 ]
 
 
-def load_inputs() -> tuple[dict, dict, dict]:
-    for path in (INPUT_REGISTER, GEOMETRY_AUDIT, IMPACT_REPORT):
+def load_inputs() -> tuple[dict, dict, dict, dict]:
+    for path in (INPUT_REGISTER, GEOMETRY_AUDIT, BOSS_OVERLAP_AUDIT, IMPACT_REPORT):
         if not path.is_file():
             raise FileNotFoundError(path)
     register = json.loads(INPUT_REGISTER.read_text(encoding="utf-8"))
     geometry = json.loads(GEOMETRY_AUDIT.read_text(encoding="utf-8"))
+    boss_overlap = json.loads(BOSS_OVERLAP_AUDIT.read_text(encoding="utf-8"))
     impact = json.loads(IMPACT_REPORT.read_text(encoding="utf-8"))
     if not geometry.get("all_checks_passed"):
         raise RuntimeError("Load-path geometry audit is not green.")
+    if not boss_overlap.get("all_checks_passed"):
+        raise RuntimeError("Exact Boolean boss/bridge overlap audit is not green.")
     if not impact.get("all_checks_passed"):
         raise RuntimeError("Impact-energy sensitivity screen is not green.")
     if register.get("status") != "LOAD_INPUTS_NOT_SPECIFIED_DYNAMIC_SCREEN_SCENARIOS_ONLY":
         raise RuntimeError("Real input register no longer marks the system inputs unspecified.")
     if not all(item["status"] == "NOT_SPECIFIED" for item in register["required_inputs"]):
         raise RuntimeError("A real yaw-stop system input is unexpectedly marked specified; review before this screen is reused.")
-    return register, geometry, impact
+    return register, geometry, boss_overlap, impact
 
 
 def main() -> None:
-    register, geometry, impact = load_inputs()
+    register, geometry, boss_overlap, impact = load_inputs()
     audit_by_variant = {item["variant"]: item for item in geometry["variants"]}
     variants = {item["variant"]: item for item in impact["variants"]}
-    if set(audit_by_variant) != set(variants):
-        raise RuntimeError("Geometry audit and impact screen candidate sets differ.")
+    overlap_by_variant = {item["variant"]: item for item in boss_overlap["variants"]}
+    if set(audit_by_variant) != set(variants) or set(audit_by_variant) != set(overlap_by_variant):
+        raise RuntimeError("Geometry, overlap and impact screen candidate sets differ.")
 
     rows: list[dict[str, Any]] = []
     for source in impact["results"]:
         variant = source["variant"]
         geometry_variant = audit_by_variant[variant]
+        overlap_variant = overlap_by_variant[variant]
         if not geometry_variant["independent_geometry_validation_passed"]:
             raise RuntimeError(f"CAD validation failed for {variant}")
+        if overlap_variant["fixed_boss_count"] != 16 or not all(
+            row["exact_source_bridge_intersection_volume_mm3"] > 0.0
+            for row in overlap_variant["boss_intersections"]
+        ):
+            raise RuntimeError(f"Boss/bridge Boolean overlap evidence is incomplete for {variant}")
         torque_nm = float(source["peak_stop_torque_nm_undamped_model"])
         force_n = float(source["peak_stop_tangential_force_n"])
         radius_m = STOP_RADIUS_MM / 1000.0
@@ -169,6 +180,10 @@ def main() -> None:
 
     checks = {
         "all_three_variants_have_independent_geometry_audit": len(variants) == 3 and all(item["independent_geometry_validation_passed"] for item in audit_by_variant.values()),
+        "all_48_fixed_bosses_have_exact_source_bridge_overlap_evidence": all(
+            len(item["boss_intersections"]) == 16 and all(row["exact_source_bridge_intersection_volume_mm3"] > 0.0 for row in item["boss_intersections"])
+            for item in overlap_by_variant.values()
+        ),
         "all_768_dynamic_cases_are_mapped_into_load_path_rows": len(rows) == len(impact["results"]) == 768,
         "peak_force_and_yaw_torque_are_consistent_at_13_mm_radius": all(abs(row["force_torque_consistency_error_nm"]) <= 1e-10 for row in rows),
         "dog_root_and_contact_nominal_demands_match_source_energy_screen": all(
@@ -192,6 +207,17 @@ def main() -> None:
         "status": "LOAD_PATH_DEMAND_LEDGER_COMPLETE_STRUCTURAL_CAPACITY_UNRESOLVED",
         "input_register": str(INPUT_REGISTER.relative_to(ROOT)),
         "geometry_audit": str(GEOMETRY_AUDIT.relative_to(ROOT)),
+        "boss_bridge_overlap_audit": str(BOSS_OVERLAP_AUDIT.relative_to(ROOT)),
+        "boss_bridge_overlap_geometry": {
+            "boss_nominal_footprint_mm2": BOSS_RADIAL_MM * BOSS_TANGENTIAL_MM,
+            "nominal_boolean_overlap_depth_mm": BOSS_UNION_OVERLAP_MM,
+            "expected_rectangular_intersection_volume_mm3": BOSS_RADIAL_MM * BOSS_TANGENTIAL_MM * BOSS_UNION_OVERLAP_MM,
+            "measured_intersection_volume_range_by_variant_mm3": {
+                item["variant"]: [item["summary"]["minimum_exact_source_bridge_overlap_mm3"], item["summary"]["maximum_exact_source_bridge_overlap_mm3"]]
+                for item in boss_overlap["variants"]
+            },
+            "interpretation": "Exact Boolean common volume is consistent with approximately 0.1 mm geometric overlap across the 6x8 mm footprint. This is a modelling overlap only, not a physical joint, weld throat or capacity rating.",
+        },
         "impact_screen": str(IMPACT_REPORT.relative_to(ROOT)),
         "geometry_audit_status": geometry["status"],
         "scenario_count": 256,
@@ -221,6 +247,7 @@ def main() -> None:
             "The upstream inertia, contact speed, stiffness and drive torque axes are hypothetical, not measured robot data.",
             "Peak forces and moments are first-peak results from a linear undamped single-degree-of-freedom model, not validated transient contact loads.",
             "Dog-root stress and projected stop-face pressure are nominal proxies inherited from the upstream screen; local 3D contact, notch, plasticity, fatigue and materials are excluded.",
+            "The measured ~4.8 mm3 source-bridge intersection corresponds to the intended 0.1 mm Boolean overlap across the gross 6x8 mm footprint; it is not a weld throat or physical attachment rating.",
             "No boss-root stress is reported because the effective local ligament, fillet and force distribution at the Boolean integration are not defined as a structural design feature.",
             "Bridge and yoke overall bounding boxes are not section moduli or connection geometry. Blender parent relations do not specify physical fasteners or joints.",
             "Spindle and rotor are transform-parented in the assembly; no physical torque-transfer joint or net torsional section is selected.",
