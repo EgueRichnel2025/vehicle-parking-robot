@@ -32,6 +32,8 @@ BRIDGE_ROOT_Z_MM = 3.0
 DOG_UPPER_Z_MM = DOG_THICKNESS_MM / 2.0
 DOG_LOWER_Z_MM = -DOG_THICKNESS_MM / 2.0
 CONTACT_AREA_TOL_MM2 = 0.02
+ROOT_RADIUS_RELATIVE_DEVIATION_TOL = 0.05
+ROOT_RADIUS_FIT_RESIDUAL_TOL_MM = 0.003
 
 
 def sha256(path: Path) -> str:
@@ -161,6 +163,92 @@ def contact_face_areas(obj: bpy.types.Object, yoke: bpy.types.Object, centres: d
     return results
 
 
+def fit_root_radius_section(
+    obj: bpy.types.Object,
+    yoke: bpy.types.Object,
+    centre: list[float],
+    boss_end: str,
+) -> dict[str, Any]:
+    """Fit a circle to the actual saved-mesh root arc in a transverse section."""
+    cx, cy = float(centre[0]), float(centre[1])
+    half_x, half_y = (3.0, 4.0) if boss_end == "start" else (4.0, 3.0)
+    root_x = cx - half_x
+    section_y = cy
+    inverse = yoke.matrix_world.inverted()
+    intersections: list[tuple[float, float]] = []
+    for polygon in obj.data.polygons:
+        coords = [inverse @ (obj.matrix_world @ obj.data.vertices[index].co) for index in polygon.vertices]
+        for index, point_a in enumerate(coords):
+            point_b = coords[(index + 1) % len(coords)]
+            ya = float(point_a.y) * 1000.0
+            yb = float(point_b.y) * 1000.0
+            if abs(ya - section_y) < 1e-6:
+                intersections.append((float(point_a.x) * 1000.0, float(point_a.z) * 1000.0))
+            if (ya - section_y) * (yb - section_y) < -1e-10:
+                ratio = (section_y - ya) / (yb - ya)
+                intersections.append((
+                    (float(point_a.x) + ratio * (float(point_b.x) - float(point_a.x))) * 1000.0,
+                    (float(point_a.z) + ratio * (float(point_b.z) - float(point_a.z))) * 1000.0,
+                ))
+
+    # Retain only interior points on the quarter-circle between the vertical
+    # boss side (X=root_x) and the underside bridge plane (Z=3 mm). The flat
+    # tangent endpoints are excluded from the circle fit.
+    points: list[tuple[float, float]] = []
+    for x_value, z_value in intersections:
+        if root_x - 1.7 <= x_value < root_x - 1e-4 and DOG_UPPER_Z_MM + 1e-4 < z_value < BRIDGE_ROOT_Z_MM - 1e-4:
+            if all(math.hypot(x_value - prior[0], z_value - prior[1]) > 1e-4 for prior in points):
+                points.append((x_value, z_value))
+    if len(points) < 3:
+        raise RuntimeError(f"Insufficient transverse root-arc points on {obj.name} {boss_end}: {points}")
+
+    # Least-squares circle fit: x²+z²+D*x+E*z+F=0.
+    count = len(points)
+    sum_x = sum(point[0] for point in points)
+    sum_z = sum(point[1] for point in points)
+    sum_xx = sum(point[0] ** 2 for point in points)
+    sum_zz = sum(point[1] ** 2 for point in points)
+    sum_xz = sum(point[0] * point[1] for point in points)
+    sum_xr = sum(point[0] * (point[0] ** 2 + point[1] ** 2) for point in points)
+    sum_zr = sum(point[1] * (point[0] ** 2 + point[1] ** 2) for point in points)
+    sum_r = sum(point[0] ** 2 + point[1] ** 2 for point in points)
+    matrix = [
+        [sum_xx, sum_xz, sum_x, -sum_xr],
+        [sum_xz, sum_zz, sum_z, -sum_zr],
+        [sum_x, sum_z, count, -sum_r],
+    ]
+    for column in range(3):
+        pivot = max(range(column, 3), key=lambda row: abs(matrix[row][column]))
+        matrix[column], matrix[pivot] = matrix[pivot], matrix[column]
+        divisor = matrix[column][column]
+        if abs(divisor) < 1e-12:
+            raise RuntimeError(f"Singular root-arc circle fit on {obj.name} {boss_end}")
+        matrix[column] = [value / divisor for value in matrix[column]]
+        for row in range(3):
+            if row == column:
+                continue
+            factor = matrix[row][column]
+            matrix[row] = [matrix[row][index] - factor * matrix[column][index] for index in range(4)]
+    d_value, e_value, f_value = (matrix[row][3] for row in range(3))
+    centre_x = -d_value / 2.0
+    centre_z = -e_value / 2.0
+    radius = math.sqrt((d_value * d_value + e_value * e_value) / 4.0 - f_value)
+    residuals = [math.hypot(x_value - centre_x, z_value - centre_z) - radius for x_value, z_value in points]
+    return {
+        "boss_end": boss_end,
+        "section_axis": "y",
+        "section_yoke_local_y_mm": round(section_y, 6),
+        "root_side_yoke_local_x_mm": round(root_x, 6),
+        "bridge_root_plane_yoke_local_z_mm": BRIDGE_ROOT_Z_MM,
+        "dog_contact_top_yoke_local_z_mm": DOG_UPPER_Z_MM,
+        "circle_fit_point_count": len(points),
+        "fitted_circle_centre_xz_mm": [round(centre_x, 8), round(centre_z, 8)],
+        "measured_root_fillet_radius_mm": round(radius, 8),
+        "maximum_absolute_radial_fit_residual_mm": round(max(abs(value) for value in residuals), 8),
+        "fit_points_xz_mm": [[round(x_value, 6), round(z_value, 6)] for x_value, z_value in sorted(points, key=lambda point: point[1])],
+    }
+
+
 def main() -> None:
     for path in (DEEP_SCENE, DEEP_BUILD, DEEP_VALIDATION, SOURCE_REPORT):
         if not path.is_file():
@@ -209,6 +297,7 @@ def main() -> None:
         bpy.ops.wm.open_mainfile(filepath=str(scene_path))
         bridge_quality = {}
         contact_audits = []
+        radius_audits = []
         metadata_checks = []
         total_root_edges = 0
         spindle_signatures = {}
@@ -220,6 +309,12 @@ def main() -> None:
             bridge_quality[bridge.name] = quality
             contacts = contact_face_areas(bridge, yoke, record["stop_boss_centres_yoke_local_mm"])
             contact_audits.extend({"bridge": bridge.name, **item} for item in contacts)
+            for boss_end, centre in record["stop_boss_centres_yoke_local_mm"].items():
+                radius_audits.append({
+                    "bridge": bridge.name,
+                    "module": f"{source_module['robot']} sx{int(source_module['sx']):+d} sy{int(source_module['sy']):+d}",
+                    **fit_root_radius_section(bridge, yoke, centre, boss_end),
+                })
             total_root_edges += int(bridge.get("yaw_stop_root_fillet_weighted_edge_count", -1))
             metadata_checks.append(
                 bridge.get("yaw_stop_root_fillet_radius_mm") == radius_mm
@@ -236,6 +331,12 @@ def main() -> None:
             spindle_signatures[spindle_name] = mesh_signature(bpy.data.objects[spindle_name])
 
         contact_all = len(contact_audits) == 64 and all(item["area_preserved"] for item in contact_audits)
+        radius_all = len(radius_audits) == 16 and all(
+            abs(item["measured_root_fillet_radius_mm"] - radius_mm) <= radius_mm * ROOT_RADIUS_RELATIVE_DEVIATION_TOL
+            and item["maximum_absolute_radial_fit_residual_mm"] <= ROOT_RADIUS_FIT_RESIDUAL_TOL_MM
+            and item["circle_fit_point_count"] >= 5
+            for item in radius_audits
+        )
         volume_increment = round(sum(
             item["mesh_quality_after"]["volume_mm3"] - item["mesh_quality_before"]["volume_mm3"]
             for item in build["root_fillet_study"]["bridge_audits"]
@@ -252,6 +353,7 @@ def main() -> None:
             "all_eight_bridges_have_expected_root_fillet_metadata_and_rotor_axis": len(metadata_checks) == 16 and all(metadata_checks),
             "all_eight_filleted_bridge_meshes_remain_closed_single_component_solids": topology_all,
             "all_64_boss_side_contact_faces_keep_the_full_dog_height_area": contact_all,
+            "all_sixteen_saved_boss_root_sections_measure_the_requested_fillet_radius": radius_all,
             "all_eight_rotating_spindle_and_dog_meshes_are_unchanged": spindle_unchanged,
             "root_fillet_tangent_plane_stays_at_or_above_dog_contact_top": abs((BRIDGE_ROOT_Z_MM - radius_mm) - build["root_fillet_study"]["fillet_tangent_plane_yoke_local_mm"]) < 1e-9 and BRIDGE_ROOT_Z_MM - radius_mm >= DOG_UPPER_Z_MM - 1e-9,
             "base_181_frame_stop_engagement_and_actual_bridge_proxy_clearance_validation_passes": base_validation.get("all_checks_passed") is True,
@@ -282,6 +384,9 @@ def main() -> None:
                 "boss_flat_contact_band_yoke_local_mm": [BOSS_LOWER_Z_MM, DOG_UPPER_Z_MM],
                 "contact_face_side_count": len(contact_audits),
                 "contact_face_area_audit": contact_audits,
+                "root_radius_transverse_section_audit": radius_audits,
+                "maximum_radius_deviation_from_requested_mm": round(max(abs(item["measured_root_fillet_radius_mm"] - radius_mm) for item in radius_audits), 8) if radius_audits else None,
+                "maximum_circle_fit_residual_mm": round(max(item["maximum_absolute_radial_fit_residual_mm"] for item in radius_audits), 8) if radius_audits else None,
                 "minimum_contact_area_margin_mm2": round(min(item["flat_contact_face_area_mm2_in_dog_vertical_band"] - item["expected_unfilleted_face_area_mm2"] for item in contact_audits), 6) if contact_audits else None,
                 "bridge_mesh_quality": bridge_quality,
                 "rotating_spindle_meshes_unchanged": spindle_unchanged,
@@ -321,6 +426,10 @@ def main() -> None:
             "checks": checks,
             "weighted_root_edges": total_root_edges,
             "contact_face_side_count": len(contact_audits),
+            "root_radius_section_count": len(radius_audits),
+            "measured_radius_min_mm": min(item["measured_root_fillet_radius_mm"] for item in radius_audits) if radius_audits else None,
+            "measured_radius_max_mm": max(item["measured_root_fillet_radius_mm"] for item in radius_audits) if radius_audits else None,
+            "maximum_radius_deviation_mm": max(abs(item["measured_root_fillet_radius_mm"] - radius_mm) for item in radius_audits) if radius_audits else None,
             "minimum_contact_area_margin_mm2": validation["fillet_geometry"]["minimum_contact_area_margin_mm2"],
             "total_bridge_volume_increment_mm3": volume_increment,
             "minimum_drive_gap_mm": base_validation["dynamic_clearance"]["minimum_drive_aabb_gap_mm"],
@@ -335,6 +444,7 @@ def main() -> None:
         "all_three_radius_candidates_independently_validated": len(outputs) == 3 and all(row["all_checks_passed"] for row in outputs),
         "measured_bridge_volume_increment_increases_with_requested_fillet_radius": len(volume_increments) == 3 and volume_increments[0] < volume_increments[1] < volume_increments[2],
         "all_variants_keep_all_64_flat_contact_face_areas": all(row["contact_face_side_count"] == 64 and row["minimum_contact_area_margin_mm2"] > -CONTACT_AREA_TOL_MM2 for row in outputs),
+        "all_48_sampled_root_sections_measure_the_requested_radius": all(row["root_radius_section_count"] == 16 and row["maximum_radius_deviation_mm"] <= row["radius_mm"] * ROOT_RADIUS_RELATIVE_DEVIATION_TOL for row in outputs),
     }
     aggregate = {
         "schema_version": "1.0",
@@ -346,6 +456,7 @@ def main() -> None:
         "all_checks_passed": all(aggregate_checks.values()),
         "limitations": [
             "The requested 0.5, 1.0 and 1.5 mm bevel widths are applied with automatic overlap clamping disabled; each result is accepted only after manifold and dog-height contact-face checks.",
+            "Each of the 16 bosses is measured in a transverse saved-mesh section; a least-squares circle fit must match the requested radius within 5 percent and its radial fit residual must remain within 0.003 mm. Some local sections are slightly non-ideal where the boss root interacts with the pre-existing bridge geometry; this is a CAD geometry-screen allowance, not a manufacturing tolerance.",
             "Monotonic bridge volume increments provide a saved-geometry distinction between the candidates; they are not a stress, strength, fatigue or capacity comparison.",
             "The selected drive/underbody AABB screens and integer-frame animation validation remain proxy geometry checks, not physical metrology or a structural qualification.",
         ],
