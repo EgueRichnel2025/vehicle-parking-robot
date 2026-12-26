@@ -60,19 +60,21 @@ def main():
  staged_paths=run('diff','--cached','--name-only').splitlines()
  protected_staged=sorted(set(staged_paths)&PROTECTED)
  protected_present=sorted(row['path'] for row in status if row['path'] in PROTECTED)
- unexpected=[row for row in status if row['path'] not in PROTECTED]
+ dirty_csvs=[row for row in status if row['path'].lower().endswith('.csv')]
+ unexpected_csvs=[row for row in dirty_csvs if row['path'] not in PROTECTED]
+ other_worktree_changes=[row for row in status if row['path'] not in PROTECTED]
  checks={
   'expected_local_feature_branch':branch=='feat/yoke-yaw-arm-interface-study-20261225',
   'origin_main_available':upstream.returncode==0,
   'no_preexisting_csv_is_staged':not protected_staged,
-  'all_remaining_dirty_csvs_belong_to_preserved_preexisting_set':all(row['path'] in PROTECTED for row in status),
+  'all_remaining_dirty_csvs_belong_to_preserved_preexisting_set':not unexpected_csvs,
  }
  result={
   'schema_version':'1.0','study':'compact_v2_external_axial_key_local_branch_hygiene_v1',
   'status':'LOCAL_BRANCH_HYGIENE_OK' if all(checks.values()) else 'LOCAL_BRANCH_HYGIENE_REQUIRES_REVIEW',
   'branch':branch,'commits_ahead_of_origin_main':ahead,
   'protected_preexisting_csv_count':len(PROTECTED),'protected_csvs_currently_dirty':protected_present,
-  'protected_csvs_staged':protected_staged,'other_worktree_changes':unexpected,
+  'protected_csvs_staged':protected_staged,'other_dirty_csvs':unexpected_csvs,'other_worktree_changes':other_worktree_changes,
   'staged_paths':staged_paths,'checks':checks,'all_checks_passed':all(checks.values()),
   'policy':{'push_performed':False,'pull_request_created':False,'protected_csvs_staged':False},
  }

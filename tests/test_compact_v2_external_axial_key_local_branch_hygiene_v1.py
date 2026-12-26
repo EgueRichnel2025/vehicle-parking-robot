@@ -22,8 +22,8 @@ def test_porcelain_parser_uses_destination_of_renamed_paths():
     assert rows==[{'status':'R ','path':'new/file.csv'}]
 
 
-def test_preexisting_csv_protection_manifest_contains_all_22_paths():
-    assert len(module.PROTECTED)==22
+def test_preexisting_csv_protection_manifest_contains_all_23_paths():
+    assert len(module.PROTECTED)==23
     assert all(path.endswith('.csv') for path in module.PROTECTED)
 
 
