@@ -294,10 +294,10 @@ def main() -> None:
                         "frame": frame,
                         "rotor": key,
                         "stop_end": label,
-                        "component": spindle.name,
+                        "component": flag.name,
                         "aabb_separation_mm": [round(value, 6) for value in delta],
                     }
-                if aabb_overlap(spindle_bounds, pad_bounds):
+                if aabb_overlap(flag_bounds, pad_bounds):
                     frame_candidates += 1
                     aabb_stop_candidates += 1
                     frame_exact += 1
