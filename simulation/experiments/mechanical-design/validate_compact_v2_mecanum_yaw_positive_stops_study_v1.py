@@ -65,7 +65,7 @@ def box_mesh(name: str, center_mm: tuple[float, float, float], dims_mm: tuple[fl
             (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1),
         )
     ]
-    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 5)]
+    faces = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(vertices, [], faces)
     mesh.update()
