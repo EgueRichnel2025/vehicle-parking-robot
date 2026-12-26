@@ -55,6 +55,10 @@ The modified parts retain positive AABB separation from the selected drive and u
 
 A separate 54-case analytical screen examines six hypothetical yaw torque inputs and nine dog section variants. For the present 4 × 2 mm dog, the nominal cantilever-root bending proxy is 118.3 MPa at 1 Nm, 591.3 MPa at 5 Nm and 1,182.7 MPa at 10 Nm. These are sensitivity results only; the yaw torque is not specified, no material allowable is selected and the model is not FEA. The result points to the dog root section as a critical follow-up, but does not select a new geometry. See `compact-v2-mecanum-yaw-stop-torque-sensitivity-v1.md`.
 
+## CAD section variants and static comparison follow-on
+
+The 6 × 3 mm and 8 × 4 mm dog sections have now been regenerated as separate Blender scenes and independently validated. Both preserve the nominal 0.25 mm tangential gap, show no stop interference over the 181-frame packaging scenario, and block 1° prohibited overtravel on all eight modules. Their static section sensitivity is compared against this 4 × 2 mm baseline in `compact-v2-mecanum-yaw-stop-cad-variants-v1.md`. Neither larger section is selected or structurally rated.
+
 ## Limits and unresolved design work
 
 - The 0–90° travel remains an inherited simulation scenario; the required operating range and end angles still need a system-level definition.
