@@ -12,3 +12,18 @@ __all__ = [
     "ImuSensorConfig", "ExternalPoseSensorConfig",
     "DualPlatformLinkEmulator", "PlatformLinkEmulatorConfig",
 ]
+
+from .vehicle_support import (
+    SupportPoint,
+    SupportReaction,
+    VehicleAcceleration,
+    VehicleLoadCase,
+    VehicleSupportResult,
+    calculate_vehicle_support,
+    four_corner_supports,
+)
+
+__all__ += [
+    "SupportPoint", "SupportReaction", "VehicleAcceleration", "VehicleLoadCase",
+    "VehicleSupportResult", "calculate_vehicle_support", "four_corner_supports",
+]
