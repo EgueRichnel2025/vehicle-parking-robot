@@ -141,3 +141,26 @@ def test_flange_relocation_sensitivity_rejects_two_naive_axis_geometry_routes():
         6.0911411, abs=1e-5,
     )
     assert all(row["neither_route_is_cad_validated"] for row in routes)
+
+
+def test_axial_width_sweep_finds_narrower_geometric_candidates_without_changing_tread_radius():
+    from src.mobility import compact_v2_mecanum_axial_width_sweep
+
+    report = compact_v2_mecanum_axial_width_sweep()
+    assert report["candidate_count"] == 392
+    assert report["nominal_tread_envelope_radius_mm"] == pytest.approx(44.2)
+    assert report["effective_rolling_radius_confirmed"] is False
+    assert report["roller_contact_capacity_validated"] is False
+
+    best = report["best_geometric_candidate_by_clearance"]
+    preferred = best["radial_0.5_axial_0.5"]
+    assert preferred["roller_y_half_span_mm"] == pytest.approx(9.19)
+    assert preferred["roller_axis_length_mm"] == pytest.approx(25.9932453, abs=1e-5)
+    assert preferred["complete_wheel_axial_width_mm"] == pytest.approx(36.7418759, abs=1e-5)
+    assert preferred["minimum_hole_edge_ligament_mm"] >= 3.0
+
+    wider_clearance = best["radial_1.0_axial_0.5"]
+    assert wider_clearance["roller_y_half_span_mm"] == pytest.approx(7.94)
+    assert wider_clearance["complete_wheel_axial_width_mm"] == pytest.approx(34.5910869, abs=1e-5)
+    assert best["radial_2.0_axial_0.5"] is None
+    assert best["radial_2.0_axial_1.0"] is None

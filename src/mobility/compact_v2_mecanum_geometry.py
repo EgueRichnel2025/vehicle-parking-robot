@@ -29,12 +29,16 @@ LEGACY_SMOOTH_WHEEL_OUTER_DIAMETER_MM = 90.0
 LEGACY_SMOOTH_WHEEL_AXIAL_WIDTH_MM = 44.0
 
 
-def _roller_core_half_extent_y_mm() -> float:
+def _roller_core_half_extent_y_mm(
+    y_half_span_mm: float = MECANUM_ROLLER_Y_HALF_SPAN_MM,
+) -> float:
     """Reproduce the packaging builder's 401-station axial-envelope screen."""
     import math
 
     gamma = math.radians(MECANUM_ROLLER_SKEW_ANGLE_DEG)
-    half_length = MECANUM_ROLLER_Y_HALF_SPAN_MM / math.sin(gamma)
+    if not math.isfinite(y_half_span_mm) or y_half_span_mm <= 0.0:
+        raise ValueError("y_half_span_mm must be finite and positive")
+    half_length = y_half_span_mm / math.sin(gamma)
     centreline_radius = MECANUM_TREAD_ENVELOPE_RADIUS_MM - MECANUM_ROLLER_RADIUS_AT_MIDSPAN_MM
     maximum = 0.0
     for index in range(401):
@@ -226,5 +230,98 @@ def compact_v2_mecanum_flange_relocation_sweep() -> dict[str, object]:
         "physical_contact_validation": False,
         "roller_axis_alignment_validated": False,
         "structural_strength_validated": False,
+        "manufacturing_release_authorized": False,
+    }
+
+
+
+def compact_v2_mecanum_axial_width_sweep() -> dict[str, object]:
+    """Screen shorter roller barrels as a route to recessed side plates.
+
+    The nominal tread envelope and roller centreline radius are held fixed.
+    Roller axial half-span is reduced so the side plates can move inward while
+    retaining a specified axial gap to the roller core. This is geometric
+    packaging sensitivity only; no load/contact capacity is inferred.
+    """
+    import math
+
+    gamma = math.radians(MECANUM_ROLLER_SKEW_ANGLE_DEG)
+    centreline_radius = MECANUM_TREAD_ENVELOPE_RADIUS_MM - MECANUM_ROLLER_RADIUS_AT_MIDSPAN_MM
+    roller_half_spans = tuple(
+        round(MECANUM_ROLLER_Y_HALF_SPAN_MM - 0.25 * index, 2)
+        for index in range(49)
+    )
+    radial_clearances = MECANUM_CONTACT_CLEARANCE_SENSITIVITY_MM
+    axial_clearances = (0.5, 1.0)
+    candidates = []
+    best_by_clearance: dict[str, dict[str, object] | None] = {}
+
+    for radial_clearance in radial_clearances:
+        flange_radius = MECANUM_TREAD_ENVELOPE_RADIUS_MM - radial_clearance
+        for axial_clearance in axial_clearances:
+            key = f"radial_{radial_clearance:.1f}_axial_{axial_clearance:.1f}"
+            passing: list[dict[str, object]] = []
+            for y_half_span in roller_half_spans:
+                core_half_extent = _roller_core_half_extent_y_mm(y_half_span)
+                plate_centre_y = (
+                    core_half_extent
+                    + MECANUM_SIDE_PLATE_THICKNESS_MM / 2.0
+                    + axial_clearance
+                )
+                hole_centre_radius = math.hypot(
+                    centreline_radius,
+                    plate_centre_y / math.tan(gamma),
+                )
+                ligament = flange_radius - hole_centre_radius - MECANUM_ROLLER_AXLE_BORE_MM / 2.0
+                candidate = {
+                    "radial_tread_clearance_mm": radial_clearance,
+                    "axial_plate_to_roller_core_clearance_mm": axial_clearance,
+                    "roller_y_half_span_mm": y_half_span,
+                    "roller_axis_length_mm": 2.0 * y_half_span / math.sin(gamma),
+                    "roller_core_half_extent_y_mm": core_half_extent,
+                    "side_plate_centre_y_mm": plate_centre_y,
+                    "side_plate_inner_face_y_mm": plate_centre_y - MECANUM_SIDE_PLATE_THICKNESS_MM / 2.0,
+                    "complete_wheel_axial_width_mm": 2.0 * (plate_centre_y + MECANUM_SIDE_PLATE_THICKNESS_MM / 2.0),
+                    "side_plate_outer_radius_mm": flange_radius,
+                    "maximum_hole_centre_radius_mm": hole_centre_radius,
+                    "minimum_hole_edge_ligament_mm": ligament,
+                    "meets_3mm_geometric_ligament": ligament >= MECANUM_REQUIRED_HOLE_EDGE_LIGAMENT_MM,
+                }
+                candidates.append(candidate)
+                if candidate["meets_3mm_geometric_ligament"]:
+                    passing.append(candidate)
+            best = max(passing, key=lambda row: float(row["roller_y_half_span_mm"])) if passing else None
+            best_by_clearance[key] = best
+
+    return {
+        "study": "compact_v2_mecanum_axial_width_sweep_v1",
+        "status": "GEOMETRIC_PACKAGING_SENSITIVITY_NOT_LOAD_VALIDATED",
+        "nominal_tread_envelope_radius_mm": MECANUM_TREAD_ENVELOPE_RADIUS_MM,
+        "nominal_roller_centreline_radius_mm": centreline_radius,
+        "nominal_roller_y_half_span_mm": MECANUM_ROLLER_Y_HALF_SPAN_MM,
+        "nominal_roller_axis_length_mm": 2.0 * MECANUM_ROLLER_Y_HALF_SPAN_MM / math.sin(gamma),
+        "nominal_complete_wheel_axial_width_mm": 2.0 * (
+            _roller_core_half_extent_y_mm() + MECANUM_SIDE_PLATE_THICKNESS_MM + 0.0
+        ),
+        "required_hole_edge_ligament_mm": MECANUM_REQUIRED_HOLE_EDGE_LIGAMENT_MM,
+        "roller_y_half_span_sweep_mm": list(roller_half_spans),
+        "radial_tread_clearance_sweep_mm": list(radial_clearances),
+        "axial_plate_to_roller_core_clearance_sweep_mm": list(axial_clearances),
+        "candidate_count": len(candidates),
+        "best_geometric_candidate_by_clearance": best_by_clearance,
+        "candidates": candidates,
+        "interpretation": (
+            "The sweep keeps the nominal roller tread envelope and centreline radius fixed while "
+            "shortening the roller axial half-span and moving the side plates inward to preserve "
+            "the requested axial core gap. A geometric pass only means the simplified flange "
+            "radius retains the selected 3 mm hole-edge ligament. Narrower rollers may have less "
+            "contact area and higher contact pressure; bearing, pin, deflection, strength, traction "
+            "and thermal effects are not assessed."
+        ),
+        "effective_rolling_radius_confirmed": False,
+        "roller_contact_capacity_validated": False,
+        "roller_axis_alignment_validated": False,
+        "structural_strength_validated": False,
+        "physical_contact_validation": False,
         "manufacturing_release_authorized": False,
     }
