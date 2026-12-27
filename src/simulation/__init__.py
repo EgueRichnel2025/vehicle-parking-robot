@@ -62,3 +62,14 @@ from .mecanum_drive import (
 __all__ += [
     "MecanumDriveDutyAccumulator", "MecanumDriveDutySummary", "MecanumWheelDriveDuty",
 ]
+
+from .mecanum_roller_pin import (
+    MecanumRollerPinConfig,
+    MecanumRollerPinResult,
+    calculate_mecanum_roller_pin_screen,
+)
+
+__all__ += [
+    "MecanumRollerPinConfig", "MecanumRollerPinResult",
+    "calculate_mecanum_roller_pin_screen",
+]
