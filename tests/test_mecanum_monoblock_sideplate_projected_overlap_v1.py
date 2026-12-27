@@ -60,3 +60,20 @@ def test_authorizations_remain_false():
 
 def test_status_is_geometry_only():
     assert report()["status"] == "PROJECTED_INTERFACE_OVERLAP_PASS_GEOMETRY_ONLY"
+
+
+def test_each_monoblock_triangle_is_classified_by_plate_backing():
+    for row in report()["interfaces"]:
+        classified = (
+            row["fully_backed_monoblock_triangles"]
+            + row["partially_backed_monoblock_triangles"]
+            + row["unbacked_monoblock_triangles"]
+        )
+        assert classified == row["monoblock_triangle_count"]
+
+
+def test_unbacked_area_matches_face_area_minus_projected_overlap():
+    for row in report()["interfaces"]:
+        expected = row["monoblock_planar_area_mm2"] - row["projected_overlap_area_mm2"]
+        assert abs(row["unbacked_monoblock_area_mm2"] - expected) < 1e-6
+        assert row["unbacked_monoblock_area_mm2"] > 0
