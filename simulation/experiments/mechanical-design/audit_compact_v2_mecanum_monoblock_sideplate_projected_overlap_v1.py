@@ -104,7 +104,10 @@ def overlap_area(first, second):
     candidate_pairs = 0
     intersections = 0
     area = 0.0
+    coverage = {"fully_backed_triangles": 0, "partially_backed_triangles": 0,
+                "unbacked_triangles": 0, "unbacked_area_mm2": 0.0}
     for a in first:
+        triangle_covered = 0.0
         for b in second:
             if not bboxes_overlap(a["bbox"], b["bbox"]):
                 continue
@@ -114,8 +117,17 @@ def overlap_area(first, second):
                 intersection_area = abs(signed_area(clipped))
                 if intersection_area > AREA_EPSILON_MM2:
                     area += intersection_area
+                    triangle_covered += intersection_area
                     intersections += 1
-    return area, candidate_pairs, intersections
+        remainder = max(0.0, a["area"] - triangle_covered)
+        coverage["unbacked_area_mm2"] += remainder
+        if triangle_covered <= AREA_EPSILON_MM2:
+            coverage["unbacked_triangles"] += 1
+        elif remainder <= 1e-7:
+            coverage["fully_backed_triangles"] += 1
+        else:
+            coverage["partially_backed_triangles"] += 1
+    return area, candidate_pairs, intersections, coverage
 
 
 def main():
@@ -140,7 +152,7 @@ def main():
         plane = 0.5 * (mono_plane + plate_plane)
         mono_triangles = planar_triangles(monoblock, plane)
         plate_triangles = planar_triangles(plate, plane)
-        area, candidates, intersections = overlap_area(mono_triangles, plate_triangles)
+        area, candidates, intersections, coverage = overlap_area(mono_triangles, plate_triangles)
         mono_area = sum(item["area"] for item in mono_triangles)
         plate_area = sum(item["area"] for item in plate_triangles)
         rows.append({
@@ -157,6 +169,10 @@ def main():
             "side_plate_triangle_count": len(plate_triangles),
             "triangle_bbox_candidate_pairs": candidates,
             "positive_triangle_intersection_pairs": intersections,
+            "fully_backed_monoblock_triangles": coverage["fully_backed_triangles"],
+            "partially_backed_monoblock_triangles": coverage["partially_backed_triangles"],
+            "unbacked_monoblock_triangles": coverage["unbacked_triangles"],
+            "unbacked_monoblock_area_mm2": coverage["unbacked_area_mm2"],
         })
 
     overlap_values = [row["projected_overlap_area_mm2"] for row in rows]
@@ -177,6 +193,10 @@ def main():
             "mean_projected_overlap_area_mm2": sum(overlap_values) / len(overlap_values),
             "minimum_overlap_fraction_of_monoblock_face": min(row["overlap_fraction_of_monoblock_face"] for row in rows),
             "maximum_overlap_fraction_of_monoblock_face": max(row["overlap_fraction_of_monoblock_face"] for row in rows),
+            "minimum_unbacked_monoblock_area_mm2": min(row["unbacked_monoblock_area_mm2"] for row in rows),
+            "maximum_unbacked_monoblock_area_mm2": max(row["unbacked_monoblock_area_mm2"] for row in rows),
+            "total_unbacked_monoblock_triangles": sum(row["unbacked_monoblock_triangles"] for row in rows),
+            "total_partially_backed_monoblock_triangles": sum(row["partially_backed_monoblock_triangles"] for row in rows),
         },
         "interfaces": rows,
         "limitations": [
