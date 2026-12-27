@@ -83,7 +83,11 @@ Le candidat R0,175 mm passe les écrans de géométrie nominale, de paroi et de 
 
 `ROB-02` reste donc `BLOCKED` : la famille Mecanum, le mécanisme d'entraînement, les charges et les interfaces réelles ne sont pas encore arrêtés ni qualifiés. R0,175 mm est conservé comme candidat de géométrie à poursuivre, pas comme rayon de production approuvé. Aucune autorisation structurelle, de fabrication ou d'opération chargée n'est accordée.
 
-## 6. Artefacts et reproduction
+## 6. Ajustement réel clé–mortaise après réouverture
+
+Le contrôle booléen coplanaire présenté ci-dessus ne suffisait pas, à lui seul, pour caractériser le jeu dans les mortaises. Les audits ultérieurs des maillages mâle/femelle réels sont documentés dans `compact-v2-mecanum-key-fit-misalignment-screen-v1.md` (translations XZ) et `compact-v2-mecanum-key-fit-angular-combined-screen-v1.md` (lacet, inclinaisons et combinaisons). Ils confirment l'absence de chevauchement volumique nominal dans les grilles testées, mais restent des écrans géométriques finis et ne qualifient aucune tolérance de fabrication.
+
+## 7. Artefacts et reproduction
 
 - Balayage épaisseur/rayon : `simulation/experiments/mechanical-design/sweep_compact_v2_mecanum_root_radius_local_wall_thickness_v1.py`
 - Rapport de balayage : `simulation/results/compact_v2_mecanum_root_radius_local_wall_thickness_sweep_v1.json`
