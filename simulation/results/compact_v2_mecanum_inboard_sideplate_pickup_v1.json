@@ -1,0 +1,56 @@
+{
+  "audit": "compact_v2_mecanum_inboard_sideplate_pickup_v1",
+  "status": "EXISTING_SIDEPLATE_FAILS_3MM_OUTER_LIGAMENT_SCREEN_FOR_ENLARGED_BORE",
+  "source_study": "simulation/results/compact_v2_mecanum_roller_support_architectures_v1.json",
+  "screening_basis": {
+    "minimum_outer_ligament_mm": 3.0,
+    "existing_3p2mm_hole_passes_minimum_ligament_screen": true,
+    "redesigned_8p0885mm_bore_passes_minimum_ligament_screen": false,
+    "screen_is_geometry_only_not_strength": true
+  },
+  "geometry": {
+    "roller_centreline_radius_mm": 35.2,
+    "side_plate_centre_y_mm": 16.870937945958953,
+    "roller_axis_angle_deg": 45.0,
+    "side_plate_outer_radius_mm": 43.7,
+    "side_plate_hub_bore_diameter_mm": 38.2,
+    "existing_roller_hole_diameter_mm": 3.2,
+    "redesigned_pin_bore_diameter_mm": 8.088530451232796,
+    "tread_envelope_radius_mm": 44.2,
+    "minimum_outer_ligament_mm": 3.0,
+    "roller_axis_offset_in_wheel_plane_mm": 16.870937945958957,
+    "hole_centre_radius_mm": 39.03419715040131,
+    "existing_outer_ligament_mm": 3.065802849598691,
+    "redesigned_outer_ligament_mm": 0.6215376239822934,
+    "redesigned_inner_ligament_mm": 15.889931924784912,
+    "maximum_hole_diameter_at_minimum_ligament_mm": 3.3316056991973824,
+    "required_plate_outer_radius_mm": 46.07846237601771,
+    "required_plate_diameter_mm": 92.15692475203542,
+    "required_radius_excess_beyond_tread_mm": 1.8784623760177084,
+    "required_inward_hole_shift_mm": 2.3784623760177066,
+    "existing_plate_passes_new_bore_screen": false,
+    "material_strength_validated": false,
+    "carrier_load_path_validated": false,
+    "roller_axis_relocation_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "engineering_interpretation": [
+    "The existing 3.2 mm axle hole retains approximately the 3 mm geometric outer-ligament screen.",
+    "The 8.0885 mm redesign bore reduces the outer ligament below the same geometric screen.",
+    "Growing the circular side plate enough to recover a 3 mm ligament would exceed the nominal 44.2 mm tread envelope.",
+    "Moving only the plate hole inward would no longer align it with the straight roller axle; an offset pickup or independent carrier topology would be required."
+  ],
+  "limitations": [
+    "The 3 mm ligament is a geometric screening threshold carried forward from earlier packaging work; it is not a material allowable or strength criterion.",
+    "No stress concentration, plate bending, bearing load, fatigue, bolt group, weld group, fastener preload, contact or nonlinear structural analysis is included.",
+    "No local boss, offset lug, separate spider or carrier is modelled in this audit.",
+    "No roller axis relocation is proposed or authorized."
+  ],
+  "authorizations": {
+    "roller_axis_relocation_authorized": false,
+    "carrier_load_path_validated": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}
