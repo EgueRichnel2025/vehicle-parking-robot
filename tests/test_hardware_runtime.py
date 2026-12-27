@@ -227,6 +227,7 @@ def test_runtime_does_not_advance_mission_on_stale_telemetry_and_latches():
     assert result.cassette_dispatch is not None and result.cassette_dispatch.accepted
     assert all(call[2] is True for call in hardware.cassette_calls if call[0] == "stop")
     assert result.drive_dispatch is not None and result.drive_dispatch.accepted
+    assert result.drive_stop_dispatch is not None and result.drive_stop_dispatch.accepted
     assert len(hardware.wheel_calls) == 2
     before = (len(hardware.wheel_calls), len(hardware.cassette_calls))
     repeated = runtime.step(0.02)
@@ -263,6 +264,10 @@ def test_runtime_drive_failure_attempts_zero_speed_retry_and_latches():
     assert len(hardware.wheel_calls) == 28  # 12 warm-up cycles + failed pair + stop retry
     assert all(all(value == 0.0 for value in speeds.as_dict().values())
                for _, speeds, _ in hardware.wheel_calls[-2:])
+    assert result.drive_stop_dispatch is not None
+    assert result.drive_stop_dispatch.accepted
+    assert result.drive_stop_dispatch.front_ack is not None
+    assert result.drive_stop_dispatch.rear_ack is not None
     assert "paired drive dispatch failed" in result.fault_reason
 
 
