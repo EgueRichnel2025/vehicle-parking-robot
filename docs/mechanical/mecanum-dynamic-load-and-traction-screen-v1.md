@@ -158,11 +158,18 @@ current controller or manufacturer duty curve is available. The short 2.52 s
 loaded window also cannot establish repeated-cycle thermal equilibrium or
 startup/stall capability.
 
-The output-torque conversion currently uses a 44.2 mm scenario radius from
-the mobility profiles. The mechanical packaging study also records a Mecanum
-wheel candidate with an approximately 94 mm outer diameter (47 mm radius).
-That geometry discrepancy is not reconciled here; the reported wheel torque
-must be recalculated after the wheel envelope and contact radius are frozen.
+The traction model uses a 44.2 mm **conditional roller-tread envelope radius**
+from the Mecanum packaging formula. The 47.0 mm value is the outer radius of
+the complete annular side plates (94 mm diameter), not a second measured tread
+radius. A separate contact-geometry audit found that the side-plate rims exceed
+the roller tread envelope by 2.8 mm radially. Because the current flanges are
+full circular rims, they may contact a flat floor before the rollers do. The
+current wheel candidate is therefore blocked for physical rolling-contact
+interpretation, and the 44.2 mm value remains a kinematic scenario parameter,
+not a confirmed effective rolling radius. Do not substitute 47 mm in the
+kinematics: that would treat the flange as the rolling surface rather than
+resolve the interference. Wheel torque, speed and duty estimates remain
+conditional until the flange/tread geometry is corrected and revalidated.
 
 The screen is recorded only in \`TRANSPORT\` and
 \`WAIT_FOR_PARKING_SURFACE\`, when the vehicle is modeled as carried by the
@@ -189,6 +196,7 @@ configuration and trajectory.
 ## Explicit omissions
 
 The present screen does not include:
+- a geometrically compatible floor-contact surface for the current Mecanum CAD candidate (the 47 mm side-plate rim exceeds the 44.2 mm roller tread envelope);
 
 - robot platform self-mass or the distribution of that mass among its wheels;
 - resolved Mecanum roller contact forces and contact-patch friction;
@@ -207,8 +215,7 @@ The present screen does not include:
 Consequently, a passing result is not a physical traction guarantee. The next
 credible engineering step is to establish measured platform mass and wheel
 loads, motor/gearbox torque envelopes, roller contact geometry and friction
-data, then build a coupled roller-contact model with measured friction,
-slip and torque saturation.
+data, resolve the side-plate/roller radial overhang, then build a coupled roller-contact model with measured friction, slip and torque saturation.
 Only after those inputs are validated should this screen be considered for a
 runtime traction limiter or mission interlock.
 

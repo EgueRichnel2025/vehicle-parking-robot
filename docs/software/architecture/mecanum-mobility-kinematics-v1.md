@@ -44,7 +44,7 @@ La fonction de désaturation applique un facteur commun aux quatre vitesses pour
 
 ## Paramètres reliés à la CAO
 
-L'étude de conditionnement Mecanum fournit les centres de roues à `x = ±180 mm`, `y = ±170 mm` et une enveloppe de roulement de `44,2 mm` de rayon. Le profil d'exemple reprend ces nombres comme **paramètres de scénario**, pas comme valeurs mécaniques approuvées.
+L'étude de conditionnement Mecanum fournit les centres de roues à `x = ±180 mm`, `y = ±170 mm` et une enveloppe de galet de `44,2 mm` de rayon. Le profil d'exemple reprend ces nombres comme **paramètres de scénario**, pas comme valeurs mécaniques approuvées. Le contrôle de contact ajouté identifie un bord de flasque de `47 mm` de rayon, soit `2,8 mm` au-delà de l'enveloppe des galets : le rayon effectif de roulement n'est donc pas encore confirmé.
 
 L'étude CAO indique aussi que les flasques portent l'encombrement axial à environ `49,23 mm` et le diamètre à environ `94 mm`, au-delà de l'enveloppe de roue lisse précédente (`44 mm × 90 mm`). L'architecture Mecanum n'est donc pas sélectionnée ni intégrée comme composant libéré.
 
@@ -61,7 +61,7 @@ Les tests vérifient l’algèbre, la cohérence entre la main des rouleaux et l
 ## Limites et portes encore ouvertes
 
 1. Vérifier dans la CAO la direction tangentielle de chaque roue et établir la correspondance exacte entre le signe logiciel, la main du rouleau, l'orientation d'axe et la polarité du moteur.
-2. Résoudre le dépassement d'enveloppe des roues Mecanum et revalider les jeux dans le châssis.
+2. Résoudre le dépassement radial des flasques (`47 mm`) au-delà de l'enveloppe des galets (`44,2 mm`), puis revalider le contact au sol et les jeux dans le châssis.
 3. Sélectionner moteurs, réducteurs, roulements, retenues, freinage et matériaux ; établir les charges et les limites de vitesse/couple.
 4. Ajouter accélération, jerk, saturation de courant/couple, arrêt et comportement en perte de communication.
 5. Intégrer l'odométrie et la boucle de commande, puis vérifier sur un modèle dynamique et des essais physiques.
