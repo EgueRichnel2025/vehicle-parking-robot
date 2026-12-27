@@ -13,6 +13,9 @@ from .contracts import (
 from .ports import (
     BrakeFeedbackPort,
     CassetteDeploymentPort,
+    CassetteDeploymentFeedbackPort,
+    CassetteContactSensorPort,
+    CassetteMotionStopPort,
     EmergencyStopInputPort,
     ExternalPosePort,
     GroundSupportSensorPort,
@@ -32,7 +35,8 @@ from .ports import (
 __all__ = [
     "ActuatorCommand", "CassetteId", "CommandAcknowledgement", "CommandHeader",
     "ExternalPoseSample", "ImuSample", "PlatformId", "TimedReading",
-    "BrakeFeedbackPort", "CassetteDeploymentPort", "EmergencyStopInputPort",
+    "BrakeFeedbackPort", "CassetteDeploymentPort", "CassetteDeploymentFeedbackPort",
+    "CassetteContactSensorPort", "CassetteMotionStopPort", "EmergencyStopInputPort",
     "ExternalPosePort", "GroundSupportSensorPort", "HeightSensorPort",
     "HoldingBrakeActuatorPort", "ImuPort", "LiftActuatorPort", "LoadSensorPort",
     "MechanicalLockActuatorPort", "MechanicalLockFeedbackPort", "MonotonicClockPort",
@@ -44,9 +48,21 @@ from .gateway import (
     DualPlatformDriveGateway,
     FeedbackFreshnessGate,
     FeedbackStatus,
+    CassetteDispatchResult,
+    FourCassetteActuatorGateway,
 )
 
 __all__ += [
     "DriveDispatchResult", "DualPlatformDriveGateway", "FeedbackFreshnessGate",
-    "FeedbackStatus",
+    "FeedbackStatus", "CassetteDispatchResult", "FourCassetteActuatorGateway",
+]
+
+from .telemetry import (
+    MissionTelemetryCollector,
+    MissionTelemetryPorts,
+    TelemetryCollectionResult,
+)
+
+__all__ += [
+    "MissionTelemetryCollector", "MissionTelemetryPorts", "TelemetryCollectionResult",
 ]

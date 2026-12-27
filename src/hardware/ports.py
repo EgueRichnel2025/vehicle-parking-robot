@@ -59,6 +59,25 @@ class HoldingBrakeActuatorPort(Protocol):
 
 
 @runtime_checkable
+class CassetteMotionStopPort(Protocol):
+    """Request a controlled software stop for one cassette axis."""
+
+    def set_motion_stop(
+        self, cassette: CassetteId, command: ActuatorCommand[bool]
+    ) -> CommandAcknowledgement: ...
+
+
+@runtime_checkable
+class CassetteDeploymentFeedbackPort(Protocol):
+    def read_deployment_states(self) -> Mapping[CassetteId, TimedReading[bool]]: ...
+
+
+@runtime_checkable
+class CassetteContactSensorPort(Protocol):
+    def read_contact_states(self) -> Mapping[CassetteId, TimedReading[bool]]: ...
+
+
+@runtime_checkable
 class WheelEncoderPort(Protocol):
     def read_wheel_speeds(self, platform: PlatformId) -> TimedReading[WheelSpeeds]: ...
 
