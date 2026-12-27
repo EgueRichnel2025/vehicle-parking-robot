@@ -6,6 +6,9 @@ from dataclasses import dataclass
 import math
 
 from src.mobility import BodyTwist, Pose2D, WheelSpeeds
+from src.coordination import (
+    DualPlatformSyncStatus, DualPlatformSyncSupervisor, PlatformLinkPacket,
+)
 from src.navigation import (
     LocalizationReading,
     MecanumPoseController,
@@ -40,10 +43,15 @@ class DualPlatformTrajectoryController:
                  maximum_twist_disagreement_m_s: float = 0.06,
                  maximum_yaw_rate_disagreement_rad_s: float = 0.08,
                  localization_filter: PlanarLocalizationFilter | None = None,
-                 localization_health_monitor: LocalizationHealthMonitor | None = None) -> None:
+                 localization_health_monitor: LocalizationHealthMonitor | None = None,
+                 synchronization_supervisor: DualPlatformSyncSupervisor | None = None) -> None:
         self.mobility = mobility
         self.pose_controller = pose_controller or MecanumPoseController()
         self.localization_filter = localization_filter
+        self.synchronization_supervisor = synchronization_supervisor
+        self.synchronization_status: DualPlatformSyncStatus | None = (
+            synchronization_supervisor.last_status if synchronization_supervisor is not None else None
+        )
         self.localization_reading: LocalizationReading | None = None
         if localization_health_monitor is not None and localization_filter is None:
             raise ValueError("a localization health monitor requires a localization filter")
@@ -73,6 +81,9 @@ class DualPlatformTrajectoryController:
     def command(self, target: Pose2D, dt_s: float) -> TrajectoryStep:
         if self.faulted:
             return self.stop(dt_s)
+        if self.synchronization_status is not None and self.synchronization_status.faulted:
+            self._latch_fault("synchronisation plateformes: " + "; ".join(self.synchronization_status.reasons))
+            return self.stop(dt_s)
         front_pose = self.mobility.front.odometry.pose
         rear_pose = self.mobility.rear.odometry.pose
         # Average the two estimates only after pair disagreement has been checked.
@@ -96,6 +107,14 @@ class DualPlatformTrajectoryController:
         tracking = self.pose_controller.update(current_pose, target, current_twist)
         if self.localization_health is not None and self.localization_health.degraded:
             scale = self.localization_health.speed_scale
+            tracking = PoseTrackingResult(
+                BodyTwist(tracking.command.vx_m_s * scale,
+                          tracking.command.vy_m_s * scale,
+                          tracking.command.yaw_rate_rad_s * scale),
+                tracking.position_error_m, tracking.heading_error_rad, tracking.reached,
+            )
+        if self.synchronization_status is not None and self.synchronization_status.degraded:
+            scale = self.synchronization_status.speed_scale
             tracking = PoseTrackingResult(
                 BodyTwist(tracking.command.vx_m_s * scale,
                           tracking.command.vy_m_s * scale,
@@ -145,15 +164,43 @@ class DualPlatformTrajectoryController:
                 break
         return reading
 
+
+    @property
+    def synchronization_healthy(self) -> bool:
+        """Whether a configured communication supervisor permits route progression."""
+        return (self.synchronization_status is None
+                or self.synchronization_status.healthy)
+
+    def observe_links(self, front_packets: tuple[PlatformLinkPacket, ...] = (),
+                      rear_packets: tuple[PlatformLinkPacket, ...] = (),
+                      dt_s: float = 0.02) -> DualPlatformSyncStatus:
+        """Update the paired-link monitor and latch a coordinated stop on fault."""
+        if self.synchronization_supervisor is None:
+            raise RuntimeError("aucun superviseur de synchronisation n'est configuré")
+        self.synchronization_status = self.synchronization_supervisor.update(
+            dt_s, front_packets=front_packets, rear_packets=rear_packets,
+            odometry=self.last_odometry,
+        )
+        if self.synchronization_status.faulted:
+            self._latch_fault("synchronisation plateformes: " +
+                              "; ".join(self.synchronization_status.reasons))
+        return self.synchronization_status
+
     def stop(self, dt_s: float) -> TrajectoryStep:
         """Request a rate-limited stop for both platforms, preserving any fault."""
         tracking = PoseTrackingResult(BodyTwist(), 0.0, 0.0, not self.faulted)
         drive = self.mobility.command(BodyTwist(), dt_s)
         return TrajectoryStep(tracking, drive, self.faulted, self.fault_reason)
 
-    def reset_fault(self, *, feedback_verified: bool = False) -> None:
+    def reset_fault(self, *, feedback_verified: bool = False,
+                    new_command_epoch: int | None = None) -> None:
         if not feedback_verified:
             raise RuntimeError("réarmement refusé sans vérification explicite des retours capteurs")
+        if self.synchronization_supervisor is not None:
+            self.synchronization_supervisor.reset_fault(
+                feedback_verified=feedback_verified, new_command_epoch=new_command_epoch
+            )
+            self.synchronization_status = self.synchronization_supervisor.last_status
         self.fault_reason = ""
         self.last_odometry = None
         retained_pose = (

@@ -158,3 +158,85 @@ def test_fault_reset_preserves_nonzero_world_pose_and_starts_degraded():
     assert trajectory.localization_health is not None
     assert trajectory.localization_health.degraded
     assert trajectory.localization_health.speed_scale == pytest.approx(0.5)
+
+
+def test_platform_link_degradation_scales_both_commands_and_outage_stops_pair():
+    from src.coordination import (
+        DualPlatformSyncConfig, DualPlatformSyncSupervisor, PlatformLinkPacket,
+    )
+
+    geometry = MecanumGeometry(0.0442, 0.18, 0.17)
+    mobility = DualPlatformMobilityController(geometry, geometry,
+        TwistAccelerationLimits(2.0, 2.0), 5.0)
+    supervisor = DualPlatformSyncSupervisor(config=DualPlatformSyncConfig(
+        heartbeat_degraded_after_s=0.04,
+        heartbeat_fault_after_s=0.12,
+        healthy_recovery_samples=1,
+    ))
+    trajectory = DualPlatformTrajectoryController(
+        mobility, synchronization_supervisor=supervisor,
+    )
+    for sequence in range(1, 3):
+        status = trajectory.observe_links(
+            (PlatformLinkPacket("front", sequence, sequence, 0, sequence * 0.02),),
+            (PlatformLinkPacket("rear", sequence, sequence, 0, sequence * 0.02),),
+            0.02,
+        )
+    assert status.healthy
+    target = Pose2D(1.0, 0.25, 0.2)
+    healthy = trajectory.command(target, 0.1)
+
+    degraded = trajectory.observe_links(
+        (PlatformLinkPacket("front", 3, 3, 0, 0.06),), (), 0.05,
+    )
+    assert degraded.degraded
+    slowed = trajectory.command(target, 0.1)
+    assert slowed.drive.front.requested_twist.vx_m_s == pytest.approx(
+        healthy.drive.front.requested_twist.vx_m_s * 0.5)
+    assert slowed.drive.rear.requested_twist == slowed.drive.front.requested_twist
+
+    fault = trajectory.observe_links(
+        (PlatformLinkPacket("front", 4, 4, 0, 0.11),), (), 0.10,
+    )
+    assert fault.faulted
+    stopped = trajectory.command(target, 0.1)
+    assert stopped.faulted
+    assert stopped.drive.front.requested_twist == BodyTwist()
+    assert stopped.drive.rear.requested_twist == BodyTwist()
+
+    with pytest.raises(RuntimeError):
+        trajectory.reset_fault(feedback_verified=True)
+    trajectory.reset_fault(feedback_verified=True, new_command_epoch=1)
+    assert trajectory.synchronization_status is not None
+    assert trajectory.synchronization_status.degraded
+    recovered = trajectory.observe_links(
+        (PlatformLinkPacket("front", 1, 1, 1, 0.22),),
+        (PlatformLinkPacket("rear", 1, 1, 1, 0.22),), 0.02,
+    )
+    assert recovered.healthy
+    assert not trajectory.faulted
+
+
+def test_waypoint_does_not_complete_during_synchronization_degradation():
+    from src.coordination import DualPlatformSyncSupervisor, PlatformLinkPacket
+    from src.navigation import PoseWaypoint, WaypointPathController, PathState
+
+    geometry = MecanumGeometry(0.0442, 0.18, 0.17)
+    mobility = DualPlatformMobilityController(geometry, geometry,
+        TwistAccelerationLimits(1.0, 1.0), 5.0)
+    trajectory = DualPlatformTrajectoryController(
+        mobility, synchronization_supervisor=DualPlatformSyncSupervisor(),
+    )
+    path = WaypointPathController(trajectory, [PoseWaypoint("already_here", Pose2D())])
+    step = path.command(0.1)
+    assert step.trajectory.tracking.reached
+    assert path.state == PathState.RUNNING
+    assert not step.route_complete
+    for sequence in range(1, 6):
+        trajectory.observe_links(
+            (PlatformLinkPacket("front", sequence, sequence, 0, sequence * 0.02),),
+            (PlatformLinkPacket("rear", sequence, sequence, 0, sequence * 0.02),), 0.02,
+        )
+    step = path.command(0.1)
+    assert step.route_complete
+    assert path.state == PathState.COMPLETE
