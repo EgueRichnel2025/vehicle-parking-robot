@@ -352,3 +352,41 @@ def test_runtime_preserves_latest_lock_command_when_mission_raises():
     stop_calls = [call for call in hardware.cassette_calls if call[0] == "stop"]
     assert len(stop_calls) == 4
     assert all(value is True for _, _, value, _ in stop_calls)
+
+
+def test_runtime_latches_and_requests_stops_when_cycle_deadline_is_missed():
+    runtime, hardware = build_runtime()
+    first = runtime.step(0.02)
+    assert first.status == RuntimeStatus.RUNNING
+    before_mission_phase = runtime.mission.phase
+    hardware.advance(0.101)
+    result = runtime.step(0.02)
+    assert result.status == RuntimeStatus.FAULT
+    assert result.telemetry is None
+    assert result.mission is None
+    assert runtime.mission.phase == before_mission_phase
+    assert "cycle deadline missed" in result.fault_reason
+    assert result.cassette_dispatch is not None and result.cassette_dispatch.accepted
+    assert result.drive_dispatch is not None and result.drive_dispatch.accepted
+    stop_calls = [call for call in hardware.cassette_calls if call[0] == "stop"]
+    assert len(stop_calls) >= 4
+    assert all(call[2] is True for call in stop_calls[-4:])
+    assert all(all(value == 0.0 for value in speeds.as_dict().values())
+               for _, speeds, _ in hardware.wheel_calls[-2:])
+
+
+def test_runtime_rejects_non_advancing_monotonic_cycle_clock():
+    runtime, hardware = build_runtime()
+    assert runtime.step(0.02).status == RuntimeStatus.RUNNING
+    result = runtime.step(0.02)
+    assert result.status == RuntimeStatus.FAULT
+    assert "did not advance" in result.fault_reason
+
+
+def test_runtime_requires_positive_cycle_gap_limit():
+    runtime, _hardware = build_runtime()
+    with pytest.raises(ValueError, match="max_cycle_gap_s"):
+        VehicleMissionRuntime(
+            runtime.mission, runtime.telemetry, runtime.cassette_gateway,
+            runtime.drive_gateway, max_cycle_gap_s=0.0,
+        )
