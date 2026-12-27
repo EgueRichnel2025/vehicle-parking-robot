@@ -169,6 +169,12 @@ def collision_screen(first, second):
 def main():
     scenario = InboardSupportCartridgeScenario()
     base = load_base_builder()
+    base_default_roller_axis_length_mm = float(base.ROLLER_LENGTH_MM)
+    # This CAD assembly is the compact axial-width variant, not the default
+    # wider 17.94 mm Y half-span. Reuse the exact variant length from its
+    # support scenario when rebuilding the bored roller shells.
+    base.ROLLER_Y_HALF_SPAN_MM = scenario.roller_axis_length_mm * math.sin(base.GAMMA) / 2.0
+    base.ROLLER_LENGTH_MM = scenario.roller_axis_length_mm
     base.ROLLER_AXLE_BORE_MM = scenario.roller_bore_diameter_mm
     base.ROLLER_AXLE_PIN_MM = scenario.pin_diameter_mm
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE_SCENE))
@@ -327,6 +333,7 @@ def main():
     scene["study"] = "compact_v2_mecanum_inboard_integrated_plane_clipped_candidate_v1"
     scene["study_status"] = status
     scene["axial_standoff_count"] = len(standoffs)
+    scene["roller_axis_length_redesign_mm"] = scenario.roller_axis_length_mm
     scene["roller_bore_redesign_mm"] = scenario.roller_bore_diameter_mm
     scene["roller_pin_redesign_mm"] = scenario.pin_diameter_mm
     scene["replacement_axle_pin_count"] = len(replacement_pins)
@@ -349,6 +356,9 @@ def main():
             "roller_pin_diameter_mm": scenario.pin_diameter_mm,
             "roller_pin_length_mm": pin_length,
             "roller_axis_length_in_support_scenario_mm": scenario.roller_axis_length_mm,
+            "base_builder_default_roller_axis_length_before_variant_override_mm": base_default_roller_axis_length_mm,
+            "rebuilt_roller_axis_length_min_mm": min(float(obj.get("roller_axis_length_mm", -1)) for obj in rollers),
+            "rebuilt_roller_axis_length_max_mm": max(float(obj.get("roller_axis_length_mm", -1)) for obj in rollers),
             "cartridge_outer_diameter_mm": scenario.cartridge_outer_diameter_mm,
             "standoff_start_outer_diameter_mm": STANDOFF_OUTER_DIAMETER_AT_CARTRIDGE_MM,
             "standoff_end_outer_diameter_mm": STANDOFF_OUTER_DIAMETER_AT_PLATE_MM,
