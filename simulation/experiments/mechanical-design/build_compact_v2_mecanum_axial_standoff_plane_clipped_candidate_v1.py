@@ -67,6 +67,7 @@ def make_plane_clipped_tapered_tube(name, start_centre, axis, length_mm, target_
     end_outer_points = []
     end_inner_points = []
     end_stations = []
+    outer_end_stations = []
 
     for index in range(RADIAL_SEGMENTS):
         phi = 2.0 * math.pi * index / RADIAL_SEGMENTS
@@ -89,6 +90,8 @@ def make_plane_clipped_tapered_tube(name, start_centre, axis, length_mm, target_
                 raise ValueError("Plane clipping collapses the standoff wall")
             destination.append(point)
             end_stations.append(station)
+            if destination is end_outer_points:
+                outer_end_stations.append(station)
 
     ordered_points = start_outer_points + start_inner_points + end_outer_points + end_inner_points
     vertices = [tuple(float(value) * 0.001 for value in point) for point in ordered_points]
@@ -112,13 +115,13 @@ def make_plane_clipped_tapered_tube(name, start_centre, axis, length_mm, target_
     end_outer_radial_extent = max(math.hypot(point.x, point.z) for point in end_outer_points)
     max_end_wall = min(
         outer_start + (outer_end - outer_start) * station / length_mm - inner_radius
-        for station in end_stations[:RADIAL_SEGMENTS]
+        for station in outer_end_stations
     )
     obj["topology_role"] = "TAPERED_AXIAL_STANDOFF_WITH_OBLIQUE_PLANE_CUT"
     obj["study_status"] = "PACKAGING_AND_INTERFACE_SCREEN_ONLY_NOT_STRUCTURAL"
     obj["physical_component"] = False
     obj["outer_diameter_at_cartridge_mm"] = outer_start_mm
-    obj["outer_diameter_at_sideplate_axis_mm"] = outer_end_mm
+    obj["outer_diameter_at_sideplate_mm"] = outer_end_mm
     obj["through_bore_diameter_mm"] = bore_mm
     obj["axial_length_mm"] = length_mm
     obj["clipped_end_target_local_y_mm"] = target_y_mm
