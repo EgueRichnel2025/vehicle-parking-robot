@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+"""End-to-end fake-HAL audit of the complete vehicle mission runtime."""
+from __future__ import annotations
+
+import runpy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = runpy.run_path(
+    str(ROOT / "simulation/experiments/mobility/audit_hardware_runtime_closed_loop_v1.py")
+)
+AUDIT_RESULT = AUDIT["run_audit"]()
+
+
+def test_closed_loop_runtime_audit_passes_all_six_scenarios():
+    result = AUDIT_RESULT
+    assert result["all_passed"] is True
+    assert result["scenario_count"] == 6
+    assert result["passed_scenarios"] == 6
+
+
+def test_closed_loop_nominal_mission_reaches_complete_through_runtime():
+    result = AUDIT_RESULT
+    nominal = result["summaries"][0]
+    assert nominal["mission_phase"] == "COMPLETE"
+    assert nominal["runtime_status"] == "RUNNING"
+    assert nominal["lift_state"] == "RETRACTED"
+    assert abs(nominal["completion_time_s"] - 18.6) < 1e-9
+    assert nominal["telemetry_channels"] == 33
+    assert nominal["cassette_command_count"] > 0
+    assert nominal["wheel_command_count"] > 0
+
+
+def test_closed_loop_runtime_latches_faults_and_reports_zero_speed_acknowledgement():
+    result = AUDIT_RESULT
+    fault_cases = result["summaries"][1:]
+    assert all(case["passed"] for case in fault_cases)
+    assert all(case["runtime_status"] == "FAULT" for case in fault_cases)
+    assert all(case["drive_stop_acknowledged_on_fault"] for case in fault_cases)
+
+
+def test_closed_loop_lock_link_and_estop_faults_reach_mission_fault_state():
+    result = AUDIT_RESULT
+    for case in (result["summaries"][1], result["summaries"][2], result["summaries"][5]):
+        assert case["mission_phase"] == "FAULT"
+        assert case["lift_state"] == "FAULT"
+        assert case["lift_lock_commands_preserved"] is True
+
+
+def test_closed_loop_runtime_only_faults_hold_mission_without_advancing_stale_feedback():
+    result = AUDIT_RESULT
+    for case in (result["summaries"][3], result["summaries"][4]):
+        assert case["mission_phase"] == "TRANSPORT"
+        assert case["mission_phase_held_when_runtime_rejects_feedback_or_io"] is True
+        assert case["runtime_status"] == "FAULT"
+        assert case["drive_stop_acknowledged_on_fault"] is True
