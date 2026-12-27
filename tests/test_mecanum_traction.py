@@ -59,6 +59,13 @@ def test_equal_planar_force_share_means_rear_wheels_are_more_utilized_when_rear_
     assert sum(wheel.demanded_longitudinal_force_n for wheel in traction.wheels) == pytest.approx(
         case.mass_kg * acceleration.longitudinal_m_s2
     )
+    assert all(
+        wheel.generalized_drive_effort_n == pytest.approx(
+            case.mass_kg * acceleration.longitudinal_m_s2 / 8.0,
+            abs=1e-8,
+        )
+        for wheel in traction.wheels
+    )
 
 
 def test_lateral_acceleration_reduces_margin_on_unloaded_side(case):
@@ -113,3 +120,76 @@ def test_traction_config_rejects_invalid_friction_coefficients(mu):
 def test_traction_requires_four_wheels_per_platform():
     with pytest.raises(ValueError, match="four wheels"):
         MecanumTractionConfig(wheels_per_platform=3)
+
+
+def test_minimum_norm_allocation_reconstructs_translational_wrench(case):
+    acceleration = VehicleAcceleration(
+        longitudinal_m_s2=0.42,
+        lateral_m_s2=-0.18,
+    )
+    supports = calculate_vehicle_support(case, acceleration)
+    traction = calculate_mecanum_traction(case, supports, acceleration)
+    assert traction.allocated_longitudinal_force_n == pytest.approx(
+        traction.total_longitudinal_demand_n, abs=1e-8
+    )
+    assert traction.allocated_lateral_force_n == pytest.approx(
+        traction.total_lateral_demand_n, abs=1e-8
+    )
+    assert traction.allocated_yaw_moment_nm == pytest.approx(0.0, abs=1e-8)
+    assert traction.allocation_residual_longitudinal_n == pytest.approx(0.0, abs=1e-8)
+    assert traction.allocation_residual_lateral_n == pytest.approx(0.0, abs=1e-8)
+    assert len({round(wheel.generalized_drive_effort_n, 9)
+                for wheel in traction.wheels}) > 1
+    assert sum(wheel.demanded_yaw_moment_nm for wheel in traction.wheels) == pytest.approx(
+        0.0, abs=1e-8
+    )
+
+
+def test_minimum_norm_allocation_reconstructs_yaw_moment_using_both_platforms(case):
+    acceleration = VehicleAcceleration()
+    supports = calculate_vehicle_support(case, acceleration)
+    traction = calculate_mecanum_traction(
+        case, supports, acceleration, yaw_moment_nm=2_500.0,
+    )
+    assert traction.allocated_longitudinal_force_n == pytest.approx(0.0, abs=1e-8)
+    assert traction.allocated_lateral_force_n == pytest.approx(0.0, abs=1e-8)
+    assert traction.allocated_yaw_moment_nm == pytest.approx(2_500.0, abs=1e-7)
+    assert traction.allocation_residual_yaw_moment_nm == pytest.approx(0.0, abs=1e-7)
+    front_efforts = [wheel.generalized_drive_effort_n for wheel in traction.wheels
+                     if wheel.platform == "front"]
+    rear_efforts = [wheel.generalized_drive_effort_n for wheel in traction.wheels
+                    if wheel.platform == "rear"]
+    assert front_efforts != rear_efforts
+    assert max(wheel.wheel_output_torque_nm for wheel in traction.wheels) > 0.0
+
+
+def test_allocated_wheel_output_torque_limit_is_checked_when_supplied(case):
+    acceleration = VehicleAcceleration(longitudinal_m_s2=0.8)
+    supports = calculate_vehicle_support(case, acceleration)
+    traction = calculate_mecanum_traction(
+        case, supports, acceleration,
+        MecanumTractionConfig(max_wheel_output_torque_nm=0.01),
+    )
+    assert traction.torque_limit_configured
+    assert traction.torque_feasible is False
+    assert not traction.feasible
+    assert traction.torque_limiting_wheel
+    assert any(wheel.wheel_torque_margin_nm < 0.0 for wheel in traction.wheels)
+
+
+def test_wheel_output_torque_is_equivalent_effort_times_wheel_radius(case):
+    acceleration = VehicleAcceleration(longitudinal_m_s2=0.3, lateral_m_s2=0.2)
+    supports = calculate_vehicle_support(case, acceleration)
+    traction = calculate_mecanum_traction(case, supports, acceleration)
+    for wheel in traction.wheels:
+        assert wheel.wheel_output_torque_nm == pytest.approx(
+            abs(wheel.generalized_drive_effort_n) * 0.0442
+        )
+        assert wheel.wheel_torque_margin_nm is None
+    assert traction.torque_feasible is None
+    assert not traction.torque_limit_configured
+
+
+def test_traction_config_rejects_invalid_platform_geometry():
+    with pytest.raises(TypeError, match="MecanumGeometry"):
+        MecanumTractionConfig(platform_geometry="not geometry")
