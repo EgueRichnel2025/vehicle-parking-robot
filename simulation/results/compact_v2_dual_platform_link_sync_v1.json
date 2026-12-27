@@ -1,0 +1,171 @@
+{
+  "scenario": "compact_v2_dual_platform_link_sync_v1",
+  "sample_period_s": 0.02,
+  "random_seed": 20261227,
+  "results": [
+    {
+      "case": "nominal",
+      "path_state": "COMPLETE",
+      "completed_waypoints": [
+        "approach",
+        "lateral",
+        "final_alignment"
+      ],
+      "faulted": false,
+      "fault_reason": "",
+      "fault_time_s": null,
+      "operator_rearm_time_s": null,
+      "remained_faulted_until_operator_rearm": false,
+      "route_completion_time_s": 6.74,
+      "healthy_samples": 332,
+      "degraded_samples": 6,
+      "maximum_command_sequence_skew": 1,
+      "final_applied_command_sequence_skew": 1,
+      "blocked_waypoint_reach_samples": 0,
+      "final_tracking_reached": true,
+      "final_position_disagreement_m": 0.0013331569801805247,
+      "front_final_pose_m": [
+        0.4071574042678107,
+        0.06363880813215657
+      ],
+      "rear_final_pose_m": [
+        0.40841479355682636,
+        0.06408184279183095
+      ],
+      "health_transitions": [
+        {
+          "time_s": 0.0,
+          "level": "DEGRADED",
+          "reasons": [
+            "t\u00e9l\u00e9m\u00e9trie manquante pour une plateforme"
+          ]
+        },
+        {
+          "time_s": 0.12,
+          "level": "HEALTHY",
+          "reasons": []
+        }
+      ],
+      "final_sync_level": "HEALTHY",
+      "expected_behavior": "both links remain healthy and the route completes"
+    },
+    {
+      "case": "rear_link_delayed",
+      "path_state": "RUNNING",
+      "completed_waypoints": [],
+      "faulted": false,
+      "fault_reason": "",
+      "fault_time_s": null,
+      "operator_rearm_time_s": null,
+      "remained_faulted_until_operator_rearm": false,
+      "route_completion_time_s": null,
+      "healthy_samples": 0,
+      "degraded_samples": 900,
+      "maximum_command_sequence_skew": 6,
+      "final_applied_command_sequence_skew": 6,
+      "blocked_waypoint_reach_samples": 678,
+      "final_tracking_reached": true,
+      "final_position_disagreement_m": 0.0011791345639865856,
+      "front_final_pose_m": [
+        0.22623485661305445,
+        -2.5351491954123616e-05
+      ],
+      "rear_final_pose_m": [
+        0.22741382701000898,
+        -5.676048052596838e-06
+      ],
+      "health_transitions": [
+        {
+          "time_s": 0.0,
+          "level": "DEGRADED",
+          "reasons": [
+            "t\u00e9l\u00e9m\u00e9trie manquante pour une plateforme"
+          ]
+        }
+      ],
+      "final_sync_level": "DEGRADED",
+      "expected_behavior": "rear motor commands lag the front; sequence skew degrades the pair and scales both requested commands"
+    },
+    {
+      "case": "rear_link_outage_rearm",
+      "path_state": "COMPLETE",
+      "completed_waypoints": [
+        "approach",
+        "lateral",
+        "final_alignment"
+      ],
+      "faulted": false,
+      "fault_reason": "",
+      "fault_time_s": 1.26,
+      "operator_rearm_time_s": 2.22,
+      "remained_faulted_until_operator_rearm": true,
+      "route_completion_time_s": 7.92,
+      "healthy_samples": 327,
+      "degraded_samples": 21,
+      "maximum_command_sequence_skew": 60,
+      "final_applied_command_sequence_skew": 0,
+      "blocked_waypoint_reach_samples": 0,
+      "final_tracking_reached": true,
+      "final_position_disagreement_m": 0.00928222797287274,
+      "front_final_pose_m": [
+        0.41248692032149353,
+        0.06360283276171591
+      ],
+      "rear_final_pose_m": [
+        0.40321864042646827,
+        0.06411150154181905
+      ],
+      "health_transitions": [
+        {
+          "time_s": 0.0,
+          "level": "DEGRADED",
+          "reasons": [
+            "t\u00e9l\u00e9m\u00e9trie manquante pour une plateforme"
+          ]
+        },
+        {
+          "time_s": 0.12,
+          "level": "HEALTHY",
+          "reasons": []
+        },
+        {
+          "time_s": 1.08,
+          "level": "DEGRADED",
+          "reasons": [
+            "heartbeat rear vieillissant (0.080 s)",
+            "retard de commande entre plateformes: 3 s\u00e9quences"
+          ]
+        },
+        {
+          "time_s": 1.26,
+          "level": "FAULT",
+          "reasons": [
+            "d\u00e9salignement des commandes: 13 s\u00e9quences"
+          ]
+        },
+        {
+          "time_s": 2.24,
+          "level": "DEGRADED",
+          "reasons": [
+            "t\u00e9l\u00e9m\u00e9trie manquante pour une plateforme"
+          ]
+        },
+        {
+          "time_s": 2.36,
+          "level": "HEALTHY",
+          "reasons": []
+        }
+      ],
+      "final_sync_level": "HEALTHY",
+      "expected_behavior": "rear outage latches a coordinated stop; a local command watchdog stops the disconnected side; reconnection alone does not resume; a new command epoch is explicitly armed"
+    }
+  ],
+  "limitations": [
+    "The link emulator injects software-level latency, bounded jitter, packet loss, duplicate delivery and persistent link availability changes; it is not calibrated to a selected radio, CAN bus, Ethernet stack or controller firmware.",
+    "Per-platform delayed commands are applied to the simulated wheel plants; the 0.15 s local command watchdog is an assumed software model, not an implemented or verified hardware watchdog.",
+    "A heartbeat acknowledges only a monotonically increasing command sequence and epoch; actuator execution is not independently measured by the communication emulator.",
+    "The simulated operator re-arm uses available synthetic encoder feedback as its verification precondition. It does not represent a real operator checklist, safety interlock or hardware reset circuit.",
+    "All stop requests pass through the software acceleration limiter. They are not certified emergency stops and do not establish a real stopping distance.",
+    "The motion plant and odometry remain idealized planar Mecanum models; no physical platform, vehicle load, radio interference or real-time operating system is tested."
+  ]
+}
