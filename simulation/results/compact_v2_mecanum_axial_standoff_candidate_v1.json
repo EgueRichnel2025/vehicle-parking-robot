@@ -1,0 +1,313 @@
+{
+  "audit": "compact_v2_mecanum_axial_standoff_candidate_v1",
+  "status": "AXIAL_STANDOFFS_CLEAR_ROLLERS_AND_HUBS_BUT_SIDEPLATE_EDGE_MARGIN_TIGHT",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_inboard_cartridge_envelope_variant_v1.blend",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_axial_standoff_candidate_v1.blend",
+  "dimensions": {
+    "wheel_assemblies": 8,
+    "rollers": 72,
+    "cartridges": 144,
+    "standoffs": 144,
+    "standoffs_per_wheel": 18,
+    "cartridge_outer_diameter_mm": 12.0,
+    "standoff_start_outer_diameter_mm": 12.0,
+    "standoff_end_outer_diameter_mm": 10.0,
+    "standoff_bore_diameter_mm": 8.088530451232796,
+    "standoff_axial_length_min_mm": 6.491166341582547,
+    "standoff_axial_length_max_mm": 6.491166341582547,
+    "standoff_radial_wall_at_start_mm": 1.9557347743836022,
+    "standoff_radial_wall_at_end_mm": 0.9557347743836022,
+    "roller_end_to_cartridge_inner_face_clearance_mm": 0.25,
+    "cartridge_outer_face_to_sideplate_inner_face_axis_distance_mm": 6.491166341582547,
+    "sideplate_inner_face_y_min_mm": 15.370937995612621,
+    "sideplate_inner_face_y_max_mm": 15.370937995612621,
+    "sideplate_outer_radius_min_mm": 43.700001181904874,
+    "sideplate_outer_radius_max_mm": 43.700001181904874,
+    "minimum_standoff_end_outer_edge_clearance_to_sideplate_mm": 0.2902891511212502,
+    "prior_geometric_ligament_reference_mm": 3.0,
+    "end_outer_edge_margin_passes_prior_3mm_reference": false,
+    "nominal_standoff_end_outer_clearance_to_tread_envelope_mm": 0.7902879692163793
+  },
+  "wheel_layout": [
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "standoff_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "standoff_count": 18
+    }
+  ],
+  "collision_screen": {
+    "method": "world-space AABB broad phase followed by Blender BVHTree surface-overlap test",
+    "roller_screen": {
+      "aabb_candidate_pairs": 288,
+      "intersecting_object_pairs": 0,
+      "collisions": []
+    },
+    "hub_screen": {
+      "aabb_candidate_pairs": 0,
+      "intersecting_object_pairs": 0,
+      "collisions": []
+    },
+    "cartridge_interface_screen": {
+      "aabb_candidate_pairs": 144,
+      "surface_contact_pairs": 140,
+      "interfaces": [
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 00 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 00 | NEG",
+          "surface_intersection_pairs": 76
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 00 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 00 | POS",
+          "surface_intersection_pairs": 37
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 01 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 01 | NEG",
+          "surface_intersection_pairs": 141
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 01 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 01 | POS",
+          "surface_intersection_pairs": 210
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 02 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 02 | NEG",
+          "surface_intersection_pairs": 85
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 02 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 02 | POS",
+          "surface_intersection_pairs": 68
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 03 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 03 | NEG",
+          "surface_intersection_pairs": 182
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 03 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 03 | POS",
+          "surface_intersection_pairs": 115
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 04 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 04 | NEG",
+          "surface_intersection_pairs": 32
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 04 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 04 | POS",
+          "surface_intersection_pairs": 1
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 05 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 05 | NEG",
+          "surface_intersection_pairs": 14
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 05 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 05 | POS",
+          "surface_intersection_pairs": 10
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 06 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 06 | NEG",
+          "surface_intersection_pairs": 114
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 06 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 06 | POS",
+          "surface_intersection_pairs": 183
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 07 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 07 | NEG",
+          "surface_intersection_pairs": 95
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 07 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 07 | POS",
+          "surface_intersection_pairs": 73
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 08 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 08 | NEG",
+          "surface_intersection_pairs": 220
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 08 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 08 | POS",
+          "surface_intersection_pairs": 125
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_right | 00 | NEG",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_right | 00 | NEG",
+          "surface_intersection_pairs": 48
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_right | 00 | POS",
+          "second": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_right | 00 | POS",
+          "surface_intersection_pairs": 73
+        }
+      ]
+    },
+    "sideplate_interface_screen": {
+      "aabb_candidate_pairs": 144,
+      "surface_contact_pairs": 144,
+      "interfaces": [
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 00 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 00 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 01 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 01 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 02 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 02 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 03 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 03 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 04 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 04 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 05 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 05 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 06 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 06 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 07 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 07 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 86
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 08 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_left | 08 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_right | 00 | NEG",
+          "second": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+          "surface_intersection_pairs": 84
+        },
+        {
+          "first": "MECANUM_INBOARD_AXIAL_STANDOFF | Front | front_right | 00 | POS",
+          "second": "MECANUM_SIDE_PLATE | Front | front_right | RIGHT",
+          "surface_intersection_pairs": 84
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Tapered standoffs are ideal hollow envelopes and do not include fillets, fasteners, welds, threads, retainers or a bearing seat design.",
+    "The standoff-to-cartridge and standoff-to-sideplate contacts are intended interfaces; contact area, attachment and preload are not designed.",
+    "The 10 mm sideplate-end diameter leaves only about 0.29 mm to the plate outer edge, below the earlier 3 mm geometric ligament reference; a local plate reinforcement or alternate pickup must be investigated.",
+    "The 0.956 mm minimum radial standoff wall and 0.29 mm plate-edge margin are screening dimensions only and are not strength or fatigue acceptance criteria.",
+    "No stress, stiffness, fatigue, buckling, contact pressure, fastener/weld-group, bearing life or nonlinear analysis is included.",
+    "The 8.0885 mm bore and 7.8885 mm pin remain an illustrative uniform-load, 150 MPa screening scenario, not a material or hardware selection."
+  ],
+  "authorizations": {
+    "bearing_selected": false,
+    "carrier_load_path_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}
