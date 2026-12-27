@@ -71,29 +71,39 @@ There are four floor-contact Mecanum wheels on each platform. The front axle
 reaction is split equally across the four front-platform floor wheels, and the
 rear axle reaction is split equally across the four rear-platform floor wheels.
 
-The demanded planar forces are currently allocated equally across the eight
-wheels:
+The planar force demand and optional yaw-moment demand are allocated over all
+eight wheels using the minimum-norm solution dual to the ideal 45-degree
+Mecanum kinematic matrix. The front/rear platform origins are placed at the
+front/rear support-axle x coordinates from the vehicle load case. For each
+wheel, using its roller hand h_i and global contact coordinates (x_i, y_i),
+the row is:
 
-\`\`\`
-F_x,total = m a_x
-F_y,total = m a_y
-F_x,wheel = F_x,total / 8
-F_y,wheel = F_y,total / 8
-\`\`\`
+A_i = [1, -h_i, -(y_i + h_i x_i)]
+A-transpose times f = [F_x,total, F_y,total, M_z,total]
+f = A times solve(A-transpose times A, [F_x,total, F_y,total, M_z,total])
+
+The resulting wheel effort f_i contributes generalized longitudinal and
+lateral projections F_x,i = f_i and F_y,i = -h_i f_i. These projections
+reproduce the requested body wrench through the kinematic dual; they are not
+resolved roller-contact force vectors. The audit sets M_z = 0 because vehicle
+yaw inertia and a validated yaw-acceleration load case are not available. The
+allocator API accepts an explicit yaw moment for later validated cases.
 
 For each wheel, the effective longitudinal and lateral capacities are
-\(\mu_x N\) and \(\mu_y N\). The utilization is:
+mu_x times N and mu_y times N. The utilization is:
 
-\`\`\`
-utilization = sqrt((F_x,wheel / (mu_x N))^2
-                 + (F_y,wheel / (mu_y N))^2)
+utilization = sqrt((F_x,i / (mu_x N_i))^2 + (F_y,i / (mu_y N_i))^2)
 traction_margin = 1 - utilization
-\`\`\`
+wheel_output_torque = abs(f_i) times wheel_radius
 
-A wheel passes the screen when utilization is at most 1. The current effective
-coefficients are \(\mu_x=0.55\) and \(\mu_y=0.35\). They are illustrative
-sensitivity inputs only; they must be replaced by measured/design-supported
-values for the actual roller, floor, load and operating condition.
+The optional output-torque ceiling is applied only when a verified wheel-side
+torque limit is supplied. No such limit is configured in the current audit.
+
+The output-torque conversion currently uses a 44.2 mm scenario radius from
+the mobility profiles. The mechanical packaging study also records a Mecanum
+wheel candidate with an approximately 94 mm outer diameter (47 mm radius).
+That geometry discrepancy is not reconciled here; the reported wheel torque
+must be recalculated after the wheel envelope and contact radius are frozen.
 
 The screen is recorded only in \`TRANSPORT\` and
 \`WAIT_FOR_PARKING_SURFACE\`, when the vehicle is modeled as carried by the
@@ -105,23 +115,28 @@ In the deterministic six-scenario runtime audit:
 
 - all six nominal/fault scenarios pass;
 - the nominal mission completes in approximately 18.60 simulated seconds;
-- the peak supported-phase wheel utilization is approximately 0.118;
-- the minimum supported-phase friction margin is approximately 0.882;
+- the peak supported-phase wheel utilization is approximately 0.231;
+- the minimum supported-phase friction margin is approximately 0.769;
+- the largest equivalent wheel output torque is approximately 3.855 N.m for
+  the 44.2 mm scenario wheel radius; this is not a rated torque comparison;
 - no support-equilibrium loss or friction-ellipse violation is recorded.
 
 The rear platform is the limiting axle in the current candidate case because
-its modeled axle reaction is lower while the simplified force allocation is
-equal across all eight wheels. These figures only describe this particular
-model configuration and trajectory.
+its modeled axle reaction is lower. The kinematic-dual allocation also produces
+different effort magnitudes among wheel positions to satisfy the requested
+zero-yaw-moment wrench. These figures only describe this particular model
+configuration and trajectory.
 
 ## Explicit omissions
 
 The present screen does not include:
 
 - robot platform self-mass or the distribution of that mass among its wheels;
-- detailed Mecanum roller contact geometry and force projection;
-- yaw-moment demand or wheel-by-wheel torque allocation;
-- motor torque/current/thermal limits or drivetrain efficiency;
+- resolved Mecanum roller contact forces and contact-patch friction;
+- nonzero vehicle yaw-moment demand in the closed-loop audit (the API can accept
+  a specified moment, but validated vehicle yaw inertia is not yet available);
+- measured motor/reducer torque-speed curves, motor current/thermal limits and
+  drivetrain efficiency (the current torque output is wheel-side equivalent only);
 - slip emerging from force saturation (the plant still uses a configured fixed
   slip ratio);
 - transient vertical normal-load dynamics, chassis/suspension compliance or
@@ -132,7 +147,8 @@ The present screen does not include:
 Consequently, a passing result is not a physical traction guarantee. The next
 credible engineering step is to establish measured platform mass and wheel
 loads, motor/gearbox torque envelopes, roller contact geometry and friction
-data, then build a coupled wheel-force model with slip and torque saturation.
+data, then build a coupled roller-contact model with measured friction,
+slip and torque saturation.
 Only after those inputs are validated should this screen be considered for a
 runtime traction limiter or mission interlock.
 

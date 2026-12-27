@@ -62,13 +62,27 @@ cassette load channels.
 
 For traction screening, the front axle reaction is divided equally over the
 four floor wheels of the front platform and the rear axle reaction over the
-four floor wheels of the rear platform. The total \(m a_x\) and \(m a_y\)
-demands are each divided equally over all eight Mecanum floor wheels. Each
-wheel is checked against an elliptical longitudinal/lateral capacity using
-illustrative effective coefficients \(\mu_x=0.55\) and \(\mu_y=0.35\).
+four floor wheels of the rear platform. The planar wrench is allocated over all
+eight wheels using the minimum-norm solution dual to the existing 45-degree
+Mecanum kinematic matrix. The front and rear platform origins use the candidate
+support axle coordinates, so their longitudinal separation contributes to
+yaw-moment lever arms.
 
-The screen is an offline audit metric. It does not yet limit motor commands,
-change the mission state, or feed a contact-force solution back into the plant.
+For wheel i, the generalized wrench row is
+A_i = (1, -h_i, -(y_i + h_i x_i)). The allocator solves
+A-transpose times f = (m a_x, m a_y, M_z), with the minimum-norm wheel effort
+vector. The audit currently sets M_z = 0 because a confirmed vehicle yaw
+inertia and a validated yaw-acceleration load case are not available. Each
+wheel's longitudinal/lateral generalized-force projections are checked against
+an elliptical capacity using illustrative coefficients mu_x = 0.55 and
+mu_y = 0.35. Equivalent wheel output torque is recorded as absolute f_i times
+r, using the 44.2 mm scenario wheel radius.
+
+The audit does not configure a maximum wheel-output torque because no verified
+drive motor/reducer torque envelope exists. The torque estimate is therefore
+evidence for later drivetrain sizing, not a torque-limit pass. This screen does
+not yet limit motor commands, change the mission state, or feed a resolved
+roller-contact force solution back into the plant.
 
 ## Scenarios
 
@@ -94,11 +108,15 @@ channels, 20 cassette output fields per complete cycle, and two wheel-actuator
 outputs. All six nominal/fault scenarios pass.
 
 For the nominal case, the supported-phase traction screen reports a peak
-friction-ellipse utilization of approximately **0.118** (rear platform wheels)
-and a minimum margin of approximately **0.882**. No traction-screen violation or
-four-point support-equilibrium loss is observed in these deterministic scenarios.
-The CSV retains the normal force, utilization and margin for each of the eight
-floor wheels on every screened cycle.
+friction-ellipse utilization of approximately **0.231** (rear platform wheels)
+and a minimum margin of approximately **0.769**. The maximum equivalent wheel
+output torque is approximately **3.855 N.m** at the scenario wheel radius; no
+output-torque ceiling is configured, so this is not a motor or gearbox margin.
+No friction-ellipse violation or four-point support-equilibrium loss is
+observed in these deterministic scenarios. The CSV retains each wheel's
+normal load, generalized drive effort, utilization, margin and equivalent
+output torque for every screened cycle, along with wrench reconstruction
+residuals.
 
 These are repeatable software-model results, not real-time performance claims,
 measured friction values, or evidence of physical traction.
@@ -116,11 +134,13 @@ measured friction values, or evidence of physical traction.
 - The full candidate vehicle load is applied during the \`LIFTING\` phase as an
   idealized support assumption; actual contact and lifting progression are not
   represented.
-- Traction force is shared equally across the eight floor wheels. The screen
-  omits robot self-mass, yaw-moment allocation, detailed Mecanum roller-force
-  projection, roller anisotropy, local floor conditions and transient normal-load
-  dynamics. The effective friction coefficients are placeholders, not measured
-  floor/roller/tire data.
+- The allocator solves the minimum-norm dual of the ideal 45-degree Mecanum
+  kinematic matrix. Its generalized force projections are not a resolved
+  roller-contact force model. The audit's requested yaw moment is zero because
+  vehicle yaw inertia is not established. Robot self-mass, measured drivetrain
+  torque-speed curves, roller anisotropy, local floor conditions and transient
+  normal-load dynamics remain omitted. The effective friction coefficients are
+  placeholders, not measured floor/roller/tire data.
 - Cassette deployment, height, contact and ground-support progression remain
   synthetic. Underbody clearance and parking-surface suitability are supplied
   as simulated flags rather than independently measured production inputs.
