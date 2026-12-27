@@ -6,7 +6,12 @@ from dataclasses import dataclass
 import math
 
 from src.mobility import BodyTwist, Pose2D, WheelSpeeds
-from src.navigation import MecanumPoseController, PoseTrackingResult
+from src.navigation import (
+    LocalizationReading,
+    MecanumPoseController,
+    PlanarLocalizationFilter,
+    PoseTrackingResult,
+)
 from .dual_platform_mobility import DualPlatformDriveCommand, DualPlatformMobilityController, DualPlatformOdometry
 
 
@@ -31,9 +36,12 @@ class DualPlatformTrajectoryController:
                  maximum_position_disagreement_m: float = 0.04,
                  maximum_heading_disagreement_rad: float = math.radians(4.0),
                  maximum_twist_disagreement_m_s: float = 0.06,
-                 maximum_yaw_rate_disagreement_rad_s: float = 0.08) -> None:
+                 maximum_yaw_rate_disagreement_rad_s: float = 0.08,
+                 localization_filter: PlanarLocalizationFilter | None = None) -> None:
         self.mobility = mobility
         self.pose_controller = pose_controller or MecanumPoseController()
+        self.localization_filter = localization_filter
+        self.localization_reading: LocalizationReading | None = None
         self.thresholds = tuple(float(v) for v in (
             maximum_position_disagreement_m, maximum_heading_disagreement_rad,
             maximum_twist_disagreement_m_s, maximum_yaw_rate_disagreement_rad_s))
@@ -56,7 +64,7 @@ class DualPlatformTrajectoryController:
         front_pose = self.mobility.front.odometry.pose
         rear_pose = self.mobility.rear.odometry.pose
         # Average the two estimates only after pair disagreement has been checked.
-        current = Pose2D((front_pose.x_m + rear_pose.x_m) / 2.0,
+        wheel_average_pose = Pose2D((front_pose.x_m + rear_pose.x_m) / 2.0,
                          (front_pose.y_m + rear_pose.y_m) / 2.0,
                          front_pose.yaw_rad + 0.5 * ((rear_pose.yaw_rad - front_pose.yaw_rad + math.pi) % (2.0 * math.pi) - math.pi))
         if self.last_odometry is None:
@@ -71,17 +79,31 @@ class DualPlatformTrajectoryController:
                 max((front_twist.vy_m_s, rear_twist.vy_m_s), key=abs),
                 max((front_twist.yaw_rate_rad_s, rear_twist.yaw_rate_rad_s), key=abs),
             )
-        tracking = self.pose_controller.update(current, target, current_twist)
+        current_pose = (self.localization_reading.pose
+                        if self.localization_reading is not None else wheel_average_pose)
+        tracking = self.pose_controller.update(current_pose, target, current_twist)
         drive = self.mobility.command(tracking.command, dt_s)
         return TrajectoryStep(tracking, drive, False, "")
 
     def observe(self, front_wheels: WheelSpeeds | None, rear_wheels: WheelSpeeds | None,
-                dt_s: float) -> DualPlatformOdometry | None:
+                dt_s: float, *, imu_yaw_rate_rad_s: float | None = None,
+                external_pose: Pose2D | None = None) -> DualPlatformOdometry | None:
         if front_wheels is None or rear_wheels is None:
             self._latch_fault("retour encodeur absent sur une plateforme")
             return None
         reading = self.mobility.observe(front_wheels, rear_wheels, dt_s)
         self.last_odometry = reading
+        if self.localization_filter is not None:
+            front_twist = reading.front.estimate.twist
+            rear_twist = reading.rear.estimate.twist
+            wheel_twist = BodyTwist(
+                0.5 * (front_twist.vx_m_s + rear_twist.vx_m_s),
+                0.5 * (front_twist.vy_m_s + rear_twist.vy_m_s),
+                0.5 * (front_twist.yaw_rate_rad_s + rear_twist.yaw_rate_rad_s),
+            )
+            self.localization_reading = self.localization_filter.update(
+                wheel_twist, dt_s, imu_yaw_rate_rad_s, external_pose
+            )
         limits = self.thresholds
         checks = (
             (reading.displacement_disagreement_m, limits[0], "divergence de position entre plateformes"),
@@ -106,3 +128,6 @@ class DualPlatformTrajectoryController:
             raise RuntimeError("réarmement refusé sans vérification explicite des retours capteurs")
         self.fault_reason = ""
         self.last_odometry = None
+        self.localization_reading = None
+        if self.localization_filter is not None:
+            self.localization_filter.reset()

@@ -98,8 +98,12 @@ class WaypointPathController:
                                 tuple(self.completed), False, False, trajectory_step)
 
     def observe(self, front_wheels: WheelSpeeds | None, rear_wheels: WheelSpeeds | None,
-                dt_s: float):
-        reading = self.trajectory.observe(front_wheels, rear_wheels, dt_s)
+                dt_s: float, *, imu_yaw_rate_rad_s: float | None = None,
+                external_pose: Pose2D | None = None):
+        reading = self.trajectory.observe(
+            front_wheels, rear_wheels, dt_s,
+            imu_yaw_rate_rad_s=imu_yaw_rate_rad_s, external_pose=external_pose,
+        )
         if self.trajectory.faulted:
             self.state = PathState.FAULT
         return reading
