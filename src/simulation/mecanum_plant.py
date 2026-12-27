@@ -160,18 +160,28 @@ class DualMecanumPlant:
         self.randomizer = randomizer
         self.imu_config = imu_config
         self.external_pose_config = external_pose_config
+        self._imu_enabled = True
+        self._external_pose_enabled = True
+
+    def set_sensor_availability(self, *, imu: bool | None = None,
+                                external_pose: bool | None = None) -> None:
+        """Inject a persistent sensor outage/recovery for fault simulations."""
+        if imu is not None:
+            self._imu_enabled = bool(imu)
+        if external_pose is not None:
+            self._external_pose_enabled = bool(external_pose)
 
     def step(self, command: DualPlatformDriveCommand, dt_s: float) -> PlantFeedback:
         front_encoder, front_actual, front_truth, front_yaw_rate = self.front.step(command.front.wheel_speeds, dt_s)
         rear_encoder, rear_actual, rear_truth, rear_yaw_rate = self.rear.step(command.rear.wheel_speeds, dt_s)
         imu = None
-        if self.randomizer.random() >= self.imu_config.dropout_probability:
+        if self._imu_enabled and self.randomizer.random() >= self.imu_config.dropout_probability:
             imu = 0.5 * (front_yaw_rate + rear_yaw_rate) + self.imu_config.gyro_bias_rad_s
             if self.imu_config.gyro_noise_std_rad_s:
                 imu += self.randomizer.gauss(0.0, self.imu_config.gyro_noise_std_rad_s)
 
         external = None
-        if self.randomizer.random() >= self.external_pose_config.dropout_probability:
+        if self._external_pose_enabled and self.randomizer.random() >= self.external_pose_config.dropout_probability:
             external = Pose2D(
                 0.5 * (front_truth.x_m + rear_truth.x_m),
                 0.5 * (front_truth.y_m + rear_truth.y_m),

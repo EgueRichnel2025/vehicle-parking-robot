@@ -97,3 +97,33 @@ def test_sensor_dropout_probabilities_must_be_valid():
         ImuSensorConfig(dropout_probability=1.0)
     with pytest.raises(ValueError):
         ExternalPoseSensorConfig(heading_noise_std_rad=-0.1)
+
+
+def test_plant_supports_persistent_sensor_outage_and_recovery():
+    from src.simulation import ExternalPoseSensorConfig, ImuSensorConfig
+
+    plant = DualMecanumPlant(
+        GEOMETRY, GEOMETRY,
+        MecanumPlantConfig(0.03), MecanumPlantConfig(0.03), seed=101,
+        imu_config=ImuSensorConfig(),
+        external_pose_config=ExternalPoseSensorConfig(),
+    )
+    command = _drive(0.1)
+    healthy = plant.step(command, 0.02)
+    assert healthy.imu_yaw_rate_rad_s is not None
+    assert healthy.external_pose is not None
+
+    plant.set_sensor_availability(imu=False, external_pose=False)
+    outage = plant.step(command, 0.02)
+    assert outage.imu_yaw_rate_rad_s is None
+    assert outage.external_pose is None
+
+    plant.set_sensor_availability(imu=True, external_pose=False)
+    partial = plant.step(command, 0.02)
+    assert partial.imu_yaw_rate_rad_s is not None
+    assert partial.external_pose is None
+
+    plant.set_sensor_availability(imu=True, external_pose=True)
+    recovered = plant.step(command, 0.02)
+    assert recovered.imu_yaw_rate_rad_s is not None
+    assert recovered.external_pose is not None
