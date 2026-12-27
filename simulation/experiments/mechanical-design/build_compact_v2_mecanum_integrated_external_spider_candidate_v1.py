@@ -294,6 +294,8 @@ def main():
             "roller_bore_diameter_mm": scenario.roller_bore_diameter_mm,
             "roller_pin_diameter_mm": scenario.pin_diameter_mm,
             "roller_pin_length_mm": min(float(obj.get("pin_length_mm", -1)) for obj in new_pins),
+            "integrated_roller_axis_length_mm": max(float(obj.get("roller_axis_length_mm", -1)) for obj in rollers),
+            "integrated_roller_bore_diameter_mm": min(float(obj.get("through_bore_diameter_mm", -1)) for obj in rollers),
             "roller_support_span_mm": scenario.support_span_mm,
             "cartridges": len(cartridges),
             "axial_standoffs": len(standoffs),
