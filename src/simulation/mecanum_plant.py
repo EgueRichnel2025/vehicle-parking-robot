@@ -45,6 +45,40 @@ class MecanumPlantConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class ImuSensorConfig:
+    gyro_bias_rad_s: float = 0.0
+    gyro_noise_std_rad_s: float = 0.0
+    dropout_probability: float = 0.0
+
+    def __post_init__(self) -> None:
+        bias = _finite(self.gyro_bias_rad_s, "gyro_bias_rad_s")
+        noise = _finite(self.gyro_noise_std_rad_s, "gyro_noise_std_rad_s")
+        dropout = _finite(self.dropout_probability, "dropout_probability")
+        if noise < 0.0 or not 0.0 <= dropout < 1.0:
+            raise ValueError("IMU noise must be nonnegative and dropout probability in [0, 1)")
+        object.__setattr__(self, "gyro_bias_rad_s", bias)
+        object.__setattr__(self, "gyro_noise_std_rad_s", noise)
+        object.__setattr__(self, "dropout_probability", dropout)
+
+
+@dataclass(frozen=True, slots=True)
+class ExternalPoseSensorConfig:
+    position_noise_std_m: float = 0.0
+    heading_noise_std_rad: float = 0.0
+    dropout_probability: float = 0.0
+
+    def __post_init__(self) -> None:
+        position_noise = _finite(self.position_noise_std_m, "position_noise_std_m")
+        heading_noise = _finite(self.heading_noise_std_rad, "heading_noise_std_rad")
+        dropout = _finite(self.dropout_probability, "dropout_probability")
+        if position_noise < 0.0 or heading_noise < 0.0 or not 0.0 <= dropout < 1.0:
+            raise ValueError("reference noise must be nonnegative and dropout probability in [0, 1)")
+        object.__setattr__(self, "position_noise_std_m", position_noise)
+        object.__setattr__(self, "heading_noise_std_rad", heading_noise)
+        object.__setattr__(self, "dropout_probability", dropout)
+
+
+@dataclass(frozen=True, slots=True)
 class PlantFeedback:
     front_encoder_wheels: WheelSpeeds
     rear_encoder_wheels: WheelSpeeds
@@ -52,6 +86,8 @@ class PlantFeedback:
     rear_true_pose: Pose2D
     front_actual_wheels: WheelSpeeds
     rear_actual_wheels: WheelSpeeds
+    imu_yaw_rate_rad_s: float | None
+    external_pose: Pose2D | None
 
 
 class _SingleMecanumPlant:
@@ -69,7 +105,7 @@ class _SingleMecanumPlant:
     def _zero() -> WheelSpeeds:
         return WheelSpeeds(0.0, 0.0, 0.0, 0.0)
 
-    def step(self, command: WheelSpeeds, dt_s: float) -> tuple[WheelSpeeds, WheelSpeeds, Pose2D]:
+    def step(self, command: WheelSpeeds, dt_s: float) -> tuple[WheelSpeeds, WheelSpeeds, Pose2D, float]:
         dt = _finite(dt_s, "dt_s")
         if dt <= 0.0:
             raise ValueError("dt_s must be greater than zero")
@@ -99,13 +135,14 @@ class _SingleMecanumPlant:
             for name, slip in zip(self.actual.as_dict(), self.config.wheel_slip_ratios, strict=True)
         }
         ground_wheels = WheelSpeeds.from_mapping(ground_values)
+        ground_estimate = self.kinematics.forward(ground_wheels)
         self.truth.update(ground_wheels, dt)
         sigma = self.config.encoder_noise_std_rad_s
         measured = WheelSpeeds.from_mapping({
             name: value + (self.rng.gauss(0.0, sigma) if sigma else 0.0)
             for name, value in self.actual.as_dict().items()
         })
-        return measured, self.actual, self.truth.pose
+        return measured, self.actual, self.truth.pose, ground_estimate.twist.yaw_rate_rad_s
 
 
 class DualMecanumPlant:
@@ -114,13 +151,44 @@ class DualMecanumPlant:
     def __init__(self, front_geometry: MecanumGeometry, rear_geometry: MecanumGeometry,
                  front_config: MecanumPlantConfig = MecanumPlantConfig(),
                  rear_config: MecanumPlantConfig = MecanumPlantConfig(),
-                 seed: int = 20261227) -> None:
+                 seed: int = 20261227,
+                 imu_config: ImuSensorConfig = ImuSensorConfig(),
+                 external_pose_config: ExternalPoseSensorConfig = ExternalPoseSensorConfig()) -> None:
         randomizer = random.Random(seed)
         self.front = _SingleMecanumPlant(front_geometry, front_config, randomizer)
         self.rear = _SingleMecanumPlant(rear_geometry, rear_config, randomizer)
+        self.randomizer = randomizer
+        self.imu_config = imu_config
+        self.external_pose_config = external_pose_config
 
     def step(self, command: DualPlatformDriveCommand, dt_s: float) -> PlantFeedback:
-        front_encoder, front_actual, front_truth = self.front.step(command.front.wheel_speeds, dt_s)
-        rear_encoder, rear_actual, rear_truth = self.rear.step(command.rear.wheel_speeds, dt_s)
+        front_encoder, front_actual, front_truth, front_yaw_rate = self.front.step(command.front.wheel_speeds, dt_s)
+        rear_encoder, rear_actual, rear_truth, rear_yaw_rate = self.rear.step(command.rear.wheel_speeds, dt_s)
+        imu = None
+        if self.randomizer.random() >= self.imu_config.dropout_probability:
+            imu = 0.5 * (front_yaw_rate + rear_yaw_rate) + self.imu_config.gyro_bias_rad_s
+            if self.imu_config.gyro_noise_std_rad_s:
+                imu += self.randomizer.gauss(0.0, self.imu_config.gyro_noise_std_rad_s)
+
+        external = None
+        if self.randomizer.random() >= self.external_pose_config.dropout_probability:
+            external = Pose2D(
+                0.5 * (front_truth.x_m + rear_truth.x_m),
+                0.5 * (front_truth.y_m + rear_truth.y_m),
+                front_truth.yaw_rad + 0.5 * (
+                    (rear_truth.yaw_rad - front_truth.yaw_rad + math.pi) % (2.0 * math.pi) - math.pi
+                ),
+            )
+            if self.external_pose_config.position_noise_std_m:
+                external = Pose2D(
+                    external.x_m + self.randomizer.gauss(0.0, self.external_pose_config.position_noise_std_m),
+                    external.y_m + self.randomizer.gauss(0.0, self.external_pose_config.position_noise_std_m),
+                    external.yaw_rad,
+                )
+            if self.external_pose_config.heading_noise_std_rad:
+                external = Pose2D(
+                    external.x_m, external.y_m,
+                    external.yaw_rad + self.randomizer.gauss(0.0, self.external_pose_config.heading_noise_std_rad),
+                )
         return PlantFeedback(front_encoder, rear_encoder, front_truth, rear_truth,
-                             front_actual, rear_actual)
+                             front_actual, rear_actual, imu, external)

@@ -62,3 +62,38 @@ def test_plant_rejects_invalid_slip_and_invalid_timestep():
     plant = DualMecanumPlant(GEOMETRY, GEOMETRY)
     with pytest.raises(ValueError):
         plant.step(_drive(0.1), 0.0)
+
+
+def test_imu_and_external_pose_sensors_report_bias_noise_and_dropout():
+    from src.simulation import ExternalPoseSensorConfig, ImuSensorConfig
+
+    imu = ImuSensorConfig(gyro_bias_rad_s=0.03, gyro_noise_std_rad_s=0.0)
+    reference = ExternalPoseSensorConfig(position_noise_std_m=0.0,
+                                         heading_noise_std_rad=0.0)
+    plant = DualMecanumPlant(GEOMETRY, GEOMETRY,
+        MecanumPlantConfig(0.03), MecanumPlantConfig(0.03),
+        seed=8, imu_config=imu, external_pose_config=reference)
+    command = _drive(0.1)
+    sample = plant.step(command, 0.02)
+    assert sample.imu_yaw_rate_rad_s == pytest.approx(0.03, abs=1e-10)
+    assert sample.external_pose is not None
+
+    dropout_plant = DualMecanumPlant(GEOMETRY, GEOMETRY,
+        MecanumPlantConfig(0.03), MecanumPlantConfig(0.03),
+        seed=9,
+        imu_config=ImuSensorConfig(dropout_probability=0.9),
+        external_pose_config=ExternalPoseSensorConfig(dropout_probability=0.9))
+    samples = [dropout_plant.step(command, 0.02) for _ in range(100)]
+    assert any(item.imu_yaw_rate_rad_s is None for item in samples)
+    assert any(item.external_pose is None for item in samples)
+    assert any(item.imu_yaw_rate_rad_s is not None for item in samples)
+    assert any(item.external_pose is not None for item in samples)
+
+
+def test_sensor_dropout_probabilities_must_be_valid():
+    from src.simulation import ExternalPoseSensorConfig, ImuSensorConfig
+
+    with pytest.raises(ValueError):
+        ImuSensorConfig(dropout_probability=1.0)
+    with pytest.raises(ValueError):
+        ExternalPoseSensorConfig(heading_noise_std_rad=-0.1)
