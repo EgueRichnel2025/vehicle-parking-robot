@@ -71,3 +71,11 @@ The projected-overlap audit also classifies each tessellated monoblock face tria
 The approximately 80.8631 mm² unbacked area per interface equals the monoblock planar face area minus its projected overlap with the side-plate face mesh. It is not assumed to be a single contiguous region. The per-triangle classification is a geometric coverage diagnostic, not a stress or load-sharing model.
 
 The audit does not yet output a continuous boundary of the unsupported region or propose a bolt pattern. That is the next geometric task: map these facets in local XZ and determine whether any attachment zones can be placed with acceptable edge distance and clearance to the roller and standoff envelopes.
+
+## Unbacked-area centroid
+
+The audit now calculates the area-weighted centroid of the monoblock face area that is not covered by the side-plate face mesh, by subtracting the first moments of all clipped triangle intersections from the original monoblock triangles.
+
+For the first interface the centroid is approximately `(X=+0.0008 mm, Z=-0.0005 mm)`; the 16 interfaces remain symmetric within numerical tolerance. This near-origin centroid indicates that the missing projected support is distributed around the wheel centre rather than being one large isolated patch. The fully unbacked triangles occupy only a small local patch, while most of the uncovered area is represented by partially backed facets around the outer face boundary.
+
+This is still a projected-area centroid, not a contact-pressure centroid. The partial-facet bounding envelope is conservative and must not be treated as the exact outline of the unsupported region.
