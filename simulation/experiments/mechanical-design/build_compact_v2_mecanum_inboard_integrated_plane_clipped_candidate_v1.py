@@ -379,6 +379,7 @@ def main():
             "nominal_standoff_end_outer_clearance_to_tread_envelope_mm": min(end_tread_clearances),
             "maximum_clipped_end_plane_deviation_mm": max(end_plane_deviations),
             "maximum_protrusion_through_sideplate_inner_plane_mm": max(end_plane_protrusions),
+            "minimum_clipped_end_radial_wall_mm": min(float(obj["minimum_radial_wall_at_clipped_end_mm"]) for obj in standoffs),
             "clipped_end_plane_geometry_passes": plane_clip_passes,
             "clipped_end_axial_station_min_mm": min(clipped_end_stations),
             "clipped_end_axial_station_max_mm": max(clipped_end_stations),
