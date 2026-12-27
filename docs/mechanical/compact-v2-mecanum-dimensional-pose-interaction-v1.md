@@ -103,13 +103,23 @@ Les sorties topologiquement incertaines atteignent des volumes numériques élev
 
 ## 6. Limites et disposition
 
-Cette matrice est finie et déterministe ; elle n'est ni une preuve continue, ni une analyse statistique, ni une simulation Monte-Carlo, ni une chaîne de tolérances worst-case. Les points dimensionnels et de pose ne proviennent pas d'un plan de fabrication, d'un choix de matière/procédé ou d'une capacité fournisseur. Les résultats positifs non-manifold et les faibles volumes doivent faire l'objet d'un raffinement numérique spécifique avant toute conclusion sur le contact.
+Cette matrice est finie et déterministe ; elle n'est ni une preuve continue, ni une analyse statistique, ni une simulation Monte-Carlo, ni une chaîne de tolérances worst-case. Les points dimensionnels et de pose ne proviennent pas d'un plan de fabrication, d'un choix de matière/procédé ou d'une capacité fournisseur. Les sorties positives non-manifold du premier passage Exact sont reprises au §7 avec le second moteur Manifold ; les faibles volumes restent des quasi-tangences à traiter avec prudence.
 
 La plaque femelle est traitée comme un solide rigide autour du pivot idéal ; les défauts réels de datums, planéité, perpendicularité, serrage, bridage, déformation et compliance ne sont pas modélisés. Aucun matériau, état de surface, revêtement, bavure, température, force d'insertion, pression de contact, transfert de charge, contrainte, résistance, fatigue, usure, durée de vie ou essai physique n'est étudié.
 
 **Disposition :** l'écran combiné est terminé, mais `ROB-02` reste `BLOCKED`. Aucune tolérance de plan, classe d'ajustement, approbation de fabrication, libération structurelle ou opération chargée n'est accordée.
 
-## 7. Artefacts et reproduction
+
+## 7. Raffinement des sorties Exact non-manifold par le moteur Manifold
+
+Les classifications du tableau précédent correspondent au premier passage `Blender Boolean Exact`. Elles sont maintenant recroisées avec `Blender Boolean Manifold` sur les 140 mêmes cas et les mêmes géométries d'entrée. Le second moteur conserve les 40 intersections Exact déjà fermées, confirme 75 des 76 sorties Exact positives non-manifold comme intersections fermées et requalifie une sortie comme absence de volume. Les 24 cas Exact vides restent vides. Le bilan Manifold est donc de 115 intersections fermées, 25 cas vides et zéro sortie positive encore incertaine.
+
+Parmi les 115 intersections fermées, 19 sont de très faible volume (≤ 0,01 mm³) et restent signalées comme quasi-tangences : 4 cas D0, 11 cas D1 et 4 cas D2. Le volume Exact de certains résultats non-manifold était fortement gonflé (par exemple 289,34 mm³ face à 5,44 mm³ par Manifold). Les mesures Manifold et la traçabilité des deux moteurs sont conservées dans `docs/mechanical/compact-v2-mecanum-independent-boolean-refinement-v1.md` et `simulation/results/compact_v2_mecanum_independent_boolean_refinement_v1.json`.
+
+Le moteur Manifold est également rejoué trois fois sur quatre cas représentatifs : les 12 intersections reproduisent exactement leur classification et leur volume. Ce contrôle reste interne à Blender, pas une certification par un noyau CAO tiers ; aucune tolérance, validation physique ou libération n'est créée. `ROB-02` reste `BLOCKED`.
+
+
+## 8. Artefacts et reproduction
 
 - Script Blender : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_dimensional_pose_interaction_v1.py`
 - Rapport JSON détaillé : `simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json`
