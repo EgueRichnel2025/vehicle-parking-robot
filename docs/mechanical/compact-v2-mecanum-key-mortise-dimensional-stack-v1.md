@@ -83,7 +83,7 @@ Les valeurs de variation sont des points de sensibilité choisis par l'analyste 
 
 Le rayon de congé R0,175 mm suit la déformation radiale/tangentielle du mâle et n'a pas été testé comme cote indépendante. Le relief de bouche femelle reste fixe. Les recouvrements de `0,002 mm` et de jonction de remplissage `0,020 mm` sont uniquement des aides géométriques pour les booléens, pas des jeux ou tolérances physiques.
 
-Cette étude n'assemble pas encore les variations dimensionnelles avec les translations, le lacet et les inclinaisons ; ces sensibilités sont consignées dans les audits précédents et devront être réunies ultérieurement dans une matrice de défauts combinés. Aucun état de surface, bavure, revêtement, effet thermique, déformation élastique, force d'insertion, pression de contact, charge de cisaillement, contrainte, résistance, fatigue, usure ou durée de vie n'est évalué. Aucun essai physique n'a été réalisé.
+La matrice dimensionnelle de ce document est désormais complétée par l’écran combiné avec translation, lacet et inclinaisons : `docs/mechanical/compact-v2-mecanum-dimensional-pose-interaction-v1.md` et `simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json`. Les sorties positives à topologie incertaine restent explicitement hors de toute qualification de fit. Aucun état de surface, bavure, revêtement, effet thermique, déformation élastique, force d'insertion, pression de contact, charge de cisaillement, contrainte, résistance, fatigue, usure ou durée de vie n'est évalué. Aucun essai physique n'a été réalisé.
 
 La scène candidate `.blend` est inchangée : SHA-256 identique avant et après l'audit. `ROB-02` reste `BLOCKED`. Aucune tolérance de plan, classe d'ajustement, approbation de fit, libération structurelle, autorisation de fabrication ou opération chargée n'est accordée.
 
@@ -92,6 +92,7 @@ La scène candidate `.blend` est inchangée : SHA-256 identique avant et après 
 - Audit Blender : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_key_mortise_dimensional_stack_v1.py`
 - Rapport JSON : `simulation/results/compact_v2_mecanum_key_mortise_dimensional_stack_v1.json`
 - Tests : `tests/test_mecanum_key_mortise_dimensional_stack_v1.py`
+- Écran combiné dimensions/pose : `docs/mechanical/compact-v2-mecanum-dimensional-pose-interaction-v1.md` et `simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json`
 - Scène candidate en lecture seule : `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend`
 
 ```bash

@@ -95,7 +95,11 @@ Les cas individuels jusqu'à ±0,10 mm et les empilages opposés laissant 0,05 m
 
 Ces résultats sont des sensibilités géométriques discrètes, pas des tolérances de plan. Ils n'intègrent pas encore dans une même matrice les variations de taille/profondeur avec les translations, le lacet et les inclinaisons ; aucune classe d'ajustement, validation physique ou libération n'en découle. `ROB-02` reste `BLOCKED`.
 
-## 8. Artefacts et reproduction
+## 8. Interaction entre empilages dimensionnels et défauts de pose
+
+Un écran combiné croise cinq états de dimensions/profondeurs avec sept poses de la plaque femelle, soit 140 intersections booléennes exactes sur les quatre gabarits (16 interfaces / 144 clés). Les 140 plaques femelles sont fermées/manifold et vérifiées sur 3 780 rayons (erreur maximale 0,00000331 mm). Le bilan est de 40 intersections volumétriques fermées, 76 sorties positives à topologie incertaine, 24 cas vides et 4 faibles volumes robustes de quasi-tangence. Les jeux nuls restent incertains ; l'empilage latéral −0,01 mm et axial −0,02 mm interfère dans les quatre gabarits au repos et sous ±0,05 mm de translation X. Les poses tournées conduisent pour certains cas à des sorties topologiquement incertaines qui ne sont pas assimilées à des interférences robustes. Les cas nominaux complets reproduisent les intersections de faible volume de l'audit angulaire précédent. Cette matrice finie ne définit aucune tolérance de fabrication et `ROB-02` reste `BLOCKED`. Voir `docs/mechanical/compact-v2-mecanum-dimensional-pose-interaction-v1.md` et `simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json`.
+
+## 9. Artefacts et reproduction
 
 - Balayage épaisseur/rayon : `simulation/experiments/mechanical-design/sweep_compact_v2_mecanum_root_radius_local_wall_thickness_v1.py`
 - Rapport de balayage : `simulation/results/compact_v2_mecanum_root_radius_local_wall_thickness_sweep_v1.json`
