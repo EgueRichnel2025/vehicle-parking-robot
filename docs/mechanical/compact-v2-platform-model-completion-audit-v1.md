@@ -89,3 +89,12 @@ Le jalon P0 est maintenant clos au niveau de la cohérence de modèle : la famil
 Le registre complet, les motifs, les limites et les conditions de réouverture sont dans `docs/decisions/compact-v2-lifting-architecture-baseline-v1.md`; le rapport structuré est `cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json`. L'audit de complétude lit maintenant ce registre et retire le P0 de sa liste des prochaines tâches.
 
 Le P1 devient le prochain blocage : obtenir une métrologie physique du châssis hôte et une base de charges véhicule vérifiée, puis redéfinir le support de pivot, les guidages, les retenues et les verrous positifs. Le gate V5 reste à **0/6** et aucune autorisation de mouvement en charge, de fabrication ou de levage n'est créée par cette décision. Le modèle maître complet reste incomplet.
+
+
+## Mise à jour — audit des entrées P1 (27 décembre 2026)
+
+Le prochain jalon a été audité sans créer un nouveau formulaire : le contrôle réutilise l'entrée métrologique V5 existante et ses validateurs, les audits géométriques, le registre de véhicule et les rapports de charge historiques. Résultat : les 17 définitions métrologiques du membre hôte restent vides (0 observation), aucun échantillon physique, matériau, type de section, permission d'attache ou photo n'est enregistré. Le modèle nominal du longeron provient d'une boîte VTK 560×40×42 mm sans section creuse ni épaisseur de paroi.
+
+Le registre véhicule garde l'Elantra SE 2025 USA comme candidat provisoire, avec une plage de masse de gamme de1 236–1 301kg, masse exacte SE à confirmer, et conflit de longueur 4 676/4 710mm. Aucun GVWR/masse maximale chargée ni pesée d'essieu/roue n'est présent. Le rapport V5 réutilise une hypothèse historique de1 600kg et un effort de4 237,92N par bras ; l'origine est la cassette à rouleaux sous bande de roulement avec coin TR24×5. Cette base n'a pas été réconciliée avec la famille de bras latéral actuellement retenue.
+
+Le rapport `simulation/results/compact_v2_lift_p1_input_readiness_v1.json` maintient explicitement deux portes P1 bloquées : métrologie du longeron robot et base de charges véhicule/contact du flanc du pneu. La note détaillée est `docs/mechanical/compact-v2-lift-p1-input-readiness-v1.md`. Aucun chiffre manquant n'est inféré et aucune autorisation de dimensionnement, FEA, fabrication, mouvement chargé ou levage n'est accordée.

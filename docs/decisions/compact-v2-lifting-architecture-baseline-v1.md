@@ -39,6 +39,12 @@ Réexaminer l'architecture si une mesure physique ou une revue du contact pneu d
 
 Passer au P1 du registre de complétude : réunir le relevé physique du châssis hôte et une base de charges approuvée, puis redéfinir le support de pivot, le guidage et les verrous autour de cette architecture de référence. Tant que les données ne sont pas disponibles, poursuivre uniquement les études de géométrie et d'accès explicitement non structurelles.
 
+## État du jalon suivant — P1 (27 décembre 2026)
+
+L'audit de readiness P1 a été exécuté : `simulation/results/compact_v2_lift_p1_input_readiness_v1.json`. Il confirme que le formulaire de longeron robot contient 17 définitions mais 0/17 observations, sans échantillon physique, type de section, matériau, permissions de fixation ni photos. Le registre véhicule reste provisoire ; la masse exacte SE, la masse maximale chargée et les réactions d'essieu/roue ne sont pas disponibles.
+
+L'audit identifie aussi que la base 1 600 kg / 4 237,92 N / 3 680 N·m provient de l'ancienne cassette de rouleaux sous bande de roulement TR24×5. Elle n'est pas réconciliée au bras latéral relevable/télescopique compact V2 et ne doit pas être utilisée pour le dimensionner. P1 reste bloqué ; le détail des preuves nécessaires est décrit dans `docs/mechanical/compact-v2-lift-p1-input-readiness-v1.md`.
+
 ## Sources internes
 
 - `docs/mechanical/compact-v2-platform-model-completion-audit-v1.md`
