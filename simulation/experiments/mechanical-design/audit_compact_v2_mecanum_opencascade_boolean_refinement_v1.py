@@ -26,6 +26,7 @@ from OCP.StlAPI import StlAPI_Reader
 from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_SHELL, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS, TopoDS_Compound, TopoDS_Shape
+from OCP.collections import List_TopoDS_Shape
 from OCP.gp import gp_Trsf
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -218,6 +219,10 @@ def run(args):
 
     rows = []
     input_rows = []
+    checkpoint_path = Path(args.checkpoint_jsonl).resolve() if args.checkpoint_jsonl else None
+    if checkpoint_path:
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        checkpoint_path.write_text("", encoding="utf-8")
     total_started = time.perf_counter()
     total_processed = 0
     target_cases = sum(
@@ -250,7 +255,6 @@ def run(args):
                 raise RuntimeError(f"Expected one female plate B-Rep solid for {representative}")
             if not male_rebuild["solids_valid"] or not female_rebuild["solids_valid"]:
                 raise RuntimeError(f"B-Rep input validation failed for {representative}")
-            male_compound = make_compound([row["shape"] for row in male_solids])
             female_base = female_solids[0]["shape"]
             male_rel_volume = abs(male_rebuild["total_solid_volume_mm3"] - dimension["male_mesh_volume_mm3"]) / max(dimension["male_mesh_volume_mm3"], 1e-12)
             female_rel_volume = abs(female_rebuild["total_solid_volume_mm3"] - dimension["female_mesh_volume_mm3"]) / max(dimension["female_mesh_volume_mm3"], 1e-12)
@@ -287,22 +291,65 @@ def run(args):
                     if posed_female.IsNull() or not BRepCheck_Analyzer(posed_female).IsValid():
                         raise RuntimeError("Rigidly transformed female B-Rep is invalid")
 
-                    common = BRepAlgoAPI_Common(male_compound, posed_female)
-                    common.SetFuzzyValue(args.boolean_fuzzy_mm)
-                    common.SetRunParallel(False)
-                    common.Build()
-                    if not common.IsDone():
-                        raise RuntimeError("Open CASCADE BRepAlgoAPI_Common did not complete")
-                    result_shape = common.Shape()
-                    if result_shape.IsNull():
-                        raise RuntimeError("Open CASCADE Common returned a null shape after IsDone=True")
-                    result_valid = BRepCheck_Analyzer(result_shape).IsValid()
-                    result_solids = extract_solids(result_shape) if not result_shape.IsNull() else []
+                    # Intersect each of the nine physically separate male key solids with
+                    # the female plate independently. A single Common over their Compound
+                    # can trigger pathological OCCT topology work near tangencies and may
+                    # return invalid / signed-volume components. Keep every key result visible.
+                    result_shapes = []
                     solid_rows = []
-                    for solid in result_solids:
-                        valid = BRepCheck_Analyzer(solid).IsValid()
-                        volume = volume_of_solid(solid)
-                        solid_rows.append({"valid": valid, "volume_mm3": volume})
+                    male_key_results = []
+                    for male_index, male_item in enumerate(male_solids, start=1):
+                        key_boolean_started = time.perf_counter()
+                        print(f"OCCT_KEY_START {pose_case['case_id']} {male_index}/9", flush=True)
+                        common_arguments = List_TopoDS_Shape()
+                        common_arguments.Append(male_item["shape"])
+                        common_tools = List_TopoDS_Shape()
+                        common_tools.Append(posed_female)
+                        common = BRepAlgoAPI_Common()
+                        common.SetArguments(common_arguments)
+                        common.SetTools(common_tools)
+                        # Preserve the shared male/female source B-Reps across all nine
+                        # key operations and all pose cases in this dimension state.
+                        common.SetNonDestructive(True)
+                        common.SetFuzzyValue(args.boolean_fuzzy_mm)
+                        common.SetRunParallel(False)
+                        common.Build()
+                        if not common.IsDone():
+                            raise RuntimeError(f"Open CASCADE Common did not complete for male key solid {male_index}")
+                        key_result_shape = common.Shape()
+                        if key_result_shape.IsNull():
+                            raise RuntimeError(f"Open CASCADE Common returned a null shape for male key solid {male_index}")
+                        key_result_solids = extract_solids(key_result_shape)
+                        key_solid_rows = []
+                        for solid in key_result_solids:
+                            valid = BRepCheck_Analyzer(solid).IsValid()
+                            volume = volume_of_solid(solid)
+                            key_solid_rows.append({"valid": valid, "volume_mm3": volume})
+                            solid_rows.append({"male_key_solid_index": male_index, "valid": valid, "volume_mm3": volume})
+                        key_total_volume = sum(row["volume_mm3"] for row in key_solid_rows)
+                        key_classification = classify_result(key_result_shape, key_result_solids, key_total_volume)
+                        if key_classification == "VOLUMETRIC_INTERFERENCE" and not all(row["valid"] for row in key_solid_rows):
+                            key_classification = "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+                        result_shapes.append(key_result_shape)
+                        key_elapsed = time.perf_counter() - key_boolean_started
+                        male_key_results.append({
+                            "male_key_solid_index": male_index,
+                            "classification": key_classification,
+                            "intersection_volume_mm3": key_total_volume,
+                            "result_solid_components": len(key_solid_rows),
+                            "solid_components": key_solid_rows,
+                            "all_result_solids_valid": all(row["valid"] for row in key_solid_rows),
+                            "elapsed_boolean_seconds": key_elapsed,
+                        })
+                        print(
+                            f"OCCT_KEY_PROGRESS {pose_case['case_id']} {male_index}/9 "
+                            f"{key_classification} V={key_total_volume:.8g} mm3 BRep={key_elapsed:.2f}s",
+                            flush=True,
+                        )
+
+                    result_shape = make_compound(result_shapes)
+                    result_valid = BRepCheck_Analyzer(result_shape).IsValid()
+                    result_solids = extract_solids(result_shape)
                     total_volume = sum(row["volume_mm3"] for row in solid_rows)
                     classification = classify_result(result_shape, result_solids, total_volume)
                     if classification == "VOLUMETRIC_INTERFERENCE" and not all(row["valid"] for row in solid_rows):
@@ -323,6 +370,9 @@ def run(args):
                             "intersection_volume_mm3": total_volume,
                             "result_solid_components": len(solid_rows),
                             "solid_components": solid_rows,
+                            "male_key_boolean_operations": len(male_key_results),
+                            "male_key_results": male_key_results,
+                            "male_key_boolean_elapsed_seconds": sum(row["elapsed_boolean_seconds"] for row in male_key_results),
                             "all_result_solids_valid": all(row["valid"] for row in solid_rows),
                         },
                         "exact_solver": {"classification": exact_ref["classification"], "volume_mm3": exact_volume},
@@ -349,6 +399,9 @@ def run(args):
                         "elapsed_boolean_seconds": time.perf_counter() - boolean_started,
                     }
                 rows.append(result)
+                if checkpoint_path:
+                    with checkpoint_path.open("a", encoding="utf-8") as checkpoint_stream:
+                        checkpoint_stream.write(json.dumps(result, separators=(",", ":")) + "\n")
                 total_processed += 1
                 if total_processed % args.progress_every == 0 or total_processed == target_cases:
                     print(
@@ -377,6 +430,7 @@ def run(args):
             "python_binding_version": importlib.metadata.version("cadquery-ocp"),
             "vtk_dependency_version": importlib.metadata.version("vtk"),
             "algorithm": "BRepAlgoAPI_Common",
+            "boolean_strategy": "one Common per male key solid; empty constructor; SetArguments/SetTools; SetNonDestructive(True); numerical options before one Build()",
             "mesh_reconstruction": "StlAPI_Reader → BRepBuilderAPI_Sewing → BRepBuilderAPI_MakeSolid → ShapeFix_Solid",
             "input_mesh_format": "ASCII STL, 9 decimal places, units mm",
             "sewing_tolerance_mm": args.sewing_tolerance_mm,
@@ -472,6 +526,7 @@ def build_parser():
     parser.add_argument("--max-input-relative-volume-delta", type=float, default=0.001)
     parser.add_argument("--volume-comparison-floor-mm3", type=float, default=1e-8)
     parser.add_argument("--progress-every", type=int, default=10)
+    parser.add_argument("--checkpoint-jsonl", help="Append each completed case as one JSON line to this path; overwritten at run start")
     parser.add_argument("--case-id", action="append", help="Check only a named case_id (repeatable; all templates sharing that id are included)")
     parser.add_argument("--case-limit", type=int, default=0, help="Check only the first N manifest cases; 0 means all")
     return parser

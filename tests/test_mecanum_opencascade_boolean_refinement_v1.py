@@ -118,3 +118,37 @@ def test_candidate_scene_and_release_gate_are_unchanged():
     rob02 = next(row for row in rows if row["id"] == "ROB-02")
     assert rob02["statut"] == "BLOCKED"
     assert "compact_v2_mecanum_opencascade_boolean_refinement_v1.json" in rob02["preuves_et_limites"]
+
+
+RUNNER = ROOT / "simulation/experiments/mechanical-design/audit_compact_v2_mecanum_opencascade_boolean_refinement_v1.py"
+PARTIAL_PER_KEY_REPORT = ROOT / "simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v1.json"
+
+
+def test_updated_runner_uses_non_destructive_per_key_boolean_and_single_build():
+    source = RUNNER.read_text(encoding="utf-8")
+    assert "from OCP.collections import List_TopoDS_Shape" in source
+    assert "for male_index, male_item in enumerate(male_solids, start=1):" in source
+    assert "OCCT_KEY_START" in source and "OCCT_KEY_PROGRESS" in source
+    assert "common = BRepAlgoAPI_Common()" in source
+    assert "common.SetNonDestructive(True)" in source
+    assert "common.SetArguments(common_arguments)" in source
+    assert "common.SetTools(common_tools)" in source
+    assert "BRepAlgoAPI_Common(male_compound, posed_female)" not in source
+    build = source.index("common.Build()")
+    for option in ("common.SetArguments(common_arguments)", "common.SetTools(common_tools)", "common.SetNonDestructive(True)", "common.SetFuzzyValue(args.boolean_fuzzy_mm)", "common.SetRunParallel(False)"):
+        assert source.index(option) < build
+    assert "--checkpoint-jsonl" in source
+
+
+def test_partial_per_key_diagnostic_scope_and_execution_limit_are_explicit():
+    report = json.loads(PARTIAL_PER_KEY_REPORT.read_text(encoding="utf-8"))
+    assert report["status"] == "PARTIAL_OCCT_PER_KEY_DIAGNOSTIC_33_OF_140"
+    assert report["scope"]["matrix_cases_targeted"] == 140
+    assert report["scope"]["cases_completed"] == 33
+    assert report["scope"]["templates_with_completed_cases"] == 1
+    assert report["scope"]["all_nine_key_operations_recorded_per_completed_case"] is True
+    assert len(report["cases"]) == 33
+    assert report["execution_diagnostics"]["first_uncompleted_case_id"] == "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS"
+    assert report["execution_diagnostics"]["classification_of_timed_out_case"] == "UNRESOLVED_EXECUTION_TIMEOUT_NOT_A_GEOMETRIC_CLASSIFICATION"
+    assert report["authorizations"]["all_140_cases_checked"] is False
+    assert report["authorizations"]["manufacturing_release"] is False
