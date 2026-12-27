@@ -95,7 +95,9 @@ def test_individual_motor_limits_are_checked(drive_inputs):
             10.0, 0.85,
             motor_torque_limit_nm=unconstrained.maximum_required_motor_torque_nm * 0.9,
             motor_speed_limit_rpm=unconstrained.maximum_motor_speed_rpm * 0.9,
-            motor_mechanical_power_limit_w=unconstrained.maximum_required_motor_mechanical_power_w * 0.9,
+            motor_mechanical_power_limit_w=(
+                unconstrained.maximum_required_motor_mechanical_power_w * 0.9
+            ),
         ),
     )
     assert result.feasible is False

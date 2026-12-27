@@ -183,11 +183,21 @@ def calculate_mecanum_drive_envelope(
     speed_peak = max(points, key=lambda item: item.motor_speed_rpm)
     power_peak = max(points, key=lambda item: item.required_motor_mechanical_power_w)
     violations: list[str] = []
-    if config.motor_torque_limit_nm is not None and torque_peak.required_motor_torque_nm > config.motor_torque_limit_nm + 1e-12:
+    if (
+        config.motor_torque_limit_nm is not None
+        and torque_peak.required_motor_torque_nm > config.motor_torque_limit_nm + 1e-12
+    ):
         violations.append(f"motor torque exceeded at {torque_peak.wheel_name}")
-    if config.motor_speed_limit_rpm is not None and speed_peak.motor_speed_rpm > config.motor_speed_limit_rpm + 1e-12:
+    if (
+        config.motor_speed_limit_rpm is not None
+        and speed_peak.motor_speed_rpm > config.motor_speed_limit_rpm + 1e-12
+    ):
         violations.append(f"motor speed exceeded at {speed_peak.wheel_name}")
-    if config.motor_mechanical_power_limit_w is not None and power_peak.required_motor_mechanical_power_w > config.motor_mechanical_power_limit_w + 1e-12:
+    if (
+        config.motor_mechanical_power_limit_w is not None
+        and power_peak.required_motor_mechanical_power_w
+        > config.motor_mechanical_power_limit_w + 1e-12
+    ):
         violations.append(f"motor mechanical power exceeded at {power_peak.wheel_name}")
     feasible = None if not config.any_motor_limit_configured else not violations
     reason = (
