@@ -1,0 +1,120 @@
+"""Regression checks for third-kernel Open CASCADE Mecanum Boolean verification."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "simulation/results/compact_v2_mecanum_opencascade_boolean_refinement_v1.json"
+SCENE = ROOT / "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend"
+REGISTER = ROOT / "docs/project/project-task-register-v1.csv"
+
+
+def read_report():
+    return json.loads(REPORT.read_text(encoding="utf-8"))
+
+
+def test_representative_dimension_pose_pilot_scope_is_explicit():
+    report = read_report()
+    assert report["status"] == "OPEN_CASCADE_THIRD_KERNEL_REFINEMENT_PARTIAL_OR_WITH_FAILURES"
+    scope = report["scope"]
+    assert scope["interfaces"] == 16
+    assert scope["unique_mesh_pair_templates"] == 4
+    assert scope["interfaces_covered_by_templates"] == 16
+    assert scope["key_sites"] == 144
+    assert scope["dimension_states"] == 5
+    assert scope["pose_states"] == 7
+    assert scope["cases_checked_by_open_cascade"] == 20
+    assert scope["cases_targeted"] == 20
+    assert len(report["cases"]) == 20
+    assert len({case["case_id"] + "::" + "/".join(case["representative_interface"]) for case in report["cases"]}) == 20
+    assert report["authorizations"]["all_140_cases_checked"] is False
+
+
+def test_third_kernel_inputs_are_reconstructed_as_valid_closed_solids():
+    report = read_report()
+    assert report["kernel"]["name"] == "Open CASCADE Technology"
+    assert report["kernel"]["python_binding_version"] == "8.0.1.2.0"
+    assert report["kernel"]["algorithm"] == "BRepAlgoAPI_Common"
+    assert report["kernel"]["boolean_fuzzy_tolerance_mm"] == 1e-6
+    assert report["source_scene_unchanged"] is True
+    assert report["scope"]["all_input_solids_valid"] is True
+    assert report["scope"]["unique_male_stl_meshes_reconstructed"] == 20
+    assert report["scope"]["unique_female_stl_meshes_reconstructed"] == 20
+    assert report["scope"]["maximum_male_stl_to_brep_relative_volume_delta"] < 0.001
+    assert report["scope"]["maximum_female_stl_to_brep_relative_volume_delta"] < 0.001
+    for item in report["input_reconstruction"]:
+        for side in ("male_rebuild", "female_rebuild"):
+            rebuilt = item[side]
+            assert rebuilt["free_edges"] == 0
+            assert rebuilt["multiple_edges"] == 0
+            assert rebuilt["solids_valid"] is True
+            assert rebuilt["sewn_shells"] > 0
+
+
+def test_every_occt_boolean_is_valid_and_agrees_with_blender_manifold():
+    report = read_report()
+    assert report["counts"]["occt_boolean_failures"] == 0
+    assert report["counts"]["occt_robust_interference_cases"] == 16
+    assert report["counts"]["occt_empty_cases"] == 4
+    assert report["counts"]["manifold_classification_agreements"] == 20
+    assert report["cases_with_classification_disagreement_vs_manifold"] == []
+    for case in report["cases"]:
+        occt = case["open_cascade"]
+        assert occt["kernel_is_done"] is True
+        assert occt["result_valid"] is True
+        assert occt["all_result_solids_valid"] is True
+        assert case["occt_vs_manifold_classification_agreement"] is True
+        if occt["classification"] == "VOLUMETRIC_INTERFERENCE":
+            assert occt["intersection_volume_mm3"] > 0
+            assert occt["result_solid_components"] > 0
+            assert len(occt["solid_components"]) == occt["result_solid_components"]
+            assert all(component["valid"] and component["volume_mm3"] > 0 for component in occt["solid_components"])
+        elif occt["classification"] == "EMPTY_NO_INTERSECTION":
+            assert occt["intersection_volume_mm3"] == 0
+            assert occt["result_solid_components"] == 0
+        else:
+            raise AssertionError(f"Unexpected OCCT classification: {occt['classification']}")
+
+
+def test_volume_comparison_and_scope_counts_are_self_consistent():
+    report = read_report()
+    counts = report["counts"]
+    assert counts["occt_robust_interference_cases"] + counts["occt_empty_cases"] == 20
+    assert counts["occt_contact_or_topology_only_cases"] == 0
+    assert counts["occt_positive_topology_uncertain_cases"] == 0
+    assert counts["occt_robust_interference_cases"] == counts["occt_vs_manifold_positive_shared_cases"]
+    assert counts["occt_vs_manifold_positive_shared_median_volume_delta_mm3"] >= 0
+    assert counts["occt_vs_manifold_positive_shared_maximum_volume_delta_mm3"] >= counts["occt_vs_manifold_positive_shared_median_volume_delta_mm3"]
+    assert report["occt_summary_by_dimension_state"].keys() == {
+        "D0_NOMINAL",
+        "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+        "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+        "D3_NEGATIVE_SIDE_001_AXIAL_002",
+        "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+    }
+    assert sum(row["cases"] for row in report["occt_summary_by_dimension_state"].values()) == 20
+
+
+def test_candidate_scene_and_release_gate_are_unchanged():
+    report = read_report()
+    assert SCENE.is_file()
+    assert report["source_scene_unchanged"] is True
+    assert report["source_scene_sha256"]
+    auth = report["authorizations"]
+    assert auth["third_party_cad_kernel_used"] is True
+    assert auth["all_140_cases_checked"] is False
+    assert auth["all_input_solids_closed_and_valid"] is True
+    assert auth["candidate_scene_unchanged"] is True
+    assert auth["continuous_tolerance_proof"] is False
+    assert auth["drawing_tolerances_selected"] is False
+    assert auth["manufacturing_fit_approved"] is False
+    assert auth["structural_release"] is False
+    assert auth["manufacturing_release"] is False
+    assert auth["loaded_operation_authorized"] is False
+    with REGISTER.open(newline="", encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    rob02 = next(row for row in rows if row["id"] == "ROB-02")
+    assert rob02["statut"] == "BLOCKED"
+    assert "compact_v2_mecanum_opencascade_boolean_refinement_v1.json" in rob02["preuves_et_limites"]

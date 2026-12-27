@@ -1,0 +1,2571 @@
+{
+  "audit": "compact_v2_mecanum_opencascade_boolean_refinement_v1",
+  "status": "OPEN_CASCADE_THIRD_KERNEL_REFINEMENT_PARTIAL_OR_WITH_FAILURES",
+  "kernel": {
+    "name": "Open CASCADE Technology",
+    "python_binding": "cadquery-ocp",
+    "python_binding_version": "8.0.1.2.0",
+    "vtk_dependency_version": "9.6.2",
+    "algorithm": "BRepAlgoAPI_Common",
+    "mesh_reconstruction": "StlAPI_Reader \u2192 BRepBuilderAPI_Sewing \u2192 BRepBuilderAPI_MakeSolid \u2192 ShapeFix_Solid",
+    "input_mesh_format": "ASCII STL, 9 decimal places, units mm",
+    "sewing_tolerance_mm": 1e-06,
+    "boolean_fuzzy_tolerance_mm": 1e-06
+  },
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend",
+  "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_unchanged": true,
+  "source_input_manifest": "/tmp/mecanum-occt-140/manifest.json",
+  "source_input_manifest_sha256": "a82ea38ee245cd0dd371e40ad6079a2c1b07c49de2758c3681e0bee9ba31dbfd",
+  "source_combined_report": "simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json",
+  "source_manifold_report": "simulation/results/compact_v2_mecanum_independent_boolean_refinement_v1.json",
+  "scope": {
+    "interfaces": 16,
+    "unique_mesh_pair_templates": 4,
+    "interfaces_covered_by_templates": 16,
+    "key_sites": 144,
+    "dimension_states": 5,
+    "pose_states": 7,
+    "cases_checked_by_open_cascade": 20,
+    "cases_targeted": 20,
+    "unique_male_stl_meshes_reconstructed": 20,
+    "unique_female_stl_meshes_reconstructed": 20,
+    "all_input_solids_valid": true,
+    "maximum_male_stl_to_brep_relative_volume_delta": 3.0196058642141968e-05,
+    "maximum_female_stl_to_brep_relative_volume_delta": 2.253311249626719e-06
+  },
+  "counts": {
+    "occt_robust_interference_cases": 16,
+    "occt_empty_cases": 4,
+    "occt_contact_or_topology_only_cases": 0,
+    "occt_positive_topology_uncertain_cases": 0,
+    "occt_boolean_failures": 0,
+    "manifold_classification_agreements": 20,
+    "exact_classification_agreements": 11,
+    "occt_vs_manifold_positive_shared_cases": 16,
+    "occt_vs_manifold_positive_shared_median_volume_delta_mm3": 0.0005412254672920724,
+    "occt_vs_manifold_positive_shared_maximum_volume_delta_mm3": 0.0018364594372837217
+  },
+  "occt_summary_by_dimension_state": {
+    "D0_NOMINAL": {
+      "cases": 4,
+      "occt_robust_interferences": 0,
+      "occt_empty_cases": 4,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 0
+    },
+    "D1_SIDE_CLEARANCE_005_AXIAL_ZERO": {
+      "cases": 4,
+      "occt_robust_interferences": 4,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 4
+    },
+    "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO": {
+      "cases": 4,
+      "occt_robust_interferences": 4,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 4
+    },
+    "D3_NEGATIVE_SIDE_001_AXIAL_002": {
+      "cases": 4,
+      "occt_robust_interferences": 4,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 4
+    },
+    "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002": {
+      "cases": 4,
+      "occt_robust_interferences": 4,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 4
+    }
+  },
+  "occt_summary_by_pose_state": {
+    "P0_NOMINAL": {
+      "cases": 8,
+      "occt_robust_interferences": 4,
+      "occt_empty_cases": 4,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 4
+    },
+    "P3_YAW_TILTX_POS_010": {
+      "cases": 12,
+      "occt_robust_interferences": 12,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 0,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 12
+    }
+  },
+  "cases_with_classification_disagreement_vs_manifold": [],
+  "input_reconstruction": [
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "male_stl": "/tmp/mecanum-occt-140/template_1_D0_NOMINAL_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_1_D0_NOMINAL_female_base.stl",
+      "male_stl_sha256": "5234f00d732702af2d8104da78ebb6860b743b5a20dec971c4711fe9a285ac55",
+      "female_stl_sha256": "9920de48a53ee13a685ecce9a9b22179b4a34dd43dc8a21aaa1a9d032b7dfe50",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          15.08123521546051,
+          15.081566997466858,
+          15.081293628564245,
+          15.081410374829536,
+          15.081304221847843,
+          15.081597222616706,
+          15.081642660810157,
+          15.081377509238752,
+          15.081464925107875
+        ],
+        "total_solid_volume_mm3": 135.7328927559425
+      },
+      "female_rebuild": {
+        "input_faces": 7028,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13529.773491371252
+        ],
+        "total_solid_volume_mm3": 13529.773491371252
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 2.2013561190854787e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.5200755591875865e-06,
+      "reconstruction_seconds": 4.622050608999416
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_1_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_1_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "77969015f6ed02c252d4092335a613ff3214161b2076bee2f387bebd46625ca8",
+      "female_stl_sha256": "9c5dc3c70724fb691c31becf66abf98c004190fb0080fefe1f60f7c488846f8c",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.485478041439855,
+          17.485591686681285,
+          17.485669162109932,
+          17.485680803317507,
+          17.485542244578795,
+          17.48568767497842,
+          17.485636079658175,
+          17.485633193923086,
+          17.48568453457153
+        ],
+        "total_solid_volume_mm3": 157.37060342125858
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.588869890255
+        ],
+        "total_solid_volume_mm3": 13552.588869890255
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 1.8577136649900475e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7220121319319135e-06,
+      "reconstruction_seconds": 4.61696171299991
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_1_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_1_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "b6b654c897eb41c7f98cb306010eb79124f26cb2e31fa660574fd52e38142564",
+      "female_stl_sha256": "4695f801cad78539f6bfbd7acfdc4bef92ede131417ac6a0245634cae7db0012",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.94150501447527,
+          17.941749379737004,
+          17.941706489321717,
+          17.94201672427568,
+          17.94197373359354,
+          17.942090153050685,
+          17.942099366541026,
+          17.941836177667206,
+          17.941770638056962
+        ],
+        "total_solid_volume_mm3": 161.47674767671907
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.06095413548
+        ],
+        "total_solid_volume_mm3": 13556.06095413548
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 3.00915913200423e-07,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7073151536898158e-06,
+      "reconstruction_seconds": 4.806184238999776
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_1_D3_NEGATIVE_SIDE_001_AXIAL_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_1_D3_NEGATIVE_SIDE_001_AXIAL_002_female_base.stl",
+      "male_stl_sha256": "2efce03c66884fb020bddddb0e87727dd6cc3e467db8fbdc2a43ba7fa0eec5aa",
+      "female_stl_sha256": "36c8fdf72ee1b2f6bcc2b98d7f8964ebea6b9087d234d590bfd64ba1891b811e",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          18.361522234081942,
+          18.361484582090185,
+          18.36150837041966,
+          18.361603581887,
+          18.361692943968794,
+          18.361616345068434,
+          18.36145537577226,
+          18.36163376669328,
+          18.361683324562158
+        ],
+        "total_solid_volume_mm3": 165.2542005245437
+      },
+      "female_rebuild": {
+        "input_faces": 7262,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.749582632054
+        ],
+        "total_solid_volume_mm3": 13556.749582632054
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 5.283296904787801e-07,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.544515784831613e-06,
+      "reconstruction_seconds": 5.589229418999821
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_1_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_1_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_female_base.stl",
+      "male_stl_sha256": "9929f18811beae74bfc18b21eedaef48c43e1508a4c1dc9a2abb5d7f64118a41",
+      "female_stl_sha256": "7838f46a2a6b0b62a845adaff83037f41bb513fac74c90f1c6a8ce9a2d873825",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.803256762690577,
+          17.80337523975586,
+          17.80345136169621,
+          17.803463211907307,
+          17.8033224168062,
+          17.803470206376872,
+          17.803417676076712,
+          17.803414733793446,
+          17.803467012599555
+        ],
+        "total_solid_volume_mm3": 160.23063862170272
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.588869890255
+        ],
+        "total_solid_volume_mm3": 13552.588869890255
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 3.0196058642141968e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7220121319319135e-06,
+      "reconstruction_seconds": 5.265959673999532
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D0_NOMINAL_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D0_NOMINAL_female_base.stl",
+      "male_stl_sha256": "4dbe59216c7998f973dc41d6c6f0a326bc049668051df8503fcb726153c48205",
+      "female_stl_sha256": "08c76044f0ada6edd414ee992dba7d29fb441ce5fb9c3343b7b3b849b8948af6",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          15.081230498402816,
+          15.08157757253988,
+          15.081321659874922,
+          15.081451423004143,
+          15.081638031781543,
+          15.081597196757386,
+          15.08130508936544,
+          15.081404534837727,
+          15.081547834165699
+        ],
+        "total_solid_volume_mm3": 135.73307384072956
+      },
+      "female_rebuild": {
+        "input_faces": 7032,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13529.756097642048
+        ],
+        "total_solid_volume_mm3": 13529.756097642048
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 1.0715398229671195e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.854468506776873e-06,
+      "reconstruction_seconds": 6.2236056580004515
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "4df625c4bd56e5d76b6f7ad3e0250ebc8f32b35521243d57942f750fdf455ab1",
+      "female_stl_sha256": "009afc000941a2e3c71c55a84cc9929f7effaa27a688a8716fd4dd3febbde786",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.48547851401804,
+          17.48558217420421,
+          17.485670352062282,
+          17.485681235598648,
+          17.485645062623355,
+          17.485687475281523,
+          17.485541807213973,
+          17.485686515832963,
+          17.485552116230973
+        ],
+        "total_solid_volume_mm3": 157.37052525306598
+      },
+      "female_rebuild": {
+        "input_faces": 7270,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.569902250634
+        ],
+        "total_solid_volume_mm3": 13552.569902250634
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 7.5306969072715745e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7280719048780565e-06,
+      "reconstruction_seconds": 4.940808744000606
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "06985540e738dab883d7ef4931c878a34b55f99471f6149d1a92d3a0338dcb97",
+      "female_stl_sha256": "2634079cb001c2620f76de063674b78a67ce57b7a17c6a7f100febe2055c2cbb",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.941499107349955,
+          17.9417461350228,
+          17.94169853620917,
+          17.941784984097342,
+          17.942095966089934,
+          17.941972970508854,
+          17.942009986683413,
+          17.94193822904198,
+          17.94209147556077
+        ],
+        "total_solid_volume_mm3": 161.4768373905642
+      },
+      "female_rebuild": {
+        "input_faces": 7262,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.042082902284
+        ],
+        "total_solid_volume_mm3": 13556.042082902284
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 8.299228540473604e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7027582223013842e-06,
+      "reconstruction_seconds": 5.070142364000276
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D3_NEGATIVE_SIDE_001_AXIAL_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D3_NEGATIVE_SIDE_001_AXIAL_002_female_base.stl",
+      "male_stl_sha256": "5ccc7d9c09d2e4f8fe22be2778aea000076016b9f90aab9902b3cde56529f46f",
+      "female_stl_sha256": "1356f87a945c151b62d1a04ad2fd541b7c871a1eb2b640ce462dcb5e447aac23",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          18.361513066712995,
+          18.36147660256552,
+          18.3615114882489,
+          18.361690405814908,
+          18.361441415591436,
+          18.36169224611865,
+          18.361595154617603,
+          18.36146225882688,
+          18.361617784596564
+        ],
+        "total_solid_volume_mm3": 165.25400042309346
+      },
+      "female_rebuild": {
+        "input_faces": 7258,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.730453583756
+        ],
+        "total_solid_volume_mm3": 13556.730453583756
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 4.472800910352258e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.6185790396276225e-06,
+      "reconstruction_seconds": 5.250759708998885
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_female_base.stl",
+      "male_stl_sha256": "5731384fc2590649e4e1ff8aa2ac3b680ed2e8840cadccc35f15f4f506127f3a",
+      "female_stl_sha256": "6c8d2a448d3e2efea6b1e69d7025bc720b808559f99767a3e47dcec45c24835d",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.803257210671525,
+          17.80336679248052,
+          17.80345253973156,
+          17.803463621126422,
+          17.803426788304215,
+          17.803469970076538,
+          17.80332193901649,
+          17.80346899496513,
+          17.80333215452673
+        ],
+        "total_solid_volume_mm3": 160.23056001089913
+      },
+      "female_rebuild": {
+        "input_faces": 7270,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.569902250634
+        ],
+        "total_solid_volume_mm3": 13552.569902250634
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 1.6442897091072654e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7280719048780565e-06,
+      "reconstruction_seconds": 6.008458473999781
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "male_stl": "/tmp/mecanum-occt-140/template_3_D0_NOMINAL_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_3_D0_NOMINAL_female_base.stl",
+      "male_stl_sha256": "b40b1417aca695cf4234bb4dc31fba36341e41723a980c45566771509e411805",
+      "female_stl_sha256": "0841dbdf621159cfd9718b1b9b9393b4419fbc65caefc2553e3c2c4efeeeadd2",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          15.081499611447912,
+          15.081811381818707,
+          15.081578110747088,
+          15.081712839904792,
+          15.081899852924828,
+          15.081845582107427,
+          15.081662609856044,
+          15.081807830503237,
+          15.08156075007972
+        ],
+        "total_solid_volume_mm3": 135.73537856938975
+      },
+      "female_rebuild": {
+        "input_faces": 7032,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13529.755993236377
+        ],
+        "total_solid_volume_mm3": 13529.755993236377
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 8.433220899874192e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.0749821258575026e-06,
+      "reconstruction_seconds": 5.98056422099944
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_3_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_3_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "11938ed43b454c23921b24c5f58192c87a18f30adccc824fa33aeb10854e5164",
+      "female_stl_sha256": "21e2c329ddb56b400dc96610dcbf954e432cbfb3e3487f0363f7a058cd563241",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.485493085494262,
+          17.485629615327937,
+          17.485668745914943,
+          17.485680407013074,
+          17.48564098159263,
+          17.485699401870804,
+          17.48569440909827,
+          17.485543764688625,
+          17.485545859103926
+        ],
+        "total_solid_volume_mm3": 157.37059627010447
+      },
+      "female_rebuild": {
+        "input_faces": 7272,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.569884131746
+        ],
+        "total_solid_volume_mm3": 13552.569884131746
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 3.019370875922987e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.1751480483543757e-06,
+      "reconstruction_seconds": 4.799345652998454
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_3_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_3_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "da9aa1de27373c46e06fb09eb90713de94ba7504fce5a7d1b617766a2a40d593",
+      "female_stl_sha256": "cf3880e031d31d492f7455b25459944d51c5837149c2f7b3f2c883b21c51fee2",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.94149641364345,
+          17.94174881846475,
+          17.941697393735375,
+          17.941780635427822,
+          17.942089354402984,
+          17.94209645612679,
+          17.942017303909104,
+          17.941947576874398,
+          17.941970729979772
+        ],
+        "total_solid_volume_mm3": 161.47684468256443
+      },
+      "female_rebuild": {
+        "input_faces": 7264,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.042069827641
+        ],
+        "total_solid_volume_mm3": 13556.042069827641
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 1.8480459584266886e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.253311249626719e-06,
+      "reconstruction_seconds": 4.932946192999225
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_3_D3_NEGATIVE_SIDE_001_AXIAL_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_3_D3_NEGATIVE_SIDE_001_AXIAL_002_female_base.stl",
+      "male_stl_sha256": "5726a5b7f656e74f018d748ab9b4aba0d40c108d03dd1f6db40af938ed47cd0d",
+      "female_stl_sha256": "d7df89ff7896c289286784803f772e4106cf22b971285a0884ff4a3e41c7b506",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          18.361547983830825,
+          18.361512026456488,
+          18.361565801263417,
+          18.361705820553393,
+          18.361461909417862,
+          18.361620161284613,
+          18.361614960345364,
+          18.361465719017563,
+          18.361711484721205
+        ],
+        "total_solid_volume_mm3": 165.25420586689074
+      },
+      "female_rebuild": {
+        "input_faces": 7260,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.73047966132
+        ],
+        "total_solid_volume_mm3": 13556.73047966132
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 2.04829258617234e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.183749112892706e-06,
+      "reconstruction_seconds": 4.651708219000284
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_3_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_3_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_female_base.stl",
+      "male_stl_sha256": "ec7d459262d94ebc20f1e3fbc650f7cdfec4873cb085b9e4d8885c2061666814",
+      "female_stl_sha256": "f4ec5c777f50a6922c83a61354a8e25ee6b805114da374af822d6ea076976207",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.80328878189251,
+          17.803429725932457,
+          17.8034656541496,
+          17.80347950821211,
+          17.803439365579486,
+          17.803498847635993,
+          17.80349376413967,
+          17.803340381840403,
+          17.803342420176595
+        ],
+        "total_solid_volume_mm3": 160.2307784495588
+      },
+      "female_rebuild": {
+        "input_faces": 7272,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.569884131746
+        ],
+        "total_solid_volume_mm3": 13552.569884131746
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 2.7055942483658423e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.1751480483543757e-06,
+      "reconstruction_seconds": 5.413645036000162
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "male_stl": "/tmp/mecanum-occt-140/template_4_D0_NOMINAL_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_4_D0_NOMINAL_female_base.stl",
+      "male_stl_sha256": "5800fb712ee9f6b338103155ef30218e3cc13045db3a1daf4e1b463a7438f5dd",
+      "female_stl_sha256": "82852dcbc76e0dac85b680b5bc789e0f6351ab1453b1efaf2163cdcef76c6e09",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          15.081493396989881,
+          15.081790844932751,
+          15.081582784678584,
+          15.08166754693405,
+          15.081561682521583,
+          15.081845494514019,
+          15.081903363426266,
+          15.081717321923255,
+          15.08162466159383
+        ],
+        "total_solid_volume_mm3": 135.73518709751423
+      },
+      "female_rebuild": {
+        "input_faces": 7028,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13529.7733823437
+        ],
+        "total_solid_volume_mm3": 13529.7733823437
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 2.285664005609893e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 2.0003637336586973e-06,
+      "reconstruction_seconds": 5.66182318599931
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_4_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_4_D1_SIDE_CLEARANCE_005_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "0c49fb7048cbb68718aedc60dfccbf07710074f0c9ece2218d3e127ccdb6daa2",
+      "female_stl_sha256": "6ff749b70f08ec0af5abccc556572c0ed3f4ba288037b29ea0c96ddbc0c1eab7",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.485487828573703,
+          17.48561915588273,
+          17.4856827387415,
+          17.485684639646582,
+          17.485546011475233,
+          17.485699339540165,
+          17.485633559106244,
+          17.485674613634103,
+          17.48563690431893
+        ],
+        "total_solid_volume_mm3": 157.3706647909192
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.588712127139
+        ],
+        "total_solid_volume_mm3": 13552.588712127139
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 4.877421471463864e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.975880642592218e-06,
+      "reconstruction_seconds": 5.681147401000999
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_4_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_4_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "472ff24e24682d0ce244c4dcc9e93f34ec5e11c6101c386fcde457b3a9df6c13",
+      "female_stl_sha256": "d86efe46586cd75016637398556ff0c622bf3bb59bc34dfa57df35b4271913b8",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.941500438761913,
+          17.941745539109434,
+          17.941697745251524,
+          17.942017514120174,
+          17.941971507978685,
+          17.94209450124946,
+          17.94209301905246,
+          17.941839886125283,
+          17.94180530130177
+        ],
+        "total_solid_volume_mm3": 161.4767654529507
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.060756240347
+        ],
+        "total_solid_volume_mm3": 13556.060756240347
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 4.404453915408336e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.9279907964295614e-06,
+      "reconstruction_seconds": 5.520370955000544
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_4_D3_NEGATIVE_SIDE_001_AXIAL_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_4_D3_NEGATIVE_SIDE_001_AXIAL_002_female_base.stl",
+      "male_stl_sha256": "bca3eda244161dc2709aebcd817c879077ce3c1c4cb927c1203cffe99d354513",
+      "female_stl_sha256": "f83d2be73008e4ac395528fed2be58d584c7818388de86fd3c7b361d7811afb5",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          18.361538167598663,
+          18.361514291427525,
+          18.36156274489992,
+          18.361623392594495,
+          18.361710168777034,
+          18.361620396695322,
+          18.361470217763618,
+          18.361706093433806,
+          18.36164164778607
+        ],
+        "total_solid_volume_mm3": 165.25438712097645
+      },
+      "female_rebuild": {
+        "input_faces": 7262,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.749466501808
+        ],
+        "total_solid_volume_mm3": 13556.749466501808
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 1.6413870854977056e-05,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.9316082344981603e-06,
+      "reconstruction_seconds": 5.241169506000006
+    },
+    {
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "male_stl": "/tmp/mecanum-occt-140/template_4_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_4_D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002_female_base.stl",
+      "male_stl_sha256": "3a6f5fa1ed6ce22ab551b775c837088896d510d58abbb3f13d2ae5afb3450765",
+      "female_stl_sha256": "ada9c82ac343addda3cf79647ffa6056d33c97e5bff2b8cf25ec5e1416cd3df3",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.803283463342577,
+          17.8034171766579,
+          17.803481916457915,
+          17.803483851709977,
+          17.803343080621953,
+          17.803498818359422,
+          17.803431842036385,
+          17.80347364350876,
+          17.803435248844853
+        ],
+        "total_solid_volume_mm3": 160.23084904153973
+      },
+      "female_rebuild": {
+        "input_faces": 7268,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13552.588712127139
+        ],
+        "total_solid_volume_mm3": 13552.588712127139
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 8.648884210469407e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.975880642592218e-06,
+      "reconstruction_seconds": 5.492492012999719
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "D0_NOMINAL__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.1499999999999999,
+        "tangential_clearance_per_side": 0.1499999999999999,
+        "axial_floor_clearance": 0.19999999999999996
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "EMPTY_NO_INTERSECTION",
+        "intersection_volume_mm3": 0,
+        "result_solid_components": 0,
+        "solid_components": [],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "manifold_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0,
+      "occt_vs_manifold_relative_volume_delta": 0.0,
+      "occt_vs_exact_volume_delta_mm3": 0.0,
+      "elapsed_boolean_seconds": 2.6326331939999363
+    },
+    {
+      "case_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 3.22188803580397,
+        "result_solid_components": 10,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.04707475428585232
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.05407371132118974
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.7086872407733009
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0501439012521706
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.021348572623202982
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.05744418113210543
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3549074134985587
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.8735425896770711
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.04637954816350607
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.0082861230770122
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.2191686567223825
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.2231959789445668
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.001307943140596901,
+      "occt_vs_manifold_relative_volume_delta": 0.0004057907583469951,
+      "occt_vs_exact_volume_delta_mm3": 0.0027193790815873697,
+      "elapsed_boolean_seconds": 3.5276766259994474
+    },
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -2.636779683484747e-16,
+        "tangential_clearance_per_side": -4.163336342344337e-17,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 5.44063975382401,
+        "result_solid_components": 13,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.0034584710822791144
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27277046249902054
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0027955827363087783
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2835792495370232
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.9700116532706711
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0035365861835663726
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27367402612843506
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.32156850628108874
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6059286735278449
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.1404271875333145
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0026217719687884767
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2807517911995946
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.2795157918760751
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 289.3413986959762
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 5.441039465606586
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.00039971178257580675,
+      "occt_vs_manifold_relative_volume_delta": 7.346239355594262e-05,
+      "occt_vs_exact_volume_delta_mm3": 283.90075894215215,
+      "elapsed_boolean_seconds": 4.081296227999701
+    },
+    {
+      "case_id": "D3_NEGATIVE_SIDE_001_AXIAL_002__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -0.010000000000000162,
+        "tangential_clearance_per_side": -0.010000000000000162,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 8.010289096177376,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.37959183677846087
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.39190422844107936
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.4011165665683978
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3800046687054804
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.7460593986305963
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.0353729096716684
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.5727269258492922
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.39103871154787867
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.712473849984521
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 23.550223422949593
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 8.010045955666529
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.00024314051084672883,
+      "occt_vs_manifold_relative_volume_delta": 3.0354446427953948e-05,
+      "occt_vs_exact_volume_delta_mm3": 15.539934326772217,
+      "elapsed_boolean_seconds": 3.8982021789997816
+    },
+    {
+      "case_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 2.8454168302676752,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.31615493829504493
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161560262286034
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615903981436105
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615798424848257
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161556697429143
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615850419208746
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615763638635414
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161568072661548
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31616022409367245
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.845366664505653
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.8461349480905236
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0007181178228483631,
+      "occt_vs_manifold_relative_volume_delta": 0.00025231334281255693,
+      "occt_vs_exact_volume_delta_mm3": 5.016576202221401e-05,
+      "elapsed_boolean_seconds": 3.1860590129999764
+    },
+    {
+      "case_id": "D0_NOMINAL__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.1499999999999999,
+        "tangential_clearance_per_side": 0.1499999999999999,
+        "axial_floor_clearance": 0.19999999999999996
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "EMPTY_NO_INTERSECTION",
+        "intersection_volume_mm3": 0,
+        "result_solid_components": 0,
+        "solid_components": [],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "manifold_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0,
+      "occt_vs_manifold_relative_volume_delta": 0.0,
+      "occt_vs_exact_volume_delta_mm3": 0.0,
+      "elapsed_boolean_seconds": 3.0478415680008766
+    },
+    {
+      "case_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 3.222044138888702,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.05157065297862799
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.04638430793056536
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.7037871700866092
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.007387818631741
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.8772865937521251
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.36132964511828364
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0708943281059832
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.04782525610821793
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.05557836617654838
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 108.74224877757622
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.2227110827773546
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0006669438886528489,
+      "occt_vs_manifold_relative_volume_delta": 0.00020695118846274983,
+      "occt_vs_exact_volume_delta_mm3": 105.52020463868752,
+      "elapsed_boolean_seconds": 3.3815567740002734
+    },
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -2.636779683484747e-16,
+        "tangential_clearance_per_side": -4.163336342344337e-17,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 5.44044070283349,
+        "result_solid_components": 13,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.27641854176879305
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0033797743585045393
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.276688406780833
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0029398916222815137
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.9652451420131279
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.2786234505693423
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.143848423893835
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3140322268351367
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27181168207093914
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.003586011216868371
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2890972831573715
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0024388729483038425
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6123309955981526
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 210.24706452590576
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 5.4418715091065
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0014308062730101767,
+      "occt_vs_manifold_relative_volume_delta": 0.0002629254054631475,
+      "occt_vs_exact_volume_delta_mm3": 204.80662382307227,
+      "elapsed_boolean_seconds": 3.914360085998851
+    },
+    {
+      "case_id": "D3_NEGATIVE_SIDE_001_AXIAL_002__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -0.010000000000000162,
+        "tangential_clearance_per_side": -0.010000000000000162,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 8.011169847421906,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.38322328734301353
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3854129333610949
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.3966032335005025
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.7114789879945116
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.5758336071899341
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.7389955815571768
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.37803797611692147
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.39990717754529964
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.0416770628134504
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 112.60907589012113
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 8.01169076704921
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0005209196273039396,
+      "occt_vs_manifold_relative_volume_delta": 6.501993679616266e-05,
+      "occt_vs_exact_volume_delta_mm3": 104.59790604269922,
+      "elapsed_boolean_seconds": 4.05801634600175
+    },
+    {
+      "case_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 2.8454155862422263,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.3161550104668331
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615570931340475
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615910198627456
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161601861318062
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161578169648249
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615848834367904
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615565398359463
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161581202470854
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161554988047237
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.8445009495984293
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.8455850638782696
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.00016947763604324706,
+      "occt_vs_manifold_relative_volume_delta": 5.955809868226701e-05,
+      "occt_vs_exact_volume_delta_mm3": 0.0009146366437970954,
+      "elapsed_boolean_seconds": 3.8153537479993247
+    },
+    {
+      "case_id": "D0_NOMINAL__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.1499999999999999,
+        "tangential_clearance_per_side": 0.1499999999999999,
+        "axial_floor_clearance": 0.19999999999999996
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "EMPTY_NO_INTERSECTION",
+        "intersection_volume_mm3": 0,
+        "result_solid_components": 0,
+        "solid_components": [],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "manifold_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0,
+      "occt_vs_manifold_relative_volume_delta": 0.0,
+      "occt_vs_exact_volume_delta_mm3": 0.0,
+      "elapsed_boolean_seconds": 3.1042860849993303
+    },
+    {
+      "case_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 3.2127404911161532,
+        "result_solid_components": 10,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.9087028660020368
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6447710640627505
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.053622229336840875
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.04982908251756192
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.047270516740011065
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.04651822857343762
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.0004980523972877
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.4015013060087023
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0027548790077339884
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.05727226646979031
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.212430100358803
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.213910194057612
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0011697029414587945,
+      "occt_vs_manifold_relative_volume_delta": 0.00036395010153722626,
+      "occt_vs_exact_volume_delta_mm3": 0.0003103907573502873,
+      "elapsed_boolean_seconds": 3.516052930999649
+    },
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -2.636779683484747e-16,
+        "tangential_clearance_per_side": -4.163336342344337e-17,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 5.430621994108566,
+        "result_solid_components": 14,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 1.1764838543507068
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.90417361433839
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0029173210183998897
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2819973071667634
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.003557164073399194
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27337437946207843
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0033955955757099905
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2731934153331318
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0025176375980812365
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.28197602604213107
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.2715578674106542
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6538518889018577
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.004851979549906709
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.29677394328735507
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 225.45283406300004
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 5.4302135728166885
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0004084212918771257,
+      "occt_vs_manifold_relative_volume_delta": 7.521274925937671e-05,
+      "occt_vs_exact_volume_delta_mm3": 220.02221206889146,
+      "elapsed_boolean_seconds": 3.574091253000006
+    },
+    {
+      "case_id": "D3_NEGATIVE_SIDE_001_AXIAL_002__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -0.010000000000000162,
+        "tangential_clearance_per_side": -0.010000000000000162,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 7.997733412834669,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 1.6087283256582796
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.3352564590259461
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3901876340649427
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.379750353986283
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3802697666229753
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.40994307922303774
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.7041156584400676
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.0834336497179988
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.7060484860951377
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 112.56054705615679
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 7.998274638301961
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0005412254672920724,
+      "occt_vs_manifold_relative_volume_delta": 6.76677773354098e-05,
+      "occt_vs_exact_volume_delta_mm3": 104.56281364332213,
+      "elapsed_boolean_seconds": 3.7231166109995684
+    },
+    {
+      "case_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 2.8454164363873273,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.3161550391660911
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615631175156783
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161591019691517
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31616018615381003
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161578169112206
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161589218664162
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615812025702195
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615527976486396
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161556585471841
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.845847455838277
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.8455600653565494
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0001436289692220427,
+      "occt_vs_manifold_relative_volume_delta": 5.0474762761349747e-05,
+      "occt_vs_exact_volume_delta_mm3": 0.00043101945094958793,
+      "elapsed_boolean_seconds": 3.1557839369997964
+    },
+    {
+      "case_id": "D0_NOMINAL__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D0_NOMINAL",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.1499999999999999,
+        "tangential_clearance_per_side": 0.1499999999999999,
+        "axial_floor_clearance": 0.19999999999999996
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "EMPTY_NO_INTERSECTION",
+        "intersection_volume_mm3": 0,
+        "result_solid_components": 0,
+        "solid_components": [],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "manifold_solver": {
+        "classification": "EMPTY_NO_INTERSECTION",
+        "volume_mm3": 0.0
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0,
+      "occt_vs_manifold_relative_volume_delta": 0.0,
+      "occt_vs_exact_volume_delta_mm3": 0.0,
+      "elapsed_boolean_seconds": 3.292852024998865
+    },
+    {
+      "case_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D1_SIDE_CLEARANCE_005_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 3.2288754594646814,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.9116518875547296
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6397164282809981
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.046522510532729565
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.9997387585382033
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.050839105046283806
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.05583097570661171
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.051782760319504885
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.048107133723566384
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.4246858997620542
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.225717686961422
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 3.2285876308703454
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0002878285943359593,
+      "occt_vs_manifold_relative_volume_delta": 8.915000218171809e-05,
+      "occt_vs_exact_volume_delta_mm3": 0.0031577725032594373,
+      "elapsed_boolean_seconds": 3.7099242840013176
+    },
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -2.636779683484747e-16,
+        "tangential_clearance_per_side": -4.163336342344337e-17,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 5.44792793762241,
+        "result_solid_components": 13,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 1.179749678556835
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.8992298105619847
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27561455596816237
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.003060184737831034
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.2705826027843214
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2934253882063415
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.29016886714146733
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.0023598963053397537
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.2774080129956257
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.003305030089513139
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6775748346201814
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.27185051810224814
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.003598557552557905
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 92.40748407820293
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 5.4477282780155285
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.00019965960688139717,
+      "occt_vs_manifold_relative_volume_delta": 3.66500670907412e-05,
+      "occt_vs_exact_volume_delta_mm3": 86.95955614058052,
+      "elapsed_boolean_seconds": 3.960984236000513
+    },
+    {
+      "case_id": "D3_NEGATIVE_SIDE_001_AXIAL_002__P3_YAW_TILTX_POS_010",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D3_NEGATIVE_SIDE_001_AXIAL_002",
+      "pose_state_id": "P3_YAW_TILTX_POS_010",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -0.010000000000000162,
+        "tangential_clearance_per_side": -0.010000000000000162,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 8.016064124662499,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 1.6119049781470474
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.3300273649078815
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.38370430028594954
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.7033400074276155
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.6991644946313577
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.41729542916912377
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3847064258075317
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3783323147065063
+          },
+          {
+            "valid": true,
+            "volume_mm3": 1.1075888095794855
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 146.434919017561
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 8.017900584099783
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": false,
+      "occt_vs_manifold_volume_delta_mm3": 0.0018364594372837217,
+      "occt_vs_manifold_relative_volume_delta": 0.00022904492491782522,
+      "occt_vs_exact_volume_delta_mm3": 138.41885489289848,
+      "elapsed_boolean_seconds": 3.3213095480004995
+    },
+    {
+      "case_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": 0.050000000000000086,
+        "tangential_clearance_per_side": 0.049999999999999864,
+        "axial_floor_clearance": -0.02000000000000013
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "result_valid": true,
+        "kernel_is_done": true,
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "intersection_volume_mm3": 2.845417665792052,
+        "result_solid_components": 9,
+        "solid_components": [
+          {
+            "valid": true,
+            "volume_mm3": 0.316154938291229
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161560264511304
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161594758719276
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161579842684332
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615567442023645
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.31615893758001723
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161576328255081
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.316160057384145
+          },
+          {
+            "valid": true,
+            "volume_mm3": 0.3161569386994253
+          }
+        ],
+        "all_result_solids_valid": true
+      },
+      "exact_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.84659470994872
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 2.846504818891164
+      },
+      "occt_vs_manifold_classification_agreement": true,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.0010871530991121148,
+      "occt_vs_manifold_relative_volume_delta": 0.0003819256134390131,
+      "occt_vs_exact_volume_delta_mm3": 0.0011770441566678613,
+      "elapsed_boolean_seconds": 3.01423498999975
+    }
+  ],
+  "authorizations": {
+    "third_party_cad_kernel_used": true,
+    "all_140_cases_checked": false,
+    "all_input_solids_closed_and_valid": true,
+    "candidate_scene_unchanged": true,
+    "continuous_tolerance_proof": false,
+    "drawing_tolerances_selected": false,
+    "manufacturing_fit_approved": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  },
+  "limitations": [
+    "Open CASCADE is a third-party CAD kernel, independent of Blender Boolean Exact and Manifold, but geometry is reconstructed from faceted ASCII STL; this validates the triangulated mesh geometry, not the original analytic CAD surfaces.",
+    "Blender source mesh vertices are single-precision values; ASCII STL exports them in mm to nine decimal places without an additional binary-STL float32 quantization.",
+    "Sewing tolerance and Boolean fuzzy tolerance are numerical kernel parameters, not drawing tolerances, fit allowances or manufacturing limits.",
+    "Very small intersections near the kernel sewing/fuzzy tolerance may be classified differently; disagreements are retained explicitly and not silently resolved.",
+    "Open CASCADE B-Rep Boolean results do not evaluate material, load, contact pressure, assembly force, elastic deformation, strength, fatigue, wear, surface finish, burrs, temperature or physical fit.",
+    "The four mesh-pair templates are repeated across the 16 interfaces; no interface-specific local manufacturing variation is introduced.",
+    "ROB-02 remains blocked; no tolerance, manufacturing, structural or loaded-operation release is granted."
+  ],
+  "elapsed_total_seconds": 175.75564061899968
+}
