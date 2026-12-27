@@ -4,11 +4,12 @@
 from .platform_link import DualPlatformLinkEmulator, PlatformLinkEmulatorConfig
 
 from .mecanum_plant import (
-    DualMecanumPlant, ExternalPoseSensorConfig, ImuSensorConfig, MecanumPlantConfig, PlantFeedback,
+    DualMecanumPlant, ExternalPoseSensorConfig, ImuSensorConfig, MecanumPlantConfig,
+    PlanarBodyAcceleration, PlantFeedback,
 )
 
 __all__ = [
-    "DualMecanumPlant", "MecanumPlantConfig", "PlantFeedback",
+    "DualMecanumPlant", "MecanumPlantConfig", "PlantFeedback", "PlanarBodyAcceleration",
     "ImuSensorConfig", "ExternalPoseSensorConfig",
     "DualPlatformLinkEmulator", "PlatformLinkEmulatorConfig",
 ]
@@ -26,4 +27,16 @@ from .vehicle_support import (
 __all__ += [
     "SupportPoint", "SupportReaction", "VehicleAcceleration", "VehicleLoadCase",
     "VehicleSupportResult", "calculate_vehicle_support", "four_corner_supports",
+]
+
+from .mecanum_traction import (
+    MecanumTractionConfig,
+    MecanumTractionResult,
+    MecanumWheelTraction,
+    calculate_mecanum_traction,
+)
+
+__all__ += [
+    "MecanumTractionConfig", "MecanumTractionResult", "MecanumWheelTraction",
+    "calculate_mecanum_traction",
 ]
