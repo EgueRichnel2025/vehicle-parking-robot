@@ -271,6 +271,81 @@ class DualPlatformDriveGateway:
             True, False, "both actuator commands acknowledged", front_ack, rear_ack
         )
 
+
+    def dispatch_stop(
+        self,
+        *,
+        sequence: int,
+        epoch: int,
+        issued_at_s: float | None = None,
+    ) -> DriveDispatchResult:
+        """Best-effort zero-wheel-speed request, including after a latched fault.
+
+        This path deliberately bypasses the normal motion-permit and gateway
+        fault checks. It does not bypass command identity, expiry or ack checks,
+        and it is not a hardware emergency-stop function.
+        """
+        if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
+            return DriveDispatchResult(False, self.faulted, "invalid stop sequence")
+        if (isinstance(epoch, bool) or not isinstance(epoch, int)
+                or epoch != self.command_epoch):
+            return DriveDispatchResult(False, self.faulted, "stop command epoch mismatch")
+        if sequence <= self._last_sequence:
+            return DriveDispatchResult(
+                False, self.faulted, "stop sequence is duplicate or out of order"
+            )
+        try:
+            now = float(self.clock.now_s())
+            issued = now if issued_at_s is None else float(issued_at_s)
+        except Exception as exc:
+            return self._fault(f"stop clock read failed: {type(exc).__name__}: {exc}")
+        if (not math.isfinite(now) or now < 0.0 or not math.isfinite(issued)
+                or issued < 0.0 or issued > now + 1e-9):
+            return self._fault("stop command timestamp is invalid")
+        if now - issued > self.max_issue_age_s:
+            return DriveDispatchResult(False, self.faulted, "stop command is too old")
+        header = CommandHeader(sequence, epoch, issued, issued + self.command_ttl_s)
+        if now >= header.expires_at_s:
+            return DriveDispatchResult(False, self.faulted, "stop command expired before dispatch")
+        self._last_sequence = sequence
+        zero = WheelSpeeds(0.0, 0.0, 0.0, 0.0)
+        acknowledgements: dict[PlatformId, CommandAcknowledgement | None] = {
+            PlatformId.FRONT: None,
+            PlatformId.REAR: None,
+        }
+        errors: list[str] = []
+        for platform in (PlatformId.FRONT, PlatformId.REAR):
+            try:
+                acknowledgements[platform] = self.actuator.write_wheel_speeds(
+                    platform, ActuatorCommand(header, zero)
+                )
+            except Exception as exc:
+                errors.append(f"{platform.value} zero-speed I/O error: {type(exc).__name__}: {exc}")
+        try:
+            completed_at = float(self.clock.now_s())
+        except Exception as exc:
+            completed_at = float("nan")
+            errors.append(f"stop clock read after I/O failed: {type(exc).__name__}: {exc}")
+        if not math.isfinite(completed_at) or completed_at < now:
+            errors.append("stop clock moved backwards or became invalid")
+        for platform, ack in acknowledgements.items():
+            if not self._ack_is_valid(ack, header, completed_at):
+                errors.append(f"{platform.value} zero-speed acknowledgement missing or rejected")
+        if errors:
+            result = self._fault("; ".join(errors))
+            return DriveDispatchResult(
+                False, True, result.reason,
+                acknowledgements[PlatformId.FRONT], acknowledgements[PlatformId.REAR],
+            )
+        reason = "zero-speed request acknowledged"
+        if self.faulted:
+            reason += "; gateway fault remains latched"
+        return DriveDispatchResult(
+            True, self.faulted, reason,
+            acknowledgements[PlatformId.FRONT], acknowledgements[PlatformId.REAR],
+        )
+
+
 @dataclass(frozen=True, slots=True)
 class CassetteDispatchResult:
     accepted: bool
