@@ -81,3 +81,11 @@ La variante reste un conditionnement géométrique. Les roulements catalogue, le
 Une variante à section constante 146 ×54 ×16 mm et quatre passages Ø5,5 mm (motif 32 ×30 mm) a été générée pour huit bras. Elle intègre géométriquement un patin, un pont de transfert 22 ×18 ×5 mm, un moyeu OD24/ID10,2 et un arbre proxy Ø10 ×39 mm.
 
 **Décision : variante bloquée.** Le dépistage sur 181 images ne détecte pas de collision des nouvelles pièces avec les maillages d'entraînement Mecanum, mais il conserve des recouvrements avec les enveloppes de sous-caisse/échappement et des interfaces exactes non résolues à la racine. Le rapport détaillé et les paires fautives sont dans `compact-v2-mecanum-yaw-beam-root-fastener-interface-study-v1.md` et son JSON de validation. La cartouche de lacet reste une étude de conditionnement ; le raccord de poutre doit être redessiné avec l'implantation du pivot avant toute qualification.
+
+## Mise à jour — décision d'architecture de levage de référence (27 décembre 2026)
+
+Le jalon P0 est maintenant clos au niveau de la cohérence de modèle : la famille **bras latéral à pivot relevable et télescopage** est retenue comme référence géométrique de la plateforme mobile compact V2. Le mécanisme TR24×5 à rouleaux sous bande de roulement reste un banc/une alternative séparée et n'est pas fusionné dans les scènes Mecanum. Cette décision repose sur la continuité du package Mecanum, du chemin cinématique à pivot relevé, du guidage de pivot et des études de télescopage ; elle ne prétend pas que le contact latéral est mécaniquement supérieur ou qualifié.
+
+Le registre complet, les motifs, les limites et les conditions de réouverture sont dans `docs/decisions/compact-v2-lifting-architecture-baseline-v1.md`; le rapport structuré est `cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json`. L'audit de complétude lit maintenant ce registre et retire le P0 de sa liste des prochaines tâches.
+
+Le P1 devient le prochain blocage : obtenir une métrologie physique du châssis hôte et une base de charges véhicule vérifiée, puis redéfinir le support de pivot, les guidages, les retenues et les verrous positifs. Le gate V5 reste à **0/6** et aucune autorisation de mouvement en charge, de fabrication ou de levage n'est créée par cette décision. Le modèle maître complet reste incomplet.

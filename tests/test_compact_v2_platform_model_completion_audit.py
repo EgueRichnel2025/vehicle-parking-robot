@@ -95,3 +95,36 @@ def test_blend_hashes_and_object_level_inventory_csv_are_consistent():
     rows = CSV.read_text(encoding="utf-8").splitlines()
     assert len(rows) == 640
     assert rows[0].startswith("scene_key,object_name,object_type")
+
+
+DECISION_REPORT = ROOT / "cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json"
+DECISION_DOC = ROOT / "docs/decisions/compact-v2-lifting-architecture-baseline-v1.md"
+
+
+def test_compact_v2_lifting_architecture_p0_is_closed_without_claiming_mechanical_release():
+    data = report()
+    decision = json.loads(DECISION_REPORT.read_text(encoding="utf-8"))
+    assert decision["status"] == "PROVISIONAL_WORKING_BASELINE_FROZEN_GEOMETRY_ONLY"
+    assert decision["selected_working_baseline"]["architecture_id"] == "RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM"
+    assert decision["separate_alternative"]["architecture_id"] == "TR24X5_WEDGE_TREAD_ROLLER_LIFT"
+    assert decision["separate_alternative"]["status"] == "SEPARATE_TEST_BENCH_AND_ALTERNATIVE_NOT_TRANSFERRED_TO_COMPACT_V2"
+    assert decision["supersession_scope"]["historical_reference_deleted_or_invalidated"] is False
+    assert decision["supersession_scope"]["sidewall_contact_pressure_or_tire_damage_risk_resolved"] is False
+    assert DECISION_DOC.is_file()
+    assert data["lifting_architecture_decision"]["status"] == decision["status"]
+    assert all(item["priority"] != "P0" for item in data["next_work"])
+    assert data["next_work"][0]["priority"] == "P1"
+    assert decision["decision_gates"]["compact_v2_geometry_family_selected"] is True
+    for gate in (
+        "tire_sidewall_contact_pressure_validated",
+        "vehicle_design_loads_verified",
+        "physical_chassis_interface_measured",
+        "pivot_load_path_accepted",
+        "telescopic_support_and_drive_selected",
+        "independent_positive_load_locks_designed",
+        "four_arm_mechanical_integration_validated",
+        "manufacturing_release_authorized",
+        "loaded_motion_authorized",
+        "vehicle_lifting_authorized",
+    ):
+        assert decision["decision_gates"][gate] is False

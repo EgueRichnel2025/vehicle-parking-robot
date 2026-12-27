@@ -41,6 +41,7 @@ REPORTS = {
     "v8_joint_interface_validation": ROOT / "cad/reports/robot/front_arm_v8_joint_assembly_interface_validation_v1.json",
     "separate_four_wheel_simulation": ROOT / "simulation/results/four_wheel_vehicle_lift_summary_v1.json",
 }
+ARCHITECTURE_DECISION = ROOT / "cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json"
 OUTPUT_DIR = ROOT / "simulation/results/compact_v2_platform_model_completion_audit_v1"
 OUTPUT_JSON = OUTPUT_DIR / "compact_v2_platform_model_completion_audit_v1.json"
 OUTPUT_CSV = OUTPUT_DIR / "compact_v2_platform_model_object_inventory_v1.csv"
@@ -308,6 +309,12 @@ def main() -> None:
     }
 
     gates = external_engineering_gates()
+    architecture_decision = json.loads(ARCHITECTURE_DECISION.read_text(encoding="utf-8"))
+    if architecture_decision.get("status") != "PROVISIONAL_WORKING_BASELINE_FROZEN_GEOMETRY_ONLY":
+        raise RuntimeError("Compact V2 lifting architecture baseline decision is missing or not in the expected state")
+    decision_document = ROOT / architecture_decision["decision_document"]
+    if not decision_document.is_file():
+        raise FileNotFoundError(decision_document)
     inventory_passed = all(scene["inventory_checks_passed"] for scene in scene_summaries)
     inventory_passed = inventory_passed and v5_summary["front_left_arm_controls_present"] and v8_summary["mesh_count"] == 4
     v5_gate_blocked = gates["v5_mechanical_readiness"]["gates_blocked"] > 0
@@ -338,11 +345,12 @@ def main() -> None:
             "The V5 readiness gate has all six prerequisites blocked; the current V5 carriage/load path is not accepted for service load.",
             "The V8 RHS/saddle joint remains an isolated scenario, has no direct physical correspondence with the V5 host, and its current weld-to-saddle geometry reports interference.",
             "A separate four-wheel TR24x5 MuJoCo simulation passes its own numerical checks, but it is not the compact V2 platform master assembly and retains rigid-chassis/ideal-transmission limitations.",
+            "The compact V2 raised-pivot/telescopic sidewall-arm family is now recorded as the provisional geometry baseline; the TR24x5 tread-roller lift remains a separate alternative/test-bench lineage.",
             "Therefore the full mobile parking-platform CAD model is not complete or released."
         ],
+        "lifting_architecture_decision": architecture_decision,
         "next_work": [
-            {"priority": "P0", "task": "Freeze the intended lifting architecture for the mobile platform: compact pivot/telescopic sidewall-arm concept or TR24x5 tread-roller concept; do not mix them by visual similarity."},
-            {"priority": "P1", "task": "Resolve the V5 mechanical readiness gates using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."},
+            {"priority": "P1", "task": "Resolve the remaining mechanical readiness gates for the selected geometry family using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."},
             {"priority": "P2", "task": "Resolve the V5-to-V8 host/section mismatch and correct the isolated V8 saddle/weld overlap before any adapter integration."},
             {"priority": "P3", "task": "After one corner assembly is reviewed, instantiate and mirror the validated mechanism to all four wheel positions, then re-run full-cycle exact collision and load-path checks."},
             {"priority": "P4", "task": "Complete two-platform mobility, controls, fault handling, sensing, mission simulation and physical proof testing as separate release gates."}
@@ -353,7 +361,7 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_JSON.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     with OUTPUT_CSV.open("w", newline="", encoding="utf-8") as output:
-        writer = csv.DictWriter(output, fieldnames=list(inventory_rows[0]))
+        writer = csv.DictWriter(output, fieldnames=list(inventory_rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(inventory_rows)
     print(json.dumps({
