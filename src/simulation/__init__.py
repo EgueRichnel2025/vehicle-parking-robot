@@ -40,3 +40,36 @@ __all__ += [
     "MecanumTractionConfig", "MecanumTractionResult", "MecanumWheelTraction",
     "calculate_mecanum_traction",
 ]
+
+from .mecanum_drive import (
+    MecanumDriveConfig,
+    MecanumDriveEnvelopeResult,
+    MecanumWheelDrivePoint,
+    calculate_mecanum_drive_envelope,
+)
+
+__all__ += [
+    "MecanumDriveConfig", "MecanumDriveEnvelopeResult", "MecanumWheelDrivePoint",
+    "calculate_mecanum_drive_envelope",
+]
+
+from .mecanum_drive import (
+    MecanumDriveDutyAccumulator,
+    MecanumDriveDutySummary,
+    MecanumWheelDriveDuty,
+)
+
+__all__ += [
+    "MecanumDriveDutyAccumulator", "MecanumDriveDutySummary", "MecanumWheelDriveDuty",
+]
+
+from .mecanum_roller_pin import (
+    MecanumRollerPinConfig,
+    MecanumRollerPinResult,
+    calculate_mecanum_roller_pin_screen,
+)
+
+__all__ += [
+    "MecanumRollerPinConfig", "MecanumRollerPinResult",
+    "calculate_mecanum_roller_pin_screen",
+]

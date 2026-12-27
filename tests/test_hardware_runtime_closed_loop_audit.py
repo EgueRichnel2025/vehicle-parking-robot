@@ -111,3 +111,81 @@ def test_closed_loop_per_wheel_traction_screen_is_feasible_with_documented_sensi
         and abs(row["traction_allocation_residual_mz_nm"]) < 1e-7
         for row in loaded_rows
     )
+
+
+def test_closed_loop_drive_envelope_sweeps_ratio_and_efficiency_without_claiming_motor_selection():
+    summaries = AUDIT_RESULT["summaries"]
+    assert all(case["drive_motor_limits_configured"] is False for case in summaries)
+    for case in summaries:
+        assert len(case["drive_envelope_sensitivity"]) == 24
+        assert {item["reduction_ratio"] for item in case["drive_envelope_sensitivity"]} == {
+            6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0,
+        }
+        assert {item["gearbox_efficiency"] for item in case["drive_envelope_sensitivity"]} == {
+            0.75, 0.85, 0.92,
+        }
+
+    nominal = summaries[0]["drive_envelope_sensitivity"]
+    def point(ratio: float, efficiency: float):
+        return next(
+            item for item in nominal
+            if item["reduction_ratio"] == ratio
+            and item["gearbox_efficiency"] == efficiency
+        )
+
+    ratio_10 = point(10.0, 0.85)
+    ratio_20 = point(20.0, 0.85)
+    assert ratio_20["maximum_required_motor_torque_nm"] == pytest.approx(
+        ratio_10["maximum_required_motor_torque_nm"] / 2.0
+    )
+    assert ratio_20["maximum_motor_speed_rpm"] == pytest.approx(
+        ratio_10["maximum_motor_speed_rpm"] * 2.0
+    )
+    assert ratio_20["maximum_required_motor_mechanical_power_w"] == pytest.approx(
+        ratio_10["maximum_required_motor_mechanical_power_w"]
+    )
+    lower_efficiency = point(10.0, 0.75)
+    higher_efficiency = point(10.0, 0.92)
+    assert lower_efficiency["maximum_required_motor_torque_nm"] > higher_efficiency[
+        "maximum_required_motor_torque_nm"
+    ]
+    assert lower_efficiency["maximum_required_motor_mechanical_power_w"] > higher_efficiency[
+        "maximum_required_motor_mechanical_power_w"
+    ]
+    assert lower_efficiency["maximum_motor_speed_rpm"] == higher_efficiency[
+        "maximum_motor_speed_rpm"
+    ]
+
+
+def test_closed_loop_drive_duty_reports_rms_torque_and_energy_per_wheel():
+    nominal = AUDIT_RESULT["summaries"][0]
+    for sensitivity in nominal["drive_envelope_sensitivity"]:
+        assert sensitivity["duty_sample_count"] > 0
+        assert sensitivity["duty_duration_s"] == pytest.approx(
+            sensitivity["duty_sample_count"] * AUDIT["DT_S"]
+        )
+        assert len(sensitivity["wheel_duty"]) == 8
+        for wheel in sensitivity["wheel_duty"]:
+            assert wheel["peak_motor_torque_nm"] >= wheel["rms_motor_torque_nm"]
+            assert wheel["rms_motor_torque_nm"] >= 0.0
+            assert wheel["mean_absolute_motor_torque_nm"] >= 0.0
+            assert wheel["peak_motor_speed_rpm"] >= wheel["mean_absolute_motor_speed_rpm"]
+            assert wheel["peak_motor_mechanical_power_w"] >= 0.0
+            assert wheel["mechanical_energy_j"] >= 0.0
+
+    baseline = next(
+        item for item in nominal["drive_envelope_sensitivity"]
+        if item["reduction_ratio"] == 10.0 and item["gearbox_efficiency"] == 0.85
+    )
+    assert any(
+        wheel["rms_motor_torque_nm"] > 0.0
+        and wheel["mechanical_energy_j"] > 0.0
+        for wheel in baseline["wheel_duty"]
+    )
+
+
+def test_closed_loop_traction_results_carry_the_unresolved_mecanum_contact_geometry_gate():
+    audit = AUDIT_RESULT["load_and_traction_model"]["mecanum_contact_geometry_audit"]
+    assert audit["status"] == "BLOCKED_SIDE_PLATE_RIM_EXCEEDS_ROLLER_TREAD_ENVELOPE"
+    assert audit["side_plate_radial_protrusion_mm"] == pytest.approx(2.8)
+    assert audit["effective_rolling_radius_confirmed"] is False

@@ -31,11 +31,14 @@ from src.hardware import (
     TimedReading,
     VehicleMissionRuntime,
 )
-from src.mobility import WheelSpeeds
+from src.mobility import WheelSpeeds, compact_v2_mecanum_contact_geometry_audit
 from src.simulation import (
+    MecanumDriveConfig,
+    MecanumDriveDutyAccumulator,
     MecanumTractionConfig,
     VehicleAcceleration,
     VehicleLoadCase,
+    calculate_mecanum_drive_envelope,
     calculate_mecanum_traction,
     calculate_vehicle_support,
     four_corner_supports,
@@ -49,6 +52,7 @@ DT_S = MISSION_AUDIT["DT_S"]
 MAX_STEPS = MISSION_AUDIT["MAX_STEPS"]
 OUTPUT_CSV = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.csv"
 OUTPUT_JSON = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.json"
+OUTPUT_DUTY_CSV = ROOT / "simulation/results/mecanum_motor_duty_v1.csv"
 SUPPORT_LOAD_CASE_MASS_KG = 1268.5  # midpoint of the provisional candidate curb-mass range
 SUPPORT_LOAD_CASE_CG_X_M = (0.60 - 0.5) * 2.720  # historical 60% front-share assumption
 SUPPORT_LOAD_CASE_CG_HEIGHT_M = 0.55  # sensitivity-only, not measured
@@ -70,6 +74,8 @@ TRACTION_CONFIG = MecanumTractionConfig(
     effective_mu_longitudinal=0.55,
     effective_mu_lateral=0.35,
 )
+DRIVE_REDUCTION_RATIOS = (6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0)
+DRIVE_GEARBOX_EFFICIENCIES = (0.75, 0.85, 0.92)
 
 
 class FakeClock:
@@ -255,6 +261,25 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         f"{platform}_platform_W{index}": 0.0
         for platform in ("front", "rear") for index in range(1, 5)
     }
+    drive_envelope_peaks = {
+        f"ratio_{ratio:g}_eff_{efficiency:.2f}": {
+            "reduction_ratio": ratio,
+            "gearbox_efficiency": efficiency,
+            "maximum_required_motor_torque_nm": 0.0,
+            "maximum_motor_speed_rpm": 0.0,
+            "maximum_required_motor_mechanical_power_w": 0.0,
+            "torque_limiting_wheel": "",
+            "speed_limiting_wheel": "",
+            "power_limiting_wheel": "",
+        }
+        for ratio in DRIVE_REDUCTION_RATIOS
+        for efficiency in DRIVE_GEARBOX_EFFICIENCIES
+    }
+    drive_duty_accumulators = {
+        f"ratio_{ratio:g}_eff_{efficiency:.2f}": MecanumDriveDutyAccumulator()
+        for ratio in DRIVE_REDUCTION_RATIOS
+        for efficiency in DRIVE_GEARBOX_EFFICIENCIES
+    }
 
     # Warm localization and both simulated communication links through the runtime itself.
     for _ in range(12):
@@ -388,6 +413,37 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
                         peak_wheel_output_torque_nm[wheel.wheel_name],
                         wheel.wheel_output_torque_nm,
                     )
+                for ratio in DRIVE_REDUCTION_RATIOS:
+                    for efficiency in DRIVE_GEARBOX_EFFICIENCIES:
+                        envelope = calculate_mecanum_drive_envelope(
+                            traction_result,
+                            last_plant.front_body_twist,
+                            last_plant.rear_body_twist,
+                            TRACTION_CONFIG.platform_geometry,
+                            MecanumDriveConfig(ratio, efficiency),
+                        )
+                        key = f"ratio_{ratio:g}_eff_{efficiency:.2f}"
+                        drive_duty_accumulators[key].add(envelope, DT_S)
+                        peak = drive_envelope_peaks[key]
+                        if (
+                            envelope.maximum_required_motor_torque_nm
+                            > peak["maximum_required_motor_torque_nm"]
+                        ):
+                            peak["maximum_required_motor_torque_nm"] = (
+                                envelope.maximum_required_motor_torque_nm
+                            )
+                            peak["torque_limiting_wheel"] = envelope.torque_limiting_wheel
+                        if envelope.maximum_motor_speed_rpm > peak["maximum_motor_speed_rpm"]:
+                            peak["maximum_motor_speed_rpm"] = envelope.maximum_motor_speed_rpm
+                            peak["speed_limiting_wheel"] = envelope.speed_limiting_wheel
+                        if (
+                            envelope.maximum_required_motor_mechanical_power_w
+                            > peak["maximum_required_motor_mechanical_power_w"]
+                        ):
+                            peak["maximum_required_motor_mechanical_power_w"] = (
+                                envelope.maximum_required_motor_mechanical_power_w
+                            )
+                            peak["power_limiting_wheel"] = envelope.power_limiting_wheel
         row = {
             "case": name,
             "time_s": round(clock.now, 3),
@@ -489,6 +545,27 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         and traction_screen_violation_count == 0
         and support_equilibrium_loss_count == 0
     )
+    drive_envelope_sensitivity = []
+    for key, peak in drive_envelope_peaks.items():
+        duty = drive_duty_accumulators[key].summary()
+        drive_envelope_sensitivity.append({
+            **peak,
+            "duty_sample_count": duty.sample_count,
+            "duty_duration_s": duty.duration_s,
+            "wheel_duty": [
+                {
+                    "wheel_name": wheel.wheel_name,
+                    "peak_motor_torque_nm": wheel.peak_motor_torque_nm,
+                    "rms_motor_torque_nm": wheel.rms_motor_torque_nm,
+                    "mean_absolute_motor_torque_nm": wheel.mean_absolute_motor_torque_nm,
+                    "peak_motor_speed_rpm": wheel.peak_motor_speed_rpm,
+                    "mean_absolute_motor_speed_rpm": wheel.mean_absolute_motor_speed_rpm,
+                    "peak_motor_mechanical_power_w": wheel.peak_motor_mechanical_power_w,
+                    "mechanical_energy_j": wheel.mechanical_energy_j,
+                }
+                for wheel in duty.wheels
+            ],
+        })
     summary = {
         "case": name,
         "injected_fault": fault or "none",
@@ -516,6 +593,8 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "peak_wheel_output_torque_nm": peak_wheel_output_torque_nm,
         "max_wheel_output_torque_nm": max(peak_wheel_output_torque_nm.values()),
         "wheel_output_torque_limit_configured": TRACTION_CONFIG.max_wheel_output_torque_nm is not None,
+        "drive_envelope_sensitivity": drive_envelope_sensitivity,
+        "drive_motor_limits_configured": False,
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
         "drive_stop_acknowledged_on_fault": stop_acknowledged if expected_fault else None,
@@ -563,8 +642,9 @@ def run_audit() -> dict[str, object]:
             "wheel_force_allocation": "minimum-norm solution dual to the 45-degree Mecanum kinematic matrix over all eight wheel rows; front/rear platform origins use the candidate support axle coordinates",
             "yaw_moment_demand_nm": 0.0,
             "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
-            "wheel_output_torque": "equivalent wheel output torque is estimated as the absolute generalized wheel effort times the 44.2 mm scenario wheel radius; no motor-shaft torque limit is configured",
+            "wheel_output_torque": "equivalent wheel output torque uses the conditional 44.2 mm roller-tread scenario radius; the 47 mm annular side-plate rim currently protrudes 2.8 mm, so effective rolling contact is not established and no motor-shaft torque limit is configured",
             "wheel_radius_m_assumption": TRACTION_CONFIG.platform_geometry.wheel_radius_m,
+            "mecanum_contact_geometry_audit": compact_v2_mecanum_contact_geometry_audit(),
             "platform_half_length_m_assumption": TRACTION_CONFIG.platform_geometry.half_length_m,
             "platform_half_width_m_assumption": TRACTION_CONFIG.platform_geometry.half_width_m,
             "max_wheel_output_torque_nm": TRACTION_CONFIG.max_wheel_output_torque_nm,
@@ -573,13 +653,22 @@ def run_audit() -> dict[str, object]:
             "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
             "screening_status": "quasi-static vertical reactions are recalculated each plant cycle; eight-wheel friction-ellipse screening is recorded only while the vehicle is carried in TRANSPORT or WAIT_FOR_PARKING_SURFACE; no motor torque limiter or mission interlock is connected",
             "traction_screen_phases": ["TRANSPORT", "WAIT_FOR_PARKING_SURFACE"],
+            "drive_envelope_sensitivity": {
+                "reduction_ratios": list(DRIVE_REDUCTION_RATIOS),
+                "gearbox_efficiencies": list(DRIVE_GEARBOX_EFFICIENCIES),
+                "motor_limits_configured": False,
+                "status": "parametric sensitivity only; not a selected gearbox, motor rating or duty-cycle qualification",
+                "calculation": "motor speed = wheel speed × ratio; motor torque = wheel output torque / (ratio × efficiency); motor mechanical power = wheel mechanical power / efficiency",
+            },
         },
         "limitations": [
             "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
             "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
             "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
             "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
-            "Robot self-mass, roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+            "Robot self-mass, resolved roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+            "The current Mecanum CAD side-plate rims protrude 2.8 mm beyond the roller tread envelope; the 44.2 mm rolling-radius input is conditional and effective floor contact is not geometrically established.",
+            "The motor-side envelope is an ideal ratio/efficiency conversion only; motor current, voltage, thermal duty, acceleration torque, regenerative behavior and gearbox ratings are not modeled.",
             "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
             "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
             "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
@@ -619,6 +708,27 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(result.pop("rows"))
     OUTPUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
+    duty_fields = [
+        "case", "reduction_ratio", "gearbox_efficiency", "sample_count", "duration_s",
+        "wheel_name", "peak_motor_torque_nm", "rms_motor_torque_nm",
+        "mean_absolute_motor_torque_nm", "peak_motor_speed_rpm",
+        "mean_absolute_motor_speed_rpm", "peak_motor_mechanical_power_w",
+        "mechanical_energy_j",
+    ]
+    with OUTPUT_DUTY_CSV.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=duty_fields, lineterminator="\n")
+        writer.writeheader()
+        for case_summary in result["summaries"]:
+            for sensitivity in case_summary["drive_envelope_sensitivity"]:
+                for wheel in sensitivity["wheel_duty"]:
+                    writer.writerow({
+                        "case": case_summary["case"],
+                        "reduction_ratio": sensitivity["reduction_ratio"],
+                        "gearbox_efficiency": sensitivity["gearbox_efficiency"],
+                        "sample_count": sensitivity["duty_sample_count"],
+                        "duration_s": sensitivity["duty_duration_s"],
+                        **wheel,
+                    })
     print(json.dumps(result, indent=2))
     if not result["all_passed"]:
         raise SystemExit(1)

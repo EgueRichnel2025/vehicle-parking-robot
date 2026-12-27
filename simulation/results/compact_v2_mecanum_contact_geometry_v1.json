@@ -1,0 +1,63 @@
+{
+  "status": "BLOCKED_SIDE_PLATE_RIM_EXCEEDS_ROLLER_TREAD_ENVELOPE",
+  "roller_tread_envelope_radius_mm": 44.2,
+  "roller_tread_envelope_diameter_mm": 88.4,
+  "side_plate_outer_radius_mm": 47.0,
+  "side_plate_outer_diameter_mm": 94.0,
+  "side_plate_radial_protrusion_mm": 2.799999999999997,
+  "side_plate_recess_below_tread_mm": 0.0,
+  "roller_tread_is_outermost_radial_surface": false,
+  "effective_rolling_radius_confirmed": false,
+  "kinematic_radius_scenario_m": 0.0442,
+  "roller_count_per_wheel": 9,
+  "roller_skew_angle_deg": 45.0,
+  "roller_midspan_radius_mm": 9.0,
+  "side_plate_thickness_mm": 3.0,
+  "roller_core_half_extent_y_mm": 21.613773104420705,
+  "side_plate_centre_y_mm": 23.113773104420705,
+  "maximum_side_plate_hole_centre_radius_mm": 42.11040853663904,
+  "roller_axle_hole_radius_mm": 1.6,
+  "current_minimum_hole_edge_ligament_mm": 3.2895914633609578,
+  "required_hole_edge_ligament_mm": 3.0,
+  "flange_clearance_sensitivity": [
+    {
+      "assumed_radial_clearance_below_tread_mm": 0.5,
+      "candidate_flange_outer_radius_mm": 43.7,
+      "candidate_flange_outer_diameter_mm": 87.4,
+      "hole_edge_ligament_with_current_axis_positions_mm": -0.0104085366390394,
+      "inward_axis_and_hole_shift_to_recover_3mm_ligament_mm": 3.0104085366390394,
+      "geometric_ligament_pass_with_current_axis_positions": false
+    },
+    {
+      "assumed_radial_clearance_below_tread_mm": 1.0,
+      "candidate_flange_outer_radius_mm": 43.2,
+      "candidate_flange_outer_diameter_mm": 86.4,
+      "hole_edge_ligament_with_current_axis_positions_mm": -0.5104085366390394,
+      "inward_axis_and_hole_shift_to_recover_3mm_ligament_mm": 3.5104085366390394,
+      "geometric_ligament_pass_with_current_axis_positions": false
+    },
+    {
+      "assumed_radial_clearance_below_tread_mm": 1.5,
+      "candidate_flange_outer_radius_mm": 42.7,
+      "candidate_flange_outer_diameter_mm": 85.4,
+      "hole_edge_ligament_with_current_axis_positions_mm": -1.0104085366390394,
+      "inward_axis_and_hole_shift_to_recover_3mm_ligament_mm": 4.010408536639039,
+      "geometric_ligament_pass_with_current_axis_positions": false
+    },
+    {
+      "assumed_radial_clearance_below_tread_mm": 2.0,
+      "candidate_flange_outer_radius_mm": 42.2,
+      "candidate_flange_outer_diameter_mm": 84.4,
+      "hole_edge_ligament_with_current_axis_positions_mm": -1.5104085366390394,
+      "inward_axis_and_hole_shift_to_recover_3mm_ligament_mm": 4.510408536639039,
+      "geometric_ligament_pass_with_current_axis_positions": false
+    }
+  ],
+  "legacy_smooth_wheel_outer_diameter_mm": 90.0,
+  "legacy_smooth_wheel_axial_width_mm": 44.0,
+  "required_resolution": "Recess or locally relieve the side-plate outer rim below the roller tread envelope, or redesign the roller/tread envelope and revalidate all packaging. The full annular side plate must not become the floor-contact surface.",
+  "physical_contact_validation": false,
+  "audit": "compact_v2_mecanum_contact_geometry_v1",
+  "source_of_dimensions": "shared src.mobility.compact_v2_mecanum_geometry constants imported by the wheel packaging builder and traction model",
+  "interpretation": "The 44.2 mm value is the ideal roller-tread envelope radius used by the kinematic scenario. The 47 mm full annular side-plate rim is radially larger and can obstruct roller contact. The 44.2 mm parameter is therefore not a confirmed effective rolling radius for the current assembly. Shrinking the flange alone to create 0.5-2.0 mm radial clearance produces a negative hole-edge ligament with current roller-axis positions; the axes must also be relocated or the wheel architecture redesigned."
+}

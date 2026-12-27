@@ -52,6 +52,15 @@ La matrice est de rang 3. Quatre essais synthétiques sont calculés puis réinj
 
 Les quatre twists sont retrouvés avec un résidu numérique inférieur à `1e-9 rad/s`. C'est un résultat de cinématique idéale, pas une validation de contact ou de performance mécanique.
 
+
+**Mise à jour de géométrie (27 décembre 2026) :** le rayon de 45 mm utilisé
+ci-dessus était un paramètre idéal de premier dépistage. La variante CAO à neuf
+galets fixe une enveloppe de galets de 44,2 mm, mais ses flasques annulaires
+ont un rayon de 47 mm. Le contrôle radial plus récent détecte un dépassement
+de 2,8 mm et bloque l'interprétation du rayon comme rayon de roulement effectif.
+Voir `compact-v2-mecanum-contact-geometry-audit-v1.md` pour la réconciliation
+et le compromis avec les trous d'axes.
+
 ## Éléments encore absents avant une CAO Mecanum exploitable
 
 1. Profil réel des galets : un cylindre droit simplifié peut produire une variation de rayon effectif et une trajectoire de contact verticale non constante. La géométrie du galet doit tenir compte du diamètre de roue, de la largeur et du diamètre du galet.

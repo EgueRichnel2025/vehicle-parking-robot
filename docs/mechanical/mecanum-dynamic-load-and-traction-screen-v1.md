@@ -99,11 +99,77 @@ wheel_output_torque = abs(f_i) times wheel_radius
 The optional output-torque ceiling is applied only when a verified wheel-side
 torque limit is supplied. No such limit is configured in the current audit.
 
-The output-torque conversion currently uses a 44.2 mm scenario radius from
-the mobility profiles. The mechanical packaging study also records a Mecanum
-wheel candidate with an approximately 94 mm outer diameter (47 mm radius).
-That geometry discrepancy is not reconciled here; the reported wheel torque
-must be recalculated after the wheel envelope and contact radius are frozen.
+## Motor-side drive envelope sensitivity
+
+The audit now converts the eight wheel operating points into hypothetical
+motor-shaft requirements for an explicit reduction ratio \(i\) and gearbox
+efficiency \(\eta\):
+
+\`\`\`
+omega_motor = i × omega_wheel
+n_motor_rpm = abs(omega_motor) × 60 / (2 pi)
+T_motor_required = T_wheel / (i × eta)
+P_motor_mechanical = P_wheel_mechanical / eta
+\`\`\`
+
+The calculation is implemented by `calculate_mecanum_drive_envelope`. It uses
+the simulated front/rear body twists from the Mecanum plant and
+the same wheel geometry as the traction screen. Magnitudes are reported; motor
+rotation direction and regenerative operation are not inferred. The power
+value is mechanical shaft power after the modeled gearbox loss, not electrical
+input power or a battery-current estimate.
+
+The six-scenario audit sweeps eight illustrative ratios (6:1, 8:1, 10:1,
+12:1, 15:1, 20:1, 25:1 and 30:1) and three illustrative efficiencies (0.75,
+0.85 and 0.92). These values form a sensitivity grid only; they are not
+supplier candidates or selected drivetrain specifications. No motor torque,
+speed or power rating is configured, so the result is intentionally
+`feasible = null` rather than a pass/fail selection.
+
+For the nominal simulated mission, the grid's highest required motor torque is
+about 0.857 N.m at its low-ratio/low-efficiency end, its highest motor speed is
+about 1,215 rpm at the high-ratio end, and its highest mechanical shaft power
+is about 17.5 W at the low-efficiency end. These independent extrema do not
+necessarily occur at the same reduction ratio. They are conditional on the
+provisional 44.2 mm radius, ideal minimum-norm force allocation, zero yaw
+moment demand, modeled mission trajectory and configured friction assumptions;
+they are not motor-sizing approvals.
+
+The audit also accumulates per-wheel duty statistics over the simulated loaded
+phases (`TRANSPORT` and `WAIT_FOR_PARKING_SURFACE`): peak motor torque, RMS
+motor torque, mean absolute torque, peak/mean absolute speed, peak mechanical
+power and integrated mechanical energy. The accumulator is time-weighted at
+the simulation interval and stores only running sums and extrema. For the
+nominal case it records 126 samples (2.52 s at 20 ms/sample); this is the
+loaded transport window, not the 18.60 s end-to-end mission duration.
+
+For the illustrative 10:1, 0.85-efficiency case, the largest per-wheel peak
+motor torque is about 0.454 N.m and the largest per-wheel RMS torque is about
+0.151 N.m. At 20:1 with the same efficiency, both torque metrics are halved
+while speed doubles; the summed eight-drive mechanical energy remains about
+38.2 J over the same simulated window. At 10:1 and 0.75 efficiency, the
+largest per-wheel peak/RMS torques rise to about 0.514/0.172 N.m and summed
+mechanical energy rises to about 43.3 J.
+
+RMS torque is a load-profile statistic only. It is **not** a winding-temperature
+or continuous-duty rating: no motor torque constant, winding resistance,
+thermal capacity, thermal resistance, cooling airflow, ambient temperature,
+current controller or manufacturer duty curve is available. The short 2.52 s
+loaded window also cannot establish repeated-cycle thermal equilibrium or
+startup/stall capability.
+
+The traction model uses a 44.2 mm **conditional roller-tread envelope radius**
+from the Mecanum packaging formula. The 47.0 mm value is the outer radius of
+the complete annular side plates (94 mm diameter), not a second measured tread
+radius. A separate contact-geometry audit found that the side-plate rims exceed
+the roller tread envelope by 2.8 mm radially. Because the current flanges are
+full circular rims, they may contact a flat floor before the rollers do. The
+current wheel candidate is therefore blocked for physical rolling-contact
+interpretation, and the 44.2 mm value remains a kinematic scenario parameter,
+not a confirmed effective rolling radius. Do not substitute 47 mm in the
+kinematics: that would treat the flange as the rolling surface rather than
+resolve the interference. Wheel torque, speed and duty estimates remain
+conditional until the flange/tread geometry is corrected and revalidated.
 
 The screen is recorded only in \`TRANSPORT\` and
 \`WAIT_FOR_PARKING_SURFACE\`, when the vehicle is modeled as carried by the
@@ -130,13 +196,15 @@ configuration and trajectory.
 ## Explicit omissions
 
 The present screen does not include:
+- a geometrically compatible floor-contact surface for the current Mecanum CAD candidate (the 47 mm side-plate rim exceeds the 44.2 mm roller tread envelope);
 
 - robot platform self-mass or the distribution of that mass among its wheels;
 - resolved Mecanum roller contact forces and contact-patch friction;
 - nonzero vehicle yaw-moment demand in the closed-loop audit (the API can accept
   a specified moment, but validated vehicle yaw inertia is not yet available);
-- measured motor/reducer torque-speed curves, motor current/thermal limits and
-  drivetrain efficiency (the current torque output is wheel-side equivalent only);
+- measured motor/reducer torque-speed curves, motor current/thermal limits,
+  gearbox ratings and a validated drivetrain efficiency (the new motor-side
+  conversion uses illustrative fixed-efficiency sensitivity values only);
 - slip emerging from force saturation (the plant still uses a configured fixed
   slip ratio);
 - transient vertical normal-load dynamics, chassis/suspension compliance or
@@ -147,8 +215,7 @@ The present screen does not include:
 Consequently, a passing result is not a physical traction guarantee. The next
 credible engineering step is to establish measured platform mass and wheel
 loads, motor/gearbox torque envelopes, roller contact geometry and friction
-data, then build a coupled roller-contact model with measured friction,
-slip and torque saturation.
+data, resolve the side-plate/roller radial overhang, then build a coupled roller-contact model with measured friction, slip and torque saturation.
 Only after those inputs are validated should this screen be considered for a
 runtime traction limiter or mission interlock.
 
@@ -158,7 +225,7 @@ From the repository root:
 
 \`\`\`bash
 python3 simulation/experiments/mobility/audit_hardware_runtime_closed_loop_v1.py
-python3 -m pytest tests/test_vehicle_support_load_model.py tests/test_mecanum_plant.py tests/test_mecanum_traction.py tests/test_hardware_runtime_closed_loop_audit.py -q
+python3 -m pytest tests/test_vehicle_support_load_model.py tests/test_mecanum_plant.py tests/test_mecanum_traction.py tests/test_mecanum_drive.py tests/test_hardware_runtime_closed_loop_audit.py -q
 \`\`\`
 
 Results are recorded in

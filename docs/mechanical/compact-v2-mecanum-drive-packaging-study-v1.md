@@ -44,8 +44,49 @@ La validation après réouverture mesure :
 | Surplus axial | 5,23 mm |
 | Surplus radial de diamètre | 4,0 mm |
 | Ligament géométrique minimal entre un passage d'axe et le bord extérieur de flasque | ≥3,0 mm |
+| Rayon de l'enveloppe de roulement des galets | 44,2 mm (Ø88,4 mm) |
+| Rayon extérieur de la flasque annulaire | 47,0 mm (Ø94,0 mm) |
+| Dépassement radial de la flasque au-delà des galets | **2,8 mm** |
+| Ligament minimal actuel au bord des trous d'axes | 3,28959 mm (écran géométrique) |
 
 Le dépassement est volontairement conservé dans le modèle. Il ne faut pas le masquer en comprimant les dimensions : le bâti, les bras, le passage du contrôleur et l'espace au sol doivent être redessinés ou la roue doit faire l'objet d'une optimisation spécifique avant toute intégration.
+
+## Audit complémentaire de la surface de contact — bloquant
+
+Un contrôle radial indépendant compare l'enveloppe extérieure des galets à celle
+des flasques. Le rayon de 44,2 mm décrit l'enveloppe de la bande de roulement
+calculée par le profil des galets ; le rayon de 47,0 mm décrit le bord extérieur
+des deux flasques annulaires. Les flasques dépassent donc la bande de roulement
+de 2,8 mm radialement (5,6 mm sur le diamètre).
+
+Comme les flasques sont actuellement des anneaux complets coaxiaux à l'axe
+de roue et disposés de part et d'autre des galets, leur bord circulaire
+constitue une surface extérieure plus
+grande que les galets. Dans cette configuration, le contact du flasque avec un
+sol plan peut précéder le contact des galets : la géométrie ne démontre donc
+pas que les galets portent la roue ni qu'ils assurent le roulement Mecanum.
+
+Le validateur précédent vérifiait la fermeture des maillages, leurs intersections
+entre eux et le ligament autour des trous ; il ne testait pas cette compatibilité
+avec un plan de sol. Son statut de réussite géométrique reste valide pour les
+contrôles qu'il exécutait, mais il ne vaut pas validation de contact au sol.
+
+**Statut ajouté :** `BLOCKED_SIDE_PLATE_RIM_EXCEEDS_ROLLER_TREAD_ENVELOPE`.
+
+Deux familles de résolution sont possibles, sans en sélectionner une ici :
+
+- réduire ou soulager le diamètre extérieur des flasques pour les placer sous
+  l'enveloppe des galets, avec un dégagement opérationnel défini ;
+- redimensionner le profil et l'enveloppe des galets, puis reconstruire et
+  revalider le paquet complet (flasques, axes, largeur, moyeu et dégagements).
+Il ne faut pas remplacer 44,2 mm par 47 mm dans la cinématique pour masquer ce
+problème : 47 mm est le rayon d'une flasque, pas une preuve de rayon de roulement
+sur galets. Le rayon effectif ne sera confirmé qu'après résolution et contrôle
+du contact avec un plan de sol. L'écran paramétrique montre qu'un flasque
+réduit seul perd le ligament minimal actuel : pour un jeu radial hypothétique
+de 0,5 à 2,0 mm sous les galets, les trous devraient être déplacés vers
+l'intérieur d'environ 3,01 à 4,51 mm pour retrouver le seuil géométrique de
+3 mm. Ce déplacement reste à reconcevoir et à revalider dans la CAO.
 
 ## Vérification géométrique indépendante
 
