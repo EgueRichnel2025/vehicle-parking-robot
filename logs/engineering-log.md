@@ -2582,3 +2582,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Batterie complète du dépôt : **2 130 tests passés** ; les cinq CSV historiques réécrits par la suite ont été restaurés ; `git diff --check` passe.
 - Prochaine action reste l'obtention des preuves de la section hôte réelle et d'une base de charge véhicule/bras approuvée, y compris la tenue du contact latéral pneu/patin ; le dimensionnement doit attendre ces entrées.
 
+
+
+## 2026-12-27 — Disposition P2 V5/V8 : relief statique confirmé, accès et correspondance non résolus
+
+- Audit en lecture seule des rapports d'enregistrement V5/V8, d'assemblage V8 initial, de la variante de relief, de sa validation après réouverture, de l'écran d'accès et de l'intégration globale. Aucun .blend source n'a été modifié.
+- L'intersection selle/cordons de l'assemblage V8 initial (4,725329 mm³ par côté) est supprimée sous 10⁻⁶ mm³ dans une seule variante isolée ; le résidu maximal observé après réouverture est 2,72×10⁻⁸ mm³. Ce résultat est un screen de maillages, pas une préparation de soudage ni une validation de joint.
+- L'accès normal aux côtés est bloqué sur 50/50 rayons. Les trois translations rectilignes testées rencontrent une collision avant la pose finale ; la pose finale est géométriquement complémentaire. Aucune recherche six degrés de liberté ni enveloppe d'outil n'est faite.
+- Confirmation de la non-correspondance des sections : V5 U ouvert 54×16 mm, épaisseur 2 mm nominale du builder, non mesuré ; V8 RHS fermé 76×88 mm, paroi 4,5 mm hypothétique, non mesuré. La transformation existante reste une inscription de repères, pas une interface physique.
+- Ajout du rapport `simulation/results/compact_v2_v5_v8_interface_disposition_v1.json`, du script d'audit en lecture seule, de sept tests ciblés et d'une note mécanique. La disposition interdit explicitement l'adaptateur V8→V5 tant que P1 n'a pas fourni le membre V5 réel et ses datums. Toutes les autorisations de fit, structure, FEA, fabrication, mouvement chargé et levage restent fausses.
+- Suite complète du dépôt après ajout de l'audit : **2 138 tests passés** ; cinq CSV historiques restaurés et `git diff --check` propre.
+
