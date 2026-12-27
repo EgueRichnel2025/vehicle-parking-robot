@@ -17,6 +17,16 @@
       "completion_time_s": 18.599999999999692,
       "cycle_count": 931,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 18620,
       "wheel_command_count": 1862,
       "drive_stop_acknowledged_on_fault": null,
@@ -92,6 +102,16 @@
       "completion_time_s": null,
       "cycle_count": 467,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 9340,
       "wheel_command_count": 934,
       "drive_stop_acknowledged_on_fault": true,
@@ -149,6 +169,16 @@
       "completion_time_s": null,
       "cycle_count": 478,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 9560,
       "wheel_command_count": 956,
       "drive_stop_acknowledged_on_fault": true,
@@ -206,6 +236,16 @@
       "completion_time_s": null,
       "cycle_count": 467,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 9340,
       "wheel_command_count": 934,
       "drive_stop_acknowledged_on_fault": true,
@@ -257,6 +297,16 @@
       "completion_time_s": null,
       "cycle_count": 467,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 9340,
       "wheel_command_count": 936,
       "drive_stop_acknowledged_on_fault": true,
@@ -308,6 +358,16 @@
       "completion_time_s": null,
       "cycle_count": 467,
       "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
       "cassette_command_count": 9340,
       "wheel_command_count": 934,
       "drive_stop_acknowledged_on_fault": true,
@@ -354,10 +414,24 @@
       "physical_hardware_validation": false
     }
   ],
+  "load_model": {
+    "mass_kg": 1268.5,
+    "mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
+    "front_static_share_assumption": 0.6,
+    "cg_height_m_assumption": 0.55,
+    "corner_reactions_n": {
+      "FL": 3731.9206575,
+      "FR": 3731.9206575,
+      "RL": 2487.947105,
+      "RR": 2487.947105
+    },
+    "acceleration_coupling": false,
+    "status": "static load values injected into fake load sensors; no dynamic transfer applied inside the mission audit"
+  },
   "limitations": [
     "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
     "The planar Mecanum plant is unloaded and does not model the supported vehicle, structural compliance, traction limits under load or safe stopping distance.",
-    "Cassette deployment, height, contact, loads and support are synthetic idealized signals, not a physical lift model or evidence of vehicle support.",
+    "Cassette deployment, height, contact and ground support remain synthetic idealized signals; the load channel uses a static quasi-static sensitivity point and does not respond to runtime acceleration.",
     "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
     "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog."
   ]

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import runpy
+
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,3 +56,14 @@ def test_closed_loop_runtime_only_faults_hold_mission_without_advancing_stale_fe
         assert case["mission_phase_held_when_runtime_rejects_feedback_or_io"] is True
         assert case["runtime_status"] == "FAULT"
         assert case["drive_stop_acknowledged_on_fault"] is True
+
+
+def test_closed_loop_fake_load_sensors_use_four_point_static_reactions():
+    nominal = AUDIT_RESULT["summaries"][0]
+    loads = nominal["static_corner_loads_n"]
+    assert nominal["load_case_mass_kg"] == 1268.5
+    assert sum(loads.values()) == pytest.approx(nominal["static_total_load_n"], abs=1e-6)
+    assert nominal["static_total_load_n"] == pytest.approx(1268.5 * 9.80665, abs=1e-6)
+    assert loads["FL"] == pytest.approx(loads["FR"], abs=1e-6)
+    assert loads["RL"] == pytest.approx(loads["RR"], abs=1e-6)
+    assert loads["FL"] > loads["RL"]

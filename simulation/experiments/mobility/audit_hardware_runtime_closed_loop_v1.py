@@ -31,6 +31,12 @@ from src.hardware import (
     VehicleMissionRuntime,
 )
 from src.mobility import WheelSpeeds
+from src.simulation import (
+    VehicleAcceleration,
+    VehicleLoadCase,
+    calculate_vehicle_support,
+    four_corner_supports,
+)
 
 MISSION_AUDIT = runpy.run_path(str(ROOT / "simulation/experiments/mobility/audit_compact_v2_vehicle_mission_v1.py"))
 _build_stack = MISSION_AUDIT["_build_stack"]
@@ -40,6 +46,23 @@ DT_S = MISSION_AUDIT["DT_S"]
 MAX_STEPS = MISSION_AUDIT["MAX_STEPS"]
 OUTPUT_CSV = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.csv"
 OUTPUT_JSON = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.json"
+SUPPORT_LOAD_CASE_MASS_KG = 1268.5  # midpoint of the provisional candidate curb-mass range
+SUPPORT_LOAD_CASE_CG_X_M = (0.60 - 0.5) * 2.720  # historical 60% front-share assumption
+SUPPORT_LOAD_CASE_CG_HEIGHT_M = 0.55  # sensitivity-only, not measured
+SUPPORT_LOAD_CASE = VehicleLoadCase(
+    mass_kg=SUPPORT_LOAD_CASE_MASS_KG,
+    cg_x_m=SUPPORT_LOAD_CASE_CG_X_M,
+    cg_y_m=0.0,
+    cg_height_m=SUPPORT_LOAD_CASE_CG_HEIGHT_M,
+    supports=four_corner_supports(
+        wheelbase_m=2.720, front_track_m=1.593, rear_track_m=1.603,
+        stiffness_n_m=1_000_000.0, capacity_n=9_000.0,
+    ),
+)
+SUPPORT_LOAD_RESULT = calculate_vehicle_support(SUPPORT_LOAD_CASE)
+if not SUPPORT_LOAD_RESULT.equilibrium_found:
+    raise RuntimeError("closed-loop audit support load case has no compressive equilibrium")
+SUPPORT_LOADS_N = {item.name: item.normal_force_n for item in SUPPORT_LOAD_RESULT.reactions}
 
 
 class FakeClock:
@@ -271,6 +294,13 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
             io.last_plant = last_plant
         if not runtime.mission.faulted:
             _update_lift_sensors(runtime.mission, lift_sensors)
+        if runtime.mission.phase in (
+            MissionPhase.LIFTING, MissionPhase.TRANSPORT,
+            MissionPhase.WAIT_FOR_PARKING_SURFACE,
+        ):
+            # Replace the former flat 1200 N test constant with the four
+            # quasi-static corner reactions for the documented sensitivity case.
+            lift_sensors.load_n = dict(SUPPORT_LOADS_N)
         rows.append({
             "case": name,
             "time_s": round(clock.now, 3),
@@ -288,6 +318,11 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
                              if runtime.mission.trajectory.localization_reading else 0.0),
             "all_locks_engaged": all(lift_sensors.lock_engaged.values()),
             "all_ground_support_confirmed": all(lift_sensors.ground_support_confirmed.values()),
+            "FL_load_n": lift_sensors.load_n["FL"],
+            "FR_load_n": lift_sensors.load_n["FR"],
+            "RL_load_n": lift_sensors.load_n["RL"],
+            "RR_load_n": lift_sensors.load_n["RR"],
+            "total_cassette_load_n": sum(lift_sensors.load_n.values()),
             "fault_reason": result.fault_reason,
         })
         clock.advance(DT_S)
@@ -320,6 +355,11 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "completion_time_s": completed_at_s,
         "cycle_count": runtime._cycle_sequence,
         "telemetry_channels": 33,
+        "load_case_mass_kg": SUPPORT_LOAD_CASE_MASS_KG,
+        "load_case_front_share_assumption": 0.60,
+        "load_case_cg_height_m_assumption": SUPPORT_LOAD_CASE_CG_HEIGHT_M,
+        "static_corner_loads_n": dict(SUPPORT_LOADS_N),
+        "static_total_load_n": sum(SUPPORT_LOADS_N.values()),
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
         "drive_stop_acknowledged_on_fault": stop_acknowledged if expected_fault else None,
@@ -357,10 +397,19 @@ def run_audit() -> dict[str, object]:
         "all_passed": all(bool(item["passed"]) for item in summaries),
         "summaries": summaries,
         "rows": rows,
+        "load_model": {
+            "mass_kg": SUPPORT_LOAD_CASE_MASS_KG,
+            "mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
+            "front_static_share_assumption": 0.60,
+            "cg_height_m_assumption": SUPPORT_LOAD_CASE_CG_HEIGHT_M,
+            "corner_reactions_n": dict(SUPPORT_LOADS_N),
+            "acceleration_coupling": False,
+            "status": "static load values injected into fake load sensors; no dynamic transfer applied inside the mission audit",
+        },
         "limitations": [
             "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
             "The planar Mecanum plant is unloaded and does not model the supported vehicle, structural compliance, traction limits under load or safe stopping distance.",
-            "Cassette deployment, height, contact, loads and support are synthetic idealized signals, not a physical lift model or evidence of vehicle support.",
+            "Cassette deployment, height, contact and ground support remain synthetic idealized signals; the load channel uses a static quasi-static sensitivity point and does not respond to runtime acceleration.",
             "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
             "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog.",
         ],
@@ -374,10 +423,11 @@ def main() -> None:
         "case", "time_s", "mission_phase", "lift_state", "runtime_status",
         "drive_permit", "telemetry_healthy", "cassette_ack_count",
         "drive_acknowledged", "position_x_m", "position_y_m", "all_locks_engaged",
-        "all_ground_support_confirmed", "fault_reason",
+        "all_ground_support_confirmed", "FL_load_n", "FR_load_n", "RL_load_n",
+        "RR_load_n", "total_cassette_load_n", "fault_reason",
     ]
     with OUTPUT_CSV.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(result.pop("rows"))
     OUTPUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
