@@ -155,3 +155,30 @@ def test_closed_loop_drive_envelope_sweeps_ratio_and_efficiency_without_claiming
     assert lower_efficiency["maximum_motor_speed_rpm"] == higher_efficiency[
         "maximum_motor_speed_rpm"
     ]
+
+
+def test_closed_loop_drive_duty_reports_rms_torque_and_energy_per_wheel():
+    nominal = AUDIT_RESULT["summaries"][0]
+    for sensitivity in nominal["drive_envelope_sensitivity"]:
+        assert sensitivity["duty_sample_count"] > 0
+        assert sensitivity["duty_duration_s"] == pytest.approx(
+            sensitivity["duty_sample_count"] * AUDIT["DT_S"]
+        )
+        assert len(sensitivity["wheel_duty"]) == 8
+        for wheel in sensitivity["wheel_duty"]:
+            assert wheel["peak_motor_torque_nm"] >= wheel["rms_motor_torque_nm"]
+            assert wheel["rms_motor_torque_nm"] >= 0.0
+            assert wheel["mean_absolute_motor_torque_nm"] >= 0.0
+            assert wheel["peak_motor_speed_rpm"] >= wheel["mean_absolute_motor_speed_rpm"]
+            assert wheel["peak_motor_mechanical_power_w"] >= 0.0
+            assert wheel["mechanical_energy_j"] >= 0.0
+
+    baseline = next(
+        item for item in nominal["drive_envelope_sensitivity"]
+        if item["reduction_ratio"] == 10.0 and item["gearbox_efficiency"] == 0.85
+    )
+    assert any(
+        wheel["rms_motor_torque_nm"] > 0.0
+        and wheel["mechanical_energy_j"] > 0.0
+        for wheel in baseline["wheel_duty"]
+    )

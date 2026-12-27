@@ -34,6 +34,7 @@ from src.hardware import (
 from src.mobility import WheelSpeeds
 from src.simulation import (
     MecanumDriveConfig,
+    MecanumDriveDutyAccumulator,
     MecanumTractionConfig,
     VehicleAcceleration,
     VehicleLoadCase,
@@ -51,6 +52,7 @@ DT_S = MISSION_AUDIT["DT_S"]
 MAX_STEPS = MISSION_AUDIT["MAX_STEPS"]
 OUTPUT_CSV = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.csv"
 OUTPUT_JSON = ROOT / "simulation/results/hardware_runtime_closed_loop_v1.json"
+OUTPUT_DUTY_CSV = ROOT / "simulation/results/mecanum_motor_duty_v1.csv"
 SUPPORT_LOAD_CASE_MASS_KG = 1268.5  # midpoint of the provisional candidate curb-mass range
 SUPPORT_LOAD_CASE_CG_X_M = (0.60 - 0.5) * 2.720  # historical 60% front-share assumption
 SUPPORT_LOAD_CASE_CG_HEIGHT_M = 0.55  # sensitivity-only, not measured
@@ -273,6 +275,11 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         for ratio in DRIVE_REDUCTION_RATIOS
         for efficiency in DRIVE_GEARBOX_EFFICIENCIES
     }
+    drive_duty_accumulators = {
+        f"ratio_{ratio:g}_eff_{efficiency:.2f}": MecanumDriveDutyAccumulator()
+        for ratio in DRIVE_REDUCTION_RATIOS
+        for efficiency in DRIVE_GEARBOX_EFFICIENCIES
+    }
 
     # Warm localization and both simulated communication links through the runtime itself.
     for _ in range(12):
@@ -416,6 +423,7 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
                             MecanumDriveConfig(ratio, efficiency),
                         )
                         key = f"ratio_{ratio:g}_eff_{efficiency:.2f}"
+                        drive_duty_accumulators[key].add(envelope, DT_S)
                         peak = drive_envelope_peaks[key]
                         if (
                             envelope.maximum_required_motor_torque_nm
@@ -537,6 +545,27 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         and traction_screen_violation_count == 0
         and support_equilibrium_loss_count == 0
     )
+    drive_envelope_sensitivity = []
+    for key, peak in drive_envelope_peaks.items():
+        duty = drive_duty_accumulators[key].summary()
+        drive_envelope_sensitivity.append({
+            **peak,
+            "duty_sample_count": duty.sample_count,
+            "duty_duration_s": duty.duration_s,
+            "wheel_duty": [
+                {
+                    "wheel_name": wheel.wheel_name,
+                    "peak_motor_torque_nm": wheel.peak_motor_torque_nm,
+                    "rms_motor_torque_nm": wheel.rms_motor_torque_nm,
+                    "mean_absolute_motor_torque_nm": wheel.mean_absolute_motor_torque_nm,
+                    "peak_motor_speed_rpm": wheel.peak_motor_speed_rpm,
+                    "mean_absolute_motor_speed_rpm": wheel.mean_absolute_motor_speed_rpm,
+                    "peak_motor_mechanical_power_w": wheel.peak_motor_mechanical_power_w,
+                    "mechanical_energy_j": wheel.mechanical_energy_j,
+                }
+                for wheel in duty.wheels
+            ],
+        })
     summary = {
         "case": name,
         "injected_fault": fault or "none",
@@ -564,7 +593,7 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "peak_wheel_output_torque_nm": peak_wheel_output_torque_nm,
         "max_wheel_output_torque_nm": max(peak_wheel_output_torque_nm.values()),
         "wheel_output_torque_limit_configured": TRACTION_CONFIG.max_wheel_output_torque_nm is not None,
-        "drive_envelope_sensitivity": list(drive_envelope_peaks.values()),
+        "drive_envelope_sensitivity": drive_envelope_sensitivity,
         "drive_motor_limits_configured": False,
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
@@ -677,6 +706,27 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(result.pop("rows"))
     OUTPUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
+    duty_fields = [
+        "case", "reduction_ratio", "gearbox_efficiency", "sample_count", "duration_s",
+        "wheel_name", "peak_motor_torque_nm", "rms_motor_torque_nm",
+        "mean_absolute_motor_torque_nm", "peak_motor_speed_rpm",
+        "mean_absolute_motor_speed_rpm", "peak_motor_mechanical_power_w",
+        "mechanical_energy_j",
+    ]
+    with OUTPUT_DUTY_CSV.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=duty_fields, lineterminator="\n")
+        writer.writeheader()
+        for case_summary in result["summaries"]:
+            for sensitivity in case_summary["drive_envelope_sensitivity"]:
+                for wheel in sensitivity["wheel_duty"]:
+                    writer.writerow({
+                        "case": case_summary["case"],
+                        "reduction_ratio": sensitivity["reduction_ratio"],
+                        "gearbox_efficiency": sensitivity["gearbox_efficiency"],
+                        "sample_count": sensitivity["duty_sample_count"],
+                        "duration_s": sensitivity["duty_duration_s"],
+                        **wheel,
+                    })
     print(json.dumps(result, indent=2))
     if not result["all_passed"]:
         raise SystemExit(1)
