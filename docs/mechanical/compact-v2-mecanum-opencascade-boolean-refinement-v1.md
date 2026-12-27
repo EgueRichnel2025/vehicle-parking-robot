@@ -1,0 +1,85 @@
+# Mecanum R0.175 — vérification géométrique pilote par Open CASCADE
+
+**État : pilote tiers terminé sur 20 cas représentatifs ; matrice complète de 140 cas non exécutée.**  
+**Disposition : `ROB-02` reste `BLOCKED`.**  
+**Scène candidate :** `compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend`
+
+## 1. Objectif et portée
+
+Après les deux moteurs booléens Blender `Exact` et `Manifold`, ce travail introduit un troisième noyau géométrique : Open CASCADE Technology (OCCT), via `cadquery-ocp 8.0.1.2.0`. L'opération évaluée est `BRepAlgoAPI_Common`, indépendante des solveurs booléens Blender.
+
+Le pilote couvre cinq combinaisons dimension/pose, sur chacun des quatre gabarits locaux représentatifs :
+
+- D0 nominal / P0 nominal ;
+- D1 jeu latéral +0,05 mm par côté, jeu axial nul / P3 lacet + inclinaison X de +0,10° ;
+- D2 jeux latéral et axial nuls / P3 ;
+- D3 −0,01 mm par côté et dépassement axial −0,02 mm / P3 ;
+- D4 jeu latéral +0,05 mm par côté et dépassement axial −0,02 mm / P0.
+
+Soit **5 × 4 = 20 cas**. Les quatre gabarits représentent les 16 interfaces répétées et 144 sites de clés ; ils ne modélisent pas des variations propres à chaque interface. Les 140 combinaisons de la matrice complète ne sont pas toutes couvertes par ce pilote.
+
+## 2. Export et reconstruction B-Rep
+
+La scène Blender est ouverte en lecture seule. Le script d'export extrait les vrais coupons mâles et plaques femelles modifiées, puis exporte 20 maillages mâles et 20 maillages femelles en STL ASCII, en millimètres et avec neuf décimales. Un manifeste conserve les transformations de pose des 140 cas.
+
+OCCT reconstruit les solides à partir des STL par `StlAPI_Reader`, `BRepBuilderAPI_Sewing` et `BRepBuilderAPI_MakeSolid`. `ShapeFix_Solid` n'est appliqué que si le solide brut est invalide ; un solide déjà valide n'est pas retouché. Les entrées du pilote présentent zéro arête libre et zéro arête multiple, et tous les solides reconstruits passent `BRepCheck_Analyzer`.
+
+| Contrôle de reconstruction | Résultat |
+|---|---:|
+| Maillages mâles reconstruits | 20 |
+| Maillages femelles reconstruits | 20 |
+| Entrées fermées et valides | 100 % |
+| Écart relatif volumique maximal mâle STL → B-Rep | 0,00302 % |
+| Écart relatif volumique maximal femelle STL → B-Rep | 0,000226 % |
+
+Ces écarts comparent la géométrie triangulée exportée à sa reconstruction B-Rep ; ils ne constituent pas une validation de la surface analytique d'origine.
+
+## 3. Résultats du pilote
+
+La tolérance numérique de sewing est `1e-6 mm` et la tolérance fuzzy de l'opération booléenne est `1e-6 mm`.
+
+| Résultat OCCT | Cas |
+|---|---:|
+| Intersections volumétriques positives, solides valides | **16** |
+| Aucune intersection volumique | **4** |
+| Sorties topologiquement incertaines | **0** |
+| Échecs de booléen | **0** |
+| Accords de classification avec Blender Manifold | **20/20** |
+| Accords de classification avec Blender Exact | 11/20 |
+
+Les quatre cas D0/P0 sont vides. Les quatre cas de chacun des états D1, D2, D3 et D4 sont positifs, conformément aux classifications Manifold sur cet échantillon. Les écarts de classification avec Exact sont conservés : les résultats Exact historiques peuvent contenir des sorties non-manifold et ne sont pas pris comme référence volumique lorsque leur topologie est incertaine.
+
+Sur les 16 cas positifs partagés avec Manifold, l'écart absolu de volume OCCT/Manifold a une médiane de **0,000541 mm³** et un maximum de **0,001836 mm³**. Toutes les composantes solides retournées par OCCT sont individuellement valides. Le nombre de composantes B-Rep n'est pas interprété comme un décompte direct des neuf clés physiques : une clé peut être subdivisée par les intersections de maillage.
+
+## 4. Sensibilité de la tolérance numérique
+
+Un diagnostic ciblé sur une clé du cas D3/P3 a montré une forte sensibilité au paramètre fuzzy :
+
+| Fuzzy OCCT | Volume d'intersection observé |
+|---:|---:|
+| `1e-7 mm` | environ `1,608729 mm³` |
+| `1e-6 mm` | environ `1,608728 mm³` |
+| `1e-5 mm` | aucune intersection détectée |
+| `1e-4 mm` | environ `18,357107 mm³` |
+
+La valeur `1e-6 mm` est conservée pour le pilote car elle reproduit le résultat observé à `1e-7 mm` sans les effets manifestement destructeurs des valeurs plus grandes dans ce cas. Cette observation ne prouve pas que `1e-6 mm` soit une tolérance optimale ou universelle ; elle signale au contraire une zone numérique sensible. Le paramètre fuzzy du noyau est une tolérance de calcul, pas une tolérance de dessin, de fabrication ou d'assemblage.
+
+## 5. Limites et statut
+
+- Le pilote ne couvre que 20 des 140 cas. La tentative de matrice complète a été interrompue après qu'un calcul booléen isolé est resté fortement consommateur de CPU pendant plusieurs minutes ; aucun résultat partiel de cette tentative n'a remplacé le rapport pilote de 20 cas.
+- OCCT travaille sur des solides reconstruits à partir de STL facettisés, pas sur les surfaces analytiques originales du fichier Blender.
+- La grille est discrète et ne constitue ni une preuve continue, ni une analyse statistique, ni une chaîne de tolérances worst-case.
+- Aucune force d'insertion, pression de contact, charge, contrainte, déformation, fatigue, usure, température, état de surface, bavure, matériau, procédé ou essai physique n'est évalué.
+- La concordance avec Blender Manifold sur 20 cas ne certifie ni l'ensemble des 140 cas ni le comportement réel du joint.
+
+La scène `.blend` source conserve son SHA-256 avant/après l'export et l'audit. **`ROB-02` reste `BLOCKED`** : aucune tolérance de plan, approbation de fit, libération structurelle, autorisation de fabrication ou opération chargée n'est accordée.
+
+## 6. Artefacts
+
+- Export Blender : `simulation/experiments/mechanical-design/export_compact_v2_mecanum_opencascade_inputs_v1.py`
+- Audit OCCT : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_opencascade_boolean_refinement_v1.py`
+- Rapport pilote : `simulation/results/compact_v2_mecanum_opencascade_boolean_refinement_v1.json`
+- Tests : `tests/test_mecanum_opencascade_boolean_refinement_v1.py`
+- Référence Manifold : `simulation/results/compact_v2_mecanum_independent_boolean_refinement_v1.json`
+
+Le venv OCCT utilisé est isolé dans `/tmp/mecanum-ocp-venv` et n'ajoute aucune dépendance système ou projet. Le manifeste et les STL intermédiaires sont conservés sous `/tmp/mecanum-occt-140` ; ils doivent être régénérés si ces fichiers temporaires sont supprimés.
