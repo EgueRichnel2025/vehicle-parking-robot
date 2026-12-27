@@ -85,7 +85,7 @@ def make_plane_clipped_tapered_tube(name, start_centre, axis, length_mm, target_
             station = (target_y_mm - start_centre.y - radius_start * q.y) / denominator
             radius_at_cut = radius_start + taper_slope * station
             point = start_centre + unit_axis * station + radius_at_cut * q
-            if radius_at_cut <= inner_radius:
+            if destination is end_outer_points and radius_at_cut <= inner_radius:
                 raise ValueError("Plane clipping collapses the standoff wall")
             destination.append(point)
             end_stations.append(station)
