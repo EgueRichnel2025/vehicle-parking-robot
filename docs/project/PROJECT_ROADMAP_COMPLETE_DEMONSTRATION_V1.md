@@ -112,6 +112,7 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 **Critère de fin :** une scène de parking lisible et crédible, avec véhicules, piétons et places correctement dimensionnées.
 
 ### Phase 2 — Modèle 3D complet des plateformes
+- [x] Fixer la famille d'architecture de levage de référence pour le modèle compact V2 : bras latéraux à pivot relevable et télescopage ; conserver le TR24×5 à rouleaux sous bande de roulement comme alternative/banc séparé.
 - [ ] Construire le châssis complet et ses pièces d'assemblage.
 - [ ] Intégrer les roues motrices, roulettes ou organes de direction selon l'architecture de mobilité retenue.
 - [ ] Modéliser les deux modules/plateformes et leur synchronisation de mission.
@@ -121,6 +122,8 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 - [ ] Construire les assemblages et vérifier les degrés de liberté.
 - [ ] Créer des vues éclatées et des vues rapprochées.
 - [ ] Documenter les composants non dimensionnés et les volumes provisoires.
+
+**État au 27 décembre 2026 :** le jalon P0 de cohérence d'architecture est clos par `docs/decisions/compact-v2-lifting-architecture-baseline-v1.md`. Le P1 reste bloqué par l'absence de métrologie physique du châssis et de base de charges vérifiée. Le modèle maître complet et ses quatre bras mécaniquement acceptés ne sont pas terminés.
 
 **Critère de fin :** deux plateformes complètes, assemblées, animables et sans interférences géométriques non prévues.
 
