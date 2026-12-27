@@ -1,0 +1,717 @@
+{
+  "case": "compact_v2_mecanum_axial_width_variant_v1",
+  "status": "AXIAL_WIDTH_VARIANT_BUILT_AND_INDEPENDENT_GEOMETRY_SCREEN_PASSED_PACKAGING_STUDY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_drive_continuity_study_v1.blend",
+  "source_scene_sha256": "903a44e6bf6b7838514dd7526143c325f3cacf67546b9ffcf3377378b191bc37",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_axial_width_variant_v1.blend",
+  "output_render": "assets/renders/compact_v2_mecanum_axial_width_variant_v1/front_left_mecanum_wheel.png",
+  "units": "mm",
+  "design_basis": {
+    "roller_count_per_wheel": 9,
+    "roller_skew_angle_deg": 45.0,
+    "roller_radius_at_midspan_mm": 9.0,
+    "wheel_envelope_radius_parameter_mm": 44.2,
+    "roller_centreline_radius_mm": 35.2,
+    "roller_core_half_extent_y_mm": 14.870937945958953,
+    "roller_axis_length_mm": 25.993245276417486,
+    "roller_end_radius_mm": 8.034059490175103,
+    "roller_axle_pin_diameter_mm": 3.0,
+    "roller_bore_diameter_mm": 3.2,
+    "roller_handedness_pattern": {
+      "front_left": 1,
+      "front_right": -1,
+      "rear_left": -1,
+      "rear_right": 1
+    },
+    "coverage_arc_deg": 23.567944946435446,
+    "roller_sector_deg": 40.0
+  },
+  "system": {
+    "robot_count": 2,
+    "wheel_count": 8,
+    "roller_count_total": 72,
+    "side_plate_count": 16,
+    "hub_sleeve_count": 8,
+    "roller_axle_pin_count": 72
+  },
+  "corners": [
+    {
+      "robot": "front",
+      "wheel_position": "front_left",
+      "handedness": "RIGHT",
+      "wheel_centre_xy_m": {
+        "x": 0.18,
+        "y": 0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": -1.0,
+        "yaw_rate": -0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Front | front_left | 00",
+          "MECANUM_ROLLER | Front | front_left | 01",
+          "MECANUM_ROLLER | Front | front_left | 02",
+          "MECANUM_ROLLER | Front | front_left | 03",
+          "MECANUM_ROLLER | Front | front_left | 04",
+          "MECANUM_ROLLER | Front | front_left | 05",
+          "MECANUM_ROLLER | Front | front_left | 06",
+          "MECANUM_ROLLER | Front | front_left | 07",
+          "MECANUM_ROLLER | Front | front_left | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Front | front_left",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "front",
+      "wheel_position": "front_right",
+      "handedness": "LEFT",
+      "wheel_centre_xy_m": {
+        "x": 0.18,
+        "y": -0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": 1.0,
+        "yaw_rate": 0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Front | front_right | 00",
+          "MECANUM_ROLLER | Front | front_right | 01",
+          "MECANUM_ROLLER | Front | front_right | 02",
+          "MECANUM_ROLLER | Front | front_right | 03",
+          "MECANUM_ROLLER | Front | front_right | 04",
+          "MECANUM_ROLLER | Front | front_right | 05",
+          "MECANUM_ROLLER | Front | front_right | 06",
+          "MECANUM_ROLLER | Front | front_right | 07",
+          "MECANUM_ROLLER | Front | front_right | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+          "MECANUM_SIDE_PLATE | Front | front_right | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Front | front_right",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "front",
+      "wheel_position": "rear_left",
+      "handedness": "LEFT",
+      "wheel_centre_xy_m": {
+        "x": -0.18,
+        "y": 0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": 1.0,
+        "yaw_rate": -0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Front | rear_left | 00",
+          "MECANUM_ROLLER | Front | rear_left | 01",
+          "MECANUM_ROLLER | Front | rear_left | 02",
+          "MECANUM_ROLLER | Front | rear_left | 03",
+          "MECANUM_ROLLER | Front | rear_left | 04",
+          "MECANUM_ROLLER | Front | rear_left | 05",
+          "MECANUM_ROLLER | Front | rear_left | 06",
+          "MECANUM_ROLLER | Front | rear_left | 07",
+          "MECANUM_ROLLER | Front | rear_left | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+          "MECANUM_SIDE_PLATE | Front | rear_left | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Front | rear_left",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "front",
+      "wheel_position": "rear_right",
+      "handedness": "RIGHT",
+      "wheel_centre_xy_m": {
+        "x": -0.18,
+        "y": -0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": -1.0,
+        "yaw_rate": 0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Front | rear_right | 00",
+          "MECANUM_ROLLER | Front | rear_right | 01",
+          "MECANUM_ROLLER | Front | rear_right | 02",
+          "MECANUM_ROLLER | Front | rear_right | 03",
+          "MECANUM_ROLLER | Front | rear_right | 04",
+          "MECANUM_ROLLER | Front | rear_right | 05",
+          "MECANUM_ROLLER | Front | rear_right | 06",
+          "MECANUM_ROLLER | Front | rear_right | 07",
+          "MECANUM_ROLLER | Front | rear_right | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Front | rear_right | LEFT",
+          "MECANUM_SIDE_PLATE | Front | rear_right | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Front | rear_right",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "rear",
+      "wheel_position": "front_left",
+      "handedness": "RIGHT",
+      "wheel_centre_xy_m": {
+        "x": 0.18,
+        "y": 0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": -1.0,
+        "yaw_rate": -0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Rear | front_left | 00",
+          "MECANUM_ROLLER | Rear | front_left | 01",
+          "MECANUM_ROLLER | Rear | front_left | 02",
+          "MECANUM_ROLLER | Rear | front_left | 03",
+          "MECANUM_ROLLER | Rear | front_left | 04",
+          "MECANUM_ROLLER | Rear | front_left | 05",
+          "MECANUM_ROLLER | Rear | front_left | 06",
+          "MECANUM_ROLLER | Rear | front_left | 07",
+          "MECANUM_ROLLER | Rear | front_left | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Rear | front_left | LEFT",
+          "MECANUM_SIDE_PLATE | Rear | front_left | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Rear | front_left",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "rear",
+      "wheel_position": "front_right",
+      "handedness": "LEFT",
+      "wheel_centre_xy_m": {
+        "x": 0.18,
+        "y": -0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": 1.0,
+        "yaw_rate": 0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Rear | front_right | 00",
+          "MECANUM_ROLLER | Rear | front_right | 01",
+          "MECANUM_ROLLER | Rear | front_right | 02",
+          "MECANUM_ROLLER | Rear | front_right | 03",
+          "MECANUM_ROLLER | Rear | front_right | 04",
+          "MECANUM_ROLLER | Rear | front_right | 05",
+          "MECANUM_ROLLER | Rear | front_right | 06",
+          "MECANUM_ROLLER | Rear | front_right | 07",
+          "MECANUM_ROLLER | Rear | front_right | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT",
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Rear | front_right",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "rear",
+      "wheel_position": "rear_left",
+      "handedness": "LEFT",
+      "wheel_centre_xy_m": {
+        "x": -0.18,
+        "y": 0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": 1.0,
+        "yaw_rate": -0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Rear | rear_left | 00",
+          "MECANUM_ROLLER | Rear | rear_left | 01",
+          "MECANUM_ROLLER | Rear | rear_left | 02",
+          "MECANUM_ROLLER | Rear | rear_left | 03",
+          "MECANUM_ROLLER | Rear | rear_left | 04",
+          "MECANUM_ROLLER | Rear | rear_left | 05",
+          "MECANUM_ROLLER | Rear | rear_left | 06",
+          "MECANUM_ROLLER | Rear | rear_left | 07",
+          "MECANUM_ROLLER | Rear | rear_left | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Rear | rear_left | LEFT",
+          "MECANUM_SIDE_PLATE | Rear | rear_left | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Rear | rear_left",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    },
+    {
+      "robot": "rear",
+      "wheel_position": "rear_right",
+      "handedness": "RIGHT",
+      "wheel_centre_xy_m": {
+        "x": -0.18,
+        "y": -0.17
+      },
+      "kinematic_coefficients": {
+        "vx": 1.0,
+        "vy": -1.0,
+        "yaw_rate": 0.35,
+        "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate"
+      },
+      "object_names": {
+        "rollers": [
+          "MECANUM_ROLLER | Rear | rear_right | 00",
+          "MECANUM_ROLLER | Rear | rear_right | 01",
+          "MECANUM_ROLLER | Rear | rear_right | 02",
+          "MECANUM_ROLLER | Rear | rear_right | 03",
+          "MECANUM_ROLLER | Rear | rear_right | 04",
+          "MECANUM_ROLLER | Rear | rear_right | 05",
+          "MECANUM_ROLLER | Rear | rear_right | 06",
+          "MECANUM_ROLLER | Rear | rear_right | 07",
+          "MECANUM_ROLLER | Rear | rear_right | 08"
+        ],
+        "side_plates": [
+          "MECANUM_SIDE_PLATE | Rear | rear_right | LEFT",
+          "MECANUM_SIDE_PLATE | Rear | rear_right | RIGHT"
+        ],
+        "hub_sleeve": "MECANUM_HOLLOW_HUB_SLEEVE | Rear | rear_right",
+        "roller_pins": [
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+          "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08"
+        ]
+      },
+      "geometry_mm": {
+        "roller_count": 9,
+        "roller_centre_radius_mm": 9.0,
+        "roller_end_radius_mm": 8.034059490175103,
+        "roller_wheel_envelope_radius_mm": 44.2,
+        "roller_axis_length_mm": 25.993245276417486,
+        "roller_axial_core_width_mm": 29.741883277893066,
+        "side_plate_outer_diameter_mm": 87.4,
+        "side_plate_thickness_mm": 3.0,
+        "hub_sleeve_outer_diameter_mm": 38.0,
+        "hub_sleeve_bore_diameter_mm": 22.2,
+        "complete_wheel_axial_width_mm": 36.74187589191791,
+        "current_smooth_wheel_envelope_width_mm": 44.0,
+        "axial_width_excess_vs_current_mm": -7.258124108082093,
+        "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+        "side_plate_inner_face_y_mm": 15.370937945958953,
+        "side_plate_outer_face_y_mm": 18.370937945958953,
+        "roller_axle_pin_diameter_mm": 3.0,
+        "roller_bore_diameter_mm": 3.2
+      },
+      "scope": {
+        "physical_component": false,
+        "bearing_selected": false,
+        "roller_material_selected": false,
+        "side_plate_mounting_selected": false,
+        "hub_to_side_plate_fastening_selected": false,
+        "roller_axle_retention_selected": false,
+        "motor_gearbox_selected": false,
+        "traction_load_capacity_verified": false,
+        "manufacturing_release": false
+      }
+    }
+  ],
+  "kinematic_sign_audit": {
+    "wheel_order": [
+      "front_left",
+      "front_right",
+      "rear_left",
+      "rear_right"
+    ],
+    "positive_wheel_axis": "global +Y",
+    "roller_angle_deg": 45.0,
+    "equation": "r * omega_y = vx - hand * vy - (y + hand * x) * yaw_rate",
+    "expected_full_yaw_lever_m": 0.35,
+    "yaw_lever_min_m": 0.35,
+    "yaw_lever_max_m": 0.35,
+    "all_corners_use_full_L_plus_W_yaw_lever": true
+  },
+  "packaging_summary": {
+    "roller_core_axial_width_mm": 29.741883277893066,
+    "complete_wheel_axial_width_mm": 36.74187589191791,
+    "current_smooth_wheel_width_mm": 44.0,
+    "axial_excess_with_side_plates_mm": -7.258124108082093,
+    "nominal_outer_diameter_mm": 87.4,
+    "current_smooth_wheel_outer_diameter_mm": 90.0,
+    "outer_diameter_excess_vs_current_mm": -2.5999999999999943,
+    "packaging_status": "WITHIN_44MM_AXIAL_AND_90MM_DIAMETER_REFERENCE_ENVELOPES"
+  },
+  "limitations": [
+    "Separate packaging candidate only; the baseline wheel packaging study remains unchanged.",
+    "The 44.2 mm value is the nominal ideal roller-tread envelope parameter, not a physically confirmed effective rolling radius.",
+    "The shortened rollers retain the nominal radial envelope but have much less axial length; contact area, contact pressure, roller deflection, pin bending, bearing load and traction capacity are not validated.",
+    "Side plates, pins and hub sleeves remain geometric proxies. Material, fasteners, bearings/bushings, lubrication, thrust retention, tolerance stack and fatigue are not selected.",
+    "The 3 mm hole-edge ligament is only a geometric screening threshold, not a strength or stiffness acceptance criterion.",
+    "No physical contact, traction, loaded motion, lifting, structural, fatigue, thermal or manufacturing validation is claimed."
+  ],
+  "authorizations": {
+    "locomotion_architecture_selected": false,
+    "mecanum_wheel_geometry_released": false,
+    "roller_material_selected": false,
+    "roller_bearings_selected": false,
+    "side_plate_mounting_approved": false,
+    "hub_to_side_plate_fastening_approved": false,
+    "traction_motor_selected": false,
+    "traction_load_capacity_verified": false,
+    "braking_and_fail_safe_hold_approved": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  },
+  "output_scene_sha256": "15b91dfae0c5a02ef4d04b28b85cdab97b1e7616bc2688909a7b5bb87e3c6898",
+  "candidate_geometry": {
+    "source_sweep": "compact_v2_mecanum_axial_width_sweep_v1",
+    "radial_tread_clearance_mm": 0.5,
+    "axial_plate_to_roller_core_clearance_mm": 0.5,
+    "roller_y_half_span_mm": 9.19,
+    "roller_axis_length_mm": 25.993245276417486,
+    "roller_core_half_extent_y_mm": 14.870937945958953,
+    "side_plate_centre_y_mm": 16.870937945958953,
+    "side_plate_outer_radius_mm": 43.7,
+    "side_plate_outer_diameter_mm": 87.4,
+    "hub_sleeve_length_mm": 29.741875891917907,
+    "nominal_tread_envelope_radius_mm": 44.2,
+    "nominal_roller_centreline_radius_mm": 35.2,
+    "nominal_roller_midspan_radius_mm": 9.0
+  },
+  "independent_validation_report": "cad/reports/robot/compact_v2_mecanum_axial_width_variant_v1_validation.json",
+  "independent_validation_status": "INDEPENDENT_REOPEN_GEOMETRY_SCREEN_PASSED_PACKAGING_STUDY_ONLY",
+  "independent_validation_summary": {
+    "maximum_exact_neighbour_roller_intersection_mm3": 0.0,
+    "maximum_exact_pin_roller_intersection_mm3": 0.0,
+    "minimum_side_plate_hole_edge_ligament_mm": 3.0658003389022013,
+    "wheel_axial_width_range_mm": [
+      36.741883,
+      36.741883
+    ],
+    "maximum_side_plate_outer_diameter_mm": 87.399997,
+    "side_plate_to_roller_core_axial_gap_range_mm": [
+      0.4999939999999867,
+      0.49999400000001515
+    ]
+  }
+}
