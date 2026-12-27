@@ -2704,3 +2704,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Added per-case JSONL checkpoints. A partial diagnostic completed 33/140 cases on representative template 1; summary: {'EMPTY_NO_INTERSECTION': 7, 'VOLUMETRIC_INTERFERENCE': 24, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 1}; Manifold agreement 30/33.
 - Case 34 (`D4...P5`) timed out while processing male key solid 5 after 180 seconds. OBB (90s) and OBB+parallel (75s) retries also timed out. Recorded as unresolved execution timeout, not geometric evidence.
 - Full 140-case matrix remains incomplete. `ROB-02` remains BLOCKED; no engineering release approvals.
+
+
+## 2026-12-28 — OCCT per-key matrix consolidated (138/140)
+
+- Completed the 90-case continuation using the corrected empty-constructor, non-destructive, per-male-key Boolean strategy and per-case JSONL checkpoints.
+- Combined 33 + 15 + 90 unique case results = 138/140 across all four templates; 1,242 key-level `Common` operations completed.
+- Classifications: {'EMPTY_NO_INTERSECTION': 28, 'VOLUMETRIC_INTERFERENCE': 106, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 3}; Manifold agreement 131/138; Exact agreement 67/138.
+- Two native execution timeouts remain explicitly unresolved; no false geometric classification assigned. See the consolidated JSON report for per-case and per-key details.
+- `ROB-02` remains BLOCKED; no manufacturing, structural, tolerance, or physical release authorization.

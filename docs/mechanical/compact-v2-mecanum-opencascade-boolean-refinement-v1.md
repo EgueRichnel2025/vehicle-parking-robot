@@ -96,3 +96,18 @@ A corrected, incrementally checkpointed diagnostic completed **33 of 140** matri
 The next case, `D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS`, did not complete: male key solid 5 remained in the native OCCT Boolean beyond a 180-second bound. Enabling OBB alone (90-second bound) and OBB plus internal parallelism (75-second bound) did not resolve it. It is recorded as an unresolved execution timeout, not as an empty or positive geometric result. The remaining matrix cases are not claimed complete.
 
 `ROB-02` remains **BLOCKED**. No continuous tolerance proof, drawing tolerance selection, manufacturing-fit approval, structural release, manufacturing release, loaded operation, or physical validation is granted by these diagnostics.
+
+
+## 2026-12-28 — Consolidated corrected-kernel matrix (138/140)
+
+The corrected per-key, non-destructive OCCT runner has now completed **138 of the 140** targeted cases across all four representative male/female mesh-pair templates. Each completed case contains nine independently evaluated male key solids, for **1,242 completed key-level Boolean operations**. The two cases below remain unresolved due to native-kernel execution timeouts; neither has been classified as geometrically empty or positive.
+
+Consolidated case classifications: 106 robust volumetric intersections; 28 empty; 1 contact/topology-only; 3 positive-volume but topologically uncertain; 0 Boolean failures. Classification agreement: Manifold 131/138; Blender Exact 67/138. For the 106 robust-positive cases compared with Manifold, median absolute volume difference is 0.000747178698 mm³ and maximum is 0.00398782843 mm³. 12 robust-positive cases have volumes at or below 0.01 mm³ and remain near-tangency-sensitive.
+
+Unresolved case A — `Front / front_left / LEFT`, `D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS`: male key solid 5 did not complete within a 180-second bound; OBB-only (90 seconds) and OBB+parallel (75 seconds) attempts also timed out. Keys 1–4 were computed; 6–9 were not.
+
+Unresolved case B — `Front / front_left / RIGHT`, `D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL`: male key solid 3 did not complete before manual stop after multiple minutes. Key 1 took 61.15 seconds and returned a contact/topology-only signed-volume output; key 2 took 0.68 seconds and returned 0.14745181 mm³. Keys 4–9 were not evaluated.
+
+The machine-readable consolidated result and line-oriented case records are `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v2.json` and `.jsonl`. The earlier 33-case and 20-case pilot reports are retained as historical, narrower snapshots.
+
+`ROB-02` remains **BLOCKED**. The 138/140 finite faceted-STL diagnostic is not a continuous tolerance proof, statistical/worst-case stack, native analytic-surface verification, drawing tolerance approval, manufacturing-fit approval, structural/manufacturing release, loaded operation, or physical validation.

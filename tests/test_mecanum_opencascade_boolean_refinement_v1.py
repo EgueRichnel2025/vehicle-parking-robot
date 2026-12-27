@@ -152,3 +152,22 @@ def test_partial_per_key_diagnostic_scope_and_execution_limit_are_explicit():
     assert report["execution_diagnostics"]["classification_of_timed_out_case"] == "UNRESOLVED_EXECUTION_TIMEOUT_NOT_A_GEOMETRIC_CLASSIFICATION"
     assert report["authorizations"]["all_140_cases_checked"] is False
     assert report["authorizations"]["manufacturing_release"] is False
+
+
+PARTIAL_PER_KEY_REPORT_V2 = ROOT / "simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v2.json"
+
+
+def test_consolidated_138_case_report_preserves_two_unresolved_native_timeouts():
+    report = json.loads(PARTIAL_PER_KEY_REPORT_V2.read_text(encoding="utf-8"))
+    assert report["status"] == "PARTIAL_OCCT_PER_KEY_NON_DESTRUCTIVE_138_OF_140_TWO_UNRESOLVED"
+    assert report["scope"]["matrix_cases_targeted"] == 140
+    assert report["scope"]["cases_completed"] == 138
+    assert report["scope"]["cases_unresolved_execution"] == 2
+    assert report["scope"]["male_key_boolean_operations_completed"] == 1242
+    assert len(report["cases"]) == 138
+    assert len({(tuple(r["representative_interface"]), r["case_id"]) for r in report["cases"]}) == 138
+    assert len(report["execution_diagnostics"]["unresolved_cases"]) == 2
+    assert all(r["status"] == "UNRESOLVED_EXECUTION_TIMEOUT_NOT_A_GEOMETRIC_CLASSIFICATION" for r in report["execution_diagnostics"]["unresolved_cases"])
+    assert report["counts"]["occt_boolean_failures"] == 0
+    assert report["authorizations"]["all_140_cases_completed"] is False
+    assert report["authorizations"]["manufacturing_release"] is False
