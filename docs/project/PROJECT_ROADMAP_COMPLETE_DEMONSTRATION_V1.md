@@ -132,6 +132,8 @@ Le P2 V5/V8 est maintenant dispositionné dans `docs/mechanical/compact-v2-v5-v8
 
 La tâche ROB-05 dispose maintenant d'une couche visuelle dans `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_sensor_layout_v1.blend`, avec rapport `cad/reports/robot/compact_v2_sensor_wiring_visual_layer_v1.json`, réouverture indépendante `cad/reports/robot/compact_v2_sensor_wiring_visual_layer_v1_validation.json` et deux rendus de présentation. Ce sont des enveloppes génériques non sélectionnées ; le task register conserve ROB-05 à `PARTIAL` jusqu'à la sélection matérielle, au schéma électrique et à la validation des câbles.
 
+L'audit `docs/mechanical/compact-v2-dual-platform-presentation-synchronization-audit-v1.md` confirme les deux bases visuelles aux stations X=±1 360 mm, 28 maillages de base par plateforme, quatre chaînes de bras proxies par robot et le même calendrier à sept frames clés pour les 24 maillages de bras animés. Ce résultat n'est pas une synchronisation de mission : les bases sont statiques, les pivots sont des repères non animés et les assemblages détaillés, la mobilité et la coordination de contrôleurs restent à faire. ROB-06 et ROB-07 demeurent PARTIAL.
+
 **Critère de fin :** deux plateformes complètes, assemblées, animables et sans interférences géométriques non prévues.
 
 ### Phase 3 — Véhicule 3D et dessous

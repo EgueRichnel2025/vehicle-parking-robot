@@ -2602,3 +2602,10 @@ Répertoire : `assets/references/underbody_photos/`.
 - ROB-05 passe à `PARTIAL`, pas DONE. Ajout d'une note mécanique, d'un rapport JSON, d'un générateur Blender et de tests ; le jalon P1 de métrologie/charges et les autres blocages ne sont pas modifiés.
 - Réouverture indépendante de la scène .blend : 82 objets dans la collection ajoutée (80 proxies, 72 maillages, 8 courbes, 2 caméras), statut proxy présent pour chaque objet visuel, aucun changement des 56 objets base CAD et 32 bras animés ; toutes les assertions du validateur passent. ROB-05 reste PARTIAL.
 
+## 2026-12-27 — Audit de paire des plateformes et du calendrier des bras proxies
+
+- Réouverture indépendante de la scène de présentation V2 : deux groupes de base de 28 maillages, centrés à X=−1360 mm et +1360 mm, enveloppe 620×384×90 mm chacun. La distance longitudinale entre centres est 2720 mm.
+- Chaque groupe a quatre chaînes de bras proxies (16 objets, dont 12 maillages et 4 empties pivot). Les 12 maillages animés de chaque plateforme portent la même séquence de frames (1, 31, 76, 91, 106, 151, 181). Les deux plateformes partagent le même calendrier de présentation ; les bases et les empties pivot sont statiques.
+- La couche capteurs/câbles compte 40 objets visuels par plateforme ; quatre pneus de référence sont présents. Création d'un audit Blender en lecture seule, d'un rapport JSON, de sept tests et d'une note mécanique.
+- Interprétation stricte : calendrier visuel des bras proxies aligné, mais aucune trajectoire propre des bases, aucun contrôleur de mission, aucune boucle de retour codeur ou coordination de panne n'est démontré. Les bras détaillés ne sont pas assemblés en quatre exemplaires, et cela ne valide ni collision continue, ni interface structurelle, ni contact chargé. ROB-06 et ROB-07 restent PARTIAL.
+

@@ -98,3 +98,10 @@ Le prochain jalon a été audité sans créer un nouveau formulaire : le contrô
 Le registre véhicule garde l'Elantra SE 2025 USA comme candidat provisoire, avec une plage de masse de gamme de1 236–1 301kg, masse exacte SE à confirmer, et conflit de longueur 4 676/4 710mm. Aucun GVWR/masse maximale chargée ni pesée d'essieu/roue n'est présent. Le rapport V5 réutilise une hypothèse historique de1 600kg et un effort de4 237,92N par bras ; l'origine est la cassette à rouleaux sous bande de roulement avec coin TR24×5. Cette base n'a pas été réconciliée avec la famille de bras latéral actuellement retenue.
 
 Le rapport `simulation/results/compact_v2_lift_p1_input_readiness_v1.json` maintient explicitement deux portes P1 bloquées : métrologie du longeron robot et base de charges véhicule/contact du flanc du pneu. La note détaillée est `docs/mechanical/compact-v2-lift-p1-input-readiness-v1.md`. Aucun chiffre manquant n'est inféré et aucune autorisation de dimensionnement, FEA, fabrication, mouvement chargé ou levage n'est accordée.
+
+
+## Mise à jour — audit de la paire de plateformes et des bras proxies (27 décembre 2026)
+
+La scène de présentation dérivée comporte deux bases statiques de 28 maillages chacune, positionnées à X=−1 360 mm et X=+1 360 mm. Chaque base a quatre chaînes de bras proxies (pivot Empty non animé, poutre, coulisseau, patin), et les 24 maillages animés partagent les mêmes sept frames clés. Quatre pneus de référence sont visibles. Ce calendrier commun n'est pas une synchronisation de mission : aucune base n'a de trajectoire propre, aucun contrôleur ne coordonne les robots et les mécanismes de levage V5 détaillés ne sont pas présents quatre fois.
+
+L'audit de réouverture est consigné dans `docs/mechanical/compact-v2-dual-platform-presentation-synchronization-audit-v1.md` et `cad/reports/robot/compact_v2_dual_platform_presentation_synchronization_audit_v1.json`. ROB-06/ROB-07 restent PARTIAL ; aucune validation de dégagement continu, de résistance ou de levage n'est ajoutée.
