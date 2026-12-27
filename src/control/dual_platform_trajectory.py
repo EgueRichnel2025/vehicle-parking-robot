@@ -9,6 +9,8 @@ from src.mobility import BodyTwist, Pose2D, WheelSpeeds
 from src.navigation import (
     LocalizationReading,
     MecanumPoseController,
+    LocalizationHealthMonitor,
+    LocalizationHealthStatus,
     PlanarLocalizationFilter,
     PoseTrackingResult,
 )
@@ -37,11 +39,21 @@ class DualPlatformTrajectoryController:
                  maximum_heading_disagreement_rad: float = math.radians(4.0),
                  maximum_twist_disagreement_m_s: float = 0.06,
                  maximum_yaw_rate_disagreement_rad_s: float = 0.08,
-                 localization_filter: PlanarLocalizationFilter | None = None) -> None:
+                 localization_filter: PlanarLocalizationFilter | None = None,
+                 localization_health_monitor: LocalizationHealthMonitor | None = None) -> None:
         self.mobility = mobility
         self.pose_controller = pose_controller or MecanumPoseController()
         self.localization_filter = localization_filter
         self.localization_reading: LocalizationReading | None = None
+        if localization_health_monitor is not None and localization_filter is None:
+            raise ValueError("a localization health monitor requires a localization filter")
+        self.localization_health_monitor = (
+            localization_health_monitor or (LocalizationHealthMonitor() if localization_filter else None)
+        )
+        self.localization_health: LocalizationHealthStatus | None = (
+            self.localization_health_monitor.last_status
+            if self.localization_health_monitor is not None else None
+        )
         self.thresholds = tuple(float(v) for v in (
             maximum_position_disagreement_m, maximum_heading_disagreement_rad,
             maximum_twist_disagreement_m_s, maximum_yaw_rate_disagreement_rad_s))
@@ -82,6 +94,14 @@ class DualPlatformTrajectoryController:
         current_pose = (self.localization_reading.pose
                         if self.localization_reading is not None else wheel_average_pose)
         tracking = self.pose_controller.update(current_pose, target, current_twist)
+        if self.localization_health is not None and self.localization_health.degraded:
+            scale = self.localization_health.speed_scale
+            tracking = PoseTrackingResult(
+                BodyTwist(tracking.command.vx_m_s * scale,
+                          tracking.command.vy_m_s * scale,
+                          tracking.command.yaw_rate_rad_s * scale),
+                tracking.position_error_m, tracking.heading_error_rad, tracking.reached,
+            )
         drive = self.mobility.command(tracking.command, dt_s)
         return TrajectoryStep(tracking, drive, False, "")
 
@@ -104,6 +124,14 @@ class DualPlatformTrajectoryController:
             self.localization_reading = self.localization_filter.update(
                 wheel_twist, dt_s, imu_yaw_rate_rad_s, external_pose
             )
+            if self.localization_health_monitor is not None:
+                self.localization_health = self.localization_health_monitor.update(
+                    self.localization_reading, dt_s,
+                    imu_available=imu_yaw_rate_rad_s is not None,
+                    external_pose_available=external_pose is not None,
+                )
+                if self.localization_health.faulted:
+                    self._latch_fault("supervision localisation: " + "; ".join(self.localization_health.reasons))
         limits = self.thresholds
         checks = (
             (reading.displacement_disagreement_m, limits[0], "divergence de position entre plateformes"),
@@ -128,6 +156,16 @@ class DualPlatformTrajectoryController:
             raise RuntimeError("réarmement refusé sans vérification explicite des retours capteurs")
         self.fault_reason = ""
         self.last_odometry = None
+        retained_pose = (
+            self.localization_reading.pose if self.localization_reading is not None
+            else (self.localization_filter.pose if self.localization_filter is not None else Pose2D())
+        )
         self.localization_reading = None
         if self.localization_filter is not None:
-            self.localization_filter.reset()
+            # Reset covariance and bias without teleporting the estimated world pose.
+            self.localization_filter.reset(retained_pose)
+        if self.localization_health_monitor is not None:
+            self.localization_health_monitor.reset()
+            self.localization_health = self.localization_health_monitor.last_status
+        else:
+            self.localization_health = None

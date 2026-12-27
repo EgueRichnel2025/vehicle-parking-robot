@@ -97,6 +97,11 @@ class WaypointPathController:
         return WaypointPathStep(self.state, self.index, current.name,
                                 tuple(self.completed), False, False, trajectory_step)
 
+    def reset_fault(self, *, feedback_verified: bool = False) -> None:
+        """Resume the unfinished route after the underlying fault is verified and reset."""
+        self.trajectory.reset_fault(feedback_verified=feedback_verified)
+        self.state = PathState.COMPLETE if self.index >= len(self.waypoints) else PathState.RUNNING
+
     def observe(self, front_wheels: WheelSpeeds | None, rear_wheels: WheelSpeeds | None,
                 dt_s: float, *, imu_yaw_rate_rad_s: float | None = None,
                 external_pose: Pose2D | None = None):

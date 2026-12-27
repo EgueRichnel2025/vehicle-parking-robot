@@ -76,3 +76,17 @@ def test_path_faults_and_retains_stop_behavior(path):
     assert step.trajectory.faulted
     assert step.trajectory.drive.front.requested_twist == BodyTwist()
     assert step.trajectory.drive.rear.requested_twist == BodyTwist()
+
+
+def test_fault_reset_resumes_unfinished_route_only_after_verification(path):
+    path.observe(None, WheelSpeeds(0, 0, 0, 0), 0.02)
+    faulted = path.command(0.02)
+    assert faulted.path_state == PathState.FAULT
+    with pytest.raises(RuntimeError):
+        path.reset_fault()
+    path.reset_fault(feedback_verified=True)
+    assert path.state == PathState.RUNNING
+    resumed = path.command(0.02)
+    assert resumed.path_state == PathState.RUNNING
+    assert resumed.waypoint_name == "entry"
+    assert resumed.trajectory.drive.commands_match

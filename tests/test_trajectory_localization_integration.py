@@ -55,3 +55,106 @@ def test_localization_filter_is_reset_only_after_verified_fault_reset():
     trajectory.reset_fault(feedback_verified=True)
     assert trajectory.localization_reading is None
     assert localization.pose == Pose2D()
+
+
+def test_stale_external_reference_causes_degraded_speed_then_latched_stop():
+    from src.navigation import (
+        LocalizationHealthConfig, LocalizationHealthLevel, LocalizationHealthMonitor,
+    )
+
+    geometry = MecanumGeometry(0.0442, 0.18, 0.17)
+    mobility = DualPlatformMobilityController(geometry, geometry,
+        TwistAccelerationLimits(2.0, 2.0), 5.0)
+    localization = PlanarLocalizationFilter()
+    health = LocalizationHealthConfig(
+        imu_degraded_after_s=0.2,
+        external_degraded_after_s=0.04,
+        external_fault_after_s=0.12,
+        position_std_degraded_m=0.5,
+        position_std_fault_m=0.8,
+        heading_std_degraded_rad=0.5,
+        heading_std_fault_rad=0.8,
+    )
+    trajectory = DualPlatformTrajectoryController(
+        mobility, localization_filter=localization,
+        localization_health_monitor=LocalizationHealthMonitor(health),
+    )
+    wheels = MecanumKinematics(geometry).inverse(BodyTwist())
+    trajectory.observe(wheels, wheels, 0.02, imu_yaw_rate_rad_s=0.0,
+                       external_pose=Pose2D())
+    target = Pose2D(x_m=1.0)
+    healthy = trajectory.command(target, 0.1)
+    assert trajectory.localization_health is not None
+    assert trajectory.localization_health.level == LocalizationHealthLevel.HEALTHY
+
+    for _ in range(3):
+        trajectory.observe(wheels, wheels, 0.02, imu_yaw_rate_rad_s=0.0,
+                           external_pose=None)
+    assert trajectory.localization_health.level == LocalizationHealthLevel.DEGRADED
+    degraded = trajectory.command(target, 0.1)
+    assert degraded.tracking.command.vx_m_s == pytest.approx(healthy.tracking.command.vx_m_s * 0.5)
+
+    for _ in range(6):
+        trajectory.observe(wheels, wheels, 0.02, imu_yaw_rate_rad_s=0.0,
+                           external_pose=None)
+    assert trajectory.localization_health.level == LocalizationHealthLevel.FAULT
+    assert trajectory.faulted
+    stopped = trajectory.command(target, 0.1)
+    assert stopped.faulted
+    assert stopped.drive.front.requested_twist == BodyTwist()
+    assert stopped.drive.rear.requested_twist == BodyTwist()
+    assert stopped.drive.commands_match
+
+
+def test_recovery_after_fault_requires_verified_reset_and_fresh_measurements():
+    from src.navigation import LocalizationHealthConfig, LocalizationHealthMonitor
+
+    geometry = MecanumGeometry(0.0442, 0.18, 0.17)
+    mobility = DualPlatformMobilityController(geometry, geometry,
+        TwistAccelerationLimits(1.0, 1.0), 5.0)
+    localization = PlanarLocalizationFilter()
+    monitor = LocalizationHealthMonitor(LocalizationHealthConfig(
+        external_degraded_after_s=0.02,
+        external_fault_after_s=0.06,
+        imu_degraded_after_s=0.2,
+        position_std_degraded_m=0.5,
+        position_std_fault_m=0.8,
+        heading_std_degraded_rad=0.5,
+        heading_std_fault_rad=0.8,
+    ))
+    trajectory = DualPlatformTrajectoryController(
+        mobility, localization_filter=localization, localization_health_monitor=monitor
+    )
+    wheels = MecanumKinematics(geometry).inverse(BodyTwist())
+    for _ in range(4):
+        trajectory.observe(wheels, wheels, 0.02, imu_yaw_rate_rad_s=0.0)
+    assert trajectory.faulted
+    with pytest.raises(RuntimeError):
+        trajectory.reset_fault()
+    trajectory.reset_fault(feedback_verified=True)
+    trajectory.observe(wheels, wheels, 0.02, imu_yaw_rate_rad_s=0.0,
+                       external_pose=Pose2D())
+    assert trajectory.localization_health is not None
+    assert not trajectory.localization_health.faulted
+    assert not trajectory.faulted
+
+
+def test_fault_reset_preserves_nonzero_world_pose_and_starts_degraded():
+    from src.navigation import LocalizationHealthConfig, LocalizationHealthMonitor
+
+    geometry = MecanumGeometry(0.0442, 0.18, 0.17)
+    mobility = DualPlatformMobilityController(geometry, geometry,
+        TwistAccelerationLimits(1.0, 1.0), 5.0)
+    localization = PlanarLocalizationFilter(Pose2D(1.2, -0.4, 0.3))
+    monitor = LocalizationHealthMonitor(LocalizationHealthConfig())
+    trajectory = DualPlatformTrajectoryController(
+        mobility, localization_filter=localization, localization_health_monitor=monitor
+    )
+    trajectory.observe(None, None, 0.02)
+    with pytest.raises(RuntimeError):
+        trajectory.reset_fault()
+    trajectory.reset_fault(feedback_verified=True)
+    assert localization.pose == Pose2D(1.2, -0.4, 0.3)
+    assert trajectory.localization_health is not None
+    assert trajectory.localization_health.degraded
+    assert trajectory.localization_health.speed_scale == pytest.approx(0.5)
