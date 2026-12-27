@@ -77,3 +77,11 @@ def test_unbacked_area_matches_face_area_minus_projected_overlap():
         expected = row["monoblock_planar_area_mm2"] - row["projected_overlap_area_mm2"]
         assert abs(row["unbacked_monoblock_area_mm2"] - expected) < 1e-6
         assert row["unbacked_monoblock_area_mm2"] > 0
+
+
+def test_unbacked_area_centroid_is_reported_in_local_xz():
+    for row in report()["interfaces"]:
+        centroid = row["unbacked_area_centroid_local_xz_mm"]
+        assert centroid["x"] is not None and centroid["z"] is not None
+        assert abs(centroid["x"]) < 1.0
+        assert abs(centroid["z"]) < 1.0
