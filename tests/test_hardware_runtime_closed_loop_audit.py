@@ -58,7 +58,7 @@ def test_closed_loop_runtime_only_faults_hold_mission_without_advancing_stale_fe
         assert case["drive_stop_acknowledged_on_fault"] is True
 
 
-def test_closed_loop_fake_load_sensors_use_four_point_static_reactions():
+def test_closed_loop_load_channels_are_dynamically_coupled_to_mecanum_acceleration():
     nominal = AUDIT_RESULT["summaries"][0]
     loads = nominal["static_corner_loads_n"]
     assert nominal["load_case_mass_kg"] == 1268.5
@@ -67,3 +67,38 @@ def test_closed_loop_fake_load_sensors_use_four_point_static_reactions():
     assert loads["FL"] == pytest.approx(loads["FR"], abs=1e-6)
     assert loads["RL"] == pytest.approx(loads["RR"], abs=1e-6)
     assert loads["FL"] > loads["RL"]
+    assert nominal["max_abs_longitudinal_acceleration_m_s2"] > 0.1
+    assert nominal["max_abs_lateral_acceleration_m_s2"] > 0.1
+    assert nominal["support_equilibrium_loss_count"] == 0
+    loaded_rows = [row for row in AUDIT_RESULT["rows"]
+                   if row["case"] == "nominal_full_closed_loop_mission"
+                   and row["mission_phase"] in ("LIFTING", "TRANSPORT", "WAIT_FOR_PARKING_SURFACE")]
+    assert loaded_rows
+    assert any(abs(row["FL_load_n"] - loads["FL"]) > 1.0 for row in loaded_rows)
+    assert any(abs(row["FL_load_n"] - row["FR_load_n"]) > 1.0 for row in loaded_rows)
+
+
+def test_closed_loop_per_wheel_traction_screen_is_feasible_with_documented_sensitivity_coefficients():
+    nominal = AUDIT_RESULT["summaries"][0]
+    assert nominal["traction_screen_violation_count"] == 0
+    assert 0.0 < nominal["max_traction_utilization"] < 1.0
+    assert nominal["minimum_traction_margin"] > 0.0
+    assert len(nominal["peak_wheel_utilization"]) == 8
+    assert all(0.0 <= value < 1.0
+               for value in nominal["peak_wheel_utilization"].values())
+    loaded_rows = [row for row in AUDIT_RESULT["rows"]
+                   if row["case"] == "nominal_full_closed_loop_mission"
+                   and row["mission_phase"] in ("TRANSPORT", "WAIT_FOR_PARKING_SURFACE")
+                   and row["traction_feasible"]]
+    assert loaded_rows
+    assert all(
+        row["traction_feasible"] is None
+        for row in AUDIT_RESULT["rows"]
+        if row["case"] == "nominal_full_closed_loop_mission"
+        and row["mission_phase"] not in ("TRANSPORT", "WAIT_FOR_PARKING_SURFACE")
+    )
+    for platform in ("front", "rear"):
+        for index in range(1, 5):
+            wheel = f"{platform}_platform_W{index}"
+            assert any(row[f"{wheel}_normal_n"] > 0.0 for row in loaded_rows)
+            assert all(row[f"{wheel}_utilization"] < 1.0 for row in loaded_rows)

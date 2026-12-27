@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import runpy
 import sys
 from pathlib import Path
@@ -32,8 +33,10 @@ from src.hardware import (
 )
 from src.mobility import WheelSpeeds
 from src.simulation import (
+    MecanumTractionConfig,
     VehicleAcceleration,
     VehicleLoadCase,
+    calculate_mecanum_traction,
     calculate_vehicle_support,
     four_corner_supports,
 )
@@ -63,6 +66,10 @@ SUPPORT_LOAD_RESULT = calculate_vehicle_support(SUPPORT_LOAD_CASE)
 if not SUPPORT_LOAD_RESULT.equilibrium_found:
     raise RuntimeError("closed-loop audit support load case has no compressive equilibrium")
 SUPPORT_LOADS_N = {item.name: item.normal_force_n for item in SUPPORT_LOAD_RESULT.reactions}
+TRACTION_CONFIG = MecanumTractionConfig(
+    effective_mu_longitudinal=0.55,
+    effective_mu_lateral=0.35,
+)
 
 
 class FakeClock:
@@ -84,6 +91,9 @@ class FakeVehicleIO:
         self.links = links
         self.lift_sensors = lift_sensors
         self.last_plant = None
+        self.vehicle_acceleration = VehicleAcceleration()
+        self.support_result = None
+        self.traction_result = None
         self.link_packets = {PlatformId.FRONT: (), PlatformId.REAR: ()}
         self.estop = False
         self.stale_height_cassette: CassetteId | None = None
@@ -231,6 +241,16 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
     fault_time_s = None
     completed_at_s = None
     last_mission_step = None
+    max_abs_longitudinal_acceleration = 0.0
+    max_abs_lateral_acceleration = 0.0
+    max_traction_utilization = 0.0
+    min_traction_margin = float("inf")
+    traction_screen_violation_count = 0
+    support_equilibrium_loss_count = 0
+    peak_wheel_utilization = {
+        f"{platform}_platform_W{index}": 0.0
+        for platform in ("front", "rear") for index in range(1, 5)
+    }
 
     # Warm localization and both simulated communication links through the runtime itself.
     for _ in range(12):
@@ -292,16 +312,75 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         if result.mission is not None:
             last_plant = plant.step(result.mission.motion.drive, DT_S)
             io.last_plant = last_plant
-        if not runtime.mission.faulted:
+        if result.mission is not None and not runtime.mission.faulted:
             _update_lift_sensors(runtime.mission, lift_sensors)
-        if runtime.mission.phase in (
-            MissionPhase.LIFTING, MissionPhase.TRANSPORT,
-            MissionPhase.WAIT_FOR_PARKING_SURFACE,
-        ):
-            # Replace the former flat 1200 N test constant with the four
-            # quasi-static corner reactions for the documented sensitivity case.
-            lift_sensors.load_n = dict(SUPPORT_LOADS_N)
-        rows.append({
+        if result.mission is not None:
+            vehicle_acceleration = VehicleAcceleration(
+                longitudinal_m_s2=0.5 * (
+                    last_plant.front_acceleration.longitudinal_m_s2
+                    + last_plant.rear_acceleration.longitudinal_m_s2
+                ),
+                lateral_m_s2=0.5 * (
+                    last_plant.front_acceleration.lateral_m_s2
+                    + last_plant.rear_acceleration.lateral_m_s2
+                ),
+            )
+            support_result = calculate_vehicle_support(
+                SUPPORT_LOAD_CASE, vehicle_acceleration,
+            )
+            # The vehicle is only carried by the robot during transport and
+            # the parking-surface wait. Do not count approach/egress motion as
+            # wheel traction demand for a load that is not on the platforms.
+            traction_phase_active = runtime.mission.phase in (
+                MissionPhase.TRANSPORT,
+                MissionPhase.WAIT_FOR_PARKING_SURFACE,
+            )
+            traction_result = (
+                calculate_mecanum_traction(
+                    SUPPORT_LOAD_CASE, support_result, vehicle_acceleration,
+                    TRACTION_CONFIG,
+                )
+                if traction_phase_active else None
+            )
+            io.vehicle_acceleration = vehicle_acceleration
+            io.support_result = support_result
+            io.traction_result = traction_result
+            max_abs_longitudinal_acceleration = max(
+                max_abs_longitudinal_acceleration,
+                abs(vehicle_acceleration.longitudinal_m_s2),
+            )
+            max_abs_lateral_acceleration = max(
+                max_abs_lateral_acceleration,
+                abs(vehicle_acceleration.lateral_m_s2),
+            )
+            support_load_phase_active = runtime.mission.phase in (
+                MissionPhase.LIFTING, MissionPhase.TRANSPORT,
+                MissionPhase.WAIT_FOR_PARKING_SURFACE,
+            )
+            if support_load_phase_active:
+                if not support_result.equilibrium_found:
+                    support_equilibrium_loss_count += 1
+                if support_result.equilibrium_found:
+                    lift_sensors.load_n = {
+                        item.name: item.normal_force_n for item in support_result.reactions
+                    }
+                else:
+                    lift_sensors.load_n = {wheel: 0.0 for wheel in WHEELS}
+            if traction_result is not None:
+                max_traction_utilization = max(
+                    max_traction_utilization, traction_result.maximum_utilization,
+                )
+                min_traction_margin = min(
+                    min_traction_margin, traction_result.minimum_traction_margin,
+                )
+                if not traction_result.feasible:
+                    traction_screen_violation_count += 1
+                for wheel in traction_result.wheels:
+                    peak_wheel_utilization[wheel.wheel_name] = max(
+                        peak_wheel_utilization[wheel.wheel_name],
+                        wheel.friction_ellipse_utilization,
+                    )
+        row = {
             "case": name,
             "time_s": round(clock.now, 3),
             "mission_phase": runtime.mission.phase.value,
@@ -323,8 +402,30 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
             "RL_load_n": lift_sensors.load_n["RL"],
             "RR_load_n": lift_sensors.load_n["RR"],
             "total_cassette_load_n": sum(lift_sensors.load_n.values()),
+            "vehicle_ax_m_s2": io.vehicle_acceleration.longitudinal_m_s2,
+            "vehicle_ay_m_s2": io.vehicle_acceleration.lateral_m_s2,
+            "support_equilibrium": bool(io.support_result and io.support_result.equilibrium_found),
+            "support_margin_m": io.support_result.support_margin_m if io.support_result else 0.0,
+            "traction_feasible": (
+                io.traction_result.feasible if io.traction_result is not None else None
+            ),
+            "traction_max_utilization": (
+                io.traction_result.maximum_utilization if io.traction_result is not None else None
+            ),
+            "traction_min_margin": (
+                io.traction_result.minimum_traction_margin if io.traction_result is not None else None
+            ),
+            "traction_limiting_wheel": (
+                io.traction_result.limiting_wheel if io.traction_result is not None else ""
+            ),
             "fault_reason": result.fault_reason,
-        })
+        }
+        if io.traction_result is not None:
+            for wheel in io.traction_result.wheels:
+                row[f"{wheel.wheel_name}_normal_n"] = wheel.normal_force_n
+                row[f"{wheel.wheel_name}_utilization"] = wheel.friction_ellipse_utilization
+                row[f"{wheel.wheel_name}_traction_margin"] = wheel.traction_margin
+        rows.append(row)
         clock.advance(DT_S)
         if result.faulted or runtime.mission.phase == MissionPhase.COMPLETE:
             break
@@ -342,6 +443,8 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         runtime.mission.phase.value == expected_phase
         and (runtime.status == RuntimeStatus.FAULT if expected_fault else runtime.status == RuntimeStatus.RUNNING)
         and (stop_acknowledged if expected_fault else completed_at_s is not None)
+        and traction_screen_violation_count == 0
+        and support_equilibrium_loss_count == 0
     )
     summary = {
         "case": name,
@@ -360,6 +463,13 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "load_case_cg_height_m_assumption": SUPPORT_LOAD_CASE_CG_HEIGHT_M,
         "static_corner_loads_n": dict(SUPPORT_LOADS_N),
         "static_total_load_n": sum(SUPPORT_LOADS_N.values()),
+        "max_abs_longitudinal_acceleration_m_s2": max_abs_longitudinal_acceleration,
+        "max_abs_lateral_acceleration_m_s2": max_abs_lateral_acceleration,
+        "max_traction_utilization": max_traction_utilization,
+        "minimum_traction_margin": min_traction_margin if math.isfinite(min_traction_margin) else None,
+        "traction_screen_violation_count": traction_screen_violation_count,
+        "support_equilibrium_loss_count": support_equilibrium_loss_count,
+        "peak_wheel_utilization": peak_wheel_utilization,
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
         "drive_stop_acknowledged_on_fault": stop_acknowledged if expected_fault else None,
@@ -397,19 +507,26 @@ def run_audit() -> dict[str, object]:
         "all_passed": all(bool(item["passed"]) for item in summaries),
         "summaries": summaries,
         "rows": rows,
-        "load_model": {
+        "load_and_traction_model": {
             "mass_kg": SUPPORT_LOAD_CASE_MASS_KG,
             "mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
             "front_static_share_assumption": 0.60,
             "cg_height_m_assumption": SUPPORT_LOAD_CASE_CG_HEIGHT_M,
-            "corner_reactions_n": dict(SUPPORT_LOADS_N),
-            "acceleration_coupling": False,
-            "status": "static load values injected into fake load sensors; no dynamic transfer applied inside the mission audit",
+            "static_corner_reactions_n": dict(SUPPORT_LOADS_N),
+            "dynamic_acceleration_source": "average body-frame acceleration estimated from front and rear ground-effective Mecanum wheel speeds after modeled actuator lag and fixed slip",
+            "wheel_force_split": "equal horizontal drive-force demand over eight Mecanum floor wheels",
+            "effective_mu_longitudinal": TRACTION_CONFIG.effective_mu_longitudinal,
+            "effective_mu_lateral": TRACTION_CONFIG.effective_mu_lateral,
+            "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
+            "screening_status": "quasi-static vertical reactions are recalculated each plant cycle; eight-wheel friction-ellipse screening is recorded only while the vehicle is carried in TRANSPORT or WAIT_FOR_PARKING_SURFACE; no motor torque limiter or mission interlock is connected",
+            "traction_screen_phases": ["TRANSPORT", "WAIT_FOR_PARKING_SURFACE"],
         },
         "limitations": [
             "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
-            "The planar Mecanum plant is unloaded and does not model the supported vehicle, structural compliance, traction limits under load or safe stopping distance.",
-            "Cassette deployment, height, contact and ground support remain synthetic idealized signals; the load channel uses a static quasi-static sensitivity point and does not respond to runtime acceleration.",
+            "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
+            "The traction model splits vehicle drive force equally over eight floor wheels and omits robot self-mass, yaw-moment allocation, detailed Mecanum roller force projection and transient normal-load dynamics.",
+            "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
+            "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
             "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
             "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog.",
         ],
@@ -424,8 +541,17 @@ def main() -> None:
         "drive_permit", "telemetry_healthy", "cassette_ack_count",
         "drive_acknowledged", "position_x_m", "position_y_m", "all_locks_engaged",
         "all_ground_support_confirmed", "FL_load_n", "FR_load_n", "RL_load_n",
-        "RR_load_n", "total_cassette_load_n", "fault_reason",
+        "RR_load_n", "total_cassette_load_n", "vehicle_ax_m_s2", "vehicle_ay_m_s2",
+        "support_equilibrium", "support_margin_m", "traction_feasible",
+        "traction_max_utilization", "traction_min_margin", "traction_limiting_wheel",
     ]
+    for platform in ("front", "rear"):
+        for index in range(1, 5):
+            wheel = f"{platform}_platform_W{index}"
+            fields.extend((f"{wheel}_normal_n", f"{wheel}_utilization",
+                           f"{wheel}_traction_margin"))
+    fields.append("fault_reason")
+    # One row preserves all eight individual floor-wheel assessments.
     with OUTPUT_CSV.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
