@@ -14,7 +14,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
-from ..mobility import MecanumGeometry
+from ..mobility import (
+    COMPACT_V2_MECANUM_HALF_LENGTH_M,
+    COMPACT_V2_MECANUM_HALF_WIDTH_M,
+    COMPACT_V2_MECANUM_TREAD_ENVELOPE_RADIUS_M,
+    MecanumGeometry,
+)
 from ..mobility.layout import WHEEL_ORDER, WHEEL_POSITION_SIGNS
 from .vehicle_support import VehicleAcceleration, VehicleLoadCase, VehicleSupportResult
 
@@ -54,7 +59,11 @@ class MecanumTractionConfig:
     effective_mu_longitudinal: float = 0.55
     effective_mu_lateral: float = 0.35
     wheels_per_platform: int = 4
-    platform_geometry: MecanumGeometry = MecanumGeometry(0.0442, 0.180, 0.170)
+    platform_geometry: MecanumGeometry = MecanumGeometry(
+        COMPACT_V2_MECANUM_TREAD_ENVELOPE_RADIUS_M,
+        COMPACT_V2_MECANUM_HALF_LENGTH_M,
+        COMPACT_V2_MECANUM_HALF_WIDTH_M,
+    )
     max_wheel_output_torque_nm: float | None = None
 
     def __post_init__(self) -> None:
