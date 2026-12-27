@@ -2573,3 +2573,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Tests ciblés `tests/test_compact_v2_platform_model_completion_audit.py` :8 passés. `git diff --check` propre après correction du terminateur LF de l'inventaire CSV.
 - Prochaine tâche P1 : réunir les relevés physiques du châssis hôte et la base de charges approuvée ; redessiner ensuite le support de pivot, le guidage et les verrous. Ne pas inventer les cotes ou charges absentes.
 
+## 2026-12-27 — Audit P1 des entrées de métrologie et de charges compact V2
+
+- Réutilisation en lecture seule du formulaire V5 existant : 17 définitions attendues, 0 mesure complète, 0 observation enregistrée ; aucun sample ID, section physique identifiée, certificat matière, permission perçage/soudage ou référence photo. L'enveloppe mesurée reste bloquée ; le longeron du modèle est une boîte VTK nominale 560×40×42mm sans paramètre de cavité ou d'épaisseur.
+- Revue du registre de véhicule : Elantra SE 2025 USA toujours candidat provisoire ; plage de masse de gamme 1 236–1 301kg, masse exacte de finition non confirmée ; aucun GVWR/état chargé ni mesure d'essieu/roue fourni. Le conflit 4 676/4 710mm reste tracé.
+- Identification de la base de charge historique : 1 600kg, 60/40 avant/arrière, facteur dynamique1,5, déséquilibre bras60/40, S355 et friction supposés. Elle donne4 237,92N par bras et3 680N·m pour le pivot ; sa source est la cassette à rouleaux sous bande de roulement TR24×5, pas le bras latéral compact V2 désormais retenu. Aucune réconciliation physique ou d'architecture n'est présente.
+- Ajout d'un audit P1 en lecture seule, d'un rapport JSON, d'une note mécanique et de sept tests. Le rapport est lié au baseline `RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM`, conserve deux bloqueurs P1 et toutes les autorisations structurelles/fabrication/mouvement/levage à false. Aucun formulaire existant n'a été remplacé et aucune donnée n'a été inventée.
+- Batterie complète du dépôt : **2 130 tests passés** ; les cinq CSV historiques réécrits par la suite ont été restaurés ; `git diff --check` passe.
+- Prochaine action reste l'obtention des preuves de la section hôte réelle et d'une base de charge véhicule/bras approuvée, y compris la tenue du contact latéral pneu/patin ; le dimensionnement doit attendre ces entrées.
+

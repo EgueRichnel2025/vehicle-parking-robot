@@ -125,6 +125,8 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 
 **État au 27 décembre 2026 :** le jalon P0 de cohérence d'architecture est clos par `docs/decisions/compact-v2-lifting-architecture-baseline-v1.md`. Le P1 reste bloqué par l'absence de métrologie physique du châssis et de base de charges vérifiée. Le modèle maître complet et ses quatre bras mécaniquement acceptés ne sont pas terminés.
 
+L'audit d'entrée P1 est consigné dans `docs/mechanical/compact-v2-lift-p1-input-readiness-v1.md` et `simulation/results/compact_v2_lift_p1_input_readiness_v1.json` : 0/17 mesures du membre hôte, masse exacte et charge maximale du véhicule non vérifiées, réactions roue non mesurées, et cas de charge historiques non transférables au bras latéral sans réconciliation.
+
 **Critère de fin :** deux plateformes complètes, assemblées, animables et sans interférences géométriques non prévues.
 
 ### Phase 3 — Véhicule 3D et dessous
