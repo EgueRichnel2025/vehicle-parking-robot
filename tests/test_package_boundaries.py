@@ -13,7 +13,9 @@ def test_core_control_imports_without_optional_stacks():
     code = r'''
 import sys
 from src.control.lift_supervisor import LiftSupervisor
+from src.hardware import DualPlatformDriveGateway, TimedReading
 assert LiftSupervisor is not None
+assert DualPlatformDriveGateway is not None and TimedReading is not None
 for forbidden in ("mujoco", "vtk", "cv2", "numpy", "PIL"):
     assert forbidden not in sys.modules, f"optional dependency imported: {forbidden}"
 print("core dependency boundary: PASS")

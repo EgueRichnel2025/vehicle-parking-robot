@@ -38,3 +38,15 @@ __all__ = [
     "MechanicalLockActuatorPort", "MechanicalLockFeedbackPort", "MonotonicClockPort",
     "PlatformLinkTransportPort", "WheelActuatorPort", "WheelEncoderPort",
 ]
+
+from .gateway import (
+    DriveDispatchResult,
+    DualPlatformDriveGateway,
+    FeedbackFreshnessGate,
+    FeedbackStatus,
+)
+
+__all__ += [
+    "DriveDispatchResult", "DualPlatformDriveGateway", "FeedbackFreshnessGate",
+    "FeedbackStatus",
+]
