@@ -1,0 +1,475 @@
+{
+  "audit": "compact_v2_mecanum_roller_pin_bending_v1",
+  "status": "PIN_BENDING_SCREEN_FLAGS_CURRENT_3MM_PIN_FOR_REDIMENSIONING",
+  "load_source": "simulation/results/hardware_runtime_closed_loop_v1.json",
+  "geometry_source": "cad/reports/robot/compact_v2_mecanum_axial_width_variant_v1.json",
+  "load_case": {
+    "vehicle_mass_kg": 1268.5,
+    "front_share_assumption": 0.6,
+    "cg_height_assumption_m": 0.55,
+    "front_platform_wheel_normal_load_n": 1865.96032875,
+    "rear_platform_wheel_normal_load_n": 1243.9735525,
+    "interpretation": "Front/rear axle support reactions are divided equally among the four Mecanum floor wheels on the corresponding platform. The load is not independently measured."
+  },
+  "geometry": {
+    "side_plate_centre_y_mm": 16.870937945958953,
+    "roller_pin_support_span_mm": 47.71821850626008,
+    "roller_load_span_mm": 25.993245276417486,
+    "pin_diameter_mm": 3.0,
+    "roller_bore_diameter_mm": 3.2,
+    "support_model": "simply_supported_circular_beam_between_side_plate_hole_centres",
+    "load_model": "uniform_central_load_over_full_roller_axial_length_with_point_load_bound"
+  },
+  "material_scenario": {
+    "young_modulus_mpa": 200000.0,
+    "description": "steel-like elastic modulus assumption used only to estimate deflection",
+    "material_selected": false,
+    "yield_strength_known": false
+  },
+  "baseline_front_wheel_single_roller_uniform_load": {
+    "load_per_pin_n": 1865.96032875,
+    "maximum_bending_moment_nmm": 16197.280110168429,
+    "maximum_bending_stress_mpa": 6110.523719531484,
+    "maximum_transverse_shear_stress_mpa": 175.98625773863145,
+    "midspan_deflection_mm": 4.630914490626758
+  },
+  "baseline_front_wheel_single_roller_point_load_bound": {
+    "maximum_bending_moment_nmm": 22260.075672826348,
+    "maximum_bending_stress_mpa": 8397.75070087102,
+    "midspan_deflection_mm": 5.311643514529987
+  },
+  "diameter_sensitivity_mm": [
+    {
+      "pin_diameter_mm": 3.0,
+      "maximum_bending_stress_mpa": 6110.523719531484,
+      "midspan_deflection_mm": 4.630914490626758
+    },
+    {
+      "pin_diameter_mm": 4.0,
+      "maximum_bending_stress_mpa": 2577.877194177345,
+      "midspan_deflection_mm": 1.4652502880498726
+    },
+    {
+      "pin_diameter_mm": 5.0,
+      "maximum_bending_stress_mpa": 1319.8731234188006,
+      "midspan_deflection_mm": 0.6001665179852278
+    },
+    {
+      "pin_diameter_mm": 6.0,
+      "maximum_bending_stress_mpa": 763.8154649414355,
+      "midspan_deflection_mm": 0.28943215566417235
+    },
+    {
+      "pin_diameter_mm": 8.0,
+      "maximum_bending_stress_mpa": 322.2346492721681,
+      "midspan_deflection_mm": 0.09157814300311704
+    },
+    {
+      "pin_diameter_mm": 10.0,
+      "maximum_bending_stress_mpa": 164.98414042735007,
+      "midspan_deflection_mm": 0.03751040737407674
+    },
+    {
+      "pin_diameter_mm": 12.0,
+      "maximum_bending_stress_mpa": 95.47693311767944,
+      "midspan_deflection_mm": 0.018089509729010772
+    },
+    {
+      "pin_diameter_mm": 14.0,
+      "maximum_bending_stress_mpa": 60.12541560763486,
+      "midspan_deflection_mm": 0.009764266809161998
+    }
+  ],
+  "required_diameter_screen_sensitivity": [
+    {
+      "screening_allowable_bending_stress_mpa": 100.0,
+      "required_pin_diameter_mm_uniform_load": 11.816278892265043,
+      "required_pin_diameter_mm_point_load_bound": 13.137384594903713
+    },
+    {
+      "screening_allowable_bending_stress_mpa": 150.0,
+      "required_pin_diameter_mm_uniform_load": 10.322470406158615,
+      "required_pin_diameter_mm_point_load_bound": 11.476562539835479
+    },
+    {
+      "screening_allowable_bending_stress_mpa": 200.0,
+      "required_pin_diameter_mm_uniform_load": 9.37858677196558,
+      "required_pin_diameter_mm_point_load_bound": 10.427149063030486
+    },
+    {
+      "screening_allowable_bending_stress_mpa": 250.0,
+      "required_pin_diameter_mm_uniform_load": 8.70630872716479,
+      "required_pin_diameter_mm_point_load_bound": 9.67970773147565
+    }
+  ],
+  "required_diameter_by_deflection_screen_sensitivity": [
+    {
+      "screening_midspan_deflection_limit_mm": 0.09543643701252016,
+      "required_pin_diameter_mm_uniform_load": 7.917888667406478
+    },
+    {
+      "screening_midspan_deflection_limit_mm": 0.2385910925313004,
+      "required_pin_diameter_mm_uniform_load": 6.2968650908247215
+    }
+  ],
+  "load_sharing_and_dynamic_sensitivity": [
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 1865.96032875,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 16197.280110168429,
+        "maximum_bending_stress_mpa": 6110.523719531484,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863145,
+        "midspan_deflection_mm": 4.630914490626758
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 22260.075672826348,
+        "maximum_bending_stress_mpa": 8397.75070087102,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863145,
+        "midspan_deflection_mm": 5.311643514529987
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 2798.940493125,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 24295.920165252646,
+        "maximum_bending_stress_mpa": 9165.785579297226,
+        "maximum_transverse_shear_stress_mpa": 263.9793866079472,
+        "midspan_deflection_mm": 6.946371735940138
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 33390.11350923952,
+        "maximum_bending_stress_mpa": 12596.626051306528,
+        "maximum_transverse_shear_stress_mpa": 263.9793866079472,
+        "midspan_deflection_mm": 7.96746527179498
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 3731.9206575,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 32394.560220336858,
+        "maximum_bending_stress_mpa": 12221.047439062968,
+        "maximum_transverse_shear_stress_mpa": 351.9725154772629,
+        "midspan_deflection_mm": 9.261828981253515
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 44520.151345652695,
+        "maximum_bending_stress_mpa": 16795.50140174204,
+        "maximum_transverse_shear_stress_mpa": 351.9725154772629,
+        "midspan_deflection_mm": 10.623287029059973
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 932.980164375,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 8098.6400550842145,
+        "maximum_bending_stress_mpa": 3055.261859765742,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931573,
+        "midspan_deflection_mm": 2.315457245313379
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 11130.037836413174,
+        "maximum_bending_stress_mpa": 4198.87535043551,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931573,
+        "midspan_deflection_mm": 2.6558217572649934
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 1399.4702465625,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 12147.960082626323,
+        "maximum_bending_stress_mpa": 4582.892789648613,
+        "maximum_transverse_shear_stress_mpa": 131.9896933039736,
+        "midspan_deflection_mm": 3.473185867970069
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 16695.05675461976,
+        "maximum_bending_stress_mpa": 6298.313025653264,
+        "maximum_transverse_shear_stress_mpa": 131.9896933039736,
+        "midspan_deflection_mm": 3.98373263589749
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 1865.96032875,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 16197.280110168429,
+        "maximum_bending_stress_mpa": 6110.523719531484,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863145,
+        "midspan_deflection_mm": 4.630914490626758
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 22260.075672826348,
+        "maximum_bending_stress_mpa": 8397.75070087102,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863145,
+        "midspan_deflection_mm": 5.311643514529987
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 466.4900821875,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 4049.3200275421073,
+        "maximum_bending_stress_mpa": 1527.630929882871,
+        "maximum_transverse_shear_stress_mpa": 43.99656443465786,
+        "midspan_deflection_mm": 1.1577286226566894
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 5565.018918206587,
+        "maximum_bending_stress_mpa": 2099.437675217755,
+        "maximum_transverse_shear_stress_mpa": 43.99656443465786,
+        "midspan_deflection_mm": 1.3279108786324967
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 699.73512328125,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 6073.980041313162,
+        "maximum_bending_stress_mpa": 2291.4463948243065,
+        "maximum_transverse_shear_stress_mpa": 65.9948466519868,
+        "midspan_deflection_mm": 1.7365929339850346
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 8347.52837730988,
+        "maximum_bending_stress_mpa": 3149.156512826632,
+        "maximum_transverse_shear_stress_mpa": 65.9948466519868,
+        "midspan_deflection_mm": 1.991866317948745
+      }
+    },
+    {
+      "platform": "front",
+      "wheel_normal_load_n": 1865.96032875,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 932.980164375,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 8098.6400550842145,
+        "maximum_bending_stress_mpa": 3055.261859765742,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931573,
+        "midspan_deflection_mm": 2.315457245313379
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 11130.037836413174,
+        "maximum_bending_stress_mpa": 4198.87535043551,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931573,
+        "midspan_deflection_mm": 2.6558217572649934
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 1243.9735525,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 10798.186740112287,
+        "maximum_bending_stress_mpa": 4073.6824796876563,
+        "maximum_transverse_shear_stress_mpa": 117.32417182575432,
+        "midspan_deflection_mm": 3.087276327084506
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 14840.0504485509,
+        "maximum_bending_stress_mpa": 5598.500467247347,
+        "maximum_transverse_shear_stress_mpa": 117.32417182575432,
+        "midspan_deflection_mm": 3.541095676353325
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 1865.9603287500001,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 16197.28011016843,
+        "maximum_bending_stress_mpa": 6110.523719531485,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863148,
+        "midspan_deflection_mm": 4.6309144906267585
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 22260.07567282635,
+        "maximum_bending_stress_mpa": 8397.750700871022,
+        "maximum_transverse_shear_stress_mpa": 175.98625773863148,
+        "midspan_deflection_mm": 5.311643514529987
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 1,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 2487.947105,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 21596.373480224574,
+        "maximum_bending_stress_mpa": 8147.3649593753125,
+        "maximum_transverse_shear_stress_mpa": 234.64834365150864,
+        "midspan_deflection_mm": 6.174552654169012
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 29680.1008971018,
+        "maximum_bending_stress_mpa": 11197.000934494694,
+        "maximum_transverse_shear_stress_mpa": 234.64834365150864,
+        "midspan_deflection_mm": 7.08219135270665
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 621.98677625,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 5399.093370056144,
+        "maximum_bending_stress_mpa": 2036.8412398438281,
+        "maximum_transverse_shear_stress_mpa": 58.66208591287716,
+        "midspan_deflection_mm": 1.543638163542253
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 7420.02522427545,
+        "maximum_bending_stress_mpa": 2799.2502336236735,
+        "maximum_transverse_shear_stress_mpa": 58.66208591287716,
+        "midspan_deflection_mm": 1.7705478381766624
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 932.9801643750001,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 8098.640055084215,
+        "maximum_bending_stress_mpa": 3055.2618597657424,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931574,
+        "midspan_deflection_mm": 2.3154572453133793
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 11130.037836413176,
+        "maximum_bending_stress_mpa": 4198.875350435511,
+        "maximum_transverse_shear_stress_mpa": 87.99312886931574,
+        "midspan_deflection_mm": 2.6558217572649934
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 2,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 1243.9735525,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 10798.186740112287,
+        "maximum_bending_stress_mpa": 4073.6824796876563,
+        "maximum_transverse_shear_stress_mpa": 117.32417182575432,
+        "midspan_deflection_mm": 3.087276327084506
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 14840.0504485509,
+        "maximum_bending_stress_mpa": 5598.500467247347,
+        "maximum_transverse_shear_stress_mpa": 117.32417182575432,
+        "midspan_deflection_mm": 3.541095676353325
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 1.0,
+      "load_per_pin_n": 310.993388125,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 2699.546685028072,
+        "maximum_bending_stress_mpa": 1018.4206199219141,
+        "maximum_transverse_shear_stress_mpa": 29.33104295643858,
+        "midspan_deflection_mm": 0.7718190817711265
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 3710.012612137725,
+        "maximum_bending_stress_mpa": 1399.6251168118367,
+        "maximum_transverse_shear_stress_mpa": 29.33104295643858,
+        "midspan_deflection_mm": 0.8852739190883312
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 1.5,
+      "load_per_pin_n": 466.49008218750004,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 4049.3200275421077,
+        "maximum_bending_stress_mpa": 1527.6309298828712,
+        "maximum_transverse_shear_stress_mpa": 43.99656443465787,
+        "midspan_deflection_mm": 1.1577286226566896
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 5565.018918206588,
+        "maximum_bending_stress_mpa": 2099.4376752177554,
+        "maximum_transverse_shear_stress_mpa": 43.99656443465787,
+        "midspan_deflection_mm": 1.3279108786324967
+      }
+    },
+    {
+      "platform": "rear",
+      "wheel_normal_load_n": 1243.9735525,
+      "assumed_load_sharing_roller_count": 4,
+      "dynamic_load_factor": 2.0,
+      "load_per_pin_n": 621.98677625,
+      "uniform_over_roller_length": {
+        "maximum_bending_moment_nmm": 5399.093370056144,
+        "maximum_bending_stress_mpa": 2036.8412398438281,
+        "maximum_transverse_shear_stress_mpa": 58.66208591287716,
+        "midspan_deflection_mm": 1.543638163542253
+      },
+      "concentrated_midspan_bound": {
+        "maximum_bending_moment_nmm": 7420.02522427545,
+        "maximum_bending_stress_mpa": 2799.2502336236735,
+        "maximum_transverse_shear_stress_mpa": 58.66208591287716,
+        "midspan_deflection_mm": 1.7705478381766624
+      }
+    }
+  ],
+  "not_validated": [
+    "No physical wheel load measurement or confirmed front/rear weight distribution.",
+    "No validated number of simultaneously load-sharing rollers; one roller carrying the full wheel load is the conservative baseline and 2/4-way sharing are sensitivities only.",
+    "No roller-end bearing/bushing design, contact pressure, local bearing stress, pin-hole bearing stress, plate flexibility, pin fatigue or impact spectrum.",
+    "No selected pin material, heat treatment, yield strength, fatigue allowable, corrosion allowance, fit or manufacturing tolerance.",
+    "No nonlinear contact, elastomer deformation, floor compliance, FEA or physical test."
+  ],
+  "engineering_interpretation": "The current 3 mm axle pin is strongly flagged by the simply-supported beam screen. The baseline front wheel load produces a bending demand far beyond plausible use of a 3 mm steel-like pin. A larger pin cannot simply be substituted: the current roller bore is 3.2 mm, so the roller, side-plate bores, roller wall thickness, plate ligaments and assembly clearances need a coordinated redesign.",
+  "design_authorization": {
+    "pin_diameter_selected": false,
+    "pin_material_selected": false,
+    "roller_bearing_selected": false,
+    "roller_load_capacity_verified": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}
