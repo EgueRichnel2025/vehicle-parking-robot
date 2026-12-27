@@ -218,3 +218,129 @@ def calculate_mecanum_drive_envelope(
         wheels=tuple(points),
         reason=reason,
     )
+
+
+@dataclass(frozen=True, slots=True)
+class MecanumWheelDriveDuty:
+    """Time-weighted motor-side duty metrics for one wheel drive."""
+
+    wheel_name: str
+    sample_count: int
+    duration_s: float
+    peak_motor_torque_nm: float
+    rms_motor_torque_nm: float
+    mean_absolute_motor_torque_nm: float
+    peak_motor_speed_rpm: float
+    mean_absolute_motor_speed_rpm: float
+    peak_motor_mechanical_power_w: float
+    mechanical_energy_j: float
+
+
+@dataclass(frozen=True, slots=True)
+class MecanumDriveDutySummary:
+    """Mission-window duty statistics for all observed wheel drives."""
+
+    sample_count: int
+    duration_s: float
+    wheels: tuple[MecanumWheelDriveDuty, ...]
+
+
+class MecanumDriveDutyAccumulator:
+    """Stream time-weighted motor duty metrics without retaining every sample.
+
+    Add one eight-wheel operating-point envelope per simulation interval. The
+    resulting RMS torque is a load-profile statistic, not a winding-temperature
+    prediction: motor constants, thermal impedances, cooling and current limits
+    are deliberately outside this model.
+    """
+
+    def __init__(self) -> None:
+        self._sample_count = 0
+        self._duration_s = 0.0
+        self._wheel_metadata: dict[str, tuple[str, str]] = {}
+        self._wheel_stats: dict[str, dict[str, float]] = {}
+
+    def add(self, envelope: MecanumDriveEnvelopeResult, dt_s: float) -> None:
+        if not isinstance(envelope, MecanumDriveEnvelopeResult):
+            raise TypeError("envelope must be MecanumDriveEnvelopeResult")
+        dt = _finite("dt_s", dt_s)
+        if dt <= 0.0:
+            raise ValueError("dt_s must be positive")
+        if len(envelope.wheels) != 8:
+            raise ValueError("drive duty samples must contain eight wheel operating points")
+        names = [wheel.wheel_name for wheel in envelope.wheels]
+        if len(set(names)) != 8:
+            raise ValueError("drive duty sample contains duplicate wheel names")
+        metadata = {
+            wheel.wheel_name: (wheel.platform, wheel.wheel_position)
+            for wheel in envelope.wheels
+        }
+        if self._wheel_metadata and metadata != self._wheel_metadata:
+            raise ValueError("drive duty samples must preserve the same eight wheel identities")
+        if not self._wheel_metadata:
+            self._wheel_metadata = metadata
+            self._wheel_stats = {
+                name: {
+                    "torque_squared_time": 0.0,
+                    "absolute_torque_time": 0.0,
+                    "absolute_speed_time": 0.0,
+                    "energy_j": 0.0,
+                    "peak_torque_nm": 0.0,
+                    "peak_speed_rpm": 0.0,
+                    "peak_power_w": 0.0,
+                }
+                for name in names
+            }
+        for wheel in envelope.wheels:
+            torque = abs(_finite(
+                f"{wheel.wheel_name}_motor_torque_nm",
+                wheel.required_motor_torque_nm,
+            ))
+            speed = abs(_finite(
+                f"{wheel.wheel_name}_motor_speed_rpm",
+                wheel.motor_speed_rpm,
+            ))
+            power = abs(_finite(
+                f"{wheel.wheel_name}_motor_power_w",
+                wheel.required_motor_mechanical_power_w,
+            ))
+            stats = self._wheel_stats[wheel.wheel_name]
+            stats["torque_squared_time"] += torque * torque * dt
+            stats["absolute_torque_time"] += torque * dt
+            stats["absolute_speed_time"] += speed * dt
+            stats["energy_j"] += power * dt
+            stats["peak_torque_nm"] = max(stats["peak_torque_nm"], torque)
+            stats["peak_speed_rpm"] = max(stats["peak_speed_rpm"], speed)
+            stats["peak_power_w"] = max(stats["peak_power_w"], power)
+        self._sample_count += 1
+        self._duration_s += dt
+
+    def summary(self) -> MecanumDriveDutySummary:
+        if self._duration_s <= 0.0:
+            return MecanumDriveDutySummary(0, 0.0, ())
+        wheels = tuple(
+            MecanumWheelDriveDuty(
+                wheel_name=name,
+                sample_count=self._sample_count,
+                duration_s=self._duration_s,
+                peak_motor_torque_nm=stats["peak_torque_nm"],
+                rms_motor_torque_nm=math.sqrt(
+                    stats["torque_squared_time"] / self._duration_s
+                ),
+                mean_absolute_motor_torque_nm=(
+                    stats["absolute_torque_time"] / self._duration_s
+                ),
+                peak_motor_speed_rpm=stats["peak_speed_rpm"],
+                mean_absolute_motor_speed_rpm=(
+                    stats["absolute_speed_time"] / self._duration_s
+                ),
+                peak_motor_mechanical_power_w=stats["peak_power_w"],
+                mechanical_energy_j=stats["energy_j"],
+            )
+            for name, stats in self._wheel_stats.items()
+        )
+        return MecanumDriveDutySummary(
+            sample_count=self._sample_count,
+            duration_s=self._duration_s,
+            wheels=wheels,
+        )

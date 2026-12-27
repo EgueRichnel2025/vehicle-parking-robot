@@ -165,3 +165,82 @@ def test_envelope_rejects_unknown_input_types(drive_inputs):
             object(), BodyTwist(), BodyTwist(), geometry, MecanumDriveConfig(10.0, 0.9),
         )
 
+
+
+def test_duty_accumulator_computes_time_weighted_torque_speed_and_energy(drive_inputs):
+    from src.simulation import MecanumDriveDutyAccumulator
+
+    geometry, traction = drive_inputs
+    moving = BodyTwist(vx_m_s=0.75, vy_m_s=0.1)
+    stopped = BodyTwist()
+    config = MecanumDriveConfig(12.0, 0.85)
+    moving_envelope = calculate_mecanum_drive_envelope(
+        traction, moving, moving, geometry, config,
+    )
+    stopped_envelope = calculate_mecanum_drive_envelope(
+        traction, stopped, stopped, geometry, config,
+    )
+    accumulator = MecanumDriveDutyAccumulator()
+    accumulator.add(moving_envelope, 0.25)
+    accumulator.add(stopped_envelope, 0.75)
+    summary = accumulator.summary()
+    assert summary.sample_count == 2
+    assert summary.duration_s == pytest.approx(1.0)
+    assert len(summary.wheels) == 8
+    moving_by_name = {wheel.wheel_name: wheel for wheel in moving_envelope.wheels}
+    stopped_by_name = {wheel.wheel_name: wheel for wheel in stopped_envelope.wheels}
+    for duty in summary.wheels:
+        moving_wheel = moving_by_name[duty.wheel_name]
+        stopped_wheel = stopped_by_name[duty.wheel_name]
+        expected_torque = moving_wheel.required_motor_torque_nm
+        assert duty.peak_motor_torque_nm == pytest.approx(expected_torque)
+        assert duty.rms_motor_torque_nm == pytest.approx(expected_torque)
+        assert duty.mean_absolute_motor_torque_nm == pytest.approx(expected_torque)
+        assert duty.peak_motor_speed_rpm == pytest.approx(moving_wheel.motor_speed_rpm)
+        assert duty.mean_absolute_motor_speed_rpm == pytest.approx(
+            abs(moving_wheel.motor_speed_rpm) * 0.25
+        )
+        assert duty.peak_motor_mechanical_power_w == pytest.approx(
+            moving_wheel.required_motor_mechanical_power_w
+        )
+        assert duty.mechanical_energy_j == pytest.approx(
+            moving_wheel.required_motor_mechanical_power_w * 0.25
+            + stopped_wheel.required_motor_mechanical_power_w * 0.75
+        )
+
+
+def test_duty_accumulator_empty_summary_is_explicit():
+    from src.simulation import MecanumDriveDutyAccumulator
+
+    summary = MecanumDriveDutyAccumulator().summary()
+    assert summary.sample_count == 0
+    assert summary.duration_s == 0.0
+    assert summary.wheels == ()
+
+
+def test_duty_accumulator_rejects_invalid_intervals(drive_inputs):
+    from src.simulation import MecanumDriveDutyAccumulator
+
+    geometry, traction = drive_inputs
+    envelope = calculate_mecanum_drive_envelope(
+        traction, BodyTwist(), BodyTwist(), geometry, MecanumDriveConfig(10.0, 0.9),
+    )
+    accumulator = MecanumDriveDutyAccumulator()
+    for dt in (0.0, -0.1, float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="dt_s"):
+            accumulator.add(envelope, dt)
+    with pytest.raises(TypeError, match="MecanumDriveEnvelopeResult"):
+        accumulator.add(object(), 0.02)
+
+
+def test_duty_accumulator_rejects_duplicate_wheel_samples(drive_inputs):
+    from dataclasses import replace
+    from src.simulation import MecanumDriveDutyAccumulator
+
+    geometry, traction = drive_inputs
+    envelope = calculate_mecanum_drive_envelope(
+        traction, BodyTwist(), BodyTwist(), geometry, MecanumDriveConfig(10.0, 0.9),
+    )
+    malformed = replace(envelope, wheels=envelope.wheels[:-1] + (envelope.wheels[0],))
+    with pytest.raises(ValueError, match="duplicate wheel"):
+        MecanumDriveDutyAccumulator().add(malformed, 0.02)

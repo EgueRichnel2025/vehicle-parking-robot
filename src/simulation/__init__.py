@@ -52,3 +52,13 @@ __all__ += [
     "MecanumDriveConfig", "MecanumDriveEnvelopeResult", "MecanumWheelDrivePoint",
     "calculate_mecanum_drive_envelope",
 ]
+
+from .mecanum_drive import (
+    MecanumDriveDutyAccumulator,
+    MecanumDriveDutySummary,
+    MecanumWheelDriveDuty,
+)
+
+__all__ += [
+    "MecanumDriveDutyAccumulator", "MecanumDriveDutySummary", "MecanumWheelDriveDuty",
+]
