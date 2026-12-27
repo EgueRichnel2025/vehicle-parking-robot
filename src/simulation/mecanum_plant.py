@@ -12,7 +12,7 @@ import math
 import random
 
 from src.control.dual_platform_mobility import DualPlatformDriveCommand
-from src.mobility import MecanumGeometry, MecanumKinematics, MecanumOdometry, Pose2D, WheelSpeeds
+from src.mobility import BodyTwist, MecanumGeometry, MecanumKinematics, MecanumOdometry, Pose2D, WheelSpeeds
 
 
 def _finite(value: float, name: str) -> float:
@@ -79,6 +79,19 @@ class ExternalPoseSensorConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class PlanarBodyAcceleration:
+    """Planar inertial acceleration resolved in the moving body frame."""
+
+    longitudinal_m_s2: float = 0.0
+    lateral_m_s2: float = 0.0
+    yaw_acceleration_rad_s2: float = 0.0
+
+    def __post_init__(self) -> None:
+        for name in ("longitudinal_m_s2", "lateral_m_s2", "yaw_acceleration_rad_s2"):
+            object.__setattr__(self, name, _finite(getattr(self, name), name))
+
+
+@dataclass(frozen=True, slots=True)
 class PlantFeedback:
     front_encoder_wheels: WheelSpeeds
     rear_encoder_wheels: WheelSpeeds
@@ -88,6 +101,10 @@ class PlantFeedback:
     rear_actual_wheels: WheelSpeeds
     imu_yaw_rate_rad_s: float | None
     external_pose: Pose2D | None
+    front_body_twist: BodyTwist = BodyTwist()
+    rear_body_twist: BodyTwist = BodyTwist()
+    front_acceleration: PlanarBodyAcceleration = PlanarBodyAcceleration()
+    rear_acceleration: PlanarBodyAcceleration = PlanarBodyAcceleration()
 
 
 class _SingleMecanumPlant:
@@ -100,12 +117,15 @@ class _SingleMecanumPlant:
         self.actual = WheelSpeeds(0.0, 0.0, 0.0, 0.0)
         self._delay_steps: int | None = None
         self._delay_queue: deque[WheelSpeeds] = deque()
+        self._previous_ground_twist: BodyTwist | None = None
 
     @staticmethod
     def _zero() -> WheelSpeeds:
         return WheelSpeeds(0.0, 0.0, 0.0, 0.0)
 
-    def step(self, command: WheelSpeeds, dt_s: float) -> tuple[WheelSpeeds, WheelSpeeds, Pose2D, float]:
+    def step(
+        self, command: WheelSpeeds, dt_s: float
+    ) -> tuple[WheelSpeeds, WheelSpeeds, Pose2D, float, BodyTwist, PlanarBodyAcceleration]:
         dt = _finite(dt_s, "dt_s")
         if dt <= 0.0:
             raise ValueError("dt_s must be greater than zero")
@@ -136,13 +156,30 @@ class _SingleMecanumPlant:
         }
         ground_wheels = WheelSpeeds.from_mapping(ground_values)
         ground_estimate = self.kinematics.forward(ground_wheels)
+        twist = ground_estimate.twist
+        previous = self._previous_ground_twist
+        if previous is None:
+            acceleration = PlanarBodyAcceleration()
+        else:
+            mean_vx = 0.5 * (twist.vx_m_s + previous.vx_m_s)
+            mean_vy = 0.5 * (twist.vy_m_s + previous.vy_m_s)
+            mean_yaw_rate = 0.5 * (twist.yaw_rate_rad_s + previous.yaw_rate_rad_s)
+            # Convert body-component derivatives to inertial acceleration
+            # components in the rotating body frame: a_x = u_dot - r*v,
+            # a_y = v_dot + r*u.
+            acceleration = PlanarBodyAcceleration(
+                (twist.vx_m_s - previous.vx_m_s) / dt - mean_yaw_rate * mean_vy,
+                (twist.vy_m_s - previous.vy_m_s) / dt + mean_yaw_rate * mean_vx,
+                (twist.yaw_rate_rad_s - previous.yaw_rate_rad_s) / dt,
+            )
+        self._previous_ground_twist = twist
         self.truth.update(ground_wheels, dt)
         sigma = self.config.encoder_noise_std_rad_s
         measured = WheelSpeeds.from_mapping({
             name: value + (self.rng.gauss(0.0, sigma) if sigma else 0.0)
             for name, value in self.actual.as_dict().items()
         })
-        return measured, self.actual, self.truth.pose, ground_estimate.twist.yaw_rate_rad_s
+        return measured, self.actual, self.truth.pose, twist.yaw_rate_rad_s, twist, acceleration
 
 
 class DualMecanumPlant:
@@ -172,8 +209,10 @@ class DualMecanumPlant:
             self._external_pose_enabled = bool(external_pose)
 
     def step(self, command: DualPlatformDriveCommand, dt_s: float) -> PlantFeedback:
-        front_encoder, front_actual, front_truth, front_yaw_rate = self.front.step(command.front.wheel_speeds, dt_s)
-        rear_encoder, rear_actual, rear_truth, rear_yaw_rate = self.rear.step(command.rear.wheel_speeds, dt_s)
+        (front_encoder, front_actual, front_truth, front_yaw_rate,
+         front_twist, front_acceleration) = self.front.step(command.front.wheel_speeds, dt_s)
+        (rear_encoder, rear_actual, rear_truth, rear_yaw_rate,
+         rear_twist, rear_acceleration) = self.rear.step(command.rear.wheel_speeds, dt_s)
         imu = None
         if self._imu_enabled and self.randomizer.random() >= self.imu_config.dropout_probability:
             imu = 0.5 * (front_yaw_rate + rear_yaw_rate) + self.imu_config.gyro_bias_rad_s
@@ -200,5 +239,8 @@ class DualMecanumPlant:
                     external.x_m, external.y_m,
                     external.yaw_rad + self.randomizer.gauss(0.0, self.external_pose_config.heading_noise_std_rad),
                 )
-        return PlantFeedback(front_encoder, rear_encoder, front_truth, rear_truth,
-                             front_actual, rear_actual, imu, external)
+        return PlantFeedback(
+            front_encoder, rear_encoder, front_truth, rear_truth,
+            front_actual, rear_actual, imu, external,
+            front_twist, rear_twist, front_acceleration, rear_acceleration,
+        )

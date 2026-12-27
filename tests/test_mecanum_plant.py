@@ -127,3 +127,39 @@ def test_plant_supports_persistent_sensor_outage_and_recovery():
     recovered = plant.step(command, 0.02)
     assert recovered.imu_yaw_rate_rad_s is not None
     assert recovered.external_pose is not None
+
+
+def test_body_acceleration_is_estimated_from_ground_effective_wheel_motion():
+    mobility = DualPlatformMobilityController(
+        GEOMETRY, GEOMETRY, TwistAccelerationLimits(100.0, 100.0), 10.0
+    )
+    plant = DualMecanumPlant(
+        GEOMETRY, GEOMETRY,
+        MecanumPlantConfig(actuator_time_constant_s=0.05),
+        MecanumPlantConfig(actuator_time_constant_s=0.05),
+    )
+    command = mobility.command(BodyTwist(vx_m_s=0.2), 0.02)
+    first = plant.step(command, 0.02)
+    second = plant.step(command, 0.02)
+    assert first.front_acceleration.longitudinal_m_s2 == 0.0
+    assert second.front_acceleration.longitudinal_m_s2 > 0.0
+    assert second.front_acceleration.longitudinal_m_s2 == pytest.approx(
+        second.rear_acceleration.longitudinal_m_s2
+    )
+    assert second.front_acceleration.lateral_m_s2 == pytest.approx(0.0, abs=1e-10)
+
+
+def test_body_acceleration_includes_rotating_frame_centripetal_term():
+    mobility = DualPlatformMobilityController(
+        GEOMETRY, GEOMETRY, TwistAccelerationLimits(100.0, 100.0), 10.0
+    )
+    plant = DualMecanumPlant(
+        GEOMETRY, GEOMETRY,
+        MecanumPlantConfig(actuator_time_constant_s=0.005),
+        MecanumPlantConfig(actuator_time_constant_s=0.005),
+    )
+    command = mobility.command(BodyTwist(vx_m_s=0.2, yaw_rate_rad_s=0.4), 0.02)
+    samples = [plant.step(command, 0.02) for _ in range(120)]
+    steady = samples[-1]
+    assert steady.front_acceleration.lateral_m_s2 == pytest.approx(0.08, abs=0.015)
+    assert steady.front_acceleration.longitudinal_m_s2 == pytest.approx(0.0, abs=0.015)
