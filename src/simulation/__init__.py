@@ -40,3 +40,15 @@ __all__ += [
     "MecanumTractionConfig", "MecanumTractionResult", "MecanumWheelTraction",
     "calculate_mecanum_traction",
 ]
+
+from .mecanum_drive import (
+    MecanumDriveConfig,
+    MecanumDriveEnvelopeResult,
+    MecanumWheelDrivePoint,
+    calculate_mecanum_drive_envelope,
+)
+
+__all__ += [
+    "MecanumDriveConfig", "MecanumDriveEnvelopeResult", "MecanumWheelDrivePoint",
+    "calculate_mecanum_drive_envelope",
+]
