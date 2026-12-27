@@ -87,7 +87,15 @@ Le candidat R0,175 mm passe les écrans de géométrie nominale, de paroi et de 
 
 Le contrôle booléen coplanaire présenté ci-dessus ne suffisait pas, à lui seul, pour caractériser le jeu dans les mortaises. Les audits ultérieurs des maillages mâle/femelle réels sont documentés dans `compact-v2-mecanum-key-fit-misalignment-screen-v1.md` (translations XZ) et `compact-v2-mecanum-key-fit-angular-combined-screen-v1.md` (lacet, inclinaisons et combinaisons). Ils confirment l'absence de chevauchement volumique nominal dans les grilles testées, mais restent des écrans géométriques finis et ne qualifient aucune tolérance de fabrication.
 
-## 7. Artefacts et reproduction
+## 7. Sensibilité dimensionnelle des clés et mortaises
+
+L'audit dimensionnel complémentaire des maillages mâle/femelle sauvegardés est consigné dans `compact-v2-mecanum-key-mortise-dimensional-stack-v1.md`. Il couvre 172 cas de booléens exacts sur quatre gabarits répétés (16 interfaces, 144 clés), avec vérification indépendante de 172 plaques femelles et 4 644 rayons dimensionnels. L'erreur maximale mesurée sur les rayons est de 0,002003 mm.
+
+Les cas individuels jusqu'à ±0,10 mm et les empilages opposés laissant 0,05 mm par côté restent sans volume d'intersection dans cette grille. La frontière de jeu latéral nul donne des sorties fermées de faible volume ou des sorties topologiquement incertaines, et n'est donc pas qualifiée. Les empilages à jeu négatif de 0,03 mm par côté donnent des interférences fermées dans les quatre gabarits pour les trois familles (radiale, tangentielle et deux axes). Axialement, le cas à jeu nul reste sans volume ; un dépassement de 0,02 mm donne une interférence fermée dans les quatre gabarits.
+
+Ces résultats sont des sensibilités géométriques discrètes, pas des tolérances de plan. Ils n'intègrent pas encore dans une même matrice les variations de taille/profondeur avec les translations, le lacet et les inclinaisons ; aucune classe d'ajustement, validation physique ou libération n'en découle. `ROB-02` reste `BLOCKED`.
+
+## 8. Artefacts et reproduction
 
 - Balayage épaisseur/rayon : `simulation/experiments/mechanical-design/sweep_compact_v2_mecanum_root_radius_local_wall_thickness_v1.py`
 - Rapport de balayage : `simulation/results/compact_v2_mecanum_root_radius_local_wall_thickness_sweep_v1.json`
@@ -97,6 +105,8 @@ Le contrôle booléen coplanaire présenté ci-dessus ne suffisait pas, à lui s
 - Validateur : `simulation/experiments/mechanical-design/validate_compact_v2_mecanum_shear_key_root_fillet_candidate_v3.py`
 - Rapport de validation : `simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v3_validation.json`
 - Tests : `tests/test_mecanum_shear_key_root_fillet_candidate_v3.py`
+- Audit dimensionnel complémentaire : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_key_mortise_dimensional_stack_v1.py`
+- Note dimensionnelle : `docs/mechanical/compact-v2-mecanum-key-mortise-dimensional-stack-v1.md`
 
 ```bash
 /snap/bin/blender -b -t 2 --python simulation/experiments/mechanical-design/sweep_compact_v2_mecanum_root_radius_local_wall_thickness_v1.py
