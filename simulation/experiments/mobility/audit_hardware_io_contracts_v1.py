@@ -140,7 +140,9 @@ def main() -> None:
     result = run_audit()
     OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT_CSV.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(result["rows"][0].keys()))
+        writer = csv.DictWriter(
+            handle, fieldnames=list(result["rows"][0].keys()), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(result["rows"])
     OUTPUT_JSON.write_text(
