@@ -32,6 +32,7 @@ class RuntimeStep:
     cassette_dispatch: CassetteDispatchResult | None
     drive_dispatch: DriveDispatchResult | None
     fault_reason: str
+    drive_stop_dispatch: DriveDispatchResult | None = None
 
     @property
     def faulted(self) -> bool:
@@ -180,6 +181,7 @@ class VehicleMissionRuntime:
             result = RuntimeStep(
                 sequence, self.status, None, None,
                 cassette_result, drive_result, self.fault_reason,
+                drive_stop_dispatch=drive_result,
             )
             self._last_step = result
             return result
@@ -206,6 +208,7 @@ class VehicleMissionRuntime:
             result = RuntimeStep(
                 sequence, self.status, telemetry, None,
                 cassette_result, drive_result, self.fault_reason,
+                drive_stop_dispatch=drive_result,
             )
             self._last_step = result
             return result
@@ -222,6 +225,7 @@ class VehicleMissionRuntime:
             result = RuntimeStep(
                 sequence, self.status, telemetry, None,
                 cassette_result, drive_result, self.fault_reason,
+                drive_stop_dispatch=drive_result,
             )
             self._last_step = result
             return result
@@ -241,6 +245,7 @@ class VehicleMissionRuntime:
             result = RuntimeStep(
                 sequence, self.status, telemetry, mission_step,
                 cassette_result, drive_result, self.fault_reason,
+                drive_stop_dispatch=drive_result,
             )
             self._last_step = result
             return result
@@ -258,6 +263,7 @@ class VehicleMissionRuntime:
                 sequence=sequence, epoch=self.command_epoch
             )
 
+        stop_result: DriveDispatchResult | None = None
         if not drive_result.accepted or drive_result.faulted:
             stop_result = self.drive_gateway.dispatch_stop(
                 sequence=sequence + 1, epoch=self.command_epoch
@@ -273,6 +279,7 @@ class VehicleMissionRuntime:
         result = RuntimeStep(
             sequence, self.status, telemetry, mission_step,
             cassette_result, drive_result, self.fault_reason,
+            drive_stop_dispatch=stop_result,
         )
         self._last_step = result
         return result
