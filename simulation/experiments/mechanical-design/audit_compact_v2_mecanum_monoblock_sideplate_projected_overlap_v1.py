@@ -17,6 +17,7 @@ MONOBLOCK_PREFIX = "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK |"
 PLATE_PREFIX = "MECANUM_SIDE_PLATE |"
 PLANE_TOLERANCE_MM = 1e-4
 AREA_EPSILON_MM2 = 1e-10
+COVERAGE_AREA_TOLERANCE_MM2 = 1e-5
 COORD_EPSILON_MM = 1e-9
 
 
@@ -33,6 +34,22 @@ def signed_area(poly):
         poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
         for i in range(len(poly))
     )
+
+
+def polygon_centroid(poly):
+    cross_sum = 0.0
+    x_sum = 0.0
+    y_sum = 0.0
+    for index, point in enumerate(poly):
+        following = poly[(index + 1) % len(poly)]
+        cross = point[0] * following[1] - following[0] * point[1]
+        cross_sum += cross
+        x_sum += (point[0] + following[0]) * cross
+        y_sum += (point[1] + following[1]) * cross
+    if abs(cross_sum) <= 1e-18:
+        return (sum(point[0] for point in poly) / len(poly),
+                sum(point[1] for point in poly) / len(poly))
+    return (x_sum / (3.0 * cross_sum), y_sum / (3.0 * cross_sum))
 
 
 def triangle_bbox(triangle):
@@ -104,10 +121,19 @@ def overlap_area(first, second):
     candidate_pairs = 0
     intersections = 0
     area = 0.0
+    empty_envelope = [float("inf"), float("inf"), float("-inf"), float("-inf")]
     coverage = {"fully_backed_triangles": 0, "partially_backed_triangles": 0,
-                "unbacked_triangles": 0, "unbacked_area_mm2": 0.0}
+                "unbacked_triangles": 0, "unbacked_area_mm2": 0.0,
+                "fully_unbacked_area_mm2": 0.0, "partially_unbacked_area_mm2": 0.0,
+                "unbacked_first_moment_x_mm3": 0.0, "unbacked_first_moment_z_mm3": 0.0,
+                "fully_unbacked_envelope_xz_mm": list(empty_envelope),
+                "partially_backed_envelope_xz_mm": list(empty_envelope)}
     for a in first:
         triangle_covered = 0.0
+        covered_moment_x = 0.0
+        covered_moment_z = 0.0
+        original_centroid = (sum(point[0] for point in a["points"]) / 3.0,
+                             sum(point[1] for point in a["points"]) / 3.0)
         for b in second:
             if not bboxes_overlap(a["bbox"], b["bbox"]):
                 continue
@@ -118,15 +144,30 @@ def overlap_area(first, second):
                 if intersection_area > AREA_EPSILON_MM2:
                     area += intersection_area
                     triangle_covered += intersection_area
+                    intersection_centroid = polygon_centroid(clipped)
+                    covered_moment_x += intersection_centroid[0] * intersection_area
+                    covered_moment_z += intersection_centroid[1] * intersection_area
                     intersections += 1
         remainder = max(0.0, a["area"] - triangle_covered)
         coverage["unbacked_area_mm2"] += remainder
+        coverage["unbacked_first_moment_x_mm3"] += original_centroid[0] * a["area"] - covered_moment_x
+        coverage["unbacked_first_moment_z_mm3"] += original_centroid[1] * a["area"] - covered_moment_z
         if triangle_covered <= AREA_EPSILON_MM2:
             coverage["unbacked_triangles"] += 1
-        elif remainder <= 1e-7:
+            coverage["fully_unbacked_area_mm2"] += a["area"]
+            envelope = coverage["fully_unbacked_envelope_xz_mm"]
+        elif remainder <= COVERAGE_AREA_TOLERANCE_MM2:
             coverage["fully_backed_triangles"] += 1
+            continue
         else:
             coverage["partially_backed_triangles"] += 1
+            coverage["partially_unbacked_area_mm2"] += remainder
+            envelope = coverage["partially_backed_envelope_xz_mm"]
+        box = a["bbox"]
+        envelope[0] = min(envelope[0], box[0])
+        envelope[1] = min(envelope[1], box[1])
+        envelope[2] = max(envelope[2], box[2])
+        envelope[3] = max(envelope[3], box[3])
     return area, candidate_pairs, intersections, coverage
 
 
@@ -173,6 +214,24 @@ def main():
             "partially_backed_monoblock_triangles": coverage["partially_backed_triangles"],
             "unbacked_monoblock_triangles": coverage["unbacked_triangles"],
             "unbacked_monoblock_area_mm2": coverage["unbacked_area_mm2"],
+            "unbacked_area_centroid_local_xz_mm": {
+                "x": coverage["unbacked_first_moment_x_mm3"] / coverage["unbacked_area_mm2"] if coverage["unbacked_area_mm2"] else None,
+                "z": coverage["unbacked_first_moment_z_mm3"] / coverage["unbacked_area_mm2"] if coverage["unbacked_area_mm2"] else None,
+            },
+            "fully_unbacked_monoblock_area_mm2": coverage["fully_unbacked_area_mm2"],
+            "partially_unbacked_monoblock_area_mm2": coverage["partially_unbacked_area_mm2"],
+            "fully_unbacked_facet_envelope_local_xz_mm": {
+                "min_x": coverage["fully_unbacked_envelope_xz_mm"][0],
+                "min_z": coverage["fully_unbacked_envelope_xz_mm"][1],
+                "max_x": coverage["fully_unbacked_envelope_xz_mm"][2],
+                "max_z": coverage["fully_unbacked_envelope_xz_mm"][3],
+            },
+            "partially_backed_facet_envelope_local_xz_mm": {
+                "min_x": coverage["partially_backed_envelope_xz_mm"][0],
+                "min_z": coverage["partially_backed_envelope_xz_mm"][1],
+                "max_x": coverage["partially_backed_envelope_xz_mm"][2],
+                "max_z": coverage["partially_backed_envelope_xz_mm"][3],
+            },
         })
 
     overlap_values = [row["projected_overlap_area_mm2"] for row in rows]
@@ -185,6 +244,7 @@ def main():
         "method": "local-XZ triangle tessellation and pairwise convex triangle clipping on the coincident local-Y interface plane",
         "plane_tolerance_mm": PLANE_TOLERANCE_MM,
         "coordinate_epsilon_mm": COORD_EPSILON_MM,
+        "coverage_area_tolerance_mm2": COVERAGE_AREA_TOLERANCE_MM2,
         "counts": {"monoblocks": len(monoblocks), "side_plates": len(plates), "paired_interfaces": len(rows)},
         "summary": {
             "maximum_contact_plane_deviation_mm": max_plane_deviation,
