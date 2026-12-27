@@ -36,7 +36,7 @@ Reproduce from the repository root:
 
 ## Geometric method
 
-The audit reopens the internal-hex candidate scene and finds all144 retention nut proxies. For each site, it determines the exposed nut face using the world-space wheel outboard direction. A global BVH is built from all906 visible mesh obstacles; the129 hidden comparison meshes are skipped.
+The lateral outboard direction is derived from the physical `face_side` label (LEFT = positive world Y, RIGHT = negative world Y). The wheel-position token identifies the wheel along the chassis and is not used to infer the lateral side. The audit reopens the internal-hex candidate scene and finds all144 retention nut proxies. For each site, it determines the exposed nut face using the world-space wheel outboard direction. A global BVH is built from all906 visible mesh obstacles; the129 hidden comparison meshes are skipped.
 
 The 1.0 mm radial wall of the hypothetical sleeve is sampled using three circumferential rings at radii3.65,4.10 and4.55 mm, with24 angular samples per ring. Each ray begins0.1 mm beyond the nut face and travels15 mm outward. This produces72 ray samples per nut and10,368 samples overall. Other nuts, shanks, rollers, plates and monoblocks remain in the obstacle scene, so neighbouring fastener and mechanism geometry can block the sleeve.
 
@@ -49,12 +49,12 @@ The 1.0 mm radial wall of the hypothetical sleeve is sampled using three circumf
 | Retention sites per interface | 9 |
 | Visible obstacle meshes | 906 |
 | Sleeve-wall ray samples | 10,368 |
-| Sleeve-wall ray hits | 6,052 |
+| Sleeve-wall ray hits | 1,736 |
 | Interfaces with all samples clear | 0 / 16 |
 | Interfaces with one or more blocked samples | 16 / 16 |
 | Closest sampled obstruction from nut face | 2.099 mm |
 
-The dominant blockers are the side plates and fused external spider monoblocks. Mecanum roller meshes also intersect the sampled shell near several nut locations. On some interfaces the plate/monoblock lies directly along the socket-shell corridor; on others the sleeve envelope overlaps roller geometry.
+After correcting the lateral outboard direction, the dominant and only identified blockers are Mecanum roller meshes near several nut locations. The earlier report that side plates and fused external spider monoblocks dominated was caused by casting the RIGHT-side samples in the wrong direction; those blockers are not present in the corrected report.
 
 The existing inboard nut proxies therefore do not admit the tested straight axial Ø9.2 mm socket-shell envelope from vehicle-outboard, at any of the16 interfaces. The result is not fixed simply by reversing the internal-hex drive direction: the reaction side is also crowded by the side plate, reinforcement and rollers.
 
@@ -62,6 +62,6 @@ The existing inboard nut proxies therefore do not admit the tested straight axia
 
 This audit rejects only the tested 7.2 mm bore / 9.2 mm outside-diameter straight socket-sleeve envelope along the 15 mm axial path. It is not proof that every open-end wrench, crowfoot, thin-wall socket, angled approach or lateral service method is impossible. Those would need their own geometry and motion envelopes.
 
-The next fastening architecture should avoid relying on simultaneous axial tool access to both ends of a through-bolt in the current crowded wheel package. Candidate directions include a captive threaded anchor integrated into a redesigned side plate or reinforcement, a serviceable outboard clamp bridge, or a purpose-designed lateral wrench window. Each option must preserve the wheel support structure and be checked against the raised-pivot arm and rotating rollers.
+The follow-on candidate avoids requiring a socket on this exposed nut envelope: it relocates the head to the vehicle-outboard side and captures a smaller hex insert inside a pocket cut into the existing monoblock and cap. See `compact-v2-mecanum-outboard-drive-captive-nut-candidate-v1.md`. The 1,736 blocked rays in this screen remain a partial roller-edge obstruction of the previous exposed-nut layout; they are not evidence of a sideplate/monoblock obstruction in the corrected outboard direction.
 
 No fastener standard, thread, socket standard, material, torque, preload, locking feature, contact strength, pull-through resistance, fatigue capacity, joint capacity, structural release or manufacturing release is selected or authorized.

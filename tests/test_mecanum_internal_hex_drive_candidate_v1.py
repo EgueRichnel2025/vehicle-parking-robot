@@ -42,9 +42,9 @@ def test_all_1872_recess_depth_samples_pass():
 
 def test_half_of_the_drive_faces_point_toward_the_vehicle_interior():
     orientation = report()["drive_face_orientation"]
-    assert orientation["heads_facing_vehicle_outboard"] == 72
-    assert orientation["heads_facing_vehicle_inboard"] == 72
-    assert sum(not row["faces_vehicle_outboard"] for row in orientation["orientation_rows"]) == 72
+    assert orientation["heads_facing_vehicle_outboard"] == 0
+    assert orientation["heads_facing_vehicle_inboard"] == 144
+    assert sum(not row["faces_vehicle_outboard"] for row in orientation["orientation_rows"]) == 144
 
 
 def test_tool_access_screen_identifies_eight_blocked_interfaces():
@@ -92,7 +92,7 @@ def test_drive_candidate_is_not_authorized_as_hardware():
 
 def test_status_preserves_the_tool_access_failure():
     assert report()["status"] == (
-        "INTERNAL_HEX_GEOMETRY_PASSED_BUT_TOOL_ACCESS_BLOCKED_ON_INBOARD_FACING_INTERFACES"
+        "INTERNAL_HEX_GEOMETRY_PASSED_BUT_TOOL_ACCESS_BLOCKED_ON_8_OF_16_INTERFACES"
     )
     assert not report()["checks"]["sampled_axial_tool_corridor_clear"]
     assert not report()["checks"]["head_drive_face_orientation_is_vehicle_outboard"]

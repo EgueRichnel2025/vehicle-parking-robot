@@ -62,14 +62,14 @@ The topology and depth screens pass. They do not establish that the recess can t
 
 ## Vehicle-relative drive-face orientation
 
-The vehicle width axis is world Y. The left-side wheel positions are on positive Y; right-side wheel positions are on negative Y. The drive-face normals were compared with the corresponding vehicle-outboard direction.
+The vehicle width axis is world Y. The physical lateral side is determined by the interface `face_side`: LEFT roots are on positive Y and RIGHT roots are on negative Y. The `wheel_position` token locates the wheel along the chassis and does not determine the lateral outboard direction. Drive-face normals were compared against this physical face-side direction.
 
 | Drive-face orientation | Fastener heads |
 |---|---:|
-| Toward vehicle outboard | 72 |
-| Toward vehicle inboard / centreline | 72 |
+| Toward vehicle outboard | 0 |
+| Toward vehicle inboard / centreline | 144 |
 
-The 72 inboard-facing heads are on the following interfaces:
+All144 drive faces point toward the vehicle interior. The eight interfaces with blocked sampled approach corridors are:
 
 - Front and rear robot ends: `front_left | LEFT`
 - Front and rear robot ends: `front_right | RIGHT`
@@ -94,12 +94,12 @@ For every head, the validator casts13 rays: one on-axis ray and12 around the cir
 
 The closest blockers are `Front/Rear_Compact_v2_Base_00` and `Front/Rear_Compact_v2_Base_03`, which belong to the `Compact_v2_Actual_Base_CAD` collection. They stop the approach almost immediately on the eight inboard-facing interfaces. Raised-pivot beams also intersect some of those approach corridors, with their first sampled hits about7.129 mm from the head face.
 
-The eight vehicle-outboard-facing interfaces have no hits in this particular15 mm sampled corridor. That is not a complete installation clearance proof: the screen does not include a driver handle or powered-tool body, hand clearance, torque reaction, tolerances, or an installation sequence. It also does not model a continuous swept volume.
+The remaining eight interfaces have no hits in this particular15 mm sampled corridor. This does not mean their drive faces point vehicle-outboard: all144 faces point vehicle-inboard. It only means the saved vehicle geometry does not intersect the sampled bit-tip corridor at those eight interfaces. The screen is not a complete installation clearance proof; it excludes a driver handle or powered-tool body, hand clearance, torque reaction, tolerances, installation sequence and continuous swept volume.
 
 ## Engineering interpretation
 
 The internal-hex shape itself is geometrically reproducible, but it does not solve access for the complete fastener layout. Half of the drive faces point toward the vehicle centreline and are shadowed by actual base CAD geometry. Merely changing the recess shape cannot remove that obstruction.
 
-The next architecture study must change the fastening arrangement on those eight inboard-facing interfaces. Candidate directions are to move the drive face to an accessible vehicle-outboard surface, or to redesign the base with engineered access openings. Either approach must also resolve where the reaction nut or threaded anchor is retained; simply flipping the head would move the access problem to the opposite end of the joint.
+The next architecture study reversed the head to the vehicle-outboard side and tested an inboard captive-hex-nut pocket in the existing monoblock/cap stack. The resulting geometry-only candidate is documented in `compact-v2-mecanum-outboard-drive-captive-nut-candidate-v1.md`.
 
 The two0.5 mm residual floors remain unqualified. No drive standard, bit, material, thread, preload, torque, locking feature, head-bearing strength, pull-through resistance, fatigue capacity, joint capacity, structural release or manufacturing release is selected or authorized.
