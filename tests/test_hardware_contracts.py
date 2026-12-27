@@ -228,3 +228,24 @@ def test_gateway_accepts_new_instance_only_for_explicit_new_epoch():
     assert not wrong.accepted and not actuator.calls
     good = gateway.dispatch(make_drive_command(), sequence=1, epoch=3, drive_permit=True)
     assert good.accepted
+
+
+def test_freshness_gate_rejects_timestamp_rollback_even_when_sequence_advances():
+    gate = FeedbackFreshnessGate(("sensor",), max_age_s=2.0)
+    assert gate.assess({"sensor": TimedReading("ok", 4, 10.0)}, now_s=10.0).healthy
+    status = gate.assess({"sensor": TimedReading("ok", 5, 9.9)}, now_s=10.1)
+    assert not status.healthy
+    assert any("timestamp rollback" in reason for reason in status.reasons)
+
+
+def test_freshness_gate_supports_channel_specific_age_limits():
+    gate = FeedbackFreshnessGate(
+        ("fast", "slow"), max_age_s=0.1, channel_max_age_s={"slow": 0.5}
+    )
+    readings = {
+        "fast": TimedReading(1, 1, 9.95),
+        "slow": TimedReading(1, 1, 9.7),
+    }
+    assert gate.assess(readings, now_s=10.0).healthy
+    with pytest.raises(ValueError):
+        FeedbackFreshnessGate(("sensor",), channel_max_age_s={"other": 0.2})
