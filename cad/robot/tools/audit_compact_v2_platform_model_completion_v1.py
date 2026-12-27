@@ -39,6 +39,7 @@ REPORTS = {
     "v8_global_integration": ROOT / "cad/reports/robot/front_arm_v8_z25_global_integration_v1.json",
     "v8_joint_assembly": ROOT / "cad/reports/robot/front_arm_v8_joint_assembly_v1.json",
     "v8_joint_interface_validation": ROOT / "cad/reports/robot/front_arm_v8_joint_assembly_interface_validation_v1.json",
+    "v5_v8_interface_disposition": ROOT / "simulation/results/compact_v2_v5_v8_interface_disposition_v1.json",
     "separate_four_wheel_simulation": ROOT / "simulation/results/four_wheel_vehicle_lift_summary_v1.json",
 }
 ARCHITECTURE_DECISION = ROOT / "cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json"
@@ -207,6 +208,7 @@ def external_engineering_gates() -> dict[str, Any]:
     global_v8 = load_json(REPORTS["v8_global_integration"])
     joint = load_json(REPORTS["v8_joint_assembly"])
     joint_validation = load_json(REPORTS["v8_joint_interface_validation"])
+    v5_v8_disposition = load_json(REPORTS["v5_v8_interface_disposition"])
     four_wheel = load_json(REPORTS["separate_four_wheel_simulation"])
 
     return {
@@ -259,6 +261,15 @@ def external_engineering_gates() -> dict[str, Any]:
             "decision": joint.get("decision"),
             "authorization": joint.get("authorization", {}),
             "interface_validation_status": joint_validation.get("status"),
+        },
+        "v5_v8_interface_disposition": {
+            "status": v5_v8_disposition.get("status"),
+            "all_checks_passed": v5_v8_disposition.get("all_checks_passed"),
+            "host_section_comparison": v5_v8_disposition.get("host_section_comparison"),
+            "static_saddle_weld_relief": v5_v8_disposition.get("static_saddle_weld_relief"),
+            "assembly_and_access": v5_v8_disposition.get("assembly_and_access"),
+            "disposition": v5_v8_disposition.get("disposition"),
+            "authorizations": v5_v8_disposition.get("authorizations", {}),
         },
         "separate_four_wheel_tr24x5_simulation": {
             "model": four_wheel.get("model"),
@@ -343,7 +354,8 @@ def main() -> None:
             "The presentation-only platforms scene contains two compact base CAD assemblies, but its 32 arm objects are animated arm proxies, not the detailed V5 mechanisms.",
             "The detailed V5 vertical-lift/telescopic/tip-drop scene is one front-left arm integration, not four completed load-bearing arms.",
             "The V5 readiness gate has all six prerequisites blocked; the current V5 carriage/load path is not accepted for service load.",
-            "The V8 RHS/saddle joint remains an isolated scenario, has no direct physical correspondence with the V5 host, and its current weld-to-saddle geometry reports interference.",
+            "The original V8 RHS/saddle scene still records weld-to-saddle interference; a separate relief variant passes a static geometry-only intersection screen, but its installation/access paths remain blocked and it has no direct physical correspondence with the V5 host.",
+            "The V5/V8 disposition confirms a 54 x 16 mm nominal open U host versus an assumed 76 x 88 mm closed RHS; the V8 geometry remains isolated and no adapter transfer is authorized.",
             "A separate four-wheel TR24x5 MuJoCo simulation passes its own numerical checks, but it is not the compact V2 platform master assembly and retains rigid-chassis/ideal-transmission limitations.",
             "The compact V2 raised-pivot/telescopic sidewall-arm family is now recorded as the provisional geometry baseline; the TR24x5 tread-roller lift remains a separate alternative/test-bench lineage.",
             "Therefore the full mobile parking-platform CAD model is not complete or released."
@@ -351,7 +363,7 @@ def main() -> None:
         "lifting_architecture_decision": architecture_decision,
         "next_work": [
             {"priority": "P1", "task": "Resolve the remaining mechanical readiness gates for the selected geometry family using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."},
-            {"priority": "P2", "task": "Resolve the V5-to-V8 host/section mismatch and correct the isolated V8 saddle/weld overlap before any adapter integration."},
+            {"priority": "P2", "task": "Disposition recorded: the isolated V8 relief variant passes a static overlap screen, but host mismatch and access/installation remain unresolved. Do not integrate an adapter; after P1 host metrology, start a new interface study from the measured V5 member."},
             {"priority": "P3", "task": "After one corner assembly is reviewed, instantiate and mirror the validated mechanism to all four wheel positions, then re-run full-cycle exact collision and load-path checks."},
             {"priority": "P4", "task": "Complete two-platform mobility, controls, fault handling, sensing, mission simulation and physical proof testing as separate release gates."}
         ],

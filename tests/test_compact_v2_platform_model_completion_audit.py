@@ -70,6 +70,14 @@ def test_v8_joint_isolated_and_not_directly_compatible_with_v5():
     assert gates["v8_joint_assembly"]["status"] == "assembled_but_saddle_weld_interference_detected_redesign_required"
     assert "overlap" in gates["v8_joint_assembly"]["weld_to_saddle_interference_finding"].lower()
     assert gates["v8_joint_assembly"]["authorization"]["manufacturing_release_authorized"] is False
+    disposition = gates["v5_v8_interface_disposition"]
+    assert disposition["status"] == "P2_GEOMETRIC_RELIEF_VERIFIED_IN_ISOLATED_V8_SCENARIO_HOST_MISMATCH_AND_ACCESS_UNRESOLVED"
+    assert disposition["all_checks_passed"] is True
+    assert disposition["static_saddle_weld_relief"]["static_intersection_screen_passed_for_isolated_variant"] is True
+    assert disposition["host_section_comparison"]["direct_section_substitution_possible"] is False
+    assert disposition["disposition"]["v8_to_v5_adapter"] == "NOT_STARTED_NOT_AUTHORIZED"
+    assert data["next_work"][1]["priority"] == "P2"
+    assert "Do not integrate an adapter" in data["next_work"][1]["task"]
 
 
 def test_four_wheel_tr24x5_simulation_is_reported_as_a_separate_model():
