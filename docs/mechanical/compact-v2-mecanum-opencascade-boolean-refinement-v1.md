@@ -83,3 +83,16 @@ La scène `.blend` source conserve son SHA-256 avant/après l'export et l'audit.
 - Référence Manifold : `simulation/results/compact_v2_mecanum_independent_boolean_refinement_v1.json`
 
 Le venv OCCT utilisé est isolé dans `/tmp/mecanum-ocp-venv` et n'ajoute aucune dépendance système ou projet. Le manifeste et les STL intermédiaires sont conservés sous `/tmp/mecanum-occt-140` ; ils doivent être régénérés si ces fichiers temporaires sont supprimés.
+
+
+## 2026-12-28 — Corrected Boolean execution and per-key diagnostic
+
+The first 20-case pilot above is retained as a historical pilot result; it is not silently rewritten. A review of the OCCT API exposed an execution-order defect in the earlier runner: the two-shape `BRepAlgoAPI_Common(shapeA, shapeB)` constructor performs `Build()` immediately, before later fuzzy/parallel settings, and the runner then called `Build()` again. The runner now uses the empty constructor, sets `Arguments` and `Tools`, enables `SetNonDestructive(True)`, applies the numeric/parallel options, and invokes one `Build()`.
+
+The Boolean is now evaluated separately for each of the nine distinct male key solids against the female plate. This avoids the pathological Compound-level operation observed near tangencies and preserves per-key component validity and signed volume in each case record. Input B-Reps are protected from mutation between keys and pose cases.
+
+A corrected, incrementally checkpointed diagnostic completed **33 of 140** matrix cases, all for the first representative template (`Front / front_left / LEFT`). These results are supplemental and partial, not a full-matrix qualification. The completed-run counts, case rows, and per-key outputs are recorded in `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v1.json` and the line-oriented companion file. Among the 33 cases, classifications are: {classes.get('VOLUMETRIC_INTERFERENCE',0)} volumetric intersections, {classes.get('EMPTY_NO_INTERSECTION',0)} empty, {classes.get('CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY',0)} contact/topology-only, {classes.get('VOLUME_PRESENT_TOPOLOGY_UNCERTAIN',0)} positive-volume topology-uncertain, and {classes.get('BOOLEAN_FAILED',0)} Boolean failures. Agreement with Manifold is {manifold_agree}/33.
+
+The next case, `D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS`, did not complete: male key solid 5 remained in the native OCCT Boolean beyond a 180-second bound. Enabling OBB alone (90-second bound) and OBB plus internal parallelism (75-second bound) did not resolve it. It is recorded as an unresolved execution timeout, not as an empty or positive geometric result. The remaining matrix cases are not claimed complete.
+
+`ROB-02` remains **BLOCKED**. No continuous tolerance proof, drawing tolerance selection, manufacturing-fit approval, structural release, manufacturing release, loaded operation, or physical validation is granted by these diagnostics.

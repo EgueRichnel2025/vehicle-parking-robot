@@ -2695,3 +2695,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - La sensibilité au fuzzy est documentée : sur un probe D3/P3, `1e-7` et `1e-6 mm` donnent environ 1,6087 mm³, `1e-5 mm` efface l'intersection et `1e-4 mm` la gonfle à environ 18,357 mm³. Ce paramètre numérique ne doit pas être confondu avec une tolérance de dessin ou de fabrication.
 - La matrice complète de 140 cas a été tentée, mais un calcul booléen isolé est resté fortement consommateur de CPU pendant plusieurs minutes ; le processus a été interrompu. Le rapport conservé reste explicitement un pilote de 20 cas et n'autorise aucune affirmation sur les 120 autres. Les solides sont reconstruits depuis STL facettisés, pas depuis les surfaces analytiques d'origine.
 - Ajout de l'exporteur, du runner OCCT, du rapport JSON, de cinq tests et d'une note mécanique ; mise à jour de la roadmap et du registre ROB-02 sans modifier son statut `BLOCKED`. La scène source reste inchangée ; aucune tolérance, validation physique, approbation de fit, libération structurelle, fabrication ou opération chargée n'est accordée.
+
+
+## 2026-12-28 — OCCT Mecanum Boolean execution correction
+
+- Corrected the OCCT runner to avoid the two-shape constructor's implicit early `Build()`: empty constructor, explicit argument/tool lists, `SetNonDestructive(True)`, settings before one `Build()`.
+- Split each case into nine independent male-key Boolean operations to avoid pathological Compound intersections; each key result is retained with validity and signed volume.
+- Added per-case JSONL checkpoints. A partial diagnostic completed 33/140 cases on representative template 1; summary: {'EMPTY_NO_INTERSECTION': 7, 'VOLUMETRIC_INTERFERENCE': 24, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 1}; Manifold agreement 30/33.
+- Case 34 (`D4...P5`) timed out while processing male key solid 5 after 180 seconds. OBB (90s) and OBB+parallel (75s) retries also timed out. Recorded as unresolved execution timeout, not geometric evidence.
+- Full 140-case matrix remains incomplete. `ROB-02` remains BLOCKED; no engineering release approvals.
