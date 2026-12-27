@@ -72,3 +72,10 @@ No radius is selected as the final design from this screen. R0.15, R0.25 and R0.
 /snap/bin/blender -b --python simulation/experiments/mechanical-design/validate_compact_v2_mecanum_shear_key_root_fillet_radius_variant.py -- --radius-mm 0.35 --variant-id r035 --scene <r035-scene> --build-report <r035-report> --output <r035-validation>
 python3 -m pytest -q tests/test_mecanum_shear_key_root_fillet_radius_sweep_v1.py
 ```
+
+
+## Fine face-support boundary refinement (27 December 2026)
+
+The original 0.5 mm support screen was refined in two read-only audits. The first used a maximum 0.25 mm pitch and found `R0.40 mm` as the largest passing radius and `R0.41 mm` as the next failing radius. A second pass increased the spatial sampling pitch to at most 0.10 mm and tested `R0.400` through `R0.410 mm` in 0.001 mm increments. It found `R0.401 mm` passing all 144 sites and `R0.402 mm` failing at 16 sites (one missing ring point per interface), with the first failure at `Front / front_left / LEFT`, site 3. The refined report and limits are in `docs/mechanical/compact-v2-mecanum-shear-key-root-fillet-face-support-boundary-refinement-v1.md`.
+
+This is a sampled geometric boundary only. The very small gap between the last passing and first failing radius must not be used as a manufacturing tolerance or as a selected design radius. The existing R0.15/R0.25/R0.35 variants remain independent geometry candidates; no final radius is selected without material, process, tolerance, load, local contact/stress analysis and suitable testing.

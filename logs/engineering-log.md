@@ -2609,3 +2609,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - La couche capteurs/câbles compte 40 objets visuels par plateforme ; quatre pneus de référence sont présents. Création d'un audit Blender en lecture seule, d'un rapport JSON, de sept tests et d'une note mécanique.
 - Interprétation stricte : calendrier visuel des bras proxies aligné, mais aucune trajectoire propre des bases, aucun contrôleur de mission, aucune boucle de retour codeur ou coordination de panne n'est démontré. Les bras détaillés ne sont pas assemblés en quatre exemplaires, et cela ne valide ni collision continue, ni interface structurelle, ni contact chargé. ROB-06 et ROB-07 restent PARTIAL.
 
+## 2026-12-27 — Raffinement de la frontière de support des congés de clé Mecanum
+
+- Reprise du balayage racine R0.15/R0.25/R0.35 passés, R0.50 rejeté. Audit indépendant, lecture seule, réouverture de la scène V1 validée et construction de BVH sur les 16 plaques latérales.
+- Premier balayage à pas spatial maximal 0,25 mm, rayons R0.15 à R0.50 : R0.40 passe 144/144 sites, R0.41 échoue à 16 sites. Le contrôle des contre-alésages a été corrigé pour inclure le centre de vis correspondant, comme le constructeur V2 ; les résultats retrouvent les marges historiques R0.15/R0.25/R0.35.
+- Raffinement de R0.400 à R0.410 mm par pas 0,001 mm et échantillonnage spatial maximal 0,10 mm : R0.400 et R0.401 passent 144/144 ; R0.402 échoue à 16 sites, un point de contour manquant par interface. Premier défaut relevé sur Front/front_left/LEFT, site 3, au point X=−26,6636 mm, Z=+27,22531 mm.
+- À R0.401, jeu minimal au contre-alésage 2,4508 mm, ligament radial externe 5,0237 mm et interne 12,2237 mm. Le critère limitant est la proximité d'une ouverture, pas ces trois enveloppes. Le seuil R0.401/0.402 est un résultat d'échantillonnage et n'est ni une tolérance ni une valeur de production.
+- Aucun nouveau .blend n'est créé, la scène source reste inchangée. Ajout d'un rapport de frontière, d'un script reproductible, de tests et d'une note mécanique ; ROB-02 reste BLOCKED, l'architecture de locomotion et les interfaces d'entraînement n'étant pas arrêtées ni qualifiées.
+
