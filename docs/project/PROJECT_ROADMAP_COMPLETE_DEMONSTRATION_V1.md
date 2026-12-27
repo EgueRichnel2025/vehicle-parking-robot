@@ -115,7 +115,7 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 - [x] Fixer la famille d'architecture de levage de référence pour le modèle compact V2 : bras latéraux à pivot relevable et télescopage ; conserver le TR24×5 à rouleaux sous bande de roulement comme alternative/banc séparé.
 - [ ] Construire le châssis complet et ses pièces d'assemblage.
 - [ ] Intégrer les roues motrices, roulettes ou organes de direction selon l'architecture de mobilité retenue.
-- [ ] La cinématique Mecanum idéale et les candidats de clé positive ont fait l'objet d'écrans géométriques ; la limite d'entrée de mortaise des congés de clé est tracée jusqu'à R0,401 mm (échantillonnage 0,10 mm). Cela ne sélectionne pas la locomotion, la matière ou le joint et ne débloque pas ROB-02. Voir `docs/mechanical/compact-v2-mecanum-shear-key-root-fillet-face-support-boundary-refinement-v1.md`.
+- [ ] La cinématique Mecanum idéale et les clés positives restent des candidats d'étude. Le rayon R0,175 mm et sa bouche femelle adaptée passent les écrans géométriques nominaux et l'audit de paroi sur 144 positions ; la scène V3 a été réouverte, les rayons de racine/mortaise contrôlés et quatre gabarits booléens répétitifs testés sans épaisseur volumique d'intersection. Cela ne sélectionne pas la locomotion, la matière ou le joint, ne valide aucune résistance et ne débloque pas ROB-02. Voir `docs/mechanical/compact-v2-mecanum-root-fillet-r0175-candidate-v1.md`.
 - [ ] Modéliser les deux modules/plateformes et leur synchronisation de mission.
 - [ ] Intégrer les mécanismes de levage déjà étudiés : vis, écrous, cales, galets, bras et rouleaux.
 - [ ] Ajouter moteurs, réducteurs, courroie ou arbre commun comme modèles représentatifs.
