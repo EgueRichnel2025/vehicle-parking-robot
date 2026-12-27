@@ -1,0 +1,1779 @@
+{
+  "audit": "compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1",
+  "status": "TORQUE_ONLY_FASTENER_GROUP_SENSITIVITY_COMPLETED_NOT_STRUCTURAL",
+  "sources": {
+    "wheel_torque_report": "simulation/results/hardware_runtime_closed_loop_v1.json",
+    "attachment_centres": "simulation/results/compact_v2_mecanum_monoblock_attachment_zone_reference_centres_v1.csv",
+    "wheel_normal_load_reference": "simulation/results/compact_v2_mecanum_roller_pin_bending_v1.json",
+    "mission_case": "nominal_full_closed_loop_mission"
+  },
+  "torque_input": {
+    "per_wheel_peak_torque_nm": {
+      "front_platform_W1": 3.421153362236101,
+      "front_platform_W2": 3.854965386612314,
+      "front_platform_W3": 3.854965386612314,
+      "front_platform_W4": 3.421153362236101,
+      "rear_platform_W1": 3.4211533622361014,
+      "rear_platform_W2": 3.8549653866123137,
+      "rear_platform_W3": 3.8549653866123137,
+      "rear_platform_W4": 3.4211533622361014
+    },
+    "screening_torque_nm_used_for_all_groups": 3.854965386612314,
+    "source_field": "summaries[nominal_full_closed_loop_mission].peak_wheel_output_torque_nm",
+    "wheel_output_torque_limit_configured": false,
+    "configured_wheel_output_torque_limit_nm": null,
+    "interpretation": "Maximum simulated traction-demand torque in the nominal mission. It is not a motor/reducer stall torque, a rated torque limit, or a verified upper bound."
+  },
+  "vehicle_load_context": {
+    "vehicle_mass_kg": 1268.5,
+    "vehicle_mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
+    "front_static_share_assumption": 0.6,
+    "cg_height_m_assumption": 0.55,
+    "front_platform_wheel_normal_load_n": 1865.96032875,
+    "rear_platform_wheel_normal_load_n": 1243.9735525,
+    "normal_load_interpretation": "These vertical wheel-support reactions are provisional system inputs. They are not converted into M3 tension, shear, bearing or prying loads because the physical carrier-to-side-plate load path is not defined.",
+    "yaw_moment_demand_nm": 0.0,
+    "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
+    "mecanum_contact_geometry_status": "BLOCKED_SIDE_PLATE_RIM_EXCEEDS_ROLLER_TREAD_ENVELOPE"
+  },
+  "geometry": {
+    "interfaces": 16,
+    "fasteners_per_interface": 9,
+    "total_fastener_sites": 144,
+    "source_candidate_centres_csv": "simulation/results/compact_v2_mecanum_monoblock_attachment_zone_reference_centres_v1.csv",
+    "attachment_radius_from_group_centroid_mm": [
+      24.41823089414956,
+      24.380725032008783,
+      24.380725032008783,
+      24.41823089414956,
+      24.380725032008783,
+      24.41823089414956,
+      24.41823089414956,
+      24.380725032008783,
+      24.41823089414956,
+      24.380725032008783,
+      24.380725032008783,
+      24.41823089414956,
+      24.380725032008783,
+      24.41823089414956,
+      24.41823089414956,
+      24.380725032008783
+    ],
+    "nominal_fastener_definition": "V4 M3x0.5 threaded captive-nut geometry proxy; no helical thread flanks"
+  },
+  "method": {
+    "force_model": "2D rigid-plate elastic bolt-group distribution under a pure couple only",
+    "distribution": "equal in-plane stiffness at all nine fasteners; force magnitude proportional to radius from the group centroid",
+    "equations": [
+      "x_bar = sum(x_i)/n; z_bar = sum(z_i)/n",
+      "J_g = sum((x_i-x_bar)^2 + (z_i-z_bar)^2)",
+      "F_xi = -M*(z_i-z_bar)/J_g",
+      "F_zi = M*(x_i-x_bar)/J_g",
+      "F_i = sqrt(F_xi^2 + F_zi^2)"
+    ],
+    "face_share_cases_are_assumptions": true,
+    "torque_multipliers_are_sensitivity_axes_not_dynamic_factors": true
+  },
+  "interfaces": [
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": 0.0,
+      "bolt_group_polar_sum_r2_mm2": 5529.5,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": 1.7763568394002505e-15,
+        "resultant_force_z_n": -3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.9653866123135,
+        "maximum_fastener_shear_n": 17.63699563838536,
+        "mean_fastener_shear_n": 17.279604035206855,
+        "minimum_fastener_shear_n": 17.023498489782803,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": -22.0,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": 15.33759625743212,
+            "in_plane_shear_z_n": 8.017379861839517,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": -15.0,
+            "radius_from_group_centroid_mm": 24.60182920028509,
+            "in_plane_shear_x_n": 10.45745199370372,
+            "in_plane_shear_z_n": -13.594687591814834,
+            "in_plane_shear_magnitude_n": 17.15149652128531
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": 16.5,
+            "radius_from_group_centroid_mm": 24.41823089414956,
+            "in_plane_shear_x_n": -11.50319719307409,
+            "in_plane_shear_z_n": -12.548942392444463,
+            "in_plane_shear_magnitude_n": 17.023498489782803
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -5.0,
+            "z_mm": -24.0,
+            "radius_from_group_centroid_mm": 24.515301344262525,
+            "in_plane_shear_x_n": 16.73192318992595,
+            "in_plane_shear_z_n": -3.4858173312345726,
+            "in_plane_shear_magnitude_n": 17.09117246125371
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": -25.0,
+            "z_mm": 0.5,
+            "radius_from_group_centroid_mm": 25.004999500099974,
+            "in_plane_shear_x_n": -0.34858173312345725,
+            "in_plane_shear_z_n": -17.429086656172863,
+            "in_plane_shear_magnitude_n": 17.432572124992063
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": 8.0,
+            "radius_from_group_centroid_mm": 25.298221281347036,
+            "in_plane_shear_x_n": -5.577307729975316,
+            "in_plane_shear_z_n": 16.73192318992595,
+            "in_plane_shear_magnitude_n": 17.63699563838536
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": 13.0,
+            "z_mm": 21.0,
+            "radius_from_group_centroid_mm": 24.698178070456937,
+            "in_plane_shear_x_n": -14.640432791185205,
+            "in_plane_shear_z_n": 9.063125061209888,
+            "in_plane_shear_magnitude_n": 17.21866743358329
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -4.0,
+            "z_mm": 24.5,
+            "radius_from_group_centroid_mm": 24.82438317461282,
+            "in_plane_shear_x_n": -17.080504923049407,
+            "in_plane_shear_z_n": -2.788653864987658,
+            "in_plane_shear_magnitude_n": 17.306653021454657
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": -9.5,
+            "radius_from_group_centroid_mm": 24.88473427625861,
+            "in_plane_shear_x_n": 6.623052929345688,
+            "in_plane_shear_z_n": 16.034759723679034,
+            "in_plane_shear_magnitude_n": 17.348727604669854
+          }
+        ]
+      }
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "fastener_count": 9,
+      "group_centroid_x_mm": 0.0,
+      "group_centroid_z_mm": -0.05555555555555555,
+      "bolt_group_polar_sum_r2_mm2": 5520.222222222223,
+      "base_full_torque_one_face_response": {
+        "applied_moment_nmm": 3854.965386612314,
+        "resultant_force_x_n": -9.769962616701378e-15,
+        "resultant_force_z_n": 3.552713678800501e-15,
+        "reconstructed_moment_nmm": 3854.965386612314,
+        "maximum_fastener_shear_n": 17.654407813264495,
+        "mean_fastener_shear_n": 17.29414956498327,
+        "minimum_fastener_shear_n": 17.025918036515364,
+        "fasteners": [
+          {
+            "candidate_index": 1,
+            "x_mm": 11.5,
+            "z_mm": 22.0,
+            "radius_from_group_centroid_mm": 24.87363123599362,
+            "in_plane_shear_x_n": -15.402170388521885,
+            "in_plane_shear_z_n": 8.030854585450959,
+            "in_plane_shear_magnitude_n": 17.370131779860483
+          },
+          {
+            "candidate_index": 2,
+            "x_mm": -19.5,
+            "z_mm": 15.0,
+            "radius_from_group_centroid_mm": 24.635741374807857,
+            "in_plane_shear_x_n": -10.513824119116954,
+            "in_plane_shear_z_n": -13.61753603619945,
+            "in_plane_shear_magnitude_n": 17.204004920509526
+          },
+          {
+            "candidate_index": 3,
+            "x_mm": -18.0,
+            "z_mm": -16.5,
+            "radius_from_group_centroid_mm": 24.380725032008783,
+            "in_plane_shear_x_n": 11.483734093205232,
+            "in_plane_shear_z_n": -12.570033264184108,
+            "in_plane_shear_magnitude_n": 17.025918036515364
+          },
+          {
+            "candidate_index": 4,
+            "x_mm": -4.0,
+            "z_mm": -24.5,
+            "radius_from_group_centroid_mm": 24.769555187720485,
+            "in_plane_shear_x_n": 17.070415543953725,
+            "in_plane_shear_z_n": -2.793340725374246,
+            "in_plane_shear_magnitude_n": 17.29745181381614
+          },
+          {
+            "candidate_index": 5,
+            "x_mm": 13.0,
+            "z_mm": -21.0,
+            "radius_from_group_centroid_mm": 24.650958461820906,
+            "in_plane_shear_x_n": 14.626242409251258,
+            "in_plane_shear_z_n": 9.078357357466299,
+            "in_plane_shear_magnitude_n": 17.214631547728303
+          },
+          {
+            "candidate_index": 6,
+            "x_mm": 24.0,
+            "z_mm": -8.0,
+            "radius_from_group_centroid_mm": 25.280708010869954,
+            "in_plane_shear_x_n": 5.547885051784961,
+            "in_plane_shear_z_n": 16.760044352245476,
+            "in_plane_shear_magnitude_n": 17.654407813264495
+          },
+          {
+            "candidate_index": 7,
+            "x_mm": -25.0,
+            "z_mm": -0.5,
+            "radius_from_group_centroid_mm": 25.00395030518573,
+            "in_plane_shear_x_n": 0.3103711917082495,
+            "in_plane_shear_z_n": -17.45837953358904,
+            "in_plane_shear_magnitude_n": 17.461138170677277
+          },
+          {
+            "candidate_index": 8,
+            "x_mm": -5.0,
+            "z_mm": 24.0,
+            "radius_from_group_centroid_mm": 24.569691758066885,
+            "in_plane_shear_x_n": -16.79884075120901,
+            "in_plane_shear_z_n": -3.4916759067178074,
+            "in_plane_shear_magnitude_n": 17.157880149425047
+          },
+          {
+            "candidate_index": 9,
+            "x_mm": 23.0,
+            "z_mm": 9.0,
+            "radius_from_group_centroid_mm": 24.718476620126758,
+            "in_plane_shear_x_n": -6.323813031055585,
+            "in_plane_shear_z_n": 16.061709170901917,
+            "in_plane_shear_magnitude_n": 17.261781853052806
+          }
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "single_face_takes_full_wheel_torque",
+      "face_torque_share_fraction": 1.0,
+      "torque_sensitivity_multiplier": 1.0,
+      "per_face_moment_nmm": 3854.965386612314,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 17.654407813264495,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 17.023498489782803,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 17.286876800095065,
+      "force_and_moment_equilibrium_max_residual": 4.600764214046649e-13
+    },
+    {
+      "scenario": "single_face_takes_full_wheel_torque",
+      "face_torque_share_fraction": 1.0,
+      "torque_sensitivity_multiplier": 1.5,
+      "per_face_moment_nmm": 5782.448079918471,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 26.481611719896748,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 25.535247734674204,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 25.930315200142594,
+      "force_and_moment_equilibrium_max_residual": 1.5987211554602254e-14
+    },
+    {
+      "scenario": "single_face_takes_full_wheel_torque",
+      "face_torque_share_fraction": 1.0,
+      "torque_sensitivity_multiplier": 2.0,
+      "per_face_moment_nmm": 7709.930773224628,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 35.30881562652899,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 34.046996979565606,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 34.57375360019013,
+      "force_and_moment_equilibrium_max_residual": 9.201528428093297e-13
+    },
+    {
+      "scenario": "two_faces_share_torque_equally",
+      "face_torque_share_fraction": 0.5,
+      "torque_sensitivity_multiplier": 1.0,
+      "per_face_moment_nmm": 1927.482693306157,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 8.827203906632247,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 8.511749244891401,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 8.643438400047533,
+      "force_and_moment_equilibrium_max_residual": 2.3003821070233244e-13
+    },
+    {
+      "scenario": "two_faces_share_torque_equally",
+      "face_torque_share_fraction": 0.5,
+      "torque_sensitivity_multiplier": 1.5,
+      "per_face_moment_nmm": 2891.2240399592356,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 13.240805859948374,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 12.767623867337102,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 12.965157600071297,
+      "force_and_moment_equilibrium_max_residual": 7.993605777301127e-15
+    },
+    {
+      "scenario": "two_faces_share_torque_equally",
+      "face_torque_share_fraction": 0.5,
+      "torque_sensitivity_multiplier": 2.0,
+      "per_face_moment_nmm": 3854.965386612314,
+      "maximum_fastener_in_plane_shear_across_16_interfaces_n": 17.654407813264495,
+      "minimum_fastener_in_plane_shear_across_16_interfaces_n": 17.023498489782803,
+      "mean_fastener_in_plane_shear_across_16_interfaces_n": 17.286876800095065,
+      "force_and_moment_equilibrium_max_residual": 4.600764214046649e-13
+    }
+  ],
+  "not_modelled": [
+    "direct in-plane force resultant in addition to the pure couple",
+    "axial separation, screw tension, prying and cap/side-plate bending",
+    "frictional load transfer from clamp preload and loss of preload",
+    "bolt-hole bearing, edge tear-out, net-section failure and local monoblock stress",
+    "thread stripping, fastener proof/tensile strength, fatigue, vibration loosening and corrosion",
+    "unequal fastener stiffness, clearances, slip before bearing and nonlinear contact",
+    "actual motor/reducer stall or current-limit torque and transient wheel torque",
+    "verified mechanical connection between the two wheel faces or equal torque sharing"
+  ],
+  "interpretation": "This is a traceable torque-only bolt-group sensitivity, not a design load case. The calculated in-plane fastener forces cannot establish the M3 joint as adequate. The separate vertical wheel load remains unallocated because the physical joint/load path and the roller/plate/carrier contact reactions are not defined.",
+  "authorizations": {
+    "fastener_material_selected": false,
+    "fastener_strength_grade_selected": false,
+    "preload_or_tightening_torque_selected": false,
+    "thread_stripping_capacity_validated": false,
+    "anti_rotation_capacity_validated": false,
+    "joint_strength_validated": false,
+    "loaded_operation_authorized": false,
+    "structural_release": false,
+    "manufacturing_release": false
+  }
+}
