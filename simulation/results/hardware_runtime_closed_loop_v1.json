@@ -1,0 +1,364 @@
+{
+  "audit": "hardware_runtime_closed_loop_v1",
+  "model": "closed_loop_deterministic_fake_hal_and_planar_mecanum_plant",
+  "scenario_count": 6,
+  "passed_scenarios": 6,
+  "all_passed": true,
+  "summaries": [
+    {
+      "case": "nominal_full_closed_loop_mission",
+      "injected_fault": "none",
+      "passed": true,
+      "mission_phase": "COMPLETE",
+      "runtime_status": "RUNNING",
+      "lift_state": "RETRACTED",
+      "fault_reason": "",
+      "fault_time_s": null,
+      "completion_time_s": 18.599999999999692,
+      "cycle_count": 931,
+      "telemetry_channels": 33,
+      "cassette_command_count": 18620,
+      "wheel_command_count": 1862,
+      "drive_stop_acknowledged_on_fault": null,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 11.66,
+          "phase": "WAIT_FOR_PARKING_SURFACE",
+          "lift_state": "READY",
+          "drive_permit": false
+        },
+        {
+          "time_s": 11.68,
+          "phase": "LOWERING",
+          "lift_state": "LOWER",
+          "drive_permit": false
+        },
+        {
+          "time_s": 16.58,
+          "phase": "EGRESS",
+          "lift_state": "RETRACTED",
+          "drive_permit": true
+        },
+        {
+          "time_s": 18.6,
+          "phase": "COMPLETE",
+          "lift_state": "RETRACTED",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "lock_feedback_loss_during_transport",
+      "injected_fault": "lift_lock_loss",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: perte de verrouillage ou d\u00e9synchronisation en \u00e9tat READY",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.32,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "rear_link_loss_during_transport",
+      "injected_fault": "rear_link_loss",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: synchronisation plateformes: d\u00e9salignement des commandes: 11 s\u00e9quences",
+      "fault_time_s": 9.539999999999885,
+      "completion_time_s": null,
+      "cycle_count": 478,
+      "telemetry_channels": 33,
+      "cassette_command_count": 9560,
+      "wheel_command_count": 956,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.54,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "stale_height_during_transport",
+      "injected_fault": "stale_height",
+      "passed": true,
+      "mission_phase": "TRANSPORT",
+      "runtime_status": "FAULT",
+      "lift_state": "READY",
+      "fault_reason": "invalid telemetry: stale feedback: height:RR (0.500 s > 0.100 s); timestamp rollback: height:RR",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": true,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "rear_drive_rejection_during_transport",
+      "injected_fault": "rear_drive_rejection",
+      "passed": true,
+      "mission_phase": "TRANSPORT",
+      "runtime_status": "FAULT",
+      "lift_state": "READY",
+      "fault_reason": "paired drive dispatch failed: rear actuator acknowledgement missing, rejected or mismatched",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 936,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": true,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "emergency_stop_during_transport",
+      "injected_fault": "emergency_stop",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: arr\u00eat d'urgence actif",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.32,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    }
+  ],
+  "limitations": [
+    "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
+    "The planar Mecanum plant is unloaded and does not model the supported vehicle, structural compliance, traction limits under load or safe stopping distance.",
+    "Cassette deployment, height, contact, loads and support are synthetic idealized signals, not a physical lift model or evidence of vehicle support.",
+    "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
+    "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog."
+  ]
+}
