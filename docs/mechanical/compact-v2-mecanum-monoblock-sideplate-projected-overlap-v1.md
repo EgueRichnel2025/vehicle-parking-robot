@@ -56,3 +56,18 @@ Map the non-overlapping regions and candidate attachment zones in local XZ coord
 ## Release status
 
 No fastener layout is selected. No joint capacity, carrier load path, material, bearing, pin retention, structural release or manufacturing release is authorized.
+
+## Facet backing classification refinement
+
+The projected-overlap audit also classifies each tessellated monoblock face triangle by its overlap with the side-plate face mesh:
+
+| Metric | Result across 16 interfaces |
+|---|---:|
+| Fully backed monoblock triangles | reported per interface in JSON |
+| Partially backed monoblock triangles | 2376 total |
+| Fully unbacked monoblock triangles | 32 total (2 per interface) |
+| Unbacked projected area per interface | 80.863077–80.863085 mm² |
+
+The approximately 80.8631 mm² unbacked area per interface equals the monoblock planar face area minus its projected overlap with the side-plate face mesh. It is not assumed to be a single contiguous region. The per-triangle classification is a geometric coverage diagnostic, not a stress or load-sharing model.
+
+The audit does not yet output a continuous boundary of the unsupported region or propose a bolt pattern. That is the next geometric task: map these facets in local XZ and determine whether any attachment zones can be placed with acceptable edge distance and clearance to the roller and standoff envelopes.
