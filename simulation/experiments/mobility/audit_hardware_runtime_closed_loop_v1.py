@@ -251,6 +251,10 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         f"{platform}_platform_W{index}": 0.0
         for platform in ("front", "rear") for index in range(1, 5)
     }
+    peak_wheel_output_torque_nm = {
+        f"{platform}_platform_W{index}": 0.0
+        for platform in ("front", "rear") for index in range(1, 5)
+    }
 
     # Warm localization and both simulated communication links through the runtime itself.
     for _ in range(12):
@@ -338,7 +342,7 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
             traction_result = (
                 calculate_mecanum_traction(
                     SUPPORT_LOAD_CASE, support_result, vehicle_acceleration,
-                    TRACTION_CONFIG,
+                    TRACTION_CONFIG, yaw_moment_nm=0.0,
                 )
                 if traction_phase_active else None
             )
@@ -380,6 +384,10 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
                         peak_wheel_utilization[wheel.wheel_name],
                         wheel.friction_ellipse_utilization,
                     )
+                    peak_wheel_output_torque_nm[wheel.wheel_name] = max(
+                        peak_wheel_output_torque_nm[wheel.wheel_name],
+                        wheel.wheel_output_torque_nm,
+                    )
         row = {
             "case": name,
             "time_s": round(clock.now, 3),
@@ -418,13 +426,48 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
             "traction_limiting_wheel": (
                 io.traction_result.limiting_wheel if io.traction_result is not None else ""
             ),
+            "traction_yaw_moment_demand_nm": (
+                io.traction_result.total_yaw_moment_demand_nm
+                if io.traction_result is not None else None
+            ),
+            "traction_allocated_yaw_moment_nm": (
+                io.traction_result.allocated_yaw_moment_nm
+                if io.traction_result is not None else None
+            ),
+            "traction_allocation_residual_fx_n": (
+                io.traction_result.allocation_residual_longitudinal_n
+                if io.traction_result is not None else None
+            ),
+            "traction_allocation_residual_fy_n": (
+                io.traction_result.allocation_residual_lateral_n
+                if io.traction_result is not None else None
+            ),
+            "traction_allocation_residual_mz_nm": (
+                io.traction_result.allocation_residual_yaw_moment_nm
+                if io.traction_result is not None else None
+            ),
+            "traction_max_wheel_output_torque_nm": (
+                io.traction_result.maximum_wheel_output_torque_nm
+                if io.traction_result is not None else None
+            ),
+            "wheel_torque_limit_configured": (
+                io.traction_result.torque_limit_configured
+                if io.traction_result is not None else None
+            ),
+            "wheel_torque_feasible": (
+                io.traction_result.torque_feasible
+                if io.traction_result is not None else None
+            ),
             "fault_reason": result.fault_reason,
         }
         if io.traction_result is not None:
             for wheel in io.traction_result.wheels:
+                row[f"{wheel.wheel_name}_position"] = wheel.wheel_position
                 row[f"{wheel.wheel_name}_normal_n"] = wheel.normal_force_n
+                row[f"{wheel.wheel_name}_drive_effort_n"] = wheel.generalized_drive_effort_n
                 row[f"{wheel.wheel_name}_utilization"] = wheel.friction_ellipse_utilization
                 row[f"{wheel.wheel_name}_traction_margin"] = wheel.traction_margin
+                row[f"{wheel.wheel_name}_output_torque_nm"] = wheel.wheel_output_torque_nm
         rows.append(row)
         clock.advance(DT_S)
         if result.faulted or runtime.mission.phase == MissionPhase.COMPLETE:
@@ -470,6 +513,9 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "traction_screen_violation_count": traction_screen_violation_count,
         "support_equilibrium_loss_count": support_equilibrium_loss_count,
         "peak_wheel_utilization": peak_wheel_utilization,
+        "peak_wheel_output_torque_nm": peak_wheel_output_torque_nm,
+        "max_wheel_output_torque_nm": max(peak_wheel_output_torque_nm.values()),
+        "wheel_output_torque_limit_configured": TRACTION_CONFIG.max_wheel_output_torque_nm is not None,
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
         "drive_stop_acknowledged_on_fault": stop_acknowledged if expected_fault else None,
@@ -514,7 +560,14 @@ def run_audit() -> dict[str, object]:
             "cg_height_m_assumption": SUPPORT_LOAD_CASE_CG_HEIGHT_M,
             "static_corner_reactions_n": dict(SUPPORT_LOADS_N),
             "dynamic_acceleration_source": "average body-frame acceleration estimated from front and rear ground-effective Mecanum wheel speeds after modeled actuator lag and fixed slip",
-            "wheel_force_split": "equal horizontal drive-force demand over eight Mecanum floor wheels",
+            "wheel_force_allocation": "minimum-norm solution dual to the 45-degree Mecanum kinematic matrix over all eight wheel rows; front/rear platform origins use the candidate support axle coordinates",
+            "yaw_moment_demand_nm": 0.0,
+            "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
+            "wheel_output_torque": "equivalent wheel output torque is estimated as the absolute generalized wheel effort times the 44.2 mm scenario wheel radius; no motor-shaft torque limit is configured",
+            "wheel_radius_m_assumption": TRACTION_CONFIG.platform_geometry.wheel_radius_m,
+            "platform_half_length_m_assumption": TRACTION_CONFIG.platform_geometry.half_length_m,
+            "platform_half_width_m_assumption": TRACTION_CONFIG.platform_geometry.half_width_m,
+            "max_wheel_output_torque_nm": TRACTION_CONFIG.max_wheel_output_torque_nm,
             "effective_mu_longitudinal": TRACTION_CONFIG.effective_mu_longitudinal,
             "effective_mu_lateral": TRACTION_CONFIG.effective_mu_lateral,
             "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
@@ -524,7 +577,9 @@ def run_audit() -> dict[str, object]:
         "limitations": [
             "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
             "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
-            "The traction model splits vehicle drive force equally over eight floor wheels and omits robot self-mass, yaw-moment allocation, detailed Mecanum roller force projection and transient normal-load dynamics.",
+            "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
+            "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
+            "Robot self-mass, roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
             "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
             "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
             "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
@@ -544,12 +599,19 @@ def main() -> None:
         "RR_load_n", "total_cassette_load_n", "vehicle_ax_m_s2", "vehicle_ay_m_s2",
         "support_equilibrium", "support_margin_m", "traction_feasible",
         "traction_max_utilization", "traction_min_margin", "traction_limiting_wheel",
+        "traction_yaw_moment_demand_nm", "traction_allocated_yaw_moment_nm",
+        "traction_allocation_residual_fx_n", "traction_allocation_residual_fy_n",
+        "traction_allocation_residual_mz_nm", "traction_max_wheel_output_torque_nm",
+        "wheel_torque_limit_configured", "wheel_torque_feasible",
     ]
     for platform in ("front", "rear"):
         for index in range(1, 5):
             wheel = f"{platform}_platform_W{index}"
-            fields.extend((f"{wheel}_normal_n", f"{wheel}_utilization",
-                           f"{wheel}_traction_margin"))
+            fields.extend((
+                f"{wheel}_position", f"{wheel}_normal_n", f"{wheel}_drive_effort_n",
+                f"{wheel}_utilization", f"{wheel}_traction_margin",
+                f"{wheel}_output_torque_nm",
+            ))
     fields.append("fault_reason")
     # One row preserves all eight individual floor-wheel assessments.
     with OUTPUT_CSV.open("w", newline="") as handle:

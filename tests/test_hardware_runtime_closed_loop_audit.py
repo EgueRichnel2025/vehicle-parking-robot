@@ -102,3 +102,12 @@ def test_closed_loop_per_wheel_traction_screen_is_feasible_with_documented_sensi
             wheel = f"{platform}_platform_W{index}"
             assert any(row[f"{wheel}_normal_n"] > 0.0 for row in loaded_rows)
             assert all(row[f"{wheel}_utilization"] < 1.0 for row in loaded_rows)
+            assert all(row[f"{wheel}_output_torque_nm"] >= 0.0 for row in loaded_rows)
+    assert nominal["max_wheel_output_torque_nm"] > 0.0
+    assert nominal["wheel_output_torque_limit_configured"] is False
+    assert all(
+        abs(row["traction_allocation_residual_fx_n"]) < 1e-7
+        and abs(row["traction_allocation_residual_fy_n"]) < 1e-7
+        and abs(row["traction_allocation_residual_mz_nm"]) < 1e-7
+        for row in loaded_rows
+    )
