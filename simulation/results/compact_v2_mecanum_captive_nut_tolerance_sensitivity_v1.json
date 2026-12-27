@@ -1,0 +1,136 @@
+{
+  "audit": "compact_v2_mecanum_captive_nut_tolerance_sensitivity_v1",
+  "status": "CAPTIVE_NUT_FIT_TOLERANCE_SENSITIVITY_SCREEN_GEOMETRY_ONLY",
+  "source_validation_report": "simulation/results/compact_v2_mecanum_outboard_drive_captive_nut_candidate_v1_validation.json",
+  "site_count": 144,
+  "nominal_geometry": {
+    "pocket_across_flats_mm": 5.5,
+    "nut_across_flats_mm": 5.3,
+    "across_flats_clearance_mm": 0.2,
+    "clearance_per_flat_mm": 0.1,
+    "pocket_depth_mm": 2.5,
+    "nut_thickness_mm": 2.5,
+    "axial_stack_difference_mm": 0.0,
+    "one_sided_free_rotation_to_first_wall_contact_deg": 3.988443,
+    "total_bidirectional_backlash_deg": 7.976887,
+    "monoblock_wall_engagement_depth_mm": 2.0,
+    "cap_wall_engagement_depth_mm": 0.5,
+    "total_nominal_hex_wall_engagement_depth_mm": 2.5
+  },
+  "method": {
+    "hex_rotation_model": "For aligned regular hexagons, the nut circumradius is AF_nut/sqrt(3). First wall contact occurs when (AF_pocket/2) equals R*cos(30 deg - theta). The reported backlash is symmetric and assumes rigid, sharp, perfectly aligned regular hexagons.",
+    "af_tolerance_model": "Pocket AF and nut AF are independently varied by the listed plus/minus amount. Guaranteed fit uses pocket_min minus nut_max.",
+    "axial_stack_model": "Pocket depth is the sum of monoblock depth and cap seat depth. Each of those two depths and the nut thickness independently receive the same plus/minus tolerance; stack range is therefore plus/minus three times that axis.",
+    "tolerance_axes_are_sensitivity_values_not_selected_process_tolerances": true
+  },
+  "sensitivity_cases": [
+    {
+      "independent_dimension_tolerance_plus_minus_mm": 0.02,
+      "pocket_af_range_mm": [
+        5.48,
+        5.52
+      ],
+      "nut_af_range_mm": [
+        5.28,
+        5.32
+      ],
+      "minimum_af_clearance_mm": 0.16,
+      "maximum_af_clearance_mm": 0.24,
+      "guaranteed_nonnegative_af_clearance": true,
+      "one_sided_free_rotation_range_deg": [
+        3.134688,
+        4.875887
+      ],
+      "maximum_bidirectional_backlash_among_noninterfering_combinations_deg": 9.751774,
+      "axial_pocket_minus_nut_stack_range_mm": [
+        -0.06,
+        0.06
+      ],
+      "interpretation": "AF fit remains non-interfering in this idealized tolerance box."
+    },
+    {
+      "independent_dimension_tolerance_plus_minus_mm": 0.05,
+      "pocket_af_range_mm": [
+        5.45,
+        5.55
+      ],
+      "nut_af_range_mm": [
+        5.25,
+        5.35
+      ],
+      "minimum_af_clearance_mm": 0.1,
+      "maximum_af_clearance_mm": 0.3,
+      "guaranteed_nonnegative_af_clearance": true,
+      "one_sided_free_rotation_range_deg": [
+        1.910454,
+        6.278624
+      ],
+      "maximum_bidirectional_backlash_among_noninterfering_combinations_deg": 12.557248,
+      "axial_pocket_minus_nut_stack_range_mm": [
+        -0.15,
+        0.15
+      ],
+      "interpretation": "AF fit remains non-interfering in this idealized tolerance box."
+    },
+    {
+      "independent_dimension_tolerance_plus_minus_mm": 0.1,
+      "pocket_af_range_mm": [
+        5.4,
+        5.6
+      ],
+      "nut_af_range_mm": [
+        5.2,
+        5.4
+      ],
+      "minimum_af_clearance_mm": 0.0,
+      "maximum_af_clearance_mm": 0.4,
+      "guaranteed_nonnegative_af_clearance": true,
+      "one_sided_free_rotation_range_deg": [
+        0.0,
+        8.850591
+      ],
+      "maximum_bidirectional_backlash_among_noninterfering_combinations_deg": 17.701181,
+      "axial_pocket_minus_nut_stack_range_mm": [
+        -0.3,
+        0.3
+      ],
+      "interpretation": "AF fit remains non-interfering in this idealized tolerance box."
+    },
+    {
+      "independent_dimension_tolerance_plus_minus_mm": 0.2,
+      "pocket_af_range_mm": [
+        5.3,
+        5.7
+      ],
+      "nut_af_range_mm": [
+        5.1,
+        5.5
+      ],
+      "minimum_af_clearance_mm": -0.2,
+      "maximum_af_clearance_mm": 0.6,
+      "guaranteed_nonnegative_af_clearance": false,
+      "one_sided_free_rotation_range_deg": null,
+      "maximum_bidirectional_backlash_among_noninterfering_combinations_deg": 30.891778,
+      "axial_pocket_minus_nut_stack_range_mm": [
+        -0.6,
+        0.6
+      ],
+      "interpretation": "AF fit is not guaranteed across the full tolerance box."
+    }
+  ],
+  "limitations": [
+    "No manufacturing process, tolerance class, surface finish, edge break or inspection method is selected.",
+    "The rigid regular-hex model excludes corner radii, chamfers, burrs, coatings, elastic deformation and local plasticity.",
+    "Free rotation is a kinematic clearance result, not anti-rotation torque capacity.",
+    "The axial stack range is not an approved fit class; cap/monoblock face closure, clamping, local deformation and assembly sequence are not simulated.",
+    "No material, thread, fastener grade, preload, tightening torque, fatigue life or joint capacity is selected.",
+    "The 144 nominal sites are inherited from the geometry validation; this screen does not re-measure each site's local CAD tolerances."
+  ],
+  "authorizations": {
+    "tolerance_class_selected": false,
+    "manufacturing_fit_approved": false,
+    "anti_rotation_capacity_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false
+  }
+}
