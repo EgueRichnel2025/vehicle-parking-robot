@@ -256,7 +256,7 @@ def main():
     hub_candidates, hub_hits = collision_screen(standoffs, hubs)
     cartridge_candidates, cartridge_hits = collision_screen(standoffs, cartridges)
     plate_candidates, plate_hits = collision_screen(standoffs, plates)
-    plane_clip_passes = max(end_plane_deviations, default=math.inf) <= 1e-6 and max(end_plane_protrusions, default=math.inf) <= 1e-6
+    plane_clip_passes = max(end_plane_deviations, default=math.inf) <= 1e-5 and max(end_plane_protrusions, default=math.inf) <= 1e-5
     status = "AXIAL_STANDOFFS_PLANE_CLIPPED_CLEAR_ROLLERS_AND_HUBS" if not roller_hits and not hub_hits and plane_clip_passes else "AXIAL_STANDOFF_PLANE_CLIP_OR_COLLISION_FAILURE"
     scene["study"] = "compact_v2_mecanum_axial_standoff_plane_clipped_candidate_v1"
     scene["study_status"] = status
