@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1",
+  "status": "POSITIVE_YAW_STOP_CAD_VARIANT_GEOMETRY_STUDY_BUILT_NOT_RELEASED",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_study_v1.blend",
+  "source_scene_sha256": "d211f0b80625dc683756e486f2d7578a69559f78beaa73fd8fdd01cee33e5661",
+  "source_builder_report": "cad/reports/robot/compact_v2_mecanum_yaw_bearing_cartridge_study_v1.json",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_variant_8x4_study_v1.blend",
+  "output_scene_sha256": "81633e6ffff09fa9cc218b3d6adbb999b8852e70e0d0c9d1e374acdcc780e8d9",
+  "output_render": "assets/renders/compact_v2_mecanum_yaw_positive_stops_variants_v1/positive_yaw_stops_8x4.png",
+  "units": "mm",
+  "stop_architecture": {
+    "type": "two fixed bridge-integrated stop bosses plus one integral radial spindle dog/flag",
+    "modules": 8,
+    "fixed_stop_bosses_per_module": 2,
+    "total_fixed_stop_bosses": 16,
+    "integral_rotating_flags": 8,
+    "kinematic_range_scenario_deg": [
+      0.0,
+      90.0
+    ],
+    "range_basis": "the 0..90 degree travel used by the existing yaw-cartridge animation; not an established vehicle or mechanism requirement",
+    "stop_radius_mm": 13.0,
+    "flag_radial_extent_mm": [
+      4.8,
+      16.2
+    ],
+    "flag_width_mm": 8.0,
+    "flag_thickness_mm": 4.0,
+    "integral_collar_od_bore_height_mm": [
+      13.0,
+      9.8,
+      2.0
+    ],
+    "fixed_stop_boss_dimensions_mm": [
+      6.0,
+      8.0,
+      4.1
+    ],
+    "nominal_tangential_end_clearance_mm": 0.25,
+    "stop_feature_vertical_overlap_into_bridge_mm": 0.1,
+    "fixed_stops_integrated_by_exact_boolean_union": true,
+    "rotating_stop_flag_integrated_into_spindle_by_exact_boolean_union": true,
+    "module_positions": [
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": -1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy-1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            -13.0,
+            12.25,
+            1.05
+          ],
+          "end": [
+            8.25,
+            -9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Front",
+        "sx": -1,
+        "sy": 1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy+1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            -13.0,
+            -12.25,
+            1.05
+          ],
+          "end": [
+            8.25,
+            9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": -1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy-1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy-1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            13.0,
+            12.25,
+            1.05
+          ],
+          "end": [
+            -8.25,
+            -9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Front",
+        "sx": 1,
+        "sy": 1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+        "rotor": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy+1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Front | sx+1 sy+1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            13.0,
+            -12.25,
+            1.05
+          ],
+          "end": [
+            -8.25,
+            9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": -1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy-1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy-1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            -13.0,
+            12.25,
+            1.05
+          ],
+          "end": [
+            8.25,
+            -9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Rear",
+        "sx": -1,
+        "sy": 1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx-1 sy+1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Rear | sx-1 sy+1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            -13.0,
+            -12.25,
+            1.05
+          ],
+          "end": [
+            8.25,
+            9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": -1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy-1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy-1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy-1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            13.0,
+            12.25,
+            1.05
+          ],
+          "end": [
+            -8.25,
+            -9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      },
+      {
+        "robot": "Rear",
+        "sx": 1,
+        "sy": 1,
+        "yoke": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Rear | sx+1 sy+1",
+        "rotor": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+        "bridge": "YAW_SUPPORT_BRIDGE | Rear | sx+1 sy+1",
+        "spindle": "YAW_ROTATING_SPINDLE_D10 | Rear | sx+1 sy+1",
+        "stop_boss_centres_yoke_local_mm": {
+          "start": [
+            13.0,
+            -12.25,
+            1.05
+          ],
+          "end": [
+            -8.25,
+            9.0,
+            1.05
+          ]
+        },
+        "stop_boss_dimensions_mm": [
+          6.0,
+          8.0,
+          4.1
+        ],
+        "stop_range_scenario_deg": 90.0,
+        "stop_radius_mm": 13.0,
+        "nominal_tangential_clearance_mm": 0.25,
+        "stop_tangential_offset_mm": 8.25
+      }
+    ],
+    "stop_tangential_offset_formula": "flag_width / 2 + fixed_boss_tangential_size / 2 + nominal_end_gap",
+    "stop_tangential_offset_mm": 8.25,
+    "variant_id": "8x4",
+    "variant_geometry_role": "separate analytic/CAD comparison candidate; not selected"
+  },
+  "limitations": [
+    "The 0..90 degree range is copied from the existing kinematic animation for packaging only; actual operating travel, hard-stop requirements and end-angle tolerances are not defined.",
+    "The 0.25 mm tangential gap is a nominal CAD allowance; production tolerance, wear, temperature, elastic deflection and stop impact are not included.",
+    "Stop bosses and spindle flag are ideal Boolean-integrated solids. No material, fastening process, weld, heat treatment or manufacturing route is selected.",
+    "No impact energy, stopping torque, contact pressure, local bearing stress, spindle torsion, boss shear-out or fatigue calculation is performed.",
+    "The yaw drive, brake, position sensor, homing/indexing, cable routing and emergency-stop strategy remain undefined.",
+    "The two-row bearing housing, races and spindle remain unselected packaging proxies; bearing capacity and axial retention are not qualified.",
+    "The study does not authorize loaded motion, vehicle lifting, structural release or manufacturing release.",
+    "The stop-boss tangential offset is increased with flag width to preserve the nominal 0.25 mm CAD gap; the resulting boss-to-bridge Boolean integration must be independently checked.",
+    "The variant is not selected by the torque sensitivity screen and does not imply a material allowable, design torque, impact capacity or safety factor.",
+    "This geometry-only section variant passed its independent saved-scene topology, motion, positive-stop engagement and selected proxy-clearance validation; this does not establish structural capacity."
+  ],
+  "authorizations": {
+    "positive_yaw_stop_geometry_added_to_eight_modules": true,
+    "yaw_operating_range_selected": false,
+    "stop_impact_load_capacity_verified": false,
+    "spindle_torsional_capacity_verified": false,
+    "bearing_selected": false,
+    "structural_design_approved": false,
+    "fea_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false,
+    "variant_selected": false,
+    "variant_geometry_independently_validated": true,
+    "impact_load_capacity_verified": false
+  },
+  "outputs": {
+    "builder": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_yaw_stop_cad_variants_v1.py",
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_yaw_bearing_cartridge_positive_stops_variant_8x4_study_v1.blend",
+    "report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1.json",
+    "render": "assets/renders/compact_v2_mecanum_yaw_positive_stops_variants_v1/positive_yaw_stops_8x4.png",
+    "validation_report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1_validation.json"
+  },
+  "independent_validation_report": "cad/reports/robot/compact_v2_mecanum_yaw_positive_stops_variant_8x4_study_v1_validation.json"
+}

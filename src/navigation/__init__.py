@@ -1,2 +1,27 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Mapping, localization and motion-planning interfaces (implementation pending)."""
+"""Navigation and trajectory tracking primitives."""
+
+from .pose_tracking import MecanumPoseController, PoseTrackingLimits, PoseTrackingResult
+from .waypoint_path import PathState, PoseWaypoint, WaypointPathController, WaypointPathStep
+from .localization import LocalizationConfig, LocalizationReading, PlanarLocalizationFilter
+from .localization_health import (
+    LocalizationHealthConfig, LocalizationHealthLevel, LocalizationHealthMonitor,
+    LocalizationHealthStatus,
+)
+
+__all__ = [
+    "MecanumPoseController",
+    "PoseTrackingLimits",
+    "PoseTrackingResult",
+    "PathState",
+    "PoseWaypoint",
+    "WaypointPathController",
+    "WaypointPathStep",
+    "LocalizationConfig",
+    "LocalizationReading",
+    "PlanarLocalizationFilter",
+    "LocalizationHealthConfig",
+    "LocalizationHealthLevel",
+    "LocalizationHealthMonitor",
+    "LocalizationHealthStatus",
+]

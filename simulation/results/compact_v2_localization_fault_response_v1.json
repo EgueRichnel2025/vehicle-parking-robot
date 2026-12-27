@@ -1,0 +1,102 @@
+{
+  "scenario": "compact_v2_localization_fault_response_v1",
+  "sample_period_s": 0.02,
+  "sensor_outage_cases": [
+    {
+      "case": "imu_only_outage",
+      "imu_outage_s": [
+        1.0,
+        2.0
+      ],
+      "external_pose_outage_s": null
+    },
+    {
+      "case": "external_pose_outage",
+      "imu_outage_s": null,
+      "external_pose_outage_s": [
+        1.0,
+        4.0
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case": "imu_only_outage",
+      "path_state": "COMPLETE",
+      "completed_waypoints": [
+        "approach",
+        "lateral",
+        "reorient",
+        "center"
+      ],
+      "faulted": false,
+      "fault_reason": "",
+      "fault_time_s": null,
+      "route_completion_time_s": 8.46,
+      "healthy_samples": 384,
+      "degraded_samples": 40,
+      "health_transitions": [
+        {
+          "time_s": 0.0,
+          "level": "HEALTHY",
+          "reason": "capteurs et covariance dans les limites configur\u00e9es"
+        },
+        {
+          "time_s": 1.2,
+          "level": "DEGRADED",
+          "reason": "IMU indisponible ou p\u00e9rim\u00e9e; lacet estim\u00e9 par les roues"
+        },
+        {
+          "time_s": 2.0,
+          "level": "HEALTHY",
+          "reason": "capteurs et covariance dans les limites configur\u00e9es"
+        }
+      ],
+      "final_health_level": "HEALTHY",
+      "final_health_reasons": [
+        "capteurs et covariance dans les limites configur\u00e9es"
+      ],
+      "expected_behavior": "DEGRADED speed-limited mode, then recovery after IMU returns"
+    },
+    {
+      "case": "external_pose_outage",
+      "path_state": "FAULT",
+      "completed_waypoints": [],
+      "faulted": true,
+      "fault_reason": "supervision localisation: r\u00e9f\u00e9rence de pose externe indisponible ou rejet\u00e9e; perte prolong\u00e9e de la r\u00e9f\u00e9rence externe",
+      "fault_time_s": 1.78,
+      "route_completion_time_s": null,
+      "healthy_samples": 65,
+      "degraded_samples": 24,
+      "health_transitions": [
+        {
+          "time_s": 0.0,
+          "level": "HEALTHY",
+          "reason": "capteurs et covariance dans les limites configur\u00e9es"
+        },
+        {
+          "time_s": 1.3,
+          "level": "DEGRADED",
+          "reason": "r\u00e9f\u00e9rence de pose externe indisponible ou rejet\u00e9e"
+        },
+        {
+          "time_s": 1.78,
+          "level": "FAULT",
+          "reason": "r\u00e9f\u00e9rence de pose externe indisponible ou rejet\u00e9e; perte prolong\u00e9e de la r\u00e9f\u00e9rence externe"
+        }
+      ],
+      "final_health_level": "FAULT",
+      "final_health_reasons": [
+        "r\u00e9f\u00e9rence de pose externe indisponible ou rejet\u00e9e",
+        "perte prolong\u00e9e de la r\u00e9f\u00e9rence externe"
+      ],
+      "expected_behavior": "DEGRADED grace period followed by latched coordinated stop"
+    }
+  ],
+  "limitations": [
+    "The outage schedule is deterministic software fault injection; it does not emulate electrical, thermal, protocol or timing faults in actual sensor hardware.",
+    "Sensor freshness is measured in simulation update intervals, not wall-clock timestamps or transport latency.",
+    "A healthy/degraded/fault decision depends on illustrative covariance and timeout thresholds that require sensor characterization and safety analysis before hardware use.",
+    "The coordinated response requests bounded deceleration through the software limiter; an independent hardwired emergency stop and measured stopping-distance validation remain mandatory for any physical system."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "case": "compact_v2_dual_platform_rate_limited_odometry_profile_v2",
+  "status": "RATE_LIMITED_COMMANDS_AND_IDEAL_WHEEL_ODOMETRY_PROFILE_GENERATED_NOT_DYNAMICS_SIMULATION",
+  "sample_period_s": 0.1,
+  "platforms": [
+    "front",
+    "rear"
+  ],
+  "samples_per_platform": 101,
+  "total_rows": 202,
+  "geometry_scenario": {
+    "wheel_radius_m": 0.0442,
+    "half_length_m": 0.18,
+    "half_width_m": 0.17,
+    "roller_angle_deg": 45.0,
+    "wheel_order": [
+      "front_left",
+      "front_right",
+      "rear_left",
+      "rear_right"
+    ],
+    "roller_hand_pattern": {
+      "front_left": 1,
+      "front_right": -1,
+      "rear_left": -1,
+      "rear_right": 1
+    },
+    "yaw_lever_m": 0.35
+  },
+  "command_limits_scenario": {
+    "maximum_linear_acceleration_m_s2": 0.12,
+    "maximum_yaw_acceleration_rad_s2": 0.18,
+    "maximum_wheel_speed_rad_s": 5.0
+  },
+  "measured_profile_maxima": {
+    "linear_acceleration_m_s2": 0.12000000000000048,
+    "yaw_acceleration_rad_s2": 0.18000000000000074,
+    "absolute_wheel_speed_rad_s": 3.1900452488687785,
+    "pair_displacement_disagreement_m": 0.0,
+    "pair_heading_disagreement_rad": 0.0,
+    "pair_twist_disagreement_m_s": 0.0
+  },
+  "segments": [
+    {
+      "name": "approach_forward",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "twist": {
+        "vx_m_s": 0.12,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "settle_after_approach",
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "lateral_alignment",
+      "start_s": 2.5,
+      "end_s": 4.0,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.06,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "settle_after_alignment",
+      "start_s": 4.0,
+      "end_s": 4.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "heading_adjustment",
+      "start_s": 4.5,
+      "end_s": 6.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.12
+      }
+    },
+    {
+      "name": "settle_after_heading",
+      "start_s": 6.5,
+      "end_s": 7.0,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "combined_reposition",
+      "start_s": 7.0,
+      "end_s": 9.0,
+      "twist": {
+        "vx_m_s": 0.08,
+        "vy_m_s": 0.04,
+        "yaw_rate_rad_s": 0.06
+      }
+    },
+    {
+      "name": "controlled_final_stop",
+      "start_s": 9.0,
+      "end_s": 10.0,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    }
+  ],
+  "feedback_model": "Ideal wheel encoders exactly follow the issued wheel-speed commands; feedback is synthetic and noiseless.",
+  "control_scope": "Rate-limited command generation plus wheel-odometry observation; no pose-error feedback or wheel-speed servo is implemented.",
+  "outputs": {
+    "csv": "simulation/results/compact_v2_dual_platform_rate_limited_odometry_profile_v2.csv",
+    "json": "simulation/results/compact_v2_dual_platform_rate_limited_odometry_profile_v2.json"
+  },
+  "limitations": [
+    "Acceleration limits are illustrative software-scenario parameters, not motor, gearbox, tire or structure ratings.",
+    "The limiter bounds commanded body-frame velocity change; it does not prove inertial acceleration, jerk, torque or braking limits.",
+    "Wheel feedback is ideal and generated from the commands; no encoder quantization, sensor noise, missed counts or wheel slip is modeled.",
+    "Odometry uses wheel kinematics and exact constant-twist SE(2) integration; no IMU, external localization, bias correction or map fusion is present.",
+    "The two platforms start at separate local origins; the reported pair disagreement compares displacement since reset, not absolute vehicle-relative pose.",
+    "No actuator dynamics, traction, contact mechanics, collision avoidance, lift sequencing or vehicle loads are modeled.",
+    "Wheel roller hand and motor polarity must still be verified against the actual physical motor wiring and wheel assembly."
+  ]
+}

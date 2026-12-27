@@ -1,0 +1,625 @@
+{
+  "audit": "hardware_runtime_closed_loop_v1",
+  "model": "closed_loop_deterministic_fake_hal_and_planar_mecanum_plant",
+  "scenario_count": 6,
+  "passed_scenarios": 6,
+  "all_passed": true,
+  "summaries": [
+    {
+      "case": "nominal_full_closed_loop_mission",
+      "injected_fault": "none",
+      "passed": true,
+      "mission_phase": "COMPLETE",
+      "runtime_status": "RUNNING",
+      "lift_state": "RETRACTED",
+      "fault_reason": "",
+      "fault_time_s": null,
+      "completion_time_s": 18.599999999999692,
+      "cycle_count": 931,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5126747270547127,
+      "max_traction_utilization": 0.23125042145697694,
+      "minimum_traction_margin": 0.7687495785430231,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.14303057490395307,
+        "front_platform_W2": 0.16116726059939412,
+        "front_platform_W3": 0.16116726059939412,
+        "front_platform_W4": 0.14303057490395307,
+        "rear_platform_W1": 0.20522704552252727,
+        "rear_platform_W2": 0.23125042145697694,
+        "rear_platform_W3": 0.23125042145697694,
+        "rear_platform_W4": 0.20522704552252727
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 3.421153362236101,
+        "front_platform_W2": 3.854965386612314,
+        "front_platform_W3": 3.854965386612314,
+        "front_platform_W4": 3.421153362236101,
+        "rear_platform_W1": 3.4211533622361014,
+        "rear_platform_W2": 3.8549653866123137,
+        "rear_platform_W3": 3.8549653866123137,
+        "rear_platform_W4": 3.4211533622361014
+      },
+      "max_wheel_output_torque_nm": 3.854965386612314,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 18620,
+      "wheel_command_count": 1862,
+      "drive_stop_acknowledged_on_fault": null,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 11.66,
+          "phase": "WAIT_FOR_PARKING_SURFACE",
+          "lift_state": "READY",
+          "drive_permit": false
+        },
+        {
+          "time_s": 11.68,
+          "phase": "LOWERING",
+          "lift_state": "LOWER",
+          "drive_permit": false
+        },
+        {
+          "time_s": 16.58,
+          "phase": "EGRESS",
+          "lift_state": "RETRACTED",
+          "drive_permit": true
+        },
+        {
+          "time_s": 18.6,
+          "phase": "COMPLETE",
+          "lift_state": "RETRACTED",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "lock_feedback_loss_during_transport",
+      "injected_fault": "lift_lock_loss",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: perte de verrouillage ou d\u00e9synchronisation en \u00e9tat READY",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5021494993131186,
+      "max_traction_utilization": 0.18026268853420743,
+      "minimum_traction_margin": 0.8197373114657925,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.10914318687741144,
+        "front_platform_W2": 0.12436387792613647,
+        "front_platform_W3": 0.12436387792613647,
+        "front_platform_W4": 0.10914318687741144,
+        "rear_platform_W1": 0.1582006337354555,
+        "rear_platform_W2": 0.18026268853420743,
+        "rear_platform_W3": 0.18026268853420743,
+        "rear_platform_W4": 0.1582006337354555
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 2.6214669891835363,
+        "front_platform_W2": 2.9870467406856607,
+        "front_platform_W3": 2.9870467406856607,
+        "front_platform_W4": 2.6214669891835363,
+        "rear_platform_W1": 2.6214669891835363,
+        "rear_platform_W2": 2.9870467406856607,
+        "rear_platform_W3": 2.9870467406856607,
+        "rear_platform_W4": 2.6214669891835363
+      },
+      "max_wheel_output_torque_nm": 2.9870467406856607,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.32,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "rear_link_loss_during_transport",
+      "injected_fault": "rear_link_loss",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: synchronisation plateformes: d\u00e9salignement des commandes: 11 s\u00e9quences",
+      "fault_time_s": 9.539999999999885,
+      "completion_time_s": null,
+      "cycle_count": 478,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5021494993131186,
+      "max_traction_utilization": 0.22397118072889494,
+      "minimum_traction_margin": 0.7760288192711051,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.1346154555418443,
+        "front_platform_W2": 0.15578659916113652,
+        "front_platform_W3": 0.15578659916113652,
+        "front_platform_W4": 0.1346154555418443,
+        "rear_platform_W1": 0.19353386417325638,
+        "rear_platform_W2": 0.22397118072889494,
+        "rear_platform_W3": 0.22397118072889494,
+        "rear_platform_W4": 0.19353386417325638
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 3.2224788742568906,
+        "front_platform_W2": 3.729282218511971,
+        "front_platform_W3": 3.729282218511971,
+        "front_platform_W4": 3.2224788742568906,
+        "rear_platform_W1": 3.2224788742568906,
+        "rear_platform_W2": 3.729282218511971,
+        "rear_platform_W3": 3.729282218511971,
+        "rear_platform_W4": 3.2224788742568906
+      },
+      "max_wheel_output_torque_nm": 3.729282218511971,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 9560,
+      "wheel_command_count": 956,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.54,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "stale_height_during_transport",
+      "injected_fault": "stale_height",
+      "passed": true,
+      "mission_phase": "TRANSPORT",
+      "runtime_status": "FAULT",
+      "lift_state": "READY",
+      "fault_reason": "invalid telemetry: stale feedback: height:RR (0.500 s > 0.100 s); timestamp rollback: height:RR",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5021494993131186,
+      "max_traction_utilization": 0.18026268853420743,
+      "minimum_traction_margin": 0.8197373114657925,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.10914318687741144,
+        "front_platform_W2": 0.12436387792613647,
+        "front_platform_W3": 0.12436387792613647,
+        "front_platform_W4": 0.10914318687741144,
+        "rear_platform_W1": 0.1582006337354555,
+        "rear_platform_W2": 0.18026268853420743,
+        "rear_platform_W3": 0.18026268853420743,
+        "rear_platform_W4": 0.1582006337354555
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 2.6214669891835363,
+        "front_platform_W2": 2.9870467406856607,
+        "front_platform_W3": 2.9870467406856607,
+        "front_platform_W4": 2.6214669891835363,
+        "rear_platform_W1": 2.6214669891835363,
+        "rear_platform_W2": 2.9870467406856607,
+        "rear_platform_W3": 2.9870467406856607,
+        "rear_platform_W4": 2.6214669891835363
+      },
+      "max_wheel_output_torque_nm": 2.9870467406856607,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": true,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "rear_drive_rejection_during_transport",
+      "injected_fault": "rear_drive_rejection",
+      "passed": true,
+      "mission_phase": "TRANSPORT",
+      "runtime_status": "FAULT",
+      "lift_state": "READY",
+      "fault_reason": "paired drive dispatch failed: rear actuator acknowledgement missing, rejected or mismatched",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5021494993131186,
+      "max_traction_utilization": 0.1932554407564796,
+      "minimum_traction_margin": 0.8067445592435204,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.11672077883758059,
+        "front_platform_W2": 0.13365197500749718,
+        "front_platform_W3": 0.13365197500749718,
+        "front_platform_W4": 0.11672077883758059,
+        "rear_platform_W1": 0.16877360441872172,
+        "rear_platform_W2": 0.1932554407564796,
+        "rear_platform_W3": 0.1932554407564796,
+        "rear_platform_W4": 0.16877360441872172
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 2.800688626974457,
+        "front_platform_W2": 3.2069488406776525,
+        "front_platform_W3": 3.2069488406776525,
+        "front_platform_W4": 2.800688626974457,
+        "rear_platform_W1": 2.800688626974457,
+        "rear_platform_W2": 3.2069488406776525,
+        "rear_platform_W3": 3.2069488406776525,
+        "rear_platform_W4": 2.800688626974457
+      },
+      "max_wheel_output_torque_nm": 3.2069488406776525,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 936,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": true,
+      "lift_lock_commands_preserved": null,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        }
+      ],
+      "physical_hardware_validation": false
+    },
+    {
+      "case": "emergency_stop_during_transport",
+      "injected_fault": "emergency_stop",
+      "passed": true,
+      "mission_phase": "FAULT",
+      "runtime_status": "FAULT",
+      "lift_state": "FAULT",
+      "fault_reason": "mission supervisor fault: arr\u00eat d'urgence actif",
+      "fault_time_s": 9.31999999999989,
+      "completion_time_s": null,
+      "cycle_count": 467,
+      "telemetry_channels": 33,
+      "load_case_mass_kg": 1268.5,
+      "load_case_front_share_assumption": 0.6,
+      "load_case_cg_height_m_assumption": 0.55,
+      "static_corner_loads_n": {
+        "FL": 3731.9206575,
+        "FR": 3731.9206575,
+        "RL": 2487.947105,
+        "RR": 2487.947105
+      },
+      "static_total_load_n": 12439.735525,
+      "max_abs_longitudinal_acceleration_m_s2": 0.5200943413219772,
+      "max_abs_lateral_acceleration_m_s2": 0.5021494993131186,
+      "max_traction_utilization": 0.18026268853420743,
+      "minimum_traction_margin": 0.8197373114657925,
+      "traction_screen_violation_count": 0,
+      "support_equilibrium_loss_count": 0,
+      "peak_wheel_utilization": {
+        "front_platform_W1": 0.10914318687741144,
+        "front_platform_W2": 0.12436387792613647,
+        "front_platform_W3": 0.12436387792613647,
+        "front_platform_W4": 0.10914318687741144,
+        "rear_platform_W1": 0.1582006337354555,
+        "rear_platform_W2": 0.18026268853420743,
+        "rear_platform_W3": 0.18026268853420743,
+        "rear_platform_W4": 0.1582006337354555
+      },
+      "peak_wheel_output_torque_nm": {
+        "front_platform_W1": 2.6214669891835363,
+        "front_platform_W2": 2.9870467406856607,
+        "front_platform_W3": 2.9870467406856607,
+        "front_platform_W4": 2.6214669891835363,
+        "rear_platform_W1": 2.6214669891835363,
+        "rear_platform_W2": 2.9870467406856607,
+        "rear_platform_W3": 2.9870467406856607,
+        "rear_platform_W4": 2.6214669891835363
+      },
+      "max_wheel_output_torque_nm": 2.9870467406856607,
+      "wheel_output_torque_limit_configured": false,
+      "cassette_command_count": 9340,
+      "wheel_command_count": 934,
+      "drive_stop_acknowledged_on_fault": true,
+      "mission_phase_held_when_runtime_rejects_feedback_or_io": false,
+      "lift_lock_commands_preserved": true,
+      "phase_transitions": [
+        {
+          "time_s": 0.24,
+          "phase": "APPROACH",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 2.3,
+          "phase": "INSERT",
+          "lift_state": "IDLE",
+          "drive_permit": true
+        },
+        {
+          "time_s": 4.04,
+          "phase": "VERIFY_INSERTION",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 4.06,
+          "phase": "LIFTING",
+          "lift_state": "IDLE",
+          "drive_permit": false
+        },
+        {
+          "time_s": 9.16,
+          "phase": "TRANSPORT",
+          "lift_state": "READY",
+          "drive_permit": true
+        },
+        {
+          "time_s": 9.32,
+          "phase": "FAULT",
+          "lift_state": "FAULT",
+          "drive_permit": false
+        }
+      ],
+      "physical_hardware_validation": false
+    }
+  ],
+  "load_and_traction_model": {
+    "mass_kg": 1268.5,
+    "mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
+    "front_static_share_assumption": 0.6,
+    "cg_height_m_assumption": 0.55,
+    "static_corner_reactions_n": {
+      "FL": 3731.9206575,
+      "FR": 3731.9206575,
+      "RL": 2487.947105,
+      "RR": 2487.947105
+    },
+    "dynamic_acceleration_source": "average body-frame acceleration estimated from front and rear ground-effective Mecanum wheel speeds after modeled actuator lag and fixed slip",
+    "wheel_force_allocation": "minimum-norm solution dual to the 45-degree Mecanum kinematic matrix over all eight wheel rows; front/rear platform origins use the candidate support axle coordinates",
+    "yaw_moment_demand_nm": 0.0,
+    "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
+    "wheel_output_torque": "equivalent wheel output torque is estimated as the absolute generalized wheel effort times the 44.2 mm scenario wheel radius; no motor-shaft torque limit is configured",
+    "wheel_radius_m_assumption": 0.0442,
+    "platform_half_length_m_assumption": 0.18,
+    "platform_half_width_m_assumption": 0.17,
+    "max_wheel_output_torque_nm": null,
+    "effective_mu_longitudinal": 0.55,
+    "effective_mu_lateral": 0.35,
+    "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
+    "screening_status": "quasi-static vertical reactions are recalculated each plant cycle; eight-wheel friction-ellipse screening is recorded only while the vehicle is carried in TRANSPORT or WAIT_FOR_PARKING_SURFACE; no motor torque limiter or mission interlock is connected",
+    "traction_screen_phases": [
+      "TRANSPORT",
+      "WAIT_FOR_PARKING_SURFACE"
+    ]
+  },
+  "limitations": [
+    "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
+    "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
+    "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
+    "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
+    "Robot self-mass, roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+    "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
+    "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
+    "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
+    "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog."
+  ]
+}

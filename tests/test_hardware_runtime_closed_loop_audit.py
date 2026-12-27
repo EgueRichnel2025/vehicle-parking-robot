@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: Apache-2.0
+"""End-to-end fake-HAL audit of the complete vehicle mission runtime."""
+from __future__ import annotations
+
+import runpy
+
+import pytest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = runpy.run_path(
+    str(ROOT / "simulation/experiments/mobility/audit_hardware_runtime_closed_loop_v1.py")
+)
+AUDIT_RESULT = AUDIT["run_audit"]()
+
+
+def test_closed_loop_runtime_audit_passes_all_six_scenarios():
+    result = AUDIT_RESULT
+    assert result["all_passed"] is True
+    assert result["scenario_count"] == 6
+    assert result["passed_scenarios"] == 6
+
+
+def test_closed_loop_nominal_mission_reaches_complete_through_runtime():
+    result = AUDIT_RESULT
+    nominal = result["summaries"][0]
+    assert nominal["mission_phase"] == "COMPLETE"
+    assert nominal["runtime_status"] == "RUNNING"
+    assert nominal["lift_state"] == "RETRACTED"
+    assert abs(nominal["completion_time_s"] - 18.6) < 1e-9
+    assert nominal["telemetry_channels"] == 33
+    assert nominal["cassette_command_count"] > 0
+    assert nominal["wheel_command_count"] > 0
+
+
+def test_closed_loop_runtime_latches_faults_and_reports_zero_speed_acknowledgement():
+    result = AUDIT_RESULT
+    fault_cases = result["summaries"][1:]
+    assert all(case["passed"] for case in fault_cases)
+    assert all(case["runtime_status"] == "FAULT" for case in fault_cases)
+    assert all(case["drive_stop_acknowledged_on_fault"] for case in fault_cases)
+
+
+def test_closed_loop_lock_link_and_estop_faults_reach_mission_fault_state():
+    result = AUDIT_RESULT
+    for case in (result["summaries"][1], result["summaries"][2], result["summaries"][5]):
+        assert case["mission_phase"] == "FAULT"
+        assert case["lift_state"] == "FAULT"
+        assert case["lift_lock_commands_preserved"] is True
+
+
+def test_closed_loop_runtime_only_faults_hold_mission_without_advancing_stale_feedback():
+    result = AUDIT_RESULT
+    for case in (result["summaries"][3], result["summaries"][4]):
+        assert case["mission_phase"] == "TRANSPORT"
+        assert case["mission_phase_held_when_runtime_rejects_feedback_or_io"] is True
+        assert case["runtime_status"] == "FAULT"
+        assert case["drive_stop_acknowledged_on_fault"] is True
+
+
+def test_closed_loop_load_channels_are_dynamically_coupled_to_mecanum_acceleration():
+    nominal = AUDIT_RESULT["summaries"][0]
+    loads = nominal["static_corner_loads_n"]
+    assert nominal["load_case_mass_kg"] == 1268.5
+    assert sum(loads.values()) == pytest.approx(nominal["static_total_load_n"], abs=1e-6)
+    assert nominal["static_total_load_n"] == pytest.approx(1268.5 * 9.80665, abs=1e-6)
+    assert loads["FL"] == pytest.approx(loads["FR"], abs=1e-6)
+    assert loads["RL"] == pytest.approx(loads["RR"], abs=1e-6)
+    assert loads["FL"] > loads["RL"]
+    assert nominal["max_abs_longitudinal_acceleration_m_s2"] > 0.1
+    assert nominal["max_abs_lateral_acceleration_m_s2"] > 0.1
+    assert nominal["support_equilibrium_loss_count"] == 0
+    loaded_rows = [row for row in AUDIT_RESULT["rows"]
+                   if row["case"] == "nominal_full_closed_loop_mission"
+                   and row["mission_phase"] in ("LIFTING", "TRANSPORT", "WAIT_FOR_PARKING_SURFACE")]
+    assert loaded_rows
+    assert any(abs(row["FL_load_n"] - loads["FL"]) > 1.0 for row in loaded_rows)
+    assert any(abs(row["FL_load_n"] - row["FR_load_n"]) > 1.0 for row in loaded_rows)
+
+
+def test_closed_loop_per_wheel_traction_screen_is_feasible_with_documented_sensitivity_coefficients():
+    nominal = AUDIT_RESULT["summaries"][0]
+    assert nominal["traction_screen_violation_count"] == 0
+    assert 0.0 < nominal["max_traction_utilization"] < 1.0
+    assert nominal["minimum_traction_margin"] > 0.0
+    assert len(nominal["peak_wheel_utilization"]) == 8
+    assert all(0.0 <= value < 1.0
+               for value in nominal["peak_wheel_utilization"].values())
+    loaded_rows = [row for row in AUDIT_RESULT["rows"]
+                   if row["case"] == "nominal_full_closed_loop_mission"
+                   and row["mission_phase"] in ("TRANSPORT", "WAIT_FOR_PARKING_SURFACE")
+                   and row["traction_feasible"]]
+    assert loaded_rows
+    assert all(
+        row["traction_feasible"] is None
+        for row in AUDIT_RESULT["rows"]
+        if row["case"] == "nominal_full_closed_loop_mission"
+        and row["mission_phase"] not in ("TRANSPORT", "WAIT_FOR_PARKING_SURFACE")
+    )
+    for platform in ("front", "rear"):
+        for index in range(1, 5):
+            wheel = f"{platform}_platform_W{index}"
+            assert any(row[f"{wheel}_normal_n"] > 0.0 for row in loaded_rows)
+            assert all(row[f"{wheel}_utilization"] < 1.0 for row in loaded_rows)
+            assert all(row[f"{wheel}_output_torque_nm"] >= 0.0 for row in loaded_rows)
+    assert nominal["max_wheel_output_torque_nm"] > 0.0
+    assert nominal["wheel_output_torque_limit_configured"] is False
+    assert all(
+        abs(row["traction_allocation_residual_fx_n"]) < 1e-7
+        and abs(row["traction_allocation_residual_fy_n"]) < 1e-7
+        and abs(row["traction_allocation_residual_mz_nm"]) < 1e-7
+        for row in loaded_rows
+    )

@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_yaw_stop_cad_variant_comparison_v1",
+  "status": "THREE_YAW_STOP_GEOMETRY_CANDIDATES_VALIDATED_STATIC_SENSITIVITY_COMPARED_NOT_SELECTED",
+  "variants": [
+    {
+      "variant": "4x2-baseline",
+      "flag_width_mm": 4.0,
+      "flag_thickness_mm": 2.0,
+      "dog_nominal_prism_volume_mm3_not_net_added_volume": 91.19999999999999,
+      "dog_prism_volume_ratio_to_4x2": 0.9999999999999999,
+      "stop_tangential_offset_mm": 6.25,
+      "minimum_stop_gap_mm": 0.249982,
+      "permitted_motion_exact_collision_count": 0,
+      "start_first_contact_overtravel_deg": 0.911133,
+      "end_first_contact_overtravel_deg": 0.908203,
+      "start_stop_modules_blocked": 8,
+      "end_stop_modules_blocked": 8,
+      "minimum_drive_proxy_gap_mm": 7.823303,
+      "minimum_underbody_proxy_gap_mm": 3.000005,
+      "validation_status": "POSITIVE_YAW_STOPS_PASS_SAVED_SCENE_GEOMETRY_SCREEN_STUDY_ONLY",
+      "scene_sha256": "d69902f90fc56918e0f24f75b812f431f324a5b9fd6501be80359982068ffdc9"
+    },
+    {
+      "variant": "6x3",
+      "flag_width_mm": 6.0,
+      "flag_thickness_mm": 3.0,
+      "dog_nominal_prism_volume_mm3_not_net_added_volume": 205.2,
+      "dog_prism_volume_ratio_to_4x2": 2.25,
+      "stop_tangential_offset_mm": 7.25,
+      "minimum_stop_gap_mm": 0.249982,
+      "permitted_motion_exact_collision_count": 0,
+      "start_first_contact_overtravel_deg": 0.908203,
+      "end_first_contact_overtravel_deg": 0.908203,
+      "start_stop_modules_blocked": 8,
+      "end_stop_modules_blocked": 8,
+      "minimum_drive_proxy_gap_mm": 7.823303,
+      "minimum_underbody_proxy_gap_mm": 3.000005,
+      "validation_status": "POSITIVE_YAW_STOPS_PASS_SAVED_SCENE_GEOMETRY_SCREEN_STUDY_ONLY",
+      "scene_sha256": "1f327fdef990e9770136a926b054d8daffc7014bf95877d790ea744a7b4a0df3"
+    },
+    {
+      "variant": "8x4",
+      "flag_width_mm": 8.0,
+      "flag_thickness_mm": 4.0,
+      "dog_nominal_prism_volume_mm3_not_net_added_volume": 364.79999999999995,
+      "dog_prism_volume_ratio_to_4x2": 3.9999999999999996,
+      "stop_tangential_offset_mm": 8.25,
+      "minimum_stop_gap_mm": 0.249997,
+      "permitted_motion_exact_collision_count": 0,
+      "start_first_contact_overtravel_deg": 0.905273,
+      "end_first_contact_overtravel_deg": 0.905273,
+      "start_stop_modules_blocked": 8,
+      "end_stop_modules_blocked": 8,
+      "minimum_drive_proxy_gap_mm": 7.823303,
+      "minimum_underbody_proxy_gap_mm": 3.000005,
+      "validation_status": "POSITIVE_YAW_STOPS_PASS_SAVED_SCENE_GEOMETRY_SCREEN_STUDY_ONLY",
+      "scene_sha256": "81633e6ffff09fa9cc218b3d6adbb999b8852e70e0d0c9d1e374acdcc780e8d9"
+    }
+  ],
+  "torque_sensitivity": {
+    "hypothetical_torque_cases_nm": [
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "nominal_section_model": "F=T/r; M=F*(13.0-4.8 mm); Z=t*w^2/6; sigma=M/Z",
+    "results": [
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 1.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 76.92307692307692,
+        "nominal_root_bending_stress_mpa": 118.26923076923076,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 9.615384615384615,
+        "average_stop_face_pressure_mpa": 6.41025641025641,
+        "average_boss_base_shear_mpa": 3.1269543464665417,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 1.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 76.92307692307692,
+        "nominal_root_bending_stress_mpa": 35.04273504273504,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 4.273504273504273,
+        "average_stop_face_pressure_mpa": 4.273504273504273,
+        "average_boss_base_shear_mpa": 3.1269543464665417,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 1.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 76.92307692307692,
+        "nominal_root_bending_stress_mpa": 14.783653846153845,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 2.4038461538461537,
+        "average_stop_face_pressure_mpa": 3.205128205128205,
+        "average_boss_base_shear_mpa": 3.1269543464665417,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 2.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 153.84615384615384,
+        "nominal_root_bending_stress_mpa": 236.53846153846152,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 19.23076923076923,
+        "average_stop_face_pressure_mpa": 12.82051282051282,
+        "average_boss_base_shear_mpa": 6.253908692933083,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 2.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 153.84615384615384,
+        "nominal_root_bending_stress_mpa": 70.08547008547008,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 8.547008547008547,
+        "average_stop_face_pressure_mpa": 8.547008547008547,
+        "average_boss_base_shear_mpa": 6.253908692933083,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 2.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 153.84615384615384,
+        "nominal_root_bending_stress_mpa": 29.56730769230769,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 4.8076923076923075,
+        "average_stop_face_pressure_mpa": 6.41025641025641,
+        "average_boss_base_shear_mpa": 6.253908692933083,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 5.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 384.61538461538464,
+        "nominal_root_bending_stress_mpa": 591.3461538461539,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 48.07692307692308,
+        "average_stop_face_pressure_mpa": 32.05128205128205,
+        "average_boss_base_shear_mpa": 15.63477173233271,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 5.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 384.61538461538464,
+        "nominal_root_bending_stress_mpa": 175.2136752136752,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 21.36752136752137,
+        "average_stop_face_pressure_mpa": 21.36752136752137,
+        "average_boss_base_shear_mpa": 15.63477173233271,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 5.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 384.61538461538464,
+        "nominal_root_bending_stress_mpa": 73.91826923076924,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 12.01923076923077,
+        "average_stop_face_pressure_mpa": 16.025641025641026,
+        "average_boss_base_shear_mpa": 15.63477173233271,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 10.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 769.2307692307693,
+        "nominal_root_bending_stress_mpa": 1182.6923076923078,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 96.15384615384616,
+        "average_stop_face_pressure_mpa": 64.1025641025641,
+        "average_boss_base_shear_mpa": 31.26954346466542,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 10.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 769.2307692307693,
+        "nominal_root_bending_stress_mpa": 350.4273504273504,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 42.73504273504274,
+        "average_stop_face_pressure_mpa": 42.73504273504274,
+        "average_boss_base_shear_mpa": 31.26954346466542,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 10.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 769.2307692307693,
+        "nominal_root_bending_stress_mpa": 147.83653846153848,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 24.03846153846154,
+        "average_stop_face_pressure_mpa": 32.05128205128205,
+        "average_boss_base_shear_mpa": 31.26954346466542,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 15.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 1153.8461538461538,
+        "nominal_root_bending_stress_mpa": 1774.0384615384614,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 144.23076923076923,
+        "average_stop_face_pressure_mpa": 96.15384615384615,
+        "average_boss_base_shear_mpa": 46.90431519699813,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 15.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 1153.8461538461538,
+        "nominal_root_bending_stress_mpa": 525.6410256410256,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 64.1025641025641,
+        "average_stop_face_pressure_mpa": 64.1025641025641,
+        "average_boss_base_shear_mpa": 46.90431519699813,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 15.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 1153.8461538461538,
+        "nominal_root_bending_stress_mpa": 221.75480769230768,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 36.05769230769231,
+        "average_stop_face_pressure_mpa": 48.07692307692307,
+        "average_boss_base_shear_mpa": 46.90431519699813,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "4x2-baseline",
+        "torque_scenario_nm": 20.0,
+        "flag_width_mm": 4.0,
+        "flag_thickness_mm": 2.0,
+        "tangential_stop_force_n": 1538.4615384615386,
+        "nominal_root_bending_stress_mpa": 2365.3846153846157,
+        "root_bending_stress_reduction_vs_4x2_percent": 0.0,
+        "nominal_root_average_shear_mpa": 192.30769230769232,
+        "average_stop_face_pressure_mpa": 128.2051282051282,
+        "average_boss_base_shear_mpa": 62.53908692933084,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "6x3",
+        "torque_scenario_nm": 20.0,
+        "flag_width_mm": 6.0,
+        "flag_thickness_mm": 3.0,
+        "tangential_stop_force_n": 1538.4615384615386,
+        "nominal_root_bending_stress_mpa": 700.8547008547008,
+        "root_bending_stress_reduction_vs_4x2_percent": 70.37037037037037,
+        "nominal_root_average_shear_mpa": 85.47008547008548,
+        "average_stop_face_pressure_mpa": 85.47008547008548,
+        "average_boss_base_shear_mpa": 62.53908692933084,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      },
+      {
+        "variant": "8x4",
+        "torque_scenario_nm": 20.0,
+        "flag_width_mm": 8.0,
+        "flag_thickness_mm": 4.0,
+        "tangential_stop_force_n": 1538.4615384615386,
+        "nominal_root_bending_stress_mpa": 295.67307692307696,
+        "root_bending_stress_reduction_vs_4x2_percent": 87.5,
+        "nominal_root_average_shear_mpa": 48.07692307692308,
+        "average_stop_face_pressure_mpa": 64.1025641025641,
+        "average_boss_base_shear_mpa": 62.53908692933084,
+        "model_scope": "nominal static rectangular-section sensitivity only; not FEA or impact rating"
+      }
+    ],
+    "summary_by_torque": [
+      {
+        "torque_scenario_nm": 1.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 118.26923076923076,
+          "6x3": 35.04273504273504,
+          "8x4": 14.783653846153845
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      },
+      {
+        "torque_scenario_nm": 2.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 236.53846153846152,
+          "6x3": 70.08547008547008,
+          "8x4": 29.56730769230769
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      },
+      {
+        "torque_scenario_nm": 5.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 591.3461538461539,
+          "6x3": 175.2136752136752,
+          "8x4": 73.91826923076924
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      },
+      {
+        "torque_scenario_nm": 10.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 1182.6923076923078,
+          "6x3": 350.4273504273504,
+          "8x4": 147.83653846153848
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      },
+      {
+        "torque_scenario_nm": 15.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 1774.0384615384614,
+          "6x3": 525.6410256410256,
+          "8x4": 221.75480769230768
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      },
+      {
+        "torque_scenario_nm": 20.0,
+        "root_bending_stress_mpa": {
+          "4x2-baseline": 2365.3846153846157,
+          "6x3": 700.8547008547008,
+          "8x4": 295.67307692307696
+        },
+        "root_bending_reduction_percent_vs_4x2": {
+          "4x2-baseline": 0.0,
+          "6x3": 70.37037037037037,
+          "8x4": 87.5
+        }
+      }
+    ]
+  },
+  "checks": {
+    "baseline_and_both_variants_have_green_independent_geometry_validation": true,
+    "all_three_candidates_use_the_same_stop_radius_and_boss_geometry": true,
+    "all_three_variants_have_eighteen_nominal_static_cases": true,
+    "all_calculated_values_are_finite_and_nonnegative": true,
+    "section_enlargement_reduces_nominal_root_bending_stress_at_all_torque_cases": true,
+    "all_validated_variants_preserve_sampled_motion_and_hard_stop_contact": true
+  },
+  "all_checks_passed": true,
+  "limitations": [
+    "The 0..90 degree yaw span is inherited from the saved source animation and remains a packaging scenario, not an approved operating range.",
+    "Clearance checks use integer animation frames and selected AABB proxy envelopes; they do not prove continuous-time collision freedom or complete OEM surface clearance.",
+    "The stop-pad analysis proves geometric engagement at 1 degree prohibited overtravel only; it does not establish impact force, peak contact stress, impact energy or stopping capacity.",
+    "The static dog calculation is a nominal rectangular-cantilever sensitivity screen. It excludes stress concentration, three-dimensional contact, material behaviour, fasteners, fatigue, deformation and safety factors; it is not FEA.",
+    "Dog prism volume is a standalone rectangular geometry proxy, not net added CAD volume or mass; it excludes collar overlap and material density.",
+    "No yaw torque, inertia, angular speed, material allowable, operating temperature, safety factor or manufacturing tolerance has been specified.",
+    "No variant is selected. No structural release, loaded movement, vehicle lifting or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "baseline_geometry_independently_validated": true,
+    "6x3_geometry_independently_validated": true,
+    "8x4_geometry_independently_validated": true,
+    "nominal_static_sensitivity_compared": true,
+    "design_torque_selected": false,
+    "variant_selected": false,
+    "impact_load_capacity_verified": false,
+    "material_allowable_selected": false,
+    "fatigue_life_verified": false,
+    "structural_design_approved": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case": "compact_v2_dual_platform_mecanum_command_profile_v1",
+  "status": "KINEMATIC_SETPOINT_PROFILE_GENERATED_NOT_DYNAMICS_SIMULATION",
+  "sample_period_s": 0.1,
+  "platforms": [
+    "front",
+    "rear"
+  ],
+  "samples_per_platform": 96,
+  "total_rows": 192,
+  "geometry_scenario": {
+    "wheel_radius_m": 0.0442,
+    "half_length_m": 0.18,
+    "half_width_m": 0.17,
+    "roller_angle_deg": 45.0,
+    "wheel_order": [
+      "front_left",
+      "front_right",
+      "rear_left",
+      "rear_right"
+    ],
+    "roller_hand_pattern": {
+      "front_left": 1,
+      "front_right": -1,
+      "rear_left": -1,
+      "rear_right": 1
+    }
+  },
+  "segments": [
+    {
+      "name": "approach_forward",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "twist": {
+        "vx_m_s": 0.12,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "settle_after_approach",
+      "start_s": 2.0,
+      "end_s": 2.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "lateral_alignment",
+      "start_s": 2.5,
+      "end_s": 4.0,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.06,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "settle_after_alignment",
+      "start_s": 4.0,
+      "end_s": 4.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "heading_adjustment",
+      "start_s": 4.5,
+      "end_s": 6.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.12
+      }
+    },
+    {
+      "name": "settle_after_heading",
+      "start_s": 6.5,
+      "end_s": 7.0,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    },
+    {
+      "name": "combined_reposition",
+      "start_s": 7.0,
+      "end_s": 9.0,
+      "twist": {
+        "vx_m_s": 0.08,
+        "vy_m_s": 0.04,
+        "yaw_rate_rad_s": 0.06
+      }
+    },
+    {
+      "name": "settle_after_reposition",
+      "start_s": 9.0,
+      "end_s": 9.5,
+      "twist": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      }
+    }
+  ],
+  "maximum_absolute_wheel_speed_rad_s": 3.1900452488687785,
+  "outputs": {
+    "csv": "simulation/results/compact_v2_dual_platform_mecanum_command_profile_v1.csv",
+    "json": "simulation/results/compact_v2_dual_platform_mecanum_command_profile_v1.json"
+  },
+  "limitations": [
+    "The profile assigns identical body-frame setpoints to front and rear platforms; it does not prove synchronization or collision-free trajectories.",
+    "Segment changes are instantaneous. No acceleration, jerk, torque, current, braking or traction model is applied.",
+    "Wheel sign convention is a software reference and has not yet been verified against CAD roller orientation and motor polarity.",
+    "The Mecanum wheel packaging study exceeds the previous wheel envelope; the mechanical architecture is not selected or released.",
+    "No perception, odometry, feedback controller, obstacle avoidance or mission state machine is included."
+  ]
+}

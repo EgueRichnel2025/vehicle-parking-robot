@@ -1,0 +1,53 @@
+{
+  "audit": "hardware_io_contracts_v1",
+  "model": "deterministic_fake_hal_only",
+  "scenario_count": 5,
+  "nominal_pair_accepted": true,
+  "missing_permit_blocked_without_writes": true,
+  "stale_feedback_rejected": true,
+  "rear_ack_fault_latched": true,
+  "expired_command_blocked_without_writes": true,
+  "rows": [
+    {
+      "scenario": "paired_nominal",
+      "accepted": true,
+      "faulted": false,
+      "actuator_writes": 2,
+      "write_order": "front;rear",
+      "detail": "both actuator commands acknowledged"
+    },
+    {
+      "scenario": "drive_permit_missing",
+      "accepted": false,
+      "faulted": false,
+      "actuator_writes": 0,
+      "write_order": "",
+      "detail": "drive permit is not asserted"
+    },
+    {
+      "scenario": "stale_required_feedback",
+      "accepted": false,
+      "faulted": false,
+      "actuator_writes": 0,
+      "write_order": "",
+      "detail": "stale feedback: rear_encoder (0.300 s > 0.100 s)"
+    },
+    {
+      "scenario": "rear_ack_rejected_latches",
+      "accepted": false,
+      "faulted": true,
+      "actuator_writes": 2,
+      "write_order": "front;rear",
+      "detail": "rear actuator acknowledgement missing, rejected or mismatched; subsequent write blocked=True"
+    },
+    {
+      "scenario": "expired_command",
+      "accepted": false,
+      "faulted": false,
+      "actuator_writes": 0,
+      "write_order": "",
+      "detail": "command expired before dispatch"
+    }
+  ],
+  "physical_hardware_validation": false
+}

@@ -1,0 +1,38 @@
+{
+  "audit": "cassette_telemetry_io_v1",
+  "model": "deterministic_fake_hal_only",
+  "scenario_count": 5,
+  "cassette_nominal": true,
+  "cassette_failure_requests_all_axis_stops": true,
+  "telemetry_nominal": true,
+  "stale_sensor_blocks_feedback": true,
+  "active_estop_preserved": true,
+  "physical_hardware_validation": false,
+  "rows": [
+    {
+      "scenario": "cassette_nominal_all_20_outputs_acknowledged",
+      "passed": true,
+      "detail": "all cassette outputs acknowledged"
+    },
+    {
+      "scenario": "cassette_fault_requests_four_axis_software_stop",
+      "passed": true,
+      "detail": "RR.lock acknowledgement missing, rejected or mismatched"
+    },
+    {
+      "scenario": "telemetry_all_33_channels_fresh",
+      "passed": true,
+      "detail": "complete mission feedback assembled"
+    },
+    {
+      "scenario": "telemetry_stale_height_blocks_mission_feedback",
+      "passed": true,
+      "detail": "stale feedback: height:FL (0.500 s > 0.100 s); stale feedback: height:FR (0.500 s > 0.100 s); stale feedback: height:RL (0.500 s > 0.100 s); stale feedback: height:RR (0.500 s > 0.100 s)"
+    },
+    {
+      "scenario": "telemetry_preserves_active_emergency_stop",
+      "passed": true,
+      "detail": "valid active E-stop is carried to MissionFeedback"
+    }
+  ]
+}

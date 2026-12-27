@@ -11,12 +11,13 @@ def read():
     return json.loads(REPORT.read_text(encoding='utf-8'))
 
 
-def test_evidence_index_report_lists_all_six_sharp_flare_workstreams():
+def test_evidence_index_report_lists_all_eleven_sharp_flare_workstreams():
     d = read()
-    assert len(d['manifest']) == 9
+    assert len(d['manifest']) == 11
     assert {r['section'] for r in d['manifest']} == {
         'anisotropic beam model', 'geometry variation', 'section web tradeoff',
-        'independent xy tradeoff', 'partial contact', 'partial contact rank tolerance', 'all telescope envelope', 'vehicle envelope', 'm6 tool access',
+        'independent xy tradeoff', 'partial contact', 'partial contact rank tolerance', 'all telescope envelope',
+        'all frame envelope', 'yaw envelope', 'vehicle envelope', 'm6 tool access',
     }
 
 

@@ -57,6 +57,18 @@ MANIFEST = {
         'test': 'tests/test_compact_v2_external_axial_key_tapered_root_flare_all_telescope_envelope_v1.py',
         'note': 'docs/mechanical/compact-v2-external-axial-key-tapered-root-flare-all-telescope-envelope-v1.md',
     },
+    'all frame envelope': {
+        'audit': 'simulation/experiments/mechanical-design/audit_compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.py',
+        'report': 'cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.json',
+        'test': 'tests/test_compact_v2_external_axial_key_tapered_root_flare_all_frame_envelope_v2.py',
+        'note': 'docs/mechanical/compact-v2-external-axial-key-tapered-root-flare-all-frame-envelope-v2.md',
+    },
+    'yaw envelope': {
+        'audit': 'simulation/experiments/mechanical-design/audit_compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.py',
+        'report': 'cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.json',
+        'test': 'tests/test_compact_v2_external_axial_key_tapered_root_flare_yaw_envelope_v1.py',
+        'note': 'docs/mechanical/compact-v2-external-axial-key-tapered-root-flare-yaw-envelope-v1.md',
+    },
     'vehicle envelope': {
         'audit': 'simulation/experiments/mechanical-design/audit_compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.py',
         'report': 'cad/reports/robot/compact_v2_external_axial_key_tapered_root_flare_vehicle_envelope_v1.json',
