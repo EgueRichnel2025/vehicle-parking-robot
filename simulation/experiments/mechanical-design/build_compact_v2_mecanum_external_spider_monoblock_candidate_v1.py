@@ -255,7 +255,7 @@ def main():
             "manufacturing_release_authorized": False,
         },
     }
-    REPORT.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": status, "counts": report["counts"], "topology": {k: v for k, v in report["topology"].items() if k != "parts"}, "geometry": report["geometry"], "collision_pairs": len(hits)}, indent=2))
     if status == "EXTERNAL_SPIDER_MONOBLOCK_REQUIRES_REDESIGN":
         raise SystemExit(2)
