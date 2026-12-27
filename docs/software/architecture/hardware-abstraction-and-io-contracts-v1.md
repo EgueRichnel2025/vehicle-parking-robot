@@ -153,3 +153,28 @@ It writes `simulation/results/cassette_telemetry_io_v1.csv` and `.json` for 20-o
 - Hardware-in-the-loop tests or any physical validation.
 
 These remain explicit next integration tasks. No claim of physical readiness or functional safety is made by V1.
+
+## Synchronous vehicle mission runtime
+
+`VehicleMissionRuntime` now owns one complete synchronous cycle:
+
+1. Read a fresh telemetry snapshot from `MissionTelemetryCollector`.
+2. Refuse to call `VehicleMissionSupervisor.step` when collection is incomplete, invalid or stale.
+3. When telemetry is healthy, advance the mission supervisor exactly once with the new `MissionFeedback`.
+4. Dispatch the current four-cassette outputs and require all acknowledgements before considering any paired drive output.
+5. Dispatch the paired wheel command only when `MissionStep.drive_permit` is true; otherwise dispatch a separately validated zero-wheel-speed request.
+6. Latch runtime faults on invalid telemetry, mission exceptions, cassette output failures, paired-drive failures or a mission fault. No automatic restart or reuse of an old feedback snapshot is allowed.
+
+`runtime.start(preflight_verified=True)` forwards the explicit preflight request only after the mission's localization and paired-link monitors report healthy. The runtime, telemetry collector and both actuator gateways must share the same monotonic clock object and command epoch. `runtime.step(dt_s, ...)` executes one bounded cycle; the caller owns the actual scheduling rate and must measure execution time/jitter against the real devices before hardware use.
+
+When telemetry becomes invalid, the runtime does not advance the mission. It preserves the last cassette deployment/height/lock commands, forces the holding-brake request true, sets the cassette software-stop request true, and attempts a zero-wheel-speed command to both platforms. The drive gateway's dedicated `dispatch_stop` path can attempt that zero-speed request even after its normal dispatch path has latched a fault; a successful stop acknowledgement does not clear the fault. Cassette output faults already trigger a best-effort stop request to all four axes inside the cassette gateway. Any failed stop attempt remains a fault and requires separate inspection/recovery.
+
+This is still a synchronous host-side orchestration layer. It does not provide hard real-time scheduling, atomic multi-device writes, a physical stop guarantee, an independent E-stop circuit, power-loss behavior, a certified watchdog or a safety-rated control function. The caller must not continue using a faulted runtime instance; create a new one only after the required physical inspection and separately verified subsystem recovery.
+
+Run its fake-adapter tests:
+
+```bash
+python3 -m pytest -q tests/test_hardware_runtime.py
+```
+
+The tests exercise healthy startup, preflight gating, normal motion dispatch, stale telemetry, collector exceptions, cassette output failure and compensating stops, paired-wheel acknowledgement failure and active E-stop propagation. They are software integration tests only.
