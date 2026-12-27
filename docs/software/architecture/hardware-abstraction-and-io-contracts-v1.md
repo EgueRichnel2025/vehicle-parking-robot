@@ -178,3 +178,14 @@ python3 -m pytest -q tests/test_hardware_runtime.py
 ```
 
 The tests exercise healthy startup, preflight gating, normal motion dispatch, stale telemetry, collector exceptions, cassette output failure and compensating stops, paired-wheel acknowledgement failure and active E-stop propagation. They are software integration tests only.
+
+## Runtime cycle deadline supervision
+
+`VehicleMissionRuntime` now accepts `max_cycle_gap_s` (default `0.1 s`) and
+checks the shared monotonic clock before collecting telemetry on every cycle.
+After the first cycle, a non-advancing clock, invalid timestamp, clock read
+failure, or inter-cycle gap above the configured limit latches the runtime
+before the mission advances. The runtime then attempts the existing
+best-effort cassette hold/stop and paired zero-wheel dispatch. The caller must
+still schedule cycles at a measured bounded rate; this software check is not
+a real-time operating-system guarantee, motor watchdog, or safety-rated stop.
