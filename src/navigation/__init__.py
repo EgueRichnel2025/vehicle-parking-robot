@@ -3,6 +3,7 @@
 
 from .pose_tracking import MecanumPoseController, PoseTrackingLimits, PoseTrackingResult
 from .waypoint_path import PathState, PoseWaypoint, WaypointPathController, WaypointPathStep
+from .localization import LocalizationConfig, LocalizationReading, PlanarLocalizationFilter
 
 __all__ = [
     "MecanumPoseController",
@@ -12,4 +13,7 @@ __all__ = [
     "PoseWaypoint",
     "WaypointPathController",
     "WaypointPathStep",
+    "LocalizationConfig",
+    "LocalizationReading",
+    "PlanarLocalizationFilter",
 ]
