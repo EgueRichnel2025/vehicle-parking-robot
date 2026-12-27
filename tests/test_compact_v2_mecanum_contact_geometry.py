@@ -92,3 +92,52 @@ def test_calculated_current_ligament_matches_independent_blender_validation_repo
         report["system_summary"]["minimum_side_plate_hole_edge_ligament_mm"],
         abs=1e-5,
     )
+
+
+def test_flange_relocation_sweep_quantifies_clearance_and_ligament_tradeoff():
+    from src.mobility import compact_v2_mecanum_flange_relocation_sweep
+
+    report = compact_v2_mecanum_flange_relocation_sweep()
+    assert report["status"] == "GEOMETRIC_SENSITIVITY_ONLY_NOT_A_ROLLER_AXIS_DESIGN"
+    assert report["candidate_count"] == 52
+    assert report["roller_axis_alignment_validated"] is False
+    assert report["physical_contact_validation"] is False
+    thresholds = report["clearance_thresholds"]
+    assert [row["tread_radial_clearance_mm"] for row in thresholds] == [0.5, 1.0, 1.5, 2.0]
+    assert [row["minimum_inward_hole_centre_shift_mm"] for row in thresholds] == pytest.approx([
+        3.0104085, 3.5104085, 4.0104085, 4.5104085,
+    ], abs=1e-5)
+    for row in thresholds:
+        assert row["minimum_shift_is_within_6mm_sweep"] is True
+    candidates = report["candidates"]
+    assert len(candidates) == 52
+    assert all(
+        row["meets_3mm_geometric_ligament"]
+        == (row["minimum_hole_edge_ligament_mm"] >= 3.0)
+        for row in candidates
+    )
+
+
+def test_flange_relocation_sensitivity_rejects_two_naive_axis_geometry_routes():
+    from src.mobility import compact_v2_mecanum_flange_relocation_sweep
+
+    report = compact_v2_mecanum_flange_relocation_sweep()
+    routes = report["axis_geometry_sensitivity"]
+    assert len(routes) == 4
+    first = routes[0]
+    assert first["centreline_only"]["required_inward_centreline_shift_mm"] == pytest.approx(
+        3.6632993, abs=1e-5,
+    )
+    assert first["centreline_only"]["resulting_tread_radius_mm_if_midspan_roller_radius_is_unchanged"] == pytest.approx(
+        40.5367007, abs=1e-5,
+    )
+    assert first["centreline_only"]["required_midspan_roller_radius_mm_to_retain_current_tread_radius"] == pytest.approx(
+        12.6632993, abs=1e-5,
+    )
+    assert first["side_plate_axial_position_only"]["required_inward_plate_centre_shift_mm"] == pytest.approx(
+        6.0911411, abs=1e-5,
+    )
+    assert first["side_plate_axial_position_only"]["roller_core_overlap_mm_if_current_roller_width_is_retained"] == pytest.approx(
+        6.0911411, abs=1e-5,
+    )
+    assert all(row["neither_route_is_cad_validated"] for row in routes)

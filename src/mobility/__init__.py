@@ -48,6 +48,7 @@ from .compact_v2_mecanum_geometry import (
     MECANUM_SIDE_PLATE_OUTER_RADIUS_MM,
     MECANUM_SIDE_PLATE_THICKNESS_MM,
     compact_v2_mecanum_contact_geometry_audit,
+    compact_v2_mecanum_flange_relocation_sweep,
 )
 
 __all__ += [
@@ -59,4 +60,5 @@ __all__ += [
     "MECANUM_ROLLER_SKEW_ANGLE_DEG", "MECANUM_ROLLER_Y_HALF_SPAN_MM",
     "MECANUM_SIDE_PLATE_OUTER_RADIUS_MM", "MECANUM_SIDE_PLATE_THICKNESS_MM",
     "compact_v2_mecanum_contact_geometry_audit",
+    "compact_v2_mecanum_flange_relocation_sweep",
 ]
