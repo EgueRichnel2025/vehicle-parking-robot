@@ -135,6 +135,29 @@ provisional 44.2 mm radius, ideal minimum-norm force allocation, zero yaw
 moment demand, modeled mission trajectory and configured friction assumptions;
 they are not motor-sizing approvals.
 
+The audit also accumulates per-wheel duty statistics over the simulated loaded
+phases (`TRANSPORT` and `WAIT_FOR_PARKING_SURFACE`): peak motor torque, RMS
+motor torque, mean absolute torque, peak/mean absolute speed, peak mechanical
+power and integrated mechanical energy. The accumulator is time-weighted at
+the simulation interval and stores only running sums and extrema. For the
+nominal case it records 126 samples (2.52 s at 20 ms/sample); this is the
+loaded transport window, not the 18.60 s end-to-end mission duration.
+
+For the illustrative 10:1, 0.85-efficiency case, the largest per-wheel peak
+motor torque is about 0.454 N.m and the largest per-wheel RMS torque is about
+0.151 N.m. At 20:1 with the same efficiency, both torque metrics are halved
+while speed doubles; the summed eight-drive mechanical energy remains about
+38.2 J over the same simulated window. At 10:1 and 0.75 efficiency, the
+largest per-wheel peak/RMS torques rise to about 0.514/0.172 N.m and summed
+mechanical energy rises to about 43.3 J.
+
+RMS torque is a load-profile statistic only. It is **not** a winding-temperature
+or continuous-duty rating: no motor torque constant, winding resistance,
+thermal capacity, thermal resistance, cooling airflow, ambient temperature,
+current controller or manufacturer duty curve is available. The short 2.52 s
+loaded window also cannot establish repeated-cycle thermal equilibrium or
+startup/stall capability.
+
 The output-torque conversion currently uses a 44.2 mm scenario radius from
 the mobility profiles. The mechanical packaging study also records a Mecanum
 wheel candidate with an approximately 94 mm outer diameter (47 mm radius).
