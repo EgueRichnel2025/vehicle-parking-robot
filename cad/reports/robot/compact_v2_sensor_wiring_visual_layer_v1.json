@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_sensor_wiring_visual_layer_v1",
+  "status": "VISUAL_SENSOR_AND_WIRING_LAYER_BUILT_PRESENTATION_ONLY",
+  "created_utc": "2026-12-27T16:36:58.021400+00:00",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_platforms_only_v1.blend",
+  "source_scene_sha256": "dc58f8c5c8771c3b6f9a8398a79975cf7667e6b2162a8775f63c7db24ef8e15a",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_sensor_layout_v1.blend",
+  "output_scene_sha256": "e8fa75fa47183b42c8e452647bb67f307ada89f4f04b4a8cc778cc1f0804fd91",
+  "render": "assets/renders/compact_v2_sensor_wiring_visual_layer_v1/compact_v2_sensor_wiring_visual_layer_v1.png",
+  "render_sha256": "7573c34833eec929ee56382c8dc3d793e8a1bcc23b1212c90c19c2a9b01290eb",
+  "detail_render": "assets/renders/compact_v2_sensor_wiring_visual_layer_v1/compact_v2_sensor_wiring_module_detail_v1.png",
+  "detail_render_sha256": "bd4e0d62e1b1eef3cf65f00cbdd8c78ade06a7f09ab46d7b397fa9f406609adc",
+  "source_object_counts_preserved": {
+    "base_cad_objects_before": 56,
+    "base_cad_objects_after": 56,
+    "animated_arm_proxy_objects_before": 32,
+    "animated_arm_proxy_objects_after": 32,
+    "vehicle_body_object_present": true
+  },
+  "visual_layer": {
+    "collection": "Compact_v2_Visual_Sensor_and_Wiring_Proxies",
+    "new_object_count": 82,
+    "mesh_object_count": 72,
+    "cable_curve_count": 8,
+    "technical_camera_count": 2,
+    "role_counts": {
+      "mission_controller_enclosure": 2,
+      "front_rear_range_sensor_envelope": 4,
+      "corner_proximity_sensor_envelope": 8,
+      "sensor_mount_and_guard": 26,
+      "cable_harness_route": 8,
+      "cable_clip": 16,
+      "status_indicator": 2
+    },
+    "platforms": [
+      "Front",
+      "Rear"
+    ]
+  },
+  "arm_proxy_screen": {
+    "method": "positive-volume AABB overlap screen between solid sensor/enclosure/guard visual proxies and animated arm proxy meshes",
+    "tested_frames": [
+      1,
+      46,
+      91,
+      136,
+      181
+    ],
+    "results": [
+      {
+        "frame": 1,
+        "solid_visual_arm_aabb_overlap_count": 0,
+        "overlap_pairs": []
+      },
+      {
+        "frame": 46,
+        "solid_visual_arm_aabb_overlap_count": 0,
+        "overlap_pairs": []
+      },
+      {
+        "frame": 91,
+        "solid_visual_arm_aabb_overlap_count": 0,
+        "overlap_pairs": []
+      },
+      {
+        "frame": 136,
+        "solid_visual_arm_aabb_overlap_count": 0,
+        "overlap_pairs": []
+      },
+      {
+        "frame": 181,
+        "solid_visual_arm_aabb_overlap_count": 0,
+        "overlap_pairs": []
+      }
+    ],
+    "all_sampled_solid_visual_arm_aabb_checks_clear": true,
+    "cable_curves_included": false
+  },
+  "presentation_only_scope": {
+    "generic_sensor_envelopes_only": true,
+    "selected_sensor_hardware": false,
+    "sensor_field_of_view_or_range_validated": false,
+    "imu_or_localization_performance_validated": false,
+    "electrical_pinout_or_voltage_defined": false,
+    "cable_gauge_or_connector_selected": false,
+    "emc_or_ip_rating_validated": false,
+    "cable_curve_collision_validated": false,
+    "mounting_load_or_structural_validation": false,
+    "manufacturing_release_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "limitations": [
+    "The 2D ranging and proximity modules are generic visual envelopes; no supplier, model, optical performance, acoustic range or field of view is selected.",
+    "The controller/IMU box does not define a processor, PCB, battery, electrical architecture, thermal design or communication interface.",
+    "Cable curves illustrate routing intent only; conductor gauge, connector, pinout, bend-radius requirements, EMC, protection and dynamic strain relief are not validated.",
+    "The sampled AABB check covers solid visual proxies against arm proxies only at five animation frames; it is not a full continuous collision or installation study.",
+    "No wheel encoder is added because the existing axle-to-hub drive continuity remains unresolved in the source platform.",
+    "The layer is not a BOM, detailed CAD design, sensor calibration, manufacturing definition or safety system."
+  ]
+}
