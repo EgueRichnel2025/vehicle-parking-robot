@@ -51,14 +51,23 @@ def surface_screen(first, second):
     return candidates, hits
 
 
+def recalculate_mesh_normals(mesh):
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
 def topology_metrics(obj):
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bm.verts.ensure_lookup_table()
     bm.edges.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
-    boundary_edges = sum(1 for edge in bm.edges if not edge.is_manifold)
-    nonmanifold_edges = sum(1 for edge in bm.edges if not edge.is_manifold or edge.is_wire)
+    boundary_edges = sum(1 for edge in bm.edges if edge.is_boundary)
+    nonmanifold_edges = sum(1 for edge in bm.edges if len(edge.link_faces) > 2 or edge.is_wire)
     components = 0
     unseen = set(bm.verts)
     while unseen:
@@ -111,35 +120,39 @@ def main():
         ring = next((obj for obj in items if "_HUB_RING |" in obj.name), None)
         if ring is None:
             raise RuntimeError(f"Missing hub ring for {(robot, wheel, side)}")
-        operands = [obj for obj in items if obj is not ring]
-        operand_collection = bpy.data.collections.new(f"BOOLEAN OPERANDS | {robot} | {wheel} | {side}")
-        scene.collection.children.link(operand_collection)
-        duplicates = []
-        for original in operands:
+        # The collection-operand boolean left disconnected shells and open edges.
+        # Fuse each arm and its matching pad sequentially after normalizing operand
+        # winding. The alternating order grows one continuous carrier from the hub.
+        operands = sorted(
+            [obj for obj in items if obj is not ring],
+            key=lambda obj: (
+                int(obj.name.split("|")[3].strip()),
+                0 if "_RADIAL_ARM |" in obj.name else 1,
+            ),
+        )
+        recalculate_mesh_normals(ring.data)
+        for index, original in enumerate(operands, 1):
             duplicate = bpy.data.objects.new(original.name + " | UNION OPERAND", original.data.copy())
-            operand_collection.objects.link(duplicate)
+            scene.collection.objects.link(duplicate)
             duplicate.matrix_world = original.matrix_world.copy()
-            duplicates.append(duplicate)
+            recalculate_mesh_normals(duplicate.data)
 
-        bpy.ops.object.select_all(action="DESELECT")
-        ring.select_set(True)
-        bpy.context.view_layer.objects.active = ring
-        modifier = ring.modifiers.new(name="FUSE_RING_ARMS_AND_PADS", type="BOOLEAN")
-        modifier.operation = "UNION"
-        modifier.solver = "EXACT"
-        modifier.operand_type = "COLLECTION"
-        modifier.collection = operand_collection
-        bpy.context.view_layer.update()
-        result = bpy.ops.object.modifier_apply(modifier=modifier.name)
-        if "FINISHED" not in result:
-            raise RuntimeError(f"Boolean union did not finish for {(robot, wheel, side)}: {result}")
-
-        for duplicate in duplicates:
+            bpy.ops.object.select_all(action="DESELECT")
+            ring.select_set(True)
+            bpy.context.view_layer.objects.active = ring
+            modifier = ring.modifiers.new(name=f"FUSE_COMPONENT_{index:02d}", type="BOOLEAN")
+            modifier.operation = "UNION"
+            modifier.solver = "EXACT"
+            modifier.operand_type = "OBJECT"
+            modifier.object = duplicate
+            bpy.context.view_layer.update()
+            result = bpy.ops.object.modifier_apply(modifier=modifier.name)
             bpy.data.objects.remove(duplicate, do_unlink=True)
-        bpy.data.collections.remove(operand_collection)
-        for original in items:
-            if original is not ring:
-                bpy.data.objects.remove(original, do_unlink=True)
+            if "FINISHED" not in result:
+                raise RuntimeError(f"Boolean union did not finish for {(robot, wheel, side, index)}: {result}")
+
+        for original in operands:
+            bpy.data.objects.remove(original, do_unlink=True)
 
         old_name = ring.name
         ring.name = f"{MONOBLOCK_PREFIX} | {robot} | {wheel} | {side}"
@@ -149,6 +162,7 @@ def main():
         ring["topology_role"] = "FUSED_EXTERNAL_SPIDER_MONOBLOCK_PROXY"
         ring["study_status"] = "PACKAGING_AND_TOPOLOGY_SCREEN_ONLY_NOT_STRUCTURAL"
         ring["source_component_count"] = 19
+        ring["boolean_union_method"] = "SEQUENTIAL_EXACT_OBJECT_UNION_WITH_NORMAL_RECALCULATION"
         ring["physical_component"] = False
         ring["carrier_load_path_validated"] = False
         ring["bearing_selected"] = False
