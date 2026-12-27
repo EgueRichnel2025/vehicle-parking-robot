@@ -2617,3 +2617,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - À R0.401, jeu minimal au contre-alésage 2,4508 mm, ligament radial externe 5,0237 mm et interne 12,2237 mm. Le critère limitant est la proximité d'une ouverture, pas ces trois enveloppes. Le seuil R0.401/0.402 est un résultat d'échantillonnage et n'est ni une tolérance ni une valeur de production.
 - Aucun nouveau .blend n'est créé, la scène source reste inchangée. Ajout d'un rapport de frontière, d'un script reproductible, de tests et d'une note mécanique ; ROB-02 reste BLOCKED, l'architecture de locomotion et les interfaces d'entraînement n'étant pas arrêtées ni qualifiées.
 
+
+## 2026-12-27 — Sensibilité positionnelle du pourtour de clé Mecanum compact V2
+
+- Reprise de l'audit de sensibilité interrompu : scène source inchangée, hachage SHA-256 traçable, 16 plaques latérales et 144 sites dans chacun des cinq cas et trois rayons testés.
+- Résultats : nominal 144/144 pour R0,350, R0,400 et R0,401 mm ; radial +0,05 mm : 0/144, 88/144, 0/144 ; radial −0,05 mm : 0/144, 144/144, 0/144 ; tangentiel +0,05 mm : 0/144, 128/144, 0/144 ; tangentiel −0,05 mm : 0/144, 120/144, 0/144.
+- Les offsets sont des sondes géométriques de l'enveloppe échantillonnée par rapport au maillage nominal ; ils ne déplacent ni les corps CAO ni un assemblage réel et ne constituent pas une tolérance de fabrication.
+- Point de vigilance corrigé dans le rapport : jeux de contre-alésage et ligaments radiaux hérités du calcul de base aux centres nominaux ; ils ne sont pas recalculés pour l'enveloppe décalée.
+- Ajout du rapport, du script reproductible, de six tests et d'une note mécanique. ROB-02 reste BLOCKED ; aucune sélection de rayon, tolérance, validation structurelle, fabrication ou opération chargée n'est revendiquée.
