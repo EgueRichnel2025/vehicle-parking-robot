@@ -33,3 +33,8 @@ The explanatory suspension labels are also hidden. Robot geometry and placement 
 ## Scope and limitations
 
 This is a presentation-only visibility change. It does not change the parking robot's mechanical design, collision results, clearances, or physical validation. The hidden proxies remain available in the original technical scene; the presentation copy should not be used as a collision-validation scene.
+
+
+## Sensor layout derivative
+
+A separate derivative now adds a presentation-only sensor, enclosure, guard and cable-curve layer: `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_sensor_layout_v1.blend`. The original platforms-only scene remains unchanged. See `docs/mechanical/compact-v2-sensor-wiring-visual-layer-v1.md` for its inventory, sampled proxy checks and limitations.

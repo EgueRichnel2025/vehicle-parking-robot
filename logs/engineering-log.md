@@ -2593,3 +2593,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Ajout du rapport `simulation/results/compact_v2_v5_v8_interface_disposition_v1.json`, du script d'audit en lecture seule, de sept tests ciblés et d'une note mécanique. La disposition interdit explicitement l'adaptateur V8→V5 tant que P1 n'a pas fourni le membre V5 réel et ses datums. Toutes les autorisations de fit, structure, FEA, fabrication, mouvement chargé et levage restent fausses.
 - Suite complète du dépôt après ajout de l'audit : **2 138 tests passés** ; cinq CSV historiques restaurés et `git diff --check` propre.
 
+## 2026-12-27 — Couche visuelle capteurs et faisceaux pour compact V2
+
+- Reprise du task register : ROB-05 était TODO et pouvait avancer comme livrable de présentation indépendant des entrées physiques P1. Lecture de la scène présentation d'origine et vérification de ses collections base CAD (56 objets) et bras animés (32 objets).
+- Création d'une scène dérivée `elantra_se_2025_robot_presentation_sensor_layout_v1.blend` sans modifier la scène source. Une collection distincte contient 2 boîtiers de commande/IMU, 4 enveloppes de télémètres avant/arrière, 8 capteurs de proximité, des protections/supports, 8 courbes de faisceau, 16 clips et 2 indicateurs. Les courbes représentent un routage visuel seulement.
+- Ajout de deux rendus : vue globale des deux modules et vue rapprochée d'un module. Le contrôle AABB des maillages de capteurs/boîtiers/protections contre les bras proxies ne trouve aucun recouvrement sur les frames 1, 46, 91, 136 et 181. Les courbes de câbles sont explicitement hors périmètre de ce contrôle.
+- Les nouveaux objets sont marqués `VISUAL_PROXY_ONLY`. Aucun matériel, fournisseur, champ de vision, brochage, connecteur, tension, calibre de conducteur, indice IP, montage, résistance ou fonction de sécurité n'est sélectionné. Aucun codeur de roue n'est ajouté puisque la continuité axe–moyeu reste bloquée.
+- ROB-05 passe à `PARTIAL`, pas DONE. Ajout d'une note mécanique, d'un rapport JSON, d'un générateur Blender et de tests ; le jalon P1 de métrologie/charges et les autres blocages ne sont pas modifiés.
+- Réouverture indépendante de la scène .blend : 82 objets dans la collection ajoutée (80 proxies, 72 maillages, 8 courbes, 2 caméras), statut proxy présent pour chaque objet visuel, aucun changement des 56 objets base CAD et 32 bras animés ; toutes les assertions du validateur passent. ROB-05 reste PARTIAL.
+

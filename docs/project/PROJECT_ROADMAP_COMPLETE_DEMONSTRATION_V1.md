@@ -118,7 +118,8 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 - [ ] Modéliser les deux modules/plateformes et leur synchronisation de mission.
 - [ ] Intégrer les mécanismes de levage déjà étudiés : vis, écrous, cales, galets, bras et rouleaux.
 - [ ] Ajouter moteurs, réducteurs, courroie ou arbre commun comme modèles représentatifs.
-- [ ] Ajouter les capteurs, boîtiers, protections et éléments visibles nécessaires à la compréhension.
+- [x] Ajouter une première couche visuelle de capteurs, boîtiers, protections et chemins de câbles génériques pour les deux plateformes.
+- [ ] Sélectionner les capteurs et équipements réels, définir l'architecture électrique et valider les montages et le routage dynamique des câbles.
 - [ ] Construire les assemblages et vérifier les degrés de liberté.
 - [ ] Créer des vues éclatées et des vues rapprochées.
 - [ ] Documenter les composants non dimensionnés et les volumes provisoires.
@@ -128,6 +129,8 @@ Le modèle assemblé du robot et du véhicule, leur intégration, la scène de p
 L'audit d'entrée P1 est consigné dans `docs/mechanical/compact-v2-lift-p1-input-readiness-v1.md` et `simulation/results/compact_v2_lift_p1_input_readiness_v1.json` : 0/17 mesures du membre hôte, masse exacte et charge maximale du véhicule non vérifiées, réactions roue non mesurées, et cas de charge historiques non transférables au bras latéral sans réconciliation.
 
 Le P2 V5/V8 est maintenant dispositionné dans `docs/mechanical/compact-v2-v5-v8-interface-disposition-v1.md` et `simulation/results/compact_v2_v5_v8_interface_disposition_v1.json`. Le chevauchement selle/cordons est supprimé sous le seuil numérique dans une variante V8 isolée et réouverte indépendamment, mais l'accès et les trois séquences rectilignes testées restent bloqués. Surtout, le V5 nominal est un U ouvert 54 × 16 × 2 mm, alors que V8 suppose un RHS fermé 76 × 88 × 4,5 mm : aucun adaptateur ni transfert direct n'est retenu. P2 n'est donc pas une intégration terminée ; toute interface propre au V5 attend la métrologie P1.
+
+La tâche ROB-05 dispose maintenant d'une couche visuelle dans `cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_sensor_layout_v1.blend`, avec rapport `cad/reports/robot/compact_v2_sensor_wiring_visual_layer_v1.json`, réouverture indépendante `cad/reports/robot/compact_v2_sensor_wiring_visual_layer_v1_validation.json` et deux rendus de présentation. Ce sont des enveloppes génériques non sélectionnées ; le task register conserve ROB-05 à `PARTIAL` jusqu'à la sélection matérielle, au schéma électrique et à la validation des câbles.
 
 **Critère de fin :** deux plateformes complètes, assemblées, animables et sans interférences géométriques non prévues.
 
