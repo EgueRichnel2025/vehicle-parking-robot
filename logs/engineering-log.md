@@ -2625,3 +2625,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les offsets sont des sondes géométriques de l'enveloppe échantillonnée par rapport au maillage nominal ; ils ne déplacent ni les corps CAO ni un assemblage réel et ne constituent pas une tolérance de fabrication.
 - Point de vigilance corrigé dans le rapport : jeux de contre-alésage et ligaments radiaux hérités du calcul de base aux centres nominaux ; ils ne sont pas recalculés pour l'enveloppe décalée.
 - Ajout du rapport, du script reproductible, de six tests et d'une note mécanique. ROB-02 reste BLOCKED ; aucune sélection de rayon, tolérance, validation structurelle, fabrication ou opération chargée n'est revendiquée.
+
+## 2026-12-27 — Audit d'épaisseur locale des reliefs de mortaise Mecanum R0,402 mm
+
+- Nouvelle vérification au-delà du support de face : lancer de rayon depuis la face opposée vers le plan de contact sur les 16 plaques et 9 bouches par plaque (144 régions), sur la zone du relief située hors de la mortaise principale inchangée.
+- 335 440 échantillons : 104/144 régions ont au moins un point avec épaisseur ≤0,402 mm, ce qui signale un risque de percement pour un relief uniforme de cette profondeur ; 112/144 régions sont sous le seuil exploratoire épaisseur ≥0,552 mm (0,402 mm de profondeur + 0,15 mm de fond). Ce fond de 0,15 mm est une marge d'analyse uniquement, pas une exigence qualifiée.
+- Sur le site 3, le retrait de coin de 0,10 mm de la scène expérimentale ne résout pas l'épaisseur : minimum 0,0520 mm, et le validateur indépendant ne retrouve aucun fond sur le rayon local dans les 16 interfaces. Un essai diagnostic de 0,85 mm monte le minimum à 0,5756 mm, mais sa diagonale traverse l'enveloppe de l'angle de mortaise principale ; il n'est pas retenu et aucun test d'interférence clé/mortaise ne le valide.
+- Le rayon racine R0,402 reste indépendantement ray-verifié sur 144/144 clés, mais cela ne valide pas les fonds de relief. Le candidat site3 V1 est marqué rejeté ; aucun rayon ou relief n'est sélectionné.
+- Ajout d'un audit Blender en lecture seule, de son rapport, d'un test ciblé et d'une note mécanique. La scène source n'a pas changé. ROB-02 reste BLOCKED ; aucune autorisation structurelle, fabrication ou opération chargée.
