@@ -31,7 +31,7 @@ from src.hardware import (
     TimedReading,
     VehicleMissionRuntime,
 )
-from src.mobility import WheelSpeeds
+from src.mobility import WheelSpeeds, compact_v2_mecanum_contact_geometry_audit
 from src.simulation import (
     MecanumDriveConfig,
     MecanumDriveDutyAccumulator,
@@ -642,8 +642,9 @@ def run_audit() -> dict[str, object]:
             "wheel_force_allocation": "minimum-norm solution dual to the 45-degree Mecanum kinematic matrix over all eight wheel rows; front/rear platform origins use the candidate support axle coordinates",
             "yaw_moment_demand_nm": 0.0,
             "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
-            "wheel_output_torque": "equivalent wheel output torque is estimated as the absolute generalized wheel effort times the 44.2 mm scenario wheel radius; no motor-shaft torque limit is configured",
+            "wheel_output_torque": "equivalent wheel output torque uses the conditional 44.2 mm roller-tread scenario radius; the 47 mm annular side-plate rim currently protrudes 2.8 mm, so effective rolling contact is not established and no motor-shaft torque limit is configured",
             "wheel_radius_m_assumption": TRACTION_CONFIG.platform_geometry.wheel_radius_m,
+            "mecanum_contact_geometry_audit": compact_v2_mecanum_contact_geometry_audit(),
             "platform_half_length_m_assumption": TRACTION_CONFIG.platform_geometry.half_length_m,
             "platform_half_width_m_assumption": TRACTION_CONFIG.platform_geometry.half_width_m,
             "max_wheel_output_torque_nm": TRACTION_CONFIG.max_wheel_output_torque_nm,
@@ -665,7 +666,8 @@ def run_audit() -> dict[str, object]:
             "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
             "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
             "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
-            "Robot self-mass, roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+            "Robot self-mass, resolved roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+            "The current Mecanum CAD side-plate rims protrude 2.8 mm beyond the roller tread envelope; the 44.2 mm rolling-radius input is conditional and effective floor contact is not geometrically established.",
             "The motor-side envelope is an ideal ratio/efficiency conversion only; motor current, voltage, thermal duty, acceleration torque, regenerative behavior and gearbox ratings are not modeled.",
             "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
             "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",

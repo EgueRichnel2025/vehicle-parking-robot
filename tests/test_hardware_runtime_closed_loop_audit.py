@@ -182,3 +182,10 @@ def test_closed_loop_drive_duty_reports_rms_torque_and_energy_per_wheel():
         and wheel["mechanical_energy_j"] > 0.0
         for wheel in baseline["wheel_duty"]
     )
+
+
+def test_closed_loop_traction_results_carry_the_unresolved_mecanum_contact_geometry_gate():
+    audit = AUDIT_RESULT["load_and_traction_model"]["mecanum_contact_geometry_audit"]
+    assert audit["status"] == "BLOCKED_SIDE_PLATE_RIM_EXCEEDS_ROLLER_TREAD_ENVELOPE"
+    assert audit["side_plate_radial_protrusion_mm"] == pytest.approx(2.8)
+    assert audit["effective_rolling_radius_confirmed"] is False
