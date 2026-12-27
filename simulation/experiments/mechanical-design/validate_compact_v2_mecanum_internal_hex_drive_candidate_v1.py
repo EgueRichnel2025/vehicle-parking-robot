@@ -194,8 +194,9 @@ def main():
         head_top_y = y_min if side == "LEFT" else y_max
         centre_x = float(bolt.get("centre_x_mm"))
         centre_z = float(bolt.get("centre_z_mm"))
-        wheel_outboard_sign = 1.0 if wheel.endswith("left") else -1.0
-        vehicle_outboard_axis = Vector((0.0, wheel_outboard_sign, 0.0))
+        # face_side, not the wheel-position token, identifies the physical side of the chassis.
+        vehicle_outboard_sign = 1.0 if side == "LEFT" else -1.0
+        vehicle_outboard_axis = Vector((0.0, vehicle_outboard_sign, 0.0))
         head_face_normal = (
             bolt.matrix_world.to_3x3() @ Vector((0.0, -inward_sign, 0.0))
         ).normalized()
@@ -350,7 +351,7 @@ def main():
         "status": (
             "INDEPENDENT_REOPEN_VALIDATION_PASSED_INTERNAL_HEX_GEOMETRY_AND_SAMPLED_TOOL_CORRIDOR"
             if all_pass else
-            "INTERNAL_HEX_GEOMETRY_PASSED_BUT_TOOL_ACCESS_BLOCKED_ON_INBOARD_FACING_INTERFACES"
+            "INTERNAL_HEX_GEOMETRY_PASSED_BUT_TOOL_ACCESS_BLOCKED_ON_8_OF_16_INTERFACES"
         ),
         "source_scene": str(SCENE.relative_to(ROOT)),
         "counts": {
@@ -384,7 +385,7 @@ def main():
             "hypothetical_bit_circumradius_mm": BIT_AF_MM / math.sqrt(3.0),
         },
         "drive_face_orientation": {
-            "reference": "vehicle width axis is world Y; left wheels are positive Y and right wheels are negative Y",
+            "reference": "vehicle width axis is world Y; LEFT face roots are on positive Y and RIGHT face roots are on negative Y; wheel_position labels locate the wheel along the chassis and do not determine lateral outboard direction",
             "heads_facing_vehicle_outboard": facing_outboard_count,
             "heads_facing_vehicle_inboard": facing_inboard_count,
             "orientation_rows": drive_orientation_rows,

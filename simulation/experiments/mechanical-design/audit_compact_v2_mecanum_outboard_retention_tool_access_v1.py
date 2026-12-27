@@ -128,7 +128,8 @@ def main():
         interfaces.setdefault(interface, {"nuts": 0, "rays": 0, "hits": 0})
         interfaces[interface]["nuts"] += 1
 
-        outboard_sign = 1.0 if wheel.endswith("left") else -1.0
+        # The lateral vehicle side is encoded by face_side, not wheel_position.
+        outboard_sign = 1.0 if side == "LEFT" else -1.0
         outward_axis = Vector((0.0, outboard_sign, 0.0))
         local_y_axis = (nut.matrix_world.to_3x3() @ Vector((0.0, 1.0, 0.0))).normalized()
         orientation_dot = float(local_y_axis.dot(outward_axis))
