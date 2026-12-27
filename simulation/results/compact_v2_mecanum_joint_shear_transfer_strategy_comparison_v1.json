@@ -1,0 +1,564 @@
+{
+  "audit": "compact_v2_mecanum_joint_shear_transfer_strategy_comparison_v1",
+  "status": "PARAMETRIC_LOAD_TRANSFER_ARCHITECTURE_COMPARISON_NOT_STRUCTURAL",
+  "sources": {
+    "torque_demand": "simulation/results/compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1.json",
+    "v4_contact_geometry": "simulation/results/compact_v2_mecanum_captive_nut_contact_load_path_geometry_v1.json"
+  },
+  "baseline": {
+    "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+    "single_face_nine_fastener_group_max_shear_n": 17.654407813264495,
+    "fastener_shank_radial_clearance_mm": 0.10000000000000009,
+    "plate_monoblock_nominal_bearing_area_mean_mm2": 1763.635241668494,
+    "wheel_torque_limit_configured": false,
+    "torque_interpretation": "Nominal closed-loop simulated traction demand only; not a motor/reducer rating, stall torque or verified upper bound."
+  },
+  "method": {
+    "friction_model": "T = mu * N_total * r_effective; required N_total = T/(mu*r_effective).",
+    "key_model": "T = n_keys * F_tangential_per_key * r_key; equal key load share is an idealized assumption.",
+    "units": "N, mm, N*m",
+    "scenario_axes_only": true,
+    "no_contact_pressure_distribution_or_elasticity_modelled": true
+  },
+  "scenario_axes": {
+    "friction_coefficients": [
+      0.08,
+      0.12,
+      0.2,
+      0.3
+    ],
+    "effective_friction_radii_mm": [
+      20.0,
+      25.0,
+      30.0,
+      35.0
+    ],
+    "key_counts": [
+      1,
+      2,
+      4
+    ],
+    "key_pitch_radii_mm": [
+      20.0,
+      25.0,
+      30.0,
+      35.0
+    ],
+    "torque_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "warning": "All values are sensitivity variables, not measured properties, selected geometry, design allowables or safety factors."
+  },
+  "scenarios": [
+    {
+      "torque_multiplier": 1.0,
+      "applied_moment_nm": 3.854965386612314,
+      "friction_clamp_sensitivity": [
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 2409.353366632696
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1927.482693306157
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 1606.2355777551309
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 1376.7733523615407
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 1606.2355777551309
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1284.9884622041047
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 1070.8237185034207
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 917.8489015743604
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 963.7413466530785
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 770.9930773224628
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 642.4942311020524
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 550.7093409446163
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 642.4942311020524
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 513.9953848816418
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 428.3294874013682
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 367.1395606297442
+        }
+      ],
+      "positive_key_sensitivity": [
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 192.7482693306157
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 154.19861546449255
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 128.49884622041046
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 110.14186818892325
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 96.37413466530785
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 77.09930773224627
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 64.24942311020523
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 55.07093409446163
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 48.187067332653925
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 38.54965386612314
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 32.124711555102614
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 27.535467047230814
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 1.5,
+      "applied_moment_nm": 5.782448079918471,
+      "friction_clamp_sensitivity": [
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 3614.0300499490445
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 2891.2240399592356
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 2409.3533666326966
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 2065.160028542311
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 2409.3533666326966
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1927.482693306157
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 1606.235577755131
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 1376.7733523615407
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 1445.6120199796178
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1156.4896159836942
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 963.7413466530785
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 826.0640114169245
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 963.7413466530785
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 770.9930773224628
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 642.4942311020524
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 550.7093409446163
+        }
+      ],
+      "positive_key_sensitivity": [
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 289.12240399592355
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 231.29792319673885
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 192.7482693306157
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 165.2128022833849
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 144.56120199796177
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 115.64896159836943
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 96.37413466530785
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 82.60640114169244
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 72.28060099898089
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 57.82448079918471
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 48.187067332653925
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 41.30320057084622
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 2.0,
+      "applied_moment_nm": 7.709930773224628,
+      "friction_clamp_sensitivity": [
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 4818.706733265392
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 3854.965386612314
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 3212.4711555102617
+        },
+        {
+          "assumed_friction_coefficient": 0.08,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 2753.5467047230813
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 3212.4711555102617
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 2569.9769244082095
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 2141.6474370068413
+        },
+        {
+          "assumed_friction_coefficient": 0.12,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 1835.6978031487208
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 1927.482693306157
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1541.9861546449256
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 1284.9884622041047
+        },
+        {
+          "assumed_friction_coefficient": 0.2,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 1101.4186818892326
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 20.0,
+          "required_total_clamp_normal_force_n": 1284.9884622041047
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 25.0,
+          "required_total_clamp_normal_force_n": 1027.9907697632837
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 30.0,
+          "required_total_clamp_normal_force_n": 856.6589748027365
+        },
+        {
+          "assumed_friction_coefficient": 0.3,
+          "assumed_effective_friction_radius_mm": 35.0,
+          "required_total_clamp_normal_force_n": 734.2791212594884
+        }
+      ],
+      "positive_key_sensitivity": [
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 385.4965386612314
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 308.3972309289851
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 256.9976924408209
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 1,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 220.2837363778465
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 192.7482693306157
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 154.19861546449255
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 128.49884622041046
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 2,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 110.14186818892325
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 20.0,
+          "tangential_force_per_key_n": 96.37413466530785
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 25.0,
+          "tangential_force_per_key_n": 77.09930773224627
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 30.0,
+          "tangential_force_per_key_n": 64.24942311020523
+        },
+        {
+          "assumed_number_of_equally_loaded_keys": 4,
+          "assumed_key_pitch_radius_mm": 35.0,
+          "tangential_force_per_key_n": 55.07093409446163
+        }
+      ]
+    }
+  ],
+  "architecture_comparison": {
+    "friction_clamp": {
+      "advantages": [
+        "No additional shear-lug cutouts or key-root geometry if the existing flat interface is retained.",
+        "Potentially distributes torque over a broad interface when contact pressure and preload are controlled."
+      ],
+      "dependencies": [
+        "Verified fastener preload and retention",
+        "Measured/qualified friction coefficient and surface condition",
+        "Effective pressure-weighted friction radius",
+        "Joint stiffness, separation/prying and preload-loss assessment"
+      ],
+      "failure_modes_to_check": [
+        "Interface slip",
+        "Preload loss",
+        "Fretting",
+        "Local crushing or separation",
+        "Fastener tension and fatigue"
+      ]
+    },
+    "positive_shear_key": {
+      "advantages": [
+        "Transfers torque by flank bearing after engagement rather than relying solely on friction.",
+        "Can provide a defined geometric shear path if key fit and backing are controlled."
+      ],
+      "dependencies": [
+        "Actual free placement zone and key engagement depth",
+        "Key-root and receiving-pocket net section",
+        "Bearing area, edge distance and local bending",
+        "Fit/tolerance, backlash, load sharing and assembly access"
+      ],
+      "failure_modes_to_check": [
+        "Key shear",
+        "Flank bearing/crushing",
+        "Root bending",
+        "Pocket tear-out/net-section failure",
+        "Impact from backlash and fatigue"
+      ]
+    }
+  },
+  "geometry_findings": {
+    "v4_has_positive_plate_to_monoblock_shear_key": false,
+    "existing_m3_shanks_are_initial_positive_shear_keys": false,
+    "m3_hole_bearing_requires_clearance_takeup": true,
+    "m3_nominal_radial_clearance_mm": 0.10000000000000009,
+    "candidate_key_geometry_screened": false,
+    "reason": "No key geometry has yet been proven clear of the 144 fastener/nut pockets, side-plate openings, roller/tread envelope and local minimum sections."
+  },
+  "decision": {
+    "preferred_architecture_for_next_geometry_study": "integral_positive_shear_key_candidate_with_clamp_fasteners_retained_for_joint_closure",
+    "why": "A positive feature can remove friction as the sole in-plane torque-transfer mechanism; the existing M3 group can still close the stack. This is a concept direction only, not a selected or qualified design.",
+    "friction_only_rejected": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  },
+  "limitations": [
+    "The upstream wheel torque is a simulated nominal-mission peak and no configured wheel torque ceiling exists.",
+    "Friction sensitivity assumes a single equivalent effective radius and does not integrate an actual pressure distribution.",
+    "Positive-key sensitivity assumes equal load sharing and does not include local stress concentration, compliance or contact sequence.",
+    "The assumed radii and key counts are scenario axes only; no available CAD envelope has been certified for them.",
+    "No material, allowable, preload, friction coefficient, key dimensions, fastener grade or fatigue duty has been selected.",
+    "No structural capacity, safety factor, loaded operation, manufacturing or structural release is authorized."
+  ]
+}
