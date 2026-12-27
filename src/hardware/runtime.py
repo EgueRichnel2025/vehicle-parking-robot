@@ -55,6 +55,7 @@ class VehicleMissionRuntime:
         drive_gateway: DualPlatformDriveGateway,
         *,
         command_epoch: int = 0,
+        max_cycle_gap_s: float = 0.1,
     ) -> None:
         if telemetry.ports.clock is not drive_gateway.clock:
             raise ValueError("telemetry collector and drive gateway must share one monotonic clock")
@@ -68,6 +69,10 @@ class VehicleMissionRuntime:
         self.cassette_gateway = cassette_gateway
         self.drive_gateway = drive_gateway
         self.command_epoch = command_epoch
+        self.max_cycle_gap_s = float(max_cycle_gap_s)
+        if not math.isfinite(self.max_cycle_gap_s) or self.max_cycle_gap_s <= 0.0:
+            raise ValueError("max_cycle_gap_s must be finite and greater than zero")
+        self._last_cycle_at_s: float | None = None
         self.status = RuntimeStatus.RUNNING
         self.fault_reason = ""
         self._cycle_sequence = 0
@@ -151,6 +156,34 @@ class VehicleMissionRuntime:
             assert self._last_step is not None
             return self._last_step
         sequence = self._next_sequence()
+        try:
+            cycle_at_s = float(self.telemetry.ports.clock.now_s())
+        except Exception as exc:
+            cycle_at_s = float("nan")
+            clock_reason = f"runtime clock read failed: {type(exc).__name__}: {exc}"
+        else:
+            clock_reason = ""
+        if not math.isfinite(cycle_at_s) or cycle_at_s < 0.0:
+            clock_reason = clock_reason or "runtime clock returned an invalid timestamp"
+        if self._last_cycle_at_s is not None and not clock_reason:
+            gap_s = cycle_at_s - self._last_cycle_at_s
+            if gap_s <= 0.0:
+                clock_reason = "runtime monotonic clock did not advance between cycles"
+            elif gap_s > self.max_cycle_gap_s:
+                clock_reason = (
+                    f"runtime cycle deadline missed: {gap_s:.3f} s > "
+                    f"{self.max_cycle_gap_s:.3f} s"
+                )
+        if clock_reason:
+            cassette_result, drive_result = self._best_effort_stop(sequence)
+            self._latch_fault(clock_reason)
+            result = RuntimeStep(
+                sequence, self.status, None, None,
+                cassette_result, drive_result, self.fault_reason,
+            )
+            self._last_step = result
+            return result
+        self._last_cycle_at_s = cycle_at_s
         try:
             telemetry = self.telemetry.collect(
                 insertion_clearance_verified=insertion_clearance_verified,
