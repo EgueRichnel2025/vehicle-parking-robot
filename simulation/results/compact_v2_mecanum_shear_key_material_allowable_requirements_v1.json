@@ -1,0 +1,479 @@
+{
+  "audit": "compact_v2_mecanum_shear_key_material_allowable_requirements_v1",
+  "status": "MATERIAL_ALLOWABLE_REQUIREMENT_SENSITIVITY_ONLY_NO_MATERIAL_SELECTION",
+  "sources": {
+    "key_load_demand": "simulation/results/compact_v2_mecanum_integral_shear_key_load_demand_v1.json",
+    "key_geometry": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1.json",
+    "independent_geometry_validation": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1_validation.json"
+  },
+  "material_inventory": {
+    "candidate_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_integral_positive_shear_key_candidate_v1.blend",
+    "monoblock_object_study_status": "PACKAGING_AND_TOPOLOGY_SCREEN_ONLY_NOT_STRUCTURAL",
+    "monoblock_physical_component": false,
+    "monoblock_material_slot_label": "MECANUM | external spider reinforcement | concept proxy",
+    "side_plate_object_study_status": "PACKAGING_STUDY_ONLY_NOT_RELEASED",
+    "side_plate_physical_component": false,
+    "side_plate_material_slot_label": "MECANUM | Side plate | alloy proxy",
+    "material_specification_attached": false,
+    "alloy_or_grade_identified": false,
+    "temper_or_heat_treatment_identified": false,
+    "certified_mechanical_properties_present": false,
+    "interpretation": "Blender material names and display colours are visual labels only. They do not identify a physical alloy or its mechanical properties."
+  },
+  "load_basis": {
+    "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+    "torque_limit_configured": false,
+    "torque_limit_interpretation": "No configured drive limit or validated upper-bound wheel torque exists; the 1.0x/1.5x/2.0x cases are screening scenarios only."
+  },
+  "geometry_and_stress_model": {
+    "key_radial_length_mm": 5.0,
+    "key_tangential_width_mm": 3.0,
+    "key_projection_mm": 1.0,
+    "side_plate_residual_floor_mm": 1.8,
+    "flank_bearing_area_mm2": 5.0,
+    "root_shear_area_mm2": 15.0,
+    "root_section_modulus_mm3": 7.5,
+    "force_resultant_offset_mm": 0.5,
+    "root_von_mises_formula": "sqrt(sigma_bending^2 + 3*tau_average^2)",
+    "flank_pressure_formula": "F_key / (key_radial_length * key_projection)",
+    "root_shear_formula": "F_key / (key_radial_length * key_tangential_width)"
+  },
+  "comparison_factors": {
+    "values": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "status": "analyst-selected sensitivity axes only; no design factor or standard has been adopted"
+  },
+  "cases": [
+    {
+      "torque_multiplier": 1.0,
+      "applied_torque_nm": 3.854965386612314,
+      "engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_flank_pressure_mpa": 22.02837363778465,
+          "average_root_direct_shear_mpa": 7.342791212594884,
+          "simple_root_bending_proxy_mpa": 7.342791212594884,
+          "idealized_root_von_mises_mpa": 14.685582425189768,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 22.028373637784654,
+              "minimum_mean_flank_bearing_allowable_mpa": 33.04256045667697,
+              "minimum_root_shear_allowable_mpa": 11.014186818892327,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 29.371164850379536,
+              "minimum_mean_flank_bearing_allowable_mpa": 44.0567472755693,
+              "minimum_root_shear_allowable_mpa": 14.685582425189768,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 44.05674727556931,
+              "minimum_mean_flank_bearing_allowable_mpa": 66.08512091335395,
+              "minimum_root_shear_allowable_mpa": 22.028373637784654,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_flank_pressure_mpa": 11.014186818892325,
+          "average_root_direct_shear_mpa": 3.671395606297442,
+          "simple_root_bending_proxy_mpa": 3.671395606297442,
+          "idealized_root_von_mises_mpa": 7.342791212594884,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 11.014186818892327,
+              "minimum_mean_flank_bearing_allowable_mpa": 16.521280228338487,
+              "minimum_root_shear_allowable_mpa": 5.507093409446163,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 14.685582425189768,
+              "minimum_mean_flank_bearing_allowable_mpa": 22.02837363778465,
+              "minimum_root_shear_allowable_mpa": 7.342791212594884,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 22.028373637784654,
+              "minimum_mean_flank_bearing_allowable_mpa": 33.04256045667697,
+              "minimum_root_shear_allowable_mpa": 11.014186818892327,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "tangential_force_per_key_n": 27.535467047230814,
+          "average_flank_pressure_mpa": 5.5070934094461625,
+          "average_root_direct_shear_mpa": 1.835697803148721,
+          "simple_root_bending_proxy_mpa": 1.835697803148721,
+          "idealized_root_von_mises_mpa": 3.671395606297442,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 5.507093409446163,
+              "minimum_mean_flank_bearing_allowable_mpa": 8.260640114169243,
+              "minimum_root_shear_allowable_mpa": 2.7535467047230817,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 7.342791212594884,
+              "minimum_mean_flank_bearing_allowable_mpa": 11.014186818892325,
+              "minimum_root_shear_allowable_mpa": 3.671395606297442,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 11.014186818892327,
+              "minimum_mean_flank_bearing_allowable_mpa": 16.521280228338487,
+              "minimum_root_shear_allowable_mpa": 5.507093409446163,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "tangential_force_per_key_n": 12.237985354324806,
+          "average_flank_pressure_mpa": 2.447597070864961,
+          "average_root_direct_shear_mpa": 0.8158656902883205,
+          "simple_root_bending_proxy_mpa": 0.8158656902883205,
+          "idealized_root_von_mises_mpa": 1.631731380576641,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 2.4475970708649615,
+              "minimum_mean_flank_bearing_allowable_mpa": 3.6713956062974415,
+              "minimum_root_shear_allowable_mpa": 1.2237985354324807,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 3.263462761153282,
+              "minimum_mean_flank_bearing_allowable_mpa": 4.895194141729922,
+              "minimum_root_shear_allowable_mpa": 1.631731380576641,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 4.895194141729923,
+              "minimum_mean_flank_bearing_allowable_mpa": 7.342791212594883,
+              "minimum_root_shear_allowable_mpa": 2.4475970708649615,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 1.5,
+      "applied_torque_nm": 5.782448079918471,
+      "engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "tangential_force_per_key_n": 165.2128022833849,
+          "average_flank_pressure_mpa": 33.04256045667698,
+          "average_root_direct_shear_mpa": 11.014186818892325,
+          "simple_root_bending_proxy_mpa": 11.014186818892325,
+          "idealized_root_von_mises_mpa": 22.02837363778465,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 33.04256045667697,
+              "minimum_mean_flank_bearing_allowable_mpa": 49.56384068501547,
+              "minimum_root_shear_allowable_mpa": 16.521280228338487,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 44.0567472755693,
+              "minimum_mean_flank_bearing_allowable_mpa": 66.08512091335396,
+              "minimum_root_shear_allowable_mpa": 22.02837363778465,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 66.08512091335395,
+              "minimum_mean_flank_bearing_allowable_mpa": 99.12768137003094,
+              "minimum_root_shear_allowable_mpa": 33.04256045667697,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "tangential_force_per_key_n": 82.60640114169244,
+          "average_flank_pressure_mpa": 16.52128022833849,
+          "average_root_direct_shear_mpa": 5.5070934094461625,
+          "simple_root_bending_proxy_mpa": 5.5070934094461625,
+          "idealized_root_von_mises_mpa": 11.014186818892325,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 16.521280228338487,
+              "minimum_mean_flank_bearing_allowable_mpa": 24.781920342507735,
+              "minimum_root_shear_allowable_mpa": 8.260640114169243,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 22.02837363778465,
+              "minimum_mean_flank_bearing_allowable_mpa": 33.04256045667698,
+              "minimum_root_shear_allowable_mpa": 11.014186818892325,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 33.04256045667697,
+              "minimum_mean_flank_bearing_allowable_mpa": 49.56384068501547,
+              "minimum_root_shear_allowable_mpa": 16.521280228338487,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "tangential_force_per_key_n": 41.30320057084622,
+          "average_flank_pressure_mpa": 8.260640114169245,
+          "average_root_direct_shear_mpa": 2.7535467047230813,
+          "simple_root_bending_proxy_mpa": 2.7535467047230813,
+          "idealized_root_von_mises_mpa": 5.5070934094461625,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 8.260640114169243,
+              "minimum_mean_flank_bearing_allowable_mpa": 12.390960171253868,
+              "minimum_root_shear_allowable_mpa": 4.130320057084622,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 11.014186818892325,
+              "minimum_mean_flank_bearing_allowable_mpa": 16.52128022833849,
+              "minimum_root_shear_allowable_mpa": 5.5070934094461625,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 16.521280228338487,
+              "minimum_mean_flank_bearing_allowable_mpa": 24.781920342507735,
+              "minimum_root_shear_allowable_mpa": 8.260640114169243,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "tangential_force_per_key_n": 18.35697803148721,
+          "average_flank_pressure_mpa": 3.671395606297442,
+          "average_root_direct_shear_mpa": 1.2237985354324805,
+          "simple_root_bending_proxy_mpa": 1.2237985354324805,
+          "idealized_root_von_mises_mpa": 2.447597070864961,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 3.6713956062974415,
+              "minimum_mean_flank_bearing_allowable_mpa": 5.507093409446163,
+              "minimum_root_shear_allowable_mpa": 1.8356978031487208,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 4.895194141729922,
+              "minimum_mean_flank_bearing_allowable_mpa": 7.342791212594884,
+              "minimum_root_shear_allowable_mpa": 2.447597070864961,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 7.342791212594883,
+              "minimum_mean_flank_bearing_allowable_mpa": 11.014186818892327,
+              "minimum_root_shear_allowable_mpa": 3.6713956062974415,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 2.0,
+      "applied_torque_nm": 7.709930773224628,
+      "engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "tangential_force_per_key_n": 220.2837363778465,
+          "average_flank_pressure_mpa": 44.0567472755693,
+          "average_root_direct_shear_mpa": 14.685582425189768,
+          "simple_root_bending_proxy_mpa": 14.685582425189768,
+          "idealized_root_von_mises_mpa": 29.371164850379536,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 44.05674727556931,
+              "minimum_mean_flank_bearing_allowable_mpa": 66.08512091335395,
+              "minimum_root_shear_allowable_mpa": 22.028373637784654,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 58.74232970075907,
+              "minimum_mean_flank_bearing_allowable_mpa": 88.1134945511386,
+              "minimum_root_shear_allowable_mpa": 29.371164850379536,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 88.11349455113861,
+              "minimum_mean_flank_bearing_allowable_mpa": 132.1702418267079,
+              "minimum_root_shear_allowable_mpa": 44.05674727556931,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_flank_pressure_mpa": 22.02837363778465,
+          "average_root_direct_shear_mpa": 7.342791212594884,
+          "simple_root_bending_proxy_mpa": 7.342791212594884,
+          "idealized_root_von_mises_mpa": 14.685582425189768,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 22.028373637784654,
+              "minimum_mean_flank_bearing_allowable_mpa": 33.04256045667697,
+              "minimum_root_shear_allowable_mpa": 11.014186818892327,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 29.371164850379536,
+              "minimum_mean_flank_bearing_allowable_mpa": 44.0567472755693,
+              "minimum_root_shear_allowable_mpa": 14.685582425189768,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 44.05674727556931,
+              "minimum_mean_flank_bearing_allowable_mpa": 66.08512091335395,
+              "minimum_root_shear_allowable_mpa": 22.028373637784654,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_flank_pressure_mpa": 11.014186818892325,
+          "average_root_direct_shear_mpa": 3.671395606297442,
+          "simple_root_bending_proxy_mpa": 3.671395606297442,
+          "idealized_root_von_mises_mpa": 7.342791212594884,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 11.014186818892327,
+              "minimum_mean_flank_bearing_allowable_mpa": 16.521280228338487,
+              "minimum_root_shear_allowable_mpa": 5.507093409446163,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 14.685582425189768,
+              "minimum_mean_flank_bearing_allowable_mpa": 22.02837363778465,
+              "minimum_root_shear_allowable_mpa": 7.342791212594884,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 22.028373637784654,
+              "minimum_mean_flank_bearing_allowable_mpa": 33.04256045667697,
+              "minimum_root_shear_allowable_mpa": 11.014186818892327,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "tangential_force_per_key_n": 24.475970708649612,
+          "average_flank_pressure_mpa": 4.895194141729922,
+          "average_root_direct_shear_mpa": 1.631731380576641,
+          "simple_root_bending_proxy_mpa": 1.631731380576641,
+          "idealized_root_von_mises_mpa": 3.263462761153282,
+          "allowable_requirement_sensitivity": [
+            {
+              "comparison_factor": 1.5,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 4.895194141729923,
+              "minimum_mean_flank_bearing_allowable_mpa": 7.342791212594883,
+              "minimum_root_shear_allowable_mpa": 2.4475970708649615,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 2.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 6.526925522306564,
+              "minimum_mean_flank_bearing_allowable_mpa": 9.790388283459844,
+              "minimum_root_shear_allowable_mpa": 3.263462761153282,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            },
+            {
+              "comparison_factor": 3.0,
+              "minimum_yield_strength_for_idealized_root_von_mises_mpa": 9.790388283459846,
+              "minimum_mean_flank_bearing_allowable_mpa": 14.685582425189766,
+              "minimum_root_shear_allowable_mpa": 4.895194141729923,
+              "interpretation": "Thresholds for the simplified nominal stresses only. They are not code allowables or certification limits."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "maximum_requirements_across_all_screening_cases": {
+    "1.5": {
+      "max_idealized_root_yield_strength_requirement_mpa": 44.05674727556931,
+      "max_mean_flank_bearing_allowable_requirement_mpa": 66.08512091335395,
+      "max_root_shear_allowable_requirement_mpa": 22.028373637784654
+    },
+    "2.0": {
+      "max_idealized_root_yield_strength_requirement_mpa": 58.74232970075907,
+      "max_mean_flank_bearing_allowable_requirement_mpa": 88.1134945511386,
+      "max_root_shear_allowable_requirement_mpa": 29.371164850379536
+    },
+    "3.0": {
+      "max_idealized_root_yield_strength_requirement_mpa": 88.11349455113861,
+      "max_mean_flank_bearing_allowable_requirement_mpa": 132.1702418267079,
+      "max_root_shear_allowable_requirement_mpa": 44.05674727556931
+    }
+  },
+  "limitations": [
+    "The key load share is idealized for 1, 2, 4 or 9 equally engaged keys; real engagement depends on fit clearance, tolerance and deformation.",
+    "Root von Mises stress is based on a simplified rectangular cantilever section and average direct shear; fillets, notches, local 3D stress concentrations and contact nonlinearity are omitted.",
+    "Flank pressure is an average projected pressure over the full nominal flank; actual pressure may be highly nonuniform.",
+    "The plate's 1.8 mm residual floor is not evaluated as an out-of-plane bending or fatigue feature in this in-plane torque screen.",
+    "The material labels in the CAD are visual proxies; no alloy, temper, process, certificate, yield value, fatigue curve or bearing allowable is available.",
+    "The nominal traction torque is not a verified upper bound and the drivetrain has no configured torque limit.",
+    "No material capacity, factor of safety, fatigue life, joint strength, structural release, manufacturing release or loaded operation is authorized."
+  ],
+  "authorizations": {
+    "material_inventory_status_verified": true,
+    "nominal_stress_demand_recalculated": true,
+    "allowable_requirement_sensitivity_completed": true,
+    "material_selected": false,
+    "material_capacity_validated": false,
+    "fatigue_validated": false,
+    "joint_strength_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}
