@@ -111,3 +111,47 @@ def test_closed_loop_per_wheel_traction_screen_is_feasible_with_documented_sensi
         and abs(row["traction_allocation_residual_mz_nm"]) < 1e-7
         for row in loaded_rows
     )
+
+
+def test_closed_loop_drive_envelope_sweeps_ratio_and_efficiency_without_claiming_motor_selection():
+    summaries = AUDIT_RESULT["summaries"]
+    assert all(case["drive_motor_limits_configured"] is False for case in summaries)
+    for case in summaries:
+        assert len(case["drive_envelope_sensitivity"]) == 24
+        assert {item["reduction_ratio"] for item in case["drive_envelope_sensitivity"]} == {
+            6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0,
+        }
+        assert {item["gearbox_efficiency"] for item in case["drive_envelope_sensitivity"]} == {
+            0.75, 0.85, 0.92,
+        }
+
+    nominal = summaries[0]["drive_envelope_sensitivity"]
+    def point(ratio: float, efficiency: float):
+        return next(
+            item for item in nominal
+            if item["reduction_ratio"] == ratio
+            and item["gearbox_efficiency"] == efficiency
+        )
+
+    ratio_10 = point(10.0, 0.85)
+    ratio_20 = point(20.0, 0.85)
+    assert ratio_20["maximum_required_motor_torque_nm"] == pytest.approx(
+        ratio_10["maximum_required_motor_torque_nm"] / 2.0
+    )
+    assert ratio_20["maximum_motor_speed_rpm"] == pytest.approx(
+        ratio_10["maximum_motor_speed_rpm"] * 2.0
+    )
+    assert ratio_20["maximum_required_motor_mechanical_power_w"] == pytest.approx(
+        ratio_10["maximum_required_motor_mechanical_power_w"]
+    )
+    lower_efficiency = point(10.0, 0.75)
+    higher_efficiency = point(10.0, 0.92)
+    assert lower_efficiency["maximum_required_motor_torque_nm"] > higher_efficiency[
+        "maximum_required_motor_torque_nm"
+    ]
+    assert lower_efficiency["maximum_required_motor_mechanical_power_w"] > higher_efficiency[
+        "maximum_required_motor_mechanical_power_w"
+    ]
+    assert lower_efficiency["maximum_motor_speed_rpm"] == higher_efficiency[
+        "maximum_motor_speed_rpm"
+    ]

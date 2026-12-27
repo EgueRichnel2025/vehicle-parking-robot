@@ -33,9 +33,11 @@ from src.hardware import (
 )
 from src.mobility import WheelSpeeds
 from src.simulation import (
+    MecanumDriveConfig,
     MecanumTractionConfig,
     VehicleAcceleration,
     VehicleLoadCase,
+    calculate_mecanum_drive_envelope,
     calculate_mecanum_traction,
     calculate_vehicle_support,
     four_corner_supports,
@@ -70,6 +72,8 @@ TRACTION_CONFIG = MecanumTractionConfig(
     effective_mu_longitudinal=0.55,
     effective_mu_lateral=0.35,
 )
+DRIVE_REDUCTION_RATIOS = (6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0)
+DRIVE_GEARBOX_EFFICIENCIES = (0.75, 0.85, 0.92)
 
 
 class FakeClock:
@@ -255,6 +259,20 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         f"{platform}_platform_W{index}": 0.0
         for platform in ("front", "rear") for index in range(1, 5)
     }
+    drive_envelope_peaks = {
+        f"ratio_{ratio:g}_eff_{efficiency:.2f}": {
+            "reduction_ratio": ratio,
+            "gearbox_efficiency": efficiency,
+            "maximum_required_motor_torque_nm": 0.0,
+            "maximum_motor_speed_rpm": 0.0,
+            "maximum_required_motor_mechanical_power_w": 0.0,
+            "torque_limiting_wheel": "",
+            "speed_limiting_wheel": "",
+            "power_limiting_wheel": "",
+        }
+        for ratio in DRIVE_REDUCTION_RATIOS
+        for efficiency in DRIVE_GEARBOX_EFFICIENCIES
+    }
 
     # Warm localization and both simulated communication links through the runtime itself.
     for _ in range(12):
@@ -388,6 +406,36 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
                         peak_wheel_output_torque_nm[wheel.wheel_name],
                         wheel.wheel_output_torque_nm,
                     )
+                for ratio in DRIVE_REDUCTION_RATIOS:
+                    for efficiency in DRIVE_GEARBOX_EFFICIENCIES:
+                        envelope = calculate_mecanum_drive_envelope(
+                            traction_result,
+                            last_plant.front_body_twist,
+                            last_plant.rear_body_twist,
+                            TRACTION_CONFIG.platform_geometry,
+                            MecanumDriveConfig(ratio, efficiency),
+                        )
+                        key = f"ratio_{ratio:g}_eff_{efficiency:.2f}"
+                        peak = drive_envelope_peaks[key]
+                        if (
+                            envelope.maximum_required_motor_torque_nm
+                            > peak["maximum_required_motor_torque_nm"]
+                        ):
+                            peak["maximum_required_motor_torque_nm"] = (
+                                envelope.maximum_required_motor_torque_nm
+                            )
+                            peak["torque_limiting_wheel"] = envelope.torque_limiting_wheel
+                        if envelope.maximum_motor_speed_rpm > peak["maximum_motor_speed_rpm"]:
+                            peak["maximum_motor_speed_rpm"] = envelope.maximum_motor_speed_rpm
+                            peak["speed_limiting_wheel"] = envelope.speed_limiting_wheel
+                        if (
+                            envelope.maximum_required_motor_mechanical_power_w
+                            > peak["maximum_required_motor_mechanical_power_w"]
+                        ):
+                            peak["maximum_required_motor_mechanical_power_w"] = (
+                                envelope.maximum_required_motor_mechanical_power_w
+                            )
+                            peak["power_limiting_wheel"] = envelope.power_limiting_wheel
         row = {
             "case": name,
             "time_s": round(clock.now, 3),
@@ -516,6 +564,8 @@ def run_case(name: str, fault: str | None = None) -> tuple[dict[str, object], li
         "peak_wheel_output_torque_nm": peak_wheel_output_torque_nm,
         "max_wheel_output_torque_nm": max(peak_wheel_output_torque_nm.values()),
         "wheel_output_torque_limit_configured": TRACTION_CONFIG.max_wheel_output_torque_nm is not None,
+        "drive_envelope_sensitivity": list(drive_envelope_peaks.values()),
+        "drive_motor_limits_configured": False,
         "cassette_command_count": len(io.cassette_calls),
         "wheel_command_count": len(io.wheel_calls),
         "drive_stop_acknowledged_on_fault": stop_acknowledged if expected_fault else None,
@@ -573,6 +623,13 @@ def run_audit() -> dict[str, object]:
             "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
             "screening_status": "quasi-static vertical reactions are recalculated each plant cycle; eight-wheel friction-ellipse screening is recorded only while the vehicle is carried in TRANSPORT or WAIT_FOR_PARKING_SURFACE; no motor torque limiter or mission interlock is connected",
             "traction_screen_phases": ["TRANSPORT", "WAIT_FOR_PARKING_SURFACE"],
+            "drive_envelope_sensitivity": {
+                "reduction_ratios": list(DRIVE_REDUCTION_RATIOS),
+                "gearbox_efficiencies": list(DRIVE_GEARBOX_EFFICIENCIES),
+                "motor_limits_configured": False,
+                "status": "parametric sensitivity only; not a selected gearbox, motor rating or duty-cycle qualification",
+                "calculation": "motor speed = wheel speed × ratio; motor torque = wheel output torque / (ratio × efficiency); motor mechanical power = wheel mechanical power / efficiency",
+            },
         },
         "limitations": [
             "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
@@ -580,6 +637,7 @@ def run_audit() -> dict[str, object]:
             "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
             "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
             "Robot self-mass, roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+            "The motor-side envelope is an ideal ratio/efficiency conversion only; motor current, voltage, thermal duty, acceleration torque, regenerative behavior and gearbox ratings are not modeled.",
             "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
             "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
             "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
