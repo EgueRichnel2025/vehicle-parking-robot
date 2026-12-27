@@ -99,6 +99,42 @@ wheel_output_torque = abs(f_i) times wheel_radius
 The optional output-torque ceiling is applied only when a verified wheel-side
 torque limit is supplied. No such limit is configured in the current audit.
 
+## Motor-side drive envelope sensitivity
+
+The audit now converts the eight wheel operating points into hypothetical
+motor-shaft requirements for an explicit reduction ratio \(i\) and gearbox
+efficiency \(\eta\):
+
+\`\`\`
+omega_motor = i × omega_wheel
+n_motor_rpm = abs(omega_motor) × 60 / (2 pi)
+T_motor_required = T_wheel / (i × eta)
+P_motor_mechanical = P_wheel_mechanical / eta
+\`\`\`
+
+The calculation is implemented by `calculate_mecanum_drive_envelope`. It uses
+the simulated front/rear body twists from the Mecanum plant and
+the same wheel geometry as the traction screen. Magnitudes are reported; motor
+rotation direction and regenerative operation are not inferred. The power
+value is mechanical shaft power after the modeled gearbox loss, not electrical
+input power or a battery-current estimate.
+
+The six-scenario audit sweeps eight illustrative ratios (6:1, 8:1, 10:1,
+12:1, 15:1, 20:1, 25:1 and 30:1) and three illustrative efficiencies (0.75,
+0.85 and 0.92). These values form a sensitivity grid only; they are not
+supplier candidates or selected drivetrain specifications. No motor torque,
+speed or power rating is configured, so the result is intentionally
+`feasible = null` rather than a pass/fail selection.
+
+For the nominal simulated mission, the grid's highest required motor torque is
+about 0.857 N.m at its low-ratio/low-efficiency end, its highest motor speed is
+about 1,215 rpm at the high-ratio end, and its highest mechanical shaft power
+is about 17.5 W at the low-efficiency end. These independent extrema do not
+necessarily occur at the same reduction ratio. They are conditional on the
+provisional 44.2 mm radius, ideal minimum-norm force allocation, zero yaw
+moment demand, modeled mission trajectory and configured friction assumptions;
+they are not motor-sizing approvals.
+
 The output-torque conversion currently uses a 44.2 mm scenario radius from
 the mobility profiles. The mechanical packaging study also records a Mecanum
 wheel candidate with an approximately 94 mm outer diameter (47 mm radius).
@@ -135,8 +171,9 @@ The present screen does not include:
 - resolved Mecanum roller contact forces and contact-patch friction;
 - nonzero vehicle yaw-moment demand in the closed-loop audit (the API can accept
   a specified moment, but validated vehicle yaw inertia is not yet available);
-- measured motor/reducer torque-speed curves, motor current/thermal limits and
-  drivetrain efficiency (the current torque output is wheel-side equivalent only);
+- measured motor/reducer torque-speed curves, motor current/thermal limits,
+  gearbox ratings and a validated drivetrain efficiency (the new motor-side
+  conversion uses illustrative fixed-efficiency sensitivity values only);
 - slip emerging from force saturation (the plant still uses a configured fixed
   slip ratio);
 - transient vertical normal-load dynamics, chassis/suspension compliance or
@@ -158,7 +195,7 @@ From the repository root:
 
 \`\`\`bash
 python3 simulation/experiments/mobility/audit_hardware_runtime_closed_loop_v1.py
-python3 -m pytest tests/test_vehicle_support_load_model.py tests/test_mecanum_plant.py tests/test_mecanum_traction.py tests/test_hardware_runtime_closed_loop_audit.py -q
+python3 -m pytest tests/test_vehicle_support_load_model.py tests/test_mecanum_plant.py tests/test_mecanum_traction.py tests/test_mecanum_drive.py tests/test_hardware_runtime_closed_loop_audit.py -q
 \`\`\`
 
 Results are recorded in
