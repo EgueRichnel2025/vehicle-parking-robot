@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "audit": "compact_v2_lift_p1_input_readiness_v1",
+  "status": "P1_BLOCKED_PHYSICAL_CHASSIS_METROLOGY_AND_VERIFIED_LOAD_BASIS_MISSING",
+  "decision_reference": "docs/decisions/compact-v2-lifting-architecture-baseline-v1.md",
+  "scope": "Read-only evidence readiness audit for the compact V2 raised-pivot/telescopic sidewall-arm working baseline; does not size or approve any structure.",
+  "selected_working_architecture": {
+    "architecture_id": "RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM",
+    "decision_status": "PROVISIONAL_WORKING_BASELINE_FROZEN_GEOMETRY_ONLY",
+    "decision_document": "docs/decisions/compact-v2-lifting-architecture-baseline-v1.md"
+  },
+  "source_reports": {
+    "metrology_input": "cad/reports/robot/front_arm_v5_chassis_interface_metrology_input_v1.json",
+    "metrology_validation": "cad/reports/robot/front_arm_v5_chassis_interface_metrology_validation_v1.json",
+    "measured_envelope": "cad/reports/robot/front_arm_v5_chassis_interface_measured_envelope_v1.json",
+    "nominal_geometry_audit": "cad/reports/robot/front_arm_v5_chassis_interface_geometry_audit_v1.json",
+    "V5_load_path_gate": "cad/reports/robot/front_arm_v5_load_path_and_actuation_gate_v1.json",
+    "V5_mechanical_readiness_gate": "cad/reports/robot/front_arm_v5_mechanical_readiness_gate_v1.json",
+    "legacy_wheel_lift_sizing": "cad/reports/robot/wheel_lift_mechanism_sizing_v1.json",
+    "legacy_wheel_lift_report": "cad/reports/robot/wheel_lift_mechanism_report_v1.json",
+    "vehicle_parameters": "docs/project/specifications/vehicle-reference-parameters.md",
+    "vehicle_study": "docs/project/research/reference-vehicle-study.md"
+  },
+  "robot_host_member_metrology": {
+    "status": "incomplete_physical_interface_inputs",
+    "measurement_definitions_expected": 17,
+    "measurement_definitions_complete": 0,
+    "measurement_definitions_incomplete": 17,
+    "observation_count_in_input": 0,
+    "physical_measurement_available": false,
+    "sample_id": null,
+    "structure_type": "unknown",
+    "material_identification": {
+      "status": "unverified",
+      "grade": null,
+      "evidence": null
+    },
+    "attachment_permissions": {
+      "drilling": "unknown",
+      "welding": "unknown"
+    },
+    "photo_reference_count": 0,
+    "geometry_audit_status": "nominal_geometry_reconstructed_physical_section_and_mounting_authority_unknown",
+    "host_longeron_mesh_audit": {
+      "object": "Front_Compact_v2_deployed_03",
+      "bounds_mm": [
+        [
+          -1640.0001,
+          -1079.9999
+        ],
+        [
+          -148.0001,
+          -108.0
+        ],
+        [
+          12.0,
+          54.0
+        ]
+      ],
+      "topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "boundary_edges": 24,
+        "non_manifold_edges": 24,
+        "closed_manifold": false
+      }
+    },
+    "source_builder_uses_nominal_solid_box": true,
+    "measured_envelope_status": "BLOCKED_INCOMPLETE_PHYSICAL_METROLOGY",
+    "measured_envelope_generation_allowed": false,
+    "measured_support_geometry_generation_allowed": false,
+    "required_evidence": [
+      "identified physical host-member sample or controlled OEM/manufacturer drawing explicitly approved as the design source",
+      "section type and complete cross-section geometry; wall faces and thicknesses where applicable",
+      "three distinct measurement stations with method, instrument, resolution and expanded uncertainty for each required dimension",
+      "material grade/product form and traceable certificate or manufacturer source",
+      "mounting-zone dimensions and six-direction clearances referenced to documented datums",
+      "at least two traceable photographs or equivalent controlled geometric evidence",
+      "explicit drilling and welding permissions (allowed or prohibited), not unknown",
+      "engineering review of the evidence and confirmation that the measured host is the actual robot-side load-bearing member"
+    ]
+  },
+  "vehicle_identity_and_mass": {
+    "working_candidate": "Hyundai Elantra SE 2025, United States market (provisional in source registry)",
+    "candidate_status_provisional": true,
+    "mass_range_kg_across_2025_Elantra_lineup": [
+      1236.0,
+      1301.0
+    ],
+    "exact_SE_curb_mass_verified": false,
+    "length_conflict_in_source_registry_mm": [
+      4676,
+      4710
+    ],
+    "GVWR_or_maximum_loaded_mass_recorded": false,
+    "measured_axle_or_corner_weights_recorded": false,
+    "vehicle_underbody_geometry_authoritative": false
+  },
+  "legacy_load_basis": {
+    "status": "historical_hypothetical_sensitivity_case_not_verified_vehicle_data",
+    "vehicle_mass_assumption_kg": 1600.0,
+    "vehicle_mass_verified": false,
+    "worst_arm_load_N": 4237.92,
+    "nominal_root_moment_Nm": 2830.93,
+    "pivot_screening_moment_Nm": 3680.0,
+    "originating_architecture": "tread-supported roller cassette with wedge lift carriage",
+    "assumptions": {
+      "vehicle_mass_kg": 1600.0,
+      "front_static_load_fraction": 0.6,
+      "rear_static_load_fraction": 0.4,
+      "dynamic_factor": 1.5,
+      "arm_load_imbalance_fraction": 0.6,
+      "wedge_angle_deg": 8.0,
+      "wedge_friction_coefficient": 0.12,
+      "steel_grade_assumed": "S355"
+    },
+    "shared_mass_assumption_matches_V5_gate": true,
+    "reconciled_to_current_sidewall_arm": false,
+    "interpretation": "Historical under-tread TR24x5 wedge-roller scenario; its 1600 kg, 60/40 split, dynamic factor, 60/40 arm imbalance, friction and S355 assumptions are not verified vehicle data or a qualified load basis for the selected raised-pivot sidewall-arm architecture."
+  },
+  "current_V5_gate": {
+    "status": "BLOCKED_PREREQUISITES_MISSING",
+    "blocked_gate_ids": [
+      "physical_chassis_interface",
+      "verified_design_loads",
+      "linear_guidance",
+      "pivot_and_axial_retention",
+      "chassis_attachment",
+      "positive_load_locks"
+    ],
+    "gates_blocked": 6,
+    "vehicle_lifting_authorized": false
+  },
+  "readiness_checks": {
+    "physical_host_member_measurement_complete": false,
+    "identified_physical_sample_present": false,
+    "host_material_identified_with_traceable_evidence": false,
+    "drilling_and_welding_permissions_resolved": false,
+    "traceable_photos_present": false,
+    "exact_vehicle_configuration_locked": false,
+    "exact_SE_vehicle_mass_verified": false,
+    "approved_vehicle_design_load_cases_present": false,
+    "legacy_tread_roller_load_basis_reconciled_to_selected_sidewall_arm": false,
+    "P1_chassis_and_load_inputs_complete": false
+  },
+  "blockers": [
+    {
+      "gate_id": "P1_ROBOT_HOST_MEMBER_METROLOGY",
+      "status": "BLOCKED",
+      "evidence": {
+        "measurement_definitions_complete": 0,
+        "measurement_definitions_expected": 17,
+        "actual_input_definitions": 17,
+        "missing_definitions": [],
+        "unexpected_definitions": [],
+        "observations_recorded": 0,
+        "fields_with_observations": [],
+        "physical_sample_identified": false,
+        "sample_id": null,
+        "structure_type": "unknown",
+        "material_identified": false,
+        "drilling_permission": "unknown",
+        "welding_permission": "unknown",
+        "traceable_photo_count": 0
+      },
+      "required_evidence": [
+        "identified physical host-member sample or controlled OEM/manufacturer drawing explicitly approved as the design source",
+        "section type and complete cross-section geometry; wall faces and thicknesses where applicable",
+        "three distinct measurement stations with method, instrument, resolution and expanded uncertainty for each required dimension",
+        "material grade/product form and traceable certificate or manufacturer source",
+        "mounting-zone dimensions and six-direction clearances referenced to documented datums",
+        "at least two traceable photographs or equivalent controlled geometric evidence",
+        "explicit drilling and welding permissions (allowed or prohibited), not unknown",
+        "engineering review of the evidence and confirmation that the measured host is the actual robot-side load-bearing member"
+      ]
+    },
+    {
+      "gate_id": "P1_VERIFIED_VEHICLE_AND_DESIGN_LOAD_BASIS",
+      "status": "BLOCKED",
+      "evidence": {
+        "vehicle_parameters_file": "docs/project/specifications/vehicle-reference-parameters.md",
+        "vehicle_candidate_provisional": true,
+        "candidate_mass_range_kg_across_lineup": [
+          1236.0,
+          1301.0
+        ],
+        "exact_SE_mass_unconfirmed": true,
+        "vehicle_mass_assumption_in_V5_load_gate_kg": 1600.0,
+        "vehicle_mass_verified_in_V5_load_gate": false,
+        "V5_load_basis_status": "historical_hypothetical_sensitivity_case_not_verified_vehicle_data",
+        "legacy_worst_arm_load_N": 4237.92,
+        "legacy_root_moment_Nm": 2830.93,
+        "legacy_pivot_sensitivity_moment_Nm": 3680.0,
+        "legacy_wheel_lift_design_label": "tread-supported roller cassette with wedge lift carriage",
+        "legacy_wheel_lift_sizing_assumptions": {
+          "vehicle_mass_kg": 1600.0,
+          "front_static_load_fraction": 0.6,
+          "rear_static_load_fraction": 0.4,
+          "dynamic_factor": 1.5,
+          "arm_load_imbalance_fraction": 0.6,
+          "wedge_angle_deg": 8.0,
+          "wedge_friction_coefficient": 0.12,
+          "steel_grade_assumed": "S355"
+        },
+        "same_mass_assumption_reused_in_V5_gate": true,
+        "load_transfer_reconciled_to_selected_architecture": false,
+        "selected_working_architecture_id": "RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM"
+      },
+      "required_evidence": [
+        {
+          "id": "vehicle_configuration_and_mass",
+          "description": "Confirm exact vehicle model/year/trim/market and obtain traceable curb and maximum loaded mass evidence for that configuration.",
+          "required_records": [
+            "exact_vehicle_identity",
+            "curb_mass_source_or_measurement",
+            "maximum_loaded_mass_or_GVWR_source",
+            "payload_state_for_operation"
+          ]
+        },
+        {
+          "id": "axle_and_wheel_reactions",
+          "description": "Obtain measured or OEM-supported front/rear axle reactions and corner/wheel reactions for the defined vehicle load states.",
+          "required_records": [
+            "front_axle_reaction",
+            "rear_axle_reaction",
+            "left_right_distribution",
+            "measurement_or_OEM_provenance",
+            "uncertainty_or_tolerance"
+          ]
+        },
+        {
+          "id": "centre_of_gravity_and_geometry",
+          "description": "Establish centre-of-gravity location/height and the relevant tire, track, wheelbase and suspension geometry for the exact vehicle configuration.",
+          "required_records": [
+            "CG_longitudinal_position",
+            "CG_lateral_position",
+            "CG_height",
+            "wheel_and_tire_configuration",
+            "suspension_state"
+          ]
+        },
+        {
+          "id": "operational_and_transient_load_cases",
+          "description": "Define approved vertical, longitudinal, lateral, overturning, acceleration/deceleration, emergency-stop, uneven-floor and transient cases with explicit provenance and combinations.",
+          "required_records": [
+            "vertical_cases",
+            "longitudinal_cases",
+            "lateral_cases",
+            "overturning_cases",
+            "transient_cases",
+            "load_combinations",
+            "approval_record"
+          ]
+        },
+        {
+          "id": "asymmetric_sharing_and_single_fault_cases",
+          "description": "Establish defensible load-sharing bounds across wheels, arms and platforms, including one-sided/asymmetric support and credible single-fault states.",
+          "required_records": [
+            "wheel_sharing_basis",
+            "arm_sharing_basis",
+            "platform_sharing_basis",
+            "one_side_or_one_arm_case",
+            "fault_case_basis"
+          ]
+        },
+        {
+          "id": "selected_sidewall_pad_contact",
+          "description": "For the selected sidewall-arm baseline, obtain tire-manufacturer or test-supported sidewall contact restrictions and a justified pad contact geometry, normal-pressure distribution and lateral-force envelope.",
+          "required_records": [
+            "exact_tire_model_and_size",
+            "manufacturer_sidewall_guidance",
+            "pad_contact_patch",
+            "normal_pressure_basis",
+            "lateral_force_and_slip_basis"
+          ]
+        },
+        {
+          "id": "design_criteria_and_review",
+          "description": "Record applicable design criteria, load factors, acceptance limits, responsible reviewer and approval state before using loads for sizing.",
+          "required_records": [
+            "design_standard_or_basis",
+            "load_factor_rationale",
+            "acceptance_criteria",
+            "reviewer",
+            "review_date",
+            "approval_evidence"
+          ]
+        }
+      ]
+    }
+  ],
+  "authorizations": {
+    "P1_input_evidence_complete": false,
+    "vehicle_design_loads_approved": false,
+    "host_fit_accepted": false,
+    "structural_sizing_authorized": false,
+    "fea_authorized": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "next_action": "Keep all structural gates closed. Resolve the real robot-side host member source/geometry and obtain the exact vehicle mass/load envelope and approved sidewall-contact load cases. Rerun this audit and the existing metrology validator; only then begin a reviewed pivot/guidance/lock redesign."
+}
