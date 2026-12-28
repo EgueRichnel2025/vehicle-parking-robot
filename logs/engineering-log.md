@@ -2998,3 +2998,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Point de cohérence important : l'audit de présentation CAO place Front à X=−1360 mm et Rear à X=+1360 mm, alors que le layout historique quatre modules place l'avant à +1360 mm et l'arrière à −1360 mm. La convention `map +X avant` ne résout pas l'écart de repère natif ; mapping explicite requis avant fusion.
 - ROB-02 reste BLOCKED : le candidat Mecanum garde des flasques à rayon 47,0 mm contre 44,2 mm pour l'enveloppe galets ; surface de contact non démontrée. L'assemblage détaillé reste incomplet (V5 un coin détaillé), P1 reste sans métrologie physique (0/17 observations) ni charges approuvées (0/6 gates V5 satisfaites).
 - `P0-02` passe à `PARTIAL` : l'architecture fonctionnelle/système est documentée, mais l'architecture mécanique exacte, les repères et interfaces physiques ne sont pas confirmés.
+
+
+## 2026-12-28 — Carrosserie masquable et vues techniques (VEH-05)
+
+- Audit de `cad/vehicle/blender/elantra_se_2025_body_reference_v1.blend` : 100 objets, pas de collections fonctionnelles préexistantes ; la coque, les vitrages, roues/pneus, éléments de finition, lumières et sol de studio sont séparés par noms d'objets.
+- Ajout de `cad/vehicle/tools/build_vehicle_technical_views_v1.py`, qui ouvre la source sans la réécrire et sauvegarde un dérivé dans `cad/vehicle/blender/derived/`. Les 100 objets sources sont répartis en six collections : coque (4), vitrages (8), roues/pneus (52), éléments extérieurs (31), studio (4), caméra source (1) ; cinq caméras techniques supplémentaires complètent la collection caméras (6 objets au total).
+- Cinq rendus orthographiques PNG 1280×800 générés : dessus, avant, arrière, côté gauche, isométrique. La vue isométrique est la caméra active à l'ouverture.
+- SHA-256 source avant/après identique : `b6b416f2ff0bc07b178f9c28429d868d90ff4b061e953eb5572fcea59231f3db`. Les 7 contrôles de génération sont passés ; une réouverture indépendante du `.blend` a vérifié les collections, caméras et la bascule de masquage de `01_BODY_SHELL`.
+- Test `tests/test_vehicle_technical_views_v1.py` : 2 passed in 6,13 s ; validation du manifeste, des comptes, hashes, résolutions et non-vacuité des images.
+- Notice `docs/project/presentation/vehicle-body-maskable-technical-views-v1.md`. `VEH-05` passe à `DONE` pour la coque extérieure masquable et les cinq vues ; le modèle reste une référence simplifiée non OEM et ne prouve pas le dessous du véhicule, les jeux de fabrication ou la métrologie.
