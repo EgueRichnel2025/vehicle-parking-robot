@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<mujoco model="elantra_coordinate_aligned_vehicle_visual_v2">
+  <compiler angle="radian" meshdir="." />
+  <option gravity="0 0 -9.81" timestep="0.002" />
+  <visual><global offwidth="1280" offheight="800" /></visual>
+  <asset><mesh name="elantra_visual_mesh" file="elantra_coordinate_aligned_z_up_v2.stl" scale="1 1 1" /></asset>
+  <worldbody>
+    <light name="key" pos="5 -6 8" dir="-0.5 0.6 -1" directional="true" />
+    <light name="fill" pos="-5 4 7" dir="0.4 -0.4 -1" directional="true" diffuse="0.45 0.48 0.52" />
+    <geom name="floor" type="plane" pos="0 0 -0.025" size="5 5 0.1" rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" />
+    <body name="vehicle_reference_body">
+      <geom name="vehicle_reference_visual" type="mesh" mesh="elantra_visual_mesh" rgba="0.18 0.32 0.48 1" contype="0" conaffinity="0" group="1" />
+    </body>
+  </worldbody>
+</mujoco>
