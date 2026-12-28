@@ -2817,3 +2817,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Rejeu des 144 cas aux angles 89°/90°/92° et six orientations sur huit coins ; 234 recouvrements AABB et booléens Exact, zéro volume positif >1e-6 mm3, 144 maillages fermés/manifold.
 - Distance BVH minimale 1,750831 mm à 92° au coin Front|13. Comparaison avec le tube circulaire : les minima BVH globaux par angle diffèrent de moins de 0,002 mm ; mêmes nombres de recouvrements AABB et aucune interférence positive.
 - Quatre tests ciblés passés ; aucune scène CAO source modifiée. Le rayon/chanfrein exact de la clé et le dessin fabricant restent inconnus ; tool_access_accepted=False et ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Budget combiné de centrage/angle de la clé M6
+
+- Dérivation d'une borne circulaire suffisante pour le déplacement du centre de clé, en fonction de l'erreur angulaire, à partir du support du profil polygonal 12 sommets sur six normales de l'empreinte.
+- Jeu worst-case au centrage idéal : 0,010 mm par face. Décalage radial garanti pour toute direction : 0,010 mm à 0°, 0,005380 mm à 0,25°, 0,000799 mm à 0,50° ; à 0,75°, le profil est déjà en interférence à centrage parfait.
+- 81 points de balayage (0–2° / 0,025°), seuil angulaire recopié de l'écran d'orientation AF/empreinte. Quatre tests passés.
+- Borne circulaire suffisante et conservative, pas domaine exact de translation ni tolérance de fabrication. Aucune référence fournisseur, chaîne dimensionnelle, insertion réelle ou acceptation d'accès outil ; ROB-02 reste BLOCKED.
