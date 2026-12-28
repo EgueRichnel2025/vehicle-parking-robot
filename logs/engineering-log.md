@@ -2969,3 +2969,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Tests `tests/test_tight_bay_parking_replay_v1.py` : 2 passed in 5,00 s. Vérification du maintien de la scène source et d'un fichier utilisateur indépendant.
 - Documentation : `docs/parking/tight-bay-parking-replay-v1.md`; rapport ENV-08 lié et registre mis à jour : `ENV-09` passe à `DONE`, `ENV-08` reste `PARTIAL`.
 - Limites : rejeu déterministe logiciel d'une trajectoire cinématique avec poses prescrites et collisions échantillonnées ; aucune dynamique, direction, commande, CCD ni validation physique/sûreté n'est démontrée.
+
+
+## 2026-12-28 — Convention commune unités, repères et nommage (P0-03)
+
+- Ajout de `docs/project/specifications/units-frames-and-naming-conventions-v1.md` après audit des contrats hardware, de la cinématique Mecanum/odométrie, des repères capteurs, de la géométrie CAO et des scripts de simulation.
+- Convention approuvée pour les nouveaux travaux : SI (m, kg, s, rad) dans mobilité/simulation ; mm en CAO et pour les interfaces de hauteur de cassette déjà contractuelles ; conversions explicites aux frontières ; champs et colonnes suffixés avec leur unité.
+- Repères directs X avant/Y gauche/Z haut, yaw antihoraire autour de +Z, poses planes (x_m, y_m, yaw_rad), transformations T_A_B et ordre quaternion MuJoCo `wxyz` documentés ; ordre stable des roues et identifiants front/rear/cassettes précisés.
+- Les conventions logicielles ne prétendent pas confirmer les origines mécaniques, les poses réelles de capteurs, les polarités moteur ou l'architecture Mecanum physique. Migration des noms hérités incrémentale ; `PER-01` reste PARTIAL et `ROB-02` reste BLOCKED.
+- `P0-03` passe à `DONE` ; `P0-04` peut maintenant être audité avec une convention de référence.
