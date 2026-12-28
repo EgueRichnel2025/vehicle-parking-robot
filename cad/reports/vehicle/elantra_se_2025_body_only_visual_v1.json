@@ -1,0 +1,75 @@
+{
+  "all_checks_passed": true,
+  "blender_version": "5.2.6 LTS",
+  "checks": {
+    "body_shell_glazing_and_trim_present": true,
+    "expected_vehicle_collections_selected": true,
+    "export_file_written": true,
+    "source_blend_unchanged": true,
+    "studio_ground_excluded": true,
+    "wheel_collection_excluded": true
+  },
+  "excluded_collections": [
+    "03_WHEELS_AND_TYRES",
+    "90_STUDIO_LIGHTS_AND_GROUND",
+    "99_TECHNICAL_CAMERAS"
+  ],
+  "excluded_mesh_counts_by_collection": {
+    "03_WHEELS_AND_TYRES": 52,
+    "90_STUDIO_LIGHTS_AND_GROUND": 1,
+    "99_TECHNICAL_CAMERAS": 0
+  },
+  "export_glb": "cad/exports/vehicle/elantra_se_2025_body_only_visual_v1.glb",
+  "export_glb_sha256": "4a3c8bcb7abd7abdeceb6d394604225650d2475df7d66f6a1ecf6465f97a4e1c",
+  "export_glb_size_bytes": 169000,
+  "included_collections": [
+    "01_BODY_SHELL",
+    "02_GLAZING",
+    "04_EXTERIOR_TRIM_AND_LIGHTS"
+  ],
+  "included_mesh_counts_by_collection": {
+    "01_BODY_SHELL": 4,
+    "02_GLAZING": 8,
+    "04_EXTERIOR_TRIM_AND_LIGHTS": 15
+  },
+  "limitations": [
+    "Only the aligned proxy body's shell, glazing and exterior trim are exported; dynamic tyres, rims and hubs are omitted intentionally.",
+    "This GLB is a visual asset, not OEM CAD or a collision mesh.",
+    "The export preserves visual materials in GLB, but downstream VTK-to-STL conversion may flatten material and hierarchy information.",
+    "All dimensions derive from a Blender proxy scene and are not physical measurements or manufacturing tolerances."
+  ],
+  "material_names": [
+    "Elantra_Black_Trim",
+    "Elantra_LED_Headlights",
+    "Elantra_Red_Tail_Lights",
+    "Elantra_SE_Deep_Blue_Paint",
+    "Elantra_Satin_Chrome",
+    "Elantra_Tinted_Glass"
+  ],
+  "mesh_object_count": 27,
+  "schema_version": 1,
+  "source_blend": "cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend",
+  "source_blend_sha256_after": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "source_blend_sha256_before": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "source_blend_unchanged": true,
+  "source_bounds_project_axes_m": {
+    "dimensions_xyz_m": [
+      4.676140308380127,
+      2.0500000715255737,
+      1.097225546836853
+    ],
+    "maximum_xyz_m": [
+      2.3380701541900635,
+      1.024999976158142,
+      1.4147800207138062
+    ],
+    "minimum_xyz_m": [
+      -2.3380701541900635,
+      -1.0250000953674316,
+      0.3175544738769531
+    ]
+  },
+  "status": "ALIGNED_VEHICLE_BODY_VISUAL_EXPORT_EXCLUDING_WHEELS",
+  "triangle_count_from_polygon_fan_triangulation": 2330,
+  "unique_material_count": 6
+}
