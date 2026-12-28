@@ -3082,3 +3082,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **2 514 passed in 43,04 s**, exit code 0.
 - Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git ; `git diff --check` est passé après restauration.
 - Le nouvel inventaire VTK ne change pas le périmètre de validation : disponibilité d'import glTF uniquement, sans qualification mécanique ou physique.
+
+
+## 2026-12-28 — Arrivée cinématique du véhicule de démonstration (ENV-05)
+
+- Ajout de `simulation/experiments/visualization/animate_demo_vehicle_pickup_v1.py`. Le scénario dérive temporairement le MJCF parking, transforme les quatre roues du véhicule principal en assemblages à charnière avec six rayons visuels chacun, puis supprime le MJCF temporaire après compilation. La scène suivie et ses maillages restent en lecture seule.
+- Trajet quintique rectiligne entre (-5,80 ; -1,80) m et la zone `PICKUP_EAST_01` (7,15 ; -1,80) m : 12,95 m, 37,3558 s, 375 états à 0,10 s, vitesse max 0,65 m/s. Les quatre angles de roue suivent `theta=-distance/0,317`.
+- Écrans : 13 véhicules stationnés conservés, marge SAT minimale 2,249 m avec rectangles conservateurs, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit dans un état. Marge de l'enveloppe à l'intérieur du pad pickup : 0,112 m longitudinal / 0,437 m transversal. Tous les 14 contrôles passent.
+- Artefacts : CSV de 375 états, résumé JSON, 24 captures RGB sur CAM_SIDE/CAM_TOP, deux GIF de 12 images et planche `demo_vehicle_pickup_storyboard_v1.png` sous `simulation/results/demo_vehicle_pickup_animation_v1/`.
+- Tests `tests/test_demo_vehicle_pickup_animation_v1.py` : 2 passed. `ENV-05` reste PARTIAL : mouvement et roues prescrits cinématiquement, pas de dynamique/contrôleur/CCD ; le véhicule demeure une enveloppe extérieure simplifiée non OEM.
