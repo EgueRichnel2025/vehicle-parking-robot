@@ -85,9 +85,11 @@ python -m pytest
   documented profile before treating dependency isolation as verified.
 - Implemented in perception: deterministic 2D LiDAR ray casting against circles/segments,
   short-range fan proximity readings, range noise/dropout, sensor-frame/world-frame point clouds,
-  and a synthetic parking-scene export. These are geometry-level software models only.
-- Not implemented yet: camera detection/classification, 3D sensor simulation, scene/CAO obstacle
-  extraction, LiDAR scan/map matching, localization-aware multi-scan mapping, dynamic-object tracking, route planning,
+  a synthetic parking-scene export, and an optional MuJoCo camera capture pipeline producing RGB,
+  metric z-buffer depth and geometry-ID masks from named front/rear cameras. These are simulation
+  outputs, not calibrated hardware models.
+- Not implemented yet: camera detection/classification, optical sensor noise/calibration, 3D sensor
+  fusion, scene/CAO obstacle extraction, LiDAR scan/map matching, localization-aware multi-scan mapping, dynamic-object tracking, route planning,
   complete parking-garage world and presentation app.
 - The Mecanum integration plant already simulates wheel-encoder noise and a planar yaw-rate IMU
   with bias/noise/dropout; it is not a calibrated 6-axis IMU or a hardware driver.

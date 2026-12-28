@@ -2880,3 +2880,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Moyennes sur12 graines : erreur position finale fusion 8,343 mm vs odométrie seule18,496 mm ; cap final0,001532 rad vs0,015573 rad ; biais estimé0,018170 rad/s ; fusion meilleure en position finale 12/12 ; poses aberrantes injectées/rejetées sur chaque seed.
 - Artifacts : `docs/navigation/planar-localization-robustness-audit-v1.md`; `simulation/experiments/navigation/audit_planar_localization_seed_sweep_v1.py`; `simulation/results/planar_localization_multiseed_robustness_v1.json/.csv`; `tests/test_planar_localization_seed_sweep_v1.py`.
 - Limites : référence externe simulée depuis vérité terrain, pas de scan matching LiDAR, capteurs/calibration/horodatage matériels, 6 axes ni validation terrain. `PER-07` reclassé `PARTIAL` ; `NAV-01/02` ne sont pas débloqués, MOB-01/ROB-02 inchangés.
+
+
+## 2026-12-28 — Captures caméra RGB-D et segmentation géométrique
+
+- Ajout de `simulation/experiments/perception/capture_parking_robot_rgb_depth_segmentation_v1.py` utilisant les caméras MuJoCo existantes `CAM_ROBOT_FRONT_SENSOR` et `CAM_ROBOT_REAR_SENSOR` de `parking_robot_approach_scene_v1.xml`.
+- 6 échantillons à320×240 : 2 caméras×3 snapshots (attente0,0s, alignement grossier5,6s, pré-aligné7,3s). Sorties : RGB PNG, profondeur z-buffer (npz float32 en mètres/NaN invalides + PNG uint16 mm), segmentation IDs géométriques (npz int32 + PNG uint16), poses/extrinsics et intrinsics dérivées du FOV dans le manifeste.
+- Fraction de profondeur valide de51,49 à68,23 % selon caméra/snapshot ; 1,0865 MB environ d'artefacts. Les valeurs proviennent du moteur MuJoCo et du seuil 8 m.
+- SHA-256 du fichier MJCF source vérifié identique après capture ; le script n'écrit que dans un nouveau dossier de résultats et ne réécrit pas la scène.
+- Test d'intégration MuJoCo exécuté dans l'environnement optionnel : 1 passed (6 vues à64×48 dans tmp_path). `PER-02` reste `PARTIAL` : pas de modèle optique/calibration/bruit réel, profondeur z-buffer, segmentation IDs non sémantiques et aucune dynamique caméra.
