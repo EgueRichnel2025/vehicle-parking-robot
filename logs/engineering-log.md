@@ -2731,3 +2731,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Recalcul de l'aire de contact projetée autour du passage Ø6,5 mm : 34,1629 mm² au diamètre minimal de face d'appui, contre 45,3567 mm² utilisé précédemment. À 5 kN hypothétiques, la pression moyenne idéale devient 146,36 MPa au lieu de 110,24 MPa (+32,8 %).
 - ISO 7380-1 décrit une chargeabilité de tête égale à 80 % de la capacité ultime du filetage ; cette relation ne constitue pas une charge de preuve ni une précharge admissible. Aucune vis, classe marquée, matière ou précharge n'est sélectionnée.
 - Ajout d'un script reproductible, JSON, CSV, note mécanique, test ciblé et mise à jour des limites ROB-02. Tests ciblés : 4 passés ; `git diff --check` propre. Aucun .blend source ou candidat n'a été modifié. ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Dégagement V4 de l'enveloppe de tête M6 ISO 7380-1
+
+- Construction d'une scène dérivée V4 en lecture de V3, avec huit vis enveloppes cylindriques max Ø10,5×3,3 mm, empreinte hexagonale max 4,095 mm et profondeur 2,26 mm ; aucun filet hélicoïdal ni profil bombé produit n'est affirmé. V3 et scène de base vérifiées inchangées.
+- Réouverture de la V4 et audit nominal contre 16 maillages de base, 13 keep-outs sous caisse (masqués inclus), 16 enveloppes réducteur/contrôleur et les pièces adjacentes : 64 paires booléennes Exact, zéro intersection positive >1e-6 mm3. Proximité échantillonnée minimale : vis 8,695 mm, capuchon 3,506 mm.
+- Le balayage d'effort axial reprend l'aire minimale de face d'appui ISO 7380-1 autour du passage Ø6,5, 34,1629 mm2 ; pression moyenne idéale 58,54 MPa à 2 kN et 146,36 MPa à 5 kN hypothétiques. Ces valeurs ne sont pas des admissibles.
+- Ajout du script d'audit, du JSON/CSV, de cinq tests et de la note mécanique ; registre ROB-02 complété sans changer le statut BLOCKED. Aucun mouvement, jeu/tolérance, matériau, classe de vis, précharge, FEA, essai ou libération.

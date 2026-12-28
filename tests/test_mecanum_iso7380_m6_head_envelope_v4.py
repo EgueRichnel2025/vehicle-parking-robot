@@ -19,6 +19,7 @@ def test_all_eight_head_envelopes_match_max_iso7380_dimensions():
     assert d['socket_across_flats_max_mm']==4.095
     assert d['socket_depth_max_mm']==2.26
     assert len(data()['per_corner'])==8
+    assert all(x['object'].endswith(('Front_13','Front_18','Front_23','Front_8','Rear_13','Rear_18','Rear_23','Rear_8')) for x in data()['per_corner'])
     assert all(abs(x['head_geometry']['socket_bottom_wall_min_mm']-1.04)<1e-9 for x in data()['per_corner'])
 def test_each_screw_mesh_is_closed_and_has_no_positive_interface_intersection():
     d=data()

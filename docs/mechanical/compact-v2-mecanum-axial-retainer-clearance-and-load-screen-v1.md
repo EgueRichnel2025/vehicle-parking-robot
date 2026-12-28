@@ -94,3 +94,8 @@ Artefacts :
 ## Mise à jour — géométrie de tête M6 normalisée
 
 La surface sous tête de la section 3 ci-dessus était calculée sur une enveloppe proxy Ø10 mm et ne doit plus servir de référence pour une vis M6 à tête bouton normalisée. Le recalcul ISO 7380-1:2022 est consigné dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-head-screen-v1.md` : face d'appui minimale Ø9,26 mm, aire annulaire projetée autour du passage Ø6,5 mm de 34,16 mm² et pression moyenne idéale de 146,36 MPa à 5 kN. La vis exacte n'est pas sélectionnée et la pression reste une moyenne géométrique sans admissible matériau.
+
+
+## Dégagement V4 — enveloppe M6 ISO 7380-1
+
+La variante V4 et son audit dédié contrôlent l'enveloppe cylindrique maximale Ø10,5×3,3 mm sur les huit coins. Les résultats détaillés et limites sont consignés dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-head-envelope-clearance-v4.md`. Le balayage V4 utilise désormais l'aire d'appui minimale ISO 7380-1 (34,16 mm² autour du passage Ø6,5), pas l'ancienne aire proxy Ø10. Aucun des résultats V4 ne constitue une acceptation véhicule ou structurelle.
