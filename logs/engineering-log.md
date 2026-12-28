@@ -3008,3 +3008,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - SHA-256 source avant/après identique : `b6b416f2ff0bc07b178f9c28429d868d90ff4b061e953eb5572fcea59231f3db`. Les 7 contrôles de génération sont passés ; une réouverture indépendante du `.blend` a vérifié les collections, caméras et la bascule de masquage de `01_BODY_SHELL`.
 - Test `tests/test_vehicle_technical_views_v1.py` : 2 passed in 6,13 s ; validation du manifeste, des comptes, hashes, résolutions et non-vacuité des images.
 - Notice `docs/project/presentation/vehicle-body-maskable-technical-views-v1.md`. `VEH-05` passe à `DONE` pour la coque extérieure masquable et les cinq vues ; le modèle reste une référence simplifiée non OEM et ne prouve pas le dessous du véhicule, les jeux de fabrication ou la métrologie.
+
+
+## 2026-12-28 — Zones de prise en charge et de destination explicites (ENV-07)
+
+- Complété `simulation/experiments/scenes/build_parking_scene_v1.py` avec deux IDs de zone stables dans `simulation/scenarios/parking_layout_v1.json` : `PICKUP_EAST_01` et `DESTINATION_NORTH_CENTER_01`.
+- La destination est la place libre nord centrale (centre 0,00 / 3,70 m, enveloppe intérieure 2,36 × 4,72 m, orientation de référence yaw=π/2 rad), entre deux véhicules stationnés.
+- Ajout de sept géométries visuelles nommées (pad, quatre bordures, croix centrale), toutes avec `contype=0` et `conaffinity=0` ; aucune collision ni contrainte supplémentaire n'est introduite. La zone de prise en charge est désormais également identifiée dans le manifeste.
+- Plan de présentation mis à jour et copié dans `simulation/results/parking_destination_zone_v1/parking_destination_layout_v1.png` pour conserver un artefact versionné. Scène MuJoCo recompilée : 17 bodies, 564 geoms, 3 meshes, 1 joint, 4 caméras ; 12/12 contrôles passent.
+- Tests `tests/test_parking_destination_zone_v1.py` : 3 passed in 5,58 s ; vérification de la configuration, de l'intérieur de la place, des masques de collision et de la compilation MuJoCo.
+- `ENV-07` passe à `DONE` pour la définition spatiale des zones uniquement. Aucun trajet, planificateur, contrôleur de mission, synchronisation de plateformes ou scénario complet n'est validé ; `ENV-08` reste PARTIAL et `ROB-02` BLOCKED.
