@@ -2870,3 +2870,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - État final : 2 597 cellules observées (1 408 FREE, 147 OCCUPIED, 1 042 UNCERTAIN) et 55 003 UNKNOWN. Les comptes sont propres à ce scénario/profil de log-odds et ne sont pas une estimation de couverture réelle.
 - Exports : JSON compact pour paramètres/statistiques et CSV creux pour toutes les cellules connues. Éviter d'embarquer la totalité des cellules dans le JSON ; le premier export indenté produisait un artefact de 28k lignes, remplacé par la séparation JSON/CSV.
 - Tests ciblés : 27 tests de grille + export, et 72 tests d'intégration perception/navigation avant la dernière optimisation d'export. Aucun raccord à la CAO/MuJoCo, aucune localisation ni validation de navigation ; `PER-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Audit de fusion de localisation plane
+
+- Rejoué `generate_compact_v2_localized_multiwaypoint_route_v2.py` : 4 waypoints complets en 7,98 s simulées ; erreur position finale fusion 1,95 mm vs roues seules 9,94 mm ; cap 0,00112 rad vs 0,00960 rad ; biais gyro estimé 0,01783 rad/s vs 0,018 injecté.
+- Rejoué l'audit de panne : perte IMU seule (1 s) = 40 échantillons dégradés, récupération et route terminée en8,46 s ; perte pose externe = dégradé puis défaut/arrêt à1,78 s.
+- Ajouté un balayage de 12 graines/10 s/50 Hz sous glissement distinct avant/arrière, bruit encodeurs, retard actionneur, biais/bruit/pertes IMU, bruit/pertes pose externe et poses aberrantes injectées à 1,5 % des mesures disponibles.
+- Moyennes sur12 graines : erreur position finale fusion 8,343 mm vs odométrie seule18,496 mm ; cap final0,001532 rad vs0,015573 rad ; biais estimé0,018170 rad/s ; fusion meilleure en position finale 12/12 ; poses aberrantes injectées/rejetées sur chaque seed.
+- Artifacts : `docs/navigation/planar-localization-robustness-audit-v1.md`; `simulation/experiments/navigation/audit_planar_localization_seed_sweep_v1.py`; `simulation/results/planar_localization_multiseed_robustness_v1.json/.csv`; `tests/test_planar_localization_seed_sweep_v1.py`.
+- Limites : référence externe simulée depuis vérité terrain, pas de scan matching LiDAR, capteurs/calibration/horodatage matériels, 6 axes ni validation terrain. `PER-07` reclassé `PARTIAL` ; `NAV-01/02` ne sont pas débloqués, MOB-01/ROB-02 inchangés.
