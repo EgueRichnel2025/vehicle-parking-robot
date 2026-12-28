@@ -2852,3 +2852,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les résultats sont entièrement logiciels et géométriques ; aucun capteur matériel, profil fabricant, hauteur, réflectivité, données réelles, CAO/scene extraction ou performance de détection n'est validé. `PER-03` reste `PARTIAL`.
 - Audit de la tâche `PER-04` : le plant Mecanum existant simule déjà le bruit d'encodeurs, biais/bruit gyroscope de lacet, dropout aléatoire et panne persistante/récupération ; statut ajusté à `PARTIAL`, pas `DONE`, car il manque modèle IMU 6 axes, calibration, horodatage matériel et validation.
 - Régression ciblée perception + frontières packages : 45 tests passés avant la dernière extension de test ; sous-suite LiDAR/proximité/scénario : 44 tests passés après l'ajout des métadonnées d'entrée. Aucune validation physique.
+
+
+## 2026-12-28 — Noyau de carte d'occupation plane
+
+- Ajout de `src/navigation/occupancy_grid.py` : grille fixe en repère monde, résolution/origine configurables, états UNKNOWN/FREE/OCCUPIED/UNCERTAIN et mise à jour log-odds bornée.
+- Intégration des rayons LiDAR : cases traversées libres, cellule de hit occupée, rayons clairs libres jusqu'à la portée, pertes ignorées, extrémités hors carte tronquées sans ajouter d'occupation hors carte.
+- Contrats invalides rejetés : origine de capteur hors grille, plage non finie/négative ou rayon non perdu sans portée.
+- Tests ciblés : 25 passés. Les seuils par défaut sont exploratoires ; une seule observation libre donne un état `UNCERTAIN`, ce qui évite de classer trop vite une cellule comme libre.
+- Limites : grille 2D statique, log-odds non calibrés, rayons discrets, sans fusion/localisation/planification ni données de scène réelles. `PER-06` reste `PARTIAL`.

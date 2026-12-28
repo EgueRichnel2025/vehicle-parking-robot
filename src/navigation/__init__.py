@@ -25,3 +25,16 @@ __all__ = [
     "LocalizationHealthMonitor",
     "LocalizationHealthStatus",
 ]
+from .occupancy_grid import (
+    OccupancyCell,
+    OccupancyGridConfig,
+    OccupancyUpdateSummary,
+    PlanarOccupancyGrid,
+)
+
+__all__ += [
+    "OccupancyCell",
+    "OccupancyGridConfig",
+    "OccupancyUpdateSummary",
+    "PlanarOccupancyGrid",
+]
