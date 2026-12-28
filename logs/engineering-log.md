@@ -3049,3 +3049,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Audits machine-readable : parking scène **24/24**, plan de masse **8/8**, marquages et zones piétonnes **17/17**.
 - `git diff --check` réussi. Cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés vers leurs versions suivies ; aucun artefact historique n'est modifié.
 - Les six blocs anglais répétés que le constructeur de scène ajoutait au journal ont été retirés ; le constructeur ne modifie désormais plus le journal lors de la génération.
+
+
+## 2026-12-28 — Pont glTF multi-objets vers MuJoCo et rendu Python (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_mujoco_bridge_v1.py` : import de scènes glTF par `vtkGLTFImporter`, application des matrices d'acteurs, fusion des surfaces, STL dérivé, compilation MJCF avec échelle 0,001 et rendu RGB MuJoCo.
+- Deux exports ont passé 7/7 contrôles : robot Compact V2 (48 acteurs, 3 200 sommets, 2 752 triangles, 620×384×90 mm) et enveloppe Elantra (31 acteurs, 4 904 sommets, 4 748 triangles, 4 676×1 825×1 415 mm). Les hashes des sources sont inchangés.
+- MuJoCo réoriente les sommets dans un repère principal interne ; la comparaison des boîtes alignées sur les axes utilise une marge de 10 mm pour absorber l'écart observé sur l'enveloppe véhicule. Cette marge est une tolérance de dépistage géométrique, pas une tolérance de fabrication ni une preuve d'alignement sémantique.
+- Tests `tests/test_cad_gltf_mujoco_bridge_v1.py` : 3 passed. Les maillages importés restent visuels uniquement, collision désactivée. Hiérarchie, matériaux, animations, collisions et export inverse non préservés.
+- Notice `docs/software/architecture/cad-gltf-mujoco-python-render-bridge-v1.md`. `P0-04` reste PARTIAL : deux assets représentatifs sont démontrés, pas le pipeline général complet.
