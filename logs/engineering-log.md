@@ -3258,3 +3258,20 @@ Répertoire : `assets/references/underbody_photos/`.
 - Tests `tests/test_vehicle_platform_shoe_tyre_clearance_v1.py` : 2 passed ; groupe ciblé incluant mapping, offsets, export GLB et pont MuJoCo : 5 passed en 5,84 s. Régression complète : `MUJOCO_GL=egl python -m pytest -q tests` → **2 533 passed in 75,58 s**, exit code 0.
 - Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git. Les hashes des deux `.blend` sources concordent avec les rapports et sont inchangés. `git diff --check` et validation de la largeur du CSV de tâches passent.
 - Limites : proxies visuels non OEM, mapping de points sous origine commune supposée, pas de pose réelle des plateformes, contact chargé, frottement, pression, déformation, tolérance, fabrication ou corridor d'insertion validé. P0-02 reste PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED. Aucun push GitHub.
+
+
+## 2026-12-28 — Récupération des repères racines candidats des deux bases (P0-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_base_frames_v1.py` et `cad/reports/vehicle/dual_platform_base_frames_v1.json`. L'audit ouvre en lecture seule la scène V5 dont le SHA-256 est validé par son propre rapport et par le rapport d'intégration arm-reach V2.
+- La collection `Compact_v2_Actual_Base_CAD` contient 16 meshes de base réels (8 par plateforme). Les huit origines monde de chaque base concordent à moins de 0,00012 mm : Front X=−1 359,9999 mm, Rear X=+1 359,9999 mm, Y=Z=0. AABB de ces huit pièces : 620,0001×370,0001×48,0001 mm par base. Les quatre `DRIVE_CORNER_ROOT` de chaque plateforme confirment des offsets locaux (±180; ±170;45) mm et une orientation monde identité.
+- Les objets mesh ont une matrice d'import commune (facteur0,001 et permutation d'axes locaux) ; elle n'est pas traitée comme orientation châssis. Le repère natif est reconstruit dans les axes globaux de la scène depuis l'origine commune, l'enveloppe et les quatre racines roues.
+- La transformation candidate Rz(π) donne Front (+1 359,9999;0;0)mm et Rear (−1 359,9999;0;0)mm, avec lacet π pour les deux. Écarts aux origines de datums d'essieux du véhicule : −0,1701 mm et +0,1701 mm ; écart entre espacements : ~0,3402 mm. Les 17 contrôles passent.
+- Test `tests/test_dual_platform_base_frames_v1.py` : 2 passed. Statut : pose absolue candidate issue de CAO, non mesurée physiquement ; les trajectoires, les dégagements continus sous caisse et les conditions de levage restent non démontrés. P0-02/ROB-01 restent PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED ; INT-02 reste PARTIAL.
+
+## 2026-12-28 — Régression complète après récupération des repères candidats des deux bases
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement `/home/richnel/.venvs/vehicle-parking-robot-mujoco`.
+- Résultat : **2 535 passed in 102,73 s**, exit code 0.
+- Groupe ciblé incluant l'audit des bases, le mapping des huit sièges, l'offset des sièges, les huit patins et les repères de roues : 7 passed en 50,14 s. `py_compile` et `git diff --check` passent.
+- Les cinq CSV historiques TR24×5 régénérés par la suite complète ont été restaurés depuis Git. Les deux scènes source du nouvel audit sont vérifiées par SHA-256 ; aucune scène Blender n'a été écrite.
+- Aucun push GitHub. Les transformations récupérées restent des poses CAO candidates ; ROB-02/MOB-01/VEH-04 restent BLOCKED et P0-02/ROB-01/INT-02 restent PARTIAL.

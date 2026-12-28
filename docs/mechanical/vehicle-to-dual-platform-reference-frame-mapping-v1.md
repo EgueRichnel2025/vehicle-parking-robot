@@ -102,3 +102,37 @@ Cette géométrie explique la cohérence du décalage vertical précédent : le 
 Le rapport machine-readable est `cad/reports/vehicle/vehicle_platform_shoe_tyre_clearance_v1.json` ; le test `tests/test_vehicle_platform_shoe_tyre_clearance_v1.py` vérifie le profil, la hiérarchie des objets, les sièges/tiges, l'orientation médiane et les limites de statut. Les huit contrôles du générateur et les deux tests passent.
 
 **Limites importantes :** les 2–6 mm sont des distances échantillonnées sur les sommets de la face avant du prototype, pas un minimum continu exact triangle-à-triangle. Le BVH ne signale aucune paire de triangles qui se recouvre dans ces proxies, mais cela ne valide ni contact chargé, ni pression, frottement, déformation du pneu, tolérances, géométrie OEM, pose des bases ou corridors d'insertion. Le mapping conserve l'hypothèse d'une origine commune ; il s'agit d'une comparaison conditionnelle, pas d'une intégration mécanique libérée. P0-02 reste PARTIAL ; ROB-02 et MOB-01 restent BLOCKED ; VEH-04 reste BLOCKED.
+
+
+## 8. Repères racines des deux bases Compact V2
+
+L'audit `cad/vehicle/tools/audit_dual_platform_base_frames_v1.py` examine la scène V5 source des pivots/bras (`compact_v2_platforms_mecanum_yaw_beam_root_fastener_interface_study_v5.blend`), dont le SHA-256 correspond à la fois au rapport V5 et à la source de l'étude d'intégration arm-reach V2. Il s'agit d'une lecture seule. Aucun assemblage n'est transformé ou sauvegardé.
+
+La collection `Compact_v2_Actual_Base_CAD` contient 16 meshes de base CAO réels, soit huit éléments pour la base Front et huit pour la base Rear. Dans chaque groupe, les huit origines monde concordent à moins de 0,00012 mm :
+
+| Plateforme | Origine native inférée (X, Y, Z) | AABB des 8 meshes de base (X × Y × Z) |
+|---|---:|---:|
+| Front | (−1 359,9999 ; 0 ; 0) mm | 620,0001 × 370,0001 × 48,0001 mm |
+| Rear | (+1 359,9999 ; 0 ; 0) mm | 620,0001 × 370,0001 × 48,0001 mm |
+
+Les quatre `DRIVE_CORNER_ROOT` de chaque plateforme confirment la géométrie du repère scène : ils ont des bases d'orientation monde identité et se situent à (±180 ; ±170 ; 45) mm autour de l'origine commune. L'AABB complète des groupes de base publiée dans l'audit de synchronisation est de 620 × 384 × 90 mm ; l'AABB précédente de 620 × 370 × 48 mm ne concerne que les huit éléments de base CAO proprement dits.
+
+**Précaution sur les matrices Blender :** les 16 objets mesh partagent un même facteur d'import et une même permutation de leurs axes locaux (transformation linéaire observée, avec facteur 0,001). Cette matrice d'import n'est pas le repère du châssis. L'audit ne la confond donc pas avec l'orientation de la plateforme : il infère le repère natif depuis les origines monde communes, l'enveloppe CAO et les quatre racines de roues dont les axes monde sont identité.
+
+En appliquant ensuite la rotation candidate documentée Rz(π) autour de l'origine commune, les poses de base dans le repère véhicule deviennent :
+
+    T_vehicle_front = [ -1  0  0  +1.3599999 ]
+                      [  0 -1  0   0          ]
+                      [  0  0  1   0          ]
+                      [  0  0  0   1          ]
+
+    T_vehicle_rear  = [ -1  0  0  -1.3599999 ]
+                      [  0 -1  0   0          ]
+                      [  0  0  1   0          ]
+                      [  0  0  0   1          ]
+
+Les translations sont en mètres. Les deux plateformes ont donc un lacet candidat de 180° ; leurs origines mappées sont respectivement +1 359,9999 mm et −1 359,9999 mm. Comparées aux origines des repères d'essieux véhicule (+1 360,1700 mm et −1 360,1700 mm), les différences longitudinales sont −0,1701 mm pour l'avant et +0,1701 mm pour l'arrière ; l'écart des espacements avant/arrière est d'environ 0,3402 mm. Les quatre racines de roues de chaque plateforme sont mappées avec les mêmes rotations, et leurs centres se retrouvent à X=+1 180/+1 540 mm pour la base avant et X=−1 180/−1 540 mm pour la base arrière, Y=±170 mm, Z=45 mm.
+
+Les 17 contrôles du rapport `cad/reports/vehicle/dual_platform_base_frames_v1.json` passent. Le test `tests/test_dual_platform_base_frames_v1.py` verrouille les deux matrices, les résiduels, la géométrie des quatre coins, et le fait que la matrice d'import des meshes n'est pas utilisée comme pose de base.
+
+**Statut d'ingénierie :** ceci récupère une pose absolue candidate depuis les repères CAO internes et les références de l'essieu véhicule. Ce n'est pas un datum mesuré sur un robot fabriqué ni une pose issue d'un relevé physique. Les bases sont encore dans une étude de géométrie statique ; les trajectoires d'insertion, enveloppes continues sous caisse, contacts chargés, déformations, charges et autorisations de levage restent à établir. P0-02 et ROB-01 restent PARTIAL ; ROB-02, MOB-01 et VEH-04 restent BLOCKED ; INT-02 reste PARTIAL.

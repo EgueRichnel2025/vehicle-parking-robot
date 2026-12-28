@@ -61,3 +61,13 @@ La campagne complète a été exécutée après le nouvel audit Blender des huit
 Le groupe ciblé de tests du nouvel audit et de ses dépendances de repères/exports a aussi passé : 5 passed in 5.84s. Les deux tests spécifiques du rapport de patins passent.
 
 Les cinq CSV historiques TR24×5 modifiés par les tests ont été restaurés depuis Git. Les deux scènes Blender sources utilisées par l'audit conservent leurs hashes attendus. Cette régression logicielle n'élève aucun statut mécanique : P0-02 reste PARTIAL ; ROB-02, MOB-01 et VEH-04 restent BLOCKED.
+
+## Régression après la récupération des repères candidats des deux bases
+
+La suite complète a été relancée après l'ajout de l'audit des origines CAD partagées, des quatre racines de roues par base et des matrices candidates Front/Rear :
+
+    MUJOCO_GL=egl python -m pytest -q tests
+    2 535 passed in 102.73s
+    exit code 0
+
+Le groupe ciblé des cinq fichiers couvrant les bases, le mapping des patins, les offsets, la géométrie des patins et les quatre repères de roues a passé : 7 passed in 50.14s. Les cinq CSV historiques TR24×5 ont été restaurés depuis Git après la suite complète. Aucun statut mécanique n'est promu par cette régression : P0-02/ROB-01/INT-02 restent PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED.
