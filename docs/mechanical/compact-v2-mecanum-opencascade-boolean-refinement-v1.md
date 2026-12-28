@@ -198,3 +198,29 @@ Pour chaque clé, 336 points de surface (trois sommets et un centroïde par tria
 **Limites :** l'échantillonnage de sommets et centroïdes ne constitue pas une preuve continue de l'absence d'intersection entre triangles ; il ne fournit ni aire exacte de contact, ni volume d'interpénétration certifié, ni validation de pression/charge. Les résultats n'annulent donc pas les divergences booléennes OCCT/Manifold. Ils renforcent l'hypothèse de contact nominal coplanaire et expliquent pourquoi un booléen peut être instable au jeu zéro, sans reclasser les quatre cas comme interférences robustes ou comme vides.
 
 Artefacts : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_independent_surface_contact_v1.py`; `simulation/results/compact_v2_mecanum_surface_contact_frame_metadata_v1.json`; `simulation/results/compact_v2_mecanum_independent_surface_contact_v1.json`; test `tests/test_mecanum_independent_surface_contact_v1.py`. La scène source reste inchangée. `ROB-02` reste **BLOCKED**.
+
+
+## 2026-12-28 — Micro-interférence locale mesurée par distance signée
+
+L'échantillonnage VTK précédent, basé sur les sommets et centroïdes, ne suffisait pas à distinguer le contact exact d'une pénétration de quelques micromètres. Une mesure plus discriminante a donc été ajoutée : 465 points barycentriques strictement intérieurs par triangle de clé, soit **39 060 points par clé** et **1 406 160 points** pour les 36 clés des quatre gabarits. Les points dont la distance signée à la plaque femelle est inférieure à `−0,0001 mm` sont conservés uniquement si `vtkSelectEnclosedPoints` confirme également leur appartenance au volume femelle. Une seconde mesure suit la normale intérieure de chaque clé et localise par dichotomie la sortie du volume femelle. L'aire et le volume sont estimés par quadrature surfacique pondérée sur les triangles, pas par un booléen volumique.
+
+Résultat à la résolution 32 : **60 799 échantillons** sur la surface mâle sont confirmés à l'intérieur de la plaque femelle ; les **36 clés sur 36** possèdent de tels échantillons. L'intégration donne une aire affectée estimée de **10,548 mm²** et un volume d'interpénétration estimé de **0,013785 mm³** sur les quatre gabarits. La profondeur signée maximale échantillonnée est **0,002697 mm** ; la profondeur maximale de sortie le long d'une normale intérieure atteint **0,002803 mm**. Les estimations par gabarit sont proches : environ 0,00344 mm³ par cas.
+
+Le résultat est vérifié à deux résolutions : la résolution 24 donne 0,013580 mm³ et 10,184 mm² ; la résolution 32 donne 0,013785 mm³ et 10,548 mm², soit un écart d'environ **1,5 % sur le volume** et **3,5 % sur l'aire**. Les contrôles artificiels sont discriminants : une translation positive de 0,05 mm selon X est détectée comme recouvrement ; une translation négative de 0,05 mm selon Y ne donne aucun échantillon en recouvrement. Le seuil signé de 0,0001 mm écarte les faibles signes de frontière observés dans le contrôle négatif.
+
+Comparaison des volumes par gabarit :
+
+| Gabarit | VTK, quadrature (mm³) | Manifold (mm³) | OCCT (mm³) |
+|---|---:|---:|---:|
+| Front / front_left / LEFT | 0,003443 | 0,005059 | 1,620526 |
+| Front / front_left / RIGHT | 0,003448 | 0,005694 | 0,547238 |
+| Front / front_right / LEFT | 0,003443 | 0,005339 | 2,873808 |
+| Front / front_right / RIGHT | 0,003451 | 0,005259 | 0,635442 |
+
+Le signe de `vtkImplicitPolyDataDistance` n'est pas utilisé seul : **350 points** ont été négatifs selon cette fonction mais n'ont pas été confirmés à l'intérieur par `vtkSelectEnclosedPoints`; ils sont exclus de l'intégration. Les 60 799 points retenus passent les deux contrôles. L'estimation VTK est entre **60,6 % et 68,1 %** du volume Manifold, mais reste **environ 159 à 835 fois inférieure** aux volumes OCCT selon le gabarit. Cela indique que les maillages D2/P0 comportent bien une micro-interférence locale de l'ordre de 1–3 µm ; en revanche, l'ampleur des résidus OCCT n'est pas corroborée par l'intégration surfacique indépendante. L'accord n'est pas exact : la quadrature VTK est une estimation sur STL triangulés et ne remplace ni un booléen robuste, ni une intégration volumique exacte, ni les surfaces analytiques de la CAO native.
+
+**Interprétation mise à jour :** les quatre cas ne représentent pas un contact mathématiquement parfait dans les STL exportés. Ils contiennent un très faible recouvrement local, compatible en ordre de grandeur avec les petites sorties positives Manifold, mais incompatible avec les volumes OCCT beaucoup plus élevés. La singularité coplanaire et l'instabilité des booléens restent donc réelles ; il ne faut ni ignorer la micro-interférence, ni interpréter les grands volumes OCCT comme des pénétrations physiques démontrées.
+
+La scène Blender source a été contrôlée par SHA-256 et reste strictement inchangée (`d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2`). Artefacts : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_surface_penetration_v3.py`; `simulation/results/compact_v2_mecanum_surface_penetration_v3.json`; contrôle de résolution `simulation/results/compact_v2_mecanum_surface_penetration_v3_resolution_check.json`; test `tests/test_mecanum_surface_penetration_v3.py`.
+
+**Décision :** ne pas déplacer les surfaces ni introduire une tolérance de conception à partir de ces estimations. La vraie géométrie analytique, le réglage de contact et la chaîne de tolérances doivent être examinés avant toute correction. `ROB-02` reste **BLOCKED** ; aucune approbation d'ajustement, fabrication, libération structurelle ou opération chargée n'est accordée.
