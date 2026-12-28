@@ -2784,3 +2784,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Proximité sommet-triangle BVH minimale : 2,03654 mm à 89°, 1,94185 mm à 90°, 1,75250 mm à 92°. Le cas limite 92° reste sans intersection volumique positive, mais fournit la proximité la plus faible.
 - Les 48 cas à 90° reproduisent les classifications et distances BVH du rapport nominal précédent à 1e-6 mm. Scène V4 source inchangée.
 - Limites : centreline paramétrique et enveloppe circulaire, pas modèle de clé fabricant ; pas de chaîne de tolérances dimensionnelles/angulaires combinée, poignée, main, swing, dynamique ou essai. Accès outil non accepté ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Jeu angulaire clé/empreinte hexagonale M6 ISO
+
+- Création d'un pré-écran de section de clé AF4 construit comme polygone à 12 sommets satisfaisant simultanément AFmax 4,00 mm et sur-coins max 4,53 mm ; empreinte prise au minimum AF 4,020 mm ISO 7380-1.
+- Jeu géométrique centré et parfaitement orienté : 0,010 mm par face. Rotation relative max avant contact du modèle : 0,5438027° ; jeu restant à 0,50° : 0,0007988 mm ; support projeté supérieur à l'apothème femelle à 0,75° (interférence du modèle 0,003744 mm).
+- Balayage 0–2° par pas 0,025° (81 points) ; seuil angulaire affiné par dichotomie. Quatre tests passés.
+- Profil polygonal construit depuis AF et sur-coins uniquement, pas rayon de coin/chanfrein normalisé ni dessin fournisseur ; cette limite angulaire est un indice de sensibilité, pas une tolérance d'assemblage. Pas d'essai d'insertion ni de manipulation réelle. ROB-02 reste BLOCKED.
