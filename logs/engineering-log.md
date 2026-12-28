@@ -2832,3 +2832,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Création d'un point d'entrée unique `docs/mechanical/compact-v2-mecanum-m6-axial-retention-tool-interface-summary-v1.md` regroupant les preuves V3/V4, pré-écrans de filetage et précharge, géométrie ISO7380 de tête, dégagements, accès clé L ISO2936, tolérance angulaire, section polygonale et alignement section clé/empreinte.
 - La note liste explicitement les inconnues qui bloquent ROB-02 : arbre/matière constructeur, vis M6 produit/classe, process de taraudage/calibres, dessin fabricant de clé, matériaux/charges de service et CAO/essais physiques de maintenance.
 - Aucun statut de validation ni d'autorisation n'a été rehaussé ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression finale complète après le bundle M6/ISO clé outil
+
+- Commande : `python3 -m pytest -q` sur l'ensemble du dépôt après les écrans de section polygonale et de budget angle/centrage.
+- Résultat : **2 349 passed in 20.77s**, code retour 0.
+- Sous-ensemble Mecanum/compact V2 : 194 modules, **1 303 passed in 12.14s**.
+- Les cinq CSV historiques régénérés par les tests ont été restaurés ; les sorties de calcul préexistantes non liées à cette tâche ne sont pas incluses dans les commits.
+- Régression logicielle uniquement : aucun FEA, essai physique, validation structurelle ou libération ne découle des tests. `ROB-02` reste `BLOCKED`.
