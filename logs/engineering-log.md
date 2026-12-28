@@ -2889,3 +2889,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Fraction de profondeur valide de51,49 à68,23 % selon caméra/snapshot ; 1,0865 MB environ d'artefacts. Les valeurs proviennent du moteur MuJoCo et du seuil 8 m.
 - SHA-256 du fichier MJCF source vérifié identique après capture ; le script n'écrit que dans un nouveau dossier de résultats et ne réécrit pas la scène.
 - Test d'intégration MuJoCo exécuté dans l'environnement optionnel : 1 passed (6 vues à64×48 dans tmp_path). `PER-02` reste `PARTIAL` : pas de modèle optique/calibration/bruit réel, profondeur z-buffer, segmentation IDs non sémantiques et aucune dynamique caméra.
+
+
+## 2026-12-28 — Labels pseudo-sémantiques depuis les géométries de scène
+
+- Ajout d'une correspondance déterministe `geom_name -> semantic_class_id` au pipeline caméra : fond, surface, véhicule, robot, piéton/conducteur, équipement parking, obstacle d'environnement, géométrie inconnue et overlays à ignorer.
+- Chaque capture ajoute `semantic_class_id` dans le NPZ et un masque PNG 8 bits ; le manifeste publie la légende et les comptes de pixels par classe.
+- Sur 6 vues, les pixels cumulés incluent 181 516 véhicule, 6 480 plateformes robot, 1 781 humain/conducteur, 363 environnement fixe, 87 003 surface, 12 604 infrastructures/marquages, 169 828 fond et 1 225 overlays.
+- Ces annotations sont déduites des noms géométriques MJCF, pas des pixels. Aucune détection entraînée, score, tracking ou vérité terrain visuelle indépendante. `PER-05` reste `PARTIAL`.
+- Re-exécution capture MuJoCo 4.1 : 6 vues ; tests optionnels capture/labels : 3 passed ; hash source MJCF encore identique.
