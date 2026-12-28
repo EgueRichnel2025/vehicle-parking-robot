@@ -2809,3 +2809,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Sous-ensemble Mecanum/compact V2 : 192 modules, **1 295 passed in 13.76s**.
 - Les cinq CSV historiques régénérés par des tests ont été restaurés ; aucun résultat historique étranger à cette tâche n'est inclus dans les commits.
 - Les tests logiciels ne valent pas essai physique, FEA ni validation de résistance ; `ROB-02` reste `BLOCKED`.
+
+
+## 2026-12-28 — Affinage de la section de la clé L ISO 2936
+
+- Remplacement du tube circulaire circonscrit par une section polygonale à 12 sommets : six plats à AFmax/2 = 2,000 mm, enveloppe de sommets à emax/2 = 2,265 mm, arêtes de troncature aux intersections. Le modèle satisfait les deux limites dimensionnelles reprises pour ISO 2936 AF4, mais ne spécifie pas le rayon fournisseur réel.
+- Rejeu des 144 cas aux angles 89°/90°/92° et six orientations sur huit coins ; 234 recouvrements AABB et booléens Exact, zéro volume positif >1e-6 mm3, 144 maillages fermés/manifold.
+- Distance BVH minimale 1,750831 mm à 92° au coin Front|13. Comparaison avec le tube circulaire : les minima BVH globaux par angle diffèrent de moins de 0,002 mm ; mêmes nombres de recouvrements AABB et aucune interférence positive.
+- Quatre tests ciblés passés ; aucune scène CAO source modifiée. Le rayon/chanfrein exact de la clé et le dessin fabricant restent inconnus ; tool_access_accepted=False et ROB-02 reste BLOCKED.

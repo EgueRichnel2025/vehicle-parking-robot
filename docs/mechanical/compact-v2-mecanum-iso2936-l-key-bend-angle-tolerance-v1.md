@@ -72,3 +72,8 @@ Artefacts :
 ## 8. Référence normative
 
 ISO 2936:2014, Figure 1 — clé coudée hexagonale, angle `90° +2°/−1°`, et Tableau 1 pour les dimensions de la taille AF4. Aperçu consulté : https://cdn.standards.iteh.ai/samples/60231/56e194b3f7c64d1d87944eb1ed6e2e49/ISO-2936-2014.pdf
+
+
+## Raffinement de la section transversale polygonale
+
+Le contrôle à tube circulaire a été repris avec une section polygonale à 12 sommets construite sur AFmax 4,00 mm et sur-coins max 4,53 mm. Les résultats et la comparaison des minima par angle sont consignés dans `docs/mechanical/compact-v2-mecanum-iso2936-l-key-polygon-section-tolerance-v1.md`. Les minima BVH restent proches du tube circulaire (écart <0,002 mm par angle), sans intersection positive dans les 144 cas.
