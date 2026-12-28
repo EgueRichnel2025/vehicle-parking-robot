@@ -63,6 +63,343 @@ def geom_name(mujoco_module, model, index: int) -> str:
     return mujoco_module.mj_id2name(model, mujoco_module.mjtObj.mjOBJ_GEOM, index) or ""
 
 
+def is_intended_roller_tyre_pair(robot_geom_name: str, tire_geom_name: str, rear_yaw_rad: float) -> bool:
+    """Return true only for one of the six rollers assigned to that tyre."""
+    if "_roller_" not in robot_geom_name or "_tire_" not in tire_geom_name:
+        return False
+    robot_tokens = robot_geom_name.split("_")
+    tire_tokens = tire_geom_name.split("_")
+    if len(robot_tokens) < 7 or len(tire_tokens) < 8:
+        return False
+    platform = robot_tokens[1]
+    if platform not in {"F01", "R01"}:
+        return False
+    try:
+        local_side = int(robot_tokens[4])
+        tire_side = int(tire_tokens[-2])
+        tire_x = float(tire_tokens[-1])
+    except ValueError:
+        return False
+    robot_axle = "front" if platform == "F01" else "rear"
+    tire_axle = "front" if tire_x > 0.0 else "rear"
+    platform_yaw = math.pi if platform == "F01" else rear_yaw_rad
+    world_side = local_side * (1 if math.cos(platform_yaw) >= 0.0 else -1)
+    return robot_axle == tire_axle and world_side == tire_side
+
+
+def conservative_continuous_proxy_sweep_screen(
+    module,
+    sim,
+    trajectory: list[dict[str, Any]],
+    robot_geom_ids: list[int],
+    obstacle_geom_ids: list[int],
+    duration_s: float,
+    rear_yaw_rad: float,
+) -> dict[str, Any]:
+    """Bound clearance for every time in the analytic proxy motion interval.
+
+    For each robot/obstacle pair, signed distance is evaluated at the midpoint
+    of an interval. The pair is certified over that complete interval when the
+    midpoint distance exceeds a conservative Hausdorff-motion bound for the
+    moving robot geometry. Otherwise the interval is bisected adaptively.
+    """
+    smoothstep_derivative_max = 1.875  # max d/du of 10u^3 - 15u^4 + 6u^5
+    root_start = sim.state(0.0)
+    root_finish = sim.state(duration_s)
+    max_root_travel_m = max(
+        abs(float(root_finish["front_x_m"]) - float(root_start["front_x_m"])),
+        abs(float(root_finish["rear_x_m"]) - float(root_start["rear_x_m"])),
+    )
+    root_speed_bound_m_s = max_root_travel_m * smoothstep_derivative_max / (
+        module.INSERT_END - module.INSERT_START
+    )
+
+    arm_progress_rate_bound_s = smoothstep_derivative_max / (module.ARM_END - module.ARM_START)
+    wrapped_arm_deltas = []
+    for sx in (-1, 1):
+        for side in (-1, 1):
+            angle_start = sx * math.pi / 2.0
+            angle_finish = 0.0 if side > 0 else -math.pi
+            delta = math.atan2(
+                math.sin(angle_finish - angle_start),
+                math.cos(angle_finish - angle_start),
+            )
+            wrapped_arm_deltas.append(abs(delta))
+    max_arm_angle_delta_rad = max(wrapped_arm_deltas)
+    angular_speed_bound_rad_s = max_arm_angle_delta_rad * arm_progress_rate_bound_s
+
+    slide_speed_bound_m_s = abs(module.SLIDE_START) * smoothstep_derivative_max / (
+        module.EXT_END - module.EXT_START
+    )
+    # The main-arm box changes both its local centre and its half-size by
+    # 81 mm across the arm swing; adding both rates bounds every box point.
+    geometry_shape_speed_bound_m_s = (
+        2.0 * 0.081 * arm_progress_rate_bound_s
+    )
+    articulated_radius_bound_m = 1.0  # upper envelope bound; checked against compiled geom bounds below
+    sim.apply(sim.state(duration_s))
+    measured_articulated_radius_upper_bound_m = 0.0
+    articulated_geom_radius_records = []
+    for robot_index in robot_geom_ids:
+        robot_name = geom_name(module.mujoco, sim.model, robot_index)
+        if "_arm_" not in robot_name:
+            continue
+        arm_prefix = "_".join(robot_name.split("_")[:5])
+        swing_joint_id = module.mujoco.mj_name2id(
+            sim.model, module.mujoco.mjtObj.mjOBJ_JOINT, arm_prefix + "_swing"
+        )
+        if swing_joint_id < 0:
+            raise ValueError(f"cannot recover hinge joint for articulated geometry {robot_name}")
+        pivot_body_id = int(sim.model.jnt_bodyid[swing_joint_id])
+        pivot = sim.data.xpos[pivot_body_id]
+        centre = sim.data.geom_xpos[robot_index]
+        centre_radius = math.sqrt(sum((float(centre[i]) - float(pivot[i])) ** 2 for i in range(3)))
+        compiled_geom_radius = float(sim.model.geom_rbound[robot_index])
+        # The main-arm box centre and half-extent each grow by 81 mm;
+        # add both changes to the compiled (reference-size) bounding radius.
+        main_box_growth_allowance_m = 0.162 if robot_name.endswith("_main") else 0.0
+        radius_upper = centre_radius + compiled_geom_radius + main_box_growth_allowance_m
+        measured_articulated_radius_upper_bound_m = max(
+            measured_articulated_radius_upper_bound_m, radius_upper
+        )
+        articulated_geom_radius_records.append({
+            "geom": robot_name,
+            "centre_radius_m": centre_radius,
+            "compiled_geom_radius_m": compiled_geom_radius,
+            "main_box_growth_allowance_m": main_box_growth_allowance_m,
+            "radius_upper_bound_m": radius_upper,
+        })
+    articulated_radius_bound_verified = (
+        bool(articulated_geom_radius_records)
+        and measured_articulated_radius_upper_bound_m < articulated_radius_bound_m
+    )
+    if not articulated_radius_bound_verified:
+        raise ValueError(
+            "the 1.0 m articulated radius bound does not enclose the compiled proxy geoms: "
+            f"{measured_articulated_radius_upper_bound_m:.6f} m"
+        )
+
+    articulated_geom_speed_bound_m_s = (
+        root_speed_bound_m_s
+        + angular_speed_bound_rad_s * articulated_radius_bound_m
+        + slide_speed_bound_m_s
+        + geometry_shape_speed_bound_m_s
+    )
+
+    def smoothstep_rate_bound(start_s: float, end_s: float, t0_s: float, t1_s: float) -> float:
+        """Exact upper bound on the time derivative over one interval."""
+        duration = end_s - start_s
+        if t1_s <= start_s or t0_s >= end_s:
+            return 0.0
+        u0 = max(0.0, min(1.0, (t0_s - start_s) / duration))
+        u1 = max(0.0, min(1.0, (t1_s - start_s) / duration))
+        if u0 <= 0.5 <= u1:
+            derivative = smoothstep_derivative_max
+        else:
+            def derivative_at(u: float) -> float:
+                return 30.0 * u * u * (1.0 - u) * (1.0 - u)
+            derivative = max(derivative_at(u0), derivative_at(u1))
+        return derivative / duration
+
+    interval_speed_cache: dict[tuple[float, float], tuple[float, float]] = {}
+
+    def interval_speed_bounds(t0_s: float, t1_s: float) -> tuple[float, float]:
+        key = (t0_s, t1_s)
+        if key not in interval_speed_cache:
+            root_rate = smoothstep_rate_bound(module.INSERT_START, module.INSERT_END, t0_s, t1_s)
+            arm_rate = smoothstep_rate_bound(module.ARM_START, module.ARM_END, t0_s, t1_s)
+            slide_rate = smoothstep_rate_bound(module.EXT_START, module.EXT_END, t0_s, t1_s)
+            root_speed = max_root_travel_m * root_rate
+            arm_speed = (
+                root_speed
+                + max_arm_angle_delta_rad * arm_rate * articulated_radius_bound_m
+                + abs(module.SLIDE_START) * slide_rate
+                + 2.0 * 0.081 * arm_rate
+            )
+            interval_speed_cache[key] = (root_speed, arm_speed)
+        return interval_speed_cache[key]
+
+    pairs: list[dict[str, Any]] = []
+    intended_roller_tyre_pairs_excluded = 0
+    unintended_roller_tyre_pairs_included = 0
+    for robot_index in robot_geom_ids:
+        robot_name = geom_name(module.mujoco, sim.model, robot_index)
+        is_articulated = "_arm_" in robot_name
+        for obstacle_index in obstacle_geom_ids:
+            obstacle_name = geom_name(module.mujoco, sim.model, obstacle_index)
+            if "_roller_" in robot_name and "_tire_" in obstacle_name:
+                if is_intended_roller_tyre_pair(robot_name, obstacle_name, rear_yaw_rad):
+                    intended_roller_tyre_pairs_excluded += 1
+                    continue
+                unintended_roller_tyre_pairs_included += 1
+            pairs.append({
+                "robot_geom_id": robot_index,
+                "obstacle_geom_id": obstacle_index,
+                "robot_geom": robot_name,
+                "obstacle_geom": obstacle_name,
+                "is_articulated": is_articulated,
+            })
+
+    initial_interval_count = int(round(duration_s / 0.1))
+    initial_interval_width_s = duration_s / initial_interval_count
+    max_subdivision_depth = 12
+    numerical_clearance_epsilon_m = 1e-9
+    refinement_target_lower_bound_m = 0.005  # tighten positive certificates toward at least 5 mm
+    work: list[tuple[int, float, float, int]] = []
+    for pair_index in range(len(pairs)):
+        for interval_index in range(initial_interval_count):
+            t0 = interval_index * initial_interval_width_s
+            t1 = (interval_index + 1) * initial_interval_width_s
+            work.append((pair_index, t0, t1, 0))
+
+    distance_evaluation_count = 0
+    certified_interval_count = 0
+    subdivided_interval_count = 0
+    unresolved_interval_count = 0
+    observed_collision_count = 0
+    min_sampled_distance_m = float("inf")
+    min_certified_lower_bound_m = float("inf")
+    minimum_lower_bound_witness: dict[str, Any] | None = None
+    refinement_target_unmet_certified_interval_count = 0
+    first_unresolved: list[dict[str, Any]] = []
+    first_observed_collisions: list[dict[str, Any]] = []
+    maximum_depth_reached = 0
+
+    while work:
+        grouped: dict[float, list[tuple[int, float, float, int]]] = {}
+        for item in work:
+            pair_index, t0, t1, depth = item
+            midpoint = round((t0 + t1) * 0.5, 12)
+            grouped.setdefault(midpoint, []).append(item)
+        next_work: list[tuple[int, float, float, int]] = []
+
+        for midpoint, interval_items in grouped.items():
+            sim.apply(sim.state(midpoint))
+            for pair_index, t0, t1, depth in interval_items:
+                pair = pairs[pair_index]
+                distance_m = float(module.mujoco.mj_geomDistance(
+                    sim.model,
+                    sim.data,
+                    pair["robot_geom_id"],
+                    pair["obstacle_geom_id"],
+                    10.0,
+                    None,
+                ))
+                distance_evaluation_count += 1
+                min_sampled_distance_m = min(min_sampled_distance_m, distance_m)
+                maximum_depth_reached = max(maximum_depth_reached, depth)
+                half_interval_s = (t1 - t0) * 0.5
+                base_speed_bound, arm_speed_bound = interval_speed_bounds(t0, t1)
+                pair_speed_bound = arm_speed_bound if pair["is_articulated"] else base_speed_bound
+                motion_bound_m = pair_speed_bound * half_interval_s
+                lower_bound_m = distance_m - motion_bound_m
+
+                if distance_m <= 0.0:
+                    observed_collision_count += 1
+                    if len(first_observed_collisions) < 20:
+                        first_observed_collisions.append({
+                            "time_s": midpoint,
+                            "robot_geom": pair["robot_geom"],
+                            "obstacle_geom": pair["obstacle_geom"],
+                            "signed_distance_mm": round(distance_m * 1000.0, 6),
+                        })
+                elif lower_bound_m > numerical_clearance_epsilon_m and (
+                    lower_bound_m > refinement_target_lower_bound_m or depth >= max_subdivision_depth
+                ):
+                    certified_interval_count += 1
+                    if lower_bound_m < min_certified_lower_bound_m:
+                        min_certified_lower_bound_m = lower_bound_m
+                        minimum_lower_bound_witness = {
+                            "interval_s": [round(t0, 9), round(t1, 9)],
+                            "midpoint_time_s": midpoint,
+                            "robot_geom": pair["robot_geom"],
+                            "obstacle_geom": pair["obstacle_geom"],
+                            "midpoint_distance_mm": round(distance_m * 1000.0, 6),
+                            "motion_bound_mm": round(motion_bound_m * 1000.0, 6),
+                            "lower_bound_mm": round(lower_bound_m * 1000.0, 6),
+                            "subdivision_depth": depth,
+                        }
+                    if lower_bound_m <= refinement_target_lower_bound_m:
+                        refinement_target_unmet_certified_interval_count += 1
+                elif depth < max_subdivision_depth:
+                    subdivided_interval_count += 1
+                    mid = (t0 + t1) * 0.5
+                    next_work.append((pair_index, t0, mid, depth + 1))
+                    next_work.append((pair_index, mid, t1, depth + 1))
+                else:
+                    unresolved_interval_count += 1
+                    if len(first_unresolved) < 20:
+                        first_unresolved.append({
+                            "interval_s": [round(t0, 9), round(t1, 9)],
+                            "robot_geom": pair["robot_geom"],
+                            "obstacle_geom": pair["obstacle_geom"],
+                            "midpoint_distance_mm": round(distance_m * 1000.0, 6),
+                            "motion_bound_mm": round(motion_bound_m * 1000.0, 6),
+                            "lower_bound_mm": round(lower_bound_m * 1000.0, 6),
+                        })
+        work = next_work
+
+    passed = (
+        articulated_radius_bound_verified
+        and observed_collision_count == 0
+        and unresolved_interval_count == 0
+        and min_certified_lower_bound_m > numerical_clearance_epsilon_m
+    )
+    return {
+        "method": "ADAPTIVE_MIDPOINT_SIGNED_DISTANCE_WITH_LIPSCHITZ_HAUSDORFF_MOTION_BOUND",
+        "status": "CONSERVATIVE_CONTINUOUS_CLEARANCE_BOUND_PASSES_FOR_SIMPLIFIED_MUJOCO_PROXIES" if passed else "CONTINUOUS_PROXY_CLEARANCE_NOT_CERTIFIED",
+        "passed": passed,
+        "scope": "Every time in [0, duration] for the collision-enabled robot geoms against the static vehicle/underbody proxy geoms, excluding intended roller-to-tyre engagement pairs.",
+        "duration_s": duration_s,
+        "robot_collision_geom_count": len(robot_geom_ids),
+        "vehicle_and_underbody_collision_geom_count": len(obstacle_geom_ids),
+        "robot_obstacle_pair_count_excluding_intended_roller_tyre": len(pairs),
+        "intended_roller_tyre_pairs_excluded": intended_roller_tyre_pairs_excluded,
+        "unintended_roller_tyre_pairs_included": unintended_roller_tyre_pairs_included,
+        "initial_interval_width_s": initial_interval_width_s,
+        "initial_interval_count_per_pair": initial_interval_count,
+        "max_subdivision_depth": max_subdivision_depth,
+        "articulated_radius_bound_verified": articulated_radius_bound_verified,
+        "measured_max_articulated_geom_radius_upper_bound_m": measured_articulated_radius_upper_bound_m,
+        "articulated_geom_radius_record_count": len(articulated_geom_radius_records),
+        "max_articulated_geom_radius_records": sorted(
+            articulated_geom_radius_records, key=lambda item: item["radius_upper_bound_m"], reverse=True
+        )[:5],
+        "refinement_target_lower_bound_mm": refinement_target_lower_bound_m * 1000.0,
+        "refinement_target_unmet_but_positive_interval_count": refinement_target_unmet_certified_interval_count,
+        "maximum_subdivision_depth_reached": maximum_depth_reached,
+        "distance_evaluation_count": distance_evaluation_count,
+        "certified_interval_count": certified_interval_count,
+        "subdivided_interval_count": subdivided_interval_count,
+        "unresolved_interval_count": unresolved_interval_count,
+        "observed_collision_count": observed_collision_count,
+        "minimum_sampled_signed_distance_mm": round(min_sampled_distance_m * 1000.0, 6),
+        "minimum_conservative_interval_lower_bound_mm": round(min_certified_lower_bound_m * 1000.0, 6) if min_certified_lower_bound_m < float("inf") else None,
+        "minimum_lower_bound_witness": minimum_lower_bound_witness,
+        "motion_rate_bounds": {
+            "smoothstep_max_derivative": smoothstep_derivative_max,
+            "max_root_translation_m_s": root_speed_bound_m_s,
+            "max_arm_progress_angular_speed_rad_s": angular_speed_bound_rad_s,
+            "max_slide_translation_m_s": slide_speed_bound_m_s,
+            "max_arm_box_centre_plus_extent_change_m_s": geometry_shape_speed_bound_m_s,
+            "max_articulated_radius_from_hinge_axis_m": articulated_radius_bound_m,
+            "global_max_articulated_robot_geom_point_speed_m_s": articulated_geom_speed_bound_m_s,
+            "global_base_robot_geom_point_speed_m_s": root_speed_bound_m_s,
+            "interval_local_smoothstep_derivative_bounds": True,
+            "interval_speed_bound_cache_entry_count": len(interval_speed_cache),
+        },
+        "first_observed_collisions": first_observed_collisions,
+        "first_unresolved_intervals": first_unresolved,
+        "certificate_logic": "For each pair and interval, d(midpoint) - V_pair(interval) * interval_width/2 is a lower bound on signed separation throughout the interval. V_pair(interval) uses exact maxima of the analytic smoothstep derivative over that interval. Positive intervals are certified; intervals with a positive bound at or below the refinement target are further bisected when possible. A nonpositive bound at the subdivision limit is unresolved, not a pass.",
+        "limitations": [
+            "The bound applies only to the collision geometries and analytic kinematic motion in this MuJoCo proxy scene; it is not a certificate for the detailed 508-mesh CAD assembly or OEM underbody geometry.",
+            "The articulated radius bound is set to 1.0 m, exceeding the modeled arm/support/roller envelope; the speed bound includes root translation, maximum wrapped hinge rate, telescopic slide rate, and the changing main-arm box centre and half-size.",
+            "The vehicle and underbody proxy geoms are static in this replay. Moving obstacles, suspension travel, tyre deformation, floor uncertainty, actuator dynamics and physical tolerances are not included.",
+            "Only the 24 designated roller-to-own-tyre pairs (six per tyre) are excluded; the other 72 cross-tyre roller pairs remain included and checked.",
+        ],
+    }
+
+
 def make_temporary_world_path(source_world: Path) -> Path:
     fd, name = tempfile.mkstemp(
         prefix="_tmp_dual_platform_insertion_frame_",
@@ -90,6 +427,46 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
                 self.set_pose(self.robots["robot_R01"], row["rear_x_m"], module.CAR_Y, rear_yaw_rad)
                 module.mujoco.mj_forward(self.model, self.data)
             sim.apply = apply_candidate.__get__(sim, type(sim))
+
+        def wheel_specific_contacts(self):
+            result = {key: set() for key in ("front_left", "front_right", "rear_left", "rear_right")}
+            for contact in self.data.contact[:self.data.ncon]:
+                name1 = geom_name(module.mujoco, self.model, contact.geom1)
+                name2 = geom_name(module.mujoco, self.model, contact.geom2)
+                roller = name1 if "_roller_" in name1 else (name2 if "_roller_" in name2 else "")
+                tire = name1 if "_tire_" in name1 else (name2 if "_tire_" in name2 else "")
+                if not roller or not tire or not is_intended_roller_tyre_pair(roller, tire, rear_yaw_rad):
+                    continue
+                tire_id = module.mujoco.mj_name2id(self.model, module.mujoco.mjtObj.mjOBJ_GEOM, tire)
+                tire_x, tire_y = self.data.geom_xpos[tire_id][:2]
+                axle = "front" if tire_x > module.CAR_X else "rear"
+                side = "left" if tire_y > module.CAR_Y else "right"
+                result[f"{axle}_{side}"].add(roller)
+            return result
+
+        def wheel_specific_bad_contacts(self):
+            bad = []
+            for contact in self.data.contact[:self.data.ncon]:
+                name1 = geom_name(module.mujoco, self.model, contact.geom1)
+                name2 = geom_name(module.mujoco, self.model, contact.geom2)
+                robot = name1 if name1.startswith(("robot_F01", "robot_R01")) else (
+                    name2 if name2.startswith(("robot_F01", "robot_R01")) else ""
+                )
+                other = name2 if robot == name1 else (name1 if robot else "")
+                if not robot or other == "floor":
+                    continue
+                if other.startswith(("underbody_", "main_vehicle_")):
+                    if "_roller_" in robot and "_tire_" in other and is_intended_roller_tyre_pair(robot, other, rear_yaw_rad):
+                        continue
+                    bad.append({
+                        "robot_geom": robot,
+                        "other_geom": other,
+                        "distance_m": float(contact.dist),
+                    })
+            return bad
+
+        sim.contacts = wheel_specific_contacts.__get__(sim, type(sim))
+        sim.bad_contacts = wheel_specific_bad_contacts.__get__(sim, type(sim))
 
         robot_geom_ids = []
         obstacle_geom_ids = []
@@ -135,6 +512,8 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
         minimum_overall: dict[str, Any] = {"distance_m": float("inf")}
         distance_sample_count = 0
         distance_pair_evaluation_count = 0
+        intended_roller_tyre_pairs_excluded_discrete = 0
+        unintended_roller_tyre_pairs_checked_discrete = 0
         distance_frames = []
 
         for sample_index, sample_time in enumerate(sample_times):
@@ -183,8 +562,11 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
                     station = "front" if robot_name.startswith("robot_F01") else "rear"
                     for obstacle_index in obstacle_geom_ids:
                         obstacle_name = geom_name(module.mujoco, sim.model, obstacle_index)
-                        if "_roller_" in robot_name and "_tire_" in obstacle_name:
+                        if is_intended_roller_tyre_pair(robot_name, obstacle_name, rear_yaw_rad):
+                            intended_roller_tyre_pairs_excluded_discrete += 1
                             continue
+                        if "_roller_" in robot_name and "_tire_" in obstacle_name:
+                            unintended_roller_tyre_pairs_checked_discrete += 1
                         distance = float(module.mujoco.mj_geomDistance(
                             sim.model, sim.data, robot_index, obstacle_index, 10.0, None
                         ))
@@ -209,6 +591,10 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
                     "time_s": round(float(sample_time), 6),
                     "minimum_distance_mm": round(current_sample_min["distance_m"] * 1000.0, 5),
                 })
+
+        swept_volume_screen = conservative_continuous_proxy_sweep_screen(
+            module, sim, trajectory, robot_geom_ids, obstacle_geom_ids, duration_s, rear_yaw_rad
+        )
 
         qpos_front = sim.data.qpos[sim.robots["robot_F01"]:sim.robots["robot_F01"] + 7]
         qpos_rear = sim.data.qpos[sim.robots["robot_R01"]:sim.robots["robot_R01"] + 7]
@@ -251,6 +637,7 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
             "contact_samples_1hz": contact_samples,
             "first_contact_time_by_tyre_s": first_contact_time_by_tyre,
             "first_six_contact_time_by_tyre_s": first_six_contact_time_by_tyre,
+            "conservative_continuous_proxy_swept_volume_screen": swept_volume_screen,
             "distance_query": {
                 "sample_rate_hz": sample_rate_hz / distance_sample_stride,
                 "sample_count": distance_sample_count,
@@ -258,10 +645,12 @@ def replay(module, trajectory: list[dict[str, Any]], rear_yaw_rad: float,
                 "vehicle_and_underbody_collision_geom_count": len(obstacle_geom_ids),
                 "distance_pair_evaluation_count_per_sample_average": distance_pair_evaluation_count / distance_sample_count if distance_sample_count else 0,
                 "distance_pair_evaluation_count_total": distance_pair_evaluation_count,
+                "intended_roller_tyre_pairs_excluded": intended_roller_tyre_pairs_excluded_discrete,
+                "unintended_roller_tyre_pairs_checked": unintended_roller_tyre_pairs_checked_discrete,
                 "minimum_signed_distance_overall": min_all,
                 "minimum_signed_distance_by_platform": min_station,
                 "samples": distance_frames,
-                "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifold checked at 180 Hz. Neither is a continuous swept-volume guarantee.",
+                "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifolds checked at 180 Hz. Only 24 assigned roller-to-own-tyre pairs are excluded; the 72 cross-tyre roller pairs remain checked. The discrete query itself is not a continuous guarantee.",
             },
             "final_platform_pose": pose_results,
         }
@@ -324,10 +713,14 @@ def audit(
             max(abs(value) for value in candidate["final_platform_pose"][station]["position_residual_mm"]) <= 0.2
             for station in ("front", "rear")
         ),
+        "both_replays_pass_conservative_continuous_proxy_swept_clearance": (
+            baseline["conservative_continuous_proxy_swept_volume_screen"]["passed"]
+            and candidate["conservative_continuous_proxy_swept_volume_screen"]["passed"]
+        ),
     }
     return {
         "schema_version": "1.0",
-        "status": "DISCRETE_KINEMATIC_INSERTION_REPLAY_PASSES_BOTH_REAR_YAW_CONVENTIONS_NOT_CONTINUOUS_INSERTION_VALIDATION" if all(checks.values()) else "INSERTION_FRAME_REPLAY_REQUIRES_REVIEW",
+        "status": "CONTINUOUS_MUJOCO_PROXY_SWEPT_CLEARANCE_PASSES_NOT_OEM_OR_PHYSICAL_INSERTION_VALIDATION" if all(checks.values()) else "INSERTION_FRAME_REPLAY_REQUIRES_REVIEW",
         "scope": "Replay of the archived 361-state plan 9-11 trajectory with the legacy rear yaw and with the candidate CAD rear yaw, while keeping all other trajectory states unchanged.",
         "source_files": {
             "simulation_script": str(simulation_script.resolve().relative_to(ROOT.resolve())),
@@ -352,7 +745,10 @@ def audit(
         "all_checks_passed": all(checks.values()),
         "engineering_release": {
             "status": "NOT_RELEASED",
-            "continuous_swept_volume": "NOT_VALIDATED",
+            "continuous_swept_volume": "NOT_VALIDATED_FOR_FULL_CAD_OR_OEM_GEOMETRY",
+            "simplified_mujoco_proxy_swept_clearance": (
+                "CONSERVATIVE_CONTINUOUS_INTERVAL_BOUND_PASSES" if all(checks.values()) else "NOT_CERTIFIED"
+            ),
             "underbody_oem_geometry": "PROVISIONAL_PROXY_MODELS",
             "collision_robot_geometry": "SIMPLIFIED_MUJOCO_BOX_CAPSULE_AND_CYLINDER_PROXIES",
             "base_cad_mesh_collision": "NOT_USED_AS_COLLISION_GEOMETRY",
@@ -361,7 +757,7 @@ def audit(
         },
         "limitations": [
             "The comparison changes only the rear yaw. It replays the same archived x/y insertion and arm/extension progress values; it does not optimize a path.",
-            "MuJoCo robot-to-underbody contact manifolds are checked at 180 Hz, six subdivisions per source frame; this remains a discrete collision screen, not a continuous swept-volume proof between samples.",
+            "The additional adaptive interval screen provides a conservative continuous-time separation lower bound only for the simplified MuJoCo proxy geoms and the specified analytic kinematic motion; it is not a continuous swept-volume certificate for the 508-mesh CAD assembly or OEM vehicle.",
             "Signed geom distances are sampled at 10 Hz over the legacy model collision geoms; they use simplified car and robot proxies and exclude intended roller-to-tyre pairs.",
             "The detailed 508-mesh static screen remains a separate CAD proxy comparison; the legacy insertion world uses a simplified 620x384x90mm robot envelope and provisional underbody geoms.",
             "Six roller-to-tyre geom contacts per tire are kinematic/geometric contact markers, not proof of clamp force, tyre deformation, friction, structural strength, or lift capacity.",

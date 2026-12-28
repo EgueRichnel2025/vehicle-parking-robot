@@ -3,6 +3,105 @@
   "cad_candidate_rear_yaw_replay": {
     "all_four_tyres_have_six_final_roller_contacts": true,
     "configuration": "cad_candidate_rear_yaw_pi",
+    "conservative_continuous_proxy_swept_volume_screen": {
+      "articulated_geom_radius_record_count": 56,
+      "articulated_radius_bound_verified": true,
+      "certificate_logic": "For each pair and interval, d(midpoint) - V_pair(interval) * interval_width/2 is a lower bound on signed separation throughout the interval. V_pair(interval) uses exact maxima of the analytic smoothstep derivative over that interval. Positive intervals are certified; intervals with a positive bound at or below the refinement target are further bisected when possible. A nonpositive bound at the subdivision limit is unresolved, not a pass.",
+      "certified_interval_count": 366384,
+      "distance_evaluation_count": 366768,
+      "duration_s": 12.0,
+      "first_observed_collisions": [],
+      "first_unresolved_intervals": [],
+      "initial_interval_count_per_pair": 120,
+      "initial_interval_width_s": 0.1,
+      "intended_roller_tyre_pairs_excluded": 24,
+      "limitations": [
+        "The bound applies only to the collision geometries and analytic kinematic motion in this MuJoCo proxy scene; it is not a certificate for the detailed 508-mesh CAD assembly or OEM underbody geometry.",
+        "The articulated radius bound is set to 1.0 m, exceeding the modeled arm/support/roller envelope; the speed bound includes root translation, maximum wrapped hinge rate, telescopic slide rate, and the changing main-arm box centre and half-size.",
+        "The vehicle and underbody proxy geoms are static in this replay. Moving obstacles, suspension travel, tyre deformation, floor uncertainty, actuator dynamics and physical tolerances are not included.",
+        "Only the 24 designated roller-to-own-tyre pairs (six per tyre) are excluded; the other 72 cross-tyre roller pairs remain included and checked."
+      ],
+      "max_articulated_geom_radius_records": [
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_F01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        }
+      ],
+      "max_subdivision_depth": 12,
+      "maximum_subdivision_depth_reached": 1,
+      "measured_max_articulated_geom_radius_upper_bound_m": 0.7895027586248086,
+      "method": "ADAPTIVE_MIDPOINT_SIGNED_DISTANCE_WITH_LIPSCHITZ_HAUSDORFF_MOTION_BOUND",
+      "minimum_conservative_interval_lower_bound_mm": 5.085795,
+      "minimum_lower_bound_witness": {
+        "interval_s": [
+          7.4,
+          7.5
+        ],
+        "lower_bound_mm": 5.085795,
+        "midpoint_distance_mm": 94.785342,
+        "midpoint_time_s": 7.45,
+        "motion_bound_mm": 89.699547,
+        "obstacle_geom": "underbody_front_subframe_center_brace_1",
+        "robot_geom": "robot_F01_arm_-1_-1_roller_2",
+        "subdivision_depth": 0
+      },
+      "minimum_sampled_signed_distance_mm": 15.945942,
+      "motion_rate_bounds": {
+        "global_base_robot_geom_point_speed_m_s": 0.7446428571428575,
+        "global_max_articulated_robot_geom_point_speed_m_s": 2.9623370155323694,
+        "interval_local_smoothstep_derivative_bounds": true,
+        "interval_speed_bound_cache_entry_count": 144,
+        "max_arm_box_centre_plus_extent_change_m_s": 0.17867647058823527,
+        "max_arm_progress_angular_speed_rad_s": 1.7324959486708418,
+        "max_articulated_radius_from_hinge_axis_m": 1.0,
+        "max_root_translation_m_s": 0.7446428571428575,
+        "max_slide_translation_m_s": 0.3065217391304347,
+        "smoothstep_max_derivative": 1.875
+      },
+      "observed_collision_count": 0,
+      "passed": true,
+      "refinement_target_lower_bound_mm": 5.0,
+      "refinement_target_unmet_but_positive_interval_count": 0,
+      "robot_collision_geom_count": 58,
+      "robot_obstacle_pair_count_excluding_intended_roller_tyre": 3050,
+      "scope": "Every time in [0, duration] for the collision-enabled robot geoms against the static vehicle/underbody proxy geoms, excluding intended roller-to-tyre engagement pairs.",
+      "status": "CONSERVATIVE_CONTINUOUS_CLEARANCE_BOUND_PASSES_FOR_SIMPLIFIED_MUJOCO_PROXIES",
+      "subdivided_interval_count": 384,
+      "unintended_roller_tyre_pairs_included": 72,
+      "unresolved_interval_count": 0,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
     "contact_samples_1hz": [
       {
         "concurrent_contact_pairs": 312,
@@ -164,9 +263,10 @@
     "dense_contact_sampling_hz": 180.0,
     "dense_sampled_configurations": 2161,
     "distance_query": {
-      "distance_pair_evaluation_count_per_sample_average": 2978.0,
-      "distance_pair_evaluation_count_total": 360338,
-      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifold checked at 180 Hz. Neither is a continuous swept-volume guarantee.",
+      "distance_pair_evaluation_count_per_sample_average": 3050.0,
+      "distance_pair_evaluation_count_total": 369050,
+      "intended_roller_tyre_pairs_excluded": 2904,
+      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifolds checked at 180 Hz. Only 24 assigned roller-to-own-tyre pairs are excluded; the 72 cross-tyre roller pairs remain checked. The discrete query itself is not a continuous guarantee.",
       "minimum_signed_distance_by_platform": {
         "front": {
           "distance_m": 0.01594594155814409,
@@ -806,6 +906,7 @@
           "time_s": 12.0
         }
       ],
+      "unintended_roller_tyre_pairs_checked": 8712,
       "vehicle_and_underbody_collision_geom_count": 53
     },
     "duration_s": 12.0,
@@ -902,6 +1003,7 @@
   },
   "checks": {
     "both_legacy_and_candidate_replays_have_zero_unintended_underbody_contacts_at_180hz": true,
+    "both_replays_pass_conservative_continuous_proxy_swept_clearance": true,
     "candidate_final_front_and_rear_positions_match_candidate_frames_within_0_2mm": true,
     "candidate_rear_yaw_matches_recovered_base_frame_yaw": true,
     "candidate_replay_ends_with_six_rollers_on_each_tyre": true,
@@ -914,8 +1016,9 @@
   "engineering_release": {
     "base_cad_mesh_collision": "NOT_USED_AS_COLLISION_GEOMETRY",
     "collision_robot_geometry": "SIMPLIFIED_MUJOCO_BOX_CAPSULE_AND_CYLINDER_PROXIES",
-    "continuous_swept_volume": "NOT_VALIDATED",
+    "continuous_swept_volume": "NOT_VALIDATED_FOR_FULL_CAD_OR_OEM_GEOMETRY",
     "force_controlled_actuation": "NOT_MODELLED",
+    "simplified_mujoco_proxy_swept_clearance": "CONSERVATIVE_CONTINUOUS_INTERVAL_BOUND_PASSES",
     "status": "NOT_RELEASED",
     "underbody_oem_geometry": "PROVISIONAL_PROXY_MODELS",
     "vehicle_lifting_or_locking": "NOT_MODELLED"
@@ -931,6 +1034,105 @@
   "legacy_rear_yaw_replay": {
     "all_four_tyres_have_six_final_roller_contacts": true,
     "configuration": "legacy_rear_yaw_0",
+    "conservative_continuous_proxy_swept_volume_screen": {
+      "articulated_geom_radius_record_count": 56,
+      "articulated_radius_bound_verified": true,
+      "certificate_logic": "For each pair and interval, d(midpoint) - V_pair(interval) * interval_width/2 is a lower bound on signed separation throughout the interval. V_pair(interval) uses exact maxima of the analytic smoothstep derivative over that interval. Positive intervals are certified; intervals with a positive bound at or below the refinement target are further bisected when possible. A nonpositive bound at the subdivision limit is unresolved, not a pass.",
+      "certified_interval_count": 366384,
+      "distance_evaluation_count": 366768,
+      "duration_s": 12.0,
+      "first_observed_collisions": [],
+      "first_unresolved_intervals": [],
+      "initial_interval_count_per_pair": 120,
+      "initial_interval_width_s": 0.1,
+      "intended_roller_tyre_pairs_excluded": 24,
+      "limitations": [
+        "The bound applies only to the collision geometries and analytic kinematic motion in this MuJoCo proxy scene; it is not a certificate for the detailed 508-mesh CAD assembly or OEM underbody geometry.",
+        "The articulated radius bound is set to 1.0 m, exceeding the modeled arm/support/roller envelope; the speed bound includes root translation, maximum wrapped hinge rate, telescopic slide rate, and the changing main-arm box centre and half-size.",
+        "The vehicle and underbody proxy geoms are static in this replay. Moving obstacles, suspension travel, tyre deformation, floor uncertainty, actuator dynamics and physical tolerances are not included.",
+        "Only the 24 designated roller-to-own-tyre pairs (six per tyre) are excluded; the other 72 cross-tyre roller pairs remain included and checked."
+      ],
+      "max_articulated_geom_radius_records": [
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_F01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        }
+      ],
+      "max_subdivision_depth": 12,
+      "maximum_subdivision_depth_reached": 1,
+      "measured_max_articulated_geom_radius_upper_bound_m": 0.7895027586248086,
+      "method": "ADAPTIVE_MIDPOINT_SIGNED_DISTANCE_WITH_LIPSCHITZ_HAUSDORFF_MOTION_BOUND",
+      "minimum_conservative_interval_lower_bound_mm": 5.085795,
+      "minimum_lower_bound_witness": {
+        "interval_s": [
+          7.4,
+          7.5
+        ],
+        "lower_bound_mm": 5.085795,
+        "midpoint_distance_mm": 94.785342,
+        "midpoint_time_s": 7.45,
+        "motion_bound_mm": 89.699547,
+        "obstacle_geom": "underbody_front_subframe_center_brace_1",
+        "robot_geom": "robot_F01_arm_-1_-1_roller_2",
+        "subdivision_depth": 0
+      },
+      "minimum_sampled_signed_distance_mm": 15.945942,
+      "motion_rate_bounds": {
+        "global_base_robot_geom_point_speed_m_s": 0.7446428571428575,
+        "global_max_articulated_robot_geom_point_speed_m_s": 2.9623370155323694,
+        "interval_local_smoothstep_derivative_bounds": true,
+        "interval_speed_bound_cache_entry_count": 144,
+        "max_arm_box_centre_plus_extent_change_m_s": 0.17867647058823527,
+        "max_arm_progress_angular_speed_rad_s": 1.7324959486708418,
+        "max_articulated_radius_from_hinge_axis_m": 1.0,
+        "max_root_translation_m_s": 0.7446428571428575,
+        "max_slide_translation_m_s": 0.3065217391304347,
+        "smoothstep_max_derivative": 1.875
+      },
+      "observed_collision_count": 0,
+      "passed": true,
+      "refinement_target_lower_bound_mm": 5.0,
+      "refinement_target_unmet_but_positive_interval_count": 0,
+      "robot_collision_geom_count": 58,
+      "robot_obstacle_pair_count_excluding_intended_roller_tyre": 3050,
+      "scope": "Every time in [0, duration] for the collision-enabled robot geoms against the static vehicle/underbody proxy geoms, excluding intended roller-to-tyre engagement pairs.",
+      "status": "CONSERVATIVE_CONTINUOUS_CLEARANCE_BOUND_PASSES_FOR_SIMPLIFIED_MUJOCO_PROXIES",
+      "subdivided_interval_count": 384,
+      "unintended_roller_tyre_pairs_included": 72,
+      "unresolved_interval_count": 0,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
     "contact_samples_1hz": [
       {
         "concurrent_contact_pairs": 324,
@@ -1092,9 +1294,10 @@
     "dense_contact_sampling_hz": 180.0,
     "dense_sampled_configurations": 2161,
     "distance_query": {
-      "distance_pair_evaluation_count_per_sample_average": 2978.0,
-      "distance_pair_evaluation_count_total": 360338,
-      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifold checked at 180 Hz. Neither is a continuous swept-volume guarantee.",
+      "distance_pair_evaluation_count_per_sample_average": 3050.0,
+      "distance_pair_evaluation_count_total": 369050,
+      "intended_roller_tyre_pairs_excluded": 2904,
+      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifolds checked at 180 Hz. Only 24 assigned roller-to-own-tyre pairs are excluded; the 72 cross-tyre roller pairs remain checked. The discrete query itself is not a continuous guarantee.",
       "minimum_signed_distance_by_platform": {
         "front": {
           "distance_m": 0.01594594155814409,
@@ -1734,6 +1937,7 @@
           "time_s": 12.0
         }
       ],
+      "unintended_roller_tyre_pairs_checked": 8712,
       "vehicle_and_underbody_collision_geom_count": 53
     },
     "duration_s": 12.0,
@@ -1818,7 +2022,7 @@
   },
   "limitations": [
     "The comparison changes only the rear yaw. It replays the same archived x/y insertion and arm/extension progress values; it does not optimize a path.",
-    "MuJoCo robot-to-underbody contact manifolds are checked at 180 Hz, six subdivisions per source frame; this remains a discrete collision screen, not a continuous swept-volume proof between samples.",
+    "The additional adaptive interval screen provides a conservative continuous-time separation lower bound only for the simplified MuJoCo proxy geoms and the specified analytic kinematic motion; it is not a continuous swept-volume certificate for the 508-mesh CAD assembly or OEM vehicle.",
     "Signed geom distances are sampled at 10 Hz over the legacy model collision geoms; they use simplified car and robot proxies and exclude intended roller-to-tyre pairs.",
     "The detailed 508-mesh static screen remains a separate CAD proxy comparison; the legacy insertion world uses a simplified 620x384x90mm robot envelope and provisional underbody geoms.",
     "Six roller-to-tyre geom contacts per tire are kinematic/geometric contact markers, not proof of clamp force, tyre deformation, friction, structural strength, or lift capacity.",
@@ -1832,7 +2036,7 @@
     "source_world": "simulation/worlds/parking_robot_approach_scene_v1.xml",
     "trajectory_csv": "simulation/results/robot_underbody_insertion_trajectory_v1.csv"
   },
-  "status": "DISCRETE_KINEMATIC_INSERTION_REPLAY_PASSES_BOTH_REAR_YAW_CONVENTIONS_NOT_CONTINUOUS_INSERTION_VALIDATION",
+  "status": "CONTINUOUS_MUJOCO_PROXY_SWEPT_CLEARANCE_PASSES_NOT_OEM_OR_PHYSICAL_INSERTION_VALIDATION",
   "trajectory": {
     "duration_s": 12.0,
     "frame_count": 361,
