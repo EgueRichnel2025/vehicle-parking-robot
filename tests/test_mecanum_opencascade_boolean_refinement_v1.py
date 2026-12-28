@@ -275,3 +275,48 @@ def test_consolidated_140_case_report_records_completed_uncertain_case_and_keeps
     rob02 = next(row for row in rows if row["id"] == "ROB-02")
     assert rob02["statut"] == "BLOCKED"
     assert "compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v4.json" in rob02["preuves_et_limites"]
+
+
+TOPOLOGY_REPAIR_REPORT = ROOT / "simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_topology_repair_diagnostic_v1.json"
+PARTIAL_PER_KEY_REPORT_V5 = ROOT / "simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v5.json"
+
+
+def test_target_topology_repairs_preserve_geometry_and_leave_key3_uncertain():
+    report = json.loads(TOPOLOGY_REPAIR_REPORT.read_text(encoding="utf-8"))
+    assert report["target_case"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL"
+    assert report["representative_interface"] == ["Front", "front_left", "RIGHT"]
+    assert report["all_nine_key_operations_completed"] is True
+    assert report["all_final_components_valid"] is False
+    assert report["decision"]["accepted_repaired_keys"] == [1, 6, 8]
+    assert report["decision"]["unresolved_key"] == [3]
+    assert report["decision"]["case_classification"] == "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+    assert report["decision"]["no_tolerance_inflation"] is True
+    for key_index, max_delta in ((1, 1e-12), (6, 1e-12), (8, 1e-12)):
+        row = next(r for r in report["keys"] if r["key"] == key_index)
+        assert row["all_final_components_valid"] is True
+        comp = row["components"][0]
+        assert comp["repair"] is not None
+        assert comp["repaired_before_orientation_normalization"]["valid"] is True
+        assert comp["repaired_before_orientation_normalization"]["relative_absolute_volume_delta"] < max_delta
+        assert comp["final"]["valid"] is True
+    key3 = next(r for r in report["keys"] if r["key"] == 3)
+    assert key3["all_final_components_valid"] is False
+    assert len(key3["components"]) == 2
+    assert sum(c["final"]["absolute_volume_mm3"] for c in key3["components"]) < 1e-6
+
+
+def test_v5_matrix_keeps_case_uncertain_after_three_per_key_repairs():
+    report = json.loads(PARTIAL_PER_KEY_REPORT_V5.read_text(encoding="utf-8"))
+    assert report["status"] == "OCCT_PER_KEY_LOCAL_WINDOW_MATRIX_140_OF_140_WITH_THREE_VALIDATED_FACE_REPAIRS_ONE_KEY_UNCERTAIN"
+    assert len(report["cases"]) == 140
+    assert report["scope"]["cases_completed"] == 140
+    assert report["counts"]["occt_robust_volumetric_interference_cases"] == 107
+    assert report["counts"]["occt_empty_no_intersection_cases"] == 28
+    assert report["counts"]["occt_positive_volume_topology_uncertain_cases"] == 5
+    target = next(r for r in report["cases"] if r["case_id"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL" and r["representative_interface"] == ["Front", "front_left", "RIGHT"])
+    assert target["open_cascade"]["classification"] == "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+    assert target["open_cascade"]["all_result_solids_valid"] is False
+    assert [r["male_key_solid_index"] for r in target["open_cascade"]["male_key_results"] if r["all_result_solids_valid"] and r.get("topology_repair")] == [1, 6, 8]
+    assert [r["male_key_solid_index"] for r in target["open_cascade"]["male_key_results"] if not r["all_result_solids_valid"]] == [3]
+    assert target["occt_vs_manifold_classification_agreement"] is False
+    assert report["authorizations"]["manufacturing_release"] is False

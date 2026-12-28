@@ -144,3 +144,20 @@ Une sensibilité importante à la fusion des faces femelles coplanaires a égale
 Bilan consolidé : **140/140 cas calculés**, 1 260 opérations booléennes indépendantes (neuf par cas), 107 intersections volumétriques robustes, 28 cas vides, 5 résultats positifs à topologie incertaine, zéro échec d'exécution booléenne. Accord de classification avec Manifold : **132/140** ; avec Blender Exact : **69/140**. Il n'y a plus de cas sans résultat au niveau du cas, mais les cinq incertitudes topologiques demeurent explicitement. Le résultat ciblé est conservé dans `simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_local_window_diagnostic_v1.json` et `.jsonl`; la matrice consolidée mise à jour est `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v4.json` et `.jsonl`. Le rapport v3 est conservé comme photographie historique du statut 139/140.
 
 `ROB-02` reste **BLOCKED**. Ces calculs restent basés sur STL facettisés et ne prouvent ni tolérance continue, ni tolérance de plan, ni chaîne worst-case, ni comportement au contact chargé, résistance, fatigue, matière, fabrication ou validation physique. Aucune libération structurelle, fabrication ou opération chargée n'est autorisée.
+
+
+## 2026-12-28 — Réparation topologique ciblée de trois clés (D2/P0)
+
+Une analyse approfondie des sous-formes B-Rep a permis de réparer trois des quatre clés initialement invalides du cas `Front / front_left / RIGHT`, D2/P0, sans modifier les tolérances numériques ni les maillages d'entrée :
+
+- **Clé 1** : la face 51 échouait sur `BRepCheck_BadOrientationOfSubshape`. `ShapeFix_Face.FixOrientation`, suivi de `ShapeFix_Shell` et de la reconstruction du solide, rétablit `BRepCheck`. Variation relative du volume absolu : `3,17e-13`.
+- **Clé 6** : la face 28 a été reconstruite depuis son plan support et son fil existant, puis retournée pour retrouver l'orientation correcte. La sortie complète passe `BRepCheck` et conserve exactement le volume absolu calculé avant réparation.
+- **Clé 8** : les faces 20 et 28 ont été reconstruites depuis les mêmes trois arêtes, remises dans l'ordre connecté canonique `[3, 1, 2]`, puis la coque a été réparée et le solide reconstruit. Toutes les vérifications passent ; variation relative du volume absolu : `9,34e-14`.
+
+Ces opérations réutilisent les arêtes existantes ; aucune coordonnée de sommet n'est déplacée, aucun ajustement de tolérance n'est appliqué et le seuil fuzzy reste `1e-6 mm`. Les sorties réparées restent donc des reconstructions de la géométrie booléenne déjà calculée, avec variation volumique négligeable.
+
+La **clé 3 reste incertaine** : ses deux composantes de `5,27e-7` et `4,20e-7 mm³` ont toujours des faces invalides. La reconstruction planaire à partir des arêtes, les permutations/inversions de contour, `ShapeFix_Face`, `ShapeFix_Shell`, `ShapeFix_Solid` et la reconstruction `SameParameter` n'ont pas fourni de réparation vérifiable. Elles ne sont ni supprimées ni reclassées comme vides.
+
+Après réparation des clés 1, 6 et 8, le cas totalise toujours **0,547238302 mm³**, contre **0,00569399749 mm³** pour Blender Manifold (écart absolu **0,541544304 mm³**). La clé 3 reste topologiquement invalide et l'écart volumique reste majeur : la classification du cas demeure donc `VOLUME_PRESENT_TOPOLOGY_UNCERTAIN`. Le rapport consolidé v5 met à jour les résultats par clé sans changer les comptes de cas (107 robustes, 28 vides, 5 incertains). Voir `simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_topology_repair_diagnostic_v1.json` et `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v5.json` (`.jsonl`). Le v4 reste conservé comme photographie antérieure aux réparations.
+
+`ROB-02` demeure **BLOCKED** : ces réparations topologiques ne constituent ni une validation géométrique convergente entre noyaux, ni une tolérance de conception, ni une approbation de fabrication ou de fonctionnement chargé.
