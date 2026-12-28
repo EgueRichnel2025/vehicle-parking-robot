@@ -3171,3 +3171,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **2 524 passed in 41,75 s**, exit code 0, avec Python 3.14.4 / pytest 9.0.2 / MuJoCo 4.1.0.
 - Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés depuis Git.
 - L'audit des offsets patins/axes pneus reste un audit de points de référence uniquement ; aucun jeu de surface ou contact mécanique n'est validé.
+
+
+## 2026-12-28 — Carrosserie détaillée dans l'animation pickup (ENV-05)
+
+- Ajout de `cad/vehicle/tools/export_vehicle_body_visual_without_wheels_v1.py` : export GLB des trois collections coque/vitrages/garnitures depuis le Blender aligné. 27 maillages, 2 330 triangles, 6 matériaux ; 52 maillages roue/jante/moyeu, sol, lumières et caméras exclus ; hash du .blend source inchangé.
+- Généralisation du pont `audit_vehicle_glb_mujoco_axis_bridge_v2.py` : source GLB et dimensions attendues paramétrables en API et CLI. Le corps seul mesure 4,67614×2,05000×1,09753 m (base carrosserie à z≈0,31725 m, sans roues) ; 27 acteurs VTK, 2 330 triangles ; 9/9 checks passent, géométrie visuelle non-collidable.
+- `animate_demo_vehicle_pickup_v1.py` accepte maintenant `--body-visual-stl`. Le MJCF temporaire remplace les anciennes primitives d'apparence par le corps détaillé, tout en maintenant quatre roues articulées, les deux boîtes de collision et quatre cylindres de pneus. Les six proxies conservent leurs masques `1/1`; le mesh détaillé est `0/0`.
+- Résultat complet `simulation/results/demo_vehicle_pickup_animation_visual_v2/` : 375 états/37,3558 s, 24 captures RGB, 2 GIF de 12 images, storyboard et CSV. Contrôles : 13 stationnements, marge SAT minimale 2,249 m, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit, 18/18 checks vrais.
+- Test bout-en-bout `tests/test_demo_vehicle_pickup_detailed_visual_v2.py` : vérifie Blender → GLB → VTK/MuJoCo → MJCF pickup, hashes sources, roues et masques de collision.
+- Limites : carrosserie de référence paramétrique non OEM, matériaux GLB aplatis dans le STL monochrome, collisions proxies, pose/roues prescrites, aucune dynamique/CCD/mission de transfert ou validation physique. `ENV-05` reste PARTIAL.
