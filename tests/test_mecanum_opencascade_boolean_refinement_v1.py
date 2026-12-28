@@ -320,3 +320,55 @@ def test_v5_matrix_keeps_case_uncertain_after_three_per_key_repairs():
     assert [r["male_key_solid_index"] for r in target["open_cascade"]["male_key_results"] if not r["all_result_solids_valid"]] == [3]
     assert target["occt_vs_manifold_classification_agreement"] is False
     assert report["authorizations"]["manufacturing_release"] is False
+
+COPLANAR_SENSITIVITY_REPORT = ROOT / "simulation/results/compact_v2_mecanum_opencascade_coplanar_sensitivity_diagnostic_v1.json"
+
+
+def test_exact_coplanar_d2_p0_divergence_is_isolated_from_perturbed_poses():
+    report = json.loads(COPLANAR_SENSITIVITY_REPORT.read_text(encoding="utf-8"))
+    assert report["status"] == "D2_P0_EXACT_COPLANAR_DIVERGENCE_ISOLATED_BY_SIX_PERTURBED_POSES_PER_TEMPLATE"
+    assert report["scope"]["representative_templates"] == 4
+    assert report["scope"]["nominal_coplanar_cases"] == 4
+    assert report["scope"]["perturbed_pose_cases"] == 24
+    assert len(report["nominal_coplanar_cases"]) == 4
+    for case in report["nominal_coplanar_cases"]:
+        assert case["occt_classification"] == "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+        assert case["manifold_classification"] == "VOLUMETRIC_INTERFERENCE"
+        assert case["relative_delta_vs_manifold"] > 90
+        assert case["occt_vs_manifold_classification_agreement"] is False
+    for template in report["perturbed_pose_agreement"]:
+        assert template["pose_cases"] == 6
+        assert template["occt_robust_pose_count"] >= 5
+        assert template["all_manifold_classifications_robust"] is True
+        assert template["maximum_relative_volume_delta"] < 0.002
+        for uncertain_pose in template["occt_topology_uncertain_pose_ids"]:
+            case = next(row for row in template["poses"] if row["pose_state_id"] == uncertain_pose)
+            assert case["relative_delta_vs_manifold"] < 0.002
+    uncertain_perturbed = [
+        (template["representative_interface"], pose_id)
+        for template in report["perturbed_pose_agreement"]
+        for pose_id in template["occt_topology_uncertain_pose_ids"]
+    ]
+    assert uncertain_perturbed == [(["Front", "front_left", "LEFT"], "P4_YAW_TILTX_NEG_010")]
+    target_template = next(item for item in report["perturbed_pose_agreement"] if item["representative_interface"] == ["Front", "front_left", "RIGHT"])
+    assert target_template["occt_robust_pose_count"] == 6
+    target = report["target_interface_detail"]
+    assert max(abs(value) for value in target["analytical_clearances_mm"].values()) < 5e-16
+    assert target["input_reconstruction"]["male_closed_solids"] == 9
+    assert target["input_reconstruction"]["male_all_solids_valid"] is True
+    assert target["input_reconstruction"]["female_closed_solids"] == 1
+    assert target["input_reconstruction"]["female_all_solids_valid"] is True
+    assert target["input_reconstruction"]["male_stl_to_brep_relative_volume_delta"] < 1e-5
+    assert target["input_reconstruction"]["female_stl_to_brep_relative_volume_delta"] < 1e-5
+    assert target["occt_keys_1_2_6_8_volume_sum_mm3"] > 0.54
+    assert target["manifold_per_site_volume_sum_mm3"] < 0.006
+    assert target["topology_repairs_accepted"] == [1, 6, 8]
+    assert target["topology_key_still_uncertain"] == [3]
+    assert report["interpretation"]["decision"].startswith("Keep all four D2/P0 cases topology-uncertain")
+    assert report["authorizations"]["scene_geometry_modified"] is False
+    assert report["authorizations"]["manufacturing_release"] is False
+    with REGISTER.open(newline="", encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    rob02 = next(row for row in rows if row["id"] == "ROB-02")
+    assert rob02["statut"] == "BLOCKED"
+    assert "compact_v2_mecanum_opencascade_coplanar_sensitivity_diagnostic_v1.json" in rob02["preuves_et_limites"]

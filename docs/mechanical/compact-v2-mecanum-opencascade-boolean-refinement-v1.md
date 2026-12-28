@@ -161,3 +161,27 @@ La **clé 3 reste incertaine** : ses deux composantes de `5,27e-7` et `4,20e-7 m
 Après réparation des clés 1, 6 et 8, le cas totalise toujours **0,547238302 mm³**, contre **0,00569399749 mm³** pour Blender Manifold (écart absolu **0,541544304 mm³**). La clé 3 reste topologiquement invalide et l'écart volumique reste majeur : la classification du cas demeure donc `VOLUME_PRESENT_TOPOLOGY_UNCERTAIN`. Le rapport consolidé v5 met à jour les résultats par clé sans changer les comptes de cas (107 robustes, 28 vides, 5 incertains). Voir `simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_topology_repair_diagnostic_v1.json` et `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v5.json` (`.jsonl`). Le v4 reste conservé comme photographie antérieure aux réparations.
 
 `ROB-02` demeure **BLOCKED** : ces réparations topologiques ne constituent ni une validation géométrique convergente entre noyaux, ni une tolérance de conception, ni une approbation de fabrication ou de fonctionnement chargé.
+
+
+## 2026-12-28 — Isolement de la singularité coplanaire D2/P0
+
+L'enquête complémentaire compare le cas nominal D2/P0 aux six poses perturbées de chacun des quatre gabarits. Elle met en évidence un comportement nettement différent au contact nominal exact :
+
+| Gabarit représentatif | OCCT P0 (mm³) | Manifold P0 (mm³) | Rapport OCCT / Manifold |
+|---|---:|---:|---:|
+| Front / front_left / LEFT | 1,620526475 | 0,005058645 | ≈ 320× |
+| Front / front_right / LEFT | 2,873808339 | 0,005338846 | ≈ 538× |
+| Front / front_right / RIGHT | 0,635441598 | 0,005258764 | ≈ 121× |
+| Front / front_left / RIGHT | 0,547238302 | 0,005693997 | ≈ 96× |
+
+Les quatre cas P0 restent `VOLUME_PRESENT_TOPOLOGY_UNCERTAIN` côté OCCT. Leurs trois jeux analytiques (radial, tangentiel et axial) sont numériquement nuls. La reconstruction STL → B-Rep du gabarit cible conserve neuf solides mâles et une plaque femelle, tous valides ; les écarts relatifs de volume sont respectivement `8,30e-6` et `1,70e-6`. Cela ne prouve pas la justesse de l'intersection, mais n'indique pas de perte volumique importante à l'import.
+
+Le contrôle le plus discriminant est fourni par les poses D2 non nominales : Manifold produit 24 intersections positives robustes ; OCCT en classe 23 robustes et une (`Front / front_left / LEFT`, P4) positive à topologie incertaine. Même pour cette dernière, les volumes OCCT/Manifold restent proches. L'écart volumique relatif maximal observé entre les deux noyaux reste inférieur à **0,181 %** sur les 24 cas perturbés. Pour `Front / front_left / RIGHT`, P1 et P2 donnent respectivement 2,185477 / 2,187768 mm³ et 2,185572 / 2,185410 mm³ ; P3 à P6 restent également en accord.
+
+Sur la cible `Front / front_left / RIGHT`, les clés OCCT 1, 2, 6 et 8 totalisent encore **0,545450 mm³** après les réparations topologiques, alors que les composantes Manifold attribuées aux neuf sites totalisent **0,005694 mm³**. L'écart ne vient donc pas de la seule clé 3 restée invalide. La validité B-Rep des trois réparations (1, 6, 8) ne résout pas la divergence géométrique.
+
+**Interprétation retenue :** les preuves isolent une instabilité booléenne spécifique au contact exactement coplanaire/coïncident de D2/P0. Elles n'établissent pas qu'il existe une pénétration physique de 0,547 mm³, ni que le résidu Manifold de 0,0057 mm³ représente une pénétration réelle. Blender Exact fournit lui aussi des sorties topologiquement incertaines et des volumes nettement plus élevés ; il ne constitue donc pas un arbitre indépendant.
+
+**Décision :** conserver les quatre cas D2/P0 comme topologiquement incertains ; ne pas les reclasser en interférence volumétrique robuste ni en contact vide. Les poses perturbées concordantes peuvent rester des résultats d'écran, sans être transformées en tolérances. Une adjudication dédiée au contact/coplanarité (géométrie de distance ou test de contact robuste, en plus du booléen) est nécessaire avant toute conclusion sur le jeu nul. Les réparations locales supplémentaires ne sont pas une réponse à cet écart volumique.
+
+Le diagnostic reproductible est `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_opencascade_coplanar_sensitivity_v1.py`; son résultat est `simulation/results/compact_v2_mecanum_opencascade_coplanar_sensitivity_diagnostic_v1.json`. Il reprend la matrice v5, le rapport Manifold indépendant, les volumes de reconstruction et le diagnostic des réparations. La scène source n'est pas modifiée. `ROB-02` reste **BLOCKED** ; aucune tolérance de fabrication, approbation d'ajustement, libération structurelle ou opération chargée n'est accordée.
