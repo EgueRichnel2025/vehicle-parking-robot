@@ -2774,3 +2774,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Correction de l'interprétation du corridor axial de 25 mm : la projection de la petite branche minimale après insertion de 2,26 mm et garde 0,10 mm est 24,64 mm ; 0,36 mm reste libre dans le corridor. Ce n'est pas une incompatibilité de longueur. Le balayage de la clé L complète traite désormais le coude et la branche latérale.
 - Aucun accès opérateur réel, poignée, swing, mouvement, tolérances, clé de fabricant ou couple de serrage vérifiés ; tool_access_accepted reste False ; ROB-02 reste BLOCKED.
 - Tests ciblés clé L + ancien écran : 10 passés avant le nettoyage final ; nouvelle exécution consignée au commit de correction.
+
+
+## 2026-12-28 — Sensibilité à la tolérance angulaire de la clé L ISO 2936
+
+- Extension de l'écran de clé L nominal à 89°, 90° et 92°, conformément à la tolérance d'angle `90° +2°/−1°` de la Figure 1 ISO 2936:2014. Six orientations de l'empreinte sur chacun des huit coins donnent 144 cas.
+- Les arcs de coude et tangentes de branche longue sont tournés ensemble ; la projection minimale de la petite branche et la longueur droite de référence de la grande branche sont conservées dans l'enveloppe paramétrique.
+- 147 maillages proxies/cas ; 234 paires AABB candidates, 234 booléens Blender Exact, zéro intersection positive >1e-6 mm3 ; 144/144 maillages outil fermés/manifold.
+- Proximité sommet-triangle BVH minimale : 2,03654 mm à 89°, 1,94185 mm à 90°, 1,75250 mm à 92°. Le cas limite 92° reste sans intersection volumique positive, mais fournit la proximité la plus faible.
+- Les 48 cas à 90° reproduisent les classifications et distances BVH du rapport nominal précédent à 1e-6 mm. Scène V4 source inchangée.
+- Limites : centreline paramétrique et enveloppe circulaire, pas modèle de clé fabricant ; pas de chaîne de tolérances dimensionnelles/angulaires combinée, poignée, main, swing, dynamique ou essai. Accès outil non accepté ; ROB-02 reste BLOCKED.

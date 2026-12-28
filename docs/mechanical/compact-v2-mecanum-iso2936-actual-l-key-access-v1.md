@@ -90,3 +90,8 @@ Artefacts :
 ## 8. Référence normative
 
 ISO 2936:2014, *Assembly tools for screws and nuts — Hexagon socket screw keys*, Figure 1 et Tableau 1 : dimensions AF/e/l1/l2, rayons de coude et angle. Aperçu consulté : https://cdn.standards.iteh.ai/samples/60231/56e194b3f7c64d1d87944eb1ed6e2e49/ISO-2936-2014.pdf
+
+
+## Tolérance angulaire du coude
+
+Le contrôle nominal 90° a été étendu aux limites 89° et 92° selon ISO 2936:2014 Figure 1. Le rapport détaillé du balayage 144 cas est `docs/mechanical/compact-v2-mecanum-iso2936-l-key-bend-angle-tolerance-v1.md` ; les 48 cas à 90° reproduisent l'écran nominal antérieur.
