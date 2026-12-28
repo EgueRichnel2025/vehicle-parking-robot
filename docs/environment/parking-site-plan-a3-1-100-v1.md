@@ -28,6 +28,8 @@ Le rapport machine-readable est `simulation/results/parking_site_plan_scale_v1/p
 
 Le document montre les empreintes de référence des véhicules stationnés, la pose initiale du véhicule de démonstration, les passages piétons, les cheminements, la végétation, les sources lumineuses, le mobilier et les deux zones de mission.
 
+Depuis le 28 décembre 2026, les empreintes des treize véhicules voisins sont dessinées à partir des dimensions paramétriques propres à leur variante : cinq berlines, quatre compactes à hayon et quatre crossovers. Ces dimensions de démonstration ne proviennent pas d'une métrologie OEM ou terrain ; le plan ne certifie pas leurs enveloppes de collision.
+
 ## 3. Repère du plan
 
 Le document conserve le repère local décrit dans `simulation/scenarios/parking_layout_v1.json` : origine au centre de la place cible, X dans le sens transversal de la rangée de places et Y depuis l'allée vers le trottoir arrière. Ce repère de site n'est pas une déclaration du repère mondial des robots ni une transformation TF de navigation.
