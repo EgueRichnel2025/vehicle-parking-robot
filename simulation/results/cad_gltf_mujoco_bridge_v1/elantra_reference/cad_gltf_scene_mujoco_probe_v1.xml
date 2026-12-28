@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<mujoco model="cad_gltf_visual_bridge_v1">
+  <compiler angle="radian" meshdir="." />
+  <visual><global offwidth="640" offheight="480" /></visual>
+  <asset><mesh name="gltf_scene_mesh" file="cad_gltf_scene_merged_v1.stl" scale="0.001 0.001 0.001" /></asset>
+  <worldbody>
+    <light pos="1 -2 3" dir="-1 2 -3" directional="true" />
+    <geom name="floor" type="plane" pos="0 0 -0.01" size="2 2 0.1" rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" />
+    <body name="cad_gltf_body"><geom name="cad_gltf_visual" type="mesh" mesh="gltf_scene_mesh" rgba="0.20 0.38 0.58 1" contype="0" conaffinity="0" /></body>
+  </worldbody>
+</mujoco>
