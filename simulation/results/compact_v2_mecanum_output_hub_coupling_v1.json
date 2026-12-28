@@ -1,0 +1,878 @@
+{
+  "audit": "compact_v2_mecanum_output_hub_coupling_v1",
+  "status": "OUTPUT_SHAFT_AND_HUB_ENVELOPES_FOUND_COUPLINGS_UNDEFINED_GEOMETRY_SCREEN_ONLY",
+  "date": "2026-12-28",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend",
+  "source_scene_sha256_before": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_sha256_after": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_unchanged": true,
+  "source_torque_report": "simulation/results/compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1.json",
+  "source_torque_report_sha256": "e5ccbacf93c22edda4e70cbfd3a96e7dbbf7c8c1dbc3ef5610acd4888e454352",
+  "counts": {
+    "shaft": 8,
+    "hub": 8,
+    "wheel_reference": 8,
+    "monoblock": 16,
+    "plate": 16,
+    "gearbox": 8
+  },
+  "current_interface": {
+    "corner_count": 8,
+    "all_corners_share_same_nominal_interface": true,
+    "minimum_current_shaft_hub_axial_overlap_mm": 8.000001311302185,
+    "current_shaft_hub_radial_clearance_mm": 0.09996250000000018,
+    "current_hub_sideplate_radial_clearance_mm": 0.09999499999999983,
+    "current_hub_to_spider_radial_gap_mm": 0.5998898132772617,
+    "current_hub_to_spider_axial_gap_mm": 0.37093088030815125,
+    "current_spider_radial_wall_mm": 2.8999999999999986,
+    "current_spider_web_outboard_thickness_mm": 2.000007778406143,
+    "nominal_gearbox_envelope_insertion_mm": 13.0,
+    "continuous_output_shaft_object_exists": true,
+    "real_motor_gearbox_output_shaft_exists_in_scene": false,
+    "interpretation": "The scene contains a continuous \u00d822 shaft proxy. Its 8 mm nominal overlap with the hidden \u00d838/\u00d822.2 hub reference is only a clearance fit, not torque transfer. The hub does not reach the monoblock annulus: it is 0.6 mm radially undersize at the \u00d839.2 bore and ends 0.371 mm before the spider base face. The shaft's 13 mm entry is into a generic gearbox envelope, not a defined output bearing or coupling."
+  },
+  "per_corner_geometry": [
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Front | 13",
+      "robot_end": "Front",
+      "corner_index": "13",
+      "driven_face_side": "LEFT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+        "hub": "WHEEL_HUB_RING | Front | 13",
+        "wheel_reference": "DRIVE_WHEEL_RING | Front | 13",
+        "side_plate": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | LEFT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 13"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000075,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          80.00000566244125
+        ],
+        "nominal_length_mm": 98.000008,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.00001,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          -9.999990463256836
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996250000000018,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09999499999999983,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": -18.370937556028366,
+        "axial_outer_face_mm": -20.37094533443451,
+        "axial_body_thickness_outboard_of_sideplate_mm": 2.000007778406143,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5999465942382827,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09999499999999983,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000016212463379,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Front | 18",
+      "robot_end": "Front",
+      "corner_index": "18",
+      "driven_face_side": "RIGHT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+        "hub": "WHEEL_HUB_RING | Front | 18",
+        "wheel_reference": "DRIVE_WHEEL_RING | Front | 18",
+        "side_plate": "MECANUM_SIDE_PLATE | Front | rear_left | RIGHT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | RIGHT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 18"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000074,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -80.00002056360245,
+          17.99999177455902
+        ],
+        "nominal_length_mm": 98.00000800000001,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000005,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          9.999990463256836,
+          18.000006675720215
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996299999999891,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09999750000000063,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": 18.370937556028366,
+        "axial_outer_face_mm": 20.37094533443451,
+        "axial_body_thickness_outboard_of_sideplate_mm": 2.000007778406143,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5999465942382827,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09999750000000063,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Front | 23",
+      "robot_end": "Front",
+      "corner_index": "23",
+      "driven_face_side": "LEFT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+        "hub": "WHEEL_HUB_RING | Front | 23",
+        "wheel_reference": "DRIVE_WHEEL_RING | Front | 23",
+        "side_plate": "MECANUM_SIDE_PLATE | Front | rear_right | LEFT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | LEFT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 23"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000074,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -17.99999177455902,
+          80.00002056360245
+        ],
+        "nominal_length_mm": 98.00000800000001,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000106,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          -9.999990463256836
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996299999999891,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09994700000000023,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": -18.370937556028366,
+        "axial_outer_face_mm": -20.370930433273315,
+        "axial_body_thickness_outboard_of_sideplate_mm": 1.9999928772449493,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5998898132772617,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09994700000000023,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Front | 8",
+      "robot_end": "Front",
+      "corner_index": "8",
+      "driven_face_side": "RIGHT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+        "hub": "WHEEL_HUB_RING | Front | 8",
+        "wheel_reference": "DRIVE_WHEEL_RING | Front | 8",
+        "side_plate": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Front | 8"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000075,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -80.00001311302185,
+          18.000006675720215
+        ],
+        "nominal_length_mm": 98.000015,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000107,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          10.00000536441803,
+          18.00002157688141
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996250000000018,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09994650000000149,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": 18.370937556028366,
+        "axial_outer_face_mm": 20.370930433273315,
+        "axial_body_thickness_outboard_of_sideplate_mm": 1.9999928772449493,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5998898132772617,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.3709159791469574,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09994650000000149,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.3709159791469574
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Rear | 13",
+      "robot_end": "Rear",
+      "corner_index": "13",
+      "driven_face_side": "LEFT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+        "hub": "WHEEL_HUB_RING | Rear | 13",
+        "wheel_reference": "DRIVE_WHEEL_RING | Rear | 13",
+        "side_plate": "MECANUM_SIDE_PLATE | Rear | front_right | LEFT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 13"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000074,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          80.00000566244125
+        ],
+        "nominal_length_mm": 98.000008,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.00001,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          -9.999990463256836
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996299999999891,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09999499999999983,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": -18.370937556028366,
+        "axial_outer_face_mm": -20.37094533443451,
+        "axial_body_thickness_outboard_of_sideplate_mm": 2.000007778406143,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5999465942382827,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09999499999999983,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000016212463379,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Rear | 18",
+      "robot_end": "Rear",
+      "corner_index": "18",
+      "driven_face_side": "RIGHT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+        "hub": "WHEEL_HUB_RING | Rear | 18",
+        "wheel_reference": "DRIVE_WHEEL_RING | Rear | 18",
+        "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_left | RIGHT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | RIGHT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 18"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000075,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -80.00002056360245,
+          17.99999177455902
+        ],
+        "nominal_length_mm": 98.00000800000001,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000005,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          9.999990463256836,
+          18.000006675720215
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996250000000018,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09999750000000063,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": 18.370937556028366,
+        "axial_outer_face_mm": 20.37094533443451,
+        "axial_body_thickness_outboard_of_sideplate_mm": 2.000007778406143,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5999465942382827,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09999750000000063,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Rear | 23",
+      "robot_end": "Rear",
+      "corner_index": "23",
+      "driven_face_side": "LEFT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+        "hub": "WHEEL_HUB_RING | Rear | 23",
+        "wheel_reference": "DRIVE_WHEEL_RING | Rear | 23",
+        "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_right | LEFT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | LEFT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 23"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000075,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -17.99999177455902,
+          80.00002056360245
+        ],
+        "nominal_length_mm": 98.00000800000001,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000107,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          -18.000006675720215,
+          -9.999990463256836
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996250000000018,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09994650000000149,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": -18.370937556028366,
+        "axial_outer_face_mm": -20.370930433273315,
+        "axial_body_thickness_outboard_of_sideplate_mm": 1.9999928772449493,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5998898132772617,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.37093088030815125,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09994650000000149,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.37093088030815125
+    },
+    {
+      "corner_root": "DRIVE_CORNER_ROOT | Rear | 8",
+      "robot_end": "Rear",
+      "corner_index": "8",
+      "driven_face_side": "RIGHT",
+      "source_object_names": {
+        "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+        "hub": "WHEEL_HUB_RING | Rear | 8",
+        "wheel_reference": "DRIVE_WHEEL_RING | Rear | 8",
+        "side_plate": "MECANUM_SIDE_PLATE | Rear | front_left | RIGHT",
+        "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | RIGHT",
+        "gearbox_envelope": "GEARBOX_ENVELOPE | Rear | 8"
+      },
+      "objects_are_hidden_references": {
+        "shaft": false,
+        "hub": true,
+        "wheel_reference": true
+      },
+      "shaft": {
+        "nominal_diameter_mm": 22.000074,
+        "mesh_radial_maximum_mm": 11.000083190497442,
+        "axial_bounds_local_mm": [
+          -80.00001311302185,
+          18.000006675720215
+        ],
+        "nominal_length_mm": 98.000015,
+        "gearbox_envelope_insertion_mm": 13.0,
+        "hub_engagement_metadata_mm": 8.000001,
+        "shaft_shoulder_or_coupling_defined": false,
+        "output_bearing_defined": false,
+        "axial_retention_defined": false
+      },
+      "hub": {
+        "outer_diameter_mm": 38.000106,
+        "bore_diameter_mm": 22.2,
+        "axial_width_mm": 8.000001,
+        "axial_bounds_local_mm": [
+          10.00000536441803,
+          18.00002157688141
+        ],
+        "radial_clearance_to_shaft_mm": 0.09996299999999891,
+        "radial_clearance_to_sideplate_central_bore_mm": 0.09994700000000023,
+        "hub_to_shaft_torque_transfer_defined": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "monoblock_drive_ring": {
+        "inner_diameter_mm": 39.2,
+        "outer_diameter_mm": 45.0,
+        "radial_wall_width_mm": 2.8999999999999986,
+        "axial_base_face_at_sideplate_outer_face_mm": 18.370937556028366,
+        "axial_outer_face_mm": 20.370930433273315,
+        "axial_body_thickness_outboard_of_sideplate_mm": 1.9999928772449493,
+        "radial_clearance_from_current_hub_outer_diameter_mm": 0.5998898132772617,
+        "axial_gap_from_current_hub_end_to_spider_base_face_mm": 0.3709159791469574,
+        "hub_spider_contact_exists_in_current_proxy": false
+      },
+      "wheel_reference": {
+        "bore_diameter_mm": 38.2,
+        "hub_to_wheel_radial_clearance_mm": 0.09994700000000023,
+        "physical_component": false,
+        "hub_to_wheel_retention_defined": false
+      },
+      "gearbox_reference": {
+        "topology_role": "GENERIC_GEARBOX_ENVELOPE_REFERENCE",
+        "physical_component": false,
+        "actual_output_bearing_or_coupling_defined": false,
+        "interpretation": "The 13 mm insertion is into a generic gearbox envelope only; it is not evidence of engagement with a real output shaft, bearing or coupling."
+      },
+      "shaft_hub_axial_overlap_mm": 8.000001311302185,
+      "hub_outboard_end_to_monoblock_base_gap_mm": 0.3709159791469574
+    }
+  ],
+  "torque_basis": {
+    "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+    "2x_sensitivity_torque_nm": 7.709930773224628,
+    "3x_sensitivity_torque_nm": 11.564896159836943,
+    "wheel_output_torque_limit_configured": false,
+    "interpretation": "The source is the maximum simulated nominal closed-loop mission wheel-output torque. It is not motor/reducer rated torque, stall torque or a verified limit; multipliers are sensitivity axes only."
+  },
+  "candidate_A_keyed_shaft_to_hub": {
+    "reference_standard": "DIN 6885-1 / parallel key table as reproduced in the Flender Technical Handbook",
+    "nominal_shaft_diameter_assumption_mm": 22.0,
+    "diameter_band_for_22mm_shaft": "17 mm < d <= 22 mm",
+    "parallel_key_section_b_x_h_mm": [
+      6.0,
+      6.0
+    ],
+    "shaft_keyway_depth_t1_mm": 3.5,
+    "hub_keyway_depth_t2_mm": 2.8,
+    "tabulated_minimum_key_length_mm": 14.0,
+    "current_hub_axial_width_mm": 8.000001,
+    "current_hub_shaft_engagement_mm": 8.000001311302185,
+    "key_length_shortfall_vs_tabulated_minimum_mm": 5.999998688697815,
+    "hub_radial_wall_before_keyway_mm": 7.900005000000002,
+    "hub_radial_wall_after_nominal_keyway_mm": 5.100005000000002,
+    "nominal_demand_cases": [
+      {
+        "torque_nm": 3.854965386612314,
+        "tangential_key_force_n": 350.45139878293764,
+        "key_width_mm": 6.0,
+        "key_height_mm": 6.0,
+        "effective_key_length_mm": 8.0,
+        "nominal_key_shear_area_mm2": 48.0,
+        "nominal_key_bearing_area_mm2": 24.0,
+        "nominal_key_shear_demand_mpa": 7.301070807977868,
+        "nominal_key_bearing_demand_mpa": 14.602141615955736,
+        "limitations": "Average projected demand only; excludes stress concentration, edge loading, tolerance, fretting, fatigue and material allowables."
+      },
+      {
+        "torque_nm": 7.709930773224628,
+        "tangential_key_force_n": 700.9027975658753,
+        "key_width_mm": 6.0,
+        "key_height_mm": 6.0,
+        "effective_key_length_mm": 8.0,
+        "nominal_key_shear_area_mm2": 48.0,
+        "nominal_key_bearing_area_mm2": 24.0,
+        "nominal_key_shear_demand_mpa": 14.602141615955736,
+        "nominal_key_bearing_demand_mpa": 29.20428323191147,
+        "limitations": "Average projected demand only; excludes stress concentration, edge loading, tolerance, fretting, fatigue and material allowables."
+      },
+      {
+        "torque_nm": 3.854965386612314,
+        "tangential_key_force_n": 350.45139878293764,
+        "key_width_mm": 6.0,
+        "key_height_mm": 6.0,
+        "effective_key_length_mm": 14.0,
+        "nominal_key_shear_area_mm2": 84.0,
+        "nominal_key_bearing_area_mm2": 42.0,
+        "nominal_key_shear_demand_mpa": 4.172040461701639,
+        "nominal_key_bearing_demand_mpa": 8.344080923403277,
+        "limitations": "Average projected demand only; excludes stress concentration, edge loading, tolerance, fretting, fatigue and material allowables."
+      },
+      {
+        "torque_nm": 7.709930773224628,
+        "tangential_key_force_n": 700.9027975658753,
+        "key_width_mm": 6.0,
+        "key_height_mm": 6.0,
+        "effective_key_length_mm": 14.0,
+        "nominal_key_shear_area_mm2": 84.0,
+        "nominal_key_bearing_area_mm2": 42.0,
+        "nominal_key_shear_demand_mpa": 8.344080923403277,
+        "nominal_key_bearing_demand_mpa": 16.688161846806555,
+        "limitations": "Average projected demand only; excludes stress concentration, edge loading, tolerance, fretting, fatigue and material allowables."
+      }
+    ],
+    "critical_nominal_diameter_boundary_note": "The mesh proxy reads 22.000075 mm due tessellation. The 6x6 row applies only if the real shaft is specified as nominal \u00d822.000 mm or within the 17\u201322 mm standard band; a nominal diameter above 22 mm enters the next size band (8x7, minimum listed length 18 mm). Freeze the actual shaft nominal size before specifying a key.",
+    "status": "STANDARD_KEY_GEOMETRY_IS_A_PLAUSIBLE_SCREEN_BUT_CURRENT_8MM_HUB_IS_TOO_SHORT_FOR_THE_TABULATED_14MM_MINIMUM"
+  },
+  "candidate_B_six_lug_hub_to_monoblock": {
+    "status": "GEOMETRY_CONCEPT_ONLY_NOT_BUILT_OR_SELECTED",
+    "proposed_hub_sleeve_od_mm": 38.0,
+    "proposed_sleeve_bore_mm": 22.2,
+    "proposed_sleeve_length_mm": 14.0,
+    "proposed_step_spigot_od_mm": 39.2,
+    "proposed_spigot_axial_engagement_mm": 2.000007778406143,
+    "proposed_lug_count": 6,
+    "lug_pitch_radius_mm": 20.1,
+    "lug_radial_depth_mm": 1.0,
+    "lug_tangential_width_mm": 2.5,
+    "lug_slot_tangential_width_mm": 2.7,
+    "lug_axial_engagement_mm": 2.0,
+    "remaining_monoblock_radial_ligament_after_slot_mm": 1.8999999999999986,
+    "torque_demand_sensitivity": [
+      {
+        "torque_nm": 3.854965386612314,
+        "total_tangential_force_at_lug_pitch_circle_n": 191.78932271703053,
+        "nominal_lug_count": 6,
+        "lug_radial_depth_mm": 1.0,
+        "lug_axial_engagement_mm": 2.0,
+        "projected_flank_area_per_lug_mm2": 2.0,
+        "engagement_sensitivity": [
+          {
+            "assumed_lugs_engaged": 1,
+            "force_per_engaged_lug_n": 191.78932271703053,
+            "average_projected_flank_pressure_mpa": 95.89466135851526
+          },
+          {
+            "assumed_lugs_engaged": 2,
+            "force_per_engaged_lug_n": 95.89466135851526,
+            "average_projected_flank_pressure_mpa": 47.94733067925763
+          },
+          {
+            "assumed_lugs_engaged": 4,
+            "force_per_engaged_lug_n": 47.94733067925763,
+            "average_projected_flank_pressure_mpa": 23.973665339628816
+          },
+          {
+            "assumed_lugs_engaged": 6,
+            "force_per_engaged_lug_n": 31.96488711950509,
+            "average_projected_flank_pressure_mpa": 15.982443559752545
+          }
+        ],
+        "interpretation": "Tangential flank-pressure demand only. Equal sharing is not established; actual dog contact, root stress, tolerance and material are not solved."
+      },
+      {
+        "torque_nm": 7.709930773224628,
+        "total_tangential_force_at_lug_pitch_circle_n": 383.57864543406106,
+        "nominal_lug_count": 6,
+        "lug_radial_depth_mm": 1.0,
+        "lug_axial_engagement_mm": 2.0,
+        "projected_flank_area_per_lug_mm2": 2.0,
+        "engagement_sensitivity": [
+          {
+            "assumed_lugs_engaged": 1,
+            "force_per_engaged_lug_n": 383.57864543406106,
+            "average_projected_flank_pressure_mpa": 191.78932271703053
+          },
+          {
+            "assumed_lugs_engaged": 2,
+            "force_per_engaged_lug_n": 191.78932271703053,
+            "average_projected_flank_pressure_mpa": 95.89466135851526
+          },
+          {
+            "assumed_lugs_engaged": 4,
+            "force_per_engaged_lug_n": 95.89466135851526,
+            "average_projected_flank_pressure_mpa": 47.94733067925763
+          },
+          {
+            "assumed_lugs_engaged": 6,
+            "force_per_engaged_lug_n": 63.92977423901018,
+            "average_projected_flank_pressure_mpa": 31.96488711950509
+          }
+        ],
+        "interpretation": "Tangential flank-pressure demand only. Equal sharing is not established; actual dog contact, root stress, tolerance and material are not solved."
+      },
+      {
+        "torque_nm": 11.564896159836943,
+        "total_tangential_force_at_lug_pitch_circle_n": 575.3679681510916,
+        "nominal_lug_count": 6,
+        "lug_radial_depth_mm": 1.0,
+        "lug_axial_engagement_mm": 2.0,
+        "projected_flank_area_per_lug_mm2": 2.0,
+        "engagement_sensitivity": [
+          {
+            "assumed_lugs_engaged": 1,
+            "force_per_engaged_lug_n": 575.3679681510916,
+            "average_projected_flank_pressure_mpa": 287.6839840755458
+          },
+          {
+            "assumed_lugs_engaged": 2,
+            "force_per_engaged_lug_n": 287.6839840755458,
+            "average_projected_flank_pressure_mpa": 143.8419920377729
+          },
+          {
+            "assumed_lugs_engaged": 4,
+            "force_per_engaged_lug_n": 143.8419920377729,
+            "average_projected_flank_pressure_mpa": 71.92099601888646
+          },
+          {
+            "assumed_lugs_engaged": 6,
+            "force_per_engaged_lug_n": 95.89466135851528,
+            "average_projected_flank_pressure_mpa": 47.94733067925764
+          }
+        ],
+        "interpretation": "Tangential flank-pressure demand only. Equal sharing is not established; actual dog contact, root stress, tolerance and material are not solved."
+      }
+    ],
+    "interpretation": "A stepped sleeve would retain \u00d838.0 mm through the \u00d838.2 side-plate bore and increase to a \u00d839.2 mm pilot outside that plate, where six axial dogs could engage matching slots in the monoblock's 2 mm annular web. This avoids a conventional bolt circle in the very narrow 2.9 mm ring, but needs a separate CAD Boolean/package test and structural review."
+  },
+  "candidate_C_cylindrical_press_fit_sensitivity": {
+    "status": "FRICTION_PRESSURE_SENSITIVITY_ONLY_NOT_A_FIT_SPECIFICATION",
+    "interface_diameter_mm": 39.2,
+    "engagement_length_mm": 2.000007778406143,
+    "torque_sensitivity_nm": 7.709930773224628,
+    "required_uniform_contact_pressure_mpa_by_assumed_mu": [
+      {
+        "assumed_friction_coefficient": 0.08,
+        "required_uniform_interface_pressure_at_2x_torque_mpa": 19.963505133524926
+      },
+      {
+        "assumed_friction_coefficient": 0.1,
+        "required_uniform_interface_pressure_at_2x_torque_mpa": 15.970804106819942
+      },
+      {
+        "assumed_friction_coefficient": 0.12,
+        "required_uniform_interface_pressure_at_2x_torque_mpa": 13.309003422349953
+      },
+      {
+        "assumed_friction_coefficient": 0.15,
+        "required_uniform_interface_pressure_at_2x_torque_mpa": 10.647202737879962
+      },
+      {
+        "assumed_friction_coefficient": 0.2,
+        "required_uniform_interface_pressure_at_2x_torque_mpa": 7.985402053409971
+      }
+    ],
+    "limitations": "Uniform cylindrical pressure model only; no elastic shrink/interference solution, hub/spider material, temperature, finish, tolerance, yielding, assembly method or micro-slip is defined."
+  },
+  "fastener_circle_geometry_screen": {
+    "monoblock_annular_radial_width_mm": 2.8999999999999986,
+    "M3_clearance_hole_diameter_reference_mm": 3.4,
+    "M3_hole_exceeds_annular_radial_width_mm": 0.5000000000000013,
+    "illustrative_M2_clearance_diameter_mm": 2.2,
+    "remaining_radial_ligament_each_side_for_centered_M2_hole_mm": 0.3499999999999992,
+    "interpretation": "A conventional M3 clearance hole cannot fit fully within the existing 2.9 mm annular web. An M2-scale hole leaves only 0.35 mm radial ligament each side in ideal geometry, so simply bolting the hub flange onto this ring is not a credible drop-in without widening/reworking the web or adding lugs."
+  },
+  "axial_retention_screen": {
+    "reference": "DIN 471 external retaining ring, 22 mm shaft catalogue envelope",
+    "ring_thickness_mm": 1.19,
+    "groove_width_mm": 1.3,
+    "groove_depth_mm": 0.51,
+    "minimum_shaft_end_land_mm": 1.5,
+    "required_shaft_projection_beyond_hub_face_mm": 2.8,
+    "available_projection_inside_44mm_reference_wheel_width_mm": 1.6290616655654908,
+    "projection_shortfall_mm": 1.170938334434509,
+    "interpretation": "A conventional external circlip at the hub end does not fit as a simple outboard addition within the current 44 mm reference width; a recessed retainer, axial screw/washer, redesigned shoulder or package change needs a separate study. Catalogue values are not selected hardware or thrust capacity."
+  },
+  "preferred_next_geometry_experiment": {
+    "candidate": "14mm keyed \u00d822 sleeve with stepped \u00d839.2 pilot and six axial drive dogs engaging a matching monoblock annular-web slot pattern",
+    "required_changes_in_separate_candidate_scene": [
+      "Extend the hub sleeve inboard to provide at least the tabulated 14 mm key length while preserving \u00d838.0 pilot through the \u00d838.2 side-plate bore.",
+      "Extend the outboard hub spigot to engage the monoblock annular web over its 2 mm body thickness.",
+      "Add six axial dogs and matching monoblock slots; maintain the 2.9 mm web radial ligament and verify every root/edge.",
+      "Add a compact axial-retention concept that remains within the wheel's axial package; do not assume the conventional DIN 471 ring fits.",
+      "Preserve the gearbox as a placeholder until the real reducer output shaft, bearing and manufacturer data are known."
+    ],
+    "selection_status": "NOT_SELECTED_A_CAD_VARIANT_ONLY"
+  },
+  "required_inputs_before_strength_or_release": [
+    "Confirm actual gearbox output shaft nominal diameter, material, shoulder, keyway/spline and torque-speed limit.",
+    "Select actual hub, monoblock and side-plate materials/processes and certified allowables.",
+    "Select and tolerance the shaft key, hub bore, stepped spigot, lug/slot pairs and axial retainer.",
+    "Resolve hub-to-sideplate and hub-to-monoblock contact, backlash and tolerance-driven lug engagement.",
+    "Verify monoblock ring slot roots and the 2 mm annular web by nonlinear contact FEA and proof torsion test.",
+    "Verify output and wheel bearing positions, radial/axial reactions, life and lubrication."
+  ],
+  "limitations": [
+    "The shaft and hub objects are packaging proxies; all eight hubs and shafts remain nonphysical reference geometry.",
+    "The 3.854965 N\u00b7m source is one simulated mission's peak output torque, not a motor rating or torque limit.",
+    "DIN keyway dimensions and length bands are reference dimensions only; nominal shaft size must be frozen before use.",
+    "Key and lug stresses are nominal projected-demand indicators, not local stress, fatigue or capacity calculations.",
+    "The six-lug candidate, press fit and axial-retention concepts have not been modelled or independently validated in CAD.",
+    "No material, bearing, coupling, axial retainer, FEA, proof test, structural release or manufacturing release is established."
+  ],
+  "authorizations": {
+    "continuous_output_shaft_proxy_identified": true,
+    "physical_gearbox_output_defined": false,
+    "shaft_hub_torque_coupling_defined": false,
+    "hub_monoblock_torque_coupling_defined": false,
+    "axial_retention_defined": false,
+    "coupling_candidate_selected": false,
+    "strength_capacity_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}

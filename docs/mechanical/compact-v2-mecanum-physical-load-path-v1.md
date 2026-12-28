@@ -178,3 +178,11 @@ Reproduction :
 blender -b -t 2 cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend --python simulation/experiments/mechanical-design/audit_compact_v2_mecanum_physical_load_path_v1.py
 python3 -m pytest -q tests/test_mecanum_physical_load_path_v1.py
 ```
+
+## Addendum — correction d'inventaire arbre de sortie (28 décembre 2026)
+
+L'audit v1 ci-dessus n'avait pas inventorié les objets `CONTINUOUS_OUTPUT_SHAFT`. Une vérification dédiée de la même scène v3 confirme désormais **huit arbres continus proxy Ø22 × 98 mm**, un par coin moteur, avec un emboîtement axial nominal de **8 mm** dans les huit anneaux de moyeu cachés. Il ne faut donc pas interpréter l'état antérieur comme une absence de géométrie d'arbre.
+
+Cette correction ne ferme pas le chemin d'efforts : le moyeu garde environ 0,20 mm de jeu diamétral autour de l'arbre ; aucune clavette, cannelure ou liaison de serrage n'est définie. Le moyeu est également séparé de la couronne du monobloc d'environ 0,60 mm radialement et 0,371 mm axialement. Enfin, les 13 mm d'insertion côté motoréducteur entrent dans un simple volume d'enveloppe, pas dans une sortie de réducteur réelle documentée.
+
+Voir l'étude dédiée `compact-v2-mecanum-output-hub-coupling-study-v1.md` et le rapport `simulation/results/compact_v2_mecanum_output_hub_coupling_v1.json`. Ils complètent et corrigent l'inventaire de la chaîne d'efforts ; les autorisations restent toutes fermées.

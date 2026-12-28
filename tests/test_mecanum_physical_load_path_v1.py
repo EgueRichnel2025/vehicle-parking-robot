@@ -123,3 +123,6 @@ def test_report_and_task_register_keep_rob02_blocked():
     assert 'compact_v2_mecanum_physical_load_path_v1.json' in row['preuves_et_limites']
     assert row['date_revue']=='2026-12-28'
     assert SCENE.is_file()
+    previous_doc=DOC
+    assert 'huit arbres continus proxy' in previous_doc.read_text(encoding='utf-8')
+    assert 'compact-v2-mecanum-output-hub-coupling-study-v1.md' in previous_doc.read_text(encoding='utf-8')
