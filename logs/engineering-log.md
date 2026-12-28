@@ -2929,3 +2929,15 @@ Répertoire : `assets/references/underbody_photos/`.
 - Cette régression comprend les 25 tests unitaires de trajectoire/piétons et les 3 tests d'intégration de la scène d'animation, des masques d'instance et de la reproductibilité.
 - Cinq CSV historiques des expériences TR24x5 ont été régénérés par les tests ; leurs versions suivies ont été restaurées. Aucun résultat mécanique historique n'est inclus dans cette série de commits.
 - `git diff --check` doit être vérifié après la restauration ; aucun FEA, test physique ou validation de sûreté n'a été effectué.
+
+
+## 2026-12-28 — Scénario de stationnement lent dans la place nord centrale
+
+- Ajout de `src/simulation/parking_geometry.py` : rectangles orientés 2D, coins monde et marge SAT signée, avec 12 tests dédiés.
+- Ajout de `src/simulation/slow_parking_path.py` : segments lignes/arcs, loi temporelle quintique C2, vitesse nulle aux jonctions, courbure/vitesse angulaire et échantillonnage ; 17 tests.
+- Scénario `simulation/experiments/parking/simulate_tight_bay_parking_maneuver_v1.py` : place centrale libre (2,50×5,00m), 13 véhicules stationnés, enveloppe provisoire Elantra4,676×1,826m ; trajectoire ligne3,80m + arc rayon2,00m (90°) + entrée ligne3,50m.
+- Durée76,7316s, 1 536 états à0,05s, vitesses segment max0,35/0,25/0,20m/s. Le véhicule rejoint centre(0,3,70) avec capπ/2 ; vitesse nulle au début/fin de chacun des 3 segments.
+- Marges finale dans le bay : 0,337m gauche/droite, 0,162m avant/fond. Minimum de projection SAT vers les voitures stationnées le long du trajet0,073735m ; en cible0,724m.
+- MuJoCo `mj_forward` à chaque état : 13 voitures stationnées, 1 036 contacts pneus-asphalte cumulés, zéro contact non-sol de la voiture principale, aucune paire interdite ; 12/12 checks valident.
+- SHA-256 de `parking_surface_scene_v1.xml` identique avant/après : `ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1`.
+- Tests ciblés des trois modules : 32 passed. Limites : poses qpos prescrites et non pilotées, pas de modèle dynamique, braquage, contrôleur ni CCD entre états ; résultat cinématique/géométrique seulement. `ENV-08` passe à `PARTIAL`, `ENV-09` reste `TODO`.
