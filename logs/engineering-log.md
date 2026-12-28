@@ -3238,3 +3238,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Centres jante et moyeu concordants à 1mm avec les centres des pneus ; axe mince de la boîte pneu = Y ; empattement2,720340m, voies1,592580/1,602740m, rayon moyen0,317250m ; quatre points de contact nominaux Z=0. Les paramètres proxy sont retrouvés à 2mm ; hash .blend et spec inchangés.
 - Test d'intégration `tests/test_four_wheel_reference_frames_v1.py` : 2 passed in8,99s.
 - Limites : repères maillages proxy, pas de datums OEM, pivot de direction, alignement, charge/suspension, freins/roulements, fitment ou essai réel. `VEH-03` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après les repères des quatre roues (VEH-03)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 531 passed in 80,51 s**, exit code 0.
+- Le test Blender des quatre repères roues est inclus : centres de maillages pneus, cohérence jante/moyeu, repères, voies et empattement dans le proxy aligné.
+- Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `VEH-03` reste PARTIAL ; `VEH-04` et `ROB-02` restent BLOCKED.
