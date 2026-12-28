@@ -3163,3 +3163,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Deux sièges sont associés à chaque axe de pneu. Les décalages absolus longitudinaux sont de 100,000 mm en moyenne ; les décalages transversaux absolus de 118,684 mm en moyenne ; la composante verticale signée vaut −232,3255 mm en moyenne et varie de moins de 0,013 mm entre les huit points.
 - Les sept contrôles de structure, signes et cohérence passent ; tests/test_vehicle_platform_seat_reference_offsets_v1.py : 1 passed. Le détail est archivé dans cad/reports/vehicle/vehicle_platform_seat_reference_offsets_v1.json.
 - Important : ces valeurs sont des différences entre centres de référence seulement. Elles ne sont ni des jeux de surface, ni des mesures de contact, de pression, d'orientation de pad, de pose de base ou de dégagement sous caisse. Aucune transformation mécanique n'est appliquée et P0-02 reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après l'audit des sièges de patins (P0-02)
+
+- Commande : MUJOCO_GL=egl python -m pytest -q tests.
+- Résultat : **2 524 passed in 41,75 s**, exit code 0, avec Python 3.14.4 / pytest 9.0.2 / MuJoCo 4.1.0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés depuis Git.
+- L'audit des offsets patins/axes pneus reste un audit de points de référence uniquement ; aucun jeu de surface ou contact mécanique n'est validé.

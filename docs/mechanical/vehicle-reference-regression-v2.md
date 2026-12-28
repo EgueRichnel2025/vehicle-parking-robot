@@ -35,3 +35,15 @@ Les tests dédiés de ces cinq composants avaient également passé séparément
 Le statut logiciel PASS ne vaut pas validation de mécanique ni d'usage sur véhicule. La référence Elantra demeure un proxy visuel simplifié ; le GLB importé dans MuJoCo est non collidable ; la transformation des centres de sièges est une proposition de repère seulement. ROB-02 et MOB-01 restent BLOCKED, VEH-04 reste BLOCKED, et P0-02 / P0-04 / VEH-01 restent PARTIAL.
 
 Aucune tolérance de fabrication, charge, pression de contact, dynamique réelle, sécurité, corridor d'insertion ou validation physique n'est approuvée par cette campagne.
+
+## Régression après l'audit des écarts patins ↔ pneus
+
+**Commit de tête au moment du test :** 0a5b77c
+
+La suite complète a été relancée après l'ajout de l'audit des huit centres de sièges :
+
+    MUJOCO_GL=egl python -m pytest -q tests
+    2 524 passed in 41.75s
+    exit code 0
+
+Les cinq CSV historiques TR24×5 régénérés par cette campagne ont été restaurés exactement depuis Git. Les rapports nouveaux de géométrie véhicule et de mapping ne sont pas inclus dans ces cinq fichiers historiques. Aucun test ne revendique une preuve de fit mécanique ou de contact réel.
