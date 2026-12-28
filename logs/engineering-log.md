@@ -3219,3 +3219,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Livrable VTK PolyData `cad/exports/vehicle/vehicle_underbody_components_aligned_v2.vtp` : 104 objets identifiés (79 véhicule +25 composants), 24 602 points, 30 586 cellules. Round-trip réussi ; enveloppe restituée à moins de 2 mm ; attributs cellule `rgba` (4 composantes), `object_id` et `object_name` préservés. Trois vues PNG isométrique/dessus/côté.
 - Tests `tests/test_underbody_coordinate_aligned_v2.py` : 2 passed. Audit : 22/22 contrôles, hashes des trois entrées inchangés.
 - Limites : toutes positions/sections/hauteurs de composants restent les hypothèses du rapport v1 ; garde au sol publiée139,7mm globale, point bas composant146mm hypothétique, écart de36mm avec robot110mm purement arithmétique. Aucun corridor d'insertion, contact, dynamique, FEA, métrologie ou essai physique validé. `VEH-02` reste PARTIAL ; `VEH-04`/`ROB-02` BLOCKED.
+
+
+## 2026-12-28 — Régression complète après scène de soubassement alignée (VEH-02)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 529 passed in 85,26 s**, exit code 0.
+- La suite couvre aussi le nouvel audit du soubassement : 25 enveloppes, contrôle de repère projet et round-trip VTK PolyData avec identifiants/couleurs.
+- Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `VEH-02` reste PARTIAL ; `VEH-04` et `ROB-02` restent BLOCKED.
