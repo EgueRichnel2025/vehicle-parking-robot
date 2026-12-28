@@ -3191,3 +3191,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Le test bout-en-bout Blender → GLB → pont VTK/MuJoCo → animation pickup détaillée est inclus dans la suite.
 - Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés depuis Git ; `git diff --check` passe après restauration.
 - Aucune publication distante ; `ENV-05` reste PARTIAL et `ROB-02` reste BLOCKED.
+
+
+## 2026-12-28 — Préservation des six apparences du corps véhicule dans MuJoCo (ENV-05)
+
+- Ajout de `simulation/experiments/scenes/export_vehicle_body_material_groups_v1.py` : import VTK du GLB body-only, bake des transformations, rotation glTF +Y-up vers repère projet +Z-up, regroupement par RGBA de base et export de six STL distincts. Les six meshes sont compilés en six geoms MuJoCo, collisions désactivées. Source GLB inchangée, enveloppe 4,67614×2,05000×1,09753 m, 7/7 checks vrais.
+- `animate_demo_vehicle_pickup_v1.py` accepte `--body-visual-manifest`, vérifie le hash du manifeste et de chaque STL, puis ajoute les six geoms visuels dans le MJCF temporaire. Les quatre roues articulées et les six proxies de collision restent actifs avec masques 1/1 ; les six groupes de carrosserie gardent masques 0/0.
+- Tests `test_vehicle_body_material_groups_v1.py`, intégration `test_demo_vehicle_pickup_detailed_visual_v2.py` et tests pickup/bridge voisins : **7 passed in 7,08 s**.
+- Rejeu complet `simulation/results/demo_vehicle_pickup_animation_material_v3/` : 375 états sur37,3558s ; vitesse max0,6500m/s ; 13 véhicules stationnés ; marge SAT minimale2,249m ; 1 473 contacts pneu/asphalte cumulés ; zéro contact interdit ; 18/18 checks ; 24 PNG, deux GIF 12 images et storyboard.
+- Limites : couleurs de base/opacité seulement, pas textures/PBR ; géométrie proxy non OEM ; collision proxies et mouvements prescrits cinématiquement ; pas de dynamique, CCD, transfert/levage ou essai physique. `ENV-05` reste PARTIAL.
