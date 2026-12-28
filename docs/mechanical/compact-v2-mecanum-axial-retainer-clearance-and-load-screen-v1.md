@@ -89,3 +89,8 @@ Artefacts :
 - Résultats : `simulation/results/compact_v2_mecanum_axial_retainer_assembly_clearance_and_load_v1.json`
 - Balayage CSV : `simulation/results/compact_v2_mecanum_axial_retainer_axial_load_sweep_v1.csv`
 - Tests : `tests/test_mecanum_axial_retainer_assembly_clearance_and_load_v1.py`
+
+
+## Mise à jour — géométrie de tête M6 normalisée
+
+La surface sous tête de la section 3 ci-dessus était calculée sur une enveloppe proxy Ø10 mm et ne doit plus servir de référence pour une vis M6 à tête bouton normalisée. Le recalcul ISO 7380-1:2022 est consigné dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-head-screen-v1.md` : face d'appui minimale Ø9,26 mm, aire annulaire projetée autour du passage Ø6,5 mm de 34,16 mm² et pression moyenne idéale de 146,36 MPa à 5 kN. La vis exacte n'est pas sélectionnée et la pression reste une moyenne géométrique sans admissible matériau.

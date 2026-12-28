@@ -2723,3 +2723,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - GlueShift/GlueFull rejected after results disagreed with physical bounds/reference.
 - Second unresolved case Front/front_left/RIGHT D2/P0 remains incomplete: under female unification keys 1 and 2 completed (0.20335041 and 0.14160077 mm3), key 3 exceeded the 240s batch limit; keys 4–9 not run.
 - Consolidated report now covers 139/140 cases; one unresolved. ROB-02 remains BLOCKED.
+
+
+## 2026-12-28 — Révision de l'écran de tête M6 selon ISO 7380-1:2022
+
+- Comparaison du proxy V2/V3 (tête Ø10×4 mm, empreinte 2,5 mm) avec ISO 7380-1 M6 : diamètre de tête 10,07–10,50 mm, hauteur 3,00–3,30 mm, empreinte hexagonale 4,020–4,095 mm sur plats, profondeur maximale 2,26 mm et diamètre minimal de face d'appui 9,26 mm. Le proxy n'est pas une géométrie de vis normalisée.
+- Recalcul de l'aire de contact projetée autour du passage Ø6,5 mm : 34,1629 mm² au diamètre minimal de face d'appui, contre 45,3567 mm² utilisé précédemment. À 5 kN hypothétiques, la pression moyenne idéale devient 146,36 MPa au lieu de 110,24 MPa (+32,8 %).
+- ISO 7380-1 décrit une chargeabilité de tête égale à 80 % de la capacité ultime du filetage ; cette relation ne constitue pas une charge de preuve ni une précharge admissible. Aucune vis, classe marquée, matière ou précharge n'est sélectionnée.
+- Ajout d'un script reproductible, JSON, CSV, note mécanique, test ciblé et mise à jour des limites ROB-02. Tests ciblés : 4 passés ; `git diff --check` propre. Aucun .blend source ou candidat n'a été modifié. ROB-02 reste BLOCKED.

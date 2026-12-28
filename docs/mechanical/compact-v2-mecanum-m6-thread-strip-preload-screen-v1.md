@@ -131,7 +131,7 @@ Un simple calcul de section brute Ø22 moins le noyau axial Ø5 et le rectangle 
 3. Vérifier le groupe de tolérance d'engagement long, le type de taraud, la longueur de chanfrein, la profondeur pleine-forme et les calibres GO/NO-GO.
 4. Exécuter le calcul d'arrachement intérieur/extérieur complet, y compris rigidité de la zone taraudée et distribution des filets, avec le matériau réel selon le cadre ISO 16224:2026.
 5. Définir la charge axiale de service, les chocs, la fatigue et la précharge à conserver ; réaliser l'essai couple–tension et un essai d'arrachement sur échantillon.
-6. Vérifier le matage sous tête, la portée capuchon/moyeu, le desserrage, la fatigue et l'accès réel à l'outil.
+6. Vérifier le matage sous tête, la portée capuchon/moyeu, le desserrage, la fatigue et l'accès réel à l'outil. L'écran dimensionnel et de face d'appui ISO 7380-1:2022 est séparé dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-head-screen-v1.md` ; il ne sélectionne pas une vis et confirme la chargeabilité réduite des têtes bouton.
 
 **Décision actuelle : M6 NON VALIDÉ.** L'étude confirme un enjeu calculable, mais ni le matériau de l'arbre, ni la classe de vis, ni le couple, ni la capacité d'arrachement ne sont approuvés. `ROB-02` reste `BLOCKED`.
 
