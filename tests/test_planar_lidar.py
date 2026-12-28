@@ -129,3 +129,28 @@ def test_invalid_sensor_mount_stamp_and_obstacles_are_rejected():
         sensor.scan(Pose2D(), [], -1.0)
     with pytest.raises(TypeError):
         sensor.scan(Pose2D(), [object()])  # type: ignore[list-item]
+
+
+def test_full_circle_lidar_has_no_duplicate_direction_and_ordered_angles():
+    scan = PlanarLidarSimulator(PlanarLidarConfig(ray_count=360)).scan(Pose2D(), [])
+    angles = [ray.angle_rad for ray in scan.rays]
+    assert len(angles) == 360
+    assert len(set(angles)) == 360
+    assert all(a < b for a, b in zip(angles, angles[1:]))
+    assert angles[0] == pytest.approx(-math.pi)
+    assert angles[-1] < math.pi
+
+
+def test_tangent_circle_is_reported_at_tangent_distance():
+    sensor = PlanarLidarSimulator(PlanarLidarConfig(ray_count=1))
+    reading = sensor.scan(Pose2D(), [CircleObstacle(2.0, 0.5, 0.5, "tangent")]).rays[0]
+    assert reading.hit
+    assert reading.range_m == pytest.approx(2.0)
+
+
+def test_stamp_and_nonfinite_sensor_inputs_are_validated():
+    sensor = PlanarLidarSimulator()
+    with pytest.raises(ValueError):
+        sensor.scan(Pose2D(), [], math.inf)
+    with pytest.raises(ValueError):
+        PlanarSensorMount(x_m=math.nan)
