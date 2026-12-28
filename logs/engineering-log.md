@@ -3072,3 +3072,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Barre graphique de 10 m pour 100 mm sur papier, instruction d'impression à 100 %, emprise 21,20×21,50 m, 14 places (13 occupées/1 libre), zones pickup/destination, chaussée, trottoirs, marquages piétons, mobiliers et éclairages.
 - Rapport `parking_site_plan_scale_audit_v1.json` conserve hashes des entrées, paramètres d'échelle, comptes MuJoCo, checks et limites d'usage. 8/8 contrôles du générateur et 2 tests ciblés passés.
 - Document `docs/environment/parking-site-plan-a3-1-100-v1.md`. `ENV-01` passe à `DONE` pour le plan paramétrique à l'échelle ; aucune topographie réelle, conformité civile, accessibilité, drainage, réseaux, implantation ou usage chantier ne sont validés.
+
+
+## 2026-12-28 — Variantes visuelles des véhicules voisins (ENV-04)
+
+- Remplacement de la silhouette unique répétée par trois familles paramétriques : berline (5), compacte à hayon (4) et crossover (4), soit 13 voitures stationnées dans les deux rangées et la place nord centrale toujours libre.
+- Création de neuf assets OBJ dédiés : body/cabin/glazing pour chaque famille. Dimensions déclarées et vérifiées dans les fichiers : berline 4,676×1,826×1,405 m, hatchback 4,350×1,780×1,320 m, crossover 4,550×1,900×1,640 m.
+- Le JSON de layout garde les affectations véhicule par véhicule ; le MJCF compile 9 meshes. Le plan de parking au 1:100 emploie désormais l'enveloppe propre à chaque véhicule. Le rapport scène passe 22/22 contrôles et le rapport plan 8/8.
+- Nouveaux tests `tests/test_parking_vehicle_variants_v1.py` : 3 tests ; campagne combinée variantes, plan, zones, mobilier, manœuvre lente, sensibilité et capture caméra : 20 passed in 9,53 s.
+- `ENV-04` passe à `DONE` pour la variété visuelle des véhicules stationnés. Limite importante : les meshes visuels sont non collidables et les boîtes `collision_lower/collision_cabin` restent les proxies communs de berline ; elles ne reflètent pas les dimensions individuelles, en particulier celles du crossover. Aucun usage comme obstacles de navigation sûre n'est validé.
