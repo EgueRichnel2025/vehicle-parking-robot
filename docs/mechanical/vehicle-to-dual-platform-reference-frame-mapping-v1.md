@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Mapping de référence véhicule ↔ deux plateformes Compact V2 — v1
+
+**Date :** 28 décembre 2026  
+**Tâches liées :** P0-02, ROB-01, ROB-02, MOB-01, INT-02  
+**Statut :** PARTIAL_PROVISIONAL_COORDINATE_MAPPING_ONLY_NOT_MECHANICAL_FIT
+
+## 1. But
+
+Les scènes historiques du véhicule et des deux plateformes employaient des signes de coordonnées incompatibles. Le véhicule détaillé v1 nommait l'avant sur X négatif, alors que le repère projet map fixe +X à l'avant et +Y à gauche. L'étude statique de reach Compact V2 plaçait aussi ses modules avant à X négatif et ses centres de patins gauche à Y négatif.
+
+Le dérivé véhicule v2 (docs/mechanical/vehicle-reference-coordinate-alignment-v2.md) corrige l'orientation visuelle du véhicule. Ce document propose un mapping de repère à appliquer aux points de référence des huit sièges de patins. Aucun assemblage robot source n'est transformé ici.
+
+## 2. Transformation candidate
+
+Pour les coordonnées natives rapportées par cad/reports/robot/compact_v2_mecanum_arm_reach_integration_study_v2.json, le mapping candidat est une rotation de 180° autour de Z, autour d'une origine supposée commune :
+
+    T_vehicle_map_robot_native =
+    [-1  0  0  0]
+    [ 0 -1  0  0]
+    [ 0  0  1  0]
+    [ 0  0  0  1]
+
+Donc p_map = T · p_native, soit (x, y, z) → (−x, −y, z). C'est une rotation propre (déterminant +1), pas une réflexion. Le mapping ne comprend aucune translation, correction de hauteur ou ajustement de pose de base.
+
+## 3. Cibles véhicule utilisées
+
+Les cibles sont les centres des quatre meshes de pneus du dérivé Blender v2, exprimés dans le repère du véhicule et convertis en millimètres :
+
+| Roue | Centre X (mm) | Centre Y (mm) | Centre Z (mm) |
+|---|---:|---:|---:|
+| Avant gauche | +1 360,170 | +796,290 | 317,250 |
+| Avant droite | +1 360,170 | −796,290 | 317,250 |
+| Arrière gauche | −1 360,170 | +801,370 | 317,250 |
+| Arrière droite | −1 360,170 | −801,370 | 317,250 |
+
+Ces points sont les centres des boîtes englobantes des pneus du proxy visuel. Ils ne sont pas des datums OEM mesurés sur véhicule et ne décrivent pas les surfaces de contact.
+
+## 4. Huit centres de sièges issus de l'étude statique
+
+Le rapport V2 fournit huit centres de sièges de patins dans son repère natif. La transformation candidate donne bien quatre enregistrements de station avant à X positif et quatre arrière à X négatif ; les enregistrements gauche se retrouvent à Y positif et les droits à Y négatif. Les huit points, leurs cibles pneu et leurs différences vectorielles sont archivés dans :
+
+cad/reports/vehicle/vehicle_dual_platform_reference_frame_mapping_v1.json
+
+Le générateur est cad/vehicle/tools/audit_vehicle_platform_frame_mapping_v1.py, le test est tests/test_vehicle_platform_frame_mapping_v1.py. Résultat : 9/9 contrôles de cohérence de mapping passent.
+
+Les différences entre centres de siège et centres de pneu restent des différences entre points de référence, pas des jeux de surface. En particulier, elles ne prouvent pas que le patin touche le flanc du pneu, que sa face est correctement orientée, qu'il n'interfère pas avec la suspension, ni que la base est dans la bonne pose.
+
+## 5. Portée et décisions non prises
+
+Le mapping est une réconciliation de convention à appliquer lorsque les transformations de scène native seront revues. Les points de sièges ne suffisent pas pour en déduire les origines des bases, les positions des roues Mecanum, les poses des châssis, les hauteurs d'insertion, ou une trajectoire d'approche. Aucun fichier .blend d'assemblage robot, aucun MJCF de plateforme et aucun mesh source n'est modifié par ce travail.
+
+Les statuts et blocages restent :
+
+- ROB-01 PARTIAL : les chaînes détaillées et la complétude d'assemblage restent incomplètes ;
+- ROB-02 BLOCKED : contact galets/sol et architecture de roue Mecanum non résolus ;
+- MOB-01 BLOCKED : la mobilité reste dépendante de ROB-02 ;
+- VEH-04 BLOCKED : les corridors d'insertion sous caisse reposent sur des enveloppes locales hypothétiques ;
+- portes P1 de métrologie/charges non satisfaites.
+
+**Décision :** le mapping Rz(pi) devient une hypothèse de transformation documentée et testée pour les centres de sièges du rapport d'étude. Il n'est pas une libération de la géométrie robot/véhicule ni un résultat de fitment mécanique.
