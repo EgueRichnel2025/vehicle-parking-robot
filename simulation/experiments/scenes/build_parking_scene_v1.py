@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build the outdoor parking reference scene used by DEMO_STORYBOARD_V1."""
 from __future__ import annotations
-import json, math, os, sys
+import hashlib, json, math, os, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -12,7 +12,8 @@ CONFIG = ROOT / 'simulation/scenarios/parking_layout_v1.json'
 MESH_DIR = ROOT / 'simulation/worlds/assets/parking_scene_v1'
 RENDERS = ROOT / 'assets/renders'
 ZONE_RESULTS = ROOT / 'simulation/results/parking_destination_zone_v1'
-for p in (WORLD.parent, CONFIG.parent, MESH_DIR, RENDERS, ZONE_RESULTS): p.mkdir(parents=True, exist_ok=True)
+ENV_RESULTS = ROOT / 'simulation/results/parking_environment_dressing_v1'
+for p in (WORLD.parent, CONFIG.parent, MESH_DIR, RENDERS, ZONE_RESULTS, ENV_RESULTS): p.mkdir(parents=True, exist_ok=True)
 # Existing vehicle reference dimensions from the project envelope study.
 CAR = {'length_m':4.676, 'width_m':1.826, 'height_m':1.415, 'wheelbase_m':2.720,
        'source':'cad/vehicle/specifications/vehicle_reference_parameters.json + docs/mechanical/geometric-envelope-preliminary.md',
@@ -98,21 +99,33 @@ def build_mjcf():
     default=e(root,'default'); e(default,'geom',friction='1.0 0.01 0.001',condim='4',solref='0.02 1',solimp='0.9 0.95 0.001')
     asset=e(root,'asset')
     e(asset,'texture',name='sky_gradient',type='skybox',builtin='gradient',rgb1='.58 .72 .85',rgb2='.93 .96 .98',width='512',height='3072')
+    e(asset,'texture',name='asphalt_grain',type='2d',builtin='checker',rgb1='.18 .20 .22',rgb2='.22 .24 .26',width='512',height='512')
+    e(asset,'texture',name='walkway_grain',type='2d',builtin='checker',rgb1='.52 .54 .53',rgb2='.59 .60 .58',width='256',height='256')
+    e(asset,'material',name='asphalt_material',texture='asphalt_grain',texrepeat='9 9',texuniform='true',rgba='1 1 1 1',specular='.14',shininess='.18',reflectance='.04')
+    e(asset,'material',name='walkway_material',texture='walkway_grain',texrepeat='12 4',texuniform='true',rgba='1 1 1 1',specular='.10',shininess='.12',reflectance='.02')
+    e(asset,'material',name='curb_material',rgba='.70 .72 .70 1',specular='.16',shininess='.16',reflectance='.02')
+    e(asset,'material',name='bench_seat_material',rgba='.28 .20 .13 1',specular='.18',shininess='.20',reflectance='.03')
+    e(asset,'material',name='bench_frame_material',rgba='.13 .16 .18 1',specular='.48',shininess='.42',reflectance='.08')
+    e(asset,'material',name='litter_bin_material',rgba='.19 .24 .25 1',specular='.38',shininess='.35',reflectance='.05')
     for nm,fn in [('sedan_body','sedan_body.obj'),('sedan_cabin','sedan_cabin.obj'),('sedan_glazing','sedan_glazing.obj')]: e(asset,'mesh',name=nm,file=fn)
     world=e(root,'worldbody')
     e(world,'light',name='sun_key',pos='-7 -10 22',dir='0.3 0.35 -1',diffuse='0.86 0.84 0.78',specular='0.18 0.18 0.18',directional='true')
     e(world,'light',name='sky_fill',pos='8 4 15',dir='-0.2 -0.1 -1',diffuse='0.35 0.40 0.48',specular='0.05 0.05 0.05',directional='true')
+    # Warm, low-intensity local fixtures at the three existing parking light poles.
+    for i,x in enumerate((-8.9,0.0,8.9)):
+        e(world,'light',name=f'pole_light_source_{i}',pos=f'{x} 6.95 4.52',dir='0 0 -1',
+          diffuse='.20 .17 .12',specular='.12 .10 .07',directional='false',cutoff='58',exponent='8')
     # Ground slab and roadway finish.
-    e(world,'geom',name='parking_asphalt',type='box',pos='0 -0.8 -0.12',size='10.6 10.75 0.12',rgba='0.17 0.19 0.205 1',friction='1.2 0.02 0.002')
+    e(world,'geom',name='parking_asphalt',type='box',pos='0 -0.8 -0.12',size='10.6 10.75 0.12',material='asphalt_material',friction='1.2 0.02 0.002')
     # A subtle aggregate-like pattern using carefully spaced darker/lighter surface inlays.
     for i in range(17):
         x=-9.5+i*1.18
         e(world,'geom',name=f'asphalt_joint_{i:02d}',type='box',pos=f'{x:.3f} -0.8 0.002',size='0.003 10.55 0.001',rgba='0.20 0.22 0.235 1',contype='0',conaffinity='0')
     # Sidewalks and concrete kerbs behind each row.
     for nm,y,sy in [('north_walk',7.55,.82),('south_walk',-10.35,.72)]:
-        e(world,'geom',name=nm,type='box',pos=f'0 {y} -0.035',size=f'10.3 {sy} .035',rgba='0.57 0.59 0.58 1',contype='1',conaffinity='1')
+        e(world,'geom',name=nm,type='box',pos=f'0 {y} -0.035',size=f'10.3 {sy} .035',material='walkway_material',contype='1',conaffinity='1')
     for nm,y in [('north_curb',6.55),('south_curb',-9.90)]:
-        e(world,'geom',name=nm,type='box',pos=f'0 {y} .095',size='10.3 .10 .095',rgba='0.73 0.75 0.73 1')
+        e(world,'geom',name=nm,type='box',pos=f'0 {y} .095',size='10.3 .10 .095',material='curb_material')
     # Parking bay lines: 7 north spaces (only center empty) and 7 occupied opposite spaces.
     line_rgba='0.88 0.89 0.86 1'
     for row_y,front,back in [(NORTH_Y,1.20,6.20),(SOUTH_Y,-9.80,-4.80)]:
@@ -219,6 +232,23 @@ def build_mjcf():
     for i,x in enumerate((-8.9,0,8.9)):
         e(world,'geom',name=f'light_pole_{i}',type='cylinder',pos=f'{x} 6.95 2.35',size='.055 2.25',rgba='.25 .28 .30 1')
         e(world,'geom',name=f'light_head_{i}',type='box',pos=f'{x} 6.95 4.58',size='.34 .18 .08',rgba='.18 .20 .22 1')
+    # Rest furniture on the south sidewalk, away from the protected north pedestrian route.
+    # These scene props are visual-only and carry no MuJoCo collision masks.
+    for i,x in enumerate((-5.4,5.4)):
+        e(world,'geom',name=f'bench_{i}_seat',type='box',pos=f'{x:.2f} -10.48 .50',
+          size='.82 .22 .05',material='bench_seat_material',contype='0',conaffinity='0')
+        e(world,'geom',name=f'bench_{i}_backrest',type='box',pos=f'{x:.2f} -10.25 .79',
+          size='.82 .045 .28',material='bench_seat_material',contype='0',conaffinity='0')
+        for j,dx in enumerate((-.64,.64)):
+            e(world,'geom',name=f'bench_{i}_leg_{j}',type='box',pos=f'{x+dx:.2f} -10.47 .245',
+              size='.055 .06 .245',material='bench_frame_material',contype='0',conaffinity='0')
+        e(world,'geom',name=f'bench_{i}_crossbar',type='box',pos=f'{x:.2f} -10.47 .32',
+          size='.68 .045 .04',material='bench_frame_material',contype='0',conaffinity='0')
+    for i,x in enumerate((-7.0,7.0)):
+        e(world,'geom',name=f'litter_bin_{i}_body',type='cylinder',pos=f'{x:.2f} -10.42 .28',
+          size='.17 .28',material='litter_bin_material',contype='0',conaffinity='0')
+        e(world,'geom',name=f'litter_bin_{i}_lid',type='cylinder',pos=f'{x:.2f} -10.42 .565',
+          size='.19 .025',material='bench_frame_material',contype='0',conaffinity='0')
     # Low protective bollards at sidewalk ends and pedestrian approach points.
     for i,x in enumerate((-9.7,-8.8,8.8,9.7)):
         e(world,'geom',name=f'bollard_{i}',type='cylinder',pos=f'{x} 6.75 .40',size='.065 .40',rgba='.82 .65 .16 1')
@@ -301,6 +331,7 @@ def render_scene():
         x=20+(i%2)*920; y=65+(i//2)*585
         board.paste(thumb,(x,y+34)); draw.text((x+8,y+6),name,font=font,fill=(20,45,60))
     board.save(RENDERS/'parking_scene_preview_board_v1.png')
+    board.save(ENV_RESULTS/'parking_environment_dressing_review_v1.png')
     return model
 
 def main():
@@ -320,6 +351,10 @@ def main():
                             'destination_border_x_right','destination_border_y_front',
                             'destination_border_y_rear','destination_center_marker_x',
                             'destination_center_marker_y']},
+      'environment_dressing':{'surface_materials':['asphalt_material','walkway_material','curb_material'],
+                              'local_lights':['pole_light_source_0','pole_light_source_1','pole_light_source_2'],
+                              'trees':4,'planters':4,'benches':2,'litter_bins':2,
+                              'furniture_collision_enabled':False},
       'pedestrian_zones':['north sidewalk y=6.73..8.37 m','south sidewalk y=-11.07..-9.63 m'],
       'cameras':['CAM_MAIN','CAM_TOP','CAM_SIDE','CAM_APPROACH'],
       'assumptions':['The Elantra is an exterior-envelope proxy, not an OEM full-body CAD model.','Parking dimensions are design inputs for the demonstration, not a code-compliance claim.','Pedestrians are static placeholders in the first environment build.','Only the main vehicle has a free joint; vehicle-driving control is a later phase.'],
@@ -350,9 +385,26 @@ def main():
         and model.geom(f'destination_{name}').conaffinity==0
         for name in ('zone_pad','border_x_left','border_x_right','border_y_front',
                      'border_y_rear','center_marker_x','center_marker_y')),
+      'textured_asphalt_and_walkways_loaded':(
+        model.ntex>=3 and model.nmat>=6
+        and all(int(np.asarray(model.geom(name).matid).reshape(-1)[0])>=0
+                for name in ('parking_asphalt','north_walk','south_walk'))),
+      'three_local_pole_lights_compiled':all(
+        mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_LIGHT,f'pole_light_source_{i}')>=0
+        for i in range(3)) and model.nlight==5,
+      'two_benches_and_two_bins_present':all(
+        mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM,name)>=0
+        for name in ('bench_0_seat','bench_1_seat','litter_bin_0_body','litter_bin_1_body')),
+      'decorative_furniture_is_visual_only':all(
+        model.geom(name).contype==0 and model.geom(name).conaffinity==0
+        for i in range(2)
+        for name in (f'bench_{i}_seat',f'bench_{i}_backrest',f'bench_{i}_leg_0',
+                     f'bench_{i}_leg_1',f'bench_{i}_crossbar',f'litter_bin_{i}_body',
+                     f'litter_bin_{i}_lid')),
+      'environment_review_board_written':(ENV_RESULTS/'parking_environment_dressing_review_v1.png').is_file(),
       'four_reference_cameras_present':model.ncam==4,
       'main_vehicle_has_physical_collision_proxies':True}
-    summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'zones':{'pickup':config['pickup_zone'],'destination':config['destination_zone']},'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.','No physical parking-code compliance or physical validation is claimed.']}
+    summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'nlight':int(model.nlight),'ntex':int(model.ntex),'nmat':int(model.nmat),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'zones':{'pickup':config['pickup_zone'],'destination':config['destination_zone']},'environment_dressing':{'surface_materials':['asphalt_material','walkway_material','curb_material'],'local_lights':['pole_light_source_0','pole_light_source_1','pole_light_source_2'],'benches':2,'litter_bins':2,'decorative_furniture_collision_masks_enabled':False,'review_board_path':str((ENV_RESULTS/'parking_environment_dressing_review_v1.png').relative_to(ROOT)),'review_board_sha256':hashlib.sha256((ENV_RESULTS/'parking_environment_dressing_review_v1.png').read_bytes()).hexdigest()},'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.','No physical parking-code compliance or physical validation is claimed.']}
     out=ROOT/'simulation/results/parking_scene_validation_v1.json'; out.parent.mkdir(exist_ok=True,parents=True); out.write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
     print('VALIDATION',json.dumps(summary,ensure_ascii=False))
     log=ROOT/'logs/engineering-log.md'
