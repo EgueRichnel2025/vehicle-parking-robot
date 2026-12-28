@@ -143,3 +143,10 @@ Les 17 contrôles du rapport `cad/reports/vehicle/dual_platform_base_frames_v1.j
 Le rejeu comparatif est consigné dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md. Il confronte le lacet arrière historique (0) au lacet candidat Rz(π), avec 2 161 configurations à 180 Hz par convention, zéro contact parasite échantillonné et six marqueurs de contact par pneu à la fin. Les positions finales candidates correspondent aux cibles à ±0,0001 mm dans le modèle analytique.
 
 Cette vérification apporte une cohérence cinématique discrète avec les repères CAO récupérés ; elle ne valide pas les datums sur matériel physique, les volumes balayés entre échantillons, les géométries OEM, le contact chargé ou le levage. Le rejeu et l'écran statique underbody demeurent deux preuves proxy séparées. VEH-04 reste BLOCKED, INT-02 PARTIAL, ROB-02/MOB-01 BLOCKED et P0-02/ROB-01 PARTIAL.
+
+
+## 10. Borne conservatrice de dégagement continu des proxies MuJoCo
+
+Après récupération des deux repères candidats, le rejeu comparatif a reçu un contrôle d'intervalle continu sur géométries collision MuJoCo simplifiées. La borne minimale certifiée est de 5,085795 mm pour les deux conventions de lacet arrière ; aucun des 3 050 couples par rejeu (24 contacts affectés exclus, 72 couples croisés inclus) n'a d'intervalle non résolu. Le rayon articulé de 1 m utilisé dans la borne dépasse la portée compilée mesurée (0,789503 m).
+
+Cette validation porte sur le mouvement analytique et le soubassement proxy immobile, pas sur la CAO complète ou des datums physiques. Le détail du raisonnement, des vitesses et des résultats est dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md §6. VEH-04 reste BLOCKED ; INT-02 reste PARTIAL.

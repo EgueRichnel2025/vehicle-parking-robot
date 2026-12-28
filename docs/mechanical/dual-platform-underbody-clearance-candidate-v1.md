@@ -82,3 +82,12 @@ Le script exécutable est `cad/vehicle/tools/audit_dual_platform_underbody_clear
 Le rejeu comparatif et son échantillonnage dense sont documentés séparément dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md. Il examine la trajectoire archivée avec le lacet arrière historique (0) puis avec le lacet candidat CAO (π) : 2 161 configurations par rejeu à 180 Hz, zéro échantillon de contact parasite dans les deux cas, et 121 requêtes de distance à 10 Hz par rejeu. La distance signée minimale échantillonnée dans la configuration candidate est de 15,945942 mm ; les six marqueurs de contact par pneu sont présents à la fin.
 
 Cette preuve complète l'écran statique mais ne le remplace pas : les deux utilisent des représentations simplifiées, et l'échantillonnage discret n'établit aucun volume balayé continu. VEH-04 reste BLOCKED et INT-02 reste PARTIAL.
+
+
+## 7. Certificat intervalle continu du rejeu sous caisse
+
+Le rejeu d'insertion est maintenant complété par une borne conservatrice de dégagement continu pour les géométries collision MuJoCo simplifiées. La méthode et ses hypothèses sont détaillées dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md §6. Pour chaque couple et chaque intervalle, elle utilise d(midpoint) - V_pair(interval) × interval_width/2 ; les vitesses sont bornées depuis les dérivées exactes des quintiques analytiques, la cinématique des articulations, le déplacement télescopique et la croissance du bras principal. Les intervalles dont la borne est positive mais ≤5 mm sont subdivisés ; aucune borne non positive ne peut passer.
+
+Les deux conventions de lacet arrière certifient 3 050 couples, dont 24 contacts rouleau–pneu affectés exclus et 72 couples croisés testés, 120 intervalles initiaux de 0,1 s par couple et 366 768 évaluations adaptatives ; 384 intervalles sont subdivisés, aucune collision observée et aucun intervalle non résolu. La borne inférieure continue minimale est **5,085795 mm**. Les 56 géométries articulées sont contenues dans le rayon vérifié de 1 m (maximum mesuré centre-pivot + rayon : 0,789503 m).
+
+Ce certificat couvre uniquement les géométries collision et le mouvement analytique du monde MuJoCo proxy, avec véhicule fixe. Il ne certifie pas le volume balayé des 508 maillages CAO, les pièces OEM, le mouvement de suspension, les tolérances, les efforts ou une insertion physique. VEH-04 reste BLOCKED et INT-02 PARTIAL.
