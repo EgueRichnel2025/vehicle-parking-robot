@@ -39,7 +39,20 @@ python3 -m pytest -q tests/test_occupancy_grid.py
 
 La suite couvre cellule inconnue, conversions monde/cellule, hits, rayons libres, répétition de mesures, pertes, rayons tournés, extrémités hors carte, validation d'entrées, clamps et export de probabilités.
 
-## 5. Limites
+## 5. Intégration sur la scène synthétique
+
+Le script `simulation/experiments/navigation/build_synthetic_occupancy_map_v1.py` reconstruit les deux scans du scénario de portée, puis les intègre dans une grille de 240 × 240 cellules à 0,10 m. Il exporte un JSON de synthèse/cellules observées et un CSV creux des cellules connues : `simulation/results/synthetic_parking_occupancy_map_v1.json` et `.csv`.
+
+Résultat déterministe de la scène proxy : 2 597 cellules observées, dont 1 408 libres, 147 occupées et 1 042 incertaines ; 55 003 restent inconnues. Les deux LiDAR apportent respectivement 120 et 119 rayons intégrés. Cette distribution dépend de la géométrie synthétique, de la résolution, des seuils et des graines ; elle n'est pas une mesure de couverture d'un parking réel.
+
+Reproduction :
+
+```bash
+python3 simulation/experiments/navigation/build_synthetic_occupancy_map_v1.py
+python3 -m pytest -q tests/test_occupancy_grid.py tests/test_synthetic_occupancy_map_v1.py
+```
+
+## 6. Limites
 
 - La carte est 2D, statique et non probabilistiquement calibrée ; log-odds et seuils sont illustratifs.
 - Le tracé Bresenham est une discrétisation de rayon, pas une modélisation de faisceau de largeur finie.
