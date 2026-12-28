@@ -241,3 +241,30 @@ Une tentative de classification directe des polygones femelles non triangulés a
 **Interprétation retenue :** il existe une micro-interférence locale de l'ordre de 1 à 3 µm dans la triangulation D2/P0 générée à partir des objets Blender natifs. Son volume reste une estimation surfacique, pas un volume booléen exact. Les grands volumes OCCT/Blender Exact, associés à des topologies invalides, ne sont pas corroborés. Aucune géométrie n'est corrigée sur la base de cette mesure. `ROB-02` reste **BLOCKED**.
 
 Artefacts : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_native_surface_contact_v1.py`; `simulation/results/compact_v2_mecanum_native_surface_contact_v1.json`; `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_blender_native_boolean_v1.py`; `simulation/results/compact_v2_mecanum_blender_native_boolean_v1.json`.
+
+
+## 2026-12-28 — Balayage du raccordement congé de racine / mortaise D2/P0
+
+La localisation VTK par clé a montré que les points retenus pour la micro-interférence sont concentrés dans la bande axiale locale `q = 0,1787–0,1879 mm`, immédiatement après le début du remplissage annulaire femelle (`q = 0,176 mm`, soit le paramètre nominal de 0,175 mm plus le recouvrement de jonction de 0,001 mm). Les facettes mâles concernées ont une composante axiale absolue de normale proche de **0,186**, tandis que les parois femelles voisines sont verticales (composante axiale nulle). Le recouvrement se situe donc sur le flanc incliné du congé de racine, à la transition avec la paroi de mortaise, et non sur toute la longueur de la clé.
+
+La comparaison des deux empilages est discriminante. D1 (`D1_SIDE_CLEARANCE_005_AXIAL_ZERO`) conserve **0,05 mm de jeu par côté** et ne donne aucun échantillon confirmé à l'intérieur de la femelle sur les 36 clés, aux seuils de distance signée de 0,0001 et 0,00025 mm. D2 (`D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO`) annule ce jeu radial/tangentiel ; à la même résolution VTK (16 subdivisions barycentriques, 105 échantillons strictement intérieurs par triangle), les **36 clés sur 36** présentent des points confirmés dans la femelle. Le volume surfacique estimé pour D2 au seuil de 0,0001 mm est **0,015583 mm³** (aire estimée **9,280 mm²** sur quatre gabarits).
+
+Le mécanisme de construction correspondant est vérifiable dans le code : `transform_male_coupon` applique le facteur axial `projection_factor = 1,10` à **tous** les sommets du coupon mâle, y compris le congé de racine. En parallèle, le début du remplissage annulaire femelle reste fixé par `MOUTH_RELIEF_DEPTH_MM = 0,175 mm`, avec le recouvrement de jonction de 0,001 mm, soit `q = 0,176 mm`. La portée axiale théorique `0,175 × 1,10 = 0,1925 mm` donne un ordre de grandeur compatible avec la bande observée sur le flanc du congé. Il s'agit d'une explication géométrique fortement étayée par les essais, mais pas d'une preuve analytique B-Rep : la source reste un maillage Blender polygonal.
+
+Pour tester cette hypothèse sans toucher à la scène source, quatre plaques femelles temporaires ont été reconstruites par le même générateur D2 en déplaçant uniquement le début du remplissage annulaire femelle. Les dimensions mâles et femelles D2 (**5,15 × 3,15 mm**), la projection mâle (**1,10 mm**) et la profondeur principale de mortaise (**1,10 mm**) sont conservées. Ce paramètre ne prolonge pas l'ouverture superficielle 5,65 × 3,65 mm : il retarde la transition de l'ancien profil 5,3 × 3,3 mm vers le logement D2 plus étroit de 5,15 × 3,15 mm. Les **16 variantes** femelles (quatre paramètres × quatre gabarits) passent toutes les contrôles de plaque unique fermée/manifold ; la scène `.blend` source reste identique par SHA-256.
+
+Résultats VTK, 36 clés et deux seuils signés indépendants :
+
+| Paramètre de transition femelle (mm) | Début réel du remplissage `q` (mm) | Échantillons intérieurs à 0,1 µm | Volume estimé (mm³) | Échantillons intérieurs à 0,25 µm |
+|---:|---:|---:|---:|---:|
+| 0,175 (D2 d'origine) | 0,176 | 12 150 | 0,0155830 | 12 096 |
+| 0,180 | 0,181 | 8 118 | 0,0078054 | 8 064 |
+| 0,185 | 0,186 | 4 086 | 0,0026235 | 4 032 |
+| 0,190 | 0,191 | 54 | 0,00003566 | 0 |
+| 0,1935 | 0,1945 | 48 | 0,00003566 | 0 |
+
+Au premier niveau testé de 0,190 mm, les 54 échantillons restants au seuil de 0,1 µm se concentrent sur quatre clés réparties entre les gabarits ; leur profondeur est d'environ **0,10–0,13 µm**. Ils ne sont plus confirmés au seuil de 0,25 µm. À 0,190 mm, aucun des 36 sites n'a donc de point confirmé à ce seuil supérieur. La réduction du volume surfacique estimé dépasse **99,7 %** par rapport au D2 initial. Le niveau 0,185 mm ne suffit pas : les 36 clés présentent encore des points intérieurs. Le niveau 0,190 mm est le premier des quatre niveaux explorés qui supprime les échantillons au seuil de 0,25 µm.
+
+**Conclusion causale :** l'interaction entre le facteur axial D2 de 1,10 appliqué à tout le congé mâle et le début du remplissage annulaire femelle figé à 0,176 mm, combinée à l'annulation du jeu latéral en D2, explique fortement la micro-interférence sur le flanc de racine. Retarder cette transition réduit l'estimation surfacique à un niveau résiduel non confirmé au seuil de 0,25 µm. Cela identifie une cause dominante, mais ne sélectionne pas de correction finale. Le paramètre 0,190 mm est uniquement un niveau de sensibilité exploratoire ; ce n'est ni une cote de conception validée, ni une tolérance de fabrication. Son impact sur le support, la pression de contact, la résistance de la plaque, les tolérances, la fabrication et les charges n'est pas qualifié. Aucune géométrie source n'a été modifiée et `ROB-02` reste **BLOCKED**.
+
+Artefacts : `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_relief_depth_sweep_v1.py`; `simulation/experiments/mechanical-design/audit_compact_v2_mecanum_relief_depth_vtk_sweep_v1.py`; `simulation/results/compact_v2_mecanum_relief_depth_sweep_v1.json`; `simulation/results/compact_v2_mecanum_relief_depth_vtk_sweep_v1.json`; test `tests/test_mecanum_relief_depth_sweep_v1.py`.
