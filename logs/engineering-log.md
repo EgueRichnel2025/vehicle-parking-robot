@@ -3018,3 +3018,49 @@ Répertoire : `assets/references/underbody_photos/`.
 - Plan de présentation mis à jour et copié dans `simulation/results/parking_destination_zone_v1/parking_destination_layout_v1.png` pour conserver un artefact versionné. Scène MuJoCo recompilée : 17 bodies, 564 geoms, 3 meshes, 1 joint, 4 caméras ; 12/12 contrôles passent.
 - Tests `tests/test_parking_destination_zone_v1.py` : 3 passed in 5,58 s ; vérification de la configuration, de l'intérieur de la place, des masques de collision et de la compilation MuJoCo.
 - `ENV-07` passe à `DONE` pour la définition spatiale des zones uniquement. Aucun trajet, planificateur, contrôleur de mission, synchronisation de plateformes ou scénario complet n'est validé ; `ENV-08` reste PARTIAL et `ROB-02` BLOCKED.
+
+
+## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
+
+- Built the first outdoor parking environment from `docs/project/presentation/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/experiments/scenes/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 12/12 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
+
+- Built the first outdoor parking environment from `docs/project/presentation/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/experiments/scenes/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 12/12 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
+
+- Built the first outdoor parking environment from `docs/project/presentation/DEMO_STORYBOARD_V1.md` (not a covered garage).
+- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
+- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
+- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
+- Source: `simulation/experiments/scenes/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
+- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
+- Validation: PASS — 17/17 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
+- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
+
+
+## 2026-12-28 — Habillage visuel statique du parking (ENV-03)
+
+- Ajout de textures procédurales `asphalt_grain` et `walkway_grain` et de matériaux nommés pour asphalte, trottoirs, bordures, bois stylisé, métal de banc et corbeilles.
+- Ajout de trois sources locales chaudes `pole_light_source_0..2` aux mâts existants ; les deux éclairages directionnels sont conservés. Le modèle compile avec cinq sources lumineuses, trois textures et six matériaux.
+- Conservation des quatre arbres/jardinières existants ; ajout de deux bancs au trottoir sud et deux corbeilles. Les quatorze géométries de mobilier ont `contype=0` et `conaffinity=0`, sans modification des collisions de scène.
+- Planche de revue versionnée `simulation/results/parking_environment_dressing_v1/parking_environment_dressing_review_v1.png`, hash dans le rapport `simulation/results/parking_scene_validation_v1.json`. Le constructeur vérifie 17/17 critères.
+- Tests combinés `tests/test_parking_environment_dressing_v1.py` et `tests/test_parking_destination_zone_v1.py` : 6 passed in 5,61 s, sans avertissement.
+- `ENV-03` passe à `DONE` pour l'habillage statique de présentation ; pas de photométrie/lux, conformité éclairage, collision des accessoires, simulation nocturne ni essai physique.
