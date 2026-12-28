@@ -79,3 +79,8 @@ Artefacts :
 - résultat JSON : `simulation/results/compact_v2_mecanum_iso7380_m6_head_envelope_clearance_v4.json` ;
 - balayage CSV : `simulation/results/compact_v2_mecanum_iso7380_m6_head_envelope_clearance_v4.csv` ;
 - tests : `tests/test_mecanum_iso7380_m6_head_envelope_v4.py`, `tests/test_mecanum_iso7380_m6_head_envelope_clearance_v4.py`.
+
+
+## Accès axial à l'outil
+
+Un écran complémentaire de corridor droit pour un embout hexagonal AF4 sur 25 mm est consigné dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-tool-access-v1.md`. Il ne détecte aucune intersection volumique exacte parmi 13 paires AABB candidates sur huit coins, mais son faible jeu d'insertion et l'absence de poignée/porte-embout interdisent de conclure à un accès opérateur ou à une aptitude réelle au serrage.

@@ -2739,3 +2739,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Réouverture de la V4 et audit nominal contre 16 maillages de base, 13 keep-outs sous caisse (masqués inclus), 16 enveloppes réducteur/contrôleur et les pièces adjacentes : 64 paires booléennes Exact, zéro intersection positive >1e-6 mm3. Proximité échantillonnée minimale : vis 8,695 mm, capuchon 3,506 mm.
 - Le balayage d'effort axial reprend l'aire minimale de face d'appui ISO 7380-1 autour du passage Ø6,5, 34,1629 mm2 ; pression moyenne idéale 58,54 MPa à 2 kN et 146,36 MPa à 5 kN hypothétiques. Ces valeurs ne sont pas des admissibles.
 - Ajout du script d'audit, du JSON/CSV, de cinq tests et de la note mécanique ; registre ROB-02 complété sans changer le statut BLOCKED. Aucun mouvement, jeu/tolérance, matériau, classe de vis, précharge, FEA, essai ou libération.
+
+
+## 2026-12-28 — Écran d'accès axial à l'outil M6 sur V4
+
+- Création d'une enveloppe cylindrique temporaire circonscrivant un embout AF4 nominal, débutant 0,10 mm après la face de tête et s'étendant sur 25 mm le long de l'axe de chaque vis V4.
+- 8 coins × 147 obstacles par coin : 13 recouvrements AABB déclenchent 13 booléens Blender Exact ; zéro intersection volumique positive au seuil 1e-6 mm3. La V4 source est inchangée.
+- Jeu théorique par plat entre embout AF4 et minimum d'empreinte ISO 7380-1 : 0,010 mm seulement ; il ne couvre aucune tolérance fournisseur ou désalignement. Le cylindre circonscrit est un proxy conservateur de corridor, pas un outil produit.
+- Ajout du rapport JSON, CSV, test et note mécanique ; ROB-02 reste BLOCKED. Pas de poignée, porte-embout, clé coudée, rotation de serrage, accès main, dynamique, ni sélection d'outil/vis.

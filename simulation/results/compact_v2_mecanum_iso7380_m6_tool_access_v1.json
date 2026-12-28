@@ -1,0 +1,817 @@
+{
+  "audit": "compact_v2_mecanum_iso7380_m6_tool_access_v1",
+  "status": "STRAIGHT_4MM_HEX_TOOL_CORRIDOR_SCREEN_COMPLETE",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_iso7380_m6_head_envelope_variant_v4.blend",
+  "source_scene_sha256_before": "35cca5bb25621efbe8c398a083effae6a11b336417930b197b8c473ba4b904e9",
+  "source_scene_sha256_after": "35cca5bb25621efbe8c398a083effae6a11b336417930b197b8c473ba4b904e9",
+  "source_scene_unchanged": true,
+  "corner_count": 8,
+  "tool_definition": {
+    "tool_type": "cylindrical conservative envelope around a 4.0 mm AF hex bit",
+    "across_flats_mm": 4.0,
+    "circumradius_mm": 2.3094010767585034,
+    "straight_access_length_beyond_head_mm": 25.0,
+    "start_standoff_mm": 0.1,
+    "socket_across_flats_reference_mm": [
+      4.02,
+      4.095
+    ],
+    "minimum_flat_clearance_per_side_mm": 0.009999999999999787,
+    "socket_depth_reference_mm": [
+      2.08,
+      2.26
+    ],
+    "interpretation": "Clearance corridor is a geometric envelope only; no actual key, driver handle, bit holder or operator is modeled."
+  },
+  "obstacle_inventory": {
+    "base_cad_meshes": 16,
+    "underbody_keepout_meshes_including_hidden": 13,
+    "gearbox_controller_envelopes": 16,
+    "local_adjacent_parts_per_corner": "all local MESH children except superseded base shaft/hub/monoblock and the screw being driven"
+  },
+  "aabb_overlap_pair_count": 13,
+  "exact_boolean_count": 13,
+  "positive_interference_count": 0,
+  "per_corner": [
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Front_13",
+      "tool_axis_sign_local_y": -1.0,
+      "head_outboard_plane_local_y_mm": -25.670945644378662,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 13,
+      "exact_boolean_count": 13,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.0,
+          "object": "KEEP_OUT_front_subframe_rear_crossmember"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074242183854,
+          "object": "GEARBOX_ENVELOPE | Rear | 23"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.136855955509082,
+          "object": "DRIVE_WHEEL_RING | Front | 13"
+        }
+      },
+      "interferences": [
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_subframe_rear_crossmember",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_subframe_center_brace",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_left_lower_arm_outer",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_left_lower_arm_inner",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_right_lower_arm_outer",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_right_lower_arm_inner",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_under_cover_left",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_under_cover_right",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_front_engine_sump_guard",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_exhaust_front_pipe",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_center_exhaust_pipe_rear",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_rear_muffler",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        },
+        {
+          "corner": "DRIVE_CORNER_ROOT | Front | 13",
+          "tool": "4mm_hex_driver_straight_corridor",
+          "obstacle": "KEEP_OUT_rear_torsion_beam",
+          "obstacle_group": "underbody_keepout",
+          "aabb_overlap_mm": [
+            0.004618802107870579,
+            0.02500000037252903,
+            0.004618802107870579
+          ],
+          "exact_intersection": {
+            "volume_mm3": 0.0,
+            "faces": 0,
+            "positive_above_threshold": false
+          }
+        }
+      ]
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 18",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Front_18",
+      "tool_axis_sign_local_y": 1.0,
+      "head_outboard_plane_local_y_mm": 25.670945644378662,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074245353652,
+          "object": "GEARBOX_ENVELOPE | Front | 8"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.4958539675843667,
+          "object": "DRIVE_WHEEL_RING | Front | 18"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 23",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Front_23",
+      "tool_axis_sign_local_y": -1.0,
+      "head_outboard_plane_local_y_mm": -25.67093074321747,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.135307424352644,
+          "object": "GEARBOX_ENVELOPE | Rear | 23"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.4958538466900435,
+          "object": "DRIVE_WHEEL_RING | Front | 23"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 8",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Front_8",
+      "tool_axis_sign_local_y": 1.0,
+      "head_outboard_plane_local_y_mm": 25.67093074321747,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074246696238,
+          "object": "GEARBOX_ENVELOPE | Front | 8"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.1368558367365675,
+          "object": "DRIVE_WHEEL_RING | Front | 8"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Rear | 13",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Rear_13",
+      "tool_axis_sign_local_y": -1.0,
+      "head_outboard_plane_local_y_mm": -25.670945644378662,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074242183854,
+          "object": "GEARBOX_ENVELOPE | Rear | 23"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.495853965647244,
+          "object": "DRIVE_WHEEL_RING | Rear | 13"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Rear | 18",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Rear_18",
+      "tool_axis_sign_local_y": 1.0,
+      "head_outboard_plane_local_y_mm": 25.670945644378662,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074245353652,
+          "object": "GEARBOX_ENVELOPE | Front | 8"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.136855958057912,
+          "object": "DRIVE_WHEEL_RING | Rear | 18"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Rear | 23",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Rear_23",
+      "tool_axis_sign_local_y": -1.0,
+      "head_outboard_plane_local_y_mm": -25.67093074321747,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.135307424352644,
+          "object": "GEARBOX_ENVELOPE | Rear | 23"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.1368558367365675,
+          "object": "DRIVE_WHEEL_RING | Rear | 23"
+        }
+      },
+      "interferences": []
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Rear | 8",
+      "screw": "CANDIDATE_M6_AXIAL_RETAINING_SCREW | Rear_8",
+      "tool_axis_sign_local_y": 1.0,
+      "head_outboard_plane_local_y_mm": 25.67093074321747,
+      "tool_corridor_start_offset_mm": 0.1,
+      "tool_corridor_length_mm": 25.0,
+      "tool_af_mm": 4.0,
+      "tool_circumradius_mm": 2.3094010767585034,
+      "candidate_socket_af_min_mm": 4.02,
+      "candidate_socket_af_max_mm": 4.095,
+      "minimum_flat_clearance_mm": 0.009999999999999787,
+      "maximum_corner_radial_clearance_mm": 0.054848275573014305,
+      "socket_depth_min_mm": 2.08,
+      "socket_depth_max_mm": 2.26,
+      "tool_corridor_mesh_quality": {
+        "closed_manifold": true,
+        "radial_segments": 96
+      },
+      "obstacle_count": 147,
+      "aabb_overlap_pair_count": 0,
+      "exact_boolean_count": 0,
+      "positive_interference_count": 0,
+      "nearest_obstacle_by_group": {
+        "base": {
+          "aabb_distance_mm": 1.0477353666184541,
+          "object": "Front_Compact_v2_Base_06"
+        },
+        "underbody_keepout": {
+          "aabb_distance_mm": 0.7744857855508039,
+          "object": "KEEP_OUT_center_exhaust_pipe_rear"
+        },
+        "gearbox_controller": {
+          "aabb_distance_mm": 1.1353074246696238,
+          "object": "GEARBOX_ENVELOPE | Front | 8"
+        },
+        "local_adjacent": {
+          "aabb_distance_mm": 1.4958538466900435,
+          "object": "DRIVE_WHEEL_RING | Rear | 8"
+        }
+      },
+      "interferences": []
+    }
+  ],
+  "interference_pairs": [
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_subframe_rear_crossmember",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_subframe_center_brace",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_left_lower_arm_outer",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_left_lower_arm_inner",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_right_lower_arm_outer",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_right_lower_arm_inner",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_under_cover_left",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_under_cover_right",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_front_engine_sump_guard",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_exhaust_front_pipe",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_center_exhaust_pipe_rear",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_rear_muffler",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    },
+    {
+      "corner": "DRIVE_CORNER_ROOT | Front | 13",
+      "tool": "4mm_hex_driver_straight_corridor",
+      "obstacle": "KEEP_OUT_rear_torsion_beam",
+      "obstacle_group": "underbody_keepout",
+      "aabb_overlap_mm": [
+        0.004618802107870579,
+        0.02500000037252903,
+        0.004618802107870579
+      ],
+      "exact_intersection": {
+        "volume_mm3": 0.0,
+        "faces": 0,
+        "positive_above_threshold": false
+      }
+    }
+  ],
+  "limitations": [
+    "The access corridor is a straight axial 25 mm cylindrical envelope around the circumscribed circle of a nominal 4 mm AF hex bit. It is not an actual hex key mesh or a full driver/handle envelope.",
+    "Only the saved nominal pose and provided vehicle/component proxies are checked; no steering, suspension, deformation, tolerance stack or moving assembly is included.",
+    "A clear straight corridor does not prove operator hand access, wrench swing, angled access, bit-holder compatibility or assembly sequence.",
+    "The ISO 7380-1 socket and head dimensions are reference limits; no manufacturer part or exact product CAD has been selected.",
+    "The 10 mm thread engagement remains an unverified target; thread flanks, tap process, gauges, material and preload remain unspecified.",
+    "No screw installation, tightening, torque-tension test, structural release, manufacturing or loaded operation is authorized."
+  ],
+  "authorization": {
+    "straight_hex_bit_corridor_screened": true,
+    "tool_access_accepted": false,
+    "fastener_product_selected": false,
+    "preload_or_torque_selected": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  }
+}
