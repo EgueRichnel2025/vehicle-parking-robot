@@ -1,0 +1,796 @@
+{
+  "aggregate_measured_geometry": {
+    "front_axle_mean_x_m": 1.3601700067520142,
+    "front_track_m": 1.5925800204277039,
+    "mean_tire_radius_m": 0.31725001335144043,
+    "nominal_tire_ground_contact_z_m": 0.0,
+    "rear_axle_mean_x_m": -1.3601700067520142,
+    "rear_track_m": 1.6027399897575378,
+    "wheelbase_m": 2.7203400135040283
+  },
+  "all_checks_passed": true,
+  "blender_version": "5.2.6 LTS",
+  "checks": {
+    "all_four_wheel_local_checks_pass": true,
+    "exactly_four_wheel_frames_defined": true,
+    "front_axle_centres_positive_x": true,
+    "front_track_matches_proxy_parameters_within_2mm": true,
+    "left_centres_positive_y": true,
+    "mean_tire_radius_matches_proxy_parameter_within_2mm": true,
+    "measured_wheelbase_matches_proxy_parameters_within_2mm": true,
+    "rear_axle_centres_negative_x": true,
+    "rear_track_matches_proxy_parameters_within_2mm": true,
+    "right_centres_negative_y": true
+  },
+  "limitations": [
+    "The scene is a parametric/visual reference proxy, not OEM wheel-hub, knuckle or suspension CAD.",
+    "Wheel frame origins come from tyre mesh bounding-box centres; tyre object origins are at world zero in this source and are explicitly not used.",
+    "The +Y axle direction and +Z steering-axis convention are reference frames only; they do not establish physical spindle orientation, kingpin inclination, caster, camber, toe or steering geometry.",
+    "The z=0 tyre contact plane is an unloaded nominal proxy condition; no tire deformation, suspension travel, vehicle load, ground slope or compliance is represented.",
+    "The 2 mm checks only compare generated proxy geometry against project parameters; they are not OEM validation or manufacturing tolerances.",
+    "No hub bearing, brake, knuckle, halfshaft, bolt pattern, dynamic wheel spin, drivetrain sign, traction or physical test is qualified."
+  ],
+  "project_coordinate_convention": {
+    "+X": "front",
+    "+Y": "left",
+    "+Z": "up"
+  },
+  "project_parameter_comparison": {
+    "reference": {
+      "front_axle_x_m": 1.36,
+      "front_track_m": 1.593,
+      "rear_axle_x_m": -1.36,
+      "rear_track_m": 1.603,
+      "tire_theoretical_radius_m": 0.31725,
+      "wheelbase_m": 2.72
+    }
+  },
+  "reference_spec": "cad/vehicle/specifications/vehicle_reference_parameters.json",
+  "reference_spec_sha256_after": "99c26b78ff12178add90b412cf1b6ea0f6dfa033ec3e89108f1e63d6131392a4",
+  "reference_spec_sha256_before": "99c26b78ff12178add90b412cf1b6ea0f6dfa033ec3e89108f1e63d6131392a4",
+  "reference_spec_unchanged": true,
+  "schema_version": 1,
+  "source_blend": "cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend",
+  "source_blend_sha256_after": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "source_blend_sha256_before": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "source_blend_unchanged": true,
+  "status": "FOUR_WHEEL_REFERENCE_FRAMES_MEASURED_ON_ALIGNED_VEHICLE_PROXY",
+  "wheel_frame_convention": {
+    "ground_plane_assumption": "vehicle frame z=0; nominal unloaded tyre radius inferred from proxy mesh bounding box",
+    "nominal_axle_axis": "+Y consistently on all four wheel frames; outboard direction is +Y on left, -Y on right",
+    "origin": "centre of tyre mesh world-space axis-aligned bounding box",
+    "rotation_axis_for_nominal_wheel_spin": "+Y in wheel reference frame; motor sign depends on mirrored drive convention and is not assigned here",
+    "steering_axis": "+Z is a frame convention only; steering joints are not modelled or calibrated",
+    "wheel_frame_axes": {
+      "+X": "forward",
+      "+Y": "vehicle left",
+      "+Z": "up"
+    }
+  },
+  "wheel_frames": {
+    "front_left": {
+      "axle": "front",
+      "hub": {
+        "bounds_xyz_m": [
+          [
+            1.3182600736618042,
+            1.4020801782608032
+          ],
+          [
+            0.7180898785591125,
+            0.8744898438453674
+          ],
+          [
+            0.2753400206565857,
+            0.35916000604629517
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.08382010459899902,
+          0.15639996528625488,
+          0.08381998538970947
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601701259613037,
+          0.79628986120224,
+          0.31725001335144043
+        ],
+        "object_name": "Front_Left_Hub",
+        "object_origin_xyz_m": [
+          1.3601701259613037,
+          0.79628986120224,
+          0.31725001335144043
+        ]
+      },
+      "measurement_checks": {
+        "all_passed": true,
+        "axle_thickness_axis_is_vehicle_y": true,
+        "hub_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "nominal_tyre_bottom_matches_z0_within_1mm": true,
+        "rim_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "wheel_axle_sign_matches_project_x": true,
+        "wheel_side_sign_matches_project_y": true
+      },
+      "reference_frame_vehicle_to_wheel": {
+        "definition": "T_V_W: origin at tyre-mesh bounding-box centre; columns +X forward, +Y left, +Z up",
+        "homogeneous_matrix_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.3601701259613037
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.7962898015975952
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.31725001335144043
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "nominal_axle_axis_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "nominal_forward_rolling_direction_vehicle": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nominal_ground_contact_point_xyz_m": [
+          1.3601701259613037,
+          0.7962898015975952,
+          0.0
+        ],
+        "origin_xyz_m": [
+          1.3601701259613037,
+          0.7962898015975952,
+          0.31725001335144043
+        ],
+        "outboard_direction_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation_matrix_vehicle_from_wheel": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rim": {
+        "bounds_xyz_m": [
+          [
+            1.1696701049804688,
+            1.5506701469421387
+          ],
+          [
+            0.7200897932052612,
+            0.8724899291992188
+          ],
+          [
+            0.12675000727176666,
+            0.5077500343322754
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.3810000419616699,
+          0.15240013599395752,
+          0.38100002706050873
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601701259613037,
+          0.79628986120224,
+          0.317250020802021
+        ],
+        "object_name": "Front_Left_15in_Alloy_Rim",
+        "object_origin_xyz_m": [
+          1.3601701259613037,
+          0.79628986120224,
+          0.31725001335144043
+        ]
+      },
+      "side": "left",
+      "tyre": {
+        "bounds_xyz_m": [
+          [
+            1.0429201126098633,
+            1.6774201393127441
+          ],
+          [
+            0.6987897753715515,
+            0.8937898278236389
+          ],
+          [
+            0.0,
+            0.6345000267028809
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.6345000267028809,
+          0.1950000524520874,
+          0.6345000267028809
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601701259613037,
+          0.7962898015975952,
+          0.31725001335144043
+        ],
+        "object_name": "Front_Left_Tyre_195_65_R15",
+        "object_origin_xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wheel_id": "front_left"
+    },
+    "front_right": {
+      "axle": "front",
+      "hub": {
+        "bounds_xyz_m": [
+          [
+            1.318259835243225,
+            1.4020799398422241
+          ],
+          [
+            -0.8744900822639465,
+            -0.7180901169776917
+          ],
+          [
+            0.2753400206565857,
+            0.35916000604629517
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.08382010459899902,
+          0.15639996528625488,
+          0.08381998538970947
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601698875427246,
+          -0.7962900996208191,
+          0.31725001335144043
+        ],
+        "object_name": "Front_Right_Hub",
+        "object_origin_xyz_m": [
+          1.3601698875427246,
+          -0.7962900996208191,
+          0.31725001335144043
+        ]
+      },
+      "measurement_checks": {
+        "all_passed": true,
+        "axle_thickness_axis_is_vehicle_y": true,
+        "hub_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "nominal_tyre_bottom_matches_z0_within_1mm": true,
+        "rim_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "wheel_axle_sign_matches_project_x": true,
+        "wheel_side_sign_matches_project_y": true
+      },
+      "reference_frame_vehicle_to_wheel": {
+        "definition": "T_V_W: origin at tyre-mesh bounding-box centre; columns +X forward, +Y left, +Z up",
+        "homogeneous_matrix_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            1.3601698875427246
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.7962902188301086
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.31725001335144043
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "nominal_axle_axis_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "nominal_forward_rolling_direction_vehicle": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nominal_ground_contact_point_xyz_m": [
+          1.3601698875427246,
+          -0.7962902188301086,
+          0.0
+        ],
+        "origin_xyz_m": [
+          1.3601698875427246,
+          -0.7962902188301086,
+          0.31725001335144043
+        ],
+        "outboard_direction_vehicle": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "rotation_matrix_vehicle_from_wheel": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rim": {
+        "bounds_xyz_m": [
+          [
+            1.1696698665618896,
+            1.5506699085235596
+          ],
+          [
+            -0.8724901676177979,
+            -0.7200900316238403
+          ],
+          [
+            0.12675000727176666,
+            0.5077500343322754
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.3810000419616699,
+          0.15240013599395752,
+          0.38100002706050873
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601698875427246,
+          -0.7962900996208191,
+          0.317250020802021
+        ],
+        "object_name": "Front_Right_15in_Alloy_Rim",
+        "object_origin_xyz_m": [
+          1.3601698875427246,
+          -0.7962900996208191,
+          0.31725001335144043
+        ]
+      },
+      "side": "right",
+      "tyre": {
+        "bounds_xyz_m": [
+          [
+            1.0429198741912842,
+            1.677419900894165
+          ],
+          [
+            -0.8937902450561523,
+            -0.6987901926040649
+          ],
+          [
+            0.0,
+            0.6345000267028809
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.6345000267028809,
+          0.1950000524520874,
+          0.6345000267028809
+        ],
+        "mesh_centre_xyz_m": [
+          1.3601698875427246,
+          -0.7962902188301086,
+          0.31725001335144043
+        ],
+        "object_name": "Front_Right_Tyre_195_65_R15",
+        "object_origin_xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wheel_id": "front_right"
+    },
+    "rear_left": {
+      "axle": "rear",
+      "hub": {
+        "bounds_xyz_m": [
+          [
+            -1.4020799398422241,
+            -1.318259835243225
+          ],
+          [
+            0.7231701612472534,
+            0.8795701265335083
+          ],
+          [
+            0.2753400206565857,
+            0.35916000604629517
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.08382010459899902,
+          0.15639996528625488,
+          0.08381998538970947
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601698875427246,
+          0.8013701438903809,
+          0.31725001335144043
+        ],
+        "object_name": "Rear_Left_Hub",
+        "object_origin_xyz_m": [
+          -1.3601698875427246,
+          0.8013701438903809,
+          0.31725001335144043
+        ]
+      },
+      "measurement_checks": {
+        "all_passed": true,
+        "axle_thickness_axis_is_vehicle_y": true,
+        "hub_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "nominal_tyre_bottom_matches_z0_within_1mm": true,
+        "rim_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "wheel_axle_sign_matches_project_x": true,
+        "wheel_side_sign_matches_project_y": true
+      },
+      "reference_frame_vehicle_to_wheel": {
+        "definition": "T_V_W: origin at tyre-mesh bounding-box centre; columns +X forward, +Y left, +Z up",
+        "homogeneous_matrix_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.3601698875427246
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.8013702034950256
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.31725001335144043
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "nominal_axle_axis_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "nominal_forward_rolling_direction_vehicle": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nominal_ground_contact_point_xyz_m": [
+          -1.3601698875427246,
+          0.8013702034950256,
+          0.0
+        ],
+        "origin_xyz_m": [
+          -1.3601698875427246,
+          0.8013702034950256,
+          0.31725001335144043
+        ],
+        "outboard_direction_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation_matrix_vehicle_from_wheel": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rim": {
+        "bounds_xyz_m": [
+          [
+            -1.5506699085235596,
+            -1.1696698665618896
+          ],
+          [
+            0.7251700758934021,
+            0.8775702118873596
+          ],
+          [
+            0.12675000727176666,
+            0.5077500343322754
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.3810000419616699,
+          0.15240013599395752,
+          0.38100002706050873
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601698875427246,
+          0.8013701438903809,
+          0.317250020802021
+        ],
+        "object_name": "Rear_Left_15in_Alloy_Rim",
+        "object_origin_xyz_m": [
+          -1.3601698875427246,
+          0.8013701438903809,
+          0.31725001335144043
+        ]
+      },
+      "side": "left",
+      "tyre": {
+        "bounds_xyz_m": [
+          [
+            -1.677419900894165,
+            -1.0429198741912842
+          ],
+          [
+            0.7038701772689819,
+            0.8988702297210693
+          ],
+          [
+            0.0,
+            0.6345000267028809
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.6345000267028809,
+          0.1950000524520874,
+          0.6345000267028809
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601698875427246,
+          0.8013702034950256,
+          0.31725001335144043
+        ],
+        "object_name": "Rear_Left_Tyre_195_65_R15",
+        "object_origin_xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wheel_id": "rear_left"
+    },
+    "rear_right": {
+      "axle": "rear",
+      "hub": {
+        "bounds_xyz_m": [
+          [
+            -1.4020801782608032,
+            -1.3182600736618042
+          ],
+          [
+            -0.8795698881149292,
+            -0.7231699228286743
+          ],
+          [
+            0.2753400206565857,
+            0.35916000604629517
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.08382010459899902,
+          0.15639996528625488,
+          0.08381998538970947
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601701259613037,
+          -0.8013699054718018,
+          0.31725001335144043
+        ],
+        "object_name": "Rear_Right_Hub",
+        "object_origin_xyz_m": [
+          -1.3601701259613037,
+          -0.8013699054718018,
+          0.31725001335144043
+        ]
+      },
+      "measurement_checks": {
+        "all_passed": true,
+        "axle_thickness_axis_is_vehicle_y": true,
+        "hub_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "nominal_tyre_bottom_matches_z0_within_1mm": true,
+        "rim_mesh_centre_matches_tyre_mesh_centre_within_1mm": true,
+        "wheel_axle_sign_matches_project_x": true,
+        "wheel_side_sign_matches_project_y": true
+      },
+      "reference_frame_vehicle_to_wheel": {
+        "definition": "T_V_W: origin at tyre-mesh bounding-box centre; columns +X forward, +Y left, +Z up",
+        "homogeneous_matrix_row_major": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.3601701259613037
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.8013697862625122
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.31725001335144043
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "nominal_axle_axis_vehicle": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "nominal_forward_rolling_direction_vehicle": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "nominal_ground_contact_point_xyz_m": [
+          -1.3601701259613037,
+          -0.8013697862625122,
+          0.0
+        ],
+        "origin_xyz_m": [
+          -1.3601701259613037,
+          -0.8013697862625122,
+          0.31725001335144043
+        ],
+        "outboard_direction_vehicle": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "rotation_matrix_vehicle_from_wheel": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "rim": {
+        "bounds_xyz_m": [
+          [
+            -1.5506701469421387,
+            -1.1696701049804688
+          ],
+          [
+            -0.8775699734687805,
+            -0.725169837474823
+          ],
+          [
+            0.12675000727176666,
+            0.5077500343322754
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.3810000419616699,
+          0.15240013599395752,
+          0.38100002706050873
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601701259613037,
+          -0.8013699054718018,
+          0.317250020802021
+        ],
+        "object_name": "Rear_Right_15in_Alloy_Rim",
+        "object_origin_xyz_m": [
+          -1.3601701259613037,
+          -0.8013699054718018,
+          0.31725001335144043
+        ]
+      },
+      "side": "right",
+      "tyre": {
+        "bounds_xyz_m": [
+          [
+            -1.6774201393127441,
+            -1.0429201126098633
+          ],
+          [
+            -0.8988698124885559,
+            -0.7038697600364685
+          ],
+          [
+            0.0,
+            0.6345000267028809
+          ]
+        ],
+        "dimensions_xyz_m": [
+          0.6345000267028809,
+          0.1950000524520874,
+          0.6345000267028809
+        ],
+        "mesh_centre_xyz_m": [
+          -1.3601701259613037,
+          -0.8013697862625122,
+          0.31725001335144043
+        ],
+        "object_name": "Rear_Right_Tyre_195_65_R15",
+        "object_origin_xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "wheel_id": "rear_right"
+    }
+  }
+}
