@@ -1,0 +1,87 @@
+{
+  "all_checks_passed": true,
+  "axis_conversion": {
+    "converted_bounds_project_axes_m": [
+      -2.3380701541900635,
+      2.3380701541900635,
+      -1.0250000953674316,
+      1.0249998569488525,
+      -1.779399302337449e-16,
+      1.4147800207138062
+    ],
+    "converted_dimensions_project_axes_m": [
+      4.676140308380127,
+      2.049999952316284,
+      1.4147800207138064
+    ],
+    "coordinate_units": "metres (Blender GLB exporter stores scene dimensions in metres)",
+    "input": "glTF +Y-up scene coordinates",
+    "output": "project Blender/vehicle map +Z-up coordinates",
+    "point_mapping": "(x, y_gltf, z_gltf) -> (x, -z_gltf, y_gltf)",
+    "rotation": "+90 degrees around world X"
+  },
+  "checks": {
+    "collision_masks_disabled": true,
+    "compiled_mesh_has_finite_positive_extent": true,
+    "converted_mesh_matches_vehicle_map_envelope_within_2mm": true,
+    "gltf_scene_has_multiple_mesh_actors": true,
+    "gltf_source_longitudinal_axis_preserved": true,
+    "gltf_y_up_converted_to_project_z_up": true,
+    "rgb_render_written": true,
+    "source_glb_unchanged": true,
+    "vehicle_visual_mesh_compiled_in_mujoco": true
+  },
+  "gltf_import": {
+    "actor_count": 79,
+    "bounds_gltf_y_up": [
+      -2.3380701541900635,
+      2.3380701541900635,
+      0.0,
+      1.4147800207138062,
+      -1.0249998569488525,
+      1.0250000953674316
+    ],
+    "dimensions_gltf_y_up": [
+      4.676140308380127,
+      1.4147800207138062,
+      2.049999952316284
+    ],
+    "point_count": 19314,
+    "triangle_count": 23824
+  },
+  "limitations": [
+    "The GLB is a simplified visual vehicle reference, not OEM body/chassis CAD.",
+    "The STL and MuJoCo geom are visual-only with collision disabled; no fit, contact, dynamics, load or mechanical validation is performed.",
+    "MuJoCo internally reorients mesh vertices into a principal frame; its raw compiled vertex AABB is not directly comparable to the project-axis source AABB. The dimensions check is performed on the VTK mesh after explicit axis conversion, before MuJoCo compilation.",
+    "The conversion validates the aggregate vehicle visual envelope; it does not independently validate every named axle datum or platform pose.",
+    "The GLB export already encodes Blender scene dimensions in metres; the MJCF mesh scale is therefore 1:1, not the millimetre-to-metre 0.001 used for CAD STL exports.",
+    "The 2 mm check is an import consistency screen, not an OEM tolerance or manufacturing tolerance."
+  ],
+  "mujoco": {
+    "compiled_dimensions_m": [
+      1.4304850101470947,
+      2.049999713897705,
+      4.6764960289001465
+    ],
+    "mesh_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mesh_vertex_count": 12004,
+    "version": "4.1.0",
+    "visual_geom_collision_disabled": true
+  },
+  "render": {
+    "height_px": 800,
+    "path": "elantra_coordinate_aligned_mujoco_v2.png",
+    "sha256": "bd3375bf48c8cb027a51cdaed20d6ac6ef39ca97cee6912e9f67a6971ee2cdc7",
+    "width_px": 1280
+  },
+  "schema_version": 1,
+  "source_glb": "cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb",
+  "source_glb_sha256_after": "85de5d27f488544de7b78da3b3eface7d83e5811e0b048e73e84f71b49a5b763",
+  "source_glb_sha256_before": "85de5d27f488544de7b78da3b3eface7d83e5811e0b048e73e84f71b49a5b763",
+  "source_glb_unchanged": true,
+  "status": "GLB_VTK_EXPLICIT_AXIS_CONVERSION_MUJOCO_VISUAL_RENDER"
+}
