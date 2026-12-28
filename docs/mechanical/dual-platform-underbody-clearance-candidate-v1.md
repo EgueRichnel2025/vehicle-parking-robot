@@ -75,3 +75,10 @@ Les catégories d'underbody restent hétérogènes : 12 éléments ont une ident
 **Décision :** l'écran statique de dégagement candidat passe, mais il ne clôt pas le corridor d'insertion. `VEH-04` reste `BLOCKED`, `INT-02` reste `PARTIAL`, `ROB-02` et `MOB-01` restent `BLOCKED`, et `P0-02` / `ROB-01` restent `PARTIAL`.
 
 Le script exécutable est `cad/vehicle/tools/audit_dual_platform_underbody_clearance_candidate_v1.py`, le rapport machine-readable est `cad/reports/vehicle/dual_platform_underbody_clearance_candidate_v1.json`, et le test est `tests/test_dual_platform_underbody_clearance_candidate_v1.py`.
+
+
+## 6. Rejeu cinématique discret du corridor d'insertion
+
+Le rejeu comparatif et son échantillonnage dense sont documentés séparément dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md. Il examine la trajectoire archivée avec le lacet arrière historique (0) puis avec le lacet candidat CAO (π) : 2 161 configurations par rejeu à 180 Hz, zéro échantillon de contact parasite dans les deux cas, et 121 requêtes de distance à 10 Hz par rejeu. La distance signée minimale échantillonnée dans la configuration candidate est de 15,945942 mm ; les six marqueurs de contact par pneu sont présents à la fin.
+
+Cette preuve complète l'écran statique mais ne le remplace pas : les deux utilisent des représentations simplifiées, et l'échantillonnage discret n'établit aucun volume balayé continu. VEH-04 reste BLOCKED et INT-02 reste PARTIAL.

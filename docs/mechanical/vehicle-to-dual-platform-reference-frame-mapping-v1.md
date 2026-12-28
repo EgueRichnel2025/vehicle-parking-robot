@@ -136,3 +136,10 @@ Les translations sont en mètres. Les deux plateformes ont donc un lacet candida
 Les 17 contrôles du rapport `cad/reports/vehicle/dual_platform_base_frames_v1.json` passent. Le test `tests/test_dual_platform_base_frames_v1.py` verrouille les deux matrices, les résiduels, la géométrie des quatre coins, et le fait que la matrice d'import des meshes n'est pas utilisée comme pose de base.
 
 **Statut d'ingénierie :** ceci récupère une pose absolue candidate depuis les repères CAO internes et les références de l'essieu véhicule. Ce n'est pas un datum mesuré sur un robot fabriqué ni une pose issue d'un relevé physique. Les bases sont encore dans une étude de géométrie statique ; les trajectoires d'insertion, enveloppes continues sous caisse, contacts chargés, déformations, charges et autorisations de levage restent à établir. P0-02 et ROB-01 restent PARTIAL ; ROB-02, MOB-01 et VEH-04 restent BLOCKED ; INT-02 reste PARTIAL.
+
+
+## 9. Rejeu discret de l'insertion après récupération des repères
+
+Le rejeu comparatif est consigné dans docs/mechanical/dual-platform-insertion-frame-alignment-v1.md. Il confronte le lacet arrière historique (0) au lacet candidat Rz(π), avec 2 161 configurations à 180 Hz par convention, zéro contact parasite échantillonné et six marqueurs de contact par pneu à la fin. Les positions finales candidates correspondent aux cibles à ±0,0001 mm dans le modèle analytique.
+
+Cette vérification apporte une cohérence cinématique discrète avec les repères CAO récupérés ; elle ne valide pas les datums sur matériel physique, les volumes balayés entre échantillons, les géométries OEM, le contact chargé ou le levage. Le rejeu et l'écran statique underbody demeurent deux preuves proxy séparées. VEH-04 reste BLOCKED, INT-02 PARTIAL, ROB-02/MOB-01 BLOCKED et P0-02/ROB-01 PARTIAL.
