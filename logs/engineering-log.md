@@ -2898,3 +2898,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Sur 6 vues, les pixels cumulés incluent 181 516 véhicule, 6 480 plateformes robot, 1 781 humain/conducteur, 363 environnement fixe, 87 003 surface, 12 604 infrastructures/marquages, 169 828 fond et 1 225 overlays.
 - Ces annotations sont déduites des noms géométriques MJCF, pas des pixels. Aucune détection entraînée, score, tracking ou vérité terrain visuelle indépendante. `PER-05` reste `PARTIAL`.
 - Re-exécution capture MuJoCo 4.1 : 6 vues ; tests optionnels capture/labels : 3 passed ; hash source MJCF encore identique.
+
+
+## 2026-12-28 — Régression complète après chaîne de perception et localisation
+
+- Environnement de validation : `/home/richnel/.venvs/vehicle-parking-robot-mujoco` avec MuJoCo 4.1.0, Pytest 9.0.2, dépendances du système visibles. Le `.venv` local du dépôt reste propre/isole mais n'a pas les dépendances de test installées ; l'interpréteur système seul ne collecte pas l'intégralité des tests optionnels.
+- Collecte complète : 2 426 tests.
+- Résultat complet : **2 426 passed in 20.64s** (`MUJOCO_GL=egl python -m pytest -q tests`).
+- Les 5 CSV historiques de résultats mécaniques listés par `git status` ont été régénérés pendant les tests et restaurés à leurs versions suivies ; aucun artefact mécanique historique n'est inclus dans les commits de cette passe.
+- Les tests caméra MuJoCo sont réellement exercés dans le profil optionnel ; les nouveaux tests logiciels range sensing, occupation et localisation sont dans la même régression.
+- Ce résultat est une régression logicielle uniquement : aucun FEA additionnel ni validation physique n'a été exécuté.
