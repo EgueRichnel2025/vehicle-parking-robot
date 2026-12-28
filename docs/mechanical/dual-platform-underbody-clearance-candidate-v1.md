@@ -91,3 +91,12 @@ Le rejeu d'insertion est maintenant complété par une borne conservatrice de d�
 Les deux conventions de lacet arrière certifient 3 050 couples, dont 24 contacts rouleau–pneu affectés exclus et 72 couples croisés testés, 120 intervalles initiaux de 0,1 s par couple et 366 768 évaluations adaptatives ; 384 intervalles sont subdivisés, aucune collision observée et aucun intervalle non résolu. La borne inférieure continue minimale est **5,085795 mm**. Les 56 géométries articulées sont contenues dans le rayon vérifié de 1 m (maximum mesuré centre-pivot + rayon : 0,789503 m).
 
 Ce certificat couvre uniquement les géométries collision et le mouvement analytique du monde MuJoCo proxy, avec véhicule fixe. Il ne certifie pas le volume balayé des 508 maillages CAO, les pièces OEM, le mouvement de suspension, les tolérances, les efforts ou une insertion physique. VEH-04 reste BLOCKED et INT-02 PARTIAL.
+
+
+## 8. Écran continu de translation rigide des AABB CAO
+
+Un audit complémentaire est disponible dans `docs/mechanical/dual-platform-underbody-swept-aabb-v1.md`. Il reprend les 508 maillages actifs de la scène CAO déployée, applique le repère candidat Rz(π), puis étend chaque AABB sur toute la translation longitudinale monotone du scénario d'insertion (avant +1,39→0 m ; arrière −1,39→0 m). Les deux extrémités suffisent pour l'enveloppe AABB de cette translation rigide à lacet, Y et Z constants ; la monotonie est contrôlée sur 1 201 instants.
+
+Les 12 700 paires maillage–composant sont évaluées. Les bornes inférieures sont toutes positives, avec un minimum de **0,934278 mm** au coulisseau télescopique avant droit face au tube proxy du bras inférieur avant droit. Aucun couple n'a une borne nulle ou négative.
+
+Cette preuve est strictement limitée à la translation rigide des AABB de la géométrie CAO statique déployée. Elle n'anime pas le pivot des bras, leur extension télescopique ni l'élévateur ; elle ne calcule pas le volume balayé exact des maillages et conserve les 25 composants sous caisse proxy. Elle ne remplace donc pas une validation du cycle d'insertion complet. VEH-04 reste BLOCKED et INT-02 PARTIAL.
