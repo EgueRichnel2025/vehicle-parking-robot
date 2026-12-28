@@ -1,0 +1,2766 @@
+{
+  "audit": "compact_v2_mecanum_d2_integral_shear_key_structural_demand_v1",
+  "status": "D2_TORQUE_ONLY_STRUCTURAL_DEMAND_SCREEN_COMPLETE_NOT_CAPACITY",
+  "sources": {
+    "wheel_torque_and_load_context": "simulation/results/compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1.json",
+    "wheel_torque_mission_source": "simulation/results/hardware_runtime_closed_loop_v1.json",
+    "base_integral_key_geometry": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1.json",
+    "root_fillet_candidate_geometry": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v3.json",
+    "root_fillet_independent_validation": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v3_validation.json",
+    "D2_transition_geometry": "simulation/results/compact_v2_mecanum_relief_transition_mechanical_geometry_v1.json",
+    "nominal_mission_torque_time_series": "simulation/results/hardware_runtime_closed_loop_v1.csv"
+  },
+  "source_sha256": {
+    "simulation/results/compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1.json": "e5ccbacf93c22edda4e70cbfd3a96e7dbbf7c8c1dbc3ef5610acd4888e454352",
+    "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1.json": "79cbe340f4115f2ef5bef2a21635e64bb733fb8256410c2b74322925b5be85a0",
+    "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v3.json": "27a2da1fef10ea145f71da89a3d969575541a3da888228d6ad9a93dd0da36a64",
+    "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v3_validation.json": "ec854b9c12f1fa0d3afaec6a7421e4fc5f94155a313a6976cd74e8381a4dded1",
+    "simulation/results/compact_v2_mecanum_relief_transition_mechanical_geometry_v1.json": "4d4c2bca9fa2a752d97cd9f924b17e07cdcaee6e7b3c1e1555c4c0bac1b5c822"
+  },
+  "baseline_torque": {
+    "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+    "per_wheel_peak_torque_nm": {
+      "front_platform_W1": 3.421153362236101,
+      "front_platform_W2": 3.854965386612314,
+      "front_platform_W3": 3.854965386612314,
+      "front_platform_W4": 3.421153362236101,
+      "rear_platform_W1": 3.4211533622361014,
+      "rear_platform_W2": 3.8549653866123137,
+      "rear_platform_W3": 3.8549653866123137,
+      "rear_platform_W4": 3.4211533622361014
+    },
+    "wheel_output_torque_limit_configured": false,
+    "configured_wheel_output_torque_limit_nm": null,
+    "interpretation": "Maximum simulated closed-loop mission traction-demand torque only. It is not a rated, stall, current-limited, transient or verified upper-bound torque. The same full wheel torque is applied to one key-interface group as a conservative load-path placeholder; no split between two sides or faces is credited."
+  },
+  "geometry": {
+    "source_base_geometry_candidate": "compact_v2_mecanum_integral_positive_shear_key_candidate_v1",
+    "latest_root_fillet_candidate": "compact_v2_mecanum_shear_key_root_fillet_candidate_v3",
+    "dimension_state": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+    "relief_transition_parameter_mm": 0.19,
+    "actual_fill_start_q_mm": 0.191,
+    "key_pitch_radius_mm": 35.0,
+    "key_count_per_interface": 9,
+    "key_radial_length_mm": 5.15,
+    "key_tangential_width_mm": 3.15,
+    "male_projection_mm": 1.1,
+    "female_main_mortise_radial_length_mm": 5.1499999999999995,
+    "female_main_mortise_tangential_width_mm": 3.15,
+    "female_main_mortise_depth_mm": 1.0999999999999999,
+    "straight_flank_engagement_below_fill_transition_mm": 0.909,
+    "nominal_side_clearance_per_side_mm": 0.0,
+    "projected_flank_bearing_area_mm2": 4.68135,
+    "root_shear_area_mm2": 16.2225,
+    "rectangular_root_section_modulus_mm3": 8.5168125,
+    "uniform_flank_pressure_centroid_from_root_mm": 0.6455000000000001,
+    "tip_edge_lever_arm_mm": 1.1,
+    "source_root_fillet_radius_mm": 0.175,
+    "source_root_fillet_segments": 4,
+    "note_on_d2_geometry": "D2 is an in-memory anisotropic scaling of the validated R0.175 source coupon (male +0.15 mm radial/tangential and +0.10 mm axial projection); it is not a separately saved or structurally qualified CAD candidate. The source polygon mesh fillet is scaled with the coupon; local curvature and stress concentration are not established by this section model."
+  },
+  "method": {
+    "torque_equilibrium": "T_wheel = n_engaged * F_key * r_pitch",
+    "per_key_force": "F_key = T_wheel / (n_engaged * r_pitch)",
+    "average_projected_flank_pressure": "p_avg = F_key / (key_radial_length * straight_flank_engagement)",
+    "average_root_direct_shear": "tau_avg = F_key / (key_radial_length * key_tangential_width)",
+    "rectangular_root_bending": "sigma_b = F_key * lever_arm / (key_radial_length * key_tangential_width^2 / 6)",
+    "uniform_flank_pressure_centroid": "lever_arm = (q_fill_start + male_projection) / 2",
+    "tip_edge_bound": "lever_arm = male_projection",
+    "nominal_combined_vm_proxy": "sqrt(sigma_b^2 + 3*tau_avg^2); section-average only, not local stress",
+    "units": "N, mm, N/mm\u00b2 = MPa, N\u00b7mm"
+  },
+  "scenario_axes": {
+    "torque_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "engaged_key_counts": [
+      1,
+      2,
+      4,
+      9
+    ],
+    "equal_sharing_within_each_assumed_engagement_count": true,
+    "multipliers_are_not_safety_factors": true,
+    "warning": "The number of engaged keys and equal sharing are sensitivity assumptions. The zero nominal side clearance does not establish simultaneous contact; real load sharing needs tolerance-aware nonlinear contact and compliance."
+  },
+  "per_wheel_nominal_demand": [
+    {
+      "wheel": "front_platform_W1",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.421153362236101,
+      "one_key_force_n": 97.74723892103147,
+      "one_key_average_projected_flank_pressure_mpa": 20.88013904558118,
+      "nine_key_equal_share_force_n": 10.860804324559052,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.32001544950902
+    },
+    {
+      "wheel": "front_platform_W2",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+      "one_key_force_n": 110.14186818892325,
+      "one_key_average_projected_flank_pressure_mpa": 23.52780035436856,
+      "nine_key_equal_share_force_n": 12.237985354324806,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.614200039374284
+    },
+    {
+      "wheel": "front_platform_W3",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+      "one_key_force_n": 110.14186818892325,
+      "one_key_average_projected_flank_pressure_mpa": 23.52780035436856,
+      "nine_key_equal_share_force_n": 12.237985354324806,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.614200039374284
+    },
+    {
+      "wheel": "front_platform_W4",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.421153362236101,
+      "one_key_force_n": 97.74723892103147,
+      "one_key_average_projected_flank_pressure_mpa": 20.88013904558118,
+      "nine_key_equal_share_force_n": 10.860804324559052,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.32001544950902
+    },
+    {
+      "wheel": "rear_platform_W1",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.4211533622361014,
+      "one_key_force_n": 97.74723892103148,
+      "one_key_average_projected_flank_pressure_mpa": 20.880139045581185,
+      "nine_key_equal_share_force_n": 10.860804324559053,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.3200154495090204
+    },
+    {
+      "wheel": "rear_platform_W2",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.8549653866123137,
+      "one_key_force_n": 110.14186818892324,
+      "one_key_average_projected_flank_pressure_mpa": 23.527800354368555,
+      "nine_key_equal_share_force_n": 12.237985354324804,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.6142000393742837
+    },
+    {
+      "wheel": "rear_platform_W3",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.8549653866123137,
+      "one_key_force_n": 110.14186818892324,
+      "one_key_average_projected_flank_pressure_mpa": 23.527800354368555,
+      "nine_key_equal_share_force_n": 12.237985354324804,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.6142000393742837
+    },
+    {
+      "wheel": "rear_platform_W4",
+      "nominal_mission_peak_wheel_output_torque_nm": 3.4211533622361014,
+      "one_key_force_n": 97.74723892103148,
+      "one_key_average_projected_flank_pressure_mpa": 20.880139045581185,
+      "nine_key_equal_share_force_n": 10.860804324559053,
+      "nine_key_equal_share_average_projected_flank_pressure_mpa": 2.3200154495090204
+    }
+  ],
+  "mission_torque_spectrum": {
+    "status": "ONE_SIMULATED_NOMINAL_MISSION_SPECTRUM_EXTRACTED_NOT_LIFE_PREDICTION",
+    "source_csv": "simulation/results/hardware_runtime_closed_loop_v1.csv",
+    "source_csv_sha256": "5f610916997bf94d67e77403466a539b34a72b62eddf72ce49302cbb50b35eff",
+    "mission": "nominal_full_closed_loop_mission",
+    "full_mission_logged_rows": 919,
+    "full_mission_start_time_s": 0.24,
+    "full_mission_end_time_s": 18.6,
+    "full_mission_row_interval_s": 0.02,
+    "torque_channels_are_sparse": true,
+    "interpretation": "Torque-channel entries are only recorded in the active drive segment (TRANSPORT). Blank values in other phases are not replaced with zero. This is one synthetic software mission, not a measured hardware duty cycle or lifetime spectrum.",
+    "wheels": {
+      "front_platform_W1": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.421153362236101,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8365949733418611,
+        "rms_torque_nm": 1.1743517223133935,
+        "turning_point_count_after_zero_noise_cleanup": 55,
+        "rainflow_cycle_count_equivalent": 27.0,
+        "rainflow_full_cycles": 25,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 10.0,
+          "0.05-0.10": 9.0,
+          "0.10-0.25": 4.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.000413360994110365,
+            "mean": 0.1164462506804392,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.011810314117439,
+            "one_key_average_flank_pressure_range_mpa": 0.002522843649254809,
+            "one_key_nominal_root_shear_range_mpa": 0.0007280205959278163,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0008951186565169627
+          },
+          {
+            "range": 0.005630523461031184,
+            "mean": 0.04851831401997469,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.16087209888660525,
+            "one_key_average_flank_pressure_range_mpa": 0.03436446727687638,
+            "one_key_nominal_root_shear_range_mpa": 0.009916603414184327,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.012192700007344731
+          },
+          {
+            "range": 0.05854450792670782,
+            "mean": 0.04660899343321559,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6727002264773663,
+            "one_key_average_flank_pressure_range_mpa": 0.35731150767991415,
+            "one_key_nominal_root_shear_range_mpa": 0.10310989221620381,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1267760674772563
+          },
+          {
+            "range": 0.007303063957622473,
+            "mean": 0.041247832292871295,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.20865897021778493,
+            "one_key_average_flank_pressure_range_mpa": 0.04457239262558555,
+            "one_key_nominal_root_shear_range_mpa": 0.012862319014811831,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.015814527474401974
+          },
+          {
+            "range": 0.08890152573580677,
+            "mean": 0.05543780100407455,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5400435924516223,
+            "one_key_average_flank_pressure_range_mpa": 0.5425878416379083,
+            "one_key_nominal_root_shear_range_mpa": 0.15657534858693928,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.192513119072132
+          },
+          {
+            "range": 0.0262446964988976,
+            "mean": 1.08277112754996,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7498484713970743,
+            "one_key_average_flank_pressure_range_mpa": 0.16017782720733856,
+            "one_key_nominal_root_shear_range_mpa": 0.04622274442268912,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.056831964809230154
+          },
+          {
+            "range": 0.08796578439741576,
+            "mean": 1.1205915134378839,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5133081256404504,
+            "one_key_average_flank_pressure_range_mpa": 0.536876782475237,
+            "one_key_nominal_root_shear_range_mpa": 0.15492730008571123,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1904868042006221
+          },
+          {
+            "range": 0.11489825087998429,
+            "mean": 1.120339928004368,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.282807167999551,
+            "one_key_average_flank_pressure_range_mpa": 0.7012522387771799,
+            "one_key_nominal_root_shear_range_mpa": 0.20236136033284335,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2488081106568579
+          },
+          {
+            "range": 0.06785964104063513,
+            "mean": 1.1172771994095283,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9388468868752893,
+            "one_key_average_flank_pressure_range_mpa": 0.4141640524368589,
+            "one_key_nominal_root_shear_range_mpa": 0.11951591227463641,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1469476597586244
+          },
+          {
+            "range": 0.01563426317820238,
+            "mean": 0.9145435679772065,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.44669323366292507,
+            "one_key_average_flank_pressure_range_mpa": 0.09541974722311407,
+            "one_key_nominal_root_shear_range_mpa": 0.027535412770098633,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03385544560590223
+          },
+          {
+            "range": 0.06820646946596998,
+            "mean": 0.8231279786116998,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.948756270456285,
+            "one_key_average_flank_pressure_range_mpa": 0.41628083148157796,
+            "one_key_nominal_root_shear_range_mpa": 0.12012675422754107,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.14769870448357672
+          },
+          {
+            "range": 0.054493303915365665,
+            "mean": 0.8346513484527229,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.556951540439019,
+            "one_key_average_flank_pressure_range_mpa": 0.3325860148117571,
+            "one_key_nominal_root_shear_range_mpa": 0.09597482141710705,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.11800332804712878
+          },
+          {
+            "range": 0.01230109311690808,
+            "mean": 0.834753783913424,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.35145980334023086,
+            "one_key_average_flank_pressure_range_mpa": 0.07507659186777978,
+            "one_key_nominal_root_shear_range_mpa": 0.021664959367559307,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.026637583374780064
+          },
+          {
+            "range": 0.22620122944667276,
+            "mean": 0.8331178269610138,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.462892269904936,
+            "one_key_average_flank_pressure_range_mpa": 1.3805616477949598,
+            "one_key_nominal_root_shear_range_mpa": 0.398390646935117,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.4898307858983201
+          },
+          {
+            "range": 0.05701388473575164,
+            "mean": 0.5981975116488856,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6289681353071896,
+            "one_key_average_flank_pressure_range_mpa": 0.34796973849577356,
+            "one_key_nominal_root_shear_range_mpa": 0.10041412453735181,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12346155693116304
+          },
+          {
+            "range": 0.015049332006872973,
+            "mean": 0.4861513154370434,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4299809144820849,
+            "one_key_average_flank_pressure_range_mpa": 0.09184976865265039,
+            "one_key_nominal_root_shear_range_mpa": 0.02650521895405054,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03258879778064691
+          },
+          {
+            "range": 0.09461542243421389,
+            "mean": 0.5171391782924537,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.703297783834683,
+            "one_key_average_flank_pressure_range_mpa": 0.5774611562550723,
+            "one_key_nominal_root_shear_range_mpa": 0.16663879080503516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.20488636088504802
+          },
+          {
+            "range": 0.011071527203132314,
+            "mean": 0.45293038067678143,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.31632934866092327,
+            "one_key_average_flank_pressure_range_mpa": 0.06757224917191051,
+            "one_key_nominal_root_shear_range_mpa": 0.019499420475322746,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0239750017463254
+          },
+          {
+            "range": 0.12821365386142797,
+            "mean": 0.49819163384530607,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.663247253183656,
+            "one_key_average_flank_pressure_range_mpa": 0.7825194128154604,
+            "one_key_nominal_root_shear_range_mpa": 0.2258127448410329,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2776421462759747
+          },
+          {
+            "range": 0.019045143597116287,
+            "mean": 0.40288108613812024,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5441469599176082,
+            "one_key_average_flank_pressure_range_mpa": 0.1162371879730437,
+            "one_key_nominal_root_shear_range_mpa": 0.0335427313865069,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.041241586876171826
+          },
+          {
+            "range": 0.0975531709324512,
+            "mean": 0.3912561097806925,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.7872334552128915,
+            "one_key_average_flank_pressure_range_mpa": 0.5953909567139589,
+            "one_key_nominal_root_shear_range_mpa": 0.1718128189374567,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21124795166500632
+          },
+          {
+            "range": 0.1153508744928482,
+            "mean": 0.3363712715379587,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.295739271224234,
+            "one_key_average_flank_pressure_range_mpa": 0.7040147118297572,
+            "one_key_nominal_root_shear_range_mpa": 0.20315853112801566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.24978825112977926
+          },
+          {
+            "range": 0.3760073424822558,
+            "mean": 0.3879392190434129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 10.74306692806445,
+            "one_key_average_flank_pressure_range_mpa": 2.294865141052143,
+            "one_key_nominal_root_shear_range_mpa": 0.6622325121321899,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.8142306411072926
+          },
+          {
+            "range": 0.029427237683079033,
+            "mean": 0.2573727649370783,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.8407782195165437,
+            "one_key_average_flank_pressure_range_mpa": 0.17960165753821947,
+            "one_key_nominal_root_shear_range_mpa": 0.05182790688960048,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06372364551854687
+          },
+          {
+            "range": 1.179784696576181,
+            "mean": 0.6652415097719597,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 33.708134187890884,
+            "one_key_average_flank_pressure_range_mpa": 7.200515703352854,
+            "one_key_nominal_root_shear_range_mpa": 2.077863102967538,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.554782158029611
+          },
+          {
+            "range": 3.421153362236101,
+            "mean": 1.7105766811180505,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.74723892103147,
+            "one_key_average_flank_pressure_range_mpa": 20.88013904558118,
+            "one_key_nominal_root_shear_range_mpa": 6.025411553153427,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.4083869667819755
+          },
+          {
+            "range": 3.4184166587163163,
+            "mean": 1.7119450328779429,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.66904739189475,
+            "one_key_average_flank_pressure_range_mpa": 20.863436271993066,
+            "one_key_nominal_root_shear_range_mpa": 6.020591609917999,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.4024607318134645
+          },
+          {
+            "range": 1.5460641325313158,
+            "mean": 0.7757687697854428,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 44.17326092946617,
+            "one_key_average_flank_pressure_range_mpa": 9.436009042149415,
+            "one_key_nominal_root_shear_range_mpa": 2.722962609305974,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.347947360584774
+          },
+          {
+            "range": 0.7092919059908118,
+            "mean": 1.194154883055695,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 20.26548302830891,
+            "one_key_average_flank_pressure_range_mpa": 4.328982671303985,
+            "one_key_nominal_root_shear_range_mpa": 1.24922071371915,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.5359466108680215
+          }
+        ]
+      },
+      "front_platform_W2": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.854965386612314,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8764059310394596,
+        "rms_torque_nm": 1.2876127044452448,
+        "turning_point_count_after_zero_noise_cleanup": 51,
+        "rainflow_cycle_count_equivalent": 25.0,
+        "rainflow_full_cycles": 23,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 8.0,
+          "0.05-0.10": 7.0,
+          "0.10-0.25": 6.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.03254407920061336,
+            "mean": 0.13316473281121285,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9298308343032389,
+            "one_key_average_flank_pressure_range_mpa": 0.19862450667077636,
+            "one_key_nominal_root_shear_range_mpa": 0.057317357639281176,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07047305591648763
+          },
+          {
+            "range": 0.01663113203398714,
+            "mean": 0.04218126007224167,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.47517520097106114,
+            "one_key_average_flank_pressure_range_mpa": 0.10150388263450952,
+            "one_key_nominal_root_shear_range_mpa": 0.02929112041738703,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03601412996080634
+          },
+          {
+            "range": 0.020438699790740887,
+            "mean": 0.02453466700662944,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5839628511640254,
+            "one_key_average_flank_pressure_range_mpa": 0.12474240361520188,
+            "one_key_nominal_root_shear_range_mpa": 0.03599709361467254,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.044259283672897394
+          },
+          {
+            "range": 0.02789178054295022,
+            "mean": 0.04004492109288603,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7969080155128635,
+            "one_key_average_flank_pressure_range_mpa": 0.17023038557528564,
+            "one_key_nominal_root_shear_range_mpa": 0.04912362555172529,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06039866722597843
+          },
+          {
+            "range": 0.07730923622855398,
+            "mean": 0.04731228997368893,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.2088353208158282,
+            "one_key_average_flank_pressure_range_mpa": 0.47183725224899403,
+            "one_key_nominal_root_shear_range_mpa": 0.1361587499347097,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.16741042491972405
+          },
+          {
+            "range": 0.05583062064241828,
+            "mean": 1.0178461810759758,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5951605897833794,
+            "one_key_average_flank_pressure_range_mpa": 0.34074798717963395,
+            "one_key_nominal_root_shear_range_mpa": 0.0983301334432658,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12089924026214871
+          },
+          {
+            "range": 0.004093862485893274,
+            "mean": 0.9692257915742953,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.11696749959695067,
+            "one_key_average_flank_pressure_range_mpa": 0.02498584801327623,
+            "one_key_nominal_root_shear_range_mpa": 0.007210201855259711,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.00886511485251456
+          },
+          {
+            "range": 0.20898255141859634,
+            "mean": 1.0412339534661725,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.970930040531324,
+            "one_key_average_flank_pressure_range_mpa": 1.2754718276846047,
+            "one_key_nominal_root_shear_range_mpa": 0.36806472741755736,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.45254434580577774
+          },
+          {
+            "range": 0.01600520991065313,
+            "mean": 0.91803464573118,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4572917117329465,
+            "one_key_average_flank_pressure_range_mpa": 0.09768372621849392,
+            "one_key_nominal_root_shear_range_mpa": 0.028188732423051102,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03465871767443712
+          },
+          {
+            "range": 0.06953652336526961,
+            "mean": 0.8390101540532273,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9867578104362744,
+            "one_key_average_flank_pressure_range_mpa": 0.4243984770282663,
+            "one_key_nominal_root_shear_range_mpa": 0.12246927479958541,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.15057888930120455
+          },
+          {
+            "range": 0.18105375917757272,
+            "mean": 0.8599907744427359,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.172964547930649,
+            "one_key_average_flank_pressure_range_mpa": 1.1050155506276285,
+            "one_key_nominal_root_shear_range_mpa": 0.3188759160382585,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.39206553105275405
+          },
+          {
+            "range": 0.10076788821547134,
+            "mean": 0.8040380243640459,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.879082520442038,
+            "one_key_average_flank_pressure_range_mpa": 0.615011165677003,
+            "one_key_nominal_root_shear_range_mpa": 0.17747465066679227,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21820930858174176
+          },
+          {
+            "range": 0.05590061168350624,
+            "mean": 0.5310323422615382,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.597160333814464,
+            "one_key_average_flank_pressure_range_mpa": 0.3411751596899322,
+            "one_key_nominal_root_shear_range_mpa": 0.098453403224809,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12105080339355088
+          },
+          {
+            "range": 0.03418709622375671,
+            "mean": 0.5926619318830667,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9767741778216203,
+            "one_key_average_flank_pressure_range_mpa": 0.20865224301144336,
+            "one_key_nominal_root_shear_range_mpa": 0.060211075840445084,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07403095134287105
+          },
+          {
+            "range": 0.2155213478502016,
+            "mean": 0.5975724322399385,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.157752795720046,
+            "one_key_average_flank_pressure_range_mpa": 1.3153797079304144,
+            "one_key_nominal_root_shear_range_mpa": 0.37958100143134815,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.46670387890273385
+          },
+          {
+            "range": 0.006818008464858805,
+            "mean": 0.32803538601297627,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.1948002418531087,
+            "one_key_average_flank_pressure_range_mpa": 0.041611979846221434,
+            "one_key_nominal_root_shear_range_mpa": 0.012008028469909613,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01476415690919363
+          },
+          {
+            "range": 0.11001916519708704,
+            "mean": 0.30501251549150965,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.1434047199167727,
+            "one_key_average_flank_pressure_range_mpa": 0.6714739807783594,
+            "one_key_nominal_root_shear_range_mpa": 0.19376820588175514,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.23824262266032945
+          },
+          {
+            "range": 0.09087509992564952,
+            "mean": 0.43539161789264313,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.596431426447129,
+            "one_key_average_flank_pressure_range_mpa": 0.5546330495363793,
+            "one_key_nominal_root_shear_range_mpa": 0.16005125143764087,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1967868243866613
+          },
+          {
+            "range": 0.2721146003896977,
+            "mean": 0.3830980163633104,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 7.774702868277078,
+            "one_key_average_flank_pressure_range_mpa": 1.660782224844773,
+            "one_key_nominal_root_shear_range_mpa": 0.47925429916949164,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.5892545716455369
+          },
+          {
+            "range": 0.08303049242007216,
+            "mean": 0.3249433259934824,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.3722997834306327,
+            "one_key_average_flank_pressure_range_mpa": 0.5067554836597632,
+            "one_key_nominal_root_shear_range_mpa": 0.1462351538561031,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1797996034554563
+          },
+          {
+            "range": 0.06400797137252245,
+            "mean": 0.3032794208940146,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.82879918207207,
+            "one_key_average_flank_pressure_range_mpa": 0.3906563666617685,
+            "one_key_nominal_root_shear_range_mpa": 0.11273226580811034,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.13860700491263853
+          },
+          {
+            "range": 0.18627196600999674,
+            "mean": 0.28880532466955294,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.322056171714192,
+            "one_key_average_flank_pressure_range_mpa": 1.1368635482743636,
+            "one_key_nominal_root_shear_range_mpa": 0.32806633821631637,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.40336537394025185
+          },
+          {
+            "range": 1.0403481780499417,
+            "mean": 0.6503822511837176,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 29.724233658569762,
+            "one_key_average_flank_pressure_range_mpa": 6.349500391675427,
+            "one_key_nominal_root_shear_range_mpa": 1.8322843987406234,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.252837294070614
+          },
+          {
+            "range": 3.854965386612314,
+            "mean": 1.927482693306157,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.14186818892325,
+            "one_key_average_flank_pressure_range_mpa": 23.52780035436856,
+            "one_key_nominal_root_shear_range_mpa": 6.789450959403498,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.347791608180874
+          },
+          {
+            "range": 3.8542410122082083,
+            "mean": 1.92784488050821,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.12117177737738,
+            "one_key_average_flank_pressure_range_mpa": 23.5233793195077,
+            "one_key_nominal_root_shear_range_mpa": 6.788175175057937,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.346223000952188
+          },
+          {
+            "range": 1.4683501178291851,
+            "mean": 0.7348994333186984,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 41.95286050940529,
+            "one_key_average_flank_pressure_range_mpa": 8.961701327481451,
+            "one_key_nominal_root_shear_range_mpa": 2.58609095450179,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.179660402154106
+          },
+          {
+            "range": 0.6719028091302969,
+            "mean": 1.1331230876681426,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 19.19722311800848,
+            "one_key_average_flank_pressure_range_mpa": 4.100787832144249,
+            "one_key_nominal_root_shear_range_mpa": 1.1833702029901976,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.4549818400574717
+          }
+        ]
+      },
+      "front_platform_W3": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.854965386612314,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8764059310394596,
+        "rms_torque_nm": 1.2876127044452448,
+        "turning_point_count_after_zero_noise_cleanup": 51,
+        "rainflow_cycle_count_equivalent": 25.0,
+        "rainflow_full_cycles": 23,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 8.0,
+          "0.05-0.10": 7.0,
+          "0.10-0.25": 6.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.03254407920061336,
+            "mean": 0.13316473281121285,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9298308343032389,
+            "one_key_average_flank_pressure_range_mpa": 0.19862450667077636,
+            "one_key_nominal_root_shear_range_mpa": 0.057317357639281176,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07047305591648763
+          },
+          {
+            "range": 0.01663113203398714,
+            "mean": 0.04218126007224167,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.47517520097106114,
+            "one_key_average_flank_pressure_range_mpa": 0.10150388263450952,
+            "one_key_nominal_root_shear_range_mpa": 0.02929112041738703,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03601412996080634
+          },
+          {
+            "range": 0.020438699790740887,
+            "mean": 0.02453466700662944,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5839628511640254,
+            "one_key_average_flank_pressure_range_mpa": 0.12474240361520188,
+            "one_key_nominal_root_shear_range_mpa": 0.03599709361467254,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.044259283672897394
+          },
+          {
+            "range": 0.02789178054295022,
+            "mean": 0.04004492109288603,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7969080155128635,
+            "one_key_average_flank_pressure_range_mpa": 0.17023038557528564,
+            "one_key_nominal_root_shear_range_mpa": 0.04912362555172529,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06039866722597843
+          },
+          {
+            "range": 0.07730923622855398,
+            "mean": 0.04731228997368893,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.2088353208158282,
+            "one_key_average_flank_pressure_range_mpa": 0.47183725224899403,
+            "one_key_nominal_root_shear_range_mpa": 0.1361587499347097,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.16741042491972405
+          },
+          {
+            "range": 0.05583062064241828,
+            "mean": 1.0178461810759758,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5951605897833794,
+            "one_key_average_flank_pressure_range_mpa": 0.34074798717963395,
+            "one_key_nominal_root_shear_range_mpa": 0.0983301334432658,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12089924026214871
+          },
+          {
+            "range": 0.004093862485893274,
+            "mean": 0.9692257915742953,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.11696749959695067,
+            "one_key_average_flank_pressure_range_mpa": 0.02498584801327623,
+            "one_key_nominal_root_shear_range_mpa": 0.007210201855259711,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.00886511485251456
+          },
+          {
+            "range": 0.20898255141859634,
+            "mean": 1.0412339534661725,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.970930040531324,
+            "one_key_average_flank_pressure_range_mpa": 1.2754718276846047,
+            "one_key_nominal_root_shear_range_mpa": 0.36806472741755736,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.45254434580577774
+          },
+          {
+            "range": 0.01600520991065313,
+            "mean": 0.91803464573118,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4572917117329465,
+            "one_key_average_flank_pressure_range_mpa": 0.09768372621849392,
+            "one_key_nominal_root_shear_range_mpa": 0.028188732423051102,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03465871767443712
+          },
+          {
+            "range": 0.06953652336526961,
+            "mean": 0.8390101540532273,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9867578104362744,
+            "one_key_average_flank_pressure_range_mpa": 0.4243984770282663,
+            "one_key_nominal_root_shear_range_mpa": 0.12246927479958541,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.15057888930120455
+          },
+          {
+            "range": 0.18105375917757272,
+            "mean": 0.8599907744427359,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.172964547930649,
+            "one_key_average_flank_pressure_range_mpa": 1.1050155506276285,
+            "one_key_nominal_root_shear_range_mpa": 0.3188759160382585,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.39206553105275405
+          },
+          {
+            "range": 0.10076788821547134,
+            "mean": 0.8040380243640459,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.879082520442038,
+            "one_key_average_flank_pressure_range_mpa": 0.615011165677003,
+            "one_key_nominal_root_shear_range_mpa": 0.17747465066679227,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21820930858174176
+          },
+          {
+            "range": 0.05590061168350624,
+            "mean": 0.5310323422615382,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.597160333814464,
+            "one_key_average_flank_pressure_range_mpa": 0.3411751596899322,
+            "one_key_nominal_root_shear_range_mpa": 0.098453403224809,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12105080339355088
+          },
+          {
+            "range": 0.03418709622375671,
+            "mean": 0.5926619318830667,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9767741778216203,
+            "one_key_average_flank_pressure_range_mpa": 0.20865224301144336,
+            "one_key_nominal_root_shear_range_mpa": 0.060211075840445084,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07403095134287105
+          },
+          {
+            "range": 0.2155213478502016,
+            "mean": 0.5975724322399385,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.157752795720046,
+            "one_key_average_flank_pressure_range_mpa": 1.3153797079304144,
+            "one_key_nominal_root_shear_range_mpa": 0.37958100143134815,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.46670387890273385
+          },
+          {
+            "range": 0.006818008464858805,
+            "mean": 0.32803538601297627,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.1948002418531087,
+            "one_key_average_flank_pressure_range_mpa": 0.041611979846221434,
+            "one_key_nominal_root_shear_range_mpa": 0.012008028469909613,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01476415690919363
+          },
+          {
+            "range": 0.11001916519708704,
+            "mean": 0.30501251549150965,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.1434047199167727,
+            "one_key_average_flank_pressure_range_mpa": 0.6714739807783594,
+            "one_key_nominal_root_shear_range_mpa": 0.19376820588175514,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.23824262266032945
+          },
+          {
+            "range": 0.09087509992564952,
+            "mean": 0.43539161789264313,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.596431426447129,
+            "one_key_average_flank_pressure_range_mpa": 0.5546330495363793,
+            "one_key_nominal_root_shear_range_mpa": 0.16005125143764087,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1967868243866613
+          },
+          {
+            "range": 0.2721146003896977,
+            "mean": 0.3830980163633104,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 7.774702868277078,
+            "one_key_average_flank_pressure_range_mpa": 1.660782224844773,
+            "one_key_nominal_root_shear_range_mpa": 0.47925429916949164,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.5892545716455369
+          },
+          {
+            "range": 0.08303049242007216,
+            "mean": 0.3249433259934824,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.3722997834306327,
+            "one_key_average_flank_pressure_range_mpa": 0.5067554836597632,
+            "one_key_nominal_root_shear_range_mpa": 0.1462351538561031,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1797996034554563
+          },
+          {
+            "range": 0.06400797137252245,
+            "mean": 0.3032794208940146,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.82879918207207,
+            "one_key_average_flank_pressure_range_mpa": 0.3906563666617685,
+            "one_key_nominal_root_shear_range_mpa": 0.11273226580811034,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.13860700491263853
+          },
+          {
+            "range": 0.18627196600999674,
+            "mean": 0.28880532466955294,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.322056171714192,
+            "one_key_average_flank_pressure_range_mpa": 1.1368635482743636,
+            "one_key_nominal_root_shear_range_mpa": 0.32806633821631637,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.40336537394025185
+          },
+          {
+            "range": 1.0403481780499417,
+            "mean": 0.6503822511837176,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 29.724233658569762,
+            "one_key_average_flank_pressure_range_mpa": 6.349500391675427,
+            "one_key_nominal_root_shear_range_mpa": 1.8322843987406234,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.252837294070614
+          },
+          {
+            "range": 3.854965386612314,
+            "mean": 1.927482693306157,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.14186818892325,
+            "one_key_average_flank_pressure_range_mpa": 23.52780035436856,
+            "one_key_nominal_root_shear_range_mpa": 6.789450959403498,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.347791608180874
+          },
+          {
+            "range": 3.8542410122082083,
+            "mean": 1.92784488050821,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.12117177737738,
+            "one_key_average_flank_pressure_range_mpa": 23.5233793195077,
+            "one_key_nominal_root_shear_range_mpa": 6.788175175057937,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.346223000952188
+          },
+          {
+            "range": 1.4683501178291851,
+            "mean": 0.7348994333186984,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 41.95286050940529,
+            "one_key_average_flank_pressure_range_mpa": 8.961701327481451,
+            "one_key_nominal_root_shear_range_mpa": 2.58609095450179,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.179660402154106
+          },
+          {
+            "range": 0.6719028091302969,
+            "mean": 1.1331230876681426,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 19.19722311800848,
+            "one_key_average_flank_pressure_range_mpa": 4.100787832144249,
+            "one_key_nominal_root_shear_range_mpa": 1.1833702029901976,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.4549818400574717
+          }
+        ]
+      },
+      "front_platform_W4": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.421153362236101,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8365949733418611,
+        "rms_torque_nm": 1.1743517223133935,
+        "turning_point_count_after_zero_noise_cleanup": 55,
+        "rainflow_cycle_count_equivalent": 27.0,
+        "rainflow_full_cycles": 25,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 10.0,
+          "0.05-0.10": 9.0,
+          "0.10-0.25": 4.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.000413360994110365,
+            "mean": 0.1164462506804392,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.011810314117439,
+            "one_key_average_flank_pressure_range_mpa": 0.002522843649254809,
+            "one_key_nominal_root_shear_range_mpa": 0.0007280205959278163,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0008951186565169627
+          },
+          {
+            "range": 0.005630523461031184,
+            "mean": 0.04851831401997469,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.16087209888660525,
+            "one_key_average_flank_pressure_range_mpa": 0.03436446727687638,
+            "one_key_nominal_root_shear_range_mpa": 0.009916603414184327,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.012192700007344731
+          },
+          {
+            "range": 0.05854450792670782,
+            "mean": 0.04660899343321559,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6727002264773663,
+            "one_key_average_flank_pressure_range_mpa": 0.35731150767991415,
+            "one_key_nominal_root_shear_range_mpa": 0.10310989221620381,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1267760674772563
+          },
+          {
+            "range": 0.00730306395762248,
+            "mean": 0.041247832292871295,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.20865897021778515,
+            "one_key_average_flank_pressure_range_mpa": 0.0445723926255856,
+            "one_key_nominal_root_shear_range_mpa": 0.012862319014811845,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.015814527474401995
+          },
+          {
+            "range": 0.08890152573580677,
+            "mean": 0.05543780100407455,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5400435924516223,
+            "one_key_average_flank_pressure_range_mpa": 0.5425878416379083,
+            "one_key_nominal_root_shear_range_mpa": 0.15657534858693928,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.192513119072132
+          },
+          {
+            "range": 0.0262446964988976,
+            "mean": 1.08277112754996,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7498484713970743,
+            "one_key_average_flank_pressure_range_mpa": 0.16017782720733856,
+            "one_key_nominal_root_shear_range_mpa": 0.04622274442268912,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.056831964809230154
+          },
+          {
+            "range": 0.08796578439741576,
+            "mean": 1.1205915134378839,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5133081256404504,
+            "one_key_average_flank_pressure_range_mpa": 0.536876782475237,
+            "one_key_nominal_root_shear_range_mpa": 0.15492730008571123,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1904868042006221
+          },
+          {
+            "range": 0.11489825087998429,
+            "mean": 1.120339928004368,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.282807167999551,
+            "one_key_average_flank_pressure_range_mpa": 0.7012522387771799,
+            "one_key_nominal_root_shear_range_mpa": 0.20236136033284335,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2488081106568579
+          },
+          {
+            "range": 0.06785964104063513,
+            "mean": 1.1172771994095283,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9388468868752893,
+            "one_key_average_flank_pressure_range_mpa": 0.4141640524368589,
+            "one_key_nominal_root_shear_range_mpa": 0.11951591227463641,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1469476597586244
+          },
+          {
+            "range": 0.01563426317820238,
+            "mean": 0.9145435679772065,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.44669323366292507,
+            "one_key_average_flank_pressure_range_mpa": 0.09541974722311407,
+            "one_key_nominal_root_shear_range_mpa": 0.027535412770098633,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03385544560590223
+          },
+          {
+            "range": 0.06820646946596998,
+            "mean": 0.8231279786116998,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.948756270456285,
+            "one_key_average_flank_pressure_range_mpa": 0.41628083148157796,
+            "one_key_nominal_root_shear_range_mpa": 0.12012675422754107,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.14769870448357672
+          },
+          {
+            "range": 0.054493303915365665,
+            "mean": 0.8346513484527229,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.556951540439019,
+            "one_key_average_flank_pressure_range_mpa": 0.3325860148117571,
+            "one_key_nominal_root_shear_range_mpa": 0.09597482141710705,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.11800332804712878
+          },
+          {
+            "range": 0.01230109311690808,
+            "mean": 0.834753783913424,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.35145980334023086,
+            "one_key_average_flank_pressure_range_mpa": 0.07507659186777978,
+            "one_key_nominal_root_shear_range_mpa": 0.021664959367559307,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.026637583374780064
+          },
+          {
+            "range": 0.22620122944667276,
+            "mean": 0.8331178269610138,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.462892269904936,
+            "one_key_average_flank_pressure_range_mpa": 1.3805616477949598,
+            "one_key_nominal_root_shear_range_mpa": 0.398390646935117,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.4898307858983201
+          },
+          {
+            "range": 0.05701388473575164,
+            "mean": 0.5981975116488856,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6289681353071896,
+            "one_key_average_flank_pressure_range_mpa": 0.34796973849577356,
+            "one_key_nominal_root_shear_range_mpa": 0.10041412453735181,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12346155693116304
+          },
+          {
+            "range": 0.015049332006872973,
+            "mean": 0.4861513154370434,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4299809144820849,
+            "one_key_average_flank_pressure_range_mpa": 0.09184976865265039,
+            "one_key_nominal_root_shear_range_mpa": 0.02650521895405054,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03258879778064691
+          },
+          {
+            "range": 0.09461542243421389,
+            "mean": 0.5171391782924537,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.703297783834683,
+            "one_key_average_flank_pressure_range_mpa": 0.5774611562550723,
+            "one_key_nominal_root_shear_range_mpa": 0.16663879080503516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.20488636088504802
+          },
+          {
+            "range": 0.011071527203132314,
+            "mean": 0.45293038067678143,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.31632934866092327,
+            "one_key_average_flank_pressure_range_mpa": 0.06757224917191051,
+            "one_key_nominal_root_shear_range_mpa": 0.019499420475322746,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0239750017463254
+          },
+          {
+            "range": 0.12821365386142797,
+            "mean": 0.49819163384530607,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.663247253183656,
+            "one_key_average_flank_pressure_range_mpa": 0.7825194128154604,
+            "one_key_nominal_root_shear_range_mpa": 0.2258127448410329,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2776421462759747
+          },
+          {
+            "range": 0.019045143597116287,
+            "mean": 0.40288108613812024,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5441469599176082,
+            "one_key_average_flank_pressure_range_mpa": 0.1162371879730437,
+            "one_key_nominal_root_shear_range_mpa": 0.0335427313865069,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.041241586876171826
+          },
+          {
+            "range": 0.0975531709324512,
+            "mean": 0.3912561097806925,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.7872334552128915,
+            "one_key_average_flank_pressure_range_mpa": 0.5953909567139589,
+            "one_key_nominal_root_shear_range_mpa": 0.1718128189374567,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21124795166500632
+          },
+          {
+            "range": 0.1153508744928482,
+            "mean": 0.3363712715379587,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.295739271224234,
+            "one_key_average_flank_pressure_range_mpa": 0.7040147118297572,
+            "one_key_nominal_root_shear_range_mpa": 0.20315853112801566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.24978825112977926
+          },
+          {
+            "range": 0.3760073424822558,
+            "mean": 0.3879392190434129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 10.74306692806445,
+            "one_key_average_flank_pressure_range_mpa": 2.294865141052143,
+            "one_key_nominal_root_shear_range_mpa": 0.6622325121321899,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.8142306411072926
+          },
+          {
+            "range": 0.029427237683079033,
+            "mean": 0.2573727649370783,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.8407782195165437,
+            "one_key_average_flank_pressure_range_mpa": 0.17960165753821947,
+            "one_key_nominal_root_shear_range_mpa": 0.05182790688960048,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06372364551854687
+          },
+          {
+            "range": 1.179784696576181,
+            "mean": 0.6652415097719597,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 33.708134187890884,
+            "one_key_average_flank_pressure_range_mpa": 7.200515703352854,
+            "one_key_nominal_root_shear_range_mpa": 2.077863102967538,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.554782158029611
+          },
+          {
+            "range": 3.421153362236101,
+            "mean": 1.7105766811180505,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.74723892103147,
+            "one_key_average_flank_pressure_range_mpa": 20.88013904558118,
+            "one_key_nominal_root_shear_range_mpa": 6.025411553153427,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.4083869667819755
+          },
+          {
+            "range": 3.4184166587163163,
+            "mean": 1.7119450328779429,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.66904739189475,
+            "one_key_average_flank_pressure_range_mpa": 20.863436271993066,
+            "one_key_nominal_root_shear_range_mpa": 6.020591609917999,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.4024607318134645
+          },
+          {
+            "range": 1.5460641325313158,
+            "mean": 0.7757687697854428,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 44.17326092946617,
+            "one_key_average_flank_pressure_range_mpa": 9.436009042149415,
+            "one_key_nominal_root_shear_range_mpa": 2.722962609305974,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.347947360584774
+          },
+          {
+            "range": 0.7092919059908118,
+            "mean": 1.194154883055695,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 20.26548302830891,
+            "one_key_average_flank_pressure_range_mpa": 4.328982671303985,
+            "one_key_nominal_root_shear_range_mpa": 1.24922071371915,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.5359466108680215
+          }
+        ]
+      },
+      "rear_platform_W1": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.4211533622361014,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8365949733418611,
+        "rms_torque_nm": 1.1743517223133935,
+        "turning_point_count_after_zero_noise_cleanup": 55,
+        "rainflow_cycle_count_equivalent": 27.0,
+        "rainflow_full_cycles": 25,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 10.0,
+          "0.05-0.10": 9.0,
+          "0.10-0.25": 4.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.000413360994110365,
+            "mean": 0.1164462506804392,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.011810314117439,
+            "one_key_average_flank_pressure_range_mpa": 0.002522843649254809,
+            "one_key_nominal_root_shear_range_mpa": 0.0007280205959278163,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0008951186565169627
+          },
+          {
+            "range": 0.005630523461031177,
+            "mean": 0.04851831401997468,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.16087209888660506,
+            "one_key_average_flank_pressure_range_mpa": 0.03436446727687634,
+            "one_key_nominal_root_shear_range_mpa": 0.009916603414184315,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.012192700007344716
+          },
+          {
+            "range": 0.05854450792670782,
+            "mean": 0.04660899343321559,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6727002264773663,
+            "one_key_average_flank_pressure_range_mpa": 0.35731150767991415,
+            "one_key_nominal_root_shear_range_mpa": 0.10310989221620381,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1267760674772563
+          },
+          {
+            "range": 0.007303063957622466,
+            "mean": 0.04124783229287129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.20865897021778473,
+            "one_key_average_flank_pressure_range_mpa": 0.04457239262558551,
+            "one_key_nominal_root_shear_range_mpa": 0.012862319014811819,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01581452747440196
+          },
+          {
+            "range": 0.08890152573580674,
+            "mean": 0.055437801004074534,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5400435924516214,
+            "one_key_average_flank_pressure_range_mpa": 0.5425878416379082,
+            "one_key_nominal_root_shear_range_mpa": 0.15657534858693922,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.19251311907213195
+          },
+          {
+            "range": 0.0262446964988976,
+            "mean": 1.08277112754996,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7498484713970743,
+            "one_key_average_flank_pressure_range_mpa": 0.16017782720733856,
+            "one_key_nominal_root_shear_range_mpa": 0.04622274442268912,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.056831964809230154
+          },
+          {
+            "range": 0.08796578439741576,
+            "mean": 1.1205915134378839,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5133081256404504,
+            "one_key_average_flank_pressure_range_mpa": 0.536876782475237,
+            "one_key_nominal_root_shear_range_mpa": 0.15492730008571123,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1904868042006221
+          },
+          {
+            "range": 0.11489825087998429,
+            "mean": 1.120339928004368,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.282807167999551,
+            "one_key_average_flank_pressure_range_mpa": 0.7012522387771799,
+            "one_key_nominal_root_shear_range_mpa": 0.20236136033284335,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2488081106568579
+          },
+          {
+            "range": 0.06785964104063513,
+            "mean": 1.1172771994095283,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9388468868752893,
+            "one_key_average_flank_pressure_range_mpa": 0.4141640524368589,
+            "one_key_nominal_root_shear_range_mpa": 0.11951591227463641,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1469476597586244
+          },
+          {
+            "range": 0.01563426317820238,
+            "mean": 0.9145435679772065,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.44669323366292507,
+            "one_key_average_flank_pressure_range_mpa": 0.09541974722311407,
+            "one_key_nominal_root_shear_range_mpa": 0.027535412770098633,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03385544560590223
+          },
+          {
+            "range": 0.06820646946596998,
+            "mean": 0.8231279786116998,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.948756270456285,
+            "one_key_average_flank_pressure_range_mpa": 0.41628083148157796,
+            "one_key_nominal_root_shear_range_mpa": 0.12012675422754107,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.14769870448357672
+          },
+          {
+            "range": 0.054493303915365776,
+            "mean": 0.8346513484527229,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5569515404390222,
+            "one_key_average_flank_pressure_range_mpa": 0.33258601481175776,
+            "one_key_nominal_root_shear_range_mpa": 0.09597482141710724,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.11800332804712901
+          },
+          {
+            "range": 0.01230109311690808,
+            "mean": 0.834753783913424,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.35145980334023086,
+            "one_key_average_flank_pressure_range_mpa": 0.07507659186777978,
+            "one_key_nominal_root_shear_range_mpa": 0.021664959367559307,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.026637583374780064
+          },
+          {
+            "range": 0.22620122944667276,
+            "mean": 0.8331178269610138,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.462892269904936,
+            "one_key_average_flank_pressure_range_mpa": 1.3805616477949598,
+            "one_key_nominal_root_shear_range_mpa": 0.398390646935117,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.4898307858983201
+          },
+          {
+            "range": 0.05701388473575164,
+            "mean": 0.5981975116488856,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6289681353071896,
+            "one_key_average_flank_pressure_range_mpa": 0.34796973849577356,
+            "one_key_nominal_root_shear_range_mpa": 0.10041412453735181,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12346155693116304
+          },
+          {
+            "range": 0.015049332006872973,
+            "mean": 0.4861513154370434,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4299809144820849,
+            "one_key_average_flank_pressure_range_mpa": 0.09184976865265039,
+            "one_key_nominal_root_shear_range_mpa": 0.02650521895405054,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03258879778064691
+          },
+          {
+            "range": 0.09461542243421389,
+            "mean": 0.5171391782924537,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.703297783834683,
+            "one_key_average_flank_pressure_range_mpa": 0.5774611562550723,
+            "one_key_nominal_root_shear_range_mpa": 0.16663879080503516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.20488636088504802
+          },
+          {
+            "range": 0.011071527203132314,
+            "mean": 0.45293038067678143,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.31632934866092327,
+            "one_key_average_flank_pressure_range_mpa": 0.06757224917191051,
+            "one_key_nominal_root_shear_range_mpa": 0.019499420475322746,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0239750017463254
+          },
+          {
+            "range": 0.12821365386142797,
+            "mean": 0.49819163384530607,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.663247253183656,
+            "one_key_average_flank_pressure_range_mpa": 0.7825194128154604,
+            "one_key_nominal_root_shear_range_mpa": 0.2258127448410329,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2776421462759747
+          },
+          {
+            "range": 0.019045143597116287,
+            "mean": 0.40288108613812024,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5441469599176082,
+            "one_key_average_flank_pressure_range_mpa": 0.1162371879730437,
+            "one_key_nominal_root_shear_range_mpa": 0.0335427313865069,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.041241586876171826
+          },
+          {
+            "range": 0.09755317093245114,
+            "mean": 0.3912561097806925,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.7872334552128897,
+            "one_key_average_flank_pressure_range_mpa": 0.5953909567139585,
+            "one_key_nominal_root_shear_range_mpa": 0.1718128189374566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21124795166500618
+          },
+          {
+            "range": 0.1153508744928482,
+            "mean": 0.3363712715379587,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.295739271224234,
+            "one_key_average_flank_pressure_range_mpa": 0.7040147118297572,
+            "one_key_nominal_root_shear_range_mpa": 0.20315853112801566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.24978825112977926
+          },
+          {
+            "range": 0.3760073424822558,
+            "mean": 0.3879392190434129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 10.74306692806445,
+            "one_key_average_flank_pressure_range_mpa": 2.294865141052143,
+            "one_key_nominal_root_shear_range_mpa": 0.6622325121321899,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.8142306411072926
+          },
+          {
+            "range": 0.029427237683078977,
+            "mean": 0.2573727649370783,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.8407782195165422,
+            "one_key_average_flank_pressure_range_mpa": 0.17960165753821913,
+            "one_key_nominal_root_shear_range_mpa": 0.05182790688960038,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06372364551854676
+          },
+          {
+            "range": 1.179784696576181,
+            "mean": 0.6652415097719597,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 33.708134187890884,
+            "one_key_average_flank_pressure_range_mpa": 7.200515703352854,
+            "one_key_nominal_root_shear_range_mpa": 2.077863102967538,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.554782158029611
+          },
+          {
+            "range": 3.4211533622361014,
+            "mean": 1.7105766811180507,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.74723892103148,
+            "one_key_average_flank_pressure_range_mpa": 20.880139045581185,
+            "one_key_nominal_root_shear_range_mpa": 6.025411553153428,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.408386966781976
+          },
+          {
+            "range": 3.4184166587163167,
+            "mean": 1.711945032877943,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.66904739189476,
+            "one_key_average_flank_pressure_range_mpa": 20.86343627199307,
+            "one_key_nominal_root_shear_range_mpa": 6.020591609918,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.402460731813466
+          },
+          {
+            "range": 1.5460641325313158,
+            "mean": 0.7757687697854428,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 44.17326092946617,
+            "one_key_average_flank_pressure_range_mpa": 9.436009042149415,
+            "one_key_nominal_root_shear_range_mpa": 2.722962609305974,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.347947360584774
+          },
+          {
+            "range": 0.7092919059908118,
+            "mean": 1.194154883055695,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 20.26548302830891,
+            "one_key_average_flank_pressure_range_mpa": 4.328982671303985,
+            "one_key_nominal_root_shear_range_mpa": 1.24922071371915,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.5359466108680215
+          }
+        ]
+      },
+      "rear_platform_W2": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.8549653866123137,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8764059310394596,
+        "rms_torque_nm": 1.2876127044452448,
+        "turning_point_count_after_zero_noise_cleanup": 51,
+        "rainflow_cycle_count_equivalent": 25.0,
+        "rainflow_full_cycles": 23,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 8.0,
+          "0.05-0.10": 7.0,
+          "0.10-0.25": 6.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.032544079200613335,
+            "mean": 0.13316473281121288,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9298308343032381,
+            "one_key_average_flank_pressure_range_mpa": 0.1986245066707762,
+            "one_key_nominal_root_shear_range_mpa": 0.05731735763928113,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07047305591648756
+          },
+          {
+            "range": 0.01663113203398714,
+            "mean": 0.04218126007224167,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.47517520097106114,
+            "one_key_average_flank_pressure_range_mpa": 0.10150388263450952,
+            "one_key_nominal_root_shear_range_mpa": 0.02929112041738703,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03601412996080634
+          },
+          {
+            "range": 0.020438699790740887,
+            "mean": 0.02453466700662944,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5839628511640254,
+            "one_key_average_flank_pressure_range_mpa": 0.12474240361520188,
+            "one_key_nominal_root_shear_range_mpa": 0.03599709361467254,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.044259283672897394
+          },
+          {
+            "range": 0.027891780542950207,
+            "mean": 0.04004492109288602,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.796908015512863,
+            "one_key_average_flank_pressure_range_mpa": 0.17023038557528555,
+            "one_key_nominal_root_shear_range_mpa": 0.04912362555172526,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0603986672259784
+          },
+          {
+            "range": 0.07730923622855398,
+            "mean": 0.04731228997368893,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.2088353208158282,
+            "one_key_average_flank_pressure_range_mpa": 0.47183725224899403,
+            "one_key_nominal_root_shear_range_mpa": 0.1361587499347097,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.16741042491972405
+          },
+          {
+            "range": 0.05583062064241828,
+            "mean": 1.0178461810759758,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5951605897833794,
+            "one_key_average_flank_pressure_range_mpa": 0.34074798717963395,
+            "one_key_nominal_root_shear_range_mpa": 0.0983301334432658,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12089924026214871
+          },
+          {
+            "range": 0.004093862485893496,
+            "mean": 0.9692257915742954,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.11696749959695703,
+            "one_key_average_flank_pressure_range_mpa": 0.024985848013277585,
+            "one_key_nominal_root_shear_range_mpa": 0.0072102018552601035,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.008865114852515042
+          },
+          {
+            "range": 0.20898255141859634,
+            "mean": 1.0412339534661725,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.970930040531324,
+            "one_key_average_flank_pressure_range_mpa": 1.2754718276846047,
+            "one_key_nominal_root_shear_range_mpa": 0.36806472741755736,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.45254434580577774
+          },
+          {
+            "range": 0.01600520991065313,
+            "mean": 0.91803464573118,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4572917117329465,
+            "one_key_average_flank_pressure_range_mpa": 0.09768372621849392,
+            "one_key_nominal_root_shear_range_mpa": 0.028188732423051102,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03465871767443712
+          },
+          {
+            "range": 0.06953652336526961,
+            "mean": 0.8390101540532273,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9867578104362744,
+            "one_key_average_flank_pressure_range_mpa": 0.4243984770282663,
+            "one_key_nominal_root_shear_range_mpa": 0.12246927479958541,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.15057888930120455
+          },
+          {
+            "range": 0.1810537591775725,
+            "mean": 0.8599907744427358,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.1729645479306425,
+            "one_key_average_flank_pressure_range_mpa": 1.1050155506276271,
+            "one_key_nominal_root_shear_range_mpa": 0.31887591603825816,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.3920655310527536
+          },
+          {
+            "range": 0.10076788821547134,
+            "mean": 0.8040380243640459,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.879082520442038,
+            "one_key_average_flank_pressure_range_mpa": 0.615011165677003,
+            "one_key_nominal_root_shear_range_mpa": 0.17747465066679227,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21820930858174176
+          },
+          {
+            "range": 0.05590061168350624,
+            "mean": 0.5310323422615382,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.597160333814464,
+            "one_key_average_flank_pressure_range_mpa": 0.3411751596899322,
+            "one_key_nominal_root_shear_range_mpa": 0.098453403224809,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12105080339355088
+          },
+          {
+            "range": 0.03418709622375671,
+            "mean": 0.5926619318830667,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9767741778216203,
+            "one_key_average_flank_pressure_range_mpa": 0.20865224301144336,
+            "one_key_nominal_root_shear_range_mpa": 0.060211075840445084,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07403095134287105
+          },
+          {
+            "range": 0.2155213478502016,
+            "mean": 0.5975724322399385,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.157752795720046,
+            "one_key_average_flank_pressure_range_mpa": 1.3153797079304144,
+            "one_key_nominal_root_shear_range_mpa": 0.37958100143134815,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.46670387890273385
+          },
+          {
+            "range": 0.006818008464858749,
+            "mean": 0.3280353860129763,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.19480024185310713,
+            "one_key_average_flank_pressure_range_mpa": 0.041611979846221094,
+            "one_key_nominal_root_shear_range_mpa": 0.012008028469909516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01476415690919351
+          },
+          {
+            "range": 0.11001916519708704,
+            "mean": 0.30501251549150965,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.1434047199167727,
+            "one_key_average_flank_pressure_range_mpa": 0.6714739807783594,
+            "one_key_nominal_root_shear_range_mpa": 0.19376820588175514,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.23824262266032945
+          },
+          {
+            "range": 0.09087509992564957,
+            "mean": 0.43539161789264313,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.596431426447131,
+            "one_key_average_flank_pressure_range_mpa": 0.5546330495363796,
+            "one_key_nominal_root_shear_range_mpa": 0.16005125143764098,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.19678682438666145
+          },
+          {
+            "range": 0.2721146003896977,
+            "mean": 0.3830980163633104,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 7.774702868277078,
+            "one_key_average_flank_pressure_range_mpa": 1.660782224844773,
+            "one_key_nominal_root_shear_range_mpa": 0.47925429916949164,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.5892545716455369
+          },
+          {
+            "range": 0.08303049242007216,
+            "mean": 0.3249433259934824,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.3722997834306327,
+            "one_key_average_flank_pressure_range_mpa": 0.5067554836597632,
+            "one_key_nominal_root_shear_range_mpa": 0.1462351538561031,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1797996034554563
+          },
+          {
+            "range": 0.0640079713725224,
+            "mean": 0.3032794208940146,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.8287991820720688,
+            "one_key_average_flank_pressure_range_mpa": 0.39065636666176823,
+            "one_key_nominal_root_shear_range_mpa": 0.11273226580811027,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.13860700491263844
+          },
+          {
+            "range": 0.18627196600999668,
+            "mean": 0.2888053246695529,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.32205617171419,
+            "one_key_average_flank_pressure_range_mpa": 1.1368635482743632,
+            "one_key_nominal_root_shear_range_mpa": 0.32806633821631626,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.40336537394025174
+          },
+          {
+            "range": 1.0403481780499417,
+            "mean": 0.6503822511837176,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 29.724233658569762,
+            "one_key_average_flank_pressure_range_mpa": 6.349500391675427,
+            "one_key_nominal_root_shear_range_mpa": 1.8322843987406234,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.252837294070614
+          },
+          {
+            "range": 3.8549653866123137,
+            "mean": 1.9274826933061568,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.14186818892324,
+            "one_key_average_flank_pressure_range_mpa": 23.527800354368555,
+            "one_key_nominal_root_shear_range_mpa": 6.7894509594034975,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.347791608180872
+          },
+          {
+            "range": 3.854241012208208,
+            "mean": 1.9278448805082098,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.12117177737737,
+            "one_key_average_flank_pressure_range_mpa": 23.5233793195077,
+            "one_key_nominal_root_shear_range_mpa": 6.788175175057936,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.346223000952186
+          },
+          {
+            "range": 1.4683501178291851,
+            "mean": 0.7348994333186984,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 41.95286050940529,
+            "one_key_average_flank_pressure_range_mpa": 8.961701327481451,
+            "one_key_nominal_root_shear_range_mpa": 2.58609095450179,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.179660402154106
+          },
+          {
+            "range": 0.6719028091302969,
+            "mean": 1.1331230876681426,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 19.19722311800848,
+            "one_key_average_flank_pressure_range_mpa": 4.100787832144249,
+            "one_key_nominal_root_shear_range_mpa": 1.1833702029901976,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.4549818400574717
+          }
+        ]
+      },
+      "rear_platform_W3": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.8549653866123137,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8764059310394596,
+        "rms_torque_nm": 1.2876127044452448,
+        "turning_point_count_after_zero_noise_cleanup": 51,
+        "rainflow_cycle_count_equivalent": 25.0,
+        "rainflow_full_cycles": 23,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 8.0,
+          "0.05-0.10": 7.0,
+          "0.10-0.25": 6.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.032544079200613335,
+            "mean": 0.13316473281121288,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9298308343032381,
+            "one_key_average_flank_pressure_range_mpa": 0.1986245066707762,
+            "one_key_nominal_root_shear_range_mpa": 0.05731735763928113,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07047305591648756
+          },
+          {
+            "range": 0.01663113203398714,
+            "mean": 0.04218126007224167,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.47517520097106114,
+            "one_key_average_flank_pressure_range_mpa": 0.10150388263450952,
+            "one_key_nominal_root_shear_range_mpa": 0.02929112041738703,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03601412996080634
+          },
+          {
+            "range": 0.020438699790740887,
+            "mean": 0.02453466700662944,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5839628511640254,
+            "one_key_average_flank_pressure_range_mpa": 0.12474240361520188,
+            "one_key_nominal_root_shear_range_mpa": 0.03599709361467254,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.044259283672897394
+          },
+          {
+            "range": 0.02789178054295021,
+            "mean": 0.040044921092886016,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7969080155128632,
+            "one_key_average_flank_pressure_range_mpa": 0.17023038557528558,
+            "one_key_nominal_root_shear_range_mpa": 0.04912362555172527,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06039866722597841
+          },
+          {
+            "range": 0.07730923622855398,
+            "mean": 0.04731228997368893,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.2088353208158282,
+            "one_key_average_flank_pressure_range_mpa": 0.47183725224899403,
+            "one_key_nominal_root_shear_range_mpa": 0.1361587499347097,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.16741042491972405
+          },
+          {
+            "range": 0.05583062064241828,
+            "mean": 1.0178461810759758,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5951605897833794,
+            "one_key_average_flank_pressure_range_mpa": 0.34074798717963395,
+            "one_key_nominal_root_shear_range_mpa": 0.0983301334432658,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12089924026214871
+          },
+          {
+            "range": 0.004093862485893496,
+            "mean": 0.9692257915742954,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.11696749959695703,
+            "one_key_average_flank_pressure_range_mpa": 0.024985848013277585,
+            "one_key_nominal_root_shear_range_mpa": 0.0072102018552601035,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.008865114852515042
+          },
+          {
+            "range": 0.20898255141859634,
+            "mean": 1.0412339534661725,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.970930040531324,
+            "one_key_average_flank_pressure_range_mpa": 1.2754718276846047,
+            "one_key_nominal_root_shear_range_mpa": 0.36806472741755736,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.45254434580577774
+          },
+          {
+            "range": 0.01600520991065313,
+            "mean": 0.91803464573118,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4572917117329465,
+            "one_key_average_flank_pressure_range_mpa": 0.09768372621849392,
+            "one_key_nominal_root_shear_range_mpa": 0.028188732423051102,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03465871767443712
+          },
+          {
+            "range": 0.06953652336526961,
+            "mean": 0.8390101540532273,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9867578104362744,
+            "one_key_average_flank_pressure_range_mpa": 0.4243984770282663,
+            "one_key_nominal_root_shear_range_mpa": 0.12246927479958541,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.15057888930120455
+          },
+          {
+            "range": 0.1810537591775725,
+            "mean": 0.8599907744427358,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.1729645479306425,
+            "one_key_average_flank_pressure_range_mpa": 1.1050155506276271,
+            "one_key_nominal_root_shear_range_mpa": 0.31887591603825816,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.3920655310527536
+          },
+          {
+            "range": 0.10076788821547134,
+            "mean": 0.8040380243640459,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.879082520442038,
+            "one_key_average_flank_pressure_range_mpa": 0.615011165677003,
+            "one_key_nominal_root_shear_range_mpa": 0.17747465066679227,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21820930858174176
+          },
+          {
+            "range": 0.05590061168350624,
+            "mean": 0.5310323422615382,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.597160333814464,
+            "one_key_average_flank_pressure_range_mpa": 0.3411751596899322,
+            "one_key_nominal_root_shear_range_mpa": 0.098453403224809,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12105080339355088
+          },
+          {
+            "range": 0.03418709622375671,
+            "mean": 0.5926619318830667,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.9767741778216203,
+            "one_key_average_flank_pressure_range_mpa": 0.20865224301144336,
+            "one_key_nominal_root_shear_range_mpa": 0.060211075840445084,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.07403095134287105
+          },
+          {
+            "range": 0.2155213478502016,
+            "mean": 0.5975724322399385,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.157752795720046,
+            "one_key_average_flank_pressure_range_mpa": 1.3153797079304144,
+            "one_key_nominal_root_shear_range_mpa": 0.37958100143134815,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.46670387890273385
+          },
+          {
+            "range": 0.006818008464858749,
+            "mean": 0.3280353860129763,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.19480024185310713,
+            "one_key_average_flank_pressure_range_mpa": 0.041611979846221094,
+            "one_key_nominal_root_shear_range_mpa": 0.012008028469909516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01476415690919351
+          },
+          {
+            "range": 0.11001916519708704,
+            "mean": 0.30501251549150965,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.1434047199167727,
+            "one_key_average_flank_pressure_range_mpa": 0.6714739807783594,
+            "one_key_nominal_root_shear_range_mpa": 0.19376820588175514,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.23824262266032945
+          },
+          {
+            "range": 0.09087509992564957,
+            "mean": 0.43539161789264313,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.596431426447131,
+            "one_key_average_flank_pressure_range_mpa": 0.5546330495363796,
+            "one_key_nominal_root_shear_range_mpa": 0.16005125143764098,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.19678682438666145
+          },
+          {
+            "range": 0.2721146003896977,
+            "mean": 0.3830980163633104,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 7.774702868277078,
+            "one_key_average_flank_pressure_range_mpa": 1.660782224844773,
+            "one_key_nominal_root_shear_range_mpa": 0.47925429916949164,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.5892545716455369
+          },
+          {
+            "range": 0.08303049242007216,
+            "mean": 0.3249433259934824,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.3722997834306327,
+            "one_key_average_flank_pressure_range_mpa": 0.5067554836597632,
+            "one_key_nominal_root_shear_range_mpa": 0.1462351538561031,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1797996034554563
+          },
+          {
+            "range": 0.0640079713725224,
+            "mean": 0.3032794208940146,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.8287991820720688,
+            "one_key_average_flank_pressure_range_mpa": 0.39065636666176823,
+            "one_key_nominal_root_shear_range_mpa": 0.11273226580811027,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.13860700491263844
+          },
+          {
+            "range": 0.18627196600999668,
+            "mean": 0.2888053246695529,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 5.32205617171419,
+            "one_key_average_flank_pressure_range_mpa": 1.1368635482743632,
+            "one_key_nominal_root_shear_range_mpa": 0.32806633821631626,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.40336537394025174
+          },
+          {
+            "range": 1.0403481780499417,
+            "mean": 0.6503822511837176,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 29.724233658569762,
+            "one_key_average_flank_pressure_range_mpa": 6.349500391675427,
+            "one_key_nominal_root_shear_range_mpa": 1.8322843987406234,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.252837294070614
+          },
+          {
+            "range": 3.8549653866123137,
+            "mean": 1.9274826933061568,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.14186818892324,
+            "one_key_average_flank_pressure_range_mpa": 23.527800354368555,
+            "one_key_nominal_root_shear_range_mpa": 6.7894509594034975,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.347791608180872
+          },
+          {
+            "range": 3.854241012208208,
+            "mean": 1.9278448805082098,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 110.12117177737737,
+            "one_key_average_flank_pressure_range_mpa": 23.5233793195077,
+            "one_key_nominal_root_shear_range_mpa": 6.788175175057936,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 8.346223000952186
+          },
+          {
+            "range": 1.4683501178291851,
+            "mean": 0.7348994333186984,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 41.95286050940529,
+            "one_key_average_flank_pressure_range_mpa": 8.961701327481451,
+            "one_key_nominal_root_shear_range_mpa": 2.58609095450179,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.179660402154106
+          },
+          {
+            "range": 0.6719028091302969,
+            "mean": 1.1331230876681426,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 19.19722311800848,
+            "one_key_average_flank_pressure_range_mpa": 4.100787832144249,
+            "one_key_nominal_root_shear_range_mpa": 1.1833702029901976,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.4549818400574717
+          }
+        ]
+      },
+      "rear_platform_W4": {
+        "sample_count": 126,
+        "sample_interval_s": 0.019999999999999574,
+        "recorded_active_segment_start_s": 9.16,
+        "recorded_active_segment_end_s": 11.66,
+        "recorded_active_segment_duration_s": 2.5,
+        "mission_phases_with_torque_samples": [
+          "TRANSPORT",
+          "WAIT_FOR_PARKING_SURFACE"
+        ],
+        "minimum_torque_nm": 0.0,
+        "maximum_torque_nm": 3.4211533622361014,
+        "torque_sign_reversals": 0,
+        "mean_torque_nm": 0.8365949733418611,
+        "rms_torque_nm": 1.1743517223133935,
+        "turning_point_count_after_zero_noise_cleanup": 55,
+        "rainflow_cycle_count_equivalent": 27.0,
+        "rainflow_full_cycles": 25,
+        "rainflow_half_cycles": 4,
+        "rainflow_range_histogram_equivalent_cycles": {
+          "<0.05": 10.0,
+          "0.05-0.10": 9.0,
+          "0.10-0.25": 4.0,
+          "0.25-0.50": 1.0,
+          "0.50-1.00": 0.5,
+          "1.00-2.00": 1.5,
+          ">=2.00": 1.0
+        },
+        "rainflow_cycles": [
+          {
+            "range": 0.000413360994110365,
+            "mean": 0.1164462506804392,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.011810314117439,
+            "one_key_average_flank_pressure_range_mpa": 0.002522843649254809,
+            "one_key_nominal_root_shear_range_mpa": 0.0007280205959278163,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0008951186565169627
+          },
+          {
+            "range": 0.005630523461031177,
+            "mean": 0.04851831401997468,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.16087209888660506,
+            "one_key_average_flank_pressure_range_mpa": 0.03436446727687634,
+            "one_key_nominal_root_shear_range_mpa": 0.009916603414184315,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.012192700007344716
+          },
+          {
+            "range": 0.05854450792670782,
+            "mean": 0.04660899343321559,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6727002264773663,
+            "one_key_average_flank_pressure_range_mpa": 0.35731150767991415,
+            "one_key_nominal_root_shear_range_mpa": 0.10310989221620381,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1267760674772563
+          },
+          {
+            "range": 0.007303063957622466,
+            "mean": 0.04124783229287129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.20865897021778473,
+            "one_key_average_flank_pressure_range_mpa": 0.04457239262558551,
+            "one_key_nominal_root_shear_range_mpa": 0.012862319014811819,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.01581452747440196
+          },
+          {
+            "range": 0.08890152573580674,
+            "mean": 0.055437801004074534,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5400435924516214,
+            "one_key_average_flank_pressure_range_mpa": 0.5425878416379082,
+            "one_key_nominal_root_shear_range_mpa": 0.15657534858693922,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.19251311907213195
+          },
+          {
+            "range": 0.0262446964988976,
+            "mean": 1.08277112754996,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.7498484713970743,
+            "one_key_average_flank_pressure_range_mpa": 0.16017782720733856,
+            "one_key_nominal_root_shear_range_mpa": 0.04622274442268912,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.056831964809230154
+          },
+          {
+            "range": 0.08796578439741576,
+            "mean": 1.1205915134378839,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.5133081256404504,
+            "one_key_average_flank_pressure_range_mpa": 0.536876782475237,
+            "one_key_nominal_root_shear_range_mpa": 0.15492730008571123,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1904868042006221
+          },
+          {
+            "range": 0.11489825087998429,
+            "mean": 1.120339928004368,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.282807167999551,
+            "one_key_average_flank_pressure_range_mpa": 0.7012522387771799,
+            "one_key_nominal_root_shear_range_mpa": 0.20236136033284335,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2488081106568579
+          },
+          {
+            "range": 0.06785964104063513,
+            "mean": 1.1172771994095283,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.9388468868752893,
+            "one_key_average_flank_pressure_range_mpa": 0.4141640524368589,
+            "one_key_nominal_root_shear_range_mpa": 0.11951591227463641,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.1469476597586244
+          },
+          {
+            "range": 0.01563426317820238,
+            "mean": 0.9145435679772065,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.44669323366292507,
+            "one_key_average_flank_pressure_range_mpa": 0.09541974722311407,
+            "one_key_nominal_root_shear_range_mpa": 0.027535412770098633,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03385544560590223
+          },
+          {
+            "range": 0.06820646946596998,
+            "mean": 0.8231279786116998,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.948756270456285,
+            "one_key_average_flank_pressure_range_mpa": 0.41628083148157796,
+            "one_key_nominal_root_shear_range_mpa": 0.12012675422754107,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.14769870448357672
+          },
+          {
+            "range": 0.054493303915365776,
+            "mean": 0.8346513484527229,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.5569515404390222,
+            "one_key_average_flank_pressure_range_mpa": 0.33258601481175776,
+            "one_key_nominal_root_shear_range_mpa": 0.09597482141710724,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.11800332804712901
+          },
+          {
+            "range": 0.01230109311690808,
+            "mean": 0.834753783913424,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.35145980334023086,
+            "one_key_average_flank_pressure_range_mpa": 0.07507659186777978,
+            "one_key_nominal_root_shear_range_mpa": 0.021664959367559307,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.026637583374780064
+          },
+          {
+            "range": 0.22620122944667276,
+            "mean": 0.8331178269610138,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 6.462892269904936,
+            "one_key_average_flank_pressure_range_mpa": 1.3805616477949598,
+            "one_key_nominal_root_shear_range_mpa": 0.398390646935117,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.4898307858983201
+          },
+          {
+            "range": 0.05701388473575164,
+            "mean": 0.5981975116488856,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 1.6289681353071896,
+            "one_key_average_flank_pressure_range_mpa": 0.34796973849577356,
+            "one_key_nominal_root_shear_range_mpa": 0.10041412453735181,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.12346155693116304
+          },
+          {
+            "range": 0.015049332006872973,
+            "mean": 0.4861513154370434,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.4299809144820849,
+            "one_key_average_flank_pressure_range_mpa": 0.09184976865265039,
+            "one_key_nominal_root_shear_range_mpa": 0.02650521895405054,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.03258879778064691
+          },
+          {
+            "range": 0.09461542243421389,
+            "mean": 0.5171391782924537,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.703297783834683,
+            "one_key_average_flank_pressure_range_mpa": 0.5774611562550723,
+            "one_key_nominal_root_shear_range_mpa": 0.16663879080503516,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.20488636088504802
+          },
+          {
+            "range": 0.011071527203132314,
+            "mean": 0.45293038067678143,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.31632934866092327,
+            "one_key_average_flank_pressure_range_mpa": 0.06757224917191051,
+            "one_key_nominal_root_shear_range_mpa": 0.019499420475322746,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.0239750017463254
+          },
+          {
+            "range": 0.12821365386142797,
+            "mean": 0.49819163384530607,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.663247253183656,
+            "one_key_average_flank_pressure_range_mpa": 0.7825194128154604,
+            "one_key_nominal_root_shear_range_mpa": 0.2258127448410329,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.2776421462759747
+          },
+          {
+            "range": 0.019045143597116287,
+            "mean": 0.40288108613812024,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.5441469599176082,
+            "one_key_average_flank_pressure_range_mpa": 0.1162371879730437,
+            "one_key_nominal_root_shear_range_mpa": 0.0335427313865069,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.041241586876171826
+          },
+          {
+            "range": 0.09755317093245114,
+            "mean": 0.3912561097806925,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 2.7872334552128897,
+            "one_key_average_flank_pressure_range_mpa": 0.5953909567139585,
+            "one_key_nominal_root_shear_range_mpa": 0.1718128189374566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.21124795166500618
+          },
+          {
+            "range": 0.1153508744928482,
+            "mean": 0.3363712715379587,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 3.295739271224234,
+            "one_key_average_flank_pressure_range_mpa": 0.7040147118297572,
+            "one_key_nominal_root_shear_range_mpa": 0.20315853112801566,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.24978825112977926
+          },
+          {
+            "range": 0.3760073424822558,
+            "mean": 0.3879392190434129,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 10.74306692806445,
+            "one_key_average_flank_pressure_range_mpa": 2.294865141052143,
+            "one_key_nominal_root_shear_range_mpa": 0.6622325121321899,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.8142306411072926
+          },
+          {
+            "range": 0.029427237683078977,
+            "mean": 0.2573727649370783,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 0.8407782195165422,
+            "one_key_average_flank_pressure_range_mpa": 0.17960165753821913,
+            "one_key_nominal_root_shear_range_mpa": 0.05182790688960038,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 0.06372364551854676
+          },
+          {
+            "range": 1.179784696576181,
+            "mean": 0.6652415097719597,
+            "count": 1.0,
+            "one_key_nominal_force_range_n": 33.708134187890884,
+            "one_key_average_flank_pressure_range_mpa": 7.200515703352854,
+            "one_key_nominal_root_shear_range_mpa": 2.077863102967538,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 2.554782158029611
+          },
+          {
+            "range": 3.4211533622361014,
+            "mean": 1.7105766811180507,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.74723892103148,
+            "one_key_average_flank_pressure_range_mpa": 20.880139045581185,
+            "one_key_nominal_root_shear_range_mpa": 6.025411553153428,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.408386966781976
+          },
+          {
+            "range": 3.4184166587163167,
+            "mean": 1.711945032877943,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 97.66904739189476,
+            "one_key_average_flank_pressure_range_mpa": 20.86343627199307,
+            "one_key_nominal_root_shear_range_mpa": 6.020591609918,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 7.402460731813466
+          },
+          {
+            "range": 1.5460641325313158,
+            "mean": 0.7757687697854428,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 44.17326092946617,
+            "one_key_average_flank_pressure_range_mpa": 9.436009042149415,
+            "one_key_nominal_root_shear_range_mpa": 2.722962609305974,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 3.347947360584774
+          },
+          {
+            "range": 0.7092919059908118,
+            "mean": 1.194154883055695,
+            "count": 0.5,
+            "one_key_nominal_force_range_n": 20.26548302830891,
+            "one_key_average_flank_pressure_range_mpa": 4.328982671303985,
+            "one_key_nominal_root_shear_range_mpa": 1.24922071371915,
+            "one_key_nominal_root_bending_range_uniform_flank_mpa": 1.5359466108680215
+          }
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "torque_multiplier": 1.0,
+      "applied_wheel_output_torque_nm": 3.854965386612314,
+      "assumed_key_engagement_cases": [
+        {
+          "torque_multiplier": 1.0,
+          "applied_wheel_output_torque_nm": 3.854965386612314,
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_projected_flank_pressure_mpa": 23.52780035436856,
+          "average_root_direct_shear_mpa": 6.789450959403498,
+          "root_bending_moment_uniform_flank_nmm": 71.09657591594997,
+          "nominal_root_bending_stress_uniform_flank_mpa": 8.347791608180874,
+          "root_bending_moment_tip_edge_bound_nmm": 121.1560550078156,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 14.225516295893046,
+          "nominal_root_von_mises_uniform_flank_mpa": 14.421357693506193,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 18.456848237853446,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.0,
+          "applied_wheel_output_torque_nm": 3.854965386612314,
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_projected_flank_pressure_mpa": 11.76390017718428,
+          "average_root_direct_shear_mpa": 3.394725479701749,
+          "root_bending_moment_uniform_flank_nmm": 35.548287957974985,
+          "nominal_root_bending_stress_uniform_flank_mpa": 4.173895804090437,
+          "root_bending_moment_tip_edge_bound_nmm": 60.5780275039078,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 7.112758147946523,
+          "nominal_root_von_mises_uniform_flank_mpa": 7.210678846753097,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 9.228424118926723,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.0,
+          "applied_wheel_output_torque_nm": 3.854965386612314,
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 27.535467047230814,
+          "average_projected_flank_pressure_mpa": 5.88195008859214,
+          "average_root_direct_shear_mpa": 1.6973627398508746,
+          "root_bending_moment_uniform_flank_nmm": 17.774143978987492,
+          "nominal_root_bending_stress_uniform_flank_mpa": 2.0869479020452184,
+          "root_bending_moment_tip_edge_bound_nmm": 30.2890137519539,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 3.5563790739732615,
+          "nominal_root_von_mises_uniform_flank_mpa": 3.6053394233765483,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 4.6142120594633615,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.0,
+          "applied_wheel_output_torque_nm": 3.854965386612314,
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 12.237985354324806,
+          "average_projected_flank_pressure_mpa": 2.614200039374284,
+          "average_root_direct_shear_mpa": 0.754383439933722,
+          "root_bending_moment_uniform_flank_nmm": 7.899619546216663,
+          "nominal_root_bending_stress_uniform_flank_mpa": 0.9275324009089859,
+          "root_bending_moment_tip_edge_bound_nmm": 13.461783889757287,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 1.5806129217658937,
+          "nominal_root_von_mises_uniform_flank_mpa": 1.6023730770562437,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 2.050760915317049,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 1.5,
+      "applied_wheel_output_torque_nm": 5.782448079918471,
+      "assumed_key_engagement_cases": [
+        {
+          "torque_multiplier": 1.5,
+          "applied_wheel_output_torque_nm": 5.782448079918471,
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 165.2128022833849,
+          "average_projected_flank_pressure_mpa": 35.29170053155284,
+          "average_root_direct_shear_mpa": 10.184176439105249,
+          "root_bending_moment_uniform_flank_nmm": 106.64486387392496,
+          "nominal_root_bending_stress_uniform_flank_mpa": 12.52168741227131,
+          "root_bending_moment_tip_edge_bound_nmm": 181.7340825117234,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 21.338274443839566,
+          "nominal_root_von_mises_uniform_flank_mpa": 21.632036540259293,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 27.685272356780168,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.5,
+          "applied_wheel_output_torque_nm": 5.782448079918471,
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 82.60640114169244,
+          "average_projected_flank_pressure_mpa": 17.64585026577642,
+          "average_root_direct_shear_mpa": 5.0920882195526245,
+          "root_bending_moment_uniform_flank_nmm": 53.32243193696248,
+          "nominal_root_bending_stress_uniform_flank_mpa": 6.260843706135655,
+          "root_bending_moment_tip_edge_bound_nmm": 90.8670412558617,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 10.669137221919783,
+          "nominal_root_von_mises_uniform_flank_mpa": 10.816018270129646,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 13.842636178390084,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.5,
+          "applied_wheel_output_torque_nm": 5.782448079918471,
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 41.30320057084622,
+          "average_projected_flank_pressure_mpa": 8.82292513288821,
+          "average_root_direct_shear_mpa": 2.5460441097763122,
+          "root_bending_moment_uniform_flank_nmm": 26.66121596848124,
+          "nominal_root_bending_stress_uniform_flank_mpa": 3.1304218530678276,
+          "root_bending_moment_tip_edge_bound_nmm": 45.43352062793085,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 5.3345686109598915,
+          "nominal_root_von_mises_uniform_flank_mpa": 5.408009135064823,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 6.921318089195042,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 1.5,
+          "applied_wheel_output_torque_nm": 5.782448079918471,
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 18.35697803148721,
+          "average_projected_flank_pressure_mpa": 3.9213000590614264,
+          "average_root_direct_shear_mpa": 1.131575159900583,
+          "root_bending_moment_uniform_flank_nmm": 11.849429319324996,
+          "nominal_root_bending_stress_uniform_flank_mpa": 1.391298601363479,
+          "root_bending_moment_tip_edge_bound_nmm": 20.19267583463593,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 2.370919382648841,
+          "nominal_root_von_mises_uniform_flank_mpa": 2.4035596155843653,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 3.076141372975574,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 2.0,
+      "applied_wheel_output_torque_nm": 7.709930773224628,
+      "assumed_key_engagement_cases": [
+        {
+          "torque_multiplier": 2.0,
+          "applied_wheel_output_torque_nm": 7.709930773224628,
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 220.2837363778465,
+          "average_projected_flank_pressure_mpa": 47.05560070873712,
+          "average_root_direct_shear_mpa": 13.578901918806997,
+          "root_bending_moment_uniform_flank_nmm": 142.19315183189994,
+          "nominal_root_bending_stress_uniform_flank_mpa": 16.695583216361747,
+          "root_bending_moment_tip_edge_bound_nmm": 242.3121100156312,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 28.451032591786092,
+          "nominal_root_von_mises_uniform_flank_mpa": 28.842715387012387,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 36.91369647570689,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 2.0,
+          "applied_wheel_output_torque_nm": 7.709930773224628,
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_projected_flank_pressure_mpa": 23.52780035436856,
+          "average_root_direct_shear_mpa": 6.789450959403498,
+          "root_bending_moment_uniform_flank_nmm": 71.09657591594997,
+          "nominal_root_bending_stress_uniform_flank_mpa": 8.347791608180874,
+          "root_bending_moment_tip_edge_bound_nmm": 121.1560550078156,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 14.225516295893046,
+          "nominal_root_von_mises_uniform_flank_mpa": 14.421357693506193,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 18.456848237853446,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 2.0,
+          "applied_wheel_output_torque_nm": 7.709930773224628,
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_projected_flank_pressure_mpa": 11.76390017718428,
+          "average_root_direct_shear_mpa": 3.394725479701749,
+          "root_bending_moment_uniform_flank_nmm": 35.548287957974985,
+          "nominal_root_bending_stress_uniform_flank_mpa": 4.173895804090437,
+          "root_bending_moment_tip_edge_bound_nmm": 60.5780275039078,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 7.112758147946523,
+          "nominal_root_von_mises_uniform_flank_mpa": 7.210678846753097,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 9.228424118926723,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        },
+        {
+          "torque_multiplier": 2.0,
+          "applied_wheel_output_torque_nm": 7.709930773224628,
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 24.475970708649612,
+          "average_projected_flank_pressure_mpa": 5.228400078748568,
+          "average_root_direct_shear_mpa": 1.508766879867444,
+          "root_bending_moment_uniform_flank_nmm": 15.799239092433327,
+          "nominal_root_bending_stress_uniform_flank_mpa": 1.8550648018179718,
+          "root_bending_moment_tip_edge_bound_nmm": 26.923567779514574,
+          "nominal_root_bending_stress_tip_edge_bound_mpa": 3.1612258435317875,
+          "nominal_root_von_mises_uniform_flank_mpa": 3.2047461541124873,
+          "nominal_root_von_mises_tip_edge_bound_mpa": 4.101521830634098,
+          "local_peak_stress_mpa": null,
+          "interpretation": "Torque-only nominal section-demand proxies. Equal key sharing is hypothetical; uniform flank pressure is an average-area assumption. The tip-edge moment is a lever-arm bound, not a predicted contact distribution. These are not local peak stresses or capacities."
+        }
+      ]
+    }
+  ],
+  "vertical_and_multiaxial_load_context": {
+    "front_platform_wheel_normal_load_n": 1865.96032875,
+    "rear_platform_wheel_normal_load_n": 1243.9735525,
+    "front_normal_load_status": "Provisional reaction from the synthetic vehicle-support model; not yet mapped through roller, pin, bearing, side plate and shear-key load path.",
+    "rear_normal_load_status": "Provisional reaction from the synthetic vehicle-support model; not yet mapped through roller, pin, bearing, side plate and shear-key load path.",
+    "vertical_load_allocated_to_keys": false,
+    "lateral_force_allocated_to_keys": false,
+    "bending_prying_load_allocated_to_keys": false,
+    "combined_load_case_available": false
+  },
+  "fatigue_status": {
+    "one_synthetic_nominal_mission_torque_history_available": true,
+    "one_mission_rainflow_count_extracted": true,
+    "full_service_torque_spectrum_available": false,
+    "cycle_count_for_design_life_known": false,
+    "reversals_and_impact_spectrum_defined": false,
+    "material_s_n_or_strain_life_data_selected": false,
+    "mean_stress_correction_selected": false,
+    "local_stress_concentration_factor_known": false,
+    "fatigue_life_cycles": null,
+    "fatigue_damage_or_life_prediction": null,
+    "fatigue_life_status": "ONE_MISSION_SPECTRUM_ONLY_LIFE_NOT_CALCULABLE_INPUTS_MISSING"
+  },
+  "material_status": {
+    "material_selected": false,
+    "alloy_or_grade": null,
+    "temper_or_heat_treatment": null,
+    "manufacturing_process": null,
+    "material_allowables": null,
+    "yield_strength_mpa": null,
+    "ultimate_strength_mpa": null,
+    "shear_allowable_mpa": null,
+    "bearing_allowable_mpa": null,
+    "fatigue_data": null
+  },
+  "required_inputs_before_strength_or_fatigue": [
+    {
+      "input": "Verified wheel-output torque envelope",
+      "needed_data": "Continuous, peak, stall, regenerative and current-limited torque; gear ratio/efficiency; controller limits and transient duration.",
+      "priority": "CRITICAL",
+      "current_status": "Only simulated mission demand is available; no configured wheel torque limit."
+    },
+    {
+      "input": "Physical torque load path",
+      "needed_data": "Determine which side/interface carries torque, any opposite-face sharing, preload/friction contribution and the reaction into carrier/spindle/bearings.",
+      "priority": "CRITICAL",
+      "current_status": "Full torque per interface is a conservative placeholder, not a verified load path."
+    },
+    {
+      "input": "Tolerance and contact sequence",
+      "needed_data": "Measured/controlled key and mortise sizes, position, orientation, runout, flatness, thermal fit and elastic compliance; determine real engaged-key count and edge contact.",
+      "priority": "CRITICAL",
+      "current_status": "D2 has zero nominal straight-side clearance; equal key engagement is unproved."
+    },
+    {
+      "input": "Material and process",
+      "needed_data": "Certified alloy/grade, temper/heat treatment, stock/build orientation, surface condition, hardness, yield/ultimate/shear/bearing allowables and batch variability.",
+      "priority": "CRITICAL",
+      "current_status": "No material or manufacturing process selected."
+    },
+    {
+      "input": "Combined wheel loads",
+      "needed_data": "Resolved tangential/radial roller forces, vertical reaction transfer, lateral force, overturning moment, bearing reactions and shock cases.",
+      "priority": "CRITICAL",
+      "current_status": "Provisional front/rear normal loads exist but are not allocated to the key interface."
+    },
+    {
+      "input": "Duty and fatigue spectrum",
+      "needed_data": "Required design life, starts/stops, torque reversals, transient overloads, dwell, cycle rate and mission histogram.",
+      "priority": "HIGH",
+      "current_status": "No cycle spectrum or target life."
+    },
+    {
+      "input": "Tribology and environment",
+      "needed_data": "Lubrication/contamination, corrosion, wear pair, temperature range and allowable backlash growth.",
+      "priority": "HIGH",
+      "current_status": "Not specified."
+    }
+  ],
+  "next_analysis_gate": [
+    "Freeze a physical load path and the side-to-side torque allocation.",
+    "Obtain a verified wheel-drive torque envelope and multiaxial wheel contact resultants.",
+    "Select material/process and certified strength and fatigue data.",
+    "Build a 3D nonlinear contact FEA of the actual filleted key/mortise pair with contact, friction and tolerance cases; converge root and flank-edge meshes.",
+    "Correlate the model with a representative instrumented torsion/contact test before making any structural release decision."
+  ],
+  "limitations": [
+    "This report recomputes only torque-induced per-key demand; it is not a complete combined load case.",
+    "Average projected flank pressure is not a Hertz pressure or a resolved nonlinear contact pressure.",
+    "Root shear, bending and von Mises values are nominal section proxies; the true fillet stress concentration and local peaks are unknown.",
+    "The D2 geometry is a temporary anisotropically transformed coupon, not a separately released saved CAD design.",
+    "No load-sharing, side-to-side distribution, tolerance stack, friction, preload, contact nonlinearity, wear or impact is solved.",
+    "The rainflow output covers one synthetic nominal mission's sparse recorded drive segment only; it is not a service-life spectrum and does not establish fatigue damage or life.",
+    "No material, allowable, factor of safety, strength capacity, fatigue life or design life is established.",
+    "No structural, manufacturing or loaded-operation release is authorized."
+  ],
+  "authorizations": {
+    "source_torque_traceable": true,
+    "D2_geometry_reconciled_to_source_reports": true,
+    "torque_equilibrium_verified": true,
+    "per_key_demand_sensitivity_completed": true,
+    "local_contact_pressure_validated": false,
+    "root_local_stress_validated": false,
+    "material_allowables_selected": false,
+    "fatigue_validated": false,
+    "joint_strength_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}
