@@ -171,3 +171,38 @@ def test_consolidated_138_case_report_preserves_two_unresolved_native_timeouts()
     assert report["counts"]["occt_boolean_failures"] == 0
     assert report["authorizations"]["all_140_cases_completed"] is False
     assert report["authorizations"]["manufacturing_release"] is False
+
+
+
+def test_runner_normalizes_negative_solid_orientation_and_gates_female_unification():
+    source = RUNNER.read_text(encoding="utf-8")
+    assert "from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain" in source
+    assert "def unify_female_coplanar_faces(" in source
+    assert "candidate if valid else shape" in source
+    assert "--unify-female-coplanar-faces" in source
+    assert "raw_signed_volume = volume_of_solid(solid)" in source
+    assert "orientation_normalized = raw_signed_volume < -VOLUME_EPSILON_MM3" in source
+    assert "solid.Reverse()" in source
+    assert "raw_signed_volume_mm3" in source
+
+
+PARTIAL_PER_KEY_REPORT_V3 = ROOT / "simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v3.json"
+
+
+def test_consolidated_139_case_report_records_recovered_case_and_one_unresolved_case():
+    report = json.loads(PARTIAL_PER_KEY_REPORT_V3.read_text(encoding="utf-8"))
+    assert report["status"] == "PARTIAL_OCCT_PER_KEY_FEMALE_COPLANAR_REFINEMENT_139_OF_140_ONE_UNRESOLVED"
+    assert report["scope"]["matrix_cases_targeted"] == 140
+    assert report["scope"]["cases_completed"] == 139
+    assert report["scope"]["cases_unresolved_execution"] == 1
+    assert report["scope"]["male_key_boolean_operations_completed_for_case_level_results"] == 1251
+    assert len(report["cases"]) == 139
+    assert len({(tuple(r["representative_interface"]), r["case_id"]) for r in report["cases"]}) == 139
+    recovered = next(r for r in report["cases"] if r["case_id"] == "D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS" and r["representative_interface"] == ["Front", "front_left", "LEFT"])
+    assert recovered["open_cascade"]["classification"] == "VOLUMETRIC_INTERFERENCE"
+    assert recovered["open_cascade"]["female_coplanar_unification"]["accepted"] is True
+    assert recovered["open_cascade"]["male_key_boolean_operations"] == 9
+    assert len(report["execution_diagnostics"]["unresolved_cases"]) == 1
+    assert report["execution_diagnostics"]["unresolved_cases"][0]["case_id"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL"
+    assert report["authorizations"]["all_140_cases_completed"] is False
+    assert report["authorizations"]["manufacturing_release"] is False

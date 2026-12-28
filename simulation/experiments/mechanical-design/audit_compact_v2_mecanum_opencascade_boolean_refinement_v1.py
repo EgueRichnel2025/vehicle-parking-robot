@@ -22,6 +22,7 @@ from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 from OCP.ShapeFix import ShapeFix_Solid
+from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.StlAPI import StlAPI_Reader
 from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_SHELL, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
@@ -136,6 +137,38 @@ def make_compound(shapes):
     for shape in shapes:
         builder.Add(compound, shape)
     return compound
+
+
+def shape_type_count(shape, shape_type):
+    return sum(1 for _ in iter_shapes(shape, shape_type))
+
+
+def unify_female_coplanar_faces(shape, linear_tolerance_mm=1e-7, angular_tolerance_rad=1e-7):
+    """Merge coplanar female STL facets only when the resulting B-Rep stays valid."""
+    before_faces = shape_type_count(shape, TopAbs_FACE)
+    before_volume = volume_of_solid(TopoDS.Solid(shape))
+    unifier = ShapeUpgrade_UnifySameDomain(shape, True, True, False)
+    unifier.SetLinearTolerance(linear_tolerance_mm)
+    unifier.SetAngularTolerance(angular_tolerance_rad)
+    unifier.Build()
+    candidate = unifier.Shape()
+    after_faces = shape_type_count(candidate, TopAbs_FACE) if not candidate.IsNull() else 0
+    after_volume = volume_of_solid(TopoDS.Solid(candidate)) if not candidate.IsNull() else 0.0
+    valid = not candidate.IsNull() and BRepCheck_Analyzer(candidate).IsValid()
+    diagnostics = {
+        "attempted": True,
+        "accepted": bool(valid),
+        "linear_tolerance_mm": linear_tolerance_mm,
+        "angular_tolerance_rad": angular_tolerance_rad,
+        "faces_before": before_faces,
+        "faces_after": after_faces,
+        "female_brep_volume_before_mm3": before_volume,
+        "female_brep_volume_after_mm3": after_volume,
+        "female_brep_volume_delta_mm3": after_volume - before_volume,
+        "candidate_valid": bool(valid),
+        "fallback_reason": None if valid else "COPLANAR_UNIFICATION_OUTPUT_FAILED_BREPCHECK",
+    }
+    return (candidate if valid else shape), diagnostics
 
 
 def make_pose_transform(matrix_rows):
@@ -256,6 +289,15 @@ def run(args):
             if not male_rebuild["solids_valid"] or not female_rebuild["solids_valid"]:
                 raise RuntimeError(f"B-Rep input validation failed for {representative}")
             female_base = female_solids[0]["shape"]
+            female_unification = {"attempted": False, "accepted": False, "fallback_reason": "OPTION_DISABLED"}
+            if getattr(args, "unify_female_coplanar_faces", False):
+                female_base, female_unification = unify_female_coplanar_faces(female_base)
+                print(
+                    f"OCCT_FEMALE_UNIFY {representative} {dimension['dimension_state_id']} "
+                    f"accepted={female_unification['accepted']} "
+                    f"faces={female_unification['faces_before']}->{female_unification['faces_after']}",
+                    flush=True,
+                )
             male_rel_volume = abs(male_rebuild["total_solid_volume_mm3"] - dimension["male_mesh_volume_mm3"]) / max(dimension["male_mesh_volume_mm3"], 1e-12)
             female_rel_volume = abs(female_rebuild["total_solid_volume_mm3"] - dimension["female_mesh_volume_mm3"]) / max(dimension["female_mesh_volume_mm3"], 1e-12)
             rebuild_seconds = time.perf_counter() - rebuild_started
@@ -268,6 +310,7 @@ def run(args):
                 "female_stl_sha256": dimension["female_base_sha256"],
                 "male_rebuild": male_rebuild,
                 "female_rebuild": female_rebuild,
+                "female_coplanar_unification": female_unification,
                 "male_brep_to_blender_mesh_relative_volume_delta": male_rel_volume,
                 "female_brep_to_blender_mesh_relative_volume_delta": female_rel_volume,
                 "reconstruction_seconds": rebuild_seconds,
@@ -322,15 +365,31 @@ def run(args):
                         key_result_solids = extract_solids(key_result_shape)
                         key_solid_rows = []
                         for solid in key_result_solids:
-                            valid = BRepCheck_Analyzer(solid).IsValid()
+                            raw_signed_volume = volume_of_solid(solid)
+                            orientation_normalized = raw_signed_volume < -VOLUME_EPSILON_MM3
+                            if orientation_normalized:
+                                # Reverse only the Boolean result solid: geometry and inputs stay unchanged.
+                                solid.Reverse()
                             volume = volume_of_solid(solid)
-                            key_solid_rows.append({"valid": valid, "volume_mm3": volume})
-                            solid_rows.append({"male_key_solid_index": male_index, "valid": valid, "volume_mm3": volume})
+                            valid = BRepCheck_Analyzer(solid).IsValid()
+                            key_solid_rows.append({
+                                "valid": valid,
+                                "volume_mm3": volume,
+                                "raw_signed_volume_mm3": raw_signed_volume,
+                                "orientation_normalized": orientation_normalized,
+                            })
+                            solid_rows.append({
+                                "male_key_solid_index": male_index,
+                                "valid": valid,
+                                "volume_mm3": volume,
+                                "raw_signed_volume_mm3": raw_signed_volume,
+                                "orientation_normalized": orientation_normalized,
+                            })
                         key_total_volume = sum(row["volume_mm3"] for row in key_solid_rows)
                         key_classification = classify_result(key_result_shape, key_result_solids, key_total_volume)
                         if key_classification == "VOLUMETRIC_INTERFERENCE" and not all(row["valid"] for row in key_solid_rows):
                             key_classification = "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
-                        result_shapes.append(key_result_shape)
+                        result_shapes.append(make_compound(key_result_solids) if key_result_solids else key_result_shape)
                         key_elapsed = time.perf_counter() - key_boolean_started
                         male_key_results.append({
                             "male_key_solid_index": male_index,
@@ -364,6 +423,8 @@ def run(args):
                             "kernel": "Open CASCADE Technology",
                             "operation": "BRepAlgoAPI_Common",
                             "fuzzy_tolerance_mm": args.boolean_fuzzy_mm,
+                            "female_coplanar_unification": female_unification,
+                            "orientation_normalized_components": sum(row["orientation_normalized"] for row in solid_rows),
                             "result_valid": result_valid,
                             "kernel_is_done": True,
                             "classification": classification,
@@ -527,6 +588,7 @@ def build_parser():
     parser.add_argument("--volume-comparison-floor-mm3", type=float, default=1e-8)
     parser.add_argument("--progress-every", type=int, default=10)
     parser.add_argument("--checkpoint-jsonl", help="Append each completed case as one JSON line to this path; overwritten at run start")
+    parser.add_argument("--unify-female-coplanar-faces", action="store_true", help="Merge coplanar female STL facets only when the result passes BRepCheck")
     parser.add_argument("--case-id", action="append", help="Check only a named case_id (repeatable; all templates sharing that id are included)")
     parser.add_argument("--case-limit", type=int, default=0, help="Check only the first N manifest cases; 0 means all")
     return parser
