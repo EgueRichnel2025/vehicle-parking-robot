@@ -47,3 +47,17 @@ La suite complète a été relancée après l'ajout de l'audit des huit centres 
     exit code 0
 
 Les cinq CSV historiques TR24×5 régénérés par cette campagne ont été restaurés exactement depuis Git. Les rapports nouveaux de géométrie véhicule et de mapping ne sont pas inclus dans ces cinq fichiers historiques. Aucun test ne revendique une preuve de fit mécanique ou de contact réel.
+
+## Régression après l'audit géométrique des huit patins
+
+**HEAD de base au début de la campagne :** `0c4ca02` (les nouveaux fichiers d'audit, le registre et la note mécanique étaient dans l'arbre de travail pendant l'exécution).
+
+La campagne complète a été exécutée après le nouvel audit Blender des huit patins :
+
+    MUJOCO_GL=egl python -m pytest -q tests
+    2 533 passed in 75.58s
+    exit code 0
+
+Le groupe ciblé de tests du nouvel audit et de ses dépendances de repères/exports a aussi passé : 5 passed in 5.84s. Les deux tests spécifiques du rapport de patins passent.
+
+Les cinq CSV historiques TR24×5 modifiés par les tests ont été restaurés depuis Git. Les deux scènes Blender sources utilisées par l'audit conservent leurs hashes attendus. Cette régression logicielle n'élève aucun statut mécanique : P0-02 reste PARTIAL ; ROB-02, MOB-01 et VEH-04 restent BLOCKED.
