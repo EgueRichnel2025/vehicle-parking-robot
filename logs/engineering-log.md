@@ -3200,3 +3200,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Tests `test_vehicle_body_material_groups_v1.py`, intégration `test_demo_vehicle_pickup_detailed_visual_v2.py` et tests pickup/bridge voisins : **7 passed in 7,08 s**.
 - Rejeu complet `simulation/results/demo_vehicle_pickup_animation_material_v3/` : 375 états sur37,3558s ; vitesse max0,6500m/s ; 13 véhicules stationnés ; marge SAT minimale2,249m ; 1 473 contacts pneu/asphalte cumulés ; zéro contact interdit ; 18/18 checks ; 24 PNG, deux GIF 12 images et storyboard.
 - Limites : couleurs de base/opacité seulement, pas textures/PBR ; géométrie proxy non OEM ; collision proxies et mouvements prescrits cinématiquement ; pas de dynamique, CCD, transfert/levage ou essai physique. `ENV-05` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après rendu pickup multi-apparences
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 527 passed in 53,40 s**, exit code 0.
+- Les tests intègrent l'export de six groupes d'apparence et le trajet pickup avec manifeste, hashes source et masques de collision vérifiés.
+- Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `ENV-05` reste PARTIAL ; `ROB-02` reste BLOCKED.
