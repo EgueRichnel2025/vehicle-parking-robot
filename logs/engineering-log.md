@@ -3100,3 +3100,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - `git status` après la régression : aucun artefact historique modifié ; aucun CSV TR24×5 à restaurer pour cette exécution.
 - Les 2 tests de l'animation, 2 tests véhicule techniques et 3 tests variantes parking passent également dans la régression ciblée de 7 tests.
 - Aucun MJCF temporaire d'animation ne subsiste dans `simulation/worlds/` ; la scène source est restée inchangée.
+
+
+## 2026-12-28 — Compilation MuJoCo de l'ensemble des exports glTF (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_mujoco_compile_inventory_v1.py` : parcours des 22 exports glTF/GLB sous `cad/exports`, import VTK, bake des transformations dans des STL temporaires, génération d'un MJCF minimal et compilation MuJoCo.
+- Résultat : **22/22 compilations réussies, 0 échec**, hashes SHA-256 des 22 sources inchangés et 22 géométries compilées avec collisions désactivées. Les intermédiaires sont supprimés ; seul le manifeste JSON est conservé.
+- Tests `tests/test_cad_gltf_mujoco_compile_inventory_v1.py` : 2 tests passés ; campagne combinée avec les audits glTF précédents : **6 passed in 7,11 s**.
+- Notice `docs/software/architecture/cad-gltf-mujoco-full-asset-compile-inventory-v1.md`. `P0-04` reste PARTIAL : unité mm supposée, transformations sémantiques non validées, hiérarchie/matériaux/animations aplatis, maillages visuels non collidables ; aucune validation mécanique ou physique.
