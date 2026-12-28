@@ -3117,3 +3117,25 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **2 518 passed in 38,46 s**, exit code 0.
 - Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés depuis Git ; aucun résultat historique n'est remplacé.
 - `git diff --check` est vérifié après restauration. Le nouvel audit P0-04 reste limité à la compilation visuelle ; aucune qualification mécanique/physique n'est revendiquée.
+
+
+## 2026-12-28 — Ré-audit géométrique du candidat Elantra 2024 (VEH-01)
+
+- Ajout de `cad/vehicle/audits/audit_elantra_2024_candidate_geometry_v2.py` : import de la source GLB dans une scène Blender vierge, relevé des dimensions globales et de carrosserie sans cinq maillages candidats de rétroviseurs, et mesure des quatre pneus identifiés.
+- Résultat : 133 objets maillés, 318 299 triangles par triangulation en éventail des polygones et 23 matériaux ; hash SHA-256 source inchangé (`d796ee...dd3325e6`). Dimensions : 4,72895×2,03780×1,41293 m globalement ; largeur carrosserie sans les cinq maillages candidats de rétroviseurs 1,78582 m ; empattement 2,69610 m.
+- Le contrôle confirme les deux espacements de centres des boîtes pneus à 1,530690 m, reproduisant la valeur v1. La distance entre origines d'objets (1,486887 m) est inférieure de 43,80 mm et n'est pas assimilée à la voie. Diamètre de boîte pneus moyen 627,779 mm ; dimension minimale moyenne 225,898 mm.
+- Test d'intégration Blender `tests/test_elantra_2024_candidate_geometry_audit_v2.py` : 1 passed in 5,78 s. Notice `docs/mechanical/elantra-2024-candidate-geometry-audit-v2.md` ; registre et source review actualisés.
+- Le GLB demeure une Elantra 2024 visuelle, non vérifiée comme finition US SE 2025. Les dimensions sont dérivées de boîtes englobantes ; aucun montage robot, dégagement, calcul mécanique, dynamique ou essai physique n'est approuvé. `VEH-01` reste PARTIAL.
+
+
+## 2026-12-28 — Audit et correction du repère de la référence véhicule (VEH-01)
+
+- Audit en lecture seule du dérivé Blender véhicule v1 : les dimensions de la coque, l'empattement, les voies et le diamètre des pneus correspondaient aux paramètres de référence à 2 mm près, mais les objets nommés Front/Rear et Left/Right étaient inversés dans le repère projet (+X avant, +Y gauche).
+- Ajout de cad/vehicle/tools/audit_vehicle_reference_geometry_v1.py et d'un rapport pré-correction. La correction ne réécrit ni le fichier Blender maître ni la scène dérivée v1.
+- Création de cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend : rotation propre Rz(pi) des seuls maillages véhicule, caméras conservées dans le repère projet, cinq nouvelles vues techniques 1280×800. Hash source v1 préservé.
+- Audit post-correction : longueur coque 4,676140 m, largeur coque 1,826261 m, empattement 2,720340 m, voie avant 1,592580 m, voie arrière 1,602740 m, diamètre pneu 0,634500 m ; tous les seuils dimensionnels de 2 mm et les six contrôles d'orientation/signent passent (12/12 checks au total). La largeur maximale accessoires/rétroviseurs de 2,05 m est enregistrée séparément.
+- Export d'échange GLB : 79 objets maillés des collections véhicule, GLB binaire 652 844 octets, matériaux exportés, aucun mesh maître modifié ; rapport cad/reports/vehicle/vehicle_reference_coordinate_aligned_glb_v2.json.
+- Pont glTF VTK → MuJoCo : import de 79 acteurs / 23 824 triangles, conversion explicite du repère glTF +Y-up vers le repère projet +Z-up par Rx(+90°), dimensions globales après conversion 4,676140 × 2,050000 × 1,414780 m, échelle MJCF 1:1 parce que le GLB Blender est déjà en mètres. Le mesh MuJoCo est visuel avec les masques de collision désactivés ; un rendu RGB est archivé.
+- Contrôles : 9/9 sur le pont GLB/MuJoCo ; 5 tests ciblés passés pour l'audit des axes, le mapping des plateformes, l'intégrité du dérivé, l'export GLB et le pont de rendu.
+- Mise à jour du registre P0-02, P0-04 et VEH-01. Tous restent à leurs statuts PARTIAL actuels : la correction de repère ne démontre ni fit mécanique, ni contact, ni dynamique, ni corridor d'insertion.
+- Un mapping candidat Rz(pi) est appliqué dans un rapport aux huit centres de sièges de l'étude arm-reach V2. Il confirme les signes avant/arrière et gauche/droite, mais ne transforme aucun assemblage robot et ne dérive aucune pose de base. ROB-02/MOB-01 restent BLOCKED.

@@ -76,3 +76,8 @@ Four orthographic previews generated from the Blender inspection scene:
 ### Decision
 
 Keep the downloaded GLB as a **visual reference / provisional body proxy only**. Do not use its raw wheel track, tyre width, or uncorrected body dimensions for robot fitment calculations. The target remains the 2025 US Elantra SE. For engineering envelopes, continue using Hyundai's published specification dimensions and explicitly modeled SE wheel/tire/track reference until a confirmed SE-specific 3D asset or measured reference geometry is available. No source GLB data was altered.
+
+
+## Fresh geometry re-audit — 2026-12-28
+
+The v2 audit imports the original GLB into a clean Blender scene and reproduces the two wheel-mesh bounding-box-centre spacings at about 1.530690 m. A separate 1.486887 m spacing comes from object origins and is not treated as tyre-centre spacing. The mean tyre mesh bounding-box diameter is 627.779 mm and the mean minimum extent is 225.898 mm. Source SHA-256 remains `d796eecc5797320f84ad4f85e1a710335a6b1eddffa8a3d8ed613d35dd3325e6`. Full report and method: `docs/mechanical/elantra-2024-candidate-geometry-audit-v2.md`. The model remains a visual candidate only, not a verified 2025 US SE fitment envelope.
