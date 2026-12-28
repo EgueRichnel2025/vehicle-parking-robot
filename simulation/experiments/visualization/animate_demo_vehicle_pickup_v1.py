@@ -68,7 +68,8 @@ def build_vehicle_path() -> SlowParkingPath:
 
 
 def _derive_wheel_joint_scene(
-    source_xml: str, destination: Path, *, body_visual_stl: Path | None = None
+    source_xml: str, destination: Path, *, body_visual_stl: Path | None = None,
+    body_visual_manifest: Path | None = None,
 ) -> dict[str, Any]:
     """Build temporary wheel hinges and optionally replace proxy visuals with a detailed body mesh."""
     root = ET.fromstring(source_xml)
@@ -76,24 +77,63 @@ def _derive_wheel_joint_scene(
     if main is None:
         raise ValueError(f"source scene is missing body {VEHICLE_NAME}")
     geom_by_name = {node.get("name"): node for node in main.findall("geom")}
-    body_visual_mesh_name = None
-    body_visual_source = None
-    body_visual_sha256 = None
-    if body_visual_stl is not None:
+    body_visual_assets: list[dict[str, Any]] = []
+    if body_visual_stl is not None and body_visual_manifest is not None:
+        raise ValueError("supply either body_visual_stl or body_visual_manifest, not both")
+    if body_visual_manifest is not None:
+        body_visual_manifest = body_visual_manifest.resolve()
+        if not body_visual_manifest.is_file():
+            raise FileNotFoundError(body_visual_manifest)
+        manifest_data = json.loads(body_visual_manifest.read_text(encoding="utf-8"))
+        if manifest_data.get("all_assets_visual_only") is not True or manifest_data.get("all_assets_collision_disabled") is not True:
+            raise ValueError("body visual manifest must declare all assets visual-only and collision-disabled")
+        for index, item in enumerate(manifest_data.get("assets", [])):
+            mesh_path = (body_visual_manifest.parent / item["file"]).resolve()
+            if not mesh_path.is_file():
+                raise FileNotFoundError(mesh_path)
+            if _sha256(mesh_path) != item.get("file_sha256"):
+                raise ValueError(f"body visual mesh hash mismatch: {mesh_path}")
+            rgba = [float(value) for value in item["rgba"]]
+            if len(rgba) != 4 or any(not math.isfinite(value) or value < 0 or value > 1 for value in rgba):
+                raise ValueError(f"invalid RGBA appearance group: {item.get('mesh_name')}")
+            body_visual_assets.append({
+                "mesh_name": f"demo_vehicle_detailed_body_mesh_{index:02d}",
+                "geom_name": f"{VEHICLE_NAME}_detailed_body_visual_{index:02d}",
+                "path": str(mesh_path),
+                "sha256": item["file_sha256"],
+                "rgba": rgba,
+            })
+        if not body_visual_assets:
+            raise ValueError("body visual manifest has no mesh assets")
+        body_visual_source = str(body_visual_manifest)
+        body_visual_manifest_sha256 = _sha256(body_visual_manifest)
+    elif body_visual_stl is not None:
         body_visual_stl = body_visual_stl.resolve()
         if not body_visual_stl.is_file():
             raise FileNotFoundError(body_visual_stl)
+        body_visual_source = str(body_visual_stl)
+        body_visual_manifest_sha256 = None
+        body_visual_assets.append({
+            "mesh_name": "demo_vehicle_detailed_body_mesh",
+            "geom_name": f"{VEHICLE_NAME}_detailed_body_visual",
+            "path": str(body_visual_stl),
+            "sha256": _sha256(body_visual_stl),
+            "rgba": [0.035, 0.16, 0.34, 1.0],
+        })
+    else:
+        body_visual_source = None
+        body_visual_manifest_sha256 = None
+    body_visual_mesh_name = body_visual_assets[0]["mesh_name"] if body_visual_assets else None
+    if body_visual_assets:
         asset = root.find("asset")
         if asset is None:
             raise ValueError("source scene has no asset section for the detailed body mesh")
-        body_visual_mesh_name = "demo_vehicle_detailed_body_mesh"
-        body_visual_source = str(body_visual_stl)
-        body_visual_sha256 = _sha256(body_visual_stl)
-        ET.SubElement(asset, "mesh", {
-            "name": body_visual_mesh_name,
-            "file": body_visual_source,
-            "scale": "1 1 1",
-        })
+        for visual_asset in body_visual_assets:
+            ET.SubElement(asset, "mesh", {
+                "name": visual_asset["mesh_name"],
+                "file": visual_asset["path"],
+                "scale": "1 1 1",
+            })
         keep_prefixes = ("_collision_lower", "_collision_cabin")
         for geom_name, geom in list(geom_by_name.items()):
             if geom_name is None:
@@ -105,15 +145,16 @@ def _derive_wheel_joint_scene(
             if not keep_geom:
                 main.remove(geom)
                 del geom_by_name[geom_name]
-        ET.SubElement(main, "geom", {
-            "name": f"{VEHICLE_NAME}_detailed_body_visual",
-            "type": "mesh",
-            "mesh": body_visual_mesh_name,
-            "rgba": "0.035 0.16 0.34 1",
-            "contype": "0",
-            "conaffinity": "0",
-            "group": "1",
-        })
+        for visual_asset in body_visual_assets:
+            ET.SubElement(main, "geom", {
+                "name": visual_asset["geom_name"],
+                "type": "mesh",
+                "mesh": visual_asset["mesh_name"],
+                "rgba": " ".join(f"{value:.6f}" for value in visual_asset["rgba"]),
+                "contype": "0",
+                "conaffinity": "0",
+                "group": "1",
+            })
     tyre_geoms = sorted(name for name in geom_by_name if name and "_tire_" in name)
     if len(tyre_geoms) != 4:
         raise ValueError(f"expected four main-vehicle tyres, found {len(tyre_geoms)}")
@@ -167,10 +208,11 @@ def _derive_wheel_joint_scene(
     destination.write_text(ET.tostring(root, encoding="unicode") + "\n", encoding="utf-8")
     # The caller records the asset manifest in the output summary; only the
     # names and inclusion mode need to pass through the temporary-scene build.
-    if body_visual_mesh_name is not None:
-        joints["__body_visual_mesh_name__"] = body_visual_mesh_name
+    if body_visual_assets:
+        joints["__body_visual_mesh_name__"] = body_visual_mesh_name or ""
         joints["__body_visual_source__"] = body_visual_source or ""
-        joints["__body_visual_sha256__"] = body_visual_sha256 or ""
+        joints["__body_visual_manifest_sha256__"] = body_visual_manifest_sha256 or ""
+        joints["__body_visual_assets_json__"] = json.dumps(body_visual_assets, sort_keys=True)
     return joints
 
 
@@ -241,6 +283,7 @@ def run_animation(
     width: int = 960,
     height: int = 540,
     body_visual_stl: Path | None = None,
+    body_visual_manifest: Path | None = None,
 ) -> dict[str, Any]:
     for value, name in ((sample_period_s, "sample_period_s"), (width, "width"), (height, "height"), (frame_count, "frame_count")):
         if not math.isfinite(float(value)):
@@ -251,8 +294,12 @@ def run_animation(
         raise FileNotFoundError(SOURCE_SCENE)
 
     source_hash_before = _sha256(SOURCE_SCENE)
+    if body_visual_stl is not None and body_visual_manifest is not None:
+        raise ValueError("supply either body_visual_stl or body_visual_manifest, not both")
     body_visual_stl = body_visual_stl.resolve() if body_visual_stl is not None else None
+    body_visual_manifest = body_visual_manifest.resolve() if body_visual_manifest is not None else None
     body_visual_hash_before = _sha256(body_visual_stl) if body_visual_stl is not None else None
+    body_visual_manifest_hash_before = _sha256(body_visual_manifest) if body_visual_manifest is not None else None
     source_xml = SOURCE_SCENE.read_text(encoding="utf-8")
     output_dir.mkdir(parents=True, exist_ok=True)
     temp_scene = None
@@ -262,7 +309,9 @@ def run_animation(
             dir=SOURCE_SCENE.parent, encoding="utf-8", delete=False,
         ) as handle:
             temp_scene = Path(handle.name)
-        joint_map = _derive_wheel_joint_scene(source_xml, temp_scene, body_visual_stl=body_visual_stl)
+        joint_map = _derive_wheel_joint_scene(
+            source_xml, temp_scene, body_visual_stl=body_visual_stl,
+            body_visual_manifest=body_visual_manifest)
         model = mujoco.MjModel.from_xml_path(str(temp_scene))
     finally:
         if temp_scene is not None:
@@ -274,9 +323,10 @@ def run_animation(
     if main_joint < 0:
         raise ValueError("temporary scene does not contain main_vehicle_free")
     main_qpos = int(model.jnt_qposadr[main_joint])
-    body_visual_mesh_name = joint_map.pop("__body_visual_mesh_name__", None)
-    body_visual_source = joint_map.pop("__body_visual_source__", None)
-    body_visual_sha256 = joint_map.pop("__body_visual_sha256__", None)
+    body_visual_mesh_name = joint_map.pop("__body_visual_mesh_name__", None) or None
+    body_visual_source = joint_map.pop("__body_visual_source__", None) or None
+    body_visual_manifest_sha256 = joint_map.pop("__body_visual_manifest_sha256__", None) or None
+    body_visual_assets = json.loads(joint_map.pop("__body_visual_assets_json__", "[]"))
     wheel_qpos = {}
     for joint_name, wheel_id in joint_map.items():
         joint_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, joint_name)
@@ -285,12 +335,13 @@ def run_animation(
         wheel_qpos[wheel_id] = int(model.jnt_qposadr[joint_id])
     if len(wheel_qpos) != 4:
         raise ValueError(f"expected four wheel joints, found {len(wheel_qpos)}")
-    body_visual_geom_id = -1
-    if body_visual_mesh_name is not None:
-        body_visual_geom_id = mujoco.mj_name2id(
-            model, mujoco.mjtObj.mjOBJ_GEOM, f"{VEHICLE_NAME}_detailed_body_visual")
-        if body_visual_geom_id < 0:
-            raise ValueError("detailed vehicle body visual geom was not compiled")
+    body_visual_geom_ids = []
+    for visual_asset in body_visual_assets:
+        geom_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, visual_asset["geom_name"])
+        mesh_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_MESH, visual_asset["mesh_name"])
+        if geom_id < 0 or mesh_id < 0:
+            raise ValueError(f"detailed body visual asset was not compiled: {visual_asset['mesh_name']}")
+        body_visual_geom_ids.append(geom_id)
 
     collision_proxy_names = []
     collision_proxy_masks = {}
@@ -409,15 +460,18 @@ def run_animation(
                          -(PICKUP_X_M-START_X_M)/WHEEL_RADIUS_M, rel_tol=0, abs_tol=1e-8)
             for wheel_id in wheel_qpos
         ),
-        "detailed_body_visual_compiled": (body_visual_mesh_name is None) or (
-            body_visual_geom_id >= 0 and model.nmesh >= 1
+        "detailed_body_visual_compiled": (not body_visual_assets) or (
+            len(body_visual_geom_ids) == len(body_visual_assets)
+            and all(model.nmesh >= len(body_visual_assets) for _ in (0,))
         ),
-        "detailed_body_visual_collision_disabled": (body_visual_mesh_name is None) or (
-            int(model.geom_contype[body_visual_geom_id]) == 0
-            and int(model.geom_conaffinity[body_visual_geom_id]) == 0
+        "detailed_body_visual_collision_disabled": (not body_visual_assets) or all(
+            int(model.geom_contype[geom_id]) == 0 and int(model.geom_conaffinity[geom_id]) == 0
+            for geom_id in body_visual_geom_ids
         ),
-        "body_visual_source_unchanged": (body_visual_stl is None) or (
-            _sha256(body_visual_stl) == body_visual_hash_before
+        "body_visual_source_unchanged": (
+            (body_visual_stl is None or _sha256(body_visual_stl) == body_visual_hash_before)
+            and (body_visual_manifest is None or _sha256(body_visual_manifest) == body_visual_manifest_hash_before)
+            and all(_sha256(Path(item["path"])) == item["sha256"] for item in body_visual_assets)
         ),
         "six_vehicle_collision_proxies_preserved_and_enabled": collision_proxies_enabled,
     }
@@ -499,13 +553,20 @@ def run_animation(
                                "wheel_radius_m": WHEEL_RADIUS_M,
                                "geometry_status": "provisional envelope; not full OEM exterior or loaded tire measurement"},
         "vehicle_visual": {
-            "mode": "DETAILED_ALIGNED_BODY_VISUAL_WITH_EXISTING_COLLISION_PROXIES"
-                if body_visual_mesh_name is not None else "ORIGINAL_PARAMETRIC_VISUAL",
+            "mode": ("DETAILED_ALIGNED_BODY_MULTI_APPEARANCE_VISUAL_WITH_EXISTING_COLLISION_PROXIES"
+                     if body_visual_manifest is not None else
+                     "DETAILED_ALIGNED_BODY_VISUAL_WITH_EXISTING_COLLISION_PROXIES"
+                     if body_visual_stl is not None else "ORIGINAL_PARAMETRIC_VISUAL"),
             "body_visual_mesh_name": body_visual_mesh_name,
-            "body_visual_stl": body_visual_source,
+            "body_visual_source": body_visual_source,
             "body_visual_stl_sha256_before": body_visual_hash_before,
             "body_visual_stl_sha256_after": _sha256(body_visual_stl) if body_visual_stl is not None else None,
-            "body_visual_collision_enabled": False if body_visual_mesh_name is not None else None,
+            "body_visual_manifest_sha256_before": body_visual_manifest_hash_before,
+            "body_visual_manifest_sha256_after": _sha256(body_visual_manifest) if body_visual_manifest is not None else None,
+            "body_visual_asset_count": len(body_visual_assets),
+            "body_visual_appearances": [{"rgba": item["rgba"], "sha256": item["sha256"]}
+                                         for item in body_visual_assets],
+            "body_visual_collision_enabled": False if body_visual_assets else None,
             "collision_proxy_geometries_preserved": sorted(collision_proxy_names),
             "collision_proxy_masks": collision_proxy_masks,
             "collision_proxy_count": len(collision_proxy_names),
@@ -549,7 +610,8 @@ def run_animation(
             "Vehicle root and four wheel angles are prescribed kinematically; no force-driven vehicle dynamics, steering model or closed-loop controller is used.",
             "Wheel spin uses nominal unloaded 195/65 R15 theoretical radius 0.317 m; tyre deformation, slip and suspension are not represented.",
             "The temporary MJCF adds simplified spoked wheel visuals; the tracked source scene and vehicle assets are unchanged.",
-            "When supplied, the detailed GLB-derived body mesh is visual-only; the original lower/cabin collision boxes and separate tyre collision cylinders remain the only vehicle collision proxies.",
+            "When supplied, the detailed GLB-derived body mesh or appearance-group meshes are visual-only; the original lower/cabin collision boxes and separate tyre collision cylinders remain the only vehicle collision proxies.",
+            "An appearance-group manifest preserves actor base colours as separate visual geoms but does not preserve PBR textures, normal maps or material physics.",
             "Collision checks are discrete 0.10 s MuJoCo forward states; no continuous collision detection or real-world safety proof is claimed.",
             "Parked vehicles and the main vehicle are parametric envelopes/proxies; this is not an OEM-accurate Elantra exterior or measured parking trial.",
             "The pickup pad is a scene reference marker; no human handoff, loading or robot interaction is simulated.",
@@ -568,10 +630,12 @@ def main() -> None:
     parser.add_argument("--width", type=int, default=960)
     parser.add_argument("--height", type=int, default=540)
     parser.add_argument("--body-visual-stl", type=Path)
+    parser.add_argument("--body-visual-manifest", type=Path)
     args = parser.parse_args()
     summary = run_animation(args.output_dir, sample_period_s=args.sample_period_s,
                             frame_count=args.frame_count, width=args.width, height=args.height,
-                            body_visual_stl=args.body_visual_stl)
+                            body_visual_stl=args.body_visual_stl,
+                            body_visual_manifest=args.body_visual_manifest)
     print(json.dumps({"output_dir": str(args.output_dir), "path": summary["path"],
                       "clearance_screen": summary["clearance_screen"],
                       "contact_screen": summary["contact_screen"], "checks": summary["checks"],
