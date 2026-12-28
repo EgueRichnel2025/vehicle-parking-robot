@@ -2825,3 +2825,10 @@ Répertoire : `assets/references/underbody_photos/`.
 - Jeu worst-case au centrage idéal : 0,010 mm par face. Décalage radial garanti pour toute direction : 0,010 mm à 0°, 0,005380 mm à 0,25°, 0,000799 mm à 0,50° ; à 0,75°, le profil est déjà en interférence à centrage parfait.
 - 81 points de balayage (0–2° / 0,025°), seuil angulaire recopié de l'écran d'orientation AF/empreinte. Quatre tests passés.
 - Borne circulaire suffisante et conservative, pas domaine exact de translation ni tolérance de fabrication. Aucune référence fournisseur, chaîne dimensionnelle, insertion réelle ou acceptation d'accès outil ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Synthèse consolidée de la retenue axiale M6 et de l'accès outil
+
+- Création d'un point d'entrée unique `docs/mechanical/compact-v2-mecanum-m6-axial-retention-tool-interface-summary-v1.md` regroupant les preuves V3/V4, pré-écrans de filetage et précharge, géométrie ISO7380 de tête, dégagements, accès clé L ISO2936, tolérance angulaire, section polygonale et alignement section clé/empreinte.
+- La note liste explicitement les inconnues qui bloquent ROB-02 : arbre/matière constructeur, vis M6 produit/classe, process de taraudage/calibres, dessin fabricant de clé, matériaux/charges de service et CAO/essais physiques de maintenance.
+- Aucun statut de validation ni d'autorisation n'a été rehaussé ; ROB-02 reste BLOCKED.
