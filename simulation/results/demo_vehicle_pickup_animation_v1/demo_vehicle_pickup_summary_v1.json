@@ -1,0 +1,172 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_four_wheels_rotate_forward_consistently": true,
+    "all_path_samples_clear_of_parked_envelopes": true,
+    "expected_tire_ground_contacts_observed": true,
+    "four_animated_wheel_hinges_compiled": true,
+    "main_vehicle_free_joint_retained": true,
+    "no_forbidden_main_vehicle_contacts": true,
+    "path_finishes_at_pickup_zone_center": true,
+    "path_speed_within_declared_limit": true,
+    "path_starts_at_existing_vehicle_pose": true,
+    "quintic_path_starts_and_stops_at_rest": true,
+    "source_scene_hash_unchanged": true,
+    "thirteen_parked_vehicle_bodies_preserved": true,
+    "vehicle_fits_pickup_zone_with_positive_reference_margin": true,
+    "wheel_rotation_matches_rolling_distance": true
+  },
+  "clearance_screen": {
+    "metric": "oriented-rectangle SAT projection margin, not exact Euclidean distance",
+    "minimum_sat_margin_m": 2.2489999999999997,
+    "parked_vehicle_count": 13,
+    "parked_vehicle_envelope_assumption": "common largest sedan envelope for a conservative 2D SAT screen"
+  },
+  "contact_screen": {
+    "forbidden_contact_pairs": [],
+    "maximum_forbidden_contacts_in_one_state": 0,
+    "minimum_expected_contacts_in_one_state": 0,
+    "sampled_states": 375,
+    "total_expected_tire_asphalt_contacts": 1473
+  },
+  "limitations": [
+    "Vehicle root and four wheel angles are prescribed kinematically; no force-driven vehicle dynamics, steering model or closed-loop controller is used.",
+    "Wheel spin uses nominal unloaded 195/65 R15 theoretical radius 0.317 m; tyre deformation, slip and suspension are not represented.",
+    "The temporary MJCF adds simplified spoked wheel visuals; the tracked source scene and vehicle assets are unchanged.",
+    "Collision checks are discrete 0.10 s MuJoCo forward states; no continuous collision detection or real-world safety proof is claimed.",
+    "Parked vehicles and the main vehicle are parametric envelopes/proxies; this is not an OEM-accurate Elantra exterior or measured parking trial.",
+    "The pickup pad is a scene reference marker; no human handoff, loading or robot interaction is simulated."
+  ],
+  "mujoco_version": "4.1.0",
+  "path": {
+    "declared_speed_limit_m_s": 0.65,
+    "duration_s": 37.355769230769226,
+    "end_pose": [
+      7.15,
+      -1.8,
+      0.0
+    ],
+    "maximum_speed_m_s": 0.6499981774616944,
+    "sample_count": 375,
+    "sample_period_s": 0.1,
+    "start_pose": [
+      -5.8,
+      -1.8,
+      0.0
+    ],
+    "type": "single_quintic_line"
+  },
+  "pickup_zone": {
+    "center_x_m": 7.15,
+    "center_y_m": -1.8,
+    "lateral_reference_margin_m": 0.43700000000000006,
+    "length_m": 4.9,
+    "longitudinal_reference_margin_m": 0.1120000000000001,
+    "width_m": 2.7,
+    "zone_id": "PICKUP_EAST_01"
+  },
+  "render": {
+    "artifact_sha256": {
+      "CAM_SIDE_frame_00": "8aeed218a5dbde87dd402e1bc5c5eaca600cbeacc906bee3b7c7e585cb4270b4",
+      "CAM_SIDE_frame_01": "7e3a0d9be26ca7859a41aa400856b1cb316e700d7bedfcaadcf1c5a86331eb67",
+      "CAM_SIDE_frame_02": "bf252863614a2c05656ca70bfc786a5b02676aaccc721c3ea920e183c9e51f7d",
+      "CAM_SIDE_frame_03": "cf90e6417fdf845b88a29a0c870e95898f65d66d939387cc7799e27e75cd6410",
+      "CAM_SIDE_frame_04": "41cdf67b6ba19ec54ae45de909716a8dcaf94338736337cb3ff5f7c6b2634e7b",
+      "CAM_SIDE_frame_05": "e1ab22bbd41e319a022d35724f5abe048449e208e56f2e4bad387b6d6f0002ca",
+      "CAM_SIDE_frame_06": "679cd633fb14d3b9bbb059f39f9a2b53774d3e00ff743ea80daea45a877b89b9",
+      "CAM_SIDE_frame_07": "af6cccbd29583cef939bb6c9f7d636815a81f39ea97d815ccc6eeae61559b007",
+      "CAM_SIDE_frame_08": "12db778ff2614de35a4253b49b84e8bb1cf7684e5d66f17370fe5461db759178",
+      "CAM_SIDE_frame_09": "58640ab29ba609386a70c310097baffdef11788921cd6f859c476c8771c1f18a",
+      "CAM_SIDE_frame_10": "533f34fca6eea1b290c5648aaf19fb802bf09df1119e0e2f9c391ec38a4aa3ef",
+      "CAM_SIDE_frame_11": "828b47dd8ac9691818af121c9d8df4c48d1f356646b84ab4331316895ddf1812",
+      "CAM_SIDE_gif": "6fca5196d2ecf3e3809f0864a86726f11cd68a29217cc5f13ae4ea695509b33e",
+      "CAM_TOP_frame_00": "bd34c50e31f7644916a5d9f60dd22a3e7df12cac4f9c0b645d8ed7c7e979cef2",
+      "CAM_TOP_frame_01": "d70a294429c27eaa2fd47e6f729dd0c22c95b777abbf1b3e36ced8f93362123f",
+      "CAM_TOP_frame_02": "4b4b0301f045d4e4b56acadbcf8270c28a030e6d8368f0c480cdff3a5c8e164c",
+      "CAM_TOP_frame_03": "c3c67afeb068516644150e41c5610d4dd5fb570dd3d227c0d7b1c7b8369e1221",
+      "CAM_TOP_frame_04": "be823b00ed16542b74d7ce441b6b6147d5e5d7a4d7eca8b044b5466bad239d1a",
+      "CAM_TOP_frame_05": "135bc71ee9dacbcae77deada6292a33cf0fbb338b05b7c99ddeabd2260c7da0d",
+      "CAM_TOP_frame_06": "a8334b7f7870258804209033805aaf7cb1d046b9ba1ebf635a08c2ecd145e7a0",
+      "CAM_TOP_frame_07": "c977300b41e324922a552b2aefa24f31d94c7b8ba7dd43d7d7fbf1bbbb94ad8a",
+      "CAM_TOP_frame_08": "4887782051c2ca05623969ab04ccbc9f94dc733d247b1d8585c7864e8403a6d3",
+      "CAM_TOP_frame_09": "9ce1604781acb1c5b274ac043b109dd5d027f0a0676202f99a640cd16a61229e",
+      "CAM_TOP_frame_10": "c3564a9fec4f8aa331d1b11ce11536272c3c7c0fabc0605136c58fa773aba6cc",
+      "CAM_TOP_frame_11": "56904ec39f1359ba16e3e36c22e85bb72437bb55534e2fc1b3e84e24f4a8e7cd",
+      "CAM_TOP_gif": "03c9340e13a0a10b08b4c69789d11384a35a663b9c13d36777e7780c63491320",
+      "storyboard_png": "fcd62ef523cdc8e332f6c3a6524c583fe8ede2e75206239b24fd9214b37d0cff",
+      "trajectory_csv": "96852454aa1077867392d531d85ef778081b0f2fed4fd5449bf03688f643be50"
+    },
+    "camera_names": [
+      "CAM_SIDE",
+      "CAM_TOP"
+    ],
+    "frame_count_per_camera": 12,
+    "frames": {
+      "CAM_SIDE": [
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_00.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_01.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_02.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_03.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_04.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_05.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_06.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_07.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_08.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_09.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_10.png",
+        "frames/CAM_SIDE/vehicle_pickup_cam_side_11.png"
+      ],
+      "CAM_TOP": [
+        "frames/CAM_TOP/vehicle_pickup_cam_top_00.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_01.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_02.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_03.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_04.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_05.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_06.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_07.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_08.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_09.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_10.png",
+        "frames/CAM_TOP/vehicle_pickup_cam_top_11.png"
+      ]
+    },
+    "gifs": {
+      "CAM_SIDE": "vehicle_pickup_cam_side_v1.gif",
+      "CAM_TOP": "vehicle_pickup_cam_top_v1.gif"
+    },
+    "height_px": 540,
+    "storyboard": "demo_vehicle_pickup_storyboard_v1.png",
+    "width_px": 960
+  },
+  "scenario": "demo_vehicle_arrival_to_east_pickup_zone_v1",
+  "schema_version": 1,
+  "source_scene": "simulation/worlds/parking_surface_scene_v1.xml",
+  "source_scene_sha256_after": "6fef5494c8c8e2970c34a0a58af0773b09cb64a582a51c2b96953dd87eb001c5",
+  "source_scene_sha256_before": "6fef5494c8c8e2970c34a0a58af0773b09cb64a582a51c2b96953dd87eb001c5",
+  "status": "KINEMATIC_CINEMATIC_REPLAY_NOT_DYNAMIC_DRIVING_VALIDATION",
+  "trajectory_csv": "demo_vehicle_pickup_trajectory_v1.csv",
+  "vehicle_reference": {
+    "geometry_status": "provisional envelope; not full OEM exterior or loaded tire measurement",
+    "length_m": 4.676,
+    "wheel_radius_m": 0.317,
+    "width_m": 1.826
+  },
+  "wheel_animation": {
+    "final_angle_rad": {
+      "front_left": -40.85173501577287,
+      "front_right": -40.85173501577287,
+      "rear_left": -40.85173501577287,
+      "rear_right": -40.85173501577287
+    },
+    "hinge_count": 4,
+    "rotation_model": "theta = -distance / nominal_radius",
+    "wheel_ids": [
+      "front_left",
+      "front_right",
+      "rear_left",
+      "rear_right"
+    ],
+    "wheel_radius_m": 0.317
+  }
+}
