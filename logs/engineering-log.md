@@ -3067,3 +3067,10 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **2 513 passed in 31,55 s**, exit code 0.
 - Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés vers leurs versions suivies ; aucun résultat de référence historique n'est remplacé.
 - `git diff --check` est vérifié après restauration ; le pont glTF reste limité à deux assets visuels et P0-04 demeure PARTIAL.
+
+
+## 2026-12-28 — Inventaire en lecture seule des exports glTF CAO (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_asset_inventory_v1.py` et de son test automatisé. Le script parcourt `cad/exports`, importe chaque scène glTF/GLB par VTK, relève les acteurs, sommets, cellules et enveloppes, puis vérifie le hash source avant/après.
+- Résultat : **22/22 imports VTK réussis, 0 échec, 22/22 sources inchangées**. Manifeste détaillé `simulation/results/cad_gltf_asset_inventory_v1/cad_gltf_asset_inventory_v1.json` ; test `tests/test_cad_gltf_asset_inventory_v1.py` : 1 passed.
+- Audit de disponibilité d'import uniquement : aucune compilation MuJoCo des 22 assets, validation des unités/axes/matériaux, collisions ou qualification mécanique. `P0-04` reste PARTIAL.
