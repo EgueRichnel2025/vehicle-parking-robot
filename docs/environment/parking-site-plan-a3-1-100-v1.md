@@ -30,6 +30,8 @@ Le document montre les empreintes de référence des véhicules stationnés, la 
 
 Depuis le 28 décembre 2026, les empreintes des treize véhicules voisins sont dessinées à partir des dimensions paramétriques propres à leur variante : cinq berlines, quatre compactes à hayon et quatre crossovers. Ces dimensions de démonstration ne proviennent pas d'une métrologie OEM ou terrain ; le plan ne certifie pas leurs enveloppes de collision.
 
+Le trottoir sud a également été décalé vers Y = −10,62 m après l'audit des zones piétonnes. Son enveloppe dans la scène est maintenant [−11,34 ; −9,90] m, avec 0,10 m de séparation par rapport à la limite Y = −9,80 m de la rangée sud. Le plan SVG et son rapport d'échelle sont régénérés à partir de cette configuration.
+
 ## 3. Repère du plan
 
 Le document conserve le repère local décrit dans `simulation/scenarios/parking_layout_v1.json` : origine au centre de la place cible, X dans le sens transversal de la rangée de places et Y depuis l'allée vers le trottoir arrière. Ce repère de site n'est pas une déclaration du repère mondial des robots ni une transformation TF de navigation.
