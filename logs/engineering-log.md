@@ -2792,3 +2792,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Jeu géométrique centré et parfaitement orienté : 0,010 mm par face. Rotation relative max avant contact du modèle : 0,5438027° ; jeu restant à 0,50° : 0,0007988 mm ; support projeté supérieur à l'apothème femelle à 0,75° (interférence du modèle 0,003744 mm).
 - Balayage 0–2° par pas 0,025° (81 points) ; seuil angulaire affiné par dichotomie. Quatre tests passés.
 - Profil polygonal construit depuis AF et sur-coins uniquement, pas rayon de coin/chanfrein normalisé ni dessin fournisseur ; cette limite angulaire est un indice de sensibilité, pas une tolérance d'assemblage. Pas d'essai d'insertion ni de manipulation réelle. ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression Mecanum/compact V2 après les écrans ISO clé M6
+
+- Commande : sélection des 192 modules `tests/*mecanum*` et `tests/*compact_v2*`, puis `python3 -m pytest -q` sur ce sous-ensemble.
+- Résultat : **1 295 passed in 13.76s**, code retour 0.
+- Les nouveaux écrans L-key ISO 2936, tolérance d'angle de coude et alignement clé/empreinte sont inclus dans ces 192 modules.
+- Répertoire Git resté propre après exécution des tests. Cette régression logicielle n'ajoute aucune preuve physique ou structurelle ; ROB-02 reste BLOCKED.
