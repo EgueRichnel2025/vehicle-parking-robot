@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
+import json
+
 from simulation.experiments.navigation.build_synthetic_occupancy_map_v1 import (
     build_synthetic_occupancy_map,
     write_results,
@@ -25,6 +27,10 @@ def test_synthetic_occupancy_map_is_reproducible_and_has_observed_cells():
 def test_occupancy_map_exports_sparse_csv_and_json(tmp_path):
     paths = write_results(tmp_path)
     assert paths["json"].is_file() and paths["csv"].is_file()
+    payload = json.loads(paths["json"].read_text())
+    assert "cells" not in payload
+    assert payload["observed_cell_count"] == payload["cell_state_counts"]["FREE"] + \
+        payload["cell_state_counts"]["OCCUPIED"] + payload["cell_state_counts"]["UNCERTAIN"]
     rows = paths["csv"].read_text().splitlines()
     assert rows[0].startswith("x_index,y_index,center_x_m")
-    assert len(rows) > 1
+    assert len(rows) == payload["observed_cell_count"] + 1

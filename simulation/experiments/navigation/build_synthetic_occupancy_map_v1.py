@@ -104,7 +104,8 @@ def write_results(output_dir: Path) -> dict[str, Path]:
     result = build_synthetic_occupancy_map()
     json_path = output_dir / "synthetic_parking_occupancy_map_v1.json"
     csv_path = output_dir / "synthetic_parking_occupancy_map_v1.csv"
-    json_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    summary = {key: value for key, value in result.items() if key != "cells"}
+    json_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     fields = [
         "x_index", "y_index", "center_x_m", "center_y_m", "log_odds",
         "probability", "observations", "state",
