@@ -3139,3 +3139,10 @@ Répertoire : `assets/references/underbody_photos/`.
 - Contrôles : 9/9 sur le pont GLB/MuJoCo ; 5 tests ciblés passés pour l'audit des axes, le mapping des plateformes, l'intégrité du dérivé, l'export GLB et le pont de rendu.
 - Mise à jour du registre P0-02, P0-04 et VEH-01. Tous restent à leurs statuts PARTIAL actuels : la correction de repère ne démontre ni fit mécanique, ni contact, ni dynamique, ni corridor d'insertion.
 - Un mapping candidat Rz(pi) est appliqué dans un rapport aux huit centres de sièges de l'étude arm-reach V2. Il confirme les signes avant/arrière et gauche/droite, mais ne transforme aucun assemblage robot et ne dérive aucune pose de base. ROB-02/MOB-01 restent BLOCKED.
+
+
+## 2026-12-28 — Inventaires glTF rendus dynamiques après ajout d'un export (P0-04)
+
+- Après la génération du manifeste 22/22, un 23e export GLB (`cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb`) est apparu dans l'arbre de travail. La première régression complète a ainsi donné 2 521 passed et 3 failed ; les trois échecs provenaient uniquement d'assertions historiques figées à 22 fichiers.
+- Modification des tests `test_cad_gltf_asset_inventory_v1.py` et `test_cad_gltf_mujoco_compile_inventory_v1.py` pour comparer les résultats au nombre effectivement découvert, tout en gardant 22 comme seuil minimal historique. Les critères de réussite (tous importés/compilés, hashes sources inchangés, masques de collision désactivés) sont inchangés.
+- Tests ciblés des deux inventaires et du pont glTF précédent : **6 passed in 7,43 s**, avec les 23 exports détectés. Le manifeste versionné reste l'instantané initial 22/22 ; le GLB ajouté reste non suivi et n'est pas intégré à ce commit.

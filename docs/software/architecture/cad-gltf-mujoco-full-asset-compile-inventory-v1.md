@@ -39,3 +39,7 @@ Les STL et MJCF intermédiaires sont créés dans un répertoire temporaire et s
 ## Décision
 
 L'inventaire de disponibilité de compilation visuelle est couvert pour les 22 exports présents dans le dépôt au moment de l'audit. Toute modification ou tout nouvel export doit relancer le script pour actualiser le manifeste. Ne pas utiliser ce résultat comme qualification mécanique ou preuve de compatibilité physique.
+
+## Découverte dynamique des nouveaux exports — 28 décembre 2026
+
+Le nombre d'assets n'est pas une constante fonctionnelle du dépôt. Les assertions automatisées utilisent désormais le nombre réellement découvert, avec 22 comme seuil historique minimal, et continuent d'exiger la réussite de tous les imports/compilations et l'absence de modification des sources. Au contrôle suivant, un 23e fichier GLB était présent sous `cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb` ; les deux inventaires ont alors détecté et traité les 23 fichiers présents. Ce GLB est encore non suivi par Git dans l'arbre de travail observé ; il n'est donc pas intégré au manifeste v1 versionné, qui reste un instantané 22/22. Relancer le générateur actualise le manifeste selon le contenu effectif de `cad/exports`.
