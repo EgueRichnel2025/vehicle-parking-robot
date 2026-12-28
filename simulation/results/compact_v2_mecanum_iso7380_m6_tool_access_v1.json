@@ -7,10 +7,31 @@
   "source_scene_unchanged": true,
   "corner_count": 8,
   "tool_definition": {
-    "tool_type": "cylindrical conservative envelope around a 4.0 mm AF hex bit",
-    "across_flats_mm": 4.0,
+    "tool_type": "cylindrical conservative envelope around an ISO 2936 L-key 4 mm hex bit",
+    "tool_standard": "ISO 2936:2014",
+    "nominal_across_flats_mm": 4.0,
+    "across_flats_limits_mm": [
+      3.95,
+      4.0
+    ],
+    "across_corners_max_mm": 4.53,
+    "short_leg_nominal_mm": 29.0,
+    "short_leg_minimum_mm": 27.0,
     "circumradius_mm": 2.3094010767585034,
+    "standard_key_corner_radius_max_mm": 2.265,
+    "cylindrical_envelope_radial_overbuild_mm": 0.044401076758503244,
     "straight_access_length_beyond_head_mm": 25.0,
+    "tool_length_compatibility": {
+      "iso2936_short_leg_nominal_mm": 29.0,
+      "iso2936_short_leg_minimum_mm": 27.0,
+      "socket_insertion_length_mm": 2.26,
+      "standoff_mm": 0.1,
+      "minimum_external_straight_length_available_mm": 24.64,
+      "required_corridor_length_mm": 25.0,
+      "minimum_short_leg_reach_margin_mm": -0.35999999999999943,
+      "nominal_short_leg_reach_margin_mm": 1.6400000000000006,
+      "interpretation": "25 mm corridor exceeds the minimum ISO 2936 short-leg length after socket insertion and standoff by 0.36 mm; nominal 29 mm leaves 1.64 mm before considering bend geometry. This does not establish fit of a real L-key."
+    },
     "start_standoff_mm": 0.1,
     "socket_across_flats_reference_mm": [
       4.02,
@@ -800,6 +821,7 @@
   "limitations": [
     "The access corridor is a straight axial 25 mm cylindrical envelope around the circumscribed circle of a nominal 4 mm AF hex bit. It is not an actual hex key mesh or a full driver/handle envelope.",
     "Only the saved nominal pose and provided vehicle/component proxies are checked; no steering, suspension, deformation, tolerance stack or moving assembly is included.",
+    "The 25 mm corridor is 0.36 mm longer than the minimum ISO 2936:2014 short-leg length remaining after maximum socket insertion and standoff; only the nominal 29 mm short leg has 1.64 mm reserve before accounting for bend geometry. A real standard L-key fit is not established.",
     "A clear straight corridor does not prove operator hand access, wrench swing, angled access, bit-holder compatibility or assembly sequence.",
     "The ISO 7380-1 socket and head dimensions are reference limits; no manufacturer part or exact product CAD has been selected.",
     "The 10 mm thread engagement remains an unverified target; thread flanks, tap process, gauges, material and preload remain unspecified.",

@@ -10,13 +10,19 @@
 |---|---:|
 | Empreinte de vis ISO 7380-1 M6 | hexagone 4 mm nominal |
 | Référence d'empreinte utilisée | 4,020–4,095 mm sur plats |
-| Jeu minimal théorique par plat pour un embout 4,00 | 0,010 mm |
-| Jeu radial théorique aux coins | 0,055 mm |
+| Clé mâle ISO 2936:2014, AF nominal 4 mm | 3,95–4,00 mm |
+| Dimension maximale sur coins de la clé | 4,53 mm |
+| Petite branche ISO 2936 | 29 mm nominal, 27 mm minimum |
+| Longueur droite disponible après engagement max. 2,26 mm et garde 0,10 mm (branche mini) | 24,64 mm |
+| Écart du corridor cible de 25 mm sur la branche mini | −0,36 mm |
+| Réserve sur branche nominale 29 mm, avant rayon de pliage | +1,64 mm |
+| Jeu minimal théorique par plat pour la clé au maximum | 0,010 mm |
+| Surépaisseur radiale du cylindre par rapport au rayon maxi sur coins de la clé | 0,044 mm |
 | Début du corridor après la face externe de tête | 0,10 mm |
 | Longueur droite libre recherchée | 25,0 mm |
 | Enveloppe de contrôle | cylindre de rayon 2,309 mm, soit le rayon circonscrit de l'hexagone AF4 |
 
-La clé hexagonale est approchée par un cylindre entourant son cercle circonscrit. C'est une enveloppe conservatrice en dehors de l'empreinte, pas un modèle exact de l'embout. Le jeu de 0,010 mm par plat est faible et ne traite aucune tolérance fabricant, usure, revêtement, défaut d'alignement ou jeu d'insertion.
+La clé hexagonale 4 mm est cadrée par ISO 2936:2014 : AF 3,95–4,00 mm, dimension maximale sur coins 4,53 mm et petite branche 29 mm nominale (27 mm minimum). Après insertion maximale de 2,26 mm et garde de 0,10 mm, il ne reste que 24,64 mm de longueur extérieure sur la branche minimale : le corridor de 25 mm dépasse cette valeur de 0,36 mm. La branche nominale de 29 mm conserve 1,64 mm avant de prendre en compte le rayon et la géométrie du coude. Le cylindre de rayon 4/√3 = 2,309 mm est plus enveloppant que le rayon maximal sur coins de la clé réelle (2,265 mm), afin de conserver une enveloppe radiale prudente. Le jeu nominal maximal d'embout contre l'empreinte minimale reste de 0,010 mm par plat ; il ne traite aucune tolérance fabricant de la vis, usure, revêtement, défaut d'alignement ou jeu d'insertion.
 
 ## 2. Obstacles et méthode
 
@@ -43,7 +49,7 @@ Les 13 recouvrements de boîtes sont écartés par le contrôle volumique Exact 
 
 ## 4. Interprétation et limites
 
-Le résultat couvre uniquement un embout droit de 4 mm, dans l'axe M6 enregistré, sur 25 mm au-delà de la tête. Il ne prouve pas :
+Le résultat couvre uniquement un cylindre d'encombrement autour d'un embout AF4, dans l'axe M6 enregistré, sur 25 mm au-delà de la tête. Ce corridor est 0,36 mm plus long que la longueur extérieure disponible sur une branche courte ISO 2936 minimale après engagement de l'empreinte ; la branche nominale le couvre de 1,64 mm avant prise en compte du rayon de coude. Le résultat n'établit donc pas qu'une clé L normalisée au minimum de longueur puisse être insérée. Il ne prouve pas :
 
 - l'accès à une clé six pans coudée ou à un tournevis complet ;
 - le volume d'un porte-embout, d'une douille, d'une poignée ou des doigts ;
@@ -53,9 +59,14 @@ Le résultat couvre uniquement un embout droit de 4 mm, dans l'axe M6 enregistr�
 
 Les pièces véhicule et les enveloppes de dégagement restent des proxies. Le modèle ISO 7380-1 est une enveloppe cylindrique maximale, pas le profil bombé exact ni le modèle d'une vis fabricant. La vis, son marquage de classe, sa finition et son outil ne sont pas sélectionnés.
 
-**Décision :** corridor axial idéal géométriquement non obstrué dans les proxies ; aucun accès outil réel accepté, aucune libération structurelle, fabrication ou mise en charge. `ROB-02` reste `BLOCKED`.
+**Décision :** corridor cylindrique idéal géométriquement non obstrué dans les proxies, mais longueur de branche minimale ISO 2936 insuffisante de 0,36 mm pour ce corridor de 25 mm ; aucune clé L réelle ni accès outil opérateur n'est accepté, aucune libération structurelle, fabrication ou mise en charge. `ROB-02` reste `BLOCKED`.
 
-## 5. Reproduction
+## 5. Référence normative
+
+- ISO 2936:2014, édition 6, confirmée en 2025 : dimensions des clés mâles coudées, tableau 1 (AF 4 mm : s = 4,00/3,95 mm, e max = 4,53 mm, branche courte l2 = 29 mm avec limite 0/−2 mm), méthode d'essai et dureté.
+- ISO 7380-1:2022 : dimensions de l'empreinte hexagonale de tête bouton M6 reprises par l'écran de tête V4.
+
+## 6. Reproduction
 
 ```bash
 blender -b -t 2 --python simulation/experiments/mechanical-design/audit_compact_v2_mecanum_iso7380_m6_tool_access_v1.py

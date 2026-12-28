@@ -13,8 +13,17 @@ def test_tool_access_report_covers_all_eight_corners_and_preserves_scene():
     assert len(d['per_corner'])==8
 def test_four_mm_bit_clearance_and_25mm_straight_corridor_are_explicit():
     t=data()['tool_definition']
-    assert t['across_flats_mm']==4.0
+    assert t['tool_standard']=='ISO 2936:2014'
+    assert t['nominal_across_flats_mm']==4.0
+    assert t['across_flats_limits_mm']==[3.95,4.0]
+    assert t['across_corners_max_mm']==4.53
+    assert t['short_leg_nominal_mm']==29.0
+    assert t['short_leg_minimum_mm']==27.0
     assert t['straight_access_length_beyond_head_mm']==25.0
+    fit=t['tool_length_compatibility']
+    assert fit['minimum_external_straight_length_available_mm']==24.64
+    assert abs(fit['minimum_short_leg_reach_margin_mm']+0.36)<1e-9
+    assert abs(fit['nominal_short_leg_reach_margin_mm']-1.64)<1e-9
     assert t['socket_across_flats_reference_mm']==[4.020,4.095]
     assert abs(t['minimum_flat_clearance_per_side_mm']-0.01)<1e-12
     assert t['minimum_flat_clearance_per_side_mm']>0

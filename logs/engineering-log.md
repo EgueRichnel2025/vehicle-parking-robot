@@ -2747,3 +2747,10 @@ Répertoire : `assets/references/underbody_photos/`.
 - 8 coins × 147 obstacles par coin : 13 recouvrements AABB déclenchent 13 booléens Blender Exact ; zéro intersection volumique positive au seuil 1e-6 mm3. La V4 source est inchangée.
 - Jeu théorique par plat entre embout AF4 et minimum d'empreinte ISO 7380-1 : 0,010 mm seulement ; il ne couvre aucune tolérance fournisseur ou désalignement. Le cylindre circonscrit est un proxy conservateur de corridor, pas un outil produit.
 - Ajout du rapport JSON, CSV, test et note mécanique ; ROB-02 reste BLOCKED. Pas de poignée, porte-embout, clé coudée, rotation de serrage, accès main, dynamique, ni sélection d'outil/vis.
+
+
+## 2026-12-28 — Réserve de longueur de clé ISO 2936 pour l'accès M6
+
+- Vérification du tableau 1 ISO 2936:2014, édition confirmée en 2025 : clé 4 mm AF, 3,95–4,00 mm, dimension sur coins maximale 4,53 mm, branche courte 29 mm avec limite 0/−2 (minimum 27 mm).
+- Après engagement maximal d'empreinte ISO 7380-1 de 2,26 mm et garde axiale 0,10 mm, longueur extérieure minimale disponible =24,64 mm. Le corridor géométrique 25 mm dépasse la longueur minimale de 0,36 mm ; la branche nominale conserve 1,64 mm, avant prise en compte du coude.
+- Le test de non-collision reste vrai pour le cylindre d'encombrement, mais ne prouve pas qu'une clé L standard à la longueur minimale convienne. `tool_access_accepted=false` reste explicite ; aucune tolérance de produit ou clé fabricant vérifiée.

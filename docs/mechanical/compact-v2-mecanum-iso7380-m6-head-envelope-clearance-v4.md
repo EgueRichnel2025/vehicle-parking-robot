@@ -84,3 +84,8 @@ Artefacts :
 ## Accès axial à l'outil
 
 Un écran complémentaire de corridor droit pour un embout hexagonal AF4 sur 25 mm est consigné dans `docs/mechanical/compact-v2-mecanum-iso7380-m6-tool-access-v1.md`. Il ne détecte aucune intersection volumique exacte parmi 13 paires AABB candidates sur huit coins, mais son faible jeu d'insertion et l'absence de poignée/porte-embout interdisent de conclure à un accès opérateur ou à une aptitude réelle au serrage.
+
+
+## Limite d'accès à l'outil
+
+Le corridor droit AF4 de 25 mm ne garantit pas une clé L ISO 2936 au minimum de longueur. Le tableau 1 d'ISO 2936:2014 donne une branche courte nominale de 29 mm avec limite 0/−2, soit 27 mm minimum. Après une insertion maximale de 2,26 mm et la garde de 0,10 mm, seuls 24,64 mm restent disponibles à l'extérieur. Voir `docs/mechanical/compact-v2-mecanum-iso7380-m6-tool-access-v1.md` pour le contrôle dédié ; la branche nominale a 1,64 mm de réserve avant prise en compte du rayon de coude.
