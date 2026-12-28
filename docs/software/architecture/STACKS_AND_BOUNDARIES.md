@@ -16,7 +16,7 @@ yet have production implementations.
 | Core control | `src/control/` | Lift supervisor, state machine, interlocks and fault response | Python standard library only |
 | Multi-robot coordination | `src/coordination/` | Future synchronization and cooperation between axle platforms | Core only initially |
 | Navigation | `src/navigation/` | Future localization, mapping, route and motion planning | Core + future navigation dependencies |
-| Perception | `src/perception/` | Future camera/LiDAR processing and obstacle understanding | `requirements-perception.txt` |
+| Perception | `src/perception/` | Geometry-level planar LiDAR/proximity simulation, scans and point clouds; camera processing remains future work | Core for range geometry; `requirements-perception.txt` for OpenCV/image processing |
 | CAD / 3D visualization | `cad/`, `assets/` | Geometry generation, vehicle/robot models, previews and renders | `requirements-cad.txt` |
 | Kinematic / scenario simulation | `simulation/experiments/`, `simulation/models/`, `simulation/scenarios/`, `simulation/worlds/` | Domain experiments, mission scenarios, scene builders and visualization; MJCF sources/resources remain separate | Core; add visualization profile only for rendered runs |
 | Multibody physics | Experiment scripts in `simulation/experiments/dynamics/`; MJCF models and resources in `simulation/models/` and `simulation/worlds/` | Contact, gravity, dynamics and actuator experiments | `requirements-physics.txt` |
@@ -83,8 +83,13 @@ python -m pytest
   packages, so it is not a clean isolation boundary. Keep it for backward-compatible
   experiments, but create a fresh default venv (without system-site-packages) from the
   documented profile before treating dependency isolation as verified.
-- Not implemented yet: perception algorithms, localization/mapping, path planning,
-  multi-robot motion coordination, complete parking-garage world and presentation app.
+- Implemented in perception: deterministic 2D LiDAR ray casting against circles/segments,
+  short-range fan proximity readings, range noise/dropout, sensor-frame/world-frame point clouds,
+  and a synthetic parking-scene export. These are geometry-level software models only.
+- Not implemented yet: camera detection/classification, 3D sensor simulation, scene/CAO obstacle
+  extraction, full occupancy mapping, complete parking-garage world and presentation app.
+- The Mecanum integration plant already simulates wheel-encoder noise and a planar yaw-rate IMU
+  with bias/noise/dropout; it is not a calibrated 6-axis IMU or a hardware driver.
 - Simulation scripts are now organized under `simulation/experiments/` by domain
   (`dynamics/`, `mechanical-design/`, `integration/`, `mission-scenarios/`, `scenes/`
   and `visualization/`). MJCF files and their mesh resources remain under

@@ -2841,3 +2841,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Sous-ensemble Mecanum/compact V2 : 194 modules, **1 303 passed in 12.14s**.
 - Les cinq CSV historiques régénérés par les tests ont été restaurés ; les sorties de calcul préexistantes non liées à cette tâche ne sont pas incluses dans les commits.
 - Régression logicielle uniquement : aucun FEA, essai physique, validation structurelle ou libération ne découle des tests. `ROB-02` reste `BLOCKED`.
+
+
+## 2026-12-28 — Première chaîne logicielle de télémétrie de portée
+
+- Définition de la convention plane des repères dans `docs/project/specifications/sensor-coordinate-frames-v1.md` : `map`, repères plateformes/capteurs, axes +X avant/+Y gauche/+Z haut, mètres/radians et composition SE(2). Le raccord aux poses CAO/MuJoCo reste à faire.
+- Ajout d'un LiDAR géométrique 2D cercle/segment : FOV, faisceaux, portées, bruit, pertes déterministes, identifiants d'obstacles et nuages de points dans les repères capteur/monde.
+- Ajout d'un capteur de proximité par éventail discret avec seuil de détection, portée, bruit et état de perte séparé d'une absence d'obstacle.
+- Scénario synthétique de parking et exports JSON/CSV : 11 primitives proxies ; LiDAR avant 120 hits/121 et 1 dropout ; arrière 119/121 et 2 dropouts ; proximité avant 0,558217 m et arrière 0,564545 m, butées proxies détectées.
+- Les résultats sont entièrement logiciels et géométriques ; aucun capteur matériel, profil fabricant, hauteur, réflectivité, données réelles, CAO/scene extraction ou performance de détection n'est validé. `PER-03` reste `PARTIAL`.
+- Audit de la tâche `PER-04` : le plant Mecanum existant simule déjà le bruit d'encodeurs, biais/bruit gyroscope de lacet, dropout aléatoire et panne persistante/récupération ; statut ajusté à `PARTIAL`, pas `DONE`, car il manque modèle IMU 6 axes, calibration, horodatage matériel et validation.
+- Régression ciblée perception + frontières packages : 45 tests passés avant la dernière extension de test ; sous-suite LiDAR/proximité/scénario : 44 tests passés après l'ajout des métadonnées d'entrée. Aucune validation physique.
