@@ -3081,3 +3081,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Le JSON de layout garde les affectations véhicule par véhicule ; le MJCF compile 9 meshes. Le plan de parking au 1:100 emploie désormais l'enveloppe propre à chaque véhicule. Le rapport scène passe 22/22 contrôles et le rapport plan 8/8.
 - Nouveaux tests `tests/test_parking_vehicle_variants_v1.py` : 3 tests ; campagne combinée variantes, plan, zones, mobilier, manœuvre lente, sensibilité et capture caméra : 20 passed in 9,53 s.
 - `ENV-04` passe à `DONE` pour la variété visuelle des véhicules stationnés. Limite importante : les meshes visuels sont non collidables et les boîtes `collision_lower/collision_cabin` restent les proxies communs de berline ; elles ne reflètent pas les dimensions individuelles, en particulier celles du crossover. Aucun usage comme obstacles de navigation sûre n'est validé.
+
+
+## 2026-12-28 — Régression complète après les variantes véhicule
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, Python 3.14.4, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 506 passed in 34,30 s**, exit code 0.
+- `git diff --check` réussi après la campagne.
+- Cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés vers leurs versions suivies par Git ; aucun de ces artefacts de référence n'est inclus dans la modification.
+- Le worktree était propre après les commits ENV-04 ; aucun push distant.
