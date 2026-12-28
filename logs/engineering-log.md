@@ -2941,3 +2941,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - MuJoCo `mj_forward` à chaque état : 13 voitures stationnées, 1 036 contacts pneus-asphalte cumulés, zéro contact non-sol de la voiture principale, aucune paire interdite ; 12/12 checks valident.
 - SHA-256 de `parking_surface_scene_v1.xml` identique avant/après : `ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1`.
 - Tests ciblés des trois modules : 32 passed. Limites : poses qpos prescrites et non pilotées, pas de modèle dynamique, braquage, contrôleur ni CCD entre états ; résultat cinématique/géométrique seulement. `ENV-08` passe à `PARTIAL`, `ENV-09` reste `TODO`.
+
+
+## 2026-12-28 — Sensibilité des marges de stationnement serré
+
+- Ajout de `simulation/experiments/parking/audit_tight_bay_parking_envelope_sensitivity_v1.py`, balayage 3×3×3×3 =81 cas : longueur enveloppe4,636/4,676/4,716m ; largeur1,786/1,826/1,866m ; largeur place2,40/2,50/2,60m ; profondeur4,70/5,00/5,10m.
+- Résultats :72/81 cas passent emprise du slot et séparation SAT aux voitures ;9/81 échouent tous pour profondeur4,70m et longueur4,716m, marge extrémité−8mm. Le cas nominal garde marge longitudinale0,162m, latérale0,337m ; marge SAT minimale sur le chemin0,0811m au ré-échantillonnage0,10s.
+- Minimum SAT de tout le balayage0,0537m, positif ; les 9 échecs sont des insuffisances de profondeur de place, pas des collisions avec véhicules voisins.
+- Valeurs de perturbation choisies pour explorer la sensibilité, pas des tolérances OEM/fabrication. Les véhicules voisins restent aux dimensions nominales, aucune dynamique ni validation physique.
+- Tests ciblés après ajout du balayage :35 passed (géométrie, chemin, scénario et sensibilités). `ENV-08` demeure `PARTIAL`.
