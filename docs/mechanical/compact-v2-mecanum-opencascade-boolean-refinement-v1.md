@@ -1,7 +1,8 @@
 # Mecanum R0.175 — vérification géométrique pilote par Open CASCADE
 
-**État : pilote tiers terminé sur 20 cas représentatifs ; matrice complète de 140 cas non exécutée.**  
+**État actuel : 140/140 cas disposent d’un résultat au niveau du cas ; 5 cas présentent une topologie positive incertaine.**  
 **Disposition : `ROB-02` reste `BLOCKED`.**  
+**Le pilote de 20 cas ci-dessous est conservé comme historique ; consulter la mise à jour du 28 décembre 2026 en fin de document pour la matrice consolidée.**  
 **Scène candidate :** `compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend`
 
 ## 1. Objectif et portée
@@ -128,3 +129,18 @@ Two glue modes (`GlueShift`, `GlueFull`) were tested and rejected: on one key, t
 The second previously unresolved case (`Front / front_left / RIGHT`, D2/P0) remains unresolved. With a valid simplified female plate (7,262 → 2,455 faces), keys 1 and 2 returned valid positive intersections (0.20335041 mm³ and 0.14160077 mm³), but key 3 did not complete before the 240-second batch limit. Seven keys therefore remain uncomputed and no case-level classification is assigned.
 
 Consolidated status: **139/140** cases have a complete case-level result; one case remains incomplete. See `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v3.json` and `.jsonl`. `ROB-02` remains **BLOCKED**; no tolerance approval, fit approval, structural/manufacturing release, loaded operation, or physical validation is granted.
+
+
+## 2026-12-28 — Fenêtres locales par clé et matrice complète (140/140)
+
+Le runner OCCT prend désormais en charge, en option, une fenêtre femelle locale par clé mâle : il calcule d'abord `Common(plaque_femelle_posée, AABB_clé_mâle_avec_marge)`, puis `Common(clé_mâle, fenêtre_femelle)`. La boîte est obtenue avec `BRepBndLib.AddOptimal_s` sur la clé mâle entière et élargie de 1,0 mm par défaut. Comme toute la clé mâle est contenue dans cette boîte, l'intersection exacte clé/plaque ne peut pas être tronquée par ce découpage. La fenêtre est contrôlée par `BRepCheck`; en cas d'échec, le runner revient à la plaque femelle entière et enregistre le motif. L'option est facultative (`--clip-female-to-male-key-bounds`) et n'est pas activée par défaut. Le runner ajoute aussi `--template-index` et `--output-json` pour des diagnostics ciblés qui n'écrasent pas le rapport principal.
+
+Cette méthode a terminé les neuf intersections qui restaient inachevées pour `Front / front_left / RIGHT`, `D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL`. Le cas a été calculé en 5,88 s de temps booléen total (neuf fenêtres locales valides). Il ne devient toutefois **pas** un cas robuste : quatre résultats de clés (1, 3, 6 et 8) restent invalides au contrôle B-Rep. Cinq clés donnent une intersection positive avec sortie valide et quatre sont topologiquement incertaines ; aucune sortie vide n'est observée pour ce cas. `ShapeFix_Shape` et `ShapeFix_Solid` n'ont pas réparé ces quatre sorties.
+
+Le volume agrégé après normalisation des orientations signées est de **0,547238302 mm³**, contre **0,00569399749 mm³** pour Blender Manifold, soit un écart absolu de **0,541544304 mm³**. La classification OCCT reste `VOLUME_PRESENT_TOPOLOGY_UNCERTAIN`, en désaccord avec Manifold. Les quatre sorties invalides ne sont donc pas converties en interférences robustes.
+
+Une sensibilité importante à la fusion des faces femelles coplanaires a également été observée sur ce cas : avec la plaque originale, le volume local agrégé vaut 0,547238302 mm³ et quatre clés sont invalides ; avec la plaque fusionnée (7 262 → 2 455 faces, B-Rep femelle valide), le volume atteint 2,430117636 mm³ et les neuf sorties sont valides, mais l'écart avec Manifold s'accroît à 2,424423639 mm³. Pour la clé 3 seule, la sortie passe d'environ 0,000000947 mm³ (deux solides invalides) à 2,082936144 mm³ (un solide valide). La fusion coplanaire n'est donc pas retenue pour ce cas : la validité de la plaque d'entrée ne suffit pas à établir la fiabilité d'un booléen aussi sensible.
+
+Bilan consolidé : **140/140 cas calculés**, 1 260 opérations booléennes indépendantes (neuf par cas), 107 intersections volumétriques robustes, 28 cas vides, 5 résultats positifs à topologie incertaine, zéro échec d'exécution booléenne. Accord de classification avec Manifold : **132/140** ; avec Blender Exact : **69/140**. Il n'y a plus de cas sans résultat au niveau du cas, mais les cinq incertitudes topologiques demeurent explicitement. Le résultat ciblé est conservé dans `simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_local_window_diagnostic_v1.json` et `.jsonl`; la matrice consolidée mise à jour est `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v4.json` et `.jsonl`. Le rapport v3 est conservé comme photographie historique du statut 139/140.
+
+`ROB-02` reste **BLOCKED**. Ces calculs restent basés sur STL facettisés et ne prouvent ni tolérance continue, ni tolérance de plan, ni chaîne worst-case, ni comportement au contact chargé, résistance, fatigue, matière, fabrication ou validation physique. Aucune libération structurelle, fabrication ou opération chargée n'est autorisée.
