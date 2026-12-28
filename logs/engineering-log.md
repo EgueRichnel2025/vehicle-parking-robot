@@ -3064,3 +3064,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Planche de revue versionnée `simulation/results/parking_environment_dressing_v1/parking_environment_dressing_review_v1.png`, hash dans le rapport `simulation/results/parking_scene_validation_v1.json`. Le constructeur vérifie 17/17 critères.
 - Tests combinés `tests/test_parking_environment_dressing_v1.py` et `tests/test_parking_destination_zone_v1.py` : 6 passed in 5,61 s, sans avertissement.
 - `ENV-03` passe à `DONE` pour l'habillage statique de présentation ; pas de photométrie/lux, conformité éclairage, collision des accessoires, simulation nocturne ni essai physique.
+
+
+## 2026-12-28 — Plan de parking vectoriel à l'échelle 1:100 (ENV-01)
+
+- Ajout de `simulation/experiments/scenes/audit_parking_site_plan_scale_v1.py` et du plan A3 SVG `simulation/results/parking_site_plan_scale_v1/parking_site_plan_a3_1_100_v1.svg` avec largeur/hauteur physiques 420×297 mm et viewBox correspondant ; échelle 1:100, soit 10 mm de dessin par mètre de scène.
+- Barre graphique de 10 m pour 100 mm sur papier, instruction d'impression à 100 %, emprise 21,20×21,50 m, 14 places (13 occupées/1 libre), zones pickup/destination, chaussée, trottoirs, marquages piétons, mobiliers et éclairages.
+- Rapport `parking_site_plan_scale_audit_v1.json` conserve hashes des entrées, paramètres d'échelle, comptes MuJoCo, checks et limites d'usage. 8/8 contrôles du générateur et 2 tests ciblés passés.
+- Document `docs/environment/parking-site-plan-a3-1-100-v1.md`. `ENV-01` passe à `DONE` pour le plan paramétrique à l'échelle ; aucune topographie réelle, conformité civile, accessibilité, drainage, réseaux, implantation ou usage chantier ne sont validés.
