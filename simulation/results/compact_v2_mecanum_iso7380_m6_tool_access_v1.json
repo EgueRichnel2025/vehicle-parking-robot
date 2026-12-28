@@ -26,11 +26,12 @@
       "iso2936_short_leg_minimum_mm": 27.0,
       "socket_insertion_length_mm": 2.26,
       "standoff_mm": 0.1,
-      "minimum_external_straight_length_available_mm": 24.64,
       "required_corridor_length_mm": 25.0,
-      "minimum_short_leg_reach_margin_mm": -0.35999999999999943,
-      "nominal_short_leg_reach_margin_mm": 1.6400000000000006,
-      "interpretation": "25 mm corridor exceeds the minimum ISO 2936 short-leg length after socket insertion and standoff by 0.36 mm; nominal 29 mm leaves 1.64 mm before considering bend geometry. This does not establish fit of a real L-key."
+      "interpretation": "The ISO 2936 minimum L-key short leg occupies 24.64 mm after 2.26 mm socket insertion and 0.10 mm standoff. The 25 mm corridor contains 0.36 mm of extra free length beyond the key end; this is not an incompatibility because the corridor is clearance space, not a required tool length. See compact_v2_mecanum_iso2936_actual_L_key_access_v1.json for the full bent-key sweep including the transverse long arm.",
+      "corridor_extra_length_beyond_minimum_key_mm": 0.36,
+      "corridor_extra_length_beyond_nominal_key_mm": -1.64,
+      "interpretation_status": "STRAIGHT_CORRIDOR_NOT_A_KEY_REACH_REQUIREMENT",
+      "minimum_short_leg_projection_after_insert_and_standoff_mm": 24.64
     },
     "start_standoff_mm": 0.1,
     "socket_across_flats_reference_mm": [
@@ -821,7 +822,7 @@
   "limitations": [
     "The access corridor is a straight axial 25 mm cylindrical envelope around the circumscribed circle of a nominal 4 mm AF hex bit. It is not an actual hex key mesh or a full driver/handle envelope.",
     "Only the saved nominal pose and provided vehicle/component proxies are checked; no steering, suspension, deformation, tolerance stack or moving assembly is included.",
-    "The 25 mm corridor is 0.36 mm longer than the minimum ISO 2936:2014 short-leg length remaining after maximum socket insertion and standoff; only the nominal 29 mm short leg has 1.64 mm reserve before accounting for bend geometry. A real standard L-key fit is not established.",
+    "The 25 mm corridor is free space, not a required wrench length. The minimum ISO 2936 L-key short branch projects 24.64 mm after socket insertion and standoff, leaving 0.36 mm unused corridor. This is not a length incompatibility; the complete bent key is screened separately.",
     "A clear straight corridor does not prove operator hand access, wrench swing, angled access, bit-holder compatibility or assembly sequence.",
     "The ISO 7380-1 socket and head dimensions are reference limits; no manufacturer part or exact product CAD has been selected.",
     "The 10 mm thread engagement remains an unverified target; thread flanks, tap process, gauges, material and preload remain unspecified.",
@@ -835,5 +836,9 @@
     "structural_release": false,
     "manufacturing_release": false,
     "loaded_operation": false
+  },
+  "errata_2026_12_28": {
+    "correction": "The 24.64 mm value is the overall axial projection of the minimum ISO 2936 L-key short branch after the socket insertion and standoff, including the bend envelope. The 25 mm corridor is a clearance volume and does not prescribe a required wrench length. The minimum key ends 0.36 mm before the end of the corridor; this is remaining free space, not a shortfall. The complete bent key is checked separately in compact_v2_mecanum_iso2936_actual_L_key_access_v1.json.",
+    "tool_access_accepted_remains": false
   }
 }

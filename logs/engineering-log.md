@@ -2763,3 +2763,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - Sous-ensemble de contrôle Mecanum/compact V2 : 189 modules, **1 280 passed in 23.60s**.
 - Sous-ensemble M6/ISO 7380 + accès outil : **18 passed in 4.86s**.
 - Les contrôles de format `git diff --check` sont passés avant l'enregistrement des livrables. Aucun test ne transforme ROB-02 en validation physique ou structurelle ; statut inchangé `BLOCKED`.
+
+
+## 2026-12-28 — Enveloppe complète de clé L ISO 2936 sur les vis M6
+
+- Contrôle d'une clé mâle coudée AF4 selon ISO 2936:2014, Tableau 1/Figure 1 : AF 3,95–4,00 mm, dimension sur coins max 4,53 mm, branche longue standard 74 mm (minimum 70 mm), branche courte 29 mm (minimum 27 mm), rayon intérieur minimal 4 mm.
+- Construction d'une enveloppe circulaire balayée autour de la section hexagonale maximale, avec branche courte, coude à 90° et branche longue minimale ; 6 orientations hexagonales par vis × 8 vis = 48 cas.
+- Contrôle contre 147 maillages proxies/cas : 78 paires AABB nécessitant raffinement, 78 booléens Blender Exact, zéro intersection positive >1e-6 mm3 ; 48 maillages outil fermés/manifold.
+- Distance sommet-triangle BVH échantillonnée minimale 1,94185 mm au coin Front|13 contre KEEP_OUT_front_under_cover_left, pour 60/120/240/300°. Mesure discrète, pas minimum analytique continu.
+- Correction de l'interprétation du corridor axial de 25 mm : la projection de la petite branche minimale après insertion de 2,26 mm et garde 0,10 mm est 24,64 mm ; 0,36 mm reste libre dans le corridor. Ce n'est pas une incompatibilité de longueur. Le balayage de la clé L complète traite désormais le coude et la branche latérale.
+- Aucun accès opérateur réel, poignée, swing, mouvement, tolérances, clé de fabricant ou couple de serrage vérifiés ; tool_access_accepted reste False ; ROB-02 reste BLOCKED.
+- Tests ciblés clé L + ancien écran : 10 passés avant le nettoyage final ; nouvelle exécution consignée au commit de correction.

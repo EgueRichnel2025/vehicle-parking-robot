@@ -21,9 +21,10 @@ def test_four_mm_bit_clearance_and_25mm_straight_corridor_are_explicit():
     assert t['short_leg_minimum_mm']==27.0
     assert t['straight_access_length_beyond_head_mm']==25.0
     fit=t['tool_length_compatibility']
-    assert fit['minimum_external_straight_length_available_mm']==24.64
-    assert abs(fit['minimum_short_leg_reach_margin_mm']+0.36)<1e-9
-    assert abs(fit['nominal_short_leg_reach_margin_mm']-1.64)<1e-9
+    assert abs(fit['minimum_short_leg_projection_after_insert_and_standoff_mm']-24.64)<1e-9
+    assert abs(fit['corridor_extra_length_beyond_minimum_key_mm']-0.36)<1e-9
+    assert abs(fit['corridor_extra_length_beyond_nominal_key_mm']+1.64)<1e-9
+    assert fit['interpretation_status']=='STRAIGHT_CORRIDOR_NOT_A_KEY_REACH_REQUIREMENT'
     assert t['socket_across_flats_reference_mm']==[4.020,4.095]
     assert abs(t['minimum_flat_clearance_per_side_mm']-0.01)<1e-12
     assert t['minimum_flat_clearance_per_side_mm']>0
