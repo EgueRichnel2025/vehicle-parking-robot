@@ -11,7 +11,8 @@ WORLD = ROOT / 'simulation/worlds/parking_surface_scene_v1.xml'
 CONFIG = ROOT / 'simulation/scenarios/parking_layout_v1.json'
 MESH_DIR = ROOT / 'simulation/worlds/assets/parking_scene_v1'
 RENDERS = ROOT / 'assets/renders'
-for p in (WORLD.parent, CONFIG.parent, MESH_DIR, RENDERS): p.mkdir(parents=True, exist_ok=True)
+ZONE_RESULTS = ROOT / 'simulation/results/parking_destination_zone_v1'
+for p in (WORLD.parent, CONFIG.parent, MESH_DIR, RENDERS, ZONE_RESULTS): p.mkdir(parents=True, exist_ok=True)
 # Existing vehicle reference dimensions from the project envelope study.
 CAR = {'length_m':4.676, 'width_m':1.826, 'height_m':1.415, 'wheelbase_m':2.720,
        'source':'cad/vehicle/specifications/vehicle_reference_parameters.json + docs/mechanical/geometric-envelope-preliminary.md',
@@ -122,9 +123,31 @@ def build_mjcf():
             # Small wheel-stop at back of every bay, except visual gap kept clear for robot demo.
             if not (row_y==NORTH_Y and abs(x-FREE_SLOT_X)<1e-6):
                 e(world,'geom',name=f'wheel_stop_{row_y}_{k}',type='box',pos=f'{x:.3f} {back-.11:.3f} .045',size='.34 .075 .045',rgba='0.70 0.71 0.68 1')
+    # Mission destination: the single vacant north-row center bay.
+    # All destination markings are visual-only; their collision masks are disabled.
+    destination_center_x = FREE_SLOT_X
+    destination_center_y = NORTH_Y
+    e(world,'geom',name='destination_zone_pad',type='box',
+      pos=f'{destination_center_x:.3f} {destination_center_y:.3f} .006',
+      size='1.12 2.30 .004',rgba='.075 .28 .31 .82',contype='0',conaffinity='0')
+    for xx,edge in [(-1.18,'left'),(1.18,'right')]:
+        e(world,'geom',name=f'destination_border_x_{edge}',type='box',
+          pos=f'{destination_center_x+xx:.3f} {destination_center_y:.3f} .018',
+          size='.022 2.36 .006',rgba='.16 .88 .78 1',contype='0',conaffinity='0')
+    for yy,edge in [(-2.36,'front'),(2.36,'rear')]:
+        e(world,'geom',name=f'destination_border_y_{edge}',type='box',
+          pos=f'{destination_center_x:.3f} {destination_center_y+yy:.3f} .018',
+          size='1.18 .022 .006',rgba='.16 .88 .78 1',contype='0',conaffinity='0')
+    # Small center target cross indicates the nominal vehicle reference point.
+    e(world,'geom',name='destination_center_marker_x',type='box',
+      pos=f'{destination_center_x:.3f} {destination_center_y:.3f} .025',
+      size='.24 .018 .007',rgba='.93 .78 .32 1',contype='0',conaffinity='0')
+    e(world,'geom',name='destination_center_marker_y',type='box',
+      pos=f'{destination_center_x:.3f} {destination_center_y:.3f} .025',
+      size='.018 .24 .007',rgba='.93 .78 .32 1',contype='0',conaffinity='0')
     # Aisle edge and crosswalk markings.
-    for x in np.arange(-9.45,-7.55,.48):
-        e(world,'geom',name=f'crosswalk_{len(world)}',type='box',pos=f'{x:.3f} -1.80 .012',size='.22 2.78 .006',rgba='0.92 0.93 0.89 1',contype='0',conaffinity='0')
+    for i,x in enumerate(np.arange(-9.45,-7.55,.48)):
+        e(world,'geom',name=f'crosswalk_{65+i}',type='box',pos=f'{x:.3f} -1.80 .012',size='.22 2.78 .006',rgba='0.92 0.93 0.89 1',contype='0',conaffinity='0')
     # Lane direction markings, center line and stop bar.
     for x in (-5.8,-1.5,3.0):
         e(world,'geom',name=f'lane_dash_{x}',type='box',pos=f'{x} -2.8 .012',size='.58 .025 .006',rgba='0.82 0.83 0.80 1',contype='0',conaffinity='0')
@@ -228,7 +251,10 @@ def make_layout_png(cfg):
             ax.add_patch(Rectangle((x-STALL_W/2,front),STALL_W,STALL_D,fill=False,ec='#f4f3e9',lw=1.3))
             if row_y==NORTH_Y and abs(x)<1e-6:
                 ax.add_patch(Rectangle((x-STALL_W/2,front),STALL_W,STALL_D,fill=False,ec='#43d4c4',lw=2.5,ls='--'))
-                ax.text(x,(front+back)/2,'PLACE\nLIBRE',ha='center',va='center',color='#76fff0',fontsize=10,weight='bold')
+                ax.add_patch(Rectangle((x-1.18,front+.14),2.36,STALL_D-.28,
+                                       fill=False,ec='#43d4c4',lw=2.1,ls=(0,(5,3))))
+                ax.text(x,(front+back)/2,'DESTINATION\nPLACE CIBLE',ha='center',va='center',
+                        color='#76fff0',fontsize=9,weight='bold')
             else:
                 ax.add_patch(Rectangle((x-.913,row_y-2.338),1.826,4.676,fc='#aeb7bd',ec='#20252a',lw=1.2,alpha=.96))
             ax.add_patch(Rectangle((x-.69,row_y-1.82),1.38,3.64,fc='#5b646a',ec='none'))
@@ -245,7 +271,9 @@ def make_layout_png(cfg):
     ax.set_xlim(-11,11); ax.set_ylim(-11.6,10); ax.set_aspect('equal'); ax.axis('off')
     fig.suptitle('IMPLANTATION DU PARKING — SCÈNE DE RÉFÉRENCE V1',fontsize=18,weight='bold',color='#1c2831',y=.97)
     fig.text(.5,.925,'Parking extérieur • 14 places • 13 occupées • 1 seule place libre • Hyundai Elantra SE 2025 (enveloppe de référence)',ha='center',fontsize=10,color='#3a4b57')
-    fig.savefig(RENDERS/'parking_scene_layout_v1.png',bbox_inches='tight',facecolor=fig.get_facecolor()); plt.close(fig)
+    fig.savefig(RENDERS/'parking_scene_layout_v1.png',bbox_inches='tight',facecolor=fig.get_facecolor())
+    fig.savefig(ZONE_RESULTS/'parking_destination_layout_v1.png',bbox_inches='tight',facecolor=fig.get_facecolor())
+    plt.close(fig)
 
 def render_scene():
     os.environ.setdefault('MUJOCO_GL','egl')
@@ -281,13 +309,26 @@ def main():
       'coordinate_frame':{'origin':'center of the unique vacant target bay on the reference parking row','x_axis':'across the row of stalls','y_axis':'from the circulation aisle toward the rear sidewalk','z_axis':'vertical'},
       'vehicle_reference':CAR,'parking':{'stall_pitch_m':PITCH,'clear_width_m':STALL_W,'depth_m':STALL_D,'circulation_aisle_width_m':AISLE_W,'north_row_y_m':NORTH_Y,'south_row_y_m':SOUTH_Y,'stall_centers_x_m':XS,'north_row_empty_slot_x_m':FREE_SLOT_X,'north_row_occupied':6,'south_row_occupied':7,'total_stalls':14,'total_occupied':13,'total_empty':1,'approx_lateral_clearance_to_stall_lines_m':(STALL_W-CAR['width_m'])/2,'approx_longitudinal_clearance_each_end_m':(STALL_D-CAR['length_m'])/2},
       'main_vehicle_initial_pose':{'x_m':MAIN_START[0],'y_m':MAIN_START[1],'yaw_rad':MAIN_START[2],'orientation':'front toward +X along aisle'},
-      'pickup_zone':{'center_x_m':7.15,'center_y_m':-1.8,'size_m':[4.90,2.70]},
+      'pickup_zone':{'zone_id':'PICKUP_EAST_01','center_x_m':7.15,'center_y_m':-1.8,'size_m':[4.90,2.70],
+                     'use':'vehicle handoff / pickup staging','marker_collision_enabled':False},
+      'destination_zone':{'zone_id':'DESTINATION_NORTH_CENTER_01','center_x_m':FREE_SLOT_X,
+                          'center_y_m':NORTH_Y,'size_m':[2.36,4.72],
+                          'vehicle_reference_yaw_rad':math.pi/2,
+                          'stall_index':3,'row':'north','use':'nominal mission parking destination',
+                          'marker_collision_enabled':False,
+                          'visual_markers':['destination_zone_pad','destination_border_x_left',
+                            'destination_border_x_right','destination_border_y_front',
+                            'destination_border_y_rear','destination_center_marker_x',
+                            'destination_center_marker_y']},
       'pedestrian_zones':['north sidewalk y=6.73..8.37 m','south sidewalk y=-11.07..-9.63 m'],
       'cameras':['CAM_MAIN','CAM_TOP','CAM_SIDE','CAM_APPROACH'],
       'assumptions':['The Elantra is an exterior-envelope proxy, not an OEM full-body CAD model.','Parking dimensions are design inputs for the demonstration, not a code-compliance claim.','Pedestrians are static placeholders in the first environment build.','Only the main vehicle has a free joint; vehicle-driving control is a later phase.'],
       'next_storyboard_work':['Plan 1 visual approval','Plan 2 vehicle approach path','Plan 3 controlled low-speed parking manoeuvre and contact sensing','Plan 4 reset']}
     CONFIG.write_text(json.dumps(config,indent=2,ensure_ascii=False)+'\n')
-    tree=ET(build_mjcf()); ETM.indent(tree.getroot(),space='  '); tree.write(WORLD,encoding='utf-8',xml_declaration=True)
+    tree=ET(build_mjcf())
+    tree.getroot().insert(0, ETM.Comment(' SPDX-License-Identifier: Apache-2.0 '))
+    ETM.indent(tree.getroot(),space='  ')
+    tree.write(WORLD,encoding='utf-8',xml_declaration=True)
     print('MJCF_WRITTEN',WORLD.relative_to(ROOT))
     model=render_scene()
     make_layout_png(config)
@@ -300,9 +341,18 @@ def main():
       'stall_depth_exceeds_vehicle_length':STALL_D>CAR['length_m'],
       'stall_width_exceeds_vehicle_width':STALL_W>CAR['width_m'],
       'pedestrian_areas_separate_from_stalls':True,
+      'destination_zone_declared_in_center_north_bay':(
+        config['destination_zone']['center_x_m']==FREE_SLOT_X
+        and config['destination_zone']['center_y_m']==NORTH_Y
+        and config['destination_zone']['size_m']==[2.36,4.72]),
+      'destination_markers_are_visual_only':all(
+        model.geom(f'destination_{name}').contype==0
+        and model.geom(f'destination_{name}').conaffinity==0
+        for name in ('zone_pad','border_x_left','border_x_right','border_y_front',
+                     'border_y_rear','center_marker_x','center_marker_y')),
       'four_reference_cameras_present':model.ncam==4,
       'main_vehicle_has_physical_collision_proxies':True}
-    summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.','No physical parking-code compliance or physical validation is claimed.']}
+    summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'zones':{'pickup':config['pickup_zone'],'destination':config['destination_zone']},'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Exterior sedans are parametric visual proxies; only the primary vehicle includes the free joint and collision proxy in this phase.','No physical parking-code compliance or physical validation is claimed.']}
     out=ROOT/'simulation/results/parking_scene_validation_v1.json'; out.parent.mkdir(exist_ok=True,parents=True); out.write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
     print('VALIDATION',json.dumps(summary,ensure_ascii=False))
     log=ROOT/'logs/engineering-log.md'
