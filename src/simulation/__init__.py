@@ -86,3 +86,11 @@ __all__ += [
     "PedestrianMotionState", "PedestrianRoute",
     "pedestrian_motion_state", "sample_pedestrian_route", "pedestrian_gait_angles",
 ]
+
+from .parking_geometry import (
+    OrientedRectangle2D,
+    rectangles_overlap,
+    separating_axis_margin_m,
+)
+
+__all__ += ["OrientedRectangle2D", "rectangles_overlap", "separating_axis_margin_m"]
