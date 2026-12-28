@@ -2908,3 +2908,24 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les 5 CSV historiques de résultats mécaniques listés par `git status` ont été régénérés pendant les tests et restaurés à leurs versions suivies ; aucun artefact mécanique historique n'est inclus dans les commits de cette passe.
 - Les tests caméra MuJoCo sont réellement exercés dans le profil optionnel ; les nouveaux tests logiciels range sensing, occupation et localisation sont dans la même régression.
 - Ce résultat est une régression logicielle uniquement : aucun FEA additionnel ni validation physique n'a été exécuté.
+
+
+## 2026-12-28 — Animation articulée des deux piétons sur trottoir protégé
+
+- Ajout du modèle `src/simulation/pedestrian_motion.py` : deux routes aller-retour sinusoïdales, vitesse bornée, vitesse/pose échantillonnées et modèle de pivot alterné bras/jambes à 1,6 Hz. Les amplitudes diminuent à l'approche de l'arrêt et la phase s'inverse au changement de direction.
+- L'expérience `simulation/experiments/perception/animate_protected_sidewalk_pedestrians_v1.py` dérive temporairement la scène d'approche sans toucher à `parking_robot_approach_scene_v1.xml` : racines mocap et 8 charnières de membres au total ; le MJCF temporaire est supprimé après compilation.
+- Routes : NW −7,80→−6,80 m et NE 7,90→6,80 m, y=7,15 m, durée10 s ; vitesses max 0,3142/0,3456 m/s. CSV 202 états à10 Hz ; audit 501 points par personnage à50 Hz.
+- Audit de dégagement 2D par disque de corps r=0,20 m et mobilier proxy : marge minimale0,22 m, routes dans le trottoir et aucune intersection statique proxy. Cette marge vient de la limite sud du trottoir.
+- Exports : 16 vues RGB (480×360), 16 masques pseudo-sémantiques, 16 masques d'instance distinguant les deux piétons, CSV de trajectoire, manifeste et deux GIF de revue CAM_TOP/CAM_MAIN.
+- Tous les deux personnages sont visibles dans les 16 vues ; les IDs d'instance sont distincts. SHA-256 de la scène source identique avant/après : `52d8d171c0fb5d71ed5edf86cf458b2897e829ec25292972f9dacda1a1259fda`.
+- Tests ciblés : 28 passed in3,75s. Tests de génération couvrent également le nettoyage des anciens fichiers générés sans supprimer les autres fichiers du dossier.
+- Limites : animation mocap et charnières 1-DOF stylisées, pas de marche biomécanique, contact pied-sol, collision/réponse dynamique, piéton traversant, perception visuelle IA ni arrêt des plateformes. `ENV-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Régression complète après animation des piétons
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco` avec MuJoCo 4.1.0, Pytest 9.0.2 et `MUJOCO_GL=egl`.
+- Régression complète du dépôt : **2 454 passed in 21.93s** (`python -m pytest -q tests`).
+- Cette régression comprend les 25 tests unitaires de trajectoire/piétons et les 3 tests d'intégration de la scène d'animation, des masques d'instance et de la reproductibilité.
+- Cinq CSV historiques des expériences TR24x5 ont été régénérés par les tests ; leurs versions suivies ont été restaurées. Aucun résultat mécanique historique n'est inclus dans cette série de commits.
+- `git diff --check` doit être vérifié après la restauration ; aucun FEA, test physique ou validation de sûreté n'a été effectué.
