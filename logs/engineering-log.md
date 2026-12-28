@@ -3275,3 +3275,17 @@ Répertoire : `assets/references/underbody_photos/`.
 - Groupe ciblé incluant l'audit des bases, le mapping des huit sièges, l'offset des sièges, les huit patins et les repères de roues : 7 passed en 50,14 s. `py_compile` et `git diff --check` passent.
 - Les cinq CSV historiques TR24×5 régénérés par la suite complète ont été restaurés depuis Git. Les deux scènes source du nouvel audit sont vérifiées par SHA-256 ; aucune scène Blender n'a été écrite.
 - Aucun push GitHub. Les transformations récupérées restent des poses CAO candidates ; ROB-02/MOB-01/VEH-04 restent BLOCKED et P0-02/ROB-01/INT-02 restent PARTIAL.
+
+## 2026-12-28 — Écran statique des 508 maillages robot contre 25 composants underbody (VEH-04 / INT-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_underbody_clearance_candidate_v1.py` et `cad/reports/vehicle/dual_platform_underbody_clearance_candidate_v1.json`. Le contrôle compare la scène arm-reach V2 au rapport de bases candidat Rz(π) et aux 25 enveloppes underbody alignées ; la scène source et les rapports d'entrée sont vérifiés par SHA-256. Aucune scène Blender ni aucun MJCF n'est transformé ou sauvegardé.
+- Inventaire actif audité : 508 maillages (base CAO16, entraînements Mecanum168, transmission40, rails/guidages28, bras relevés32, élévateur80, yaw88, adaptateurs8, reach/contact48). Paires examinées : 12 700.
+- Premier niveau : 18 recouvrements AABB. Après raffinement adapté aux formes (distance segment-tube→OBB moins rayon supposé, SAT OBB/boîte, AABB pour ellipsoïde), les 18 cas ont un jeu positif ; zéro borne raffinée nulle ou négative. Minimum global : 0,980575 mm, coulisseau télescopique avant droit contre `front_right_lower_arm_outer`. Marges minimales par famille : base95,0mm ; Mecanum63,0mm ; transmission65,0mm ; pivot16,0mm ; bras relevé6,5mm ; yaw7,0mm ; racine4,5mm ; reach0,981mm.
+- Test `tests/test_dual_platform_underbody_clearance_candidate_v1.py` : 3 passed. Le résultat est limité à la pose déployée statique et aux 25 enveloppes proxy ; les positions/sections de plusieurs composants sous caisse sont estimées. Aucun volume balayé d'insertion, suspension chargée, déformation, tolérance, pression, FEA ou levage n'est validé. VEH-04 reste BLOCKED ; INT-02 reste PARTIAL ; ROB-02/MOB-01 restent BLOCKED.
+
+## 2026-12-28 — Régression complète après l'écran statique underbody des deux plateformes
+
+- Groupe ciblé (nouvel écran underbody, repères candidats des bases, dégagement des patins, alignement des 25 composants underbody et validation V2 du reach) : **13 passed in 7,12 s**.
+- Suite complète : `MUJOCO_GL=egl python -m pytest -q tests` → **2 538 passed in 55,22 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés depuis Git ; les hashes de la scène V2 source et des rapports géométriques n'ont pas été altérés.
+- Aucun push GitHub. L'écran reste une pose statique candidate ; trajectoire continue/swept volume d'insertion, charges, déformations et validation physique ne sont pas démontrés. VEH-04 reste BLOCKED ; INT-02 reste PARTIAL ; ROB-02/MOB-01 restent BLOCKED.

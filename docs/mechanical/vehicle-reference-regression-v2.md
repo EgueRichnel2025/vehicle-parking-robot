@@ -71,3 +71,13 @@ La suite complète a été relancée après l'ajout de l'audit des origines CAD 
     exit code 0
 
 Le groupe ciblé des cinq fichiers couvrant les bases, le mapping des patins, les offsets, la géométrie des patins et les quatre repères de roues a passé : 7 passed in 50.14s. Les cinq CSV historiques TR24×5 ont été restaurés depuis Git après la suite complète. Aucun statut mécanique n'est promu par cette régression : P0-02/ROB-01/INT-02 restent PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED.
+
+## Régression après l'écran statique underbody des deux plateformes
+
+Le groupe ciblé incluant l'écran underbody candidat, le mapping des bases, les patins, l'alignement underbody et la validation reach V2 a passé : **13 passed in 7.12s**. La suite complète a ensuite passé :
+
+    MUJOCO_GL=egl python -m pytest -q tests
+    2 538 passed in 55.22s
+    exit code 0
+
+Les cinq CSV historiques TR24×5 ont été restaurés depuis Git. Ce résultat logiciel n'autorise ni la trajectoire d'insertion, ni le levage du véhicule, ni l'opération chargée ; VEH-04 reste BLOCKED et INT-02 reste PARTIAL.
