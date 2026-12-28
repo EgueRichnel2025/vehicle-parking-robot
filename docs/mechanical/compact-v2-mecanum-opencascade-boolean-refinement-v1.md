@@ -111,3 +111,20 @@ Unresolved case B — `Front / front_left / RIGHT`, `D2_ZERO_SIDE_CLEARANCE_AXIA
 The machine-readable consolidated result and line-oriented case records are `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v2.json` and `.jsonl`. The earlier 33-case and 20-case pilot reports are retained as historical, narrower snapshots.
 
 `ROB-02` remains **BLOCKED**. The 138/140 finite faceted-STL diagnostic is not a continuous tolerance proof, statistical/worst-case stack, native analytic-surface verification, drawing tolerance approval, manufacturing-fit approval, structural/manufacturing release, loaded operation, or physical validation.
+
+
+## 2026-12-28 — Female coplanar-face refinement and orientation normalization (139/140)
+
+The runner now supports optional `--unify-female-coplanar-faces`. `ShapeUpgrade_UnifySameDomain` is applied to the female STL-rebuilt B-Rep only, with 1e-7 mm linear and 1e-7 rad angular unifier tolerances. Its output is accepted only if it passes `BRepCheck_Analyzer`; otherwise the original valid female B-Rep is retained. The male key solids are not simplified. The Boolean fuzzy tolerance remains 1e-6 mm.
+
+This recovered `Front / front_left / LEFT`, `D4_SIDE_CLEARANCE_005_AXIAL_NEGATIVE_002__P5_FULL_POSE_POS`: the female plate face count fell from 7,268 to 2,440 while remaining valid; female B-Rep volume delta was -2.523484e-08 mm³. All nine male-key Booleans completed, with valid result components, in 3.28 s. Total OCCT intersection is 6.94564768 mm³ versus Manifold 6.94517518 mm³ (absolute difference 0.000472505083 mm³).
+
+The optional unifier is not accepted blindly: on `Front / front_left / LEFT`, D2 zero-clearance, the unified female candidate failed `BRepCheck`; `ShapeFix_Solid` did not repair it, so the runner falls back to the original plate.
+
+The runner also normalizes negative signed volumes by reversing the output solid orientation only. Four historical negative-volume, BRepCheck-valid components were tested: volume sign changed to positive, BRepCheck validity stayed true, and absolute mass was unchanged. Invalid components remain topologically uncertain; reversing orientation is not treated as a topology repair. The consolidated v3 report updates historical signed-volume sums using this convention.
+
+Two glue modes (`GlueShift`, `GlueFull`) were tested and rejected: on one key, they returned the entire male key volume (17.8033 mm³) rather than the approximately 1.6021 mm³ reference; on another, they returned invalid microscopic solids or an empty result. They are not used.
+
+The second previously unresolved case (`Front / front_left / RIGHT`, D2/P0) remains unresolved. With a valid simplified female plate (7,262 → 2,455 faces), keys 1 and 2 returned valid positive intersections (0.20335041 mm³ and 0.14160077 mm³), but key 3 did not complete before the 240-second batch limit. Seven keys therefore remain uncomputed and no case-level classification is assigned.
+
+Consolidated status: **139/140** cases have a complete case-level result; one case remains incomplete. See `simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v3.json` and `.jsonl`. `ROB-02` remains **BLOCKED**; no tolerance approval, fit approval, structural/manufacturing release, loaded operation, or physical validation is granted.

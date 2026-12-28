@@ -2713,3 +2713,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Classifications: {'EMPTY_NO_INTERSECTION': 28, 'VOLUMETRIC_INTERFERENCE': 106, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 3}; Manifold agreement 131/138; Exact agreement 67/138.
 - Two native execution timeouts remain explicitly unresolved; no false geometric classification assigned. See the consolidated JSON report for per-case and per-key details.
 - `ROB-02` remains BLOCKED; no manufacturing, structural, tolerance, or physical release authorization.
+
+
+## 2026-12-28 — OCCT female-face refinement and 139/140 consolidation
+
+- Added optional validation-gated coplanar face unification for female B-Reps only; original female input is retained whenever the unified shape fails BRepCheck. Boolean fuzzy tolerance unchanged at 1e-6 mm.
+- Recovered D4/P5 case on template Front/front_left/LEFT: 9/9 keys, all components valid, total 6.9456477 mm3 vs Manifold 6.94517518 mm3, in 3.28s.
+- Added negative-volume orientation normalization on Boolean output solids; geometry unchanged, input solids protected. Four negative but valid historical components were verified to remain valid after orientation reversal.
+- GlueShift/GlueFull rejected after results disagreed with physical bounds/reference.
+- Second unresolved case Front/front_left/RIGHT D2/P0 remains incomplete: under female unification keys 1 and 2 completed (0.20335041 and 0.14160077 mm3), key 3 exceeded the 240s batch limit; keys 4–9 not run.
+- Consolidated report now covers 139/140 cases; one unresolved. ROB-02 remains BLOCKED.
