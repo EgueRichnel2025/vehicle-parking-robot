@@ -2978,3 +2978,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Repères directs X avant/Y gauche/Z haut, yaw antihoraire autour de +Z, poses planes (x_m, y_m, yaw_rad), transformations T_A_B et ordre quaternion MuJoCo `wxyz` documentés ; ordre stable des roues et identifiants front/rear/cassettes précisés.
 - Les conventions logicielles ne prétendent pas confirmer les origines mécaniques, les poses réelles de capteurs, les polarités moteur ou l'architecture Mecanum physique. Migration des noms hérités incrémentale ; `PER-01` reste PARTIAL et `ROB-02` reste BLOCKED.
 - `P0-03` passe à `DONE` ; `P0-04` peut maintenant être audité avec une convention de référence.
+
+
+## 2026-12-28 — Prototype du pipeline CAO → MuJoCo → rendu Python (P0-04)
+
+- Audit des voies existantes : exports glTF/STL par VTK dans les constructeurs CAO ; imports OBJ dans les scènes MJCF ; `mujoco.Renderer` existant pour captures RGB/profondeur/segmentation.
+- Ajout de `simulation/experiments/scenes/probe_cad_stl_mujoco_pipeline_v1.py` : le STL compact V2 de 620×384×90 mm (1 472 points, 2 752 triangles) est importé dans un MJCF dérivé avec échelle explicite 0,001, compilé avec MuJoCo 4.1.0 et rendu en RGB 1280×720.
+- Dimensions compilées : 0,090×0,384×0,620 m ; 6/6 contrôles passés. Le STL source conserve son SHA-256 `4b27d727b93dfabfcc46fbde7016153cd7c6d64a5b9af2edb77348018bb1fda2`.
+- Tests `tests/test_cad_stl_mujoco_pipeline_v1.py` : 2 passed in 5,61s après configuration du framebuffer offscreen. La géométrie importée est strictement visuelle (collision désactivée).
+- Rapport et rendu archivés dans `simulation/results/cad_to_mujoco_bridge_v1/`; documentation `docs/software/architecture/cad-mujoco-python-render-pipeline-v1.md`.
+- `P0-04` passe à `PARTIAL` : l'import STL → MJCF → RGB est prouvé, mais glTF générique, validation complète des axes, séparation des maillages de collision et export inverse restent à faire. Aucun essai mécanique ou physique.
