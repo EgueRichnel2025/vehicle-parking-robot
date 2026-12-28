@@ -3210,3 +3210,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les tests intègrent l'export de six groupes d'apparence et le trajet pickup avec manifeste, hashes source et masques de collision vérifiés.
 - Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
 - Aucun push GitHub. `ENV-05` reste PARTIAL ; `ROB-02` reste BLOCKED.
+
+
+## 2026-12-28 — Scène de soubassement réalignée sur le repère projet (VEH-02)
+
+- Ajout de `cad/vehicle/audits/build_underbody_coordinate_aligned_v2.py` : import read-only du véhicule détaillé aligné, conversion glTF +Y-up vers +Z-up, relecture des 25 enveloppes composants du rapport v1, conversion mm→m et contrôles d'AABB dans l'enveloppe véhicule.
+- Véhicule : 79 acteurs maillés, 19 314 points, 23 824 cellules, dimensions 4,676140×2,050000×1,414780 m. Composants : 25, AABB agrégée X[-2,130;+2,250] m, Y[-0,784;+0,784] m, Z[0,146;0,355] m ; les 25 sont contenus dans l'AABB visuelle du véhicule.
+- Livrable VTK PolyData `cad/exports/vehicle/vehicle_underbody_components_aligned_v2.vtp` : 104 objets identifiés (79 véhicule +25 composants), 24 602 points, 30 586 cellules. Round-trip réussi ; enveloppe restituée à moins de 2 mm ; attributs cellule `rgba` (4 composantes), `object_id` et `object_name` préservés. Trois vues PNG isométrique/dessus/côté.
+- Tests `tests/test_underbody_coordinate_aligned_v2.py` : 2 passed. Audit : 22/22 contrôles, hashes des trois entrées inchangés.
+- Limites : toutes positions/sections/hauteurs de composants restent les hypothèses du rapport v1 ; garde au sol publiée139,7mm globale, point bas composant146mm hypothétique, écart de36mm avec robot110mm purement arithmétique. Aucun corridor d'insertion, contact, dynamique, FEA, métrologie ou essai physique validé. `VEH-02` reste PARTIAL ; `VEH-04`/`ROB-02` BLOCKED.
