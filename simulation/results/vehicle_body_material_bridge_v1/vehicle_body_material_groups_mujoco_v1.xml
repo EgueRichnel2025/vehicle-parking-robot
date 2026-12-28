@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<mujoco model="vehicle_body_material_groups_v1">
+  <compiler angle="radian" meshdir="." />
+  <visual><global offwidth="960" offheight="540" /></visual>
+  <asset>
+    <mesh name="vehicle_body_appearance_00" file="vehicle_body_visual_appearance_00.stl" scale="1 1 1" />
+    <mesh name="vehicle_body_appearance_01" file="vehicle_body_visual_appearance_01.stl" scale="1 1 1" />
+    <mesh name="vehicle_body_appearance_02" file="vehicle_body_visual_appearance_02.stl" scale="1 1 1" />
+    <mesh name="vehicle_body_appearance_03" file="vehicle_body_visual_appearance_03.stl" scale="1 1 1" />
+    <mesh name="vehicle_body_appearance_04" file="vehicle_body_visual_appearance_04.stl" scale="1 1 1" />
+    <mesh name="vehicle_body_appearance_05" file="vehicle_body_visual_appearance_05.stl" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="5 -6 8" dir="-0.5 0.6 -1" directional="true" />
+    <light name="fill" pos="-5 4 7" dir="0.4 -0.4 -1" directional="true" diffuse="0.45 0.48 0.52" />
+    <geom name="floor" type="plane" pos="0 0 -0.025" size="5 5 0.1" rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" />
+    <body name="vehicle_body_visual">
+      <geom name="vehicle_body_appearance_geom_00" type="mesh" mesh="vehicle_body_appearance_00" rgba="0.012000 0.016000 0.023000 1.000000" contype="0" conaffinity="0" group="1" />
+      <geom name="vehicle_body_appearance_geom_01" type="mesh" mesh="vehicle_body_appearance_01" rgba="0.012000 0.035000 0.060000 1.000000" contype="0" conaffinity="0" group="1" />
+      <geom name="vehicle_body_appearance_geom_02" type="mesh" mesh="vehicle_body_appearance_02" rgba="0.035000 0.160000 0.340000 1.000000" contype="0" conaffinity="0" group="1" />
+      <geom name="vehicle_body_appearance_geom_03" type="mesh" mesh="vehicle_body_appearance_03" rgba="0.480000 0.580000 0.690000 1.000000" contype="0" conaffinity="0" group="1" />
+      <geom name="vehicle_body_appearance_geom_04" type="mesh" mesh="vehicle_body_appearance_04" rgba="0.550000 0.018000 0.025000 1.000000" contype="0" conaffinity="0" group="1" />
+      <geom name="vehicle_body_appearance_geom_05" type="mesh" mesh="vehicle_body_appearance_05" rgba="0.780000 0.880000 1.000000 1.000000" contype="0" conaffinity="0" group="1" />
+    </body>
+  </worldbody>
+</mujoco>
