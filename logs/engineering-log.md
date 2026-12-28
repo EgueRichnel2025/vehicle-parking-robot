@@ -2800,3 +2800,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **1 295 passed in 13.76s**, code retour 0.
 - Les nouveaux écrans L-key ISO 2936, tolérance d'angle de coude et alignement clé/empreinte sont inclus dans ces 192 modules.
 - Répertoire Git resté propre après exécution des tests. Cette régression logicielle n'ajoute aucune preuve physique ou structurelle ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression complète après les audits ISO 2936/7380 de l'accès M6
+
+- Commande : `python3 -m pytest -q` sur tout le dépôt.
+- Résultat : **2 341 passed in 20.98s**, code retour 0.
+- Sous-ensemble Mecanum/compact V2 : 192 modules, **1 295 passed in 13.76s**.
+- Les cinq CSV historiques régénérés par des tests ont été restaurés ; aucun résultat historique étranger à cette tâche n'est inclus dans les commits.
+- Les tests logiciels ne valent pas essai physique, FEA ni validation de résistance ; `ROB-02` reste `BLOCKED`.
