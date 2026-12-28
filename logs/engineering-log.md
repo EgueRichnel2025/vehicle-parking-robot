@@ -3146,3 +3146,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Après la génération du manifeste 22/22, un 23e export GLB (`cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb`) est apparu dans l'arbre de travail. La première régression complète a ainsi donné 2 521 passed et 3 failed ; les trois échecs provenaient uniquement d'assertions historiques figées à 22 fichiers.
 - Modification des tests `test_cad_gltf_asset_inventory_v1.py` et `test_cad_gltf_mujoco_compile_inventory_v1.py` pour comparer les résultats au nombre effectivement découvert, tout en gardant 22 comme seuil minimal historique. Les critères de réussite (tous importés/compilés, hashes sources inchangés, masques de collision désactivés) sont inchangés.
 - Tests ciblés des deux inventaires et du pont glTF précédent : **6 passed in 7,43 s**, avec les 23 exports détectés. Le manifeste versionné reste l'instantané initial 22/22 ; le GLB ajouté reste non suivi et n'est pas intégré à ce commit.
+
+
+## 2026-12-28 — Régression complète après correction des inventaires glTF dynamiques
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement MuJoCo 4.1.0.
+- Résultat : **2 524 passed in 44,54 s**, exit code 0.
+- Les tests d'inventaire incluent dynamiquement le nouvel export glTF/GLB présent dans `cad/exports` ; tous les contrôles VTK/MuJoCo ont passé.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git. `git diff --check` est passé après restauration.
+- Les fichiers non suivis du travail distinct d'alignement du véhicule sont conservés hors de ces commits.
