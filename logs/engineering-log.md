@@ -3108,3 +3108,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat : **22/22 compilations réussies, 0 échec**, hashes SHA-256 des 22 sources inchangés et 22 géométries compilées avec collisions désactivées. Les intermédiaires sont supprimés ; seul le manifeste JSON est conservé.
 - Tests `tests/test_cad_gltf_mujoco_compile_inventory_v1.py` : 2 tests passés ; campagne combinée avec les audits glTF précédents : **6 passed in 7,11 s**.
 - Notice `docs/software/architecture/cad-gltf-mujoco-full-asset-compile-inventory-v1.md`. `P0-04` reste PARTIAL : unité mm supposée, transformations sémantiques non validées, hiérarchie/matériaux/animations aplatis, maillages visuels non collidables ; aucune validation mécanique ou physique.
+
+
+## 2026-12-28 — Régression complète après l'inventaire de compilation glTF
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 518 passed in 38,46 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés depuis Git ; aucun résultat historique n'est remplacé.
+- `git diff --check` est vérifié après restauration. Le nouvel audit P0-04 reste limité à la compilation visuelle ; aucune qualification mécanique/physique n'est revendiquée.
