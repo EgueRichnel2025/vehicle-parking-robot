@@ -2754,3 +2754,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Vérification du tableau 1 ISO 2936:2014, édition confirmée en 2025 : clé 4 mm AF, 3,95–4,00 mm, dimension sur coins maximale 4,53 mm, branche courte 29 mm avec limite 0/−2 (minimum 27 mm).
 - Après engagement maximal d'empreinte ISO 7380-1 de 2,26 mm et garde axiale 0,10 mm, longueur extérieure minimale disponible =24,64 mm. Le corridor géométrique 25 mm dépasse la longueur minimale de 0,36 mm ; la branche nominale conserve 1,64 mm, avant prise en compte du coude.
 - Le test de non-collision reste vrai pour le cylindre d'encombrement, mais ne prouve pas qu'une clé L standard à la longueur minimale convienne. `tool_access_accepted=false` reste explicite ; aucune tolérance de produit ou clé fabricant vérifiée.
+
+
+## 2026-12-28 — Régression complète du dépôt — 2 326 tests
+
+- Commande : `python3 -m pytest -q`.
+- Résultat : **2 326 passed in 36.19s**, exit code 0.
+- Sous-ensemble de contrôle Mecanum/compact V2 : 189 modules, **1 280 passed in 23.60s**.
+- Sous-ensemble M6/ISO 7380 + accès outil : **18 passed in 4.86s**.
+- Les contrôles de format `git diff --check` sont passés avant l'enregistrement des livrables. Aucun test ne transforme ROB-02 en validation physique ou structurelle ; statut inchangé `BLOCKED`.
