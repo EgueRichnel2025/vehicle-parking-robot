@@ -3181,3 +3181,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Résultat complet `simulation/results/demo_vehicle_pickup_animation_visual_v2/` : 375 états/37,3558 s, 24 captures RGB, 2 GIF de 12 images, storyboard et CSV. Contrôles : 13 stationnements, marge SAT minimale 2,249 m, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit, 18/18 checks vrais.
 - Test bout-en-bout `tests/test_demo_vehicle_pickup_detailed_visual_v2.py` : vérifie Blender → GLB → VTK/MuJoCo → MJCF pickup, hashes sources, roues et masques de collision.
 - Limites : carrosserie de référence paramétrique non OEM, matériaux GLB aplatis dans le STL monochrome, collisions proxies, pose/roues prescrites, aucune dynamique/CCD/mission de transfert ou validation physique. `ENV-05` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après intégration visuelle détaillée ENV-05
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 525 passed in 43,57 s**, exit code 0.
+- Le test bout-en-bout Blender → GLB → pont VTK/MuJoCo → animation pickup détaillée est inclus dans la suite.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés depuis Git ; `git diff --check` passe après restauration.
+- Aucune publication distante ; `ENV-05` reste PARTIAL et `ROB-02` reste BLOCKED.
