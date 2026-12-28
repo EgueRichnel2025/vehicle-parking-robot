@@ -2453,3 +2453,287 @@ def test_optional_paired_covariance_audit_exports_acquisition_context_diagnostic
     assert metrics["registration_paired_cross_frame_repeatability_change_point_status"] == "NOT_COMPUTABLE_REQUIRES_SIX_COMPLETE_PAIRS"
     assert not missing
     assert not issues
+
+
+def test_audit_output_echoes_input_schema_case_and_units():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    result = audit.audit(data, review)
+    assert result["input_schema"] == data["schema"]
+    assert result["input_case"] == data["case"]
+    assert result["input_units"] == "mm"
+
+
+def test_audit_rejects_non_string_architecture_codes_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["code"] = {"unexpected": "object"}
+    result = audit.audit(data, review)
+    assert "INVALID_ARCHITECTURE_CODE_INDEX_0" in result["schema_issues"]
+    assert "UNEXPECTED_ARCHITECTURE_INVALID_INDEX_0" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_rejects_non_string_criterion_ids_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"][0]["criterion_id"] = ["assembly_sequence"]
+    result = audit.audit(data, review)
+    assert "INVALID_CRITERION_ID_A_INDEX_0" in result["schema_issues"]
+    assert any(item.startswith("MISSING_CRITERIA_A:") for item in result["schema_issues"])
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_declared_qualitative_review_status_counts_separately():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    checks = data["architectures"][0]["checks"]
+    checks[0]["review_status"] = "PASS"
+    checks[1]["review_status"] = "FAIL"
+    checks[2]["review_status"] = "BLOCKED"
+    result = audit.audit(data, review)
+    assert result["declared_review_status_counts"] == {
+        "PASS": 1,
+        "FAIL": 1,
+        "BLOCKED": 1,
+        "NOT_ASSESSED": 18,
+    }
+    assert result["geometry_result_counts"] == {
+        "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE": 21
+    }
+
+
+def test_audit_reports_malformed_reference_architecture_and_criteria():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    review["architectures"][0]["checks"] = [{"id": ["not-a-string"]}]
+    result = module().audit(data, review)
+    assert "INVALID_REFERENCE_CRITERION_ID_A_INDEX_0" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_list_checks_without_crashing():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"] = {"criterion_id": "assembly_sequence"}
+    result = audit.audit(data, review)
+    assert "CHECKS_NOT_A_LIST_A" in result["schema_issues"]
+    assert any(item.startswith("MISSING_CRITERIA_A:") for item in result["schema_issues"])
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_list_input_architectures_without_crashing():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"] = {"code": "A"}
+    result = module().audit(data, review)
+    assert "INPUT_ARCHITECTURES_NOT_A_LIST" in result["schema_issues"]
+    assert result["missing_architectures"] == ["A", "B", "C"]
+
+
+def test_audit_reports_non_object_input_root_without_crashing():
+    result = module().audit([], json.loads(REVIEW.read_text(encoding="utf-8")))
+    assert "INPUT_ROOT_NOT_AN_OBJECT" in result["schema_issues"]
+    assert "TARGET_COORDINATE_FRAME_MISMATCH" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_audit_reports_non_object_reference_root_without_crashing():
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    result = module().audit(data, [])
+    assert "REVIEW_REFERENCE_ROOT_NOT_AN_OBJECT" in result["schema_issues"]
+    assert "REFERENCE_ARCHITECTURES_NOT_A_NONEMPTY_LIST" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_blank_baseline_exposes_all_qualitative_reviews_as_not_assessed():
+    result = module().build()
+    assert result["declared_review_status_counts"] == {"NOT_ASSESSED": 21}
+
+
+def test_each_check_access_region_type_must_match_its_criterion():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["architectures"][0]["checks"][0]["access_region_type"] = "STATIC_BOX"
+    result = audit.audit(data, review)
+    check = result["architecture_results"][0]["checks"][0]
+    assert check["declared_access_region_type"] == "STATIC_BOX"
+    assert check["expected_access_region_type"] == "SWEPT_ASSEMBLY_ENVELOPE"
+    assert "ACCESS_REGION_TYPE_DOES_NOT_MATCH_CRITERION" in check["issues"]
+    assert check["geometry_result"] == "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+    assert "ACCESS_REGION_TYPE_MISMATCH_A_INDEX_0_assembly_sequence" in result["schema_issues"]
+
+
+def test_frame_metadata_does_not_echo_non_string_authority_values(tmp_path):
+    audit = module()
+    check = valid_check()
+    region = _local_registration_region(audit, tmp_path)
+    region["transform_authority"] = float("nan")
+    check["access_region"] = region
+    result = audit.audit_check(check, "A", 0)
+    assert result["access_coordinate_transform"]["transform_authority"] is None
+    import json as json_module
+    json_module.dumps(result, allow_nan=False)
+
+
+def test_input_criterion_region_types_must_match_the_required_contract():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["criteria"][0]["required_access_region_type"] = "STATIC_BOX"
+    result = audit.audit(data, review)
+    assert "INPUT_CRITERION_REGION_TYPE_MISMATCH_assembly_sequence" in result["schema_issues"]
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_input_schema_and_case_must_match_the_audit_contract():
+    audit = module()
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    for field, value, issue in (
+        ("schema", "another_schema_v1", "INPUT_SCHEMA_MISMATCH"),
+        ("case", "another_case_v1", "INPUT_CASE_MISMATCH"),
+    ):
+        data = json.loads(SOURCE.read_text(encoding="utf-8"))
+        data[field] = value
+        result = audit.audit(data, review)
+        assert issue in result["schema_issues"]
+        assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_input_units_must_be_millimetres():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["units"] = "inch"
+    result = audit.audit(data, review)
+    assert "INPUT_UNITS_NOT_MM" in result["schema_issues"]
+    assert result["input_units"] == "inch"
+    assert result["all_access_checks_geometrically_closed"] is False
+
+
+def test_missing_input_criteria_list_is_a_schema_error():
+    audit = module()
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    review = json.loads(REVIEW.read_text(encoding="utf-8"))
+    data["criteria"] = None
+    result = audit.audit(data, review)
+    assert "INPUT_CRITERIA_NOT_A_LIST" in result["schema_issues"]
+    assert "MISSING_INPUT_CRITERIA:assembly_sequence,bolt_tool_access,corrosion_protection,maintenance_access,ndt_access,visual_inspection,weld_torch_access" in result["schema_issues"]
+
+
+def test_registration_centroid_remains_computable_at_large_common_offset():
+    audit = module()
+    points = [
+        [-1e308, 0.0, 0.0],
+        [-1e308, 10.0, 0.0],
+        [-1e308, 0.0, 10.0],
+        [-1e308, 10.0, 10.0],
+    ]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert diagnostics["spread_index"] is not None
+    assert diagnostics["spread_index"] > 0.0
+    assert diagnostics["span_mm"] == math.sqrt(200.0)
+    assert diagnostics["minimum_spacing_mm"] == 10.0
+
+
+def test_registration_datum_spread_index_is_scale_and_translation_invariant():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    translated_scaled = [[1000.0 + 3.0 * x, -500.0 + 3.0 * y, 250.0 + 3.0 * z]
+                         for x, y, z in points]
+    original_index = audit._point_set_spread_index(points)
+    transformed_index = audit._point_set_spread_index(translated_scaled)
+    reordered_index = audit._point_set_spread_index([points[2], points[0], points[3], points[1]])
+    assert original_index is not None and 0.0 < original_index <= 1.0
+    assert transformed_index is not None and reordered_index is not None
+    assert abs(original_index - transformed_index) < 1e-12
+    assert abs(original_index - reordered_index) < 1e-12
+
+
+def test_registration_duplicate_points_report_zero_minimum_spacing():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 0.0]]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert diagnostics["minimum_spacing_mm"] == 0.0
+
+
+def test_registration_non_collinearity_check_scales_to_small_coordinate_sets():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [1e-6, 0.0, 0.0], [0.0, 1e-6, 0.0], [0.0, 0.0, 1e-6]]
+    assert audit._has_non_collinear_triplet(points)
+    assert audit._point_set_spread_index(points) is not None
+
+
+def test_registration_numerically_indistinguishable_from_collinear_is_rejected():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 1e-16, 0.0], [3.0, 0.0, 0.0]]
+    assert audit._point_set_spread_index(points) is not None
+    assert not audit._has_non_collinear_triplet(points)
+
+
+def test_registration_physical_datum_metrics_are_order_independent():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    forward = audit._point_set_diagnostics(points)
+    reversed_points = audit._point_set_diagnostics(list(reversed(points)))
+    assert forward == reversed_points
+    assert abs(forward["span_mm"] - math.sqrt(200.0)) < 1e-12
+    assert forward["minimum_spacing_mm"] == 10.0
+
+
+def test_registration_point_diagnostics_match_pairwise_distance_reference():
+    audit = module()
+    points = [
+        [float(index), float((index * 7) % 31), float((index * 13) % 19)]
+        for index in range(250)
+    ]
+    diagnostics = audit._point_set_diagnostics(points)
+    reference_distances = [
+        math.dist(points[first], points[second])
+        for first in range(len(points) - 1)
+        for second in range(first + 1, len(points))
+    ]
+    assert diagnostics["span_mm"] == max(reference_distances)
+    assert diagnostics["minimum_spacing_mm"] == min(reference_distances)
+
+
+def test_registration_span_and_minimum_spacing_are_null_for_global_frames():
+    result = module().audit_check(valid_check(), "A", 0)
+    info = result["access_coordinate_transform"]
+    assert info["registration_local_datum_span_mm"] is None
+    assert info["registration_portal_datum_span_mm"] is None
+    assert info["registration_local_minimum_spacing_mm"] is None
+    assert info["registration_portal_minimum_spacing_mm"] is None
+
+
+def test_registration_reports_physical_datum_span_and_minimum_spacing():
+    audit = module()
+    points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert abs(diagnostics["span_mm"] - math.sqrt(200.0)) < 1e-12
+    assert diagnostics["minimum_spacing_mm"] == 10.0
+
+
+def test_registration_spread_diagnostic_is_reported_for_both_coordinate_frames():
+    audit = module()
+    local_points = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 10.0]]
+    portal_points = [[x + 20.0, y, z] for x, y, z in local_points]
+    local = audit._point_set_diagnostics(local_points)
+    portal = audit._point_set_diagnostics(portal_points)
+    assert 0.0 < local["spread_index"] <= 1.0
+    assert 0.0 < portal["spread_index"] <= 1.0
+    assert abs(local["spread_index"] - portal["spread_index"]) < 1e-12
+
+
+def test_registration_extreme_finite_coordinates_are_not_mislabeled_as_collinear():
+    audit = module()
+    points = [[-1e308, 0, 0], [1e308, 0, 0], [0, 1e308, 0], [0, 0, 1e308]]
+    diagnostics = audit._point_set_diagnostics(points)
+    assert diagnostics["span_mm"] is None
+    assert diagnostics["spread_index"] is None

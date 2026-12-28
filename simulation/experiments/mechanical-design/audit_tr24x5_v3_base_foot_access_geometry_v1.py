@@ -28,6 +28,18 @@ VERIFIED_AUTHORITIES = {"MEASURED_ON_HARDWARE", "RELEASED_CAD", "AS_BUILT_VERIFI
 TARGET_COORDINATE_FRAME = "V3_PORTAL_GLOBAL"
 TRANSFORM_TOLERANCE = 1e-6
 REVIEW_STATUSES = {"NOT_ASSESSED", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"}
+INPUT_SCHEMA = "tr24x5_v3_base_foot_access_geometry_input_template_v1"
+INPUT_CASE = "tr24x5_v3_base_foot_access_geometry_v1"
+INPUT_UNITS = "mm"
+REQUIRED_ACCESS_REGION_TYPES = {
+    "assembly_sequence": "SWEPT_ASSEMBLY_ENVELOPE",
+    "weld_torch_access": "TORCH_AND_OPERATOR_ACCESS_ENVELOPE",
+    "bolt_tool_access": "TOOL_AND_COUNTERHOLD_ENVELOPE",
+    "visual_inspection": "INSPECTOR_LINE_OF_SIGHT_ENVELOPE",
+    "ndt_access": "NDT_PROBE_AND_OPERATOR_ENVELOPE",
+    "maintenance_access": "REMOVAL_AND_SERVICE_SWEPT_ENVELOPE",
+    "corrosion_protection": "PREPARATION_AND_COATING_ACCESS_ENVELOPE",
+}
 _MEASUREMENT_QUALITY_AUDITOR = None
 _REGISTRATION_UNCERTAINTY_MODEL_BUILDER = None
 _PAIRED_CROSS_FRAME_REPEATABILITY_ESTIMATOR = None
@@ -142,6 +154,12 @@ def empty_frame_info() -> dict[str, Any]:
         "registration_point_count": 0,
         "registration_max_residual_mm": None,
         "registration_rms_residual_mm": None,
+        "registration_local_datum_spread_index": None,
+        "registration_portal_datum_spread_index": None,
+        "registration_local_datum_span_mm": None,
+        "registration_portal_datum_span_mm": None,
+        "registration_local_minimum_spacing_mm": None,
+        "registration_portal_minimum_spacing_mm": None,
         "registration_tolerance_mm": None,
         "registration_evidence_reference": None,
         "registration_authority": None,
@@ -273,6 +291,41 @@ def empty_frame_info() -> dict[str, Any]:
     }
 
 
+def _finite_float(value: Any) -> float | None:
+    """Convert a JSON numeric value to a finite float without leaking overflow errors."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    try:
+        converted = float(value)
+    except (OverflowError, ValueError):
+        return None
+    return converted if math.isfinite(converted) else None
+
+
+def _text_or_none(value: Any) -> str | None:
+    """Return normalized non-empty text, never leaking malformed metadata into JSON/CSV."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    return value.strip()
+
+
+def _validate_text_field(
+    value: Any,
+    missing_field: str,
+    invalid_issue: str,
+    missing: list[str],
+    issues: list[str],
+) -> bool:
+    """Require a non-empty string for an auditable identifier or evidence reference."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        missing.append(missing_field)
+        return False
+    if not isinstance(value, str):
+        issues.append(invalid_issue)
+        return False
+    return True
+
+
 def is_filled(value: Any) -> bool:
     if value is None:
         return False
@@ -310,9 +363,10 @@ def transform_aabb_to_portal_frame(
     for row in transform:
         values: list[float] = []
         for value in row:
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            converted = _finite_float(value)
+            if converted is None:
                 return None, None, ["INVALID_LOCAL_TO_PORTAL_TRANSFORM_VALUE"]
-            values.append(float(value))
+            values.append(converted)
         matrix.append(values)
     if any(not math.isclose(matrix[3][i], expected, rel_tol=0.0, abs_tol=1e-12)
            for i, expected in enumerate((0.0, 0.0, 0.0, 1.0))):
@@ -354,24 +408,102 @@ def transform_aabb_to_portal_frame(
 def _point3(value: Any) -> list[float] | None:
     if not isinstance(value, list) or len(value) != 3:
         return None
-    if any(isinstance(item, bool) or not isinstance(item, (int, float)) or not math.isfinite(float(item))
-           for item in value):
+    converted = [_finite_float(item) for item in value]
+    if any(item is None for item in converted):
         return None
-    return [float(item) for item in value]
+    return [item for item in converted if item is not None]
+
+
+def _point_set_diagnostics(points: list[list[float]]) -> dict[str, float | None]:
+    """Return scale-free spread and physical datum span/minimum spacing.
+
+    The spread index is a geometric diagnostic only, not an acceptance threshold. Physical
+    span and minimum spacing remain in millimetres so the datum distribution is interpretable.
+    """
+    diagnostics: dict[str, float | None] = {
+        "spread_index": None,
+        "span_mm": None,
+        "minimum_spacing_mm": None,
+    }
+    if len(points) < 2:
+        return diagnostics
+    span = 0.0
+    minimum_spacing = math.inf
+    for first in range(len(points) - 1):
+        for second in range(first + 1, len(points)):
+            distance = math.dist(points[first], points[second])
+            if not math.isfinite(distance):
+                return diagnostics
+            span = max(span, distance)
+            minimum_spacing = min(minimum_spacing, distance)
+    diagnostics["span_mm"] = span
+    diagnostics["minimum_spacing_mm"] = minimum_spacing
+    if len(points) < 3 or span <= 0.0:
+        return diagnostics
+    try:
+        centroid = [
+            math.fsum(point[axis] / len(points) for point in points)
+            for axis in range(3)
+        ]
+    except OverflowError:
+        return diagnostics
+    normalized = [
+        [(point[axis] - centroid[axis]) / span for axis in range(3)]
+        for point in points
+    ]
+    if not all(math.isfinite(value) for point in normalized for value in point):
+        return diagnostics
+    maximum_double_area = 0.0
+    for index_a in range(len(normalized) - 1):
+        a = normalized[index_a]
+        for index_b in range(index_a + 1, len(normalized)):
+            b = normalized[index_b]
+            cross = [
+                a[1] * b[2] - a[2] * b[1],
+                a[2] * b[0] - a[0] * b[2],
+                a[0] * b[1] - a[1] * b[0],
+            ]
+            maximum_double_area = max(maximum_double_area, math.hypot(*cross))
+    diagnostics["spread_index"] = maximum_double_area
+    return diagnostics
+
+
+def _point_set_spread_index(points: list[list[float]]) -> float | None:
+    return _point_set_diagnostics(points)["spread_index"]
+
+
+def _registration_residual_metrics(
+    transform: list[list[float]],
+    local_points: list[list[float]],
+    portal_points: list[list[float]],
+) -> tuple[list[float], float | None, float | None, str | None]:
+    """Compute nominal point residuals with explicit finite-coordinate and norm guards."""
+    if len(local_points) != len(portal_points) or not local_points:
+        return [], None, None, "REGISTRATION_POINT_SET_LENGTH_MISMATCH"
+    residuals: list[float] = []
+    for local, portal in zip(local_points, portal_points):
+        mapped = [
+            sum(transform[row][column] * local[column] for column in range(3))
+            + transform[row][3]
+            for row in range(3)
+        ]
+        if not all(math.isfinite(value) for value in mapped):
+            return [], None, None, "TRANSFORMED_REGISTRATION_POINT_COORDINATE_NONFINITE"
+        residual = math.hypot(*(mapped[axis] - portal[axis] for axis in range(3)))
+        if not math.isfinite(residual):
+            return [], None, None, "REGISTRATION_POINT_RESIDUAL_NONFINITE"
+        residuals.append(residual)
+    maximum = max(residuals)
+    rms = math.hypot(*residuals) / math.sqrt(len(residuals))
+    if not math.isfinite(maximum) or not math.isfinite(rms):
+        return [], None, None, "REGISTRATION_POINT_RESIDUAL_NONFINITE"
+    return residuals, maximum, rms, None
 
 
 def _has_non_collinear_triplet(points: list[list[float]]) -> bool:
-    if len(points) < 3:
-        return False
-    origin = points[0]
-    for index_a in range(1, len(points) - 1):
-        a = [points[index_a][axis] - origin[axis] for axis in range(3)]
-        for index_b in range(index_a + 1, len(points)):
-            b = [points[index_b][axis] - origin[axis] for axis in range(3)]
-            cross = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-            if math.sqrt(sum(item * item for item in cross)) > 1e-9:
-                return True
-    return False
+    spread_index = _point_set_spread_index(points)
+    # Float-resolution guard, rather than an arbitrary physical length/area threshold.
+    return spread_index is not None and spread_index > 64.0 * math.ulp(1.0)
 
 
 
@@ -1959,6 +2091,12 @@ def verify_transform_registration(
         "registration_point_count": 0,
         "registration_max_residual_mm": None,
         "registration_rms_residual_mm": None,
+        "registration_local_datum_spread_index": None,
+        "registration_portal_datum_spread_index": None,
+        "registration_local_datum_span_mm": None,
+        "registration_portal_datum_span_mm": None,
+        "registration_local_minimum_spacing_mm": None,
+        "registration_portal_minimum_spacing_mm": None,
         "registration_tolerance_mm": None,
         "registration_uncertainty_evaluation_status": "BLOCKED_MISSING_REGISTRATION_UNCERTAINTY_EVALUATION",
         "registration_uncertainty_evaluation_method": None,
@@ -2009,10 +2147,11 @@ def verify_transform_registration(
         issues.extend(matrix_issues or ["INVALID_TRANSFORM_FOR_REGISTRATION"])
         metrics["registration_status"] = "INVALID_REGISTRATION_TRANSFORM"
         return metrics, missing, sorted(set(issues))
-    if isinstance(tolerance_mm, bool) or not isinstance(tolerance_mm, (int, float)) or not math.isfinite(float(tolerance_mm)) or float(tolerance_mm) <= 0:
+    tolerance_value = _finite_float(tolerance_mm)
+    if tolerance_value is None or tolerance_value <= 0:
         issues.append("INVALID_REGISTRATION_TOLERANCE_MM")
     else:
-        metrics["registration_tolerance_mm"] = float(tolerance_mm)
+        metrics["registration_tolerance_mm"] = tolerance_value
     if point_pairs is None or point_pairs == []:
         missing.append("registration_point_pairs")
         if issues:
@@ -2109,6 +2248,16 @@ def verify_transform_registration(
     if len({tuple(point) for point in portal_points}) != len(portal_points):
         issues.append("DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
     metrics["registration_point_count"] = len(local_points)
+    local_diagnostics = _point_set_diagnostics(local_points)
+    portal_diagnostics = _point_set_diagnostics(portal_points)
+    metrics.update({
+        "registration_local_datum_spread_index": local_diagnostics["spread_index"],
+        "registration_portal_datum_spread_index": portal_diagnostics["spread_index"],
+        "registration_local_datum_span_mm": local_diagnostics["span_mm"],
+        "registration_portal_datum_span_mm": portal_diagnostics["span_mm"],
+        "registration_local_minimum_spacing_mm": local_diagnostics["minimum_spacing_mm"],
+        "registration_portal_minimum_spacing_mm": portal_diagnostics["minimum_spacing_mm"],
+    })
     metrics["registration_point_ids"] = point_ids
     metrics["registration_point_evidence_references"] = point_evidence_references
     metrics["registration_point_local_evidence_references"] = point_local_evidence_references
@@ -2129,10 +2278,18 @@ def verify_transform_registration(
         if repeatability_covariance_candidate_count
         else "NOT_AVAILABLE_SINGLE_OBSERVATIONS_OR_NO_REPEATABILITY_DATA"
     )
-    if 3 <= len(local_points) and not _has_non_collinear_triplet(local_points):
-        issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
-    if 3 <= len(portal_points) and not _has_non_collinear_triplet(portal_points):
-        issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
+    if len(local_points) >= 3:
+        local_spread = local_diagnostics["spread_index"]
+        if local_spread is None:
+            issues.append("LOCAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE")
+        elif local_spread <= 64.0 * math.ulp(1.0):
+            issues.append("LOCAL_REGISTRATION_POINTS_COLLINEAR")
+    if len(portal_points) >= 3:
+        portal_spread = portal_diagnostics["spread_index"]
+        if portal_spread is None:
+            issues.append("PORTAL_REGISTRATION_POINT_SPREAD_NOT_COMPUTABLE")
+        elif portal_spread <= 64.0 * math.ulp(1.0):
+            issues.append("PORTAL_REGISTRATION_POINTS_COLLINEAR")
     if len(local_points) < 3 or len(portal_points) < 3:
         missing.append("at_least_three_valid_non_collinear_registration_point_pairs")
     if issues:
@@ -2140,17 +2297,14 @@ def verify_transform_registration(
         return metrics, missing, sorted(set(issues))
 
     matrix = [[float(value) for value in row] for row in transform]
-    residuals: list[float] = []
-    for local, portal in zip(local_points, portal_points):
-        mapped = [sum(matrix[row][column] * local[column] for column in range(3)) + matrix[row][3]
-                  for row in range(3)]
-        residuals.append(math.hypot(*(mapped[axis] - portal[axis] for axis in range(3))))
-    if any(not math.isfinite(value) for value in residuals):
+    residuals, maximum, rms, residual_issue = _registration_residual_metrics(
+        matrix, local_points, portal_points,
+    )
+    if residual_issue is not None:
         metrics["registration_status"] = "INVALID_REGISTRATION_EVIDENCE"
-        issues.append("NONFINITE_REGISTRATION_RESIDUAL")
+        issues.append(residual_issue)
         return metrics, missing, issues
-    maximum = max(residuals)
-    rms = math.hypot(*residuals) / math.sqrt(len(residuals))
+    assert maximum is not None and rms is not None
     metrics["registration_max_residual_mm"] = maximum
     metrics["registration_rms_residual_mm"] = rms
     if len(point_pairs) < 4:
@@ -2247,12 +2401,14 @@ def parse_bounds(
     if not isinstance(region, dict):
         return None, None, [f"{label}"], [f"{label.upper()}_NOT_AN_OBJECT"], frame_info
     for field in ("id", "source_reference"):
-        if not is_filled(region.get(field)):
-            missing.append(f"{label}.{field}")
+        _validate_text_field(
+            region.get(field), f"{label}.{field}",
+            f"{label.upper()}_{field.upper()}_NOT_A_STRING", missing, issues,
+        )
     authority = region.get("geometry_authority")
-    if authority in (None, "", "NOT_VERIFIED"):
+    if authority is None or (isinstance(authority, str) and authority in ("", "NOT_VERIFIED")):
         missing.append(f"{label}.geometry_authority")
-    elif authority not in VERIFIED_AUTHORITIES:
+    elif not isinstance(authority, str) or authority not in VERIFIED_AUTHORITIES:
         issues.append(f"{label.upper()}_GEOMETRY_AUTHORITY_NOT_VERIFIED")
     parsed: list[list[float]] = []
     for field in ("bounds_min_xyz_mm", "bounds_max_xyz_mm"):
@@ -2263,11 +2419,12 @@ def parse_bounds(
             continue
         values: list[float] = []
         for value in raw:
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            converted = _finite_float(value)
+            if converted is None:
                 issues.append(f"{label.upper()}_INVALID_{field.upper()}")
                 values = []
                 break
-            values.append(float(value))
+            values.append(converted)
         parsed.append(values)
     if len(parsed[0]) == 3 and len(parsed[1]) == 3:
         for axis, (lo, hi) in enumerate(zip(parsed[0], parsed[1])):
@@ -2286,14 +2443,28 @@ def parse_bounds(
     registration_point_pairs = region.get("registration_point_pairs")
     registration_tolerance = region.get("registration_tolerance_mm")
     registration_tolerance_source = region.get("registration_tolerance_source_reference")
+    if registration_tolerance is not None:
+        tolerance_value = _finite_float(registration_tolerance)
+        if tolerance_value is None or tolerance_value <= 0:
+            issues.append(f"{label.upper()}_INVALID_REGISTRATION_TOLERANCE_MM")
     registration_evidence = region.get("registration_evidence_reference")
     registration_authority = region.get("registration_authority")
     registration_uncertainty_evaluation = region.get("registration_residual_uncertainty_evaluation")
-    frame_info["transform_reference"] = transform_reference
-    frame_info["transform_authority"] = transform_authority
-    frame_info["registration_evidence_reference"] = registration_evidence
-    frame_info["registration_authority"] = registration_authority
-    frame_info["registration_tolerance_source_reference"] = registration_tolerance_source
+    batch_inputs = region.get("registration_measurement_batch_inputs")
+    if batch_inputs is not None and not isinstance(batch_inputs, dict):
+        issues.append(f"{label.upper()}_REGISTRATION_MEASUREMENT_BATCH_INPUTS_NOT_AN_OBJECT")
+    frame_info["transform_reference"] = _text_or_none(transform_reference)
+    frame_info["transform_authority"] = _text_or_none(transform_authority)
+    frame_info["registration_evidence_reference"] = _text_or_none(registration_evidence)
+    frame_info["registration_authority"] = _text_or_none(registration_authority)
+    frame_info["registration_tolerance_source_reference"] = _text_or_none(registration_tolerance_source)
+    for field, value in (
+        ("transform_reference", transform_reference),
+        ("registration_evidence_reference", registration_evidence),
+        ("registration_tolerance_source_reference", registration_tolerance_source),
+    ):
+        if value is not None and not isinstance(value, str):
+            issues.append(f"{label.upper()}_{field.upper()}_NOT_A_STRING")
 
     if isinstance(coordinate_frame, str) and coordinate_frame == TARGET_COORDINATE_FRAME:
         frame_info["registration_measurement_quality_status"] = "NOT_REQUIRED_GLOBAL_FRAME"
@@ -2311,15 +2482,15 @@ def parse_bounds(
             missing.append(f"{label}.transform_to_v3_portal_global")
         if not is_filled(transform_reference):
             missing.append(f"{label}.transform_reference")
-        if transform_authority in (None, "", "NOT_VERIFIED"):
+        if transform_authority is None or (isinstance(transform_authority, str) and transform_authority in ("", "NOT_VERIFIED")):
             missing.append(f"{label}.transform_authority")
-        elif transform_authority not in VERIFIED_AUTHORITIES:
+        elif not isinstance(transform_authority, str) or transform_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_TRANSFORM_AUTHORITY_NOT_VERIFIED")
         if not is_filled(registration_evidence):
             missing.append(f"{label}.registration_evidence_reference")
-        if registration_authority in (None, "", "NOT_VERIFIED"):
+        if registration_authority is None or (isinstance(registration_authority, str) and registration_authority in ("", "NOT_VERIFIED")):
             missing.append(f"{label}.registration_authority")
-        elif registration_authority not in VERIFIED_AUTHORITIES:
+        elif not isinstance(registration_authority, str) or registration_authority not in VERIFIED_AUTHORITIES:
             issues.append(f"{label.upper()}_REGISTRATION_AUTHORITY_NOT_VERIFIED")
         if not is_filled(registration_tolerance_source):
             missing.append(f"{label}.registration_tolerance_source_reference")
@@ -2338,7 +2509,36 @@ def parse_bounds(
             frame_info[key] = value
         missing.extend(quality_missing)
         issues.extend(quality_issues)
-        if registration_point_pairs not in (None, []):
+        if registration_point_pairs is not None and not isinstance(registration_point_pairs, list):
+            issues.append(f"{label.upper()}_REGISTRATION_POINT_PAIRS_NOT_A_LIST")
+            issues.append(f"{label.upper()}_MANUAL_REGISTRATION_POINT_PAIRS_NOT_QUALITY_AUDITED")
+        elif registration_point_pairs:
+            manual_local_points: list[list[float]] = []
+            manual_portal_points: list[list[float]] = []
+            manual_ids: list[str] = []
+            for pair_index, pair in enumerate(registration_point_pairs):
+                if not isinstance(pair, dict):
+                    issues.append(f"{label.upper()}_INVALID_REGISTRATION_POINT_PAIR_{pair_index}")
+                    continue
+                point_id = pair.get("point_id")
+                local_point = _point3(pair.get("local_xyz_mm"))
+                portal_point = _point3(pair.get("portal_global_xyz_mm"))
+                if not isinstance(point_id, str) or not point_id.strip() or local_point is None or portal_point is None:
+                    issues.append(f"{label.upper()}_INVALID_REGISTRATION_POINT_PAIR_{pair_index}")
+                    continue
+                manual_ids.append(point_id.strip())
+                manual_local_points.append(local_point)
+                manual_portal_points.append(portal_point)
+            if len(set(manual_ids)) != len(manual_ids):
+                issues.append(f"{label.upper()}_DUPLICATE_REGISTRATION_POINT_IDS")
+            if len({tuple(point) for point in manual_local_points}) != len(manual_local_points):
+                issues.append(f"{label.upper()}_DUPLICATE_LOCAL_REGISTRATION_COORDINATES")
+            if len({tuple(point) for point in manual_portal_points}) != len(manual_portal_points):
+                issues.append(f"{label.upper()}_DUPLICATE_PORTAL_REGISTRATION_COORDINATES")
+            if len(manual_local_points) >= 3 and not _has_non_collinear_triplet(manual_local_points):
+                issues.append(f"{label.upper()}_LOCAL_REGISTRATION_POINTS_COLLINEAR")
+            if len(manual_portal_points) >= 3 and not _has_non_collinear_triplet(manual_portal_points):
+                issues.append(f"{label.upper()}_PORTAL_REGISTRATION_POINTS_COLLINEAR")
             issues.append(f"{label.upper()}_MANUAL_REGISTRATION_POINT_PAIRS_NOT_QUALITY_AUDITED")
         if (
             is_filled(transform) and not transform_validation_issues
@@ -2414,8 +2614,10 @@ def parse_bounds(
             frame_info[key] = value
         transform_evidence_complete = (
             is_filled(transform_reference)
+            and isinstance(transform_authority, str)
             and transform_authority in VERIFIED_AUTHORITIES
             and is_filled(registration_evidence)
+            and isinstance(registration_authority, str)
             and registration_authority in VERIFIED_AUTHORITIES
             and is_filled(registration_tolerance_source)
         )
@@ -2455,19 +2657,34 @@ def aabb_clearance(
         min(access_max[i], obstacle_max[i]) - max(access_min[i], obstacle_min[i])
         for i in range(3)
     ]
-    if all(length > 0.0 for length in intersection_lengths):
+    numerical_issues: list[str] = []
+    derived_geometry_nonfinite = not all(
+        math.isfinite(value) for value in (*axis_gaps, clearance, *intersection_lengths)
+    )
+    if derived_geometry_nonfinite:
+        numerical_issues.append("AABB_DERIVED_GEOMETRY_NONFINITE")
+        relation = "AABB_NUMERIC_OVERFLOW_BLOCKED"
+    elif all(length > 0.0 for length in intersection_lengths):
         relation = "AABB_OVERLAP"
     elif clearance <= 1e-9:
         relation = "AABB_TOUCH_OR_ZERO_CLEARANCE"
     else:
         relation = "AABB_SEPARATED"
-    overlap_volume = math.prod(max(0.0, length) for length in intersection_lengths)
+    overlap_volume: float | None = None
+    if not derived_geometry_nonfinite:
+        volume = math.prod(max(0.0, length) for length in intersection_lengths)
+        if math.isfinite(volume):
+            overlap_volume = volume
+        else:
+            # Volume is a descriptive metric only; its overflow does not change the AABB relation.
+            numerical_issues.append("AABB_OVERLAP_VOLUME_NONFINITE_OVERFLOW")
     return {
         "axis_separation_xyz_mm": axis_gaps,
-        "minimum_aabb_separation_mm": clearance,
+        "minimum_aabb_separation_mm": clearance if math.isfinite(clearance) else None,
         "relation": relation,
-        "intersection_extent_xyz_mm": intersection_lengths,
+        "intersection_extent_xyz_mm": intersection_lengths if all(math.isfinite(v) for v in intersection_lengths) else None,
         "aabb_overlap_volume_mm3": overlap_volume,
+        "numerical_issues": numerical_issues,
     }
 
 
@@ -2485,10 +2702,11 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     missing: list[str] = []
     issues: list[str] = []
     declared = check.get("review_status")
-    if declared not in REVIEW_STATUSES:
+    if not isinstance(declared, str) or declared not in REVIEW_STATUSES:
         issues.append("UNKNOWN_DECLARED_REVIEW_STATUS")
-    if not is_filled(check.get("reviewer")):
-        missing.append("reviewer")
+    _validate_text_field(
+        check.get("reviewer"), "reviewer", "REVIEWER_NOT_A_STRING", missing, issues,
+    )
     review_date = check.get("review_date")
     if not is_filled(review_date):
         missing.append("review_date")
@@ -2500,17 +2718,22 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         except ValueError:
             issues.append("INVALID_REVIEW_DATE")
     evidence = check.get("evidence_references")
-    if not isinstance(evidence, list) or not evidence:
+    if not isinstance(evidence, list):
+        issues.append("EVIDENCE_REFERENCES_NOT_A_LIST")
+    elif not evidence:
         missing.append("evidence_references")
     elif any(not isinstance(item, str) or not item.strip() for item in evidence):
         issues.append("EMPTY_OR_INVALID_EVIDENCE_REFERENCE")
     if declared == "NOT_APPLICABLE":
-        if not is_filled(check.get("not_applicable_reason")):
+        reason = check.get("not_applicable_reason")
+        if reason is not None and not isinstance(reason, str):
+            issues.append("NOT_APPLICABLE_REASON_NOT_A_STRING")
+        elif not isinstance(reason, str) or not reason.strip():
             issues.append("NOT_APPLICABLE_REASON_MISSING")
         result = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT" if issues else ("BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE" if missing else "NOT_APPLICABLE_JUSTIFIED")
         return {
             "location": location,
-            "criterion_id": check.get("criterion_id"),
+            "criterion_id": _text_or_none(check.get("criterion_id")),
             "declared_review_status": declared,
             "geometry_result": result,
             "missing_fields": missing,
@@ -2526,12 +2749,15 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
     missing.extend(access_missing + obstacle_missing)
     issues.extend(access_issues + obstacle_issues)
     required = check.get("required_clearance_mm")
+    required_value = _finite_float(required) if required is not None else None
     requirement_source = check.get("requirement_source_reference")
     if required is not None:
-        if isinstance(required, bool) or not isinstance(required, (int, float)) or not math.isfinite(float(required)) or float(required) < 0:
+        if required_value is None or required_value < 0:
             issues.append("INVALID_REQUIRED_CLEARANCE_MM")
-        if not is_filled(requirement_source):
-            missing.append("requirement_source_reference")
+        _validate_text_field(
+            requirement_source, "requirement_source_reference",
+            "REQUIREMENT_SOURCE_REFERENCE_NOT_A_STRING", missing, issues,
+        )
     metrics = None
     result = "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     if issues:
@@ -2540,28 +2766,38 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
         result = "BLOCKED_INCOMPLETE_GEOMETRY_EVIDENCE"
     elif access_min is not None and access_max is not None and obstacle_min is not None and obstacle_max is not None:
         metrics = aabb_clearance(access_min, access_max, obstacle_min, obstacle_max)
-        clearance = metrics["minimum_aabb_separation_mm"]
-        if required is None:
-            result = "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD"
-        elif metrics["relation"] != "AABB_SEPARATED":
-            result = "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
-        elif clearance + 1e-9 < float(required):
-            result = "AABB_CLEARANCE_BELOW_REQUIREMENT"
+        numerical_issues = metrics.get("numerical_issues", [])
+        derived_issues = [
+            item for item in numerical_issues
+            if item == "AABB_DERIVED_GEOMETRY_NONFINITE"
+        ]
+        if derived_issues:
+            issues.extend(derived_issues)
+            metrics = None
+            result = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
         else:
-            result = "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
+            clearance = metrics["minimum_aabb_separation_mm"]
+            if required is None:
+                result = "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD"
+            elif metrics["relation"] != "AABB_SEPARATED":
+                result = "AABB_OVERLAP_OR_CONTACT_REQUIRES_EXACT_GEOMETRY_REVIEW"
+            elif required_value is None or clearance + 1e-9 < required_value:
+                result = "AABB_CLEARANCE_BELOW_REQUIREMENT"
+            else:
+                result = "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE"
     if declared == "PASS" and result != "AABB_CLEARANCE_PASS_NOT_ENGINEERING_RELEASE":
         issues.append("DECLARED_PASS_NOT_SUPPORTED_BY_GEOMETRY_AUDIT")
         if result == "GEOMETRY_ONLY_NO_ACCEPTANCE_THRESHOLD":
             result = "INVALID_DECLARED_PASS_WITHOUT_CLEARANCE_REQUIREMENT"
     return {
         "location": location,
-        "criterion_id": check.get("criterion_id"),
-        "declared_review_status": declared,
+        "criterion_id": _text_or_none(check.get("criterion_id")),
+        "declared_review_status": declared if isinstance(declared, str) else None,
         "geometry_result": result,
         "missing_fields": missing,
         "issues": issues,
         "minimum_aabb_separation_mm": metrics["minimum_aabb_separation_mm"] if metrics else None,
-        "required_clearance_mm": float(required) if isinstance(required, (int, float)) and not isinstance(required, bool) else None,
+        "required_clearance_mm": required_value,
         "aabb_metrics": metrics,
         "access_coordinate_transform": access_frame,
         "obstruction_coordinate_transform": obstacle_frame,
@@ -2569,48 +2805,180 @@ def audit_check(check: Any, architecture_code: str, index: int) -> dict[str, Any
 
 
 def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
-    expected = {
-        a["code"]: {"id": a["id"], "criteria": {c["id"] for c in a["checks"]}}
-        for a in review.get("architectures", [])
-    }
+    root_schema_issues: list[str] = []
+    if not isinstance(data, dict):
+        root_schema_issues.append("INPUT_ROOT_NOT_AN_OBJECT")
+        data = {}
+    if not isinstance(review, dict):
+        root_schema_issues.append("REVIEW_REFERENCE_ROOT_NOT_AN_OBJECT")
+        review = {}
+
+    expected: dict[str, dict[str, Any]] = {}
+    reference_architectures = review.get("architectures", [])
+    if not isinstance(reference_architectures, list) or not reference_architectures:
+        root_schema_issues.append("REFERENCE_ARCHITECTURES_NOT_A_NONEMPTY_LIST")
+        reference_architectures = []
+    for reference_index, reference_architecture in enumerate(reference_architectures):
+        if not isinstance(reference_architecture, dict):
+            root_schema_issues.append(f"REFERENCE_ARCHITECTURE_NOT_AN_OBJECT_INDEX_{reference_index}")
+            continue
+        reference_code = reference_architecture.get("code")
+        if not isinstance(reference_code, str) or not reference_code.strip():
+            root_schema_issues.append(f"INVALID_REFERENCE_ARCHITECTURE_CODE_INDEX_{reference_index}")
+            continue
+        reference_code = reference_code.strip()
+        if reference_code in expected:
+            root_schema_issues.append(f"DUPLICATE_REFERENCE_ARCHITECTURE_CODE_{reference_code}")
+            continue
+        reference_checks = reference_architecture.get("checks")
+        if not isinstance(reference_checks, list):
+            root_schema_issues.append(f"REFERENCE_CHECKS_NOT_A_LIST_{reference_code}")
+            reference_checks = []
+        reference_criteria: set[str] = set()
+        for criterion_index, reference_check in enumerate(reference_checks):
+            if not isinstance(reference_check, dict):
+                root_schema_issues.append(
+                    f"REFERENCE_CHECK_NOT_AN_OBJECT_{reference_code}_INDEX_{criterion_index}"
+                )
+                continue
+            criterion_id = reference_check.get("id")
+            if not isinstance(criterion_id, str) or not criterion_id.strip():
+                root_schema_issues.append(
+                    f"INVALID_REFERENCE_CRITERION_ID_{reference_code}_INDEX_{criterion_index}"
+                )
+                continue
+            normalized_criterion_id = criterion_id.strip()
+            if normalized_criterion_id in reference_criteria:
+                root_schema_issues.append(
+                    f"DUPLICATE_REFERENCE_CRITERION_ID_{reference_code}_{normalized_criterion_id}"
+                )
+            reference_criteria.add(normalized_criterion_id)
+        expected[reference_code] = {
+            "id": reference_architecture.get("id"),
+            "criteria": reference_criteria,
+        }
+    schema_issues_frame: list[str] = []
+    if data.get("schema") != INPUT_SCHEMA:
+        schema_issues_frame.append("INPUT_SCHEMA_MISMATCH")
+    if data.get("case") != INPUT_CASE:
+        schema_issues_frame.append("INPUT_CASE_MISMATCH")
+    if data.get("units") != INPUT_UNITS:
+        schema_issues_frame.append("INPUT_UNITS_NOT_MM")
     declared_frame = data.get("coordinate_frame") if isinstance(data.get("coordinate_frame"), dict) else {}
     if declared_frame.get("name") != TARGET_COORDINATE_FRAME:
-        schema_issues_frame = ["TARGET_COORDINATE_FRAME_MISMATCH"]
+        schema_issues_frame.append("TARGET_COORDINATE_FRAME_MISMATCH")
+
+    input_criteria = data.get("criteria")
+    if not isinstance(input_criteria, list):
+        schema_issues_frame.append("INPUT_CRITERIA_NOT_A_LIST")
+        input_criteria = []
+    input_criterion_ids: list[str] = []
+    for criterion_index, criterion in enumerate(input_criteria):
+        if not isinstance(criterion, dict):
+            schema_issues_frame.append(f"INPUT_CRITERION_NOT_AN_OBJECT_INDEX_{criterion_index}")
+            continue
+        criterion_id = criterion.get("id")
+        if not isinstance(criterion_id, str) or not criterion_id.strip():
+            schema_issues_frame.append(f"INVALID_INPUT_CRITERION_ID_INDEX_{criterion_index}")
+            continue
+        criterion_id = criterion_id.strip()
+        input_criterion_ids.append(criterion_id)
+        expected_region_type = REQUIRED_ACCESS_REGION_TYPES.get(criterion_id)
+        if expected_region_type is None:
+            schema_issues_frame.append(f"UNEXPECTED_INPUT_CRITERION_{criterion_id}")
+        elif criterion.get("required_access_region_type") != expected_region_type:
+            schema_issues_frame.append(f"INPUT_CRITERION_REGION_TYPE_MISMATCH_{criterion_id}")
+    input_criterion_counts: dict[str, int] = {}
+    for criterion_id in input_criterion_ids:
+        input_criterion_counts[criterion_id] = input_criterion_counts.get(criterion_id, 0) + 1
+    duplicate_input_criteria = sorted(
+        criterion_id for criterion_id, count in input_criterion_counts.items() if count > 1
+    )
+    if duplicate_input_criteria:
+        schema_issues_frame.append(f"DUPLICATE_INPUT_CRITERIA:{','.join(duplicate_input_criteria)}")
+    missing_input_criteria = sorted(set(REQUIRED_ACCESS_REGION_TYPES) - set(input_criterion_ids))
+    unexpected_input_criteria = sorted(set(input_criterion_ids) - set(REQUIRED_ACCESS_REGION_TYPES))
+    if missing_input_criteria:
+        schema_issues_frame.append(f"MISSING_INPUT_CRITERIA:{','.join(missing_input_criteria)}")
+    if unexpected_input_criteria:
+        schema_issues_frame.append(f"UNEXPECTED_INPUT_CRITERIA:{','.join(unexpected_input_criteria)}")
+
+    raw_architectures = data.get("architectures")
+    if not isinstance(raw_architectures, list):
+        root_schema_issues.append("INPUT_ARCHITECTURES_NOT_A_LIST")
+        architectures = []
     else:
-        schema_issues_frame = []
-    architectures = data.get("architectures") if isinstance(data.get("architectures"), list) else []
+        architectures = raw_architectures
     seen_codes: list[str] = []
     results: list[dict[str, Any]] = []
-    schema_issues: list[str] = list(schema_issues_frame)
+    schema_issues: list[str] = [*root_schema_issues, *schema_issues_frame]
     all_checks: list[dict[str, Any]] = []
-    for architecture in architectures:
+    for architecture_index, architecture in enumerate(architectures):
         if not isinstance(architecture, dict):
-            schema_issues.append("ARCHITECTURE_NOT_AN_OBJECT")
+            schema_issues.append(f"ARCHITECTURE_NOT_AN_OBJECT_INDEX_{architecture_index}")
             continue
-        code = architecture.get("code", "UNKNOWN")
+        raw_code = architecture.get("code")
+        if not isinstance(raw_code, str) or not raw_code.strip():
+            schema_issues.append(f"INVALID_ARCHITECTURE_CODE_INDEX_{architecture_index}")
+            code = f"INVALID_INDEX_{architecture_index}"
+        else:
+            code = raw_code.strip()
         seen_codes.append(code)
         if code not in expected:
             schema_issues.append(f"UNEXPECTED_ARCHITECTURE_{code}")
         elif architecture.get("id") != expected[code]["id"]:
             schema_issues.append(f"ARCHITECTURE_ID_MISMATCH_{code}")
-        checks = architecture.get("checks") if isinstance(architecture.get("checks"), list) else []
+        raw_checks = architecture.get("checks")
+        if not isinstance(raw_checks, list):
+            schema_issues.append(f"CHECKS_NOT_A_LIST_{code}")
+            checks = []
+        else:
+            checks = raw_checks
         check_results = [audit_check(check, code, i) for i, check in enumerate(checks)]
+        for check_index, (check, check_result) in enumerate(zip(checks, check_results)):
+            if not isinstance(check, dict):
+                continue
+            raw_criterion_id = check.get("criterion_id")
+            criterion_id = raw_criterion_id.strip() if isinstance(raw_criterion_id, str) else None
+            expected_region_type = REQUIRED_ACCESS_REGION_TYPES.get(criterion_id)
+            declared_region_type = check.get("access_region_type")
+            check_result["declared_access_region_type"] = _text_or_none(declared_region_type)
+            check_result["expected_access_region_type"] = expected_region_type
+            if expected_region_type is not None and declared_region_type != expected_region_type:
+                issue = "ACCESS_REGION_TYPE_DOES_NOT_MATCH_CRITERION"
+                check_result["issues"].append(issue)
+                check_result["geometry_result"] = "INVALID_OR_UNVERIFIED_GEOMETRY_INPUT"
+                schema_issues.append(
+                    f"ACCESS_REGION_TYPE_MISMATCH_{code}_INDEX_{check_index}_{criterion_id}"
+                )
         all_checks.extend(check_results)
-        ids = [x.get("criterion_id") for x in checks if isinstance(x, dict)]
-        actual = set(ids)
+
+        criterion_ids: list[str] = []
+        for check_index, check in enumerate(checks):
+            if not isinstance(check, dict):
+                continue
+            criterion_id = check.get("criterion_id")
+            if not isinstance(criterion_id, str) or not criterion_id.strip():
+                schema_issues.append(f"INVALID_CRITERION_ID_{code}_INDEX_{check_index}")
+                continue
+            criterion_ids.append(criterion_id.strip())
+        actual = set(criterion_ids)
         if code in expected:
             missing = sorted(expected[code]["criteria"] - actual)
             unexpected = sorted(actual - expected[code]["criteria"])
         else:
             missing, unexpected = [], sorted(actual)
-        duplicate = sorted({item for item in ids if ids.count(item) > 1})
+        criterion_counts: dict[str, int] = {}
+        for criterion_id in criterion_ids:
+            criterion_counts[criterion_id] = criterion_counts.get(criterion_id, 0) + 1
+        duplicate = sorted(item for item, count in criterion_counts.items() if count > 1)
         if missing:
             schema_issues.append(f"MISSING_CRITERIA_{code}:{','.join(missing)}")
         if unexpected:
             schema_issues.append(f"UNEXPECTED_CRITERIA_{code}:{','.join(unexpected)}")
         if duplicate:
             schema_issues.append(f"DUPLICATE_CRITERIA_{code}:{','.join(duplicate)}")
-        results.append({"code": code, "id": architecture.get("id"), "check_count": len(check_results), "missing_criteria": missing, "unexpected_criteria": unexpected, "duplicate_criteria": duplicate, "checks": check_results})
+        results.append({"code": code, "id": _text_or_none(architecture.get("id")), "check_count": len(check_results), "missing_criteria": missing, "unexpected_criteria": unexpected, "duplicate_criteria": duplicate, "checks": check_results})
     duplicates = sorted({code for code in seen_codes if seen_codes.count(code) > 1})
     if duplicates:
         schema_issues.append(f"DUPLICATE_ARCHITECTURES:{','.join(duplicates)}")
@@ -2623,17 +2991,26 @@ def audit(data: dict[str, Any], review: dict[str, Any]) -> dict[str, Any]:
         for x in all_checks
     )
     result_counts: dict[str, int] = {}
+    declared_review_status_counts: dict[str, int] = {}
     for check in all_checks:
         result_counts[check["geometry_result"]] = result_counts.get(check["geometry_result"], 0) + 1
+        declared_status = check["declared_review_status"] or "MISSING_OR_INVALID"
+        declared_review_status_counts[declared_status] = (
+            declared_review_status_counts.get(declared_status, 0) + 1
+        )
     status = "GEOMETRY_ACCESS_REVIEW_COMPLETE_NO_ENGINEERING_RELEASE" if geometrically_closed else "BLOCKED_INCOMPLETE_OR_FAILED_ACCESS_GEOMETRY"
     return {
         "schema": "tr24x5_v3_base_foot_access_geometry_audit_v1",
+        "input_schema": _text_or_none(data.get("schema")),
+        "input_case": _text_or_none(data.get("case")),
+        "input_units": _text_or_none(data.get("units")),
         "target_coordinate_frame": TARGET_COORDINATE_FRAME,
         "source": str(SOURCE.relative_to(ROOT)),
-        "intake_status": data.get("status", "UNKNOWN"),
+        "intake_status": _text_or_none(data.get("status")) or "UNKNOWN",
         "architecture_count": len(results),
         "check_count": len(all_checks),
         "geometry_result_counts": result_counts,
+        "declared_review_status_counts": declared_review_status_counts,
         "schema_issues": schema_issues,
         "missing_architectures": missing_architectures,
         "unexpected_architectures": unexpected_architectures,
@@ -2666,7 +3043,7 @@ def build() -> dict[str, Any]:
     review = json.loads(REVIEW.read_text(encoding="utf-8"))
     result = audit(data, review)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
         fields = [
             "architecture_code", "architecture_id", "criterion_id", "geometry_result",
@@ -2749,6 +3126,12 @@ def build() -> dict[str, Any]:
             "access_registration_uncertainty_sample_maximum_min_mm",
             "access_registration_uncertainty_sample_maximum_median_mm",
             "access_registration_uncertainty_sample_maximum_max_mm",
+            "access_registration_local_datum_spread_index",
+            "access_registration_portal_datum_spread_index",
+            "access_registration_local_datum_span_mm",
+            "access_registration_portal_datum_span_mm",
+            "access_registration_local_minimum_spacing_mm",
+            "access_registration_portal_minimum_spacing_mm",
             "access_registration_point_ids", "access_registration_point_evidence_references",
             "access_registration_point_local_evidence_references",
             "access_registration_point_portal_global_evidence_references",
@@ -2949,6 +3332,12 @@ def build() -> dict[str, Any]:
             "obstruction_registration_uncertainty_sample_maximum_min_mm",
             "obstruction_registration_uncertainty_sample_maximum_median_mm",
             "obstruction_registration_uncertainty_sample_maximum_max_mm",
+            "obstruction_registration_local_datum_spread_index",
+            "obstruction_registration_portal_datum_spread_index",
+            "obstruction_registration_local_datum_span_mm",
+            "obstruction_registration_portal_datum_span_mm",
+            "obstruction_registration_local_minimum_spacing_mm",
+            "obstruction_registration_portal_minimum_spacing_mm",
             "obstruction_registration_point_ids", "obstruction_registration_point_evidence_references",
             "obstruction_registration_point_local_evidence_references",
             "obstruction_registration_point_portal_global_evidence_references",
@@ -3183,6 +3572,12 @@ def build() -> dict[str, Any]:
                     "access_registration_uncertainty_sample_maximum_min_mm": check["access_coordinate_transform"]["registration_uncertainty_sample_maximum_min_mm"],
                     "access_registration_uncertainty_sample_maximum_median_mm": check["access_coordinate_transform"]["registration_uncertainty_sample_maximum_median_mm"],
                     "access_registration_uncertainty_sample_maximum_max_mm": check["access_coordinate_transform"]["registration_uncertainty_sample_maximum_max_mm"],
+                    "access_registration_local_datum_spread_index": check["access_coordinate_transform"]["registration_local_datum_spread_index"],
+                    "access_registration_portal_datum_spread_index": check["access_coordinate_transform"]["registration_portal_datum_spread_index"],
+                    "access_registration_local_datum_span_mm": check["access_coordinate_transform"]["registration_local_datum_span_mm"],
+                    "access_registration_portal_datum_span_mm": check["access_coordinate_transform"]["registration_portal_datum_span_mm"],
+                    "access_registration_local_minimum_spacing_mm": check["access_coordinate_transform"]["registration_local_minimum_spacing_mm"],
+                    "access_registration_portal_minimum_spacing_mm": check["access_coordinate_transform"]["registration_portal_minimum_spacing_mm"],
                     "access_registration_point_ids": ";".join(check["access_coordinate_transform"]["registration_point_ids"]),
                     "access_registration_point_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_evidence_references"]),
                     "access_registration_point_local_evidence_references": ";".join(check["access_coordinate_transform"]["registration_point_local_evidence_references"]),
@@ -3411,6 +3806,12 @@ def build() -> dict[str, Any]:
                     "obstruction_registration_uncertainty_sample_maximum_min_mm": check["obstruction_coordinate_transform"]["registration_uncertainty_sample_maximum_min_mm"],
                     "obstruction_registration_uncertainty_sample_maximum_median_mm": check["obstruction_coordinate_transform"]["registration_uncertainty_sample_maximum_median_mm"],
                     "obstruction_registration_uncertainty_sample_maximum_max_mm": check["obstruction_coordinate_transform"]["registration_uncertainty_sample_maximum_max_mm"],
+                    "obstruction_registration_local_datum_spread_index": check["obstruction_coordinate_transform"]["registration_local_datum_spread_index"],
+                    "obstruction_registration_portal_datum_spread_index": check["obstruction_coordinate_transform"]["registration_portal_datum_spread_index"],
+                    "obstruction_registration_local_datum_span_mm": check["obstruction_coordinate_transform"]["registration_local_datum_span_mm"],
+                    "obstruction_registration_portal_datum_span_mm": check["obstruction_coordinate_transform"]["registration_portal_datum_span_mm"],
+                    "obstruction_registration_local_minimum_spacing_mm": check["obstruction_coordinate_transform"]["registration_local_minimum_spacing_mm"],
+                    "obstruction_registration_portal_minimum_spacing_mm": check["obstruction_coordinate_transform"]["registration_portal_minimum_spacing_mm"],
                     "obstruction_registration_point_ids": ";".join(check["obstruction_coordinate_transform"]["registration_point_ids"]),
                     "obstruction_registration_point_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_evidence_references"]),
                     "obstruction_registration_point_local_evidence_references": ";".join(check["obstruction_coordinate_transform"]["registration_point_local_evidence_references"]),
