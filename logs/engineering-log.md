@@ -2950,3 +2950,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Minimum SAT de tout le balayage0,0537m, positif ; les 9 échecs sont des insuffisances de profondeur de place, pas des collisions avec véhicules voisins.
 - Valeurs de perturbation choisies pour explorer la sensibilité, pas des tolérances OEM/fabrication. Les véhicules voisins restent aux dimensions nominales, aucune dynamique ni validation physique.
 - Tests ciblés après ajout du balayage :35 passed (géométrie, chemin, scénario et sensibilités). `ENV-08` demeure `PARTIAL`.
+
+
+## 2026-12-28 — Régression complète du scénario de stationnement serré
+
+- Régression complète du dépôt dans `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo4.1.0/Pytest9.0.2 : **2 489 passed in31.79s** (`MUJOCO_GL=egl python -m pytest -q tests`).
+- Le total comprend les tests du modèle de rectangles orientés, de la trajectoire lente, du scénario MuJoCo de stationnement serré et du balayage dimensionnel à81 cas.
+- Les cinq CSV historiques TR24x5 régénérés automatiquement par des tests ont été restaurés à leurs versions suivies. Ils ne sont pas inclus dans cette série de commits.
+- `git diff --check` a été exécuté sur les mises à jour de registre et de journal ; aucune scène source MJCF n'a été modifiée.
+- La régression est logicielle uniquement : la trajectoire de parking est cinématique (poses prescrites) et ne constitue pas un essai de dynamique, de direction réelle ou de stationnement physique.
