@@ -94,3 +94,18 @@ from .parking_geometry import (
 )
 
 __all__ += ["OrientedRectangle2D", "rectangles_overlap", "separating_axis_margin_m"]
+
+from .slow_parking_path import (
+    PathReference,
+    SlowParkingArc,
+    SlowParkingLine,
+    SlowParkingPath,
+    quintic_blend,
+    quintic_blend_rate,
+    quintic_segment_duration,
+)
+
+__all__ += [
+    "PathReference", "SlowParkingArc", "SlowParkingLine", "SlowParkingPath",
+    "quintic_blend", "quintic_blend_rate", "quintic_segment_duration",
+]
