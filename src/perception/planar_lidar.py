@@ -150,6 +150,28 @@ class PlanarLidarScan:
     def dropout_count(self) -> int:
         return sum(ray.dropped for ray in self.rays)
 
+    @property
+    def points_sensor_m(self) -> tuple[tuple[float, float], ...]:
+        """Hit points in the sensor frame, excluding max-range and dropped rays."""
+        return tuple(
+            (ray.range_m * math.cos(ray.angle_rad), ray.range_m * math.sin(ray.angle_rad))
+            for ray in self.rays
+            if ray.hit and ray.range_m is not None
+        )
+
+    @property
+    def points_world_m(self) -> tuple[tuple[float, float], ...]:
+        """Hit points transformed into the ``map``/world plane."""
+        cosine = math.cos(self.sensor_pose_world.yaw_rad)
+        sine = math.sin(self.sensor_pose_world.yaw_rad)
+        return tuple(
+            (
+                self.sensor_pose_world.x_m + cosine * x_sensor - sine * y_sensor,
+                self.sensor_pose_world.y_m + sine * x_sensor + cosine * y_sensor,
+            )
+            for x_sensor, y_sensor in self.points_sensor_m
+        )
+
 
 class PlanarLidarSimulator:
     """Cast a fixed angular beam pattern from a mounted sensor pose.

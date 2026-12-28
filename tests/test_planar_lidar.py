@@ -154,3 +154,22 @@ def test_stamp_and_nonfinite_sensor_inputs_are_validated():
         sensor.scan(Pose2D(), [], math.inf)
     with pytest.raises(ValueError):
         PlanarSensorMount(x_m=math.nan)
+
+
+def test_scan_exposes_sensor_frame_and_world_frame_hit_point_clouds():
+    mount = PlanarSensorMount(1.0, 0.0, 0.0, "front_lidar_link")
+    scan = PlanarLidarSimulator(PlanarLidarConfig(ray_count=1), mount).scan(
+        Pose2D(2.0, 3.0, math.pi / 2),
+        [CircleObstacle(2.0, 5.0, 0.25, "target")],
+    )
+    assert len(scan.points_sensor_m) == 1
+    assert scan.points_sensor_m[0] == pytest.approx((0.75, 0.0))
+    assert len(scan.points_world_m) == 1
+    assert scan.points_world_m[0] == pytest.approx((2.0, 4.75))
+
+
+def test_point_cloud_excludes_clear_rays_and_dropped_measurements():
+    config = PlanarLidarConfig(ray_count=4, dropout_probability=0.999, seed=4)
+    scan = PlanarLidarSimulator(config).scan(Pose2D(), [])
+    assert scan.points_sensor_m == ()
+    assert scan.points_world_m == ()
