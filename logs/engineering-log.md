@@ -3091,3 +3091,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Écrans : 13 véhicules stationnés conservés, marge SAT minimale 2,249 m avec rectangles conservateurs, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit dans un état. Marge de l'enveloppe à l'intérieur du pad pickup : 0,112 m longitudinal / 0,437 m transversal. Tous les 14 contrôles passent.
 - Artefacts : CSV de 375 états, résumé JSON, 24 captures RGB sur CAM_SIDE/CAM_TOP, deux GIF de 12 images et planche `demo_vehicle_pickup_storyboard_v1.png` sous `simulation/results/demo_vehicle_pickup_animation_v1/`.
 - Tests `tests/test_demo_vehicle_pickup_animation_v1.py` : 2 passed. `ENV-05` reste PARTIAL : mouvement et roues prescrits cinématiquement, pas de dynamique/contrôleur/CCD ; le véhicule demeure une enveloppe extérieure simplifiée non OEM.
+
+
+## 2026-12-28 — Régression complète après l'animation ENV-05
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans `/home/richnel/.venvs/vehicle-parking-robot-mujoco`.
+- Résultat : **2 516 passed in 37,27 s**, exit code 0.
+- `git status` après la régression : aucun artefact historique modifié ; aucun CSV TR24×5 à restaurer pour cette exécution.
+- Les 2 tests de l'animation, 2 tests véhicule techniques et 3 tests variantes parking passent également dans la régression ciblée de 7 tests.
+- Aucun MJCF temporaire d'animation ne subsiste dans `simulation/worlds/` ; la scène source est restée inchangée.
