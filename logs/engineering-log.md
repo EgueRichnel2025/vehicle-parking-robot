@@ -3155,3 +3155,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les tests d'inventaire incluent dynamiquement le nouvel export glTF/GLB présent dans `cad/exports` ; tous les contrôles VTK/MuJoCo ont passé.
 - Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git. `git diff --check` est passé après restauration.
 - Les fichiers non suivis du travail distinct d'alignement du véhicule sont conservés hors de ces commits.
+
+
+## 2026-12-28 — Audit des écarts de centres patins ↔ axes de pneus (P0-02)
+
+- Ajout de cad/vehicle/tools/audit_vehicle_platform_seat_reference_offsets_v1.py et du test associé. Le script mesure les huit vecteurs de différence entre centres des sièges rapportés par l'étude arm-reach V2 et centres d'axes des pneus du proxy véhicule v2, après mapping candidat Rz(pi).
+- Deux sièges sont associés à chaque axe de pneu. Les décalages absolus longitudinaux sont de 100,000 mm en moyenne ; les décalages transversaux absolus de 118,684 mm en moyenne ; la composante verticale signée vaut −232,3255 mm en moyenne et varie de moins de 0,013 mm entre les huit points.
+- Les sept contrôles de structure, signes et cohérence passent ; tests/test_vehicle_platform_seat_reference_offsets_v1.py : 1 passed. Le détail est archivé dans cad/reports/vehicle/vehicle_platform_seat_reference_offsets_v1.json.
+- Important : ces valeurs sont des différences entre centres de référence seulement. Elles ne sont ni des jeux de surface, ni des mesures de contact, de pression, d'orientation de pad, de pose de base ou de dégagement sous caisse. Aucune transformation mécanique n'est appliquée et P0-02 reste PARTIAL.

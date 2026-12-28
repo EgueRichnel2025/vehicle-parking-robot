@@ -59,3 +59,21 @@ Les statuts et blocages restent :
 - portes P1 de métrologie/charges non satisfaites.
 
 **Décision :** le mapping Rz(pi) devient une hypothèse de transformation documentée et testée pour les centres de sièges du rapport d'étude. Il n'est pas une libération de la géométrie robot/véhicule ni un résultat de fitment mécanique.
+
+## 6. Écart entre centres des sièges et centres des axes de pneus
+
+L'audit dédié cad/vehicle/tools/audit_vehicle_platform_seat_reference_offsets_v1.py reprend les huit lignes du mapping et publie leurs différences vectorielles, sans modifier les hypothèses d'origine. Résumé mesuré :
+
+| Composante du vecteur siège − axe pneu | Minimum | Maximum | Moyenne |
+|---|---:|---:|---:|
+| X signé | −100,000 mm | +100,000 mm | 0,000 mm |
+| |X| | 99,9999 mm | 100,0001 mm | 100,000 mm |
+| |Y| transversal | 118,3668 mm | 119,0352 mm | 118,6840 mm |
+| Z signé | −232,3320 mm | −232,3190 mm | −232,3255 mm |
+| Distance 3D entre centres de référence | 279,254 mm | 279,549 mm | 279,394 mm |
+
+Chaque roue possède deux centres de sièges rapportés, l'un à environ 100 mm de chaque côté du centre d'essieu selon X. Les sièges se trouvent, dans ce mapping candidat, à l'intérieur du côté latéral correspondant par rapport au centre du pneu. L'écart vertical de 232,3 mm est remarquablement répétable dans l'étude statique ; il doit cependant être compris comme un écart entre les centres rapportés, et non comme la hauteur d'un contact.
+
+Le rapport machine-readable est cad/reports/vehicle/vehicle_platform_seat_reference_offsets_v1.json. Test : tests/test_vehicle_platform_seat_reference_offsets_v1.py, 1 passed ; les sept contrôles de structure/signe/cohérence passent.
+
+**Point de vigilance :** une distance entre deux centres de référence n'est pas une distance entre surfaces. La géométrie du pad, de son backing, du stem et du siège sphérique, leur orientation réelle, ainsi que les repères d'origine doivent être suivis dans l'assemblage avant toute conclusion sur la zone de contact. L'écran ne calcule ni jeu de surface ni pression de contact.
