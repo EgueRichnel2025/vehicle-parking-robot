@@ -2861,3 +2861,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - Contrats invalides rejetés : origine de capteur hors grille, plage non finie/négative ou rayon non perdu sans portée.
 - Tests ciblés : 25 passés. Les seuils par défaut sont exploratoires ; une seule observation libre donne un état `UNCERTAIN`, ce qui évite de classer trop vite une cellule comme libre.
 - Limites : grille 2D statique, log-odds non calibrés, rayons discrets, sans fusion/localisation/planification ni données de scène réelles. `PER-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Intégration LiDAR vers carte d'occupation synthétique
+
+- Le générateur `simulation/experiments/navigation/build_synthetic_occupancy_map_v1.py` reconstruit les deux scans depuis les lignes de faisceau de la démonstration PER-03, puis alimente `PlanarOccupancyGrid`.
+- Grille 240×240, résolution 0,10 m, bornes monde [−12,12]×[−12,12] m ; 120 rayons avant et 119 arrière intégrés, 3 pertes ignorées, 5 836 mises à jour libres cumulées et 239 mises à jour occupées.
+- État final : 2 597 cellules observées (1 408 FREE, 147 OCCUPIED, 1 042 UNCERTAIN) et 55 003 UNKNOWN. Les comptes sont propres à ce scénario/profil de log-odds et ne sont pas une estimation de couverture réelle.
+- Exports : JSON compact pour paramètres/statistiques et CSV creux pour toutes les cellules connues. Éviter d'embarquer la totalité des cellules dans le JSON ; le premier export indenté produisait un artefact de 28k lignes, remplacé par la séparation JSON/CSV.
+- Tests ciblés : 27 tests de grille + export, et 72 tests d'intégration perception/navigation avant la dernière optimisation d'export. Aucun raccord à la CAO/MuJoCo, aucune localisation ni validation de navigation ; `PER-06` reste `PARTIAL`.
