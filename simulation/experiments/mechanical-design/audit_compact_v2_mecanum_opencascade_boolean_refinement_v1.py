@@ -20,6 +20,9 @@ from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
 from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeSolid, BRepBuilderAPI_Sewing, BRepBuilderAPI_Transform
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.BRepGProp import BRepGProp
+from OCP.BRepBndLib import BRepBndLib
+from OCP.Bnd import Bnd_Box
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
 from OCP.GProp import GProp_GProps
 from OCP.ShapeFix import ShapeFix_Solid
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
@@ -28,7 +31,7 @@ from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE, TopAbs_SHELL, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS, TopoDS_Compound, TopoDS_Shape
 from OCP.collections import List_TopoDS_Shape
-from OCP.gp import gp_Trsf
+from OCP.gp import gp_Pnt, gp_Trsf
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = Path(__file__).resolve()
@@ -193,6 +196,64 @@ def classify_result(result_shape, solids, total_volume):
     return "EMPTY_NO_INTERSECTION"
 
 
+def clip_female_to_male_key_bounds(female_shape, male_key_shape, padding_mm, boolean_fuzzy_mm):
+    """Clip the female B-Rep to a padded AABB that fully contains one male key."""
+    started = time.perf_counter()
+    if padding_mm <= 0:
+        raise ValueError("Local key-window padding must be strictly positive")
+
+    bounds = Bnd_Box()
+    BRepBndLib.AddOptimal_s(male_key_shape, bounds, False, False)
+    limits = bounds.Get()
+    read_limit = lambda value: value() if callable(value) else value
+    xmin, ymin, zmin, xmax, ymax, zmax = [
+        read_limit(value)
+        for value in (limits.Xmin, limits.Ymin, limits.Zmin, limits.Xmax, limits.Ymax, limits.Zmax)
+    ]
+    padded_bounds = (xmin - padding_mm, ymin - padding_mm, zmin - padding_mm,
+                     xmax + padding_mm, ymax + padding_mm, zmax + padding_mm)
+    local_box = BRepPrimAPI_MakeBox(
+        gp_Pnt(padded_bounds[0], padded_bounds[1], padded_bounds[2]),
+        gp_Pnt(padded_bounds[3], padded_bounds[4], padded_bounds[5]),
+    ).Shape()
+    if local_box.IsNull() or not BRepCheck_Analyzer(local_box).IsValid():
+        raise RuntimeError("Local key-window box is null or invalid")
+
+    arguments = List_TopoDS_Shape()
+    arguments.Append(female_shape)
+    tools = List_TopoDS_Shape()
+    tools.Append(local_box)
+    clip = BRepAlgoAPI_Common()
+    clip.SetArguments(arguments)
+    clip.SetTools(tools)
+    clip.SetNonDestructive(True)
+    clip.SetFuzzyValue(boolean_fuzzy_mm)
+    clip.SetRunParallel(False)
+    clip.Build()
+    if not clip.IsDone():
+        raise RuntimeError("Open CASCADE did not complete the local female-window Common")
+    candidate = clip.Shape()
+    if candidate.IsNull() or not BRepCheck_Analyzer(candidate).IsValid():
+        raise RuntimeError("Local female-window B-Rep is null or invalid")
+    candidate_solids = extract_solids(candidate)
+    if any(not BRepCheck_Analyzer(solid).IsValid() for solid in candidate_solids):
+        raise RuntimeError("Local female-window contains an invalid solid")
+
+    metadata = {
+        "enabled": True,
+        "applied": True,
+        "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+        "padding_mm": float(padding_mm),
+        "male_key_bounds_mm": [float(value) for value in padded_bounds],
+        "female_faces_before": sum(1 for _ in iter_shapes(female_shape, TopAbs_FACE)),
+        "female_local_faces": sum(1 for _ in iter_shapes(candidate, TopAbs_FACE)),
+        "female_local_solids": len(candidate_solids),
+        "female_local_shape_valid": True,
+        "elapsed_clip_seconds": time.perf_counter() - started,
+        "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection.",
+    }
+    return candidate, metadata
+
 def load_case_references():
     combined = json.loads(COMBINED_REPORT.read_text(encoding="utf-8"))
     manifold = json.loads(MANIFOLD_REPORT.read_text(encoding="utf-8"))
@@ -245,9 +306,16 @@ def run(args):
     if manifest["counts"]["pose_transform_cases"] != 140:
         raise RuntimeError("Expected 140 exported pose transforms")
 
+    selected_templates = [
+        template for template in manifest["templates"]
+        if args.template_index is None or template["template_index"] == args.template_index
+    ]
+    if not selected_templates:
+        raise ValueError(f"No manifest template matches --template-index {args.template_index}")
+
     selected_case_ids = set(args.case_id or [])
     if args.case_limit:
-        all_ids = [case["case_id"] for template in manifest["templates"] for dstate in template["dimension_states"] for case in dstate["pose_cases"]]
+        all_ids = [case["case_id"] for template in selected_templates for dstate in template["dimension_states"] for case in dstate["pose_cases"]]
         selected_case_ids.update(all_ids[: args.case_limit])
 
     rows = []
@@ -260,13 +328,13 @@ def run(args):
     total_processed = 0
     target_cases = sum(
         1
-        for template in manifest["templates"]
+        for template in selected_templates
         for dimension in template["dimension_states"]
         for pose_case in dimension["pose_cases"]
         if not selected_case_ids or pose_case["case_id"] in selected_case_ids
     )
 
-    for template in manifest["templates"]:
+    for template in selected_templates:
         representative = tuple(template["representative_interface"])
         print(f"OCCT_TEMPLATE_START {template['template_index']}/4 {representative}", flush=True)
         for dimension in template["dimension_states"]:
@@ -344,10 +412,31 @@ def run(args):
                     for male_index, male_item in enumerate(male_solids, start=1):
                         key_boolean_started = time.perf_counter()
                         print(f"OCCT_KEY_START {pose_case['case_id']} {male_index}/9", flush=True)
+                        key_female_shape = posed_female
+                        female_window_metadata = {
+                            "enabled": bool(args.clip_female_to_male_key_bounds),
+                            "applied": False,
+                            "fallback_reason": "OPTION_DISABLED" if not args.clip_female_to_male_key_bounds else None,
+                        }
+                        if args.clip_female_to_male_key_bounds:
+                            try:
+                                key_female_shape, female_window_metadata = clip_female_to_male_key_bounds(
+                                    posed_female,
+                                    male_item["shape"],
+                                    args.local_bounds_padding_mm,
+                                    args.boolean_fuzzy_mm,
+                                )
+                            except Exception as window_error:
+                                female_window_metadata = {
+                                    "enabled": True,
+                                    "applied": False,
+                                    "fallback_reason": repr(window_error),
+                                    "padding_mm": args.local_bounds_padding_mm,
+                                }
                         common_arguments = List_TopoDS_Shape()
                         common_arguments.Append(male_item["shape"])
                         common_tools = List_TopoDS_Shape()
-                        common_tools.Append(posed_female)
+                        common_tools.Append(key_female_shape)
                         common = BRepAlgoAPI_Common()
                         common.SetArguments(common_arguments)
                         common.SetTools(common_tools)
@@ -393,6 +482,7 @@ def run(args):
                         key_elapsed = time.perf_counter() - key_boolean_started
                         male_key_results.append({
                             "male_key_solid_index": male_index,
+                            "female_local_window": female_window_metadata,
                             "classification": key_classification,
                             "intersection_volume_mm3": key_total_volume,
                             "result_solid_components": len(key_solid_rows),
@@ -497,6 +587,13 @@ def run(args):
             "sewing_tolerance_mm": args.sewing_tolerance_mm,
             "boolean_fuzzy_tolerance_mm": args.boolean_fuzzy_mm,
         },
+        "local_key_windowing": {
+            "enabled": bool(args.clip_female_to_male_key_bounds),
+            "padding_mm": args.local_bounds_padding_mm if args.clip_female_to_male_key_bounds else None,
+            "method": "For each key, Common(female, padded AABB(key)) precedes Common(key, local_female_patch).",
+            "geometric_invariant": "The AABB is computed from the complete male key and expanded by a positive margin; it contains the whole key, so the exact common region is not truncated.",
+            "fallback": "If the local female patch is invalid or its clipping Common fails, the runner falls back to the complete posed female B-Rep and records the reason.",
+        },
         "source_scene": str(SCENE.relative_to(ROOT)),
         "source_scene_sha256": manifest["source_scene_sha256_after"],
         "source_scene_unchanged": manifest["source_scene_unchanged"] and sha256(SCENE) == manifest["source_scene_sha256_after"],
@@ -566,8 +663,10 @@ def run(args):
         ],
         "elapsed_total_seconds": time.perf_counter() - total_started,
     }
-    OUTPUT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("OCCT_FINAL_SUMMARY", json.dumps({"status": report["status"], "scope": report["scope"], "counts": report["counts"], "scene_unchanged": report["authorizations"]["candidate_scene_unchanged"], "report": str(OUTPUT)}, indent=2), flush=True)
+    output_path = Path(args.output_json).resolve() if args.output_json else OUTPUT
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print("OCCT_FINAL_SUMMARY", json.dumps({"status": report["status"], "scope": report["scope"], "counts": report["counts"], "scene_unchanged": report["authorizations"]["candidate_scene_unchanged"], "report": str(output_path)}, indent=2), flush=True)
 
     if not args.keep_stl and not args.workspace:
         import shutil
@@ -588,8 +687,12 @@ def build_parser():
     parser.add_argument("--volume-comparison-floor-mm3", type=float, default=1e-8)
     parser.add_argument("--progress-every", type=int, default=10)
     parser.add_argument("--checkpoint-jsonl", help="Append each completed case as one JSON line to this path; overwritten at run start")
+    parser.add_argument("--output-json", help="Write the report to a caller-selected path instead of the default report")
     parser.add_argument("--unify-female-coplanar-faces", action="store_true", help="Merge coplanar female STL facets only when the result passes BRepCheck")
-    parser.add_argument("--case-id", action="append", help="Check only a named case_id (repeatable; all templates sharing that id are included)")
+    parser.add_argument("--clip-female-to-male-key-bounds", action="store_true", help="Clip the posed female B-Rep to a padded AABB containing each complete male key before its per-key Common")
+    parser.add_argument("--local-bounds-padding-mm", type=float, default=1.0, help="Positive margin around each male key for the local female Boolean window; default 1.0 mm")
+    parser.add_argument("--template-index", type=int, choices=(1, 2, 3, 4), help="Restrict execution to one 1-based unique mesh-pair template")
+    parser.add_argument("--case-id", action="append", help="Check only a named case_id (repeatable; all selected templates sharing that id are included)")
     parser.add_argument("--case-limit", type=int, default=0, help="Check only the first N manifest cases; 0 means all")
     return parser
 

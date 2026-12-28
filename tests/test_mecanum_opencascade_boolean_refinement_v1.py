@@ -206,3 +206,72 @@ def test_consolidated_139_case_report_records_recovered_case_and_one_unresolved_
     assert report["execution_diagnostics"]["unresolved_cases"][0]["case_id"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL"
     assert report["authorizations"]["all_140_cases_completed"] is False
     assert report["authorizations"]["manufacturing_release"] is False
+
+
+PARTIAL_PER_KEY_REPORT_V4 = ROOT / "simulation/results/compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v4.json"
+LOCAL_WINDOW_DIAGNOSTIC = ROOT / "simulation/results/compact_v2_mecanum_opencascade_template2_D2_P0_local_window_diagnostic_v1.json"
+
+
+def test_runner_supports_safe_local_key_windows_and_template_scoping():
+    source = RUNNER.read_text(encoding="utf-8")
+    assert "def clip_female_to_male_key_bounds(" in source
+    assert "BRepBndLib.AddOptimal_s(male_key_shape, bounds, False, False)" in source
+    assert "--clip-female-to-male-key-bounds" in source
+    assert "--local-bounds-padding-mm" in source
+    assert "--template-index" in source
+    assert "--output-json" in source
+    assert "The padded AABB contains the entire male key" in source
+
+
+def test_target_case_local_window_diagnostic_completes_all_keys_but_retains_uncertainty():
+    report = json.loads(LOCAL_WINDOW_DIAGNOSTIC.read_text(encoding="utf-8"))
+    assert report["scope"]["cases_checked_by_open_cascade"] == 1
+    assert report["scope"]["cases_targeted"] == 1
+    case = report["cases"][0]
+    assert case["representative_interface"] == ["Front", "front_left", "RIGHT"]
+    assert case["case_id"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL"
+    occt = case["open_cascade"]
+    assert occt["classification"] == "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+    assert occt["male_key_boolean_operations"] == 9
+    assert len(occt["male_key_results"]) == 9
+    assert sum(not row["all_result_solids_valid"] for row in occt["male_key_results"]) == 4
+    assert all(row["female_local_window"]["applied"] for row in occt["male_key_results"])
+    assert all(row["female_local_window"]["female_local_shape_valid"] for row in occt["male_key_results"])
+    assert case["occt_vs_manifold_classification_agreement"] is False
+    assert case["occt_vs_exact_classification_agreement"] is True
+    assert occt["result_valid"] is False
+    assert occt["all_result_solids_valid"] is False
+
+
+def test_consolidated_140_case_report_records_completed_uncertain_case_and_keeps_release_blocked():
+    report = json.loads(PARTIAL_PER_KEY_REPORT_V4.read_text(encoding="utf-8"))
+    assert report["status"] == "OCCT_PER_KEY_LOCAL_WINDOW_MATRIX_140_OF_140_WITH_TOPOLOGY_UNCERTAINTY"
+    assert report["scope"]["matrix_cases_targeted"] == 140
+    assert report["scope"]["cases_completed"] == 140
+    assert report["scope"]["cases_unresolved_execution"] == 0
+    assert report["scope"]["cases_remaining_without_case_level_result"] == 0
+    assert report["scope"]["male_key_boolean_operations_completed_for_case_level_results"] == 1260
+    assert len(report["cases"]) == 140
+    assert len({(tuple(r["representative_interface"]), r["case_id"]) for r in report["cases"]}) == 140
+    counts = report["counts"]
+    assert counts["occt_robust_volumetric_interference_cases"] == 107
+    assert counts["occt_empty_no_intersection_cases"] == 28
+    assert counts["occt_positive_volume_topology_uncertain_cases"] == 5
+    assert counts["occt_boolean_failures"] == 0
+    assert counts["manifold_classification_agreements"] == 132
+    assert counts["exact_classification_agreements"] == 69
+    target = next(r for r in report["cases"] if r["case_id"] == "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL" and r["representative_interface"] == ["Front", "front_left", "RIGHT"])
+    assert target["open_cascade"]["classification"] == "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN"
+    assert target["open_cascade"]["male_key_boolean_operations"] == 9
+    assert target["open_cascade"]["intersection_volume_mm3"] > 0.5
+    assert target["occt_vs_manifold_classification_agreement"] is False
+    assert all(k["female_local_window"]["applied"] for k in target["open_cascade"]["male_key_results"])
+    assert report["execution_diagnostics"]["unresolved_cases"] == []
+    assert len(report["execution_diagnostics"]["completed_topology_uncertain_cases"]) == 1
+    assert report["authorizations"]["all_140_cases_completed"] is True
+    assert report["authorizations"]["manufacturing_release"] is False
+    with REGISTER.open(newline="", encoding="utf-8-sig") as stream:
+        rows = list(csv.DictReader(stream))
+    rob02 = next(row for row in rows if row["id"] == "ROB-02")
+    assert rob02["statut"] == "BLOCKED"
+    assert "compact_v2_mecanum_opencascade_per_key_non_destructive_partial_v4.json" in rob02["preuves_et_limites"]
