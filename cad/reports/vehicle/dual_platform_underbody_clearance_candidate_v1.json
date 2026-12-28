@@ -1,0 +1,1049 @@
+{
+  "all_checks_passed": true,
+  "candidate_platform_mapping": {
+    "description": "Rz(pi) about the shared CAD/vehicle origin; same proper rotation applied to each complete platform frame.",
+    "homogeneous_matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "platform_base_poses": [
+      {
+        "candidate_origin_mm": [
+          1359.9999,
+          0.0,
+          0.0
+        ],
+        "station": "front",
+        "yaw_rad": 3.141592741
+      },
+      {
+        "candidate_origin_mm": [
+          -1359.9999,
+          0.0,
+          0.0
+        ],
+        "station": "rear",
+        "yaw_rad": 3.141592741
+      }
+    ],
+    "scope": "Applied to temporary world-space bounding/OBB queries only; source robot scene is not transformed or saved."
+  },
+  "checks": {
+    "all_25_underbody_components_reconcile_with_aligned_aabbs_within_2mm": true,
+    "all_508_robot_meshes_screened_against_all_25_underbody_components": true,
+    "all_aabb_broadphase_candidates_have_positive_refined_proxy_clearance": true,
+    "all_expected_active_robot_meshes_found": true,
+    "arm_reach_scene_hash_matches_builder_report": true,
+    "candidate_base_frame_report_passes": true,
+    "candidate_transform_is_proper_rotation": true,
+    "no_nonpositive_refined_proxy_screen_gap_detected": true,
+    "underbody_alignment_report_passes": true
+  },
+  "engineering_release": {
+    "continuous_surface_clearance": "NOT_PROVED_BY_COMPONENT_ENVELOPES_AND_OBJECT_OBBS",
+    "dynamic_suspension_or_floor_variation": "NOT_VALIDATED",
+    "insertion_corridor_and_swept_volume": "NOT_VALIDATED",
+    "loaded_contact_or_vehicle_lifting": "NOT_AUTHORIZED",
+    "manufacturing_release": "NOT_AUTHORIZED",
+    "static_deployed_pose_against_underbody_proxy": "SCREENED_ONLY",
+    "status": "NOT_RELEASED"
+  },
+  "engineering_status": {
+    "INT-02": "PARTIAL",
+    "MOB-01": "BLOCKED",
+    "P0-02": "PARTIAL",
+    "ROB-01": "PARTIAL",
+    "ROB-02": "BLOCKED",
+    "VEH-04": "BLOCKED"
+  },
+  "limitations": [
+    "The underbody positions, sections and heights remain assumed proxies; several exact vehicle trim/plant/emissions fitments are unresolved.",
+    "The 25 underbody components are not OEM CAD or surveyed installed surfaces; zero overlap is only against their current modeled envelopes.",
+    "Robot meshes are also study geometry in one static deployed configuration; no full arm deployment/retraction/stowage or platform insertion trajectory is tested.",
+    "Tube screens use centreline-to-object OBB distance minus assumed tube radius; box screens use OBB SAT; ellipsoid screens use AABB envelopes. Positive bounds do not prove real installed clearance or tolerances.",
+    "No floor unevenness, suspension travel, vehicle load, tire deformation, elastic deflection, measurement uncertainty or tolerance stack is included.",
+    "The candidate Rz(pi) base placement is inferred from CAD frame reconciliation; it is not a physical survey or approved robot mounting pose.",
+    "P0-02 remains PARTIAL; ROB-02, MOB-01 and VEH-04 remain BLOCKED; INT-02 remains PARTIAL."
+  ],
+  "method": {
+    "box_refinement": "Separating-axis screen between the transformed robot-object OBB and the aligned axis-aligned box; not a mesh Boolean intersection.",
+    "broadphase": "Axis-aligned bounding boxes for every active robot mesh and each of the 25 aligned underbody component extents. Overlapping AABBs are retained as candidates and refined by the component-shape method below.",
+    "ellipsoid_refinement": "AABB-to-ellipsoid bounding-envelope distance; conservative lower bound only.",
+    "pair_count": 12700,
+    "tube_refinement": "Minimum centreline-segment to transformed robot-object OBB distance minus the assumed tube radius; this is a conservative lower bound to the modeled tube envelope.",
+    "units": "All reported distances in millimetres; source Blender scene coordinates in metres."
+  },
+  "pose": {
+    "arm_motion": "static deployed geometry study; no continuous insertion/deployment path tested here",
+    "robot_base_motion": "not animated in this scene",
+    "scene_frame": 51,
+    "source_pose": "static deployed configuration at V5 frame 51; full extension/retraction sequence not represented"
+  },
+  "robot_inventory": {
+    "categories": {
+      "base_chassis": "16 actual base CAD meshes, eight per platform",
+      "deployed_reach_contact": "48 deployed telescopic reach and contact meshes",
+      "drive_transmission": "40 meshes across eight drivetrain continuity proxies",
+      "mecanum_drive": "168 meshes across eight four-wheel drive assemblies",
+      "pivot_elevator": "80 pivot elevator and guide carriage meshes",
+      "rails_and_axle_guides": "28 side-rail and axle-guide packaging meshes",
+      "raised_arm_path": "32 meshes in the eight raised arm paths",
+      "root_adapters": "8 root adapter pad meshes",
+      "yaw_root_hardware": "88 yaw-bearing cartridge and spindle meshes"
+    },
+    "mesh_count": 508,
+    "mesh_count_by_category": {
+      "base_chassis": 16,
+      "deployed_reach_contact": 48,
+      "drive_transmission": 40,
+      "mecanum_drive": 168,
+      "pivot_elevator": 80,
+      "rails_and_axle_guides": 28,
+      "raised_arm_path": 32,
+      "root_adapters": 8,
+      "yaw_root_hardware": 88
+    }
+  },
+  "schema_version": "1.0",
+  "scope": "Read-only screen of every active mesh in the two-platform V2 CAD study against the 25 underbody component proxies, applying the recovered common Rz(pi) candidate transform for comparison with the aligned vehicle reference.",
+  "source_files": {
+    "candidate_base_frames": {
+      "path": "cad/reports/vehicle/dual_platform_base_frames_v1.json",
+      "sha256": "96cbc1461346d6de9ef14ea500ff447b7d2281c6befa2c7a1e55a9ee852f2c6e"
+    },
+    "robot_build_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_reach_integration_study_v2.json",
+      "sha256": "9afabff6a5e3afa8706839d606bd3192d803993a18128375c3807c157a37629a"
+    },
+    "robot_scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+      "sha256": "a1039884df0bfe76b8946856c28b52168c95487476d85f0544f2e82a0f1197e0"
+    },
+    "underbody_aligned_report": {
+      "path": "cad/reports/robot/underbody_component_coordinate_alignment_v2.json",
+      "sha256": "9008c77e66b0e5731eaf04f1cd1a6b17b6a4e4b030fb283400e945a86e006af6"
+    },
+    "underbody_component_report": {
+      "path": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+      "sha256": "e7282cbacb987c3bf0722cc27566198b5105b68b2fc22b8cc66d8715bda81589"
+    }
+  },
+  "status": "STATIC_DEPLOYED_POSE_UNDERBODY_PROXY_SCREEN_PASSES_CANDIDATE_FRAME_NOT_INSERTION_VALIDATION",
+  "summary": {
+    "aabb_broadphase_overlap_candidates": [
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 16.122321,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 15.164045,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 44.231933,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 17.139333,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 31.8769,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 28.054562,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 5.136163,
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 3.053977,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 8.5,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.727639,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.510488,
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 0.980575,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 8.5,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.734181,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 14.75647,
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 17.812108,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 13.382129,
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 5.97162,
+        "underbody_component": "front_right_lower_arm_inner"
+      }
+    ],
+    "all_aabb_broadphase_candidates_refined_to_positive_gap": true,
+    "closest_pairs": [
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 0.980575,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 3.053977,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 4.50001,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 4.50001,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 5.136163,
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 5.59797,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 5.97162,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 6.500033,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.510488,
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.727639,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 6.734181,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 7.000008,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 7.000008,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 7.375644,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 8.000016,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 8.5,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 8.5,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 9.000063,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 12.419747,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 12.500016,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_SPINDLE_AXIAL_COLLAR_UPPER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 13.000005,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_SPINDLE_AXIAL_COLLAR_UPPER | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 13.000005,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 13.122165,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 13.382129,
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_HOUSING_BODY | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_OUTER_RACE_UPPER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_INNER_RACE_UPPER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_HOUSING_BODY | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_OUTER_RACE_UPPER | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_INNER_RACE_UPPER | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 14.000007,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 14.75647,
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 15.164045,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed section and position; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 15.57101,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 16.122321,
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 17.139333,
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "assumed position/section; topology source-backed",
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "obstacle_shape": "tube",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": true,
+        "screen_gap_lower_bound_mm": 17.812108,
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_OUTER_SPACER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.0,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_INNER_SPACER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.0,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_OUTER_SPACER | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.0,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_INNER_SPACER | Rear | sx-1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.0,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.000007,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.000007,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.000007,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_SUPPORT_BRIDGE | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 18.000007,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 19.500002,
+        "underbody_component": "front_under_cover_left"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "Front_Arm_1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 19.500002,
+        "underbody_component": "front_under_cover_right"
+      },
+      {
+        "category": "root_adapters",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 20.0001,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "raised_arm_path",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 20.353196,
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 21.000028,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_BEARING_HOUSING_BODY | Front | sx+1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 23.000121,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "illustrative envelope; component geometry not documented",
+        "method": "ORIENTED_BOX_SAT",
+        "obstacle_shape": "box",
+        "part": "YAW_BEARING_HOUSING_BODY | Front | sx+1 sy+1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 23.000121,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "component_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "obstacle_shape": "ellipsoid",
+        "part": "YAW_BEARING_OUTER_RACE_LOWER | Rear | sx-1 sy-1",
+        "robot_aabb_overlap_with_component_aabb": false,
+        "screen_gap_lower_bound_mm": 23.999997,
+        "underbody_component": "rear_muffler"
+      }
+    ],
+    "minimum_proxy_screen_gap_by_robot_category": {
+      "base_chassis": {
+        "method": "ORIENTED_BOX_SAT",
+        "part": "Front_Compact_v2_Base_01",
+        "screen_gap_lower_bound_mm": 94.999973,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "deployed_reach_contact": {
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "screen_gap_lower_bound_mm": 0.980575,
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      "drive_transmission": {
+        "method": "ORIENTED_BOX_SAT",
+        "part": "DRIVE_WHEEL_RING | Front | 23",
+        "screen_gap_lower_bound_mm": 64.999938,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "mecanum_drive": {
+        "method": "ORIENTED_BOX_SAT",
+        "part": "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+        "screen_gap_lower_bound_mm": 62.999971,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "pivot_elevator": {
+        "method": "ORIENTED_BOX_SAT",
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy-1",
+        "screen_gap_lower_bound_mm": 16.000003,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "rails_and_axle_guides": {
+        "method": "ORIENTED_BOX_SAT",
+        "part": "RAIL_TOP_ACCESS_COVER | Front | 1",
+        "screen_gap_lower_bound_mm": 83.999991,
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "raised_arm_path": {
+        "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "screen_gap_lower_bound_mm": 6.500033,
+        "underbody_component": "front_subframe_center_brace"
+      },
+      "root_adapters": {
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "screen_gap_lower_bound_mm": 4.50001,
+        "underbody_component": "rear_muffler"
+      },
+      "yaw_root_hardware": {
+        "method": "ELLIPSOID_AABB_LOWER_BOUND",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+        "screen_gap_lower_bound_mm": 7.000008,
+        "underbody_component": "rear_muffler"
+      }
+    },
+    "minimum_proxy_screen_gap_mm": 0.980575,
+    "minimum_proxy_screen_gap_pair": {
+      "category": "deployed_reach_contact",
+      "component_geometry_status": "assumed position/section; topology source-backed",
+      "method": "SEGMENT_TO_TRANSFORMED_OBJECT_OBB_MINUS_ASSUMED_TUBE_RADIUS",
+      "obstacle_shape": "tube",
+      "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+      "robot_aabb_overlap_with_component_aabb": true,
+      "screen_gap_lower_bound_mm": 0.980575,
+      "underbody_component": "front_right_lower_arm_outer"
+    },
+    "nonpositive_refined_proxy_screen_gap_count": 0,
+    "robot_object_aabb_component_aabb_overlap_count": 18,
+    "robot_underbody_pair_count": 12700
+  },
+  "underbody_proxy_inventory": {
+    "aabb_reconciliation_max_residual_m": 0.0,
+    "component_count": 25,
+    "oem_fitment_status_counts": {
+      "component_family_confirmed_no_exact_sku": 1,
+      "emissions_option_unresolved": 4,
+      "not_separately_confirmed": 1,
+      "not_supported_for_target_variant": 1,
+      "plant_restriction_unresolved": 4,
+      "service_topology_only": 1,
+      "variant_fitment_confirmed": 12,
+      "visual_assumption_only": 1
+    },
+    "shape_counts": {
+      "box": 6,
+      "ellipsoid": 4,
+      "tube": 15
+    },
+    "source_geometry_status_counts": {
+      "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category": 1,
+      "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category": 1,
+      "assumed bar diameter/route; named component source-backed": 1,
+      "assumed housing envelope; named component source-backed": 1,
+      "assumed position/section; topology source-backed": 4,
+      "assumed section and location; CN7 rear torsion beam topology source-backed": 1,
+      "assumed section and position; topology source-backed": 5,
+      "illustrative envelope; component geometry not documented": 1,
+      "illustrative shield corridor; exact contours and stand-off unknown": 1,
+      "illustrative shield panel; exact contours and stand-off unknown": 1,
+      "illustrative shield panel; service procedure confirms heat protector": 1,
+      "schematic centerline and diameter": 2,
+      "schematic centerline and diameter; exhaust service diagram confirms the connected component family": 1,
+      "schematic placement and envelope; service diagram identifies catalytic converter": 1,
+      "schematic placement and envelope; service diagram identifies center muffler": 1,
+      "schematic placement and envelope; service diagram identifies front muffler": 1,
+      "schematic placement and envelope; service diagram identifies rear muffler": 1
+    }
+  }
+}
