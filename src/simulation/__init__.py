@@ -77,11 +77,12 @@ __all__ += [
 from .pedestrian_motion import (
     PedestrianMotionState,
     PedestrianRoute,
+    pedestrian_gait_angles,
     pedestrian_motion_state,
     sample_pedestrian_route,
 )
 
 __all__ += [
     "PedestrianMotionState", "PedestrianRoute",
-    "pedestrian_motion_state", "sample_pedestrian_route",
+    "pedestrian_motion_state", "sample_pedestrian_route", "pedestrian_gait_angles",
 ]

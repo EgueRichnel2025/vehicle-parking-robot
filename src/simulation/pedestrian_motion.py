@@ -110,3 +110,50 @@ def sample_pedestrian_route(route: PedestrianRoute, sample_period_s: float,
     if not math.isclose(times[-1], duration, rel_tol=0.0, abs_tol=1e-10):
         times.append(duration)
     return tuple(pedestrian_motion_state(route, time_s) for time_s in times)
+
+
+def pedestrian_gait_angles(
+    time_s: float,
+    speed_m_s: float,
+    direction_sign: int = 1,
+    cadence_hz: float = 1.6,
+    maximum_leg_swing_rad: float = 0.35,
+    maximum_arm_swing_rad: float = 0.20,
+    full_swing_speed_m_s: float = 0.18,
+) -> dict[str, float]:
+    """Return a simple alternating limb-swing pose for visual animation only.
+
+    The amplitudes scale linearly from zero speed to ``full_swing_speed_m_s``.
+    ``direction_sign`` reverses the gait phase when the pedestrian reverses.
+    This is not a biomechanical gait, foot-placement, or contact model.
+    """
+    time = float(time_s)
+    speed = float(speed_m_s)
+    cadence = float(cadence_hz)
+    leg_amplitude = float(maximum_leg_swing_rad)
+    arm_amplitude = float(maximum_arm_swing_rad)
+    full_speed = float(full_swing_speed_m_s)
+    if not math.isfinite(time) or time < 0.0:
+        raise ValueError("time_s must be finite and nonnegative")
+    if not math.isfinite(speed) or speed < 0.0:
+        raise ValueError("speed_m_s must be finite and nonnegative")
+    if direction_sign not in (-1, 1):
+        raise ValueError("direction_sign must be -1 or +1")
+    if not math.isfinite(cadence) or cadence <= 0.0:
+        raise ValueError("cadence_hz must be finite and positive")
+    if not math.isfinite(leg_amplitude) or not 0.0 <= leg_amplitude <= math.pi / 2.0:
+        raise ValueError("maximum_leg_swing_rad must be in [0, pi/2]")
+    if not math.isfinite(arm_amplitude) or not 0.0 <= arm_amplitude <= math.pi / 2.0:
+        raise ValueError("maximum_arm_swing_rad must be in [0, pi/2]")
+    if not math.isfinite(full_speed) or full_speed <= 0.0:
+        raise ValueError("full_swing_speed_m_s must be finite and positive")
+    scale = min(1.0, speed / full_speed)
+    phase = 2.0 * math.pi * cadence * time * direction_sign
+    result: dict[str, float] = {}
+    for side in (-1, 1):
+        limb_phase = phase + (math.pi if side < 0 else 0.0)
+        leg_swing = leg_amplitude * scale * math.sin(limb_phase)
+        arm_swing = -arm_amplitude * scale * math.sin(limb_phase)
+        result[f"leg_{side}"] = leg_swing
+        result[f"arm_{side}"] = arm_swing
+    return result

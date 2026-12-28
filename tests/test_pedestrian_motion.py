@@ -5,6 +5,7 @@ import pytest
 
 from src.simulation.pedestrian_motion import (
     PedestrianRoute,
+    pedestrian_gait_angles,
     pedestrian_motion_state,
     sample_pedestrian_route,
 )
@@ -82,3 +83,42 @@ def test_invalid_sampling_period_and_duration_are_rejected(west_route):
         sample_pedestrian_route(west_route, 0.0, 1.0)
     with pytest.raises(ValueError):
         sample_pedestrian_route(west_route, 0.1, -1.0)
+
+
+
+def test_gait_alternates_legs_and_opposes_arm_swing():
+    angles = pedestrian_gait_angles(1.0, 0.18)
+    assert angles["leg_-1"] == pytest.approx(-angles["leg_1"])
+    assert angles["arm_-1"] == pytest.approx(-angles["arm_1"])
+    assert angles["arm_-1"] == pytest.approx(-angles["leg_-1"] * (0.20 / 0.35))
+
+
+def test_gait_fades_to_zero_at_rest_and_is_bounded_at_full_speed():
+    stopped = pedestrian_gait_angles(1.2, 0.0)
+    assert all(value == 0.0 for value in stopped.values())
+    full = pedestrian_gait_angles(0.37, 5.0)
+    assert max(abs(full[f"leg_{side}"]) for side in (-1, 1)) <= 0.35
+    assert max(abs(full[f"arm_{side}"]) for side in (-1, 1)) <= 0.20
+
+
+def test_gait_phase_reverses_when_route_direction_reverses():
+    forward = pedestrian_gait_angles(1.0, 0.18, direction_sign=1)
+    reverse = pedestrian_gait_angles(1.0, 0.18, direction_sign=-1)
+    for name in forward:
+        assert reverse[name] == pytest.approx(-forward[name])
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"time_s": -1.0},
+    {"speed_m_s": -0.1},
+    {"direction_sign": 0},
+    {"cadence_hz": 0.0},
+    {"maximum_leg_swing_rad": 2.0},
+    {"maximum_arm_swing_rad": math.nan},
+    {"full_swing_speed_m_s": 0.0},
+])
+def test_invalid_gait_parameters_are_rejected(kwargs):
+    values = {"time_s": 0.0, "speed_m_s": 0.1}
+    values.update(kwargs)
+    with pytest.raises(ValueError):
+        pedestrian_gait_angles(**values)
