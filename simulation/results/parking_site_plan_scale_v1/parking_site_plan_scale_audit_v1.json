@@ -1,0 +1,115 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "a3_landscape_physical_canvas": true,
+    "both_zones_inside_site_bounds": true,
+    "declared_scale_is_exactly_one_to_one_hundred": true,
+    "destination_marker_present_in_mjcf": true,
+    "fourteen_stalls_accounted_for": true,
+    "pickup_marker_present_in_mjcf": true,
+    "scene_compiles_with_four_reference_cameras": true,
+    "site_extents_fit_plot_window": true
+  },
+  "destination_zone": {
+    "center_x_m": 0.0,
+    "center_y_m": 3.7,
+    "marker_collision_enabled": false,
+    "row": "north",
+    "size_m": [
+      2.36,
+      4.72
+    ],
+    "stall_index": 3,
+    "use": "nominal mission parking destination",
+    "vehicle_reference_yaw_rad": 1.5707963267948966,
+    "visual_markers": [
+      "destination_zone_pad",
+      "destination_border_x_left",
+      "destination_border_x_right",
+      "destination_border_y_front",
+      "destination_border_y_rear",
+      "destination_center_marker_x",
+      "destination_center_marker_y"
+    ],
+    "zone_id": "DESTINATION_NORTH_CENTER_01"
+  },
+  "drawing": {
+    "drawing_mm_per_scene_m": 10.0,
+    "paper_format": "A3 landscape",
+    "path": "simulation/results/parking_site_plan_scale_v1/parking_site_plan_a3_1_100_v1.svg",
+    "physical_page_height_mm": 297.0,
+    "physical_page_width_mm": 420.0,
+    "print_instruction": "Print at 100% / actual size; do not fit to page.",
+    "scale_bar_print_length_mm": 100.0,
+    "scale_bar_scene_length_m": 10.0,
+    "scale_denominator": 100,
+    "sha256": "bc77db2861cf4442c75ab9fbaee52816b4927e6ba2241cd9647c6200e39eb350"
+  },
+  "limitations": [
+    "All coordinates and dimensions are copied from the demonstration layout/configuration; no field survey or as-built measurement was performed.",
+    "The vehicle dimensions are a provisional reference envelope, not full OEM geometry.",
+    "The drawing does not verify access requirements, fire lanes, accessible parking, turning templates, local regulations, drainage or civil works.",
+    "The plan is not suitable for construction, site setting-out or control of a physical vehicle.",
+    "A3 print scale is valid only when printed at 100 percent without fit-to-page scaling."
+  ],
+  "parking": {
+    "approx_lateral_clearance_to_stall_lines_m": 0.33699999999999997,
+    "approx_longitudinal_clearance_each_end_m": 0.16199999999999992,
+    "circulation_aisle_width_m": 6.0,
+    "clear_width_m": 2.5,
+    "depth_m": 5.0,
+    "north_row_empty_slot_x_m": 0.0,
+    "north_row_occupied": 6,
+    "north_row_y_m": 3.7,
+    "south_row_occupied": 7,
+    "south_row_y_m": -7.3,
+    "stall_centers_x_m": [
+      -7.65,
+      -5.1,
+      -2.55,
+      0.0,
+      2.55,
+      5.1,
+      7.65
+    ],
+    "stall_pitch_m": 2.55,
+    "total_empty": 1,
+    "total_occupied": 13,
+    "total_stalls": 14
+  },
+  "pickup_zone": {
+    "center_x_m": 7.15,
+    "center_y_m": -1.8,
+    "marker_collision_enabled": false,
+    "size_m": [
+      4.9,
+      2.7
+    ],
+    "use": "vehicle handoff / pickup staging",
+    "zone_id": "PICKUP_EAST_01"
+  },
+  "plan_id": "OUTDOOR_PARKING_SITE_PLAN_A3_1_100_V1",
+  "schema_version": 1,
+  "site_extents_scene_m": {
+    "height_m": 21.5,
+    "width_m": 21.2,
+    "x_max": 10.6,
+    "x_min": -10.6,
+    "y_max": 9.95,
+    "y_min": -11.55
+  },
+  "source_inputs": {
+    "layout_config": "simulation/scenarios/parking_layout_v1.json",
+    "layout_config_sha256": "8a647d616bfdd48795896eec5e78413fdd07cd1cb52b9a0fdcab8a948a446054",
+    "mujoco_scene": "simulation/worlds/parking_surface_scene_v1.xml",
+    "mujoco_scene_sha256": "ff36b6f14ab7501f9d17663f3a413dc7ef48a496c4bfa29efa1af3c6aa46091b",
+    "mujoco_version": "4.1.0",
+    "scene_counts": {
+      "bodies": 17,
+      "cameras": 4,
+      "geoms": 578,
+      "meshes": 3
+    }
+  },
+  "status": "SCALED_REFERENCE_PLAN_NOT_LAND_SURVEY_OR_CONSTRUCTION_DRAWING"
+}
