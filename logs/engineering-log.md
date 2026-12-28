@@ -3229,3 +3229,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - La suite couvre aussi le nouvel audit du soubassement : 25 enveloppes, contrôle de repère projet et round-trip VTK PolyData avec identifiants/couleurs.
 - Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
 - Aucun push GitHub. `VEH-02` reste PARTIAL ; `VEH-04` et `ROB-02` restent BLOCKED.
+
+
+## 2026-12-28 — Quatre repères de roue dans le repère projet (VEH-03)
+
+- Ajout de `cad/vehicle/tools/audit_wheel_reference_frames_v1.py` : audit read-only de la scène Blender alignée, centres de boîtes englobantes des quatre maillages pneus et recoupement avec jantes/moyeux. Les quatre origines locales d'objets pneus étant à (0,0,0), elles ne sont pas utilisées comme centres de roue.
+- Repères `T_V_W` définis avec +X avant, +Y gauche/axe d'essieu nominal, +Z haut, rotation identité dans le proxy et direction extérieure signée selon le côté. Points nominaux : FL (+1,360170 ; +0,796290 ;0,317250)m, FR (+1,360170 ;−0,796290 ;0,317250)m, RL (−1,360170 ;+0,801370 ;0,317250)m, RR (−1,360170 ;−0,801370 ;0,317250)m.
+- Centres jante et moyeu concordants à 1mm avec les centres des pneus ; axe mince de la boîte pneu = Y ; empattement2,720340m, voies1,592580/1,602740m, rayon moyen0,317250m ; quatre points de contact nominaux Z=0. Les paramètres proxy sont retrouvés à 2mm ; hash .blend et spec inchangés.
+- Test d'intégration `tests/test_four_wheel_reference_frames_v1.py` : 2 passed in8,99s.
+- Limites : repères maillages proxy, pas de datums OEM, pivot de direction, alignement, charge/suspension, freins/roulements, fitment ou essai réel. `VEH-03` reste PARTIAL.
