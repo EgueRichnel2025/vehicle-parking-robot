@@ -10,7 +10,7 @@
     "Frames are rendered from an existing MuJoCo scene and kinematic snapshots; the scene is not stepped through physical dynamics for this dataset.",
     "RGB values are renderer output, not camera response calibration; no exposure, rolling shutter, lens distortion, auto white balance, blur, sensor noise or compression model is applied.",
     "Depth is renderer z-buffer distance in metres, clipped to the configured valid range; no ToF/stereo noise, multipath, missing-surface model or depth calibration is applied.",
-    "Segmentation stores MuJoCo geometry IDs and object types, not semantic class labels; it must not be interpreted as a trained detector annotation ontology.",
+    "The added pseudo-semantic class map is assigned by geometry-name rules; it is not visual recognition, a trained detector output, or a complete verified annotation ontology.",
     "The camera mounting, field of view and scene dimensions are existing simulation proxies and are not validated against selected hardware.",
     "The source MJCF is read-only; this script only changes MjData state and writes new dataset artifacts."
   ],
@@ -48,7 +48,8 @@
         "arrays_npz": "front_waiting_arrays.npz",
         "depth_metric_preview_mm": "front_waiting_depth_mm.png",
         "rgb": "front_waiting_rgb.png",
-        "segmentation_geom_ids_preview": "front_waiting_geom_ids.png"
+        "segmentation_geom_ids_preview": "front_waiting_geom_ids.png",
+        "semantic_class_ids_preview": "front_waiting_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -73,7 +74,7 @@
         "rgb_mean_per_channel": [
           106.15907552083333,
           122.13794270833333,
-          135.005390625
+          135.00537760416665
         ],
         "rgb_shape": [
           240,
@@ -85,7 +86,17 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 36006,
+          "1": 14015,
+          "2": 22171,
+          "3": 2109,
+          "4": 388,
+          "5": 1684,
+          "6": 69,
+          "8": 358
+        }
       },
       "sample_id": "front_waiting",
       "snapshot": "waiting",
@@ -121,7 +132,8 @@
         "arrays_npz": "rear_waiting_arrays.npz",
         "depth_metric_preview_mm": "rear_waiting_depth_mm.png",
         "rgb": "rear_waiting_rgb.png",
-        "segmentation_geom_ids_preview": "rear_waiting_geom_ids.png"
+        "segmentation_geom_ids_preview": "rear_waiting_geom_ids.png",
+        "semantic_class_ids_preview": "rear_waiting_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -158,7 +170,17 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 30960,
+          "1": 13486,
+          "2": 27229,
+          "3": 33,
+          "4": 511,
+          "5": 3778,
+          "6": 65,
+          "8": 738
+        }
       },
       "sample_id": "rear_waiting",
       "snapshot": "waiting",
@@ -194,7 +216,8 @@
         "arrays_npz": "front_coarse_alignment_arrays.npz",
         "depth_metric_preview_mm": "front_coarse_alignment_depth_mm.png",
         "rgb": "front_coarse_alignment_rgb.png",
-        "segmentation_geom_ids_preview": "front_coarse_alignment_geom_ids.png"
+        "segmentation_geom_ids_preview": "front_coarse_alignment_geom_ids.png",
+        "semantic_class_ids_preview": "front_coarse_alignment_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -218,8 +241,8 @@
         "depth_valid_pixels": 48352,
         "rgb_mean_per_channel": [
           85.10579427083333,
-          98.75348958333333,
-          109.34098958333334
+          98.75350260416667,
+          109.341015625
         ],
         "rgb_shape": [
           240,
@@ -231,7 +254,17 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 27315,
+          "1": 13631,
+          "2": 30879,
+          "3": 2104,
+          "4": 440,
+          "5": 2257,
+          "6": 102,
+          "8": 72
+        }
       },
       "sample_id": "front_coarse_alignment",
       "snapshot": "coarse_alignment",
@@ -267,7 +300,8 @@
         "arrays_npz": "rear_coarse_alignment_arrays.npz",
         "depth_metric_preview_mm": "rear_coarse_alignment_depth_mm.png",
         "rgb": "rear_coarse_alignment_rgb.png",
-        "segmentation_geom_ids_preview": "rear_coarse_alignment_geom_ids.png"
+        "segmentation_geom_ids_preview": "rear_coarse_alignment_geom_ids.png",
+        "semantic_class_ids_preview": "rear_coarse_alignment_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -304,7 +338,15 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 24355,
+          "1": 16204,
+          "2": 34923,
+          "3": 35,
+          "5": 1269,
+          "6": 14
+        }
       },
       "sample_id": "rear_coarse_alignment",
       "snapshot": "coarse_alignment",
@@ -340,7 +382,8 @@
         "arrays_npz": "front_prealigned_arrays.npz",
         "depth_metric_preview_mm": "front_prealigned_depth_mm.png",
         "rgb": "front_prealigned_rgb.png",
-        "segmentation_geom_ids_preview": "front_prealigned_geom_ids.png"
+        "segmentation_geom_ids_preview": "front_prealigned_geom_ids.png",
+        "semantic_class_ids_preview": "front_prealigned_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -377,7 +420,17 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 26579,
+          "1": 13517,
+          "2": 31624,
+          "3": 2161,
+          "4": 442,
+          "5": 2321,
+          "6": 100,
+          "8": 56
+        }
       },
       "sample_id": "front_prealigned",
       "snapshot": "prealigned",
@@ -413,7 +466,8 @@
         "arrays_npz": "rear_prealigned_arrays.npz",
         "depth_metric_preview_mm": "rear_prealigned_depth_mm.png",
         "rgb": "rear_prealigned_rgb.png",
-        "segmentation_geom_ids_preview": "rear_prealigned_geom_ids.png"
+        "segmentation_geom_ids_preview": "rear_prealigned_geom_ids.png",
+        "semantic_class_ids_preview": "rear_prealigned_semantic_classes.png"
       },
       "intrinsics": {
         "cx_px": 159.5,
@@ -450,7 +504,16 @@
           240,
           320,
           2
-        ]
+        ],
+        "semantic_class_pixel_counts": {
+          "0": 24613,
+          "1": 16150,
+          "2": 34690,
+          "3": 38,
+          "5": 1295,
+          "6": 13,
+          "8": 1
+        }
       },
       "sample_id": "rear_prealigned",
       "snapshot": "prealigned",
@@ -1083,6 +1146,22 @@
       "99": "light_pole_0"
     },
     "preview_png": "uint16 geometry id + 1; zero means background"
+  },
+  "semantic_annotation_representation": {
+    "arrays_npz": "uint8 semantic_class_id; assigned from the known MJCF geometry name, not predicted by a model",
+    "assignment_method": "deterministic prefix/exact-name mapping from MuJoCo geometry names",
+    "class_legend": {
+      "0": "background_or_no_geometry",
+      "1": "ground_surface",
+      "2": "vehicle",
+      "3": "robot_platform",
+      "4": "pedestrian_or_driver",
+      "5": "parking_markings_and_fixture",
+      "6": "static_environment_obstacle",
+      "7": "unknown_geometry",
+      "8": "visualization_overlay_ignore"
+    },
+    "preview_png": "uint8 class ID image"
   },
   "snapshots": [
     {

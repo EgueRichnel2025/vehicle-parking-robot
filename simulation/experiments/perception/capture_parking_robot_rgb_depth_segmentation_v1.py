@@ -31,6 +31,45 @@ CAMERAS = (
     ("front", "CAM_ROBOT_FRONT_SENSOR"),
     ("rear", "CAM_ROBOT_REAR_SENSOR"),
 )
+
+SEMANTIC_CLASSES = {
+    0: "background_or_no_geometry",
+    1: "ground_surface",
+    2: "vehicle",
+    3: "robot_platform",
+    4: "pedestrian_or_driver",
+    5: "parking_markings_and_fixture",
+    6: "static_environment_obstacle",
+    7: "unknown_geometry",
+    8: "visualization_overlay_ignore",
+}
+
+
+def semantic_class_for_geom_name(name: str) -> int:
+    """Map known MJCF geometry names to scene-derived pseudo-semantic IDs."""
+    if not name or name.startswith("geom_"):
+        return 7
+    if name.startswith(("robot_",)):
+        return 3
+    if name.startswith(("main_vehicle_", "north_parked_", "south_parked_")):
+        return 2
+    if name.startswith(("driver_", "pedestrian_")):
+        return 4
+    if name in {"parking_asphalt", "pickup_zone_pad", "north_walk", "south_walk"} or name.startswith((
+        "asphalt_joint_", "crosswalk_", "lane_dash_"
+    )):
+        return 1
+    if name.startswith(("front_robot_planned_path", "rear_robot_planned_path",
+                        "front_target_", "rear_target_")):
+        return 8
+    if name.startswith(("wheel_stop_", "north_curb", "south_curb", "stall_line_",
+                        "pickup_border_", "work_zone_edge_", "egress_dash_", "flow_arrow_")):
+        return 5
+    if name.startswith(("tree_", "light_pole_", "light_head_", "bollard_",
+                        "planter_", "wayfinding_")):
+        return 6
+    return 7
+
 SNAPSHOTS = (
     {
         "name": "waiting",
@@ -182,6 +221,14 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
                 encoded_geom_ids = np.where(geom_ids >= 0, geom_ids + 1, 0).astype(np.uint16)
                 segmentation_path = output_dir / f"{stem}_geom_ids.png"
                 Image.fromarray(encoded_geom_ids).save(segmentation_path)
+                semantic_ids = np.zeros((height, width), dtype=np.uint8)
+                for geom_id in np.unique(geom_ids):
+                    if geom_id < 0:
+                        continue
+                    geom_name = legend.get(str(int(geom_id)), f"geom_{int(geom_id)}")
+                    semantic_ids[geom_ids == geom_id] = semantic_class_for_geom_name(geom_name)
+                semantic_path = output_dir / f"{stem}_semantic_classes.png"
+                Image.fromarray(semantic_ids).save(semantic_path)
 
                 arrays_path = output_dir / f"{stem}_arrays.npz"
                 np.savez_compressed(
@@ -190,6 +237,7 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
                     depth_valid_mask=valid_depth,
                     segmentation_object_id=segmentation[:, :, 0],
                     segmentation_object_type=segmentation[:, :, 1],
+                    semantic_class_id=semantic_ids,
                     # Renderer has no direct per-camera extrinsics output here;
                     # MuJoCo updates these world transforms in mj_forward.
                     camera_world_position_m=data.cam_xpos[camera_id].copy(),
@@ -211,6 +259,7 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
                         "rgb": rgb_path.name,
                         "depth_metric_preview_mm": depth_preview_path.name,
                         "segmentation_geom_ids_preview": segmentation_path.name,
+                        "semantic_class_ids_preview": semantic_path.name,
                         "arrays_npz": arrays_path.name,
                     },
                     "quality": {
@@ -224,6 +273,10 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
                         "depth_median_m": float(np.median(valid_values)) if valid_values.size else None,
                         "depth_max_m": float(valid_values.max()) if valid_values.size else None,
                         "segmentation_geom_id_count": int(np.unique(geom_ids[geom_ids >= 0]).size),
+                        "semantic_class_pixel_counts": {
+                            str(int(class_id)): int((semantic_ids == class_id).sum())
+                            for class_id in np.unique(semantic_ids)
+                        },
                         "rgb_mean_per_channel": [float(v) for v in rgb.mean(axis=(0, 1))],
                     },
                 })
@@ -249,6 +302,12 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
             "preview_png": "uint16 geometry id + 1; zero means background",
             "legend": legend,
         },
+        "semantic_annotation_representation": {
+            "arrays_npz": "uint8 semantic_class_id; assigned from the known MJCF geometry name, not predicted by a model",
+            "preview_png": "uint8 class ID image",
+            "class_legend": {str(key): value for key, value in SEMANTIC_CLASSES.items()},
+            "assignment_method": "deterministic prefix/exact-name mapping from MuJoCo geometry names",
+        },
         "snapshots": [
             {
                 "name": item["name"],
@@ -265,7 +324,7 @@ def capture_dataset(output_dir: Path, *, width: int = WIDTH, height: int = HEIGH
             "Frames are rendered from an existing MuJoCo scene and kinematic snapshots; the scene is not stepped through physical dynamics for this dataset.",
             "RGB values are renderer output, not camera response calibration; no exposure, rolling shutter, lens distortion, auto white balance, blur, sensor noise or compression model is applied.",
             "Depth is renderer z-buffer distance in metres, clipped to the configured valid range; no ToF/stereo noise, multipath, missing-surface model or depth calibration is applied.",
-            "Segmentation stores MuJoCo geometry IDs and object types, not semantic class labels; it must not be interpreted as a trained detector annotation ontology.",
+            "The added pseudo-semantic class map is assigned by geometry-name rules; it is not visual recognition, a trained detector output, or a complete verified annotation ontology.",
             "The camera mounting, field of view and scene dimensions are existing simulation proxies and are not validated against selected hardware.",
             "The source MJCF is read-only; this script only changes MjData state and writes new dataset artifacts.",
         ],
