@@ -3074,3 +3074,11 @@ Répertoire : `assets/references/underbody_photos/`.
 - Ajout de `simulation/experiments/scenes/audit_cad_gltf_asset_inventory_v1.py` et de son test automatisé. Le script parcourt `cad/exports`, importe chaque scène glTF/GLB par VTK, relève les acteurs, sommets, cellules et enveloppes, puis vérifie le hash source avant/après.
 - Résultat : **22/22 imports VTK réussis, 0 échec, 22/22 sources inchangées**. Manifeste détaillé `simulation/results/cad_gltf_asset_inventory_v1/cad_gltf_asset_inventory_v1.json` ; test `tests/test_cad_gltf_asset_inventory_v1.py` : 1 passed.
 - Audit de disponibilité d'import uniquement : aucune compilation MuJoCo des 22 assets, validation des unités/axes/matériaux, collisions ou qualification mécanique. `P0-04` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après l'inventaire glTF (P0-04)
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement MuJoCo 4.1.0.
+- Résultat : **2 514 passed in 43,04 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git ; `git diff --check` est passé après restauration.
+- Le nouvel inventaire VTK ne change pas le périmètre de validation : disponibilité d'import glTF uniquement, sans qualification mécanique ou physique.
