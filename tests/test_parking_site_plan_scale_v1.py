@@ -50,6 +50,7 @@ def test_plan_covers_the_14_bay_parking_geometry_and_both_service_zones():
     assert report["parking"]["total_stalls"] == 14
     assert report["parking"]["total_occupied"] == 13
     assert report["parking"]["total_empty"] == 1
+    assert report["parked_vehicle_variants"] == {"sedan": 5, "hatchback": 4, "crossover": 4}
     assert report["site_extents_scene_m"]["width_m"] == pytest.approx(21.2)
     assert report["site_extents_scene_m"]["height_m"] == pytest.approx(21.5)
     assert report["pickup_zone"]["zone_id"] == "PICKUP_EAST_01"

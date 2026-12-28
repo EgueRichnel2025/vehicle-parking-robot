@@ -79,6 +79,7 @@ def make_svg(config: dict) -> str:
     parking = config["parking"]
     pickup = config["pickup_zone"]
     destination = config["destination_zone"]
+    variant_by_stall = {(item["row"].upper(), item["stall_index"]): item for item in config.get("parked_vehicle_variants", [])}
     elements: list[str] = []
     elements.append('<rect x="0" y="0" width="420" height="297" fill="#ffffff"/>')
     elements.append('<rect x="8" y="8" width="404" height="281" fill="none" stroke="#20313d" stroke-width="0.45"/>')
@@ -111,8 +112,9 @@ def make_svg(config: dict) -> str:
                 elements.append(text((sx(left)+sx(right))/2, (sy(front)+sy(back))/2, "DESTINATION", size=2.1, color="#006c64", weight="bold", anchor="middle"))
             else:
                 # Parked-car plan envelope: length parallel to bay depth, width across the row.
-                car_w = float(config["vehicle_reference"]["width_m"])
-                car_l = float(config["vehicle_reference"]["length_m"])
+                vehicle_variant = variant_by_stall.get(("NORTH" if row_name == "NORD" else "SOUTH", index))
+                car_w = float(vehicle_variant["width_m"] if vehicle_variant else config["vehicle_reference"]["width_m"])
+                car_l = float(vehicle_variant["length_m"] if vehicle_variant else config["vehicle_reference"]["length_m"])
                 cx = float(center_x)
                 cy = center_y
                 elements.append(rect(cx-car_w/2, cy-car_l/2, cx+car_w/2, cy+car_l/2,
@@ -280,6 +282,7 @@ def build_plan() -> dict:
             "height_m": SITE_Y_MAX_M - SITE_Y_MIN_M,
         },
         "parking": parking,
+        "parked_vehicle_variants": config.get("parked_vehicle_variant_counts", {}),
         "pickup_zone": pickup,
         "destination_zone": dest,
         "source_inputs": {
