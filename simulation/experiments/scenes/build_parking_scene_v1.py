@@ -198,7 +198,7 @@ def build_mjcf():
         x=-9.5+i*1.18
         e(world,'geom',name=f'asphalt_joint_{i:02d}',type='box',pos=f'{x:.3f} -0.8 0.002',size='0.003 10.55 0.001',rgba='0.20 0.22 0.235 1',contype='0',conaffinity='0')
     # Sidewalks and concrete kerbs behind each row.
-    for nm,y,sy in [('north_walk',7.55,.82),('south_walk',-10.35,.72)]:
+    for nm,y,sy in [('north_walk',7.55,.82),('south_walk',-10.62,.72)]:
         e(world,'geom',name=nm,type='box',pos=f'0 {y} -0.035',size=f'10.3 {sy} .035',material='walkway_material',contype='1',conaffinity='1')
     for nm,y in [('north_curb',6.55),('south_curb',-9.90)]:
         e(world,'geom',name=nm,type='box',pos=f'0 {y} .095',size='10.3 .10 .095',material='curb_material')
@@ -237,6 +237,11 @@ def build_mjcf():
     # Aisle edge and crosswalk markings.
     for i,x in enumerate(np.arange(-9.45,-7.55,.48)):
         e(world,'geom',name=f'crosswalk_{65+i}',type='box',pos=f'{x:.3f} -1.80 .012',size='.22 2.78 .006',rgba='0.92 0.93 0.89 1',contype='0',conaffinity='0')
+    # Transverse stop bars frame both approaches to the pedestrian crossing.
+    for x,side in [(-9.72,'west'),(-7.74,'east')]:
+        e(world,'geom',name=f'crossing_stop_bar_{side}',type='box',
+          pos=f'{x:.3f} -1.80 .014',size='.035 3.00 .007',
+          rgba='0.94 0.94 0.89 1',contype='0',conaffinity='0')
     # Lane direction markings, center line and stop bar.
     for x in (-5.8,-1.5,3.0):
         e(world,'geom',name=f'lane_dash_{x}',type='box',pos=f'{x} -2.8 .012',size='.58 .025 .006',rgba='0.82 0.83 0.80 1',contype='0',conaffinity='0')
@@ -358,7 +363,7 @@ def make_layout_png(cfg):
     ax.add_patch(Rectangle((-10.6,-11.55),21.2,21.5,fc='#555d63',ec='none'))
     # sidewalks
     ax.add_patch(Rectangle((-10.3,6.73),20.6,1.64,fc='#b8bdb9',ec='none'))
-    ax.add_patch(Rectangle((-10.3,-11.07),20.6,1.44,fc='#b8bdb9',ec='none'))
+    ax.add_patch(Rectangle((-10.3,-11.34),20.6,1.44,fc='#b8bdb9',ec='none'))
     # bays and cars
     for row_y,front,back,rot in [(NORTH_Y,1.2,6.2,90),(SOUTH_Y,-9.8,-4.8,-90)]:
         for stall_index,x in enumerate(XS):
@@ -445,11 +450,11 @@ def main():
                             'destination_border_x_right','destination_border_y_front',
                             'destination_border_y_rear','destination_center_marker_x',
                             'destination_center_marker_y']},
-      'parked_vehicle_variant_counts':{name:sum(item['variant']==name for item in variant_records) for name in VEHICLE_VARIANT_SPECS},'environment_dressing':{'surface_materials':['asphalt_material','walkway_material','curb_material'],
+      'parked_vehicle_variant_counts':{name:sum(item['variant']==name for item in variant_records) for name in VEHICLE_VARIANT_SPECS},'parking_markings':{'stall_lines':28,'wheel_stops':13,'crosswalk_stripes':4,'crossing_stop_bars':2,'lane_dashes':3,'directional_arrow_stems':4,'directional_arrow_heads':8,'visual_markings_collision_enabled':False,'wheel_stop_collision_enabled':True,'walkway_surface_collision_enabled':True},'environment_dressing':{ 'surface_materials':['asphalt_material','walkway_material','curb_material'],
                               'local_lights':['pole_light_source_0','pole_light_source_1','pole_light_source_2'],
                               'trees':4,'planters':4,'benches':2,'litter_bins':2,
                               'furniture_collision_enabled':False},
-      'pedestrian_zones':['north sidewalk y=6.73..8.37 m','south sidewalk y=-11.07..-9.63 m'],
+      'pedestrian_zones':['north sidewalk y=6.73..8.37 m','south sidewalk y=-11.34..-9.90 m'],
       'cameras':['CAM_MAIN','CAM_TOP','CAM_SIDE','CAM_APPROACH'],
       'assumptions':['The Elantra is an exterior-envelope proxy, not an OEM full-body CAD model.','Neighbour hatchback, sedan and crossover shells are stylised parametric visual variants, not OEM models.','Neighbour collision shapes remain simplified box proxies and do not reproduce each visual shell exactly.','Parking dimensions are design inputs for the demonstration, not a code-compliance claim.','Pedestrians are static placeholders in the first environment build.','Only the main vehicle has a free joint; vehicle-driving control is a later phase.'],
       'next_storyboard_work':['Plan 1 visual approval','Plan 2 vehicle approach path','Plan 3 controlled low-speed parking manoeuvre and contact sensing','Plan 4 reset']}
@@ -469,7 +474,23 @@ def main():
       'all_other_stalls_occupied':config['parking']['total_occupied']==13,
       'stall_depth_exceeds_vehicle_length':STALL_D>CAR['length_m'],
       'stall_width_exceeds_vehicle_width':STALL_W>CAR['width_m'],
-      'pedestrian_areas_separate_from_stalls':True,
+      'pedestrian_areas_separate_from_stalls':bool((
+        all(mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM,name)>=0
+            for name in ('north_walk','south_walk','north_curb','south_curb'))
+        and model.geom('north_walk').pos[1] > NORTH_Y + STALL_D/2
+        and model.geom('south_walk').pos[1] < SOUTH_Y - STALL_D/2)),
+      'crosswalk_has_two_visual_stop_bars':all(
+        mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM,f'crossing_stop_bar_{side}')>=0
+        and model.geom(f'crossing_stop_bar_{side}').contype==0
+        and model.geom(f'crossing_stop_bar_{side}').conaffinity==0
+        for side in ('west','east')),
+      'parking_bay_and_lane_marking_counts':(
+        sum(name.startswith('stall_line_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==28
+        and sum(name.startswith('wheel_stop_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==13
+        and sum(name.startswith('crosswalk_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==4
+        and sum(name.startswith('lane_dash_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==3
+        and sum(name.startswith('flow_arrow_stem_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==4
+        and sum(name.startswith('crossing_stop_bar_') for name in [mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM,i) or '' for i in range(model.ngeom)])==2),
       'destination_zone_declared_in_center_north_bay':(
         config['destination_zone']['center_x_m']==FREE_SLOT_X
         and config['destination_zone']['center_y_m']==NORTH_Y
@@ -519,17 +540,6 @@ def main():
     summary={'scene':'parking_surface_scene_v1','mujoco_version':mujoco.__version__,'nbody':int(model.nbody),'ngeom':int(model.ngeom),'nmesh':int(model.nmesh),'njnt':int(model.njnt),'ncam':int(model.ncam),'nlight':int(model.nlight),'ntex':int(model.ntex),'nmat':int(model.nmat),'checks':checks,'all_checks_passed':all(checks.values()),'parking_geometry':config['parking'],'parked_vehicle_variants':{'assignments':config['parked_vehicle_variants'],'counts':config['parked_vehicle_variant_counts']},'zones':{'pickup':config['pickup_zone'],'destination':config['destination_zone']},'environment_dressing':{'surface_materials':['asphalt_material','walkway_material','curb_material'],'local_lights':['pole_light_source_0','pole_light_source_1','pole_light_source_2'],'benches':2,'litter_bins':2,'decorative_furniture_collision_masks_enabled':False,'review_board_path':str((ENV_RESULTS/'parking_environment_dressing_review_v1.png').relative_to(ROOT)),'review_board_sha256':hashlib.sha256((ENV_RESULTS/'parking_environment_dressing_review_v1.png').read_bytes()).hexdigest()},'limitations':['Static scene rendering only; no parking trajectory or collision event has yet been simulated.','Neighbour vehicles use sedan, hatchback and crossover parametric visual meshes; parked-neighbour collision_lower/collision_cabin geoms remain common sedan-sized box proxies and do not match each visual envelope. These are not exact OEM vehicle geometries.','No physical parking-code compliance or physical validation is claimed.']}
     out=ROOT/'simulation/results/parking_scene_validation_v1.json'; out.parent.mkdir(exist_ok=True,parents=True); out.write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
     print('VALIDATION',json.dumps(summary,ensure_ascii=False))
-    log=ROOT/'logs/engineering-log.md'
-    with log.open('a') as f:
-      f.write('\n\n## 2026-12-10 — Parking exterior reference scene V1 — visual refinement\n\n')
-      f.write('- Built the first outdoor parking environment from `docs/project/presentation/DEMO_STORYBOARD_V1.md` (not a covered garage).\n')
-      f.write('- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.\n')
-      f.write('- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.\n')
-      f.write('- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.\n')
-      f.write('- Source: `simulation/experiments/scenes/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.\n')
-      f.write('- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.\n')
-      f.write('- Validation: '+('PASS' if all(checks.values()) else 'FAIL')+f' — {sum(checks.values())}/{len(checks)} checks. Details in `simulation/results/parking_scene_validation_v1.json`.\n')
-      f.write('- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.\n')
     print('LAYOUT_RENDER_OK parking_scene_layout_v1.png')
     if not all(checks.values()): raise SystemExit('SCENE_VALIDATION_FAILED')
     print('ALL_SCENE_CHECKS_PASS')

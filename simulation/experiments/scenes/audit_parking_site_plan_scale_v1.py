@@ -88,12 +88,12 @@ def make_svg(config: dict) -> str:
 
     # Plot envelope and hardscape.
     elements.append(rect(SITE_X_MIN_M, SITE_Y_MIN_M, SITE_X_MAX_M, SITE_Y_MAX_M, fill="#eff1ef", stroke="#68757a", sw=0.35))
-    elements.append(rect(-10.3, -11.07, 10.3, -9.63, fill="#d7d9d5", stroke="#aab0ab", sw=0.2))
+    elements.append(rect(-10.3, -11.34, 10.3, -9.90, fill="#d7d9d5", stroke="#aab0ab", sw=0.2))
     elements.append(rect(-10.3, 6.73, 10.3, 8.37, fill="#d7d9d5", stroke="#aab0ab", sw=0.2))
     elements.append(rect(-10.3, -10.0, 10.3, -9.8, fill="#b6bbb7"))
     elements.append(rect(-10.3, 6.45, 10.3, 6.65, fill="#b6bbb7"))
     elements.append(text(sx(-10.1), sy(7.57), "TROTTOIR NORD — CHEMINEMENT PIÉTON", size=2.0, color="#384a45", weight="bold"))
-    elements.append(text(sx(-10.1), sy(-10.31), "TROTTOIR SUD", size=2.0, color="#384a45", weight="bold"))
+    elements.append(text(sx(-10.1), sy(-10.62), "TROTTOIR SUD", size=2.0, color="#384a45", weight="bold"))
 
     # Parking bays and occupied vehicle envelopes.
     stall_w = float(parking["clear_width_m"])
@@ -140,9 +140,11 @@ def make_svg(config: dict) -> str:
     elements.append(rect(px-pw/2, py-ph/2, px+pw/2, py+ph/2, fill="#d7ecea", stroke="#16887d", sw=0.6, dash="2,1", opacity=0.75))
     elements.append(text(sx(px), sy(py), "PRISE EN CHARGE", size=2.15, color="#006d63", weight="bold", anchor="middle"))
 
-    # Crosswalk bars and lane direction marking.
+    # Crosswalk bars, transverse stop bars and lane direction marking.
     for index, x in enumerate((-9.45,-8.97,-8.49,-8.01)):
         elements.append(rect(x-.22, -4.58, x+.22, .98, fill="#ffffff", stroke="none", opacity=0.88))
+    for x in (-9.72,-7.74):
+        elements.append(rect(x-.035, -4.80, x+.035, 1.20, fill="#f1f2ed", stroke="none", opacity=0.96))
     for x in (-5.8,-1.5,3.0):
         elements.append(rect(x-.58, -2.825, x+.58, -2.775, fill="#d9ddd9"))
     for x in (-7.6,-3.5,1.5,5.8):
