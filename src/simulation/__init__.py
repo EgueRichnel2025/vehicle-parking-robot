@@ -73,3 +73,15 @@ __all__ += [
     "MecanumRollerPinConfig", "MecanumRollerPinResult",
     "calculate_mecanum_roller_pin_screen",
 ]
+
+from .pedestrian_motion import (
+    PedestrianMotionState,
+    PedestrianRoute,
+    pedestrian_motion_state,
+    sample_pedestrian_route,
+)
+
+__all__ += [
+    "PedestrianMotionState", "PedestrianRoute",
+    "pedestrian_motion_state", "sample_pedestrian_route",
+]
