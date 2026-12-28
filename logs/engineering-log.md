@@ -3058,3 +3058,12 @@ Répertoire : `assets/references/underbody_photos/`.
 - MuJoCo réoriente les sommets dans un repère principal interne ; la comparaison des boîtes alignées sur les axes utilise une marge de 10 mm pour absorber l'écart observé sur l'enveloppe véhicule. Cette marge est une tolérance de dépistage géométrique, pas une tolérance de fabrication ni une preuve d'alignement sémantique.
 - Tests `tests/test_cad_gltf_mujoco_bridge_v1.py` : 3 passed. Les maillages importés restent visuels uniquement, collision désactivée. Hiérarchie, matériaux, animations, collisions et export inverse non préservés.
 - Notice `docs/software/architecture/cad-gltf-mujoco-python-render-bridge-v1.md`. `P0-04` reste PARTIAL : deux assets représentatifs sont démontrés, pas le pipeline général complet.
+
+
+## 2026-12-28 — Régression complète après le pont glTF (P0-04)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest ; rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 513 passed in 31,55 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés vers leurs versions suivies ; aucun résultat de référence historique n'est remplacé.
+- `git diff --check` est vérifié après restauration ; le pont glTF reste limité à deux assets visuels et P0-04 demeure PARTIAL.
