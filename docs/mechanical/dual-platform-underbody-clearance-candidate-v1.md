@@ -100,3 +100,18 @@ Un audit complémentaire est disponible dans `docs/mechanical/dual-platform-unde
 Les 12 700 paires maillage–composant sont évaluées. Les bornes inférieures sont toutes positives, avec un minimum de **0,934278 mm** au coulisseau télescopique avant droit face au tube proxy du bras inférieur avant droit. Aucun couple n'a une borne nulle ou négative.
 
 Cette preuve est strictement limitée à la translation rigide des AABB de la géométrie CAO statique déployée. Elle n'anime pas le pivot des bras, leur extension télescopique ni l'élévateur ; elle ne calcule pas le volume balayé exact des maillages et conserve les 25 composants sous caisse proxy. Elle ne remplace donc pas une validation du cycle d'insertion complet. VEH-04 reste BLOCKED et INT-02 PARTIAL.
+
+
+## 9. Rejeu synchronisé des mouvements articulés sur la variante télescopique à deux étages
+
+Un audit distinct est maintenant disponible dans `docs/mechanical/dual-platform-underbody-synchronized-articulated-sweep-v1.md`. Il utilise la scène de variante télescopique à deux étages — et non la scène V2 intégrée à coulisseau unique — et sépare l'insertion des plateformes repliées du cycle articulé à leur position finale.
+
+Les 516 maillages actifs sont confrontés aux 25 proxies de soubassement. Le premier volet vérifie les deux translations d'insertion complètes, bras repliés. Le second rejoue le cycle CAO de 241 images avec dix sous-intervalles par image : yaw signé 90°, levée de pivot 47 mm, premier étage 96 mm et deuxième étage 190 mm relatifs (286 mm absolus). Les 24 maillages indépendamment animés du chemin de bras sont également échantillonnés.
+
+Les 12 900 paires uniques sont contrôlées ; le cycle contient 2 400 intervalles et 11 520 000 évaluations de paires. Les 69 intervalles tube à borne AABB non positive ont reçu un raffinement BVH sur les triangles des maillages et les axes échantillonnés des tubes ; 36 sous-intervalles adaptatifs supplémentaires ont été évalués. Aucune paire ne conserve une borne inférieure finale nulle ou négative.
+
+La borne globale la plus faible reste cependant **0,000011 mm** (étage 1 télescopique avant contre `front_subframe_left_rail`). Cette valeur est pratiquement nulle et ne représente pas une marge de conception. Les autres minima par famille sont également très faibles sur les chemins de bras (0,024 mm), le reach/contact (0,027 mm) et les adaptateurs de racine (0,031 mm).
+
+**Limites critiques :** la scène télescopique est une variante candidate séparée ; les 32 solides V6 de contact pneu restent parentés au rotor, et non au deuxième étage, dans la hiérarchie source. Leur suivi axial par l'étage n'est pas modélisé ou validé. Les 25 composants de soubassement restent des proxies estimés ; les BVH ne raffinent que les intervalles tube initialement non positifs, et aucun volume balayé OEM exact, charge, suspension, tolérance ou fonctionnement physique n'est établi.
+
+Le statut reste `NOT_RELEASED` : `VEH-04` demeure `BLOCKED`, `INT-02` demeure `PARTIAL`, `ROB-02` et `MOB-01` demeurent `BLOCKED`, `P0-02` et `ROB-01` demeurent `PARTIAL`.
