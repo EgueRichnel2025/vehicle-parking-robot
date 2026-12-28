@@ -1,0 +1,122 @@
+{
+  "audit": "compact_v2_mecanum_inboard_cartridge_envelope_v1",
+  "status": "CARTRIDGE_ENVELOPES_BUILT_NO_EXISTING_MECANUM_SURFACE_INTERSECTIONS_CARRIER_UNDESIGNED",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_axial_width_variant_v1.blend",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_inboard_cartridge_envelope_variant_v1.blend",
+  "geometry": {
+    "roller_axis_length_mm": 25.993245276417486,
+    "roller_centreline_radius_mm": 35.2,
+    "tread_envelope_radius_mm": 44.2,
+    "roller_axis_angle_deg": 45.0,
+    "inner_face_clearance_mm": 0.25,
+    "cartridge_axial_width_mm": 2.0,
+    "cartridge_outer_diameter_mm": 12.0,
+    "roller_bore_diameter_mm": 8.088530451232796,
+    "pin_diameter_mm": 7.888530451232796,
+    "roller_count_per_wheel": 9,
+    "wheel_assembly_count": 8,
+    "roller_half_length_mm": 12.996622638208743,
+    "support_station_from_roller_midplane_mm": 14.246622638208743,
+    "support_span_mm": 28.493245276417486,
+    "inner_face_gap_mm": 0.25,
+    "cartridge_radial_wall_mm": 1.9557347743836022,
+    "bore_to_pin_diametral_clearance_mm": 0.1999999999999993,
+    "support_centre_radius_mm": 36.61315512623518,
+    "adjacent_cartridge_centre_distance_mm": 25.044873127759796,
+    "adjacent_cartridge_outer_clearance_mm": 13.044873127759796,
+    "cartridge_outer_radial_envelope_mm": 42.61315512623518,
+    "clearance_to_tread_envelope_mm": 1.586844873764825,
+    "total_cartridge_positions": 144,
+    "bearing_selected": false,
+    "carrier_load_path_validated": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "assembly_counts": {
+    "wheel_assemblies": 8,
+    "rollers": 72,
+    "cartridge_envelopes": 144,
+    "existing_mecanum_mesh_components": 168
+  },
+  "wheel_layout": [
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "root_name": "DRIVE_CORNER_ROOT | Front | 8",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "root_name": "DRIVE_CORNER_ROOT | Front | 13",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "root_name": "DRIVE_CORNER_ROOT | Front | 18",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "root_name": "DRIVE_CORNER_ROOT | Front | 23",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "root_name": "DRIVE_CORNER_ROOT | Rear | 8",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "root_name": "DRIVE_CORNER_ROOT | Rear | 13",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "root_name": "DRIVE_CORNER_ROOT | Rear | 18",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "root_name": "DRIVE_CORNER_ROOT | Rear | 23",
+      "roller_count": 9,
+      "cartridge_position_count": 18
+    }
+  ],
+  "collision_screen": {
+    "method": "world-space AABB broad phase followed by Blender BVHTree surface-overlap test",
+    "aabb_candidate_pairs": 576,
+    "exact_surface_intersection_pairs": 0,
+    "collision_object_pairs": 0,
+    "collisions": [],
+    "screen_scope": "all 168 existing MECANUM_* mesh objects across all eight wheel assemblies"
+  },
+  "limitations": [
+    "Cartridge meshes are ideal annular envelopes, not selected bearings, bushes, races or manufactured components.",
+    "The existing roller geometry remains unchanged with its 3.2 mm bore; the 8.0885 mm bore is a separate redesign scenario and is not cut into this source scene.",
+    "Existing 3 mm axle-pin proxies remain unchanged; no enlarged pin is modelled through the roller barrels.",
+    "No connected spider, carrier, lug, fastener, weld, press fit, retention, lubrication or service architecture is defined.",
+    "Surface-overlap checks are a geometric screen; they do not establish stiffness, fatigue strength, bearing life, contact stress, thermal behaviour or manufacturing feasibility.",
+    "The 150 MPa pin sizing threshold and 12 mm cartridge outer diameter are assumptions from the prior sensitivity study, not material or bearing selections."
+  ],
+  "authorizations": {
+    "bearing_selected": false,
+    "carrier_load_path_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

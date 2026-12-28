@@ -1,0 +1,3091 @@
+{
+  "audit": "compact_v2_mecanum_shear_key_site3_local_relief_candidate_v1",
+  "status": "MECANUM_SHEAR_KEY_SITE3_LOCAL_RELIEF_V1_GEOMETRY_BUILT_NOT_STRUCTURAL",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_integral_positive_shear_key_candidate_v1.blend",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_site3_local_relief_candidate_v1.blend",
+  "source_v1_report": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1.json",
+  "source_v1_independent_validation": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1_validation.json",
+  "counts": {
+    "interfaces": 16,
+    "keys_per_interface": 9,
+    "total_root_fillets": 144,
+    "mortise_entry_reliefs_per_interface": 9,
+    "total_mortise_entry_reliefs": 144,
+    "site3_local_corner_clips": 16
+  },
+  "geometry": {
+    "root_fillet_radius_mm": 0.402,
+    "root_fillet_segments": 4,
+    "key_radial_length_mm": 5.0,
+    "key_tangential_width_mm": 3.0,
+    "main_mortise_radial_length_mm": 5.3,
+    "main_mortise_tangential_width_mm": 3.3,
+    "main_mortise_side_clearance_per_side_mm": 0.15,
+    "mortise_entry_relief_radial_length_mm": 6.104,
+    "mortise_entry_relief_tangential_width_mm": 4.104,
+    "mortise_entry_relief_extra_clearance_per_side_mm": 0.402,
+    "mortise_entry_relief_depth_mm": 0.402,
+    "main_mortise_depth_mm": 1.2,
+    "side_plate_thickness_mm": 3.0,
+    "side_plate_residual_floor_below_main_mortise_mm": 1.8,
+    "side_plate_residual_floor_below_entry_relief_mm": 2.598
+  },
+  "method": {
+    "site3_local_relief": "Each interface's single unsupported outer corner on site 3 is detected against the original side-plate mesh and clipped locally; the other eight reliefs remain rectangular.",
+    "site3_corner_screen_pitch_mm": 0.025,
+    "other_site_ring_screen_pitch_mm": 0.1,
+    "root_edge_selection": "Only split perimeter edges at the key-root interface plane, identified in each key's radial/tangential frame and verified against the rectangular tongue footprint.",
+    "root_fillet_operation": "Blender BMesh edge bevel, 0.402 mm offset, 4 segments, unclamped; topology checked after each monoblock.",
+    "mortise_relief_operation": "Boolean difference of shallow 6.104 x 4.104 mm polygonal mouth reliefs; site 3 has one locally clipped corner on each interface.",
+    "face_support_screen": "Site 3 ring area and boundary at 0.025 mm pitch; other sites at 0.100 mm pitch, ray-cast from outside the actual V1 side-plate mating face.",
+    "counterbore_and_ligament_screen": "Conservative radial-corner and point-to-rectangle distance checks on every enlarged mouth."
+  },
+  "interfaces": [
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.992366926204,
+      "monoblock_volume_after_mm3": 3829.7110619220616,
+      "monoblock_volume_delta_mm3": 5.7186949958577316,
+      "monoblock_topology_after": {
+        "vertices": 1994,
+        "edges": 3303,
+        "faces": 1299,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110619220616
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.6839402681
+      },
+      "side_plate_topology_after": {
+        "vertices": 3509,
+        "edges": 5490,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380218708626
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.0022053962634,
+      "monoblock_volume_after_mm3": 3829.720897528058,
+      "monoblock_volume_delta_mm3": 5.7186921317943415,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.720897528058
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666279502975
+      },
+      "side_plate_topology_after": {
+        "vertices": 3503,
+        "edges": 5485,
+        "faces": 1920,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.35017748806
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.002204511651,
+      "monoblock_volume_after_mm3": 3829.7208969473713,
+      "monoblock_volume_delta_mm3": 5.718692435720186,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7208969473713
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666282661026
+      },
+      "side_plate_topology_after": {
+        "vertices": 3506,
+        "edges": 5489,
+        "faces": 1921,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.350181081985
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_right | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.9923685708864,
+      "monoblock_volume_after_mm3": 3829.7110621606225,
+      "monoblock_volume_delta_mm3": 5.718693589736176,
+      "monoblock_topology_after": {
+        "vertices": 1992,
+        "edges": 3299,
+        "faces": 1297,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110621606225
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.68395257434
+      },
+      "side_plate_topology_after": {
+        "vertices": 3508,
+        "edges": 5489,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380234849912
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.002204511651,
+      "monoblock_volume_after_mm3": 3829.7208969473713,
+      "monoblock_volume_delta_mm3": 5.718692435720186,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7208969473713
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666282661026
+      },
+      "side_plate_topology_after": {
+        "vertices": 3506,
+        "edges": 5489,
+        "faces": 1921,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.350181081985
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_left | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.9923685708864,
+      "monoblock_volume_after_mm3": 3829.7110621606225,
+      "monoblock_volume_delta_mm3": 5.718693589736176,
+      "monoblock_topology_after": {
+        "vertices": 1992,
+        "edges": 3299,
+        "faces": 1297,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110621606225
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.68395257434
+      },
+      "side_plate_topology_after": {
+        "vertices": 3508,
+        "edges": 5489,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380234849912
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_right | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.992366926204,
+      "monoblock_volume_after_mm3": 3829.7110619220616,
+      "monoblock_volume_delta_mm3": 5.7186949958577316,
+      "monoblock_topology_after": {
+        "vertices": 1994,
+        "edges": 3303,
+        "faces": 1299,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110619220616
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.6839402681
+      },
+      "side_plate_topology_after": {
+        "vertices": 3509,
+        "edges": 5490,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380218708626
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_right | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.0022053962634,
+      "monoblock_volume_after_mm3": 3829.720897528058,
+      "monoblock_volume_delta_mm3": 5.7186921317943415,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.720897528058
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666279502975
+      },
+      "side_plate_topology_after": {
+        "vertices": 3503,
+        "edges": 5485,
+        "faces": 1920,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.35017748806
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_left | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.992366926204,
+      "monoblock_volume_after_mm3": 3829.7110619220616,
+      "monoblock_volume_delta_mm3": 5.7186949958577316,
+      "monoblock_topology_after": {
+        "vertices": 1994,
+        "edges": 3303,
+        "faces": 1299,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110619220616
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.6839402681
+      },
+      "side_plate_topology_after": {
+        "vertices": 3509,
+        "edges": 5490,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380218708626
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_left | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.0022053962634,
+      "monoblock_volume_after_mm3": 3829.720897528058,
+      "monoblock_volume_delta_mm3": 5.7186921317943415,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.720897528058
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666279502975
+      },
+      "side_plate_topology_after": {
+        "vertices": 3503,
+        "edges": 5485,
+        "faces": 1920,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.35017748806
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_right | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.002204511651,
+      "monoblock_volume_after_mm3": 3829.7208969473713,
+      "monoblock_volume_delta_mm3": 5.718692435720186,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7208969473713
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666282661026
+      },
+      "side_plate_topology_after": {
+        "vertices": 3506,
+        "edges": 5489,
+        "faces": 1921,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.350181081985
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.9923685708864,
+      "monoblock_volume_after_mm3": 3829.7110621606225,
+      "monoblock_volume_delta_mm3": 5.718693589736176,
+      "monoblock_topology_after": {
+        "vertices": 1992,
+        "edges": 3299,
+        "faces": 1297,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110621606225
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.68395257434
+      },
+      "side_plate_topology_after": {
+        "vertices": 3508,
+        "edges": 5489,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380234849912
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_left | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.002204511651,
+      "monoblock_volume_after_mm3": 3829.7208969473713,
+      "monoblock_volume_delta_mm3": 5.718692435720186,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7208969473713
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666282661026
+      },
+      "side_plate_topology_after": {
+        "vertices": 3506,
+        "edges": 5489,
+        "faces": 1921,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.350181081985
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_left | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.9923685708864,
+      "monoblock_volume_after_mm3": 3829.7110621606225,
+      "monoblock_volume_delta_mm3": 5.718693589736176,
+      "monoblock_topology_after": {
+        "vertices": 1992,
+        "edges": 3299,
+        "faces": 1297,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110621606225
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.68395257434
+      },
+      "side_plate_topology_after": {
+        "vertices": 3508,
+        "edges": 5489,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380234849912
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_right | LEFT",
+      "interface_plane_local_y_mm": -18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3823.992366926204,
+      "monoblock_volume_after_mm3": 3829.7110619220616,
+      "monoblock_volume_delta_mm3": 5.7186949958577316,
+      "monoblock_topology_after": {
+        "vertices": 1994,
+        "edges": 3303,
+        "faces": 1299,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.7110619220616
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 1,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21790,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3390,
+        "edges": 5298,
+        "faces": 1858,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.6839402681
+      },
+      "side_plate_topology_after": {
+        "vertices": 3509,
+        "edges": 5490,
+        "faces": 1917,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.380218708626
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 1,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13254,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850441,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.863265723741395,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    },
+    {
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_right | RIGHT",
+      "interface_plane_local_y_mm": 18.370937556028366,
+      "root_fillet_radius_mm": 0.402,
+      "root_fillet_segments": 4,
+      "root_perimeter_edges_beveled": 72,
+      "root_perimeter_edges_by_site": [
+        {
+          "site_index": 1,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 2,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 3,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 4,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 5,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 6,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 7,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 8,
+          "root_perimeter_edges": 8
+        },
+        {
+          "site_index": 9,
+          "root_perimeter_edges": 8
+        }
+      ],
+      "monoblock_volume_before_mm3": 3824.0022053962634,
+      "monoblock_volume_after_mm3": 3829.720897528058,
+      "monoblock_volume_delta_mm3": 5.7186921317943415,
+      "monoblock_topology_after": {
+        "vertices": 2019,
+        "edges": 3341,
+        "faces": 1314,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 3829.720897528058
+      },
+      "mortise_entry_reliefs_cut": 9,
+      "site3_local_corner_clip": [
+        {
+          "site_index": 3,
+          "corner_index": 2,
+          "corner_cutback_mm": 0.1,
+          "sample_pitch_mm": 0.025,
+          "polygon_vertex_count": 5
+        }
+      ],
+      "mortise_entry_relief_radial_length_mm": 6.104,
+      "mortise_entry_relief_tangential_width_mm": 4.104,
+      "mortise_entry_relief_depth_mm": 0.402,
+      "mortise_entry_relief_ring_face_samples_passed": 21794,
+      "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+      "minimum_outer_radial_ligament_mm": 5.022309420301923,
+      "minimum_inner_radial_ligament_mm": 12.222309420301919,
+      "side_plate_topology_before": {
+        "vertices": 3392,
+        "edges": 5303,
+        "faces": 1861,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13534.666279502975
+      },
+      "side_plate_topology_after": {
+        "vertices": 3503,
+        "edges": 5485,
+        "faces": 1920,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_volume_mm3": 13507.35017748806
+      },
+      "sites": [
+        {
+          "site_index": 1,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.9236168253871826,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 2,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.1461707997149118,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 3,
+          "local_corner_clip_applied": true,
+          "local_corner_index": 2,
+          "local_corner_cutback_mm": 0.1,
+          "mouth_relief_ring_samples_passed": 13258,
+          "minimum_counterbore_edge_gap_mm": 3.329769105850443,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 4,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.923616825387179,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 5,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430635,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 6,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.449778718652964,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 7,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 2.7430004999000284,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 8,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.232698655737477,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        },
+        {
+          "site_index": 9,
+          "local_corner_clip_applied": false,
+          "local_corner_index": null,
+          "local_corner_cutback_mm": 0.0,
+          "mouth_relief_ring_samples_passed": 1067,
+          "minimum_counterbore_edge_gap_mm": 3.0498219295430617,
+          "minimum_outer_radial_ligament_mm": 5.022309420301923,
+          "minimum_inner_radial_ligament_mm": 12.222309420301919
+        }
+      ]
+    }
+  ],
+  "authorizations": {
+    "root_fillet_geometry_created": true,
+    "matching_mortise_entry_reliefs_created": true,
+    "site3_local_corner_clip_created_on_all_16_interfaces": true,
+    "entry_relief_face_support_screen_passed": true,
+    "counterbore_clearance_screen_passed": true,
+    "radial_ligament_screen_passed": true,
+    "all_modified_meshes_closed_manifold_single_component": true,
+    "root_stress_concentration_validated": false,
+    "root_stress_capacity_validated": false,
+    "key_bearing_capacity_validated": false,
+    "side_plate_mortise_bearing_validated": false,
+    "fatigue_validated": false,
+    "joint_strength_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  },
+  "limitations": [
+    "This candidate changes geometry only; no stress concentration factor or material stress has been calculated.",
+    "The 0.402 mm root radius is an analyst-selected geometry sensitivity point, not a qualified design radius or manufacturing tolerance.",
+    "The shallow enlarged mortise mouth is a clearance relief, not a contact or strength feature; the main 5.3 x 3.3 mm mortise remains 1.2 mm deep.",
+    "A 0.10 mm local corner clip is an exploratory geometry adjustment for the nominal site-3 opening; it is not a positional tolerance or production allowance.",
+    "The site-3 local support screen uses a 0.025 mm grid; other sites use 0.10 mm. Discrete sampling does not prove continuous face support.",
+    "The 0.15 mm nominal main-mortise side clearance is retained below the shallow entry relief; fit, tolerance stack and actual engagement remain unqualified.",
+    "Boolean/manifold topology does not establish absence of all self-intersections, surface defects, stress concentrations, fatigue damage or manufacturing constraints.",
+    "No alloy, temper, certified allowable, drive torque ceiling or validated key load-sharing distribution is available.",
+    "No structural, manufacturing or loaded-operation release is authorized."
+  ],
+  "disposition": {
+    "candidate_accepted": false,
+    "independent_reopen_validation_status": "INDEPENDENT_REOPEN_VALIDATION_FAILED_MECANUM_SHEAR_KEY_SITE3_LOCAL_RELIEF_V1",
+    "reason": "The 0.10 mm site-3 clipback creates no independently ray-verified residual floor at the clipped corner on all 16 interfaces.",
+    "related_wall_thickness_audit": "simulation/results/compact_v2_mecanum_relief_local_plate_thickness_v1.json",
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}

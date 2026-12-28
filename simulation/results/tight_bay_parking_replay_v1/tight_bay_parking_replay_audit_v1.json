@@ -1,0 +1,58 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "both_passes_used_same_source_scene": true,
+    "both_scenario_checks_passed": true,
+    "identical_summary_json": true,
+    "identical_topdown_render": true,
+    "identical_trajectory_csv": true,
+    "same_sample_count_and_duration": true,
+    "source_scene_unchanged_during_both_passes": true,
+    "two_distinct_output_directories": true
+  },
+  "execution_strategy": "Each pass invokes run_scenario independently; each call loads a new MjModel and allocates a new MjData.",
+  "limitations": [
+    "Both passes replay the same prescribed kinematic reference path; no steering, force-driven dynamics or controller tracking is evaluated.",
+    "MuJoCo contact checks occur only at sampled states; no continuous collision detection between samples is claimed.",
+    "Byte-identical outputs establish deterministic software replay in this environment, not physical repeatability or safety.",
+    "The source MJCF is read-only; outputs are written only beneath the requested replay output directory."
+  ],
+  "pass_count": 2,
+  "passes": [
+    {
+      "artifact_sha256": {
+        "tight_bay_parking_summary_v1.json": "f4bade418728018a927b097919ad7d09bf32970cb21a1ebc14a44f50e34ff25c",
+        "tight_bay_parking_topdown_v1.png": "2f56566ad065c08df96e576032e69d32806fe02cc45aebac7f53ae691f93e55b",
+        "tight_bay_parking_trajectory_v1.csv": "a995ab18dac9caa4dcc911386b2d3581fbbae12e37e55947ad0aab9edae59bd2"
+      },
+      "fresh_mujoco_state": true,
+      "output_directory": "simulation/results/tight_bay_parking_replay_v1/pass_01",
+      "pass_id": "pass_01",
+      "path_duration_s": 76.7315877590663,
+      "sample_count": 1536,
+      "scenario_checks_passed": true,
+      "source_scene_sha256": "ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1"
+    },
+    {
+      "artifact_sha256": {
+        "tight_bay_parking_summary_v1.json": "f4bade418728018a927b097919ad7d09bf32970cb21a1ebc14a44f50e34ff25c",
+        "tight_bay_parking_topdown_v1.png": "2f56566ad065c08df96e576032e69d32806fe02cc45aebac7f53ae691f93e55b",
+        "tight_bay_parking_trajectory_v1.csv": "a995ab18dac9caa4dcc911386b2d3581fbbae12e37e55947ad0aab9edae59bd2"
+      },
+      "fresh_mujoco_state": true,
+      "output_directory": "simulation/results/tight_bay_parking_replay_v1/pass_02",
+      "pass_id": "pass_02",
+      "path_duration_s": 76.7315877590663,
+      "sample_count": 1536,
+      "scenario_checks_passed": true,
+      "source_scene_sha256": "ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1"
+    }
+  ],
+  "sample_period_s": 0.05,
+  "scenario": "tight_north_bay_slow_forward_parking_replay_audit_v1",
+  "schema_version": 1,
+  "source_scene": "simulation/worlds/parking_surface_scene_v1.xml",
+  "source_scene_sha256_after": "ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1",
+  "source_scene_sha256_before": "ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1",
+  "status": "TWO_FRESH_KINEMATIC_RUNS_COMPARED_NOT_DYNAMIC_VEHICLE_VALIDATION"
+}

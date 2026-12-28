@@ -1,0 +1,363 @@
+{
+  "all_checks_passed": true,
+  "audit_id": "PARKING_MARKINGS_AND_PEDESTRIAN_ZONES_V1",
+  "checks": {
+    "all_painted_markings_are_noncollidable": true,
+    "crosswalk_fits_inside_circulation_aisle": true,
+    "four_directional_arrows_with_two_heads_each": true,
+    "four_protective_bollards_present": true,
+    "four_zebra_crossing_stripes": true,
+    "fourteen_stalls_two_boundary_lines_each": true,
+    "one_vacant_stall_has_no_wheel_stop": true,
+    "scene_generator_marking_checks_passed": true,
+    "sidewalk_surfaces_remain_collision_enabled": true,
+    "sidewalks_separated_from_parking_stall_envelopes": true,
+    "thirteen_wheel_stops_for_occupied_stalls": true,
+    "three_lane_dashes": true,
+    "two_pedestrian_placeholders_inside_north_sidewalk": true,
+    "two_pedestrian_zone_descriptors_present": true,
+    "two_protected_sidewalk_surfaces": true,
+    "two_stop_bars_frame_crossing": true,
+    "wheel_stops_remain_physical_scene_obstacles": true
+  },
+  "collision_policy": {
+    "furniture": "visual only; collision disabled",
+    "sidewalk_surfaces": "collision enabled",
+    "visual_painted_markings": "contype=0, conaffinity=0",
+    "wheel_stops": "collision enabled as scene obstacles"
+  },
+  "counts": {
+    "bollards": 4,
+    "crossing_stop_bars": 2,
+    "crosswalk_stripes": 4,
+    "curbs": 2,
+    "directional_arrow_heads": 8,
+    "directional_arrow_stems": 4,
+    "lane_dashes": 3,
+    "parking_stall_lines": 28,
+    "pedestrian_bodies": 2,
+    "pedestrian_sidewalks": 2,
+    "wheel_stops": 13
+  },
+  "layout_config": "simulation/scenarios/parking_layout_v1.json",
+  "layout_config_sha256": "12fe797b26bc771a03d97a48f540c908cc0a361dbde1c9759b6bbf7e39d83df3",
+  "limitations": [
+    "This audit checks the generated static reference scene and its named geometries, not civil-engineering installation quality.",
+    "No local parking, fire-lane, accessibility, tactile-surface or road-marking regulation has been assessed.",
+    "No real-site survey, drainage, slope, lighting photometry or pedestrian behaviour is validated here.",
+    "The two pedestrian bodies are static placeholders; animation and interaction remain governed by ENV-06.",
+    "The audit does not prove that a physical vehicle or robot detects or obeys painted markings."
+  ],
+  "measured_scene_bounds_m": {
+    "circulation_aisle_y": [
+      -4.8,
+      1.2000000000000002
+    ],
+    "crosswalk_y": [
+      -4.58,
+      0.9799999999999998
+    ],
+    "north_sidewalk_y": [
+      6.7299999999999995,
+      8.37
+    ],
+    "north_stall_far_edge_y": 6.2,
+    "south_sidewalk_y": [
+      -11.34,
+      -9.899999999999999
+    ],
+    "south_stall_far_edge_y": -9.8
+  },
+  "mujoco_version": "4.1.0",
+  "parking": {
+    "approx_lateral_clearance_to_stall_lines_m": 0.33699999999999997,
+    "approx_longitudinal_clearance_each_end_m": 0.16199999999999992,
+    "circulation_aisle_width_m": 6.0,
+    "clear_width_m": 2.5,
+    "depth_m": 5.0,
+    "north_row_empty_slot_x_m": 0.0,
+    "north_row_occupied": 6,
+    "north_row_y_m": 3.7,
+    "south_row_occupied": 7,
+    "south_row_y_m": -7.3,
+    "stall_centers_x_m": [
+      -7.65,
+      -5.1,
+      -2.55,
+      0.0,
+      2.55,
+      5.1,
+      7.65
+    ],
+    "stall_pitch_m": 2.55,
+    "total_empty": 1,
+    "total_occupied": 13,
+    "total_stalls": 14
+  },
+  "pedestrian_zones": [
+    "north sidewalk y=6.73..8.37 m",
+    "south sidewalk y=-11.34..-9.90 m"
+  ],
+  "scene_counts": {
+    "bodies": 17,
+    "cameras": 4,
+    "geoms": 580,
+    "meshes": 9
+  },
+  "schema_version": 1,
+  "source_scene": "simulation/worlds/parking_surface_scene_v1.xml",
+  "source_scene_sha256": "6fef5494c8c8e2970c34a0a58af0773b09cb64a582a51c2b96953dd87eb001c5",
+  "status": "STATIC_SCENE_MARKINGS_AND_WALKWAY_GEOMETRY_AUDITED_NOT_CODE_OR_ACCESSIBILITY_CERTIFICATION",
+  "visual_marking_collision_masks": {
+    "crossing_stop_bar_east": [
+      0,
+      0
+    ],
+    "crossing_stop_bar_west": [
+      0,
+      0
+    ],
+    "crosswalk_65": [
+      0,
+      0
+    ],
+    "crosswalk_66": [
+      0,
+      0
+    ],
+    "crosswalk_67": [
+      0,
+      0
+    ],
+    "crosswalk_68": [
+      0,
+      0
+    ],
+    "flow_arrow_head_-3.5_-1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_-3.5_1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_-7.6_-1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_-7.6_1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_1.5_-1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_1.5_1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_5.8_-1": [
+      0,
+      0
+    ],
+    "flow_arrow_head_5.8_1": [
+      0,
+      0
+    ],
+    "flow_arrow_stem_-3.5": [
+      0,
+      0
+    ],
+    "flow_arrow_stem_-7.6": [
+      0,
+      0
+    ],
+    "flow_arrow_stem_1.5": [
+      0,
+      0
+    ],
+    "flow_arrow_stem_5.8": [
+      0,
+      0
+    ],
+    "lane_dash_-1.5": [
+      0,
+      0
+    ],
+    "lane_dash_-5.8": [
+      0,
+      0
+    ],
+    "lane_dash_3.0": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_0_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_0_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_1_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_1_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_2_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_2_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_3_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_3_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_4_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_4_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_5_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_5_R": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_6_L": [
+      0,
+      0
+    ],
+    "stall_line_-7.3_6_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_0_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_0_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_1_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_1_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_2_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_2_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_3_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_3_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_4_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_4_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_5_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_5_R": [
+      0,
+      0
+    ],
+    "stall_line_3.7_6_L": [
+      0,
+      0
+    ],
+    "stall_line_3.7_6_R": [
+      0,
+      0
+    ]
+  },
+  "wheel_stop_collision_masks": {
+    "wheel_stop_-7.3_0": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_1": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_2": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_3": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_4": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_5": [
+      1,
+      1
+    ],
+    "wheel_stop_-7.3_6": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_0": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_1": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_2": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_4": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_5": [
+      1,
+      1
+    ],
+    "wheel_stop_3.7_6": [
+      1,
+      1
+    ]
+  }
+}

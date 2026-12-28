@@ -1,0 +1,73 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "compiled_dimensions_match_mm_to_m_scale": true,
+    "one_named_mesh_compiled_in_mujoco": true,
+    "rgb_render_written": true,
+    "source_stl_unchanged": true,
+    "stl_contains_surface_triangles": true,
+    "visual_geom_has_no_collision_masks": true
+  },
+  "compiled_mesh_bounds_in_mujoco_principal_frame_m": [
+    [
+      -0.04094231128692627,
+      -0.19200000166893005,
+      -0.3100000023841858
+    ],
+    [
+      0.04905768856406212,
+      0.19200000166893005,
+      0.3100000023841858
+    ]
+  ],
+  "compiled_mesh_dimensions_m": [
+    0.08999999985098839,
+    0.3840000033378601,
+    0.6200000047683716
+  ],
+  "compiled_mesh_vertex_count": 1472,
+  "limitations": [
+    "This probe imports one exported robot STL as a visual-only MuJoCo mesh; collision masks are disabled.",
+    "The STL is a triangulated CAD export; analytic CAD surfaces and mechanical dimensions are not reconstructed.",
+    "The compiled mesh may use a principal-inertia coordinate frame internally; the render uses MuJoCo's compiled geometry transform.",
+    "No contact, dynamics, load, mobility, actuator or physical validation is performed.",
+    "MuJoCo output is MJCF plus a rendered image; this is not a reverse export of a MuJoCo model to editable CAD or glTF."
+  ],
+  "mjcf_mesh_scale": [
+    0.001,
+    0.001,
+    0.001
+  ],
+  "mjcf_path": "cad_robot_stl_import_probe_v1.xml",
+  "mjcf_sha256": "ef15fb31888c24339a0e8b05075071762ebd4794b714f2c44ea746cdf36f363f",
+  "mujoco_version": "4.1.0",
+  "pipeline": "cad_stl_mm_to_mujoco_mjcf_mesh_to_python_rgb_render_v1",
+  "render": {
+    "height_px": 720,
+    "nonzero_pixel_count": 2165535,
+    "rgb_path": "cad_robot_mujoco_preview_v1.png",
+    "rgb_sha256": "0093d4b6b29aaf0fbc48e4f3e7a22bfa541a60e13df1fdef068f84012599addd",
+    "width_px": 1280
+  },
+  "schema_version": 1,
+  "source_bounds_mm": [
+    -310.0,
+    310.0,
+    -192.0,
+    192.0,
+    0.0,
+    90.0
+  ],
+  "source_dimensions_mm": [
+    620.0,
+    384.0,
+    90.0
+  ],
+  "source_stl": "cad/exports/robot/parking_robot_compact_v2_retracted.stl",
+  "source_stl_sha256_after": "4b27d727b93dfabfcc46fbde7016153cd7c6d64a5b9af2edb77348018bb1fda2",
+  "source_stl_sha256_before": "4b27d727b93dfabfcc46fbde7016153cd7c6d64a5b9af2edb77348018bb1fda2",
+  "source_triangle_count": 2752,
+  "source_units": "mm",
+  "source_vertex_count": 1472,
+  "status": "VISUAL_IMPORT_AND_RENDER_PROBE_NOT_MECHANICAL_OR_COLLISION_VALIDATION"
+}

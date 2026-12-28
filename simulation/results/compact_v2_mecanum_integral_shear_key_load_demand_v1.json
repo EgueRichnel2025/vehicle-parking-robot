@@ -1,0 +1,208 @@
+{
+  "audit": "compact_v2_mecanum_integral_shear_key_load_demand_v1",
+  "status": "PARAMETRIC_POSITIVE_KEY_LOAD_DEMAND_ONLY_NOT_STRENGTH",
+  "sources": {
+    "torque_demand": "simulation/results/compact_v2_mecanum_captive_nut_torque_only_fastener_group_screen_v1.json",
+    "key_candidate_geometry": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1.json",
+    "independent_key_candidate_validation": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1_validation.json"
+  },
+  "baseline": {
+    "nominal_mission_peak_wheel_output_torque_nm": 3.854965386612314,
+    "wheel_output_torque_limit_configured": false,
+    "key_count_per_interface": 9,
+    "key_pitch_radius_mm": 35.0,
+    "torque_interpretation": "Nominal closed-loop simulated traction-demand torque only; not a motor/reducer stall torque, rated torque limit or verified upper bound.",
+    "clearance_interpretation": "The 0.15 mm per-side mortise clearance means keys engage after relative motion takes up fit clearance; equal engagement is not guaranteed."
+  },
+  "geometry_and_idealized_sections": {
+    "key_radial_length_mm": 5.0,
+    "key_tangential_width_mm": 3.0,
+    "key_projection_mm": 1.0,
+    "nominal_flank_bearing_area_mm2": 5.0,
+    "nominal_root_shear_area_mm2": 15.0,
+    "rectangular_root_section_modulus_mm3": 7.5,
+    "load_resultant_offset_from_root_mm": 0.5
+  },
+  "method": {
+    "torque_equilibrium": "T = n_engaged * F_key * r_key",
+    "per_key_force": "F_key = T / (n_engaged * r_key)",
+    "average_flank_pressure": "p_avg = F_key / (key_radial_length * key_projection)",
+    "average_root_direct_shear": "tau_avg = F_key / (key_radial_length * key_tangential_width)",
+    "simple_root_bending_proxy": "M_root = F_key * (key_projection / 2); sigma_b = M_root / (key_radial_length * key_tangential_width^2 / 6)",
+    "units": "N, mm, N/mm^2 (MPa), N*mm"
+  },
+  "scenario_axes": {
+    "torque_multipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "engaged_key_counts": [
+      1,
+      2,
+      4,
+      9
+    ],
+    "all_shares_assumed_equal_within_each_engagement_case": true,
+    "warning": "Engaged-key counts and equal sharing are sensitivity assumptions. They do not model tolerance stack-up, elastic load redistribution, flank contact concentration or backlash impact."
+  },
+  "scenarios": [
+    {
+      "torque_multiplier": 1.0,
+      "applied_wheel_output_torque_nm": 3.854965386612314,
+      "assumed_key_engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_projected_flank_pressure_mpa": 22.02837363778465,
+          "average_root_direct_shear_mpa": 7.342791212594884,
+          "simple_root_bending_proxy_mpa": 7.342791212594884,
+          "root_bending_moment_per_key_nmm": 55.07093409446163,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_projected_flank_pressure_mpa": 11.014186818892325,
+          "average_root_direct_shear_mpa": 3.671395606297442,
+          "simple_root_bending_proxy_mpa": 3.671395606297442,
+          "root_bending_moment_per_key_nmm": 27.535467047230814,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 27.535467047230814,
+          "average_projected_flank_pressure_mpa": 5.5070934094461625,
+          "average_root_direct_shear_mpa": 1.835697803148721,
+          "simple_root_bending_proxy_mpa": 1.835697803148721,
+          "root_bending_moment_per_key_nmm": 13.767733523615407,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 12.237985354324806,
+          "average_projected_flank_pressure_mpa": 2.447597070864961,
+          "average_root_direct_shear_mpa": 0.8158656902883205,
+          "simple_root_bending_proxy_mpa": 0.8158656902883205,
+          "root_bending_moment_per_key_nmm": 6.118992677162403,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 1.5,
+      "applied_wheel_output_torque_nm": 5.782448079918471,
+      "assumed_key_engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 165.2128022833849,
+          "average_projected_flank_pressure_mpa": 33.04256045667698,
+          "average_root_direct_shear_mpa": 11.014186818892325,
+          "simple_root_bending_proxy_mpa": 11.014186818892325,
+          "root_bending_moment_per_key_nmm": 82.60640114169244,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 82.60640114169244,
+          "average_projected_flank_pressure_mpa": 16.52128022833849,
+          "average_root_direct_shear_mpa": 5.5070934094461625,
+          "simple_root_bending_proxy_mpa": 5.5070934094461625,
+          "root_bending_moment_per_key_nmm": 41.30320057084622,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 41.30320057084622,
+          "average_projected_flank_pressure_mpa": 8.260640114169245,
+          "average_root_direct_shear_mpa": 2.7535467047230813,
+          "simple_root_bending_proxy_mpa": 2.7535467047230813,
+          "root_bending_moment_per_key_nmm": 20.65160028542311,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 18.35697803148721,
+          "average_projected_flank_pressure_mpa": 3.671395606297442,
+          "average_root_direct_shear_mpa": 1.2237985354324805,
+          "simple_root_bending_proxy_mpa": 1.2237985354324805,
+          "root_bending_moment_per_key_nmm": 9.178489015743605,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        }
+      ]
+    },
+    {
+      "torque_multiplier": 2.0,
+      "applied_wheel_output_torque_nm": 7.709930773224628,
+      "assumed_key_engagement_cases": [
+        {
+          "keys_assumed_engaged": 1,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 220.2837363778465,
+          "average_projected_flank_pressure_mpa": 44.0567472755693,
+          "average_root_direct_shear_mpa": 14.685582425189768,
+          "simple_root_bending_proxy_mpa": 14.685582425189768,
+          "root_bending_moment_per_key_nmm": 110.14186818892325,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 2,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 110.14186818892325,
+          "average_projected_flank_pressure_mpa": 22.02837363778465,
+          "average_root_direct_shear_mpa": 7.342791212594884,
+          "simple_root_bending_proxy_mpa": 7.342791212594884,
+          "root_bending_moment_per_key_nmm": 55.07093409446163,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 4,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 55.07093409446163,
+          "average_projected_flank_pressure_mpa": 11.014186818892325,
+          "average_root_direct_shear_mpa": 3.671395606297442,
+          "simple_root_bending_proxy_mpa": 3.671395606297442,
+          "root_bending_moment_per_key_nmm": 27.535467047230814,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        },
+        {
+          "keys_assumed_engaged": 9,
+          "equal_share_assumption": true,
+          "tangential_force_per_key_n": 24.475970708649612,
+          "average_projected_flank_pressure_mpa": 4.895194141729922,
+          "average_root_direct_shear_mpa": 1.631731380576641,
+          "simple_root_bending_proxy_mpa": 1.631731380576641,
+          "root_bending_moment_per_key_nmm": 12.237985354324806,
+          "interpretation": "Idealized equal sharing across the stated engaged-key count; not a capacity or peak-stress result."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The upstream wheel torque is a nominal-mission simulated demand and is not an established upper-bound torque.",
+    "No simultaneous translation force, vertical wheel reaction, lateral load, prying or bending interaction is included.",
+    "Average flank pressure assumes the full projected flank area is uniformly loaded; local edge pressure can be higher.",
+    "Root shear and bending are simple rectangular-section proxies with no fillet or stress concentration factor.",
+    "No material, yield strength, fatigue allowable, wear limit, safety factor or duty cycle is selected.",
+    "Key load sharing is not solved; fit clearance can cause only a subset of keys to engage initially.",
+    "No key bearing capacity, root strength, joint strength, structural release or loaded-operation authorization is provided."
+  ],
+  "authorizations": {
+    "key_load_demand_sensitivity_completed": true,
+    "key_bearing_capacity_validated": false,
+    "key_root_strength_validated": false,
+    "fatigue_validated": false,
+    "joint_strength_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}

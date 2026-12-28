@@ -1,0 +1,1185 @@
+{
+  "audit": "compact_v2_mecanum_flipped_drive_and_base_anchor_feasibility_v1",
+  "status": "FLIPPED_FASTENER_ARCHITECTURE_REQUIRES_GEOMETRY_REDESIGN",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_through_fastener_envelope_candidate_v1.blend",
+  "reference_sites": "simulation/results/compact_v2_mecanum_monoblock_attachment_zone_reference_centres_v1.csv",
+  "counts": {
+    "interfaces": 16,
+    "fastening_sites": 144,
+    "driver_bit_ray_samples": 1872,
+    "driver_bit_ray_hits": 0,
+    "sites_with_all_driver_bit_rays_clear": 144,
+    "sites_with_outboard_head_clear_of_rollers": 144,
+    "outboard_head_to_roller_collision_sites": 0,
+    "head_to_roller_surface_overlap_pairs": 0,
+    "sites_with_base_intersection": 46,
+    "sites_with_8mm_nominal_blind_anchor_depth": 46
+  },
+  "dimensions": {
+    "counterbore_diameter_mm": 8.4,
+    "counterbore_depth_mm": 0.75,
+    "residual_side_plate_floor_mm": 2.25,
+    "head_diameter_mm": 8.0,
+    "head_thickness_mm": 1.0,
+    "head_projection_mm": 0.25,
+    "hypothetical_bit_across_flats_mm": 2.8,
+    "hypothetical_bit_circumradius_mm": 1.6165807537309522,
+    "axial_tool_corridor_mm": 15.0,
+    "nominal_base_anchor_depth_target_mm": 8.0
+  },
+  "method": {
+    "driver_bit": "One centre ray plus12 rays at the circumscribed radius of a2.8 mm across-flats bit, cast15 mm vehicle-outboard from each side-plate outboard face.",
+    "head_collision": "64-segment cylindrical \u00d88x1 mm head envelope seated in a \u00d88.4x0.75 mm counterbore cut into the outboard side-plate face; BVH overlap against the matching wheel's nine roller meshes.",
+    "base_anchor": "Centreline ray from each cap inboard face through the actual base CAD mesh; records near-side hit and second/far-side surface to screen for at least8 mm of nominal blind-anchor substrate.",
+    "replacement_geometry_excluded_from_tool_tree": [
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 09",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 01",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 02",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 03",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 04",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 05",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 06",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 07",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 08",
+      "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_left | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | front_right | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_left | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Front | rear_right | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_left | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | front_right | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_left | RIGHT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | LEFT | SITE 09",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 01",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 02",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 03",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 04",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 05",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 06",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 07",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 08",
+      "MECANUM_THROUGH_FASTENER_ENVELOPE | Rear | rear_right | RIGHT | SITE 09"
+    ],
+    "limitations": [
+      "No scene geometry is modified by this audit.",
+      "The hypothetical head, counterbore and tool-bit dimensions are packaging assumptions only.",
+      "The bit corridor is a discrete ray screen, not a continuous swept-solid or full driver-body clearance proof.",
+      "The roller overlap test checks head solid against roller surfaces only; the planned side-plate counterbore is intentional and not Boolean-cut in this audit.",
+      "A base ray path through solid material is not a thread design, tapped-hole validation, material allowable or joint-capacity proof.",
+      "No fastener standard, thread, material, torque, preload, fatigue capacity or manufacturing release is selected."
+    ]
+  },
+  "interfaces": [
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 5
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 5
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "LEFT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 0
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "fastening_sites": 9,
+      "driver_bit_ray_samples": 117,
+      "driver_bit_ray_hits": 0,
+      "head_to_roller_collision_sites": 0,
+      "nominal_8mm_base_anchor_sites": 6
+    }
+  ],
+  "tool_blockers": [],
+  "head_roller_collisions": [],
+  "base_anchor_pass_sites": [
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 1,
+      "first_base_hit_from_cap_face_mm": 0.37905564638786016,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 4,
+      "second_hit_face_index": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 2,
+      "first_base_hit_from_cap_face_mm": 0.37904985472559927,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 4,
+      "second_hit_face_index": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.3790545986499637,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 4,
+      "second_hit_face_index": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790440630633384,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.37904799208045004,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.37905241586267946,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 4,
+      "second_hit_face_index": 6
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 1,
+      "first_base_hit_from_cap_face_mm": 0.3790375729091465,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 42,
+      "second_hit_face_index": 40
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 2,
+      "first_base_hit_from_cap_face_mm": 0.3790433645714074,
+      "base_exit_from_first_hit_mm": 40.00002782464028,
+      "base_path_length_mm": 40.00002782464028,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 42,
+      "second_hit_face_index": 40
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.37903862064704297,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 42,
+      "second_hit_face_index": 40
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790490980260074,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.37904522721655665,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.3790408034343272,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 42,
+      "second_hit_face_index": 40
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 3,
+      "first_base_hit_from_cap_face_mm": 0.3790605940390378,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.3790617290884256,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.37906303876079617,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.3790639409795403,
+      "base_exit_from_first_hit_mm": 40.00001664876938,
+      "base_path_length_mm": 40.00001664876938,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 7,
+      "first_base_hit_from_cap_face_mm": 0.37906001196242867,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 5,
+      "second_hit_face_index": 7
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 3,
+      "first_base_hit_from_cap_face_mm": 0.3790624275803566,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.37906129253096876,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790599246509373,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.3790590515360236,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 7,
+      "first_base_hit_from_cap_face_mm": 0.37906298055313525,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Front",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.3790591679513454,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 43,
+      "second_hit_face_index": 41
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 1,
+      "first_base_hit_from_cap_face_mm": 0.37905564638786016,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 100,
+      "second_hit_face_index": 102
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 2,
+      "first_base_hit_from_cap_face_mm": 0.37904985472559927,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 100,
+      "second_hit_face_index": 102
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.3790545986499637,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 100,
+      "second_hit_face_index": 102
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790440630633384,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.37904799208045004,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_left",
+        "LEFT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.37905241586267946,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 100,
+      "second_hit_face_index": 102
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 1,
+      "first_base_hit_from_cap_face_mm": 0.3790375729091465,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 138,
+      "second_hit_face_index": 136
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 2,
+      "first_base_hit_from_cap_face_mm": 0.3790433645714074,
+      "base_exit_from_first_hit_mm": 40.00002782464028,
+      "base_path_length_mm": 40.00002782464028,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 138,
+      "second_hit_face_index": 136
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.37903862064704297,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 138,
+      "second_hit_face_index": 136
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790490980260074,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.37904522721655665,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "front_right",
+        "RIGHT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.3790408034343272,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 138,
+      "second_hit_face_index": 136
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 3,
+      "first_base_hit_from_cap_face_mm": 0.3790605940390378,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.3790617290884256,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.37906303876079617,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.3790639409795403,
+      "base_exit_from_first_hit_mm": 40.00001664876938,
+      "base_path_length_mm": 40.00001664876938,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_left",
+        "LEFT"
+      ],
+      "site_index": 7,
+      "first_base_hit_from_cap_face_mm": 0.37906001196242867,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 101,
+      "second_hit_face_index": 103
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 3,
+      "first_base_hit_from_cap_face_mm": 0.3790624275803566,
+      "base_exit_from_first_hit_mm": 40.00001292347908,
+      "base_path_length_mm": 40.00001292347908,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 4,
+      "first_base_hit_from_cap_face_mm": 0.37906129253096876,
+      "base_exit_from_first_hit_mm": 40.00002037405968,
+      "base_path_length_mm": 40.00002037405968,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 5,
+      "first_base_hit_from_cap_face_mm": 0.3790599246509373,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 6,
+      "first_base_hit_from_cap_face_mm": 0.3790590515360236,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 7,
+      "first_base_hit_from_cap_face_mm": 0.37906298055313525,
+      "base_exit_from_first_hit_mm": 40.000009198188785,
+      "base_path_length_mm": 40.000009198188785,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    },
+    {
+      "interface": [
+        "Rear",
+        "rear_right",
+        "RIGHT"
+      ],
+      "site_index": 9,
+      "first_base_hit_from_cap_face_mm": 0.3790591679513454,
+      "base_exit_from_first_hit_mm": 40.00002409934998,
+      "base_path_length_mm": 40.00002409934998,
+      "has_8mm_nominal_blind_anchor_depth": true,
+      "first_hit_face_index": 139,
+      "second_hit_face_index": 137
+    }
+  ],
+  "authorizations": {
+    "fastener_standard_selected": false,
+    "thread_defined": false,
+    "material_selected": false,
+    "preload_defined": false,
+    "drive_tool_selected": false,
+    "joint_capacity_validated": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

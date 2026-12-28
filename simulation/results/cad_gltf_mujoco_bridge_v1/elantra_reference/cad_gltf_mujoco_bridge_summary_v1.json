@@ -1,0 +1,83 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "compiled_dimensions_match_source_mm_to_m_with_10mm_aabb_tolerance": true,
+    "gltf_source_unchanged": true,
+    "mesh_compiled_in_mujoco": true,
+    "multiple_scene_actors_imported": true,
+    "rgb_render_written": true,
+    "triangle_mesh_exported": true,
+    "visual_geom_collision_disabled": true
+  },
+  "limitations": [
+    "glTF actor meshes are flattened into one derived STL; scene hierarchy, names, materials and animation are not preserved in MJCF.",
+    "Millimetres are an explicit project convention for this selected CAD export, not a unit inferred from glTF metadata.",
+    "The imported mesh is visual-only; no collision geometry, contact, dynamics, load or mechanical validation is performed.",
+    "The 10 mm dimension-screen tolerance covers axis-aligned bounding-box changes after MuJoCo principal-frame reorientation; it is not a dimensional or manufacturing tolerance.",
+    "This bridge does not reconstruct editable parametric CAD or export MuJoCo state back to CAD/glTF."
+  ],
+  "merged_stl": {
+    "bounds": [
+      -2338.0,
+      2338.0,
+      -912.5,
+      912.5,
+      0.0,
+      1415.0
+    ],
+    "dimensions": [
+      4676.0,
+      1825.0,
+      1415.0
+    ],
+    "path": "cad_gltf_scene_merged_v1.stl",
+    "sha256": "f3b6367c5031ffc2a9dcc61dd6e092de65a5dc60566cf0bc7d596db5c1bd5f37",
+    "triangle_count": 4748
+  },
+  "mjcf": {
+    "compiled_dimensions_m": [
+      1.4221338033676147,
+      1.8250000476837158,
+      4.677143096923828
+    ],
+    "mesh_scale": [
+      0.001,
+      0.001,
+      0.001
+    ],
+    "path": "cad_gltf_scene_mujoco_probe_v1.xml",
+    "sha256": "6f21f81687dc1b104d96769b78c412596d6bd77f6adbeb4f78a29077c71f6056"
+  },
+  "mujoco_version": "4.1.0",
+  "render": {
+    "height_px": 480,
+    "path": "cad_gltf_scene_mujoco_rgb_v1.png",
+    "sha256": "3141f04264da604875b2eac8043f45a5867eb34cc6624818fc9e53865c2f705f",
+    "width_px": 640
+  },
+  "scene": {
+    "actor_count": 31,
+    "cell_count_before_merge": 4748,
+    "point_count_before_merge": 4904,
+    "scene_bounds_source_units": [
+      -2338.0,
+      2338.0,
+      -912.5,
+      912.5,
+      0.0,
+      1415.0
+    ],
+    "scene_dimensions_source_units": [
+      4676.0,
+      1825.0,
+      1415.0
+    ]
+  },
+  "schema_version": 1,
+  "source_gltf": "cad/exports/vehicle/elantra_se_2025_reference_envelope.gltf",
+  "source_gltf_sha256_after": "462200caae69dbbc03f8e237dcda083562732a48bd53aaee84a07a843ed1f22c",
+  "source_gltf_sha256_before": "462200caae69dbbc03f8e237dcda083562732a48bd53aaee84a07a843ed1f22c",
+  "source_units_assumed": "mm; verified only by comparison with exported envelope dimensions, not embedded glTF metadata",
+  "status": "GLTF_SCENE_TO_VISUAL_ONLY_MUJOCO_RGB_BRIDGE_AUDIT",
+  "vtk_version": "9.5.2"
+}

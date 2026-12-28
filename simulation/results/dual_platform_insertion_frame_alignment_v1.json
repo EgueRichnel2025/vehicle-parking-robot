@@ -1,0 +1,2050 @@
+{
+  "all_checks_passed": true,
+  "cad_candidate_rear_yaw_replay": {
+    "all_four_tyres_have_six_final_roller_contacts": true,
+    "configuration": "cad_candidate_rear_yaw_pi",
+    "conservative_continuous_proxy_swept_volume_screen": {
+      "articulated_geom_radius_record_count": 56,
+      "articulated_radius_bound_verified": true,
+      "certificate_logic": "For each pair and interval, d(midpoint) - V_pair(interval) * interval_width/2 is a lower bound on signed separation throughout the interval. V_pair(interval) uses exact maxima of the analytic smoothstep derivative over that interval. Positive intervals are certified; intervals with a positive bound at or below the refinement target are further bisected when possible. A nonpositive bound at the subdivision limit is unresolved, not a pass.",
+      "certified_interval_count": 366384,
+      "distance_evaluation_count": 366768,
+      "duration_s": 12.0,
+      "first_observed_collisions": [],
+      "first_unresolved_intervals": [],
+      "initial_interval_count_per_pair": 120,
+      "initial_interval_width_s": 0.1,
+      "intended_roller_tyre_pairs_excluded": 24,
+      "limitations": [
+        "The bound applies only to the collision geometries and analytic kinematic motion in this MuJoCo proxy scene; it is not a certificate for the detailed 508-mesh CAD assembly or OEM underbody geometry.",
+        "The articulated radius bound is set to 1.0 m, exceeding the modeled arm/support/roller envelope; the speed bound includes root translation, maximum wrapped hinge rate, telescopic slide rate, and the changing main-arm box centre and half-size.",
+        "The vehicle and underbody proxy geoms are static in this replay. Moving obstacles, suspension travel, tyre deformation, floor uncertainty, actuator dynamics and physical tolerances are not included.",
+        "Only the 24 designated roller-to-own-tyre pairs (six per tyre) are excluded; the other 72 cross-tyre roller pairs remain included and checked."
+      ],
+      "max_articulated_geom_radius_records": [
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_F01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        }
+      ],
+      "max_subdivision_depth": 12,
+      "maximum_subdivision_depth_reached": 1,
+      "measured_max_articulated_geom_radius_upper_bound_m": 0.7895027586248086,
+      "method": "ADAPTIVE_MIDPOINT_SIGNED_DISTANCE_WITH_LIPSCHITZ_HAUSDORFF_MOTION_BOUND",
+      "minimum_conservative_interval_lower_bound_mm": 5.085795,
+      "minimum_lower_bound_witness": {
+        "interval_s": [
+          7.4,
+          7.5
+        ],
+        "lower_bound_mm": 5.085795,
+        "midpoint_distance_mm": 94.785342,
+        "midpoint_time_s": 7.45,
+        "motion_bound_mm": 89.699547,
+        "obstacle_geom": "underbody_front_subframe_center_brace_1",
+        "robot_geom": "robot_F01_arm_-1_-1_roller_2",
+        "subdivision_depth": 0
+      },
+      "minimum_sampled_signed_distance_mm": 15.945942,
+      "motion_rate_bounds": {
+        "global_base_robot_geom_point_speed_m_s": 0.7446428571428575,
+        "global_max_articulated_robot_geom_point_speed_m_s": 2.9623370155323694,
+        "interval_local_smoothstep_derivative_bounds": true,
+        "interval_speed_bound_cache_entry_count": 144,
+        "max_arm_box_centre_plus_extent_change_m_s": 0.17867647058823527,
+        "max_arm_progress_angular_speed_rad_s": 1.7324959486708418,
+        "max_articulated_radius_from_hinge_axis_m": 1.0,
+        "max_root_translation_m_s": 0.7446428571428575,
+        "max_slide_translation_m_s": 0.3065217391304347,
+        "smoothstep_max_derivative": 1.875
+      },
+      "observed_collision_count": 0,
+      "passed": true,
+      "refinement_target_lower_bound_mm": 5.0,
+      "refinement_target_unmet_but_positive_interval_count": 0,
+      "robot_collision_geom_count": 58,
+      "robot_obstacle_pair_count_excluding_intended_roller_tyre": 3050,
+      "scope": "Every time in [0, duration] for the collision-enabled robot geoms against the static vehicle/underbody proxy geoms, excluding intended roller-to-tyre engagement pairs.",
+      "status": "CONSERVATIVE_CONTINUOUS_CLEARANCE_BOUND_PASSES_FOR_SIMPLIFIED_MUJOCO_PROXIES",
+      "subdivided_interval_count": 384,
+      "unintended_roller_tyre_pairs_included": 72,
+      "unresolved_interval_count": 0,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
+    "contact_samples_1hz": [
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 0,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 0.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 180,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 1.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 360,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 2.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 540,
+        "stage_code": "INSERTION",
+        "time_s": 3.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 720,
+        "stage_code": "INSERTION",
+        "time_s": 4.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 900,
+        "stage_code": "INSERTION",
+        "time_s": 5.0
+      },
+      {
+        "concurrent_contact_pairs": 312,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1080,
+        "stage_code": "INSERTED",
+        "time_s": 6.0
+      },
+      {
+        "concurrent_contact_pairs": 320,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1260,
+        "stage_code": "ARM_SWING",
+        "time_s": 7.0
+      },
+      {
+        "concurrent_contact_pairs": 64,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1440,
+        "stage_code": "ARM_SWING",
+        "time_s": 8.0
+      },
+      {
+        "concurrent_contact_pairs": 56,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1620,
+        "stage_code": "TELESCOPING",
+        "time_s": 9.0
+      },
+      {
+        "concurrent_contact_pairs": 24,
+        "contacts_per_tyre": {
+          "front_left": 4,
+          "front_right": 4,
+          "rear_left": 4,
+          "rear_right": 4
+        },
+        "sample_index": 1800,
+        "stage_code": "TELESCOPING",
+        "time_s": 10.0
+      },
+      {
+        "concurrent_contact_pairs": 32,
+        "contacts_per_tyre": {
+          "front_left": 6,
+          "front_right": 6,
+          "rear_left": 6,
+          "rear_right": 6
+        },
+        "sample_index": 1980,
+        "stage_code": "CONTACT",
+        "time_s": 11.0
+      },
+      {
+        "concurrent_contact_pairs": 32,
+        "contacts_per_tyre": {
+          "front_left": 6,
+          "front_right": 6,
+          "rear_left": 6,
+          "rear_right": 6
+        },
+        "sample_index": 2160,
+        "stage_code": "CONTACT",
+        "time_s": 12.0
+      }
+    ],
+    "dense_contact_sampling_hz": 180.0,
+    "dense_sampled_configurations": 2161,
+    "distance_query": {
+      "distance_pair_evaluation_count_per_sample_average": 3050.0,
+      "distance_pair_evaluation_count_total": 369050,
+      "intended_roller_tyre_pairs_excluded": 2904,
+      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifolds checked at 180 Hz. Only 24 assigned roller-to-own-tyre pairs are excluded; the 72 cross-tyre roller pairs remain checked. The discrete query itself is not a continuous guarantee.",
+      "minimum_signed_distance_by_platform": {
+        "front": {
+          "distance_m": 0.01594594155814409,
+          "distance_mm": 15.945942,
+          "obstacle_geom": "main_vehicle_elantra_se_2025_tire_1_1.36",
+          "robot_geom": "robot_F01_arm_-1_-1_tel",
+          "sample_index": 1944,
+          "stage_code": "CONTACT",
+          "time_s": 10.8
+        },
+        "rear": {
+          "distance_m": 0.015945941560007955,
+          "distance_mm": 15.945942,
+          "obstacle_geom": "main_vehicle_elantra_se_2025_tire_-1_-1.36",
+          "robot_geom": "robot_R01_arm_-1_1_tel",
+          "sample_index": 1944,
+          "stage_code": "CONTACT",
+          "time_s": 10.8
+        }
+      },
+      "minimum_signed_distance_overall": {
+        "distance_m": 0.01594594155814409,
+        "distance_mm": 15.945942,
+        "obstacle_geom": "main_vehicle_elantra_se_2025_tire_1_1.36",
+        "robot_geom": "robot_F01_arm_-1_-1_tel",
+        "sample_index": 1944,
+        "stage_code": "CONTACT",
+        "time_s": 10.8
+      },
+      "robot_collision_geom_count": 58,
+      "sample_count": 121,
+      "sample_rate_hz": 10.0,
+      "samples": [
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 0,
+          "time_s": 0.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 18,
+          "time_s": 0.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 36,
+          "time_s": 0.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 54,
+          "time_s": 0.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 72,
+          "time_s": 0.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 90,
+          "time_s": 0.5
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 108,
+          "time_s": 0.6
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 126,
+          "time_s": 0.7
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 144,
+          "time_s": 0.8
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 162,
+          "time_s": 0.9
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 180,
+          "time_s": 1.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 198,
+          "time_s": 1.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 216,
+          "time_s": 1.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 234,
+          "time_s": 1.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 252,
+          "time_s": 1.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 270,
+          "time_s": 1.5
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 288,
+          "time_s": 1.6
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 306,
+          "time_s": 1.7
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 324,
+          "time_s": 1.8
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 342,
+          "time_s": 1.9
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 360,
+          "time_s": 2.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 378,
+          "time_s": 2.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 396,
+          "time_s": 2.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 414,
+          "time_s": 2.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 432,
+          "time_s": 2.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 450,
+          "time_s": 2.5
+        },
+        {
+          "minimum_distance_mm": 216.28708,
+          "sample_index": 468,
+          "time_s": 2.6
+        },
+        {
+          "minimum_distance_mm": 215.11232,
+          "sample_index": 486,
+          "time_s": 2.7
+        },
+        {
+          "minimum_distance_mm": 212.16616,
+          "sample_index": 504,
+          "time_s": 2.8
+        },
+        {
+          "minimum_distance_mm": 204.09682,
+          "sample_index": 522,
+          "time_s": 2.9
+        },
+        {
+          "minimum_distance_mm": 191.58962,
+          "sample_index": 540,
+          "time_s": 3.0
+        },
+        {
+          "minimum_distance_mm": 174.78067,
+          "sample_index": 558,
+          "time_s": 3.1
+        },
+        {
+          "minimum_distance_mm": 154.3934,
+          "sample_index": 576,
+          "time_s": 3.2
+        },
+        {
+          "minimum_distance_mm": 132.5979,
+          "sample_index": 594,
+          "time_s": 3.3
+        },
+        {
+          "minimum_distance_mm": 114.47796,
+          "sample_index": 612,
+          "time_s": 3.4
+        },
+        {
+          "minimum_distance_mm": 108.85311,
+          "sample_index": 630,
+          "time_s": 3.5
+        },
+        {
+          "minimum_distance_mm": 108.85311,
+          "sample_index": 648,
+          "time_s": 3.6
+        },
+        {
+          "minimum_distance_mm": 101.82815,
+          "sample_index": 666,
+          "time_s": 3.7
+        },
+        {
+          "minimum_distance_mm": 66.84836,
+          "sample_index": 684,
+          "time_s": 3.8
+        },
+        {
+          "minimum_distance_mm": 65.0,
+          "sample_index": 702,
+          "time_s": 3.9
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 720,
+          "time_s": 4.0
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 738,
+          "time_s": 4.1
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 756,
+          "time_s": 4.2
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 774,
+          "time_s": 4.3
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 792,
+          "time_s": 4.4
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 810,
+          "time_s": 4.5
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 828,
+          "time_s": 4.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 846,
+          "time_s": 4.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 864,
+          "time_s": 4.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 882,
+          "time_s": 4.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 900,
+          "time_s": 5.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 918,
+          "time_s": 5.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 936,
+          "time_s": 5.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 954,
+          "time_s": 5.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 972,
+          "time_s": 5.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 990,
+          "time_s": 5.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1008,
+          "time_s": 5.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1026,
+          "time_s": 5.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1044,
+          "time_s": 5.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1062,
+          "time_s": 5.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1080,
+          "time_s": 6.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1098,
+          "time_s": 6.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1116,
+          "time_s": 6.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1134,
+          "time_s": 6.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1152,
+          "time_s": 6.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1170,
+          "time_s": 6.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1188,
+          "time_s": 6.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1206,
+          "time_s": 6.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1224,
+          "time_s": 6.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1242,
+          "time_s": 6.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1260,
+          "time_s": 7.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1278,
+          "time_s": 7.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1296,
+          "time_s": 7.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1314,
+          "time_s": 7.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1332,
+          "time_s": 7.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1350,
+          "time_s": 7.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1368,
+          "time_s": 7.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1386,
+          "time_s": 7.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1404,
+          "time_s": 7.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1422,
+          "time_s": 7.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1440,
+          "time_s": 8.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1458,
+          "time_s": 8.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1476,
+          "time_s": 8.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1494,
+          "time_s": 8.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1512,
+          "time_s": 8.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1530,
+          "time_s": 8.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1548,
+          "time_s": 8.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1566,
+          "time_s": 8.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1584,
+          "time_s": 8.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1602,
+          "time_s": 8.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1620,
+          "time_s": 9.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1638,
+          "time_s": 9.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1656,
+          "time_s": 9.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1674,
+          "time_s": 9.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1692,
+          "time_s": 9.4
+        },
+        {
+          "minimum_distance_mm": 34.50194,
+          "sample_index": 1710,
+          "time_s": 9.5
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1728,
+          "time_s": 9.6
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1746,
+          "time_s": 9.7
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1764,
+          "time_s": 9.8
+        },
+        {
+          "minimum_distance_mm": 21.38517,
+          "sample_index": 1782,
+          "time_s": 9.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1800,
+          "time_s": 10.0
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1818,
+          "time_s": 10.1
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1836,
+          "time_s": 10.2
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1854,
+          "time_s": 10.3
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1872,
+          "time_s": 10.4
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1890,
+          "time_s": 10.5
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1908,
+          "time_s": 10.6
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1926,
+          "time_s": 10.7
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1944,
+          "time_s": 10.8
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1962,
+          "time_s": 10.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1980,
+          "time_s": 11.0
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1998,
+          "time_s": 11.1
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2016,
+          "time_s": 11.2
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2034,
+          "time_s": 11.3
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2052,
+          "time_s": 11.4
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2070,
+          "time_s": 11.5
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2088,
+          "time_s": 11.6
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2106,
+          "time_s": 11.7
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2124,
+          "time_s": 11.8
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2142,
+          "time_s": 11.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2160,
+          "time_s": 12.0
+        }
+      ],
+      "unintended_roller_tyre_pairs_checked": 8712,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
+    "duration_s": 12.0,
+    "final_platform_pose": {
+      "front": {
+        "candidate_target_position_m": [
+          8.5099999,
+          -1.8,
+          0.0
+        ],
+        "final_position_m": [
+          8.51,
+          -1.8,
+          0.0
+        ],
+        "final_quaternion_wxyz": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "final_yaw_rad": 3.141592654,
+        "position_residual_mm": [
+          0.0001,
+          0.0,
+          0.0
+        ]
+      },
+      "rear": {
+        "candidate_target_position_m": [
+          5.7900001,
+          -1.8,
+          0.0
+        ],
+        "final_position_m": [
+          5.79,
+          -1.8,
+          0.0
+        ],
+        "final_quaternion_wxyz": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "final_yaw_rad": 3.141592654,
+        "position_residual_mm": [
+          -0.0001,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "final_roller_contacts_per_tyre": {
+      "front_left": 6,
+      "front_right": 6,
+      "rear_left": 6,
+      "rear_right": 6
+    },
+    "first_contact_time_by_tyre_s": {
+      "front_left": 9.616667,
+      "front_right": 9.616667,
+      "rear_left": 9.616667,
+      "rear_right": 9.616667
+    },
+    "first_six_contact_time_by_tyre_s": {
+      "front_left": 10.077778,
+      "front_right": 10.077778,
+      "rear_left": 10.077778,
+      "rear_right": 10.077778
+    },
+    "first_unintended_contacts": [],
+    "front_yaw_rad": 3.141592653589793,
+    "max_concurrent_contact_pairs": 356,
+    "maximum_time_step_ms": 5.555556,
+    "rear_yaw_rad": 3.141592653589793,
+    "source_trajectory_30hz_frame_consistency_max_m": 0.0,
+    "source_trajectory_frames": 361,
+    "subdivisions_per_source_frame_interval": 6,
+    "unintended_robot_to_underbody_contact_pairs": [],
+    "unintended_robot_to_underbody_contact_sample_count": 0
+  },
+  "candidate_base_frame_targets_m": {
+    "front": [
+      8.5099999,
+      -1.8,
+      0.0
+    ],
+    "rear": [
+      5.7900001,
+      -1.8,
+      0.0
+    ]
+  },
+  "checks": {
+    "both_legacy_and_candidate_replays_have_zero_unintended_underbody_contacts_at_180hz": true,
+    "both_replays_pass_conservative_continuous_proxy_swept_clearance": true,
+    "candidate_final_front_and_rear_positions_match_candidate_frames_within_0_2mm": true,
+    "candidate_rear_yaw_matches_recovered_base_frame_yaw": true,
+    "candidate_replay_ends_with_six_rollers_on_each_tyre": true,
+    "candidate_sampled_robot_to_vehicle_distances_remain_positive": true,
+    "front_trajectory_endpoint_matches_candidate_base_frame_within_0_2mm": true,
+    "legacy_30hz_trajectory_matches_analytic_resampling_within_1e_9m": true,
+    "legacy_trajectory_has_361_states_over_12_seconds": true,
+    "rear_trajectory_endpoint_matches_candidate_base_frame_within_0_2mm": true
+  },
+  "engineering_release": {
+    "base_cad_mesh_collision": "NOT_USED_AS_COLLISION_GEOMETRY",
+    "collision_robot_geometry": "SIMPLIFIED_MUJOCO_BOX_CAPSULE_AND_CYLINDER_PROXIES",
+    "continuous_swept_volume": "NOT_VALIDATED_FOR_FULL_CAD_OR_OEM_GEOMETRY",
+    "force_controlled_actuation": "NOT_MODELLED",
+    "simplified_mujoco_proxy_swept_clearance": "CONSERVATIVE_CONTINUOUS_INTERVAL_BOUND_PASSES",
+    "status": "NOT_RELEASED",
+    "underbody_oem_geometry": "PROVISIONAL_PROXY_MODELS",
+    "vehicle_lifting_or_locking": "NOT_MODELLED"
+  },
+  "engineering_status": {
+    "INT-02": "PARTIAL",
+    "MOB-01": "BLOCKED",
+    "P0-02": "PARTIAL",
+    "ROB-01": "PARTIAL",
+    "ROB-02": "BLOCKED",
+    "VEH-04": "BLOCKED"
+  },
+  "legacy_rear_yaw_replay": {
+    "all_four_tyres_have_six_final_roller_contacts": true,
+    "configuration": "legacy_rear_yaw_0",
+    "conservative_continuous_proxy_swept_volume_screen": {
+      "articulated_geom_radius_record_count": 56,
+      "articulated_radius_bound_verified": true,
+      "certificate_logic": "For each pair and interval, d(midpoint) - V_pair(interval) * interval_width/2 is a lower bound on signed separation throughout the interval. V_pair(interval) uses exact maxima of the analytic smoothstep derivative over that interval. Positive intervals are certified; intervals with a positive bound at or below the refinement target are further bisected when possible. A nonpositive bound at the subdivision limit is unresolved, not a pass.",
+      "certified_interval_count": 366384,
+      "distance_evaluation_count": 366768,
+      "duration_s": 12.0,
+      "first_observed_collisions": [],
+      "first_unresolved_intervals": [],
+      "initial_interval_count_per_pair": 120,
+      "initial_interval_width_s": 0.1,
+      "intended_roller_tyre_pairs_excluded": 24,
+      "limitations": [
+        "The bound applies only to the collision geometries and analytic kinematic motion in this MuJoCo proxy scene; it is not a certificate for the detailed 508-mesh CAD assembly or OEM underbody geometry.",
+        "The articulated radius bound is set to 1.0 m, exceeding the modeled arm/support/roller envelope; the speed bound includes root translation, maximum wrapped hinge rate, telescopic slide rate, and the changing main-arm box centre and half-size.",
+        "The vehicle and underbody proxy geoms are static in this replay. Moving obstacles, suspension travel, tyre deformation, floor uncertainty, actuator dynamics and physical tolerances are not included.",
+        "Only the 24 designated roller-to-own-tyre pairs (six per tyre) are excluded; the other 72 cross-tyre roller pairs remain included and checked."
+      ],
+      "max_articulated_geom_radius_records": [
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_F01_arm_1_1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_-1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_-1_carriage_tie_-0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        },
+        {
+          "centre_radius_m": 0.6791759713064062,
+          "compiled_geom_radius_m": 0.11032678731840241,
+          "geom": "robot_R01_arm_1_-1_carriage_tie_+0.040",
+          "main_box_growth_allowance_m": 0.0,
+          "radius_upper_bound_m": 0.7895027586248086
+        }
+      ],
+      "max_subdivision_depth": 12,
+      "maximum_subdivision_depth_reached": 1,
+      "measured_max_articulated_geom_radius_upper_bound_m": 0.7895027586248086,
+      "method": "ADAPTIVE_MIDPOINT_SIGNED_DISTANCE_WITH_LIPSCHITZ_HAUSDORFF_MOTION_BOUND",
+      "minimum_conservative_interval_lower_bound_mm": 5.085795,
+      "minimum_lower_bound_witness": {
+        "interval_s": [
+          7.4,
+          7.5
+        ],
+        "lower_bound_mm": 5.085795,
+        "midpoint_distance_mm": 94.785342,
+        "midpoint_time_s": 7.45,
+        "motion_bound_mm": 89.699547,
+        "obstacle_geom": "underbody_front_subframe_center_brace_1",
+        "robot_geom": "robot_F01_arm_-1_-1_roller_2",
+        "subdivision_depth": 0
+      },
+      "minimum_sampled_signed_distance_mm": 15.945942,
+      "motion_rate_bounds": {
+        "global_base_robot_geom_point_speed_m_s": 0.7446428571428575,
+        "global_max_articulated_robot_geom_point_speed_m_s": 2.9623370155323694,
+        "interval_local_smoothstep_derivative_bounds": true,
+        "interval_speed_bound_cache_entry_count": 144,
+        "max_arm_box_centre_plus_extent_change_m_s": 0.17867647058823527,
+        "max_arm_progress_angular_speed_rad_s": 1.7324959486708418,
+        "max_articulated_radius_from_hinge_axis_m": 1.0,
+        "max_root_translation_m_s": 0.7446428571428575,
+        "max_slide_translation_m_s": 0.3065217391304347,
+        "smoothstep_max_derivative": 1.875
+      },
+      "observed_collision_count": 0,
+      "passed": true,
+      "refinement_target_lower_bound_mm": 5.0,
+      "refinement_target_unmet_but_positive_interval_count": 0,
+      "robot_collision_geom_count": 58,
+      "robot_obstacle_pair_count_excluding_intended_roller_tyre": 3050,
+      "scope": "Every time in [0, duration] for the collision-enabled robot geoms against the static vehicle/underbody proxy geoms, excluding intended roller-to-tyre engagement pairs.",
+      "status": "CONSERVATIVE_CONTINUOUS_CLEARANCE_BOUND_PASSES_FOR_SIMPLIFIED_MUJOCO_PROXIES",
+      "subdivided_interval_count": 384,
+      "unintended_roller_tyre_pairs_included": 72,
+      "unresolved_interval_count": 0,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
+    "contact_samples_1hz": [
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 0,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 0.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 180,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 1.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 360,
+        "stage_code": "CAMERA_DESCENT",
+        "time_s": 2.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 540,
+        "stage_code": "INSERTION",
+        "time_s": 3.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 720,
+        "stage_code": "INSERTION",
+        "time_s": 4.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 900,
+        "stage_code": "INSERTION",
+        "time_s": 5.0
+      },
+      {
+        "concurrent_contact_pairs": 324,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1080,
+        "stage_code": "INSERTED",
+        "time_s": 6.0
+      },
+      {
+        "concurrent_contact_pairs": 320,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1260,
+        "stage_code": "ARM_SWING",
+        "time_s": 7.0
+      },
+      {
+        "concurrent_contact_pairs": 64,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1440,
+        "stage_code": "ARM_SWING",
+        "time_s": 8.0
+      },
+      {
+        "concurrent_contact_pairs": 56,
+        "contacts_per_tyre": {
+          "front_left": 0,
+          "front_right": 0,
+          "rear_left": 0,
+          "rear_right": 0
+        },
+        "sample_index": 1620,
+        "stage_code": "TELESCOPING",
+        "time_s": 9.0
+      },
+      {
+        "concurrent_contact_pairs": 24,
+        "contacts_per_tyre": {
+          "front_left": 4,
+          "front_right": 4,
+          "rear_left": 4,
+          "rear_right": 4
+        },
+        "sample_index": 1800,
+        "stage_code": "TELESCOPING",
+        "time_s": 10.0
+      },
+      {
+        "concurrent_contact_pairs": 32,
+        "contacts_per_tyre": {
+          "front_left": 6,
+          "front_right": 6,
+          "rear_left": 6,
+          "rear_right": 6
+        },
+        "sample_index": 1980,
+        "stage_code": "CONTACT",
+        "time_s": 11.0
+      },
+      {
+        "concurrent_contact_pairs": 32,
+        "contacts_per_tyre": {
+          "front_left": 6,
+          "front_right": 6,
+          "rear_left": 6,
+          "rear_right": 6
+        },
+        "sample_index": 2160,
+        "stage_code": "CONTACT",
+        "time_s": 12.0
+      }
+    ],
+    "dense_contact_sampling_hz": 180.0,
+    "dense_sampled_configurations": 2161,
+    "distance_query": {
+      "distance_pair_evaluation_count_per_sample_average": 3050.0,
+      "distance_pair_evaluation_count_total": 369050,
+      "intended_roller_tyre_pairs_excluded": 2904,
+      "limitations": "Discrete mj_geomDistance query at 10 Hz; contact manifolds checked at 180 Hz. Only 24 assigned roller-to-own-tyre pairs are excluded; the 72 cross-tyre roller pairs remain checked. The discrete query itself is not a continuous guarantee.",
+      "minimum_signed_distance_by_platform": {
+        "front": {
+          "distance_m": 0.01594594155814409,
+          "distance_mm": 15.945942,
+          "obstacle_geom": "main_vehicle_elantra_se_2025_tire_1_1.36",
+          "robot_geom": "robot_F01_arm_-1_-1_tel",
+          "sample_index": 1944,
+          "stage_code": "CONTACT",
+          "time_s": 10.8
+        },
+        "rear": {
+          "distance_m": 0.015945941559148736,
+          "distance_mm": 15.945942,
+          "obstacle_geom": "main_vehicle_elantra_se_2025_tire_-1_-1.36",
+          "robot_geom": "robot_R01_arm_-1_-1_tel",
+          "sample_index": 1836,
+          "stage_code": "TELESCOPING",
+          "time_s": 10.2
+        }
+      },
+      "minimum_signed_distance_overall": {
+        "distance_m": 0.01594594155814409,
+        "distance_mm": 15.945942,
+        "obstacle_geom": "main_vehicle_elantra_se_2025_tire_1_1.36",
+        "robot_geom": "robot_F01_arm_-1_-1_tel",
+        "sample_index": 1944,
+        "stage_code": "CONTACT",
+        "time_s": 10.8
+      },
+      "robot_collision_geom_count": 58,
+      "sample_count": 121,
+      "sample_rate_hz": 10.0,
+      "samples": [
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 0,
+          "time_s": 0.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 18,
+          "time_s": 0.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 36,
+          "time_s": 0.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 54,
+          "time_s": 0.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 72,
+          "time_s": 0.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 90,
+          "time_s": 0.5
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 108,
+          "time_s": 0.6
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 126,
+          "time_s": 0.7
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 144,
+          "time_s": 0.8
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 162,
+          "time_s": 0.9
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 180,
+          "time_s": 1.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 198,
+          "time_s": 1.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 216,
+          "time_s": 1.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 234,
+          "time_s": 1.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 252,
+          "time_s": 1.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 270,
+          "time_s": 1.5
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 288,
+          "time_s": 1.6
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 306,
+          "time_s": 1.7
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 324,
+          "time_s": 1.8
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 342,
+          "time_s": 1.9
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 360,
+          "time_s": 2.0
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 378,
+          "time_s": 2.1
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 396,
+          "time_s": 2.2
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 414,
+          "time_s": 2.3
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 432,
+          "time_s": 2.4
+        },
+        {
+          "minimum_distance_mm": 216.46478,
+          "sample_index": 450,
+          "time_s": 2.5
+        },
+        {
+          "minimum_distance_mm": 216.28708,
+          "sample_index": 468,
+          "time_s": 2.6
+        },
+        {
+          "minimum_distance_mm": 215.11232,
+          "sample_index": 486,
+          "time_s": 2.7
+        },
+        {
+          "minimum_distance_mm": 212.16616,
+          "sample_index": 504,
+          "time_s": 2.8
+        },
+        {
+          "minimum_distance_mm": 204.09682,
+          "sample_index": 522,
+          "time_s": 2.9
+        },
+        {
+          "minimum_distance_mm": 191.58962,
+          "sample_index": 540,
+          "time_s": 3.0
+        },
+        {
+          "minimum_distance_mm": 174.78067,
+          "sample_index": 558,
+          "time_s": 3.1
+        },
+        {
+          "minimum_distance_mm": 154.3934,
+          "sample_index": 576,
+          "time_s": 3.2
+        },
+        {
+          "minimum_distance_mm": 132.5979,
+          "sample_index": 594,
+          "time_s": 3.3
+        },
+        {
+          "minimum_distance_mm": 114.47796,
+          "sample_index": 612,
+          "time_s": 3.4
+        },
+        {
+          "minimum_distance_mm": 108.85311,
+          "sample_index": 630,
+          "time_s": 3.5
+        },
+        {
+          "minimum_distance_mm": 108.85311,
+          "sample_index": 648,
+          "time_s": 3.6
+        },
+        {
+          "minimum_distance_mm": 101.82815,
+          "sample_index": 666,
+          "time_s": 3.7
+        },
+        {
+          "minimum_distance_mm": 66.84836,
+          "sample_index": 684,
+          "time_s": 3.8
+        },
+        {
+          "minimum_distance_mm": 65.0,
+          "sample_index": 702,
+          "time_s": 3.9
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 720,
+          "time_s": 4.0
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 738,
+          "time_s": 4.1
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 756,
+          "time_s": 4.2
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 774,
+          "time_s": 4.3
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 792,
+          "time_s": 4.4
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 810,
+          "time_s": 4.5
+        },
+        {
+          "minimum_distance_mm": 61.4402,
+          "sample_index": 828,
+          "time_s": 4.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 846,
+          "time_s": 4.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 864,
+          "time_s": 4.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 882,
+          "time_s": 4.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 900,
+          "time_s": 5.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 918,
+          "time_s": 5.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 936,
+          "time_s": 5.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 954,
+          "time_s": 5.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 972,
+          "time_s": 5.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 990,
+          "time_s": 5.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1008,
+          "time_s": 5.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1026,
+          "time_s": 5.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1044,
+          "time_s": 5.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1062,
+          "time_s": 5.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1080,
+          "time_s": 6.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1098,
+          "time_s": 6.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1116,
+          "time_s": 6.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1134,
+          "time_s": 6.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1152,
+          "time_s": 6.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1170,
+          "time_s": 6.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1188,
+          "time_s": 6.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1206,
+          "time_s": 6.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1224,
+          "time_s": 6.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1242,
+          "time_s": 6.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1260,
+          "time_s": 7.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1278,
+          "time_s": 7.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1296,
+          "time_s": 7.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1314,
+          "time_s": 7.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1332,
+          "time_s": 7.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1350,
+          "time_s": 7.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1368,
+          "time_s": 7.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1386,
+          "time_s": 7.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1404,
+          "time_s": 7.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1422,
+          "time_s": 7.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1440,
+          "time_s": 8.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1458,
+          "time_s": 8.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1476,
+          "time_s": 8.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1494,
+          "time_s": 8.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1512,
+          "time_s": 8.4
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1530,
+          "time_s": 8.5
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1548,
+          "time_s": 8.6
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1566,
+          "time_s": 8.7
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1584,
+          "time_s": 8.8
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1602,
+          "time_s": 8.9
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1620,
+          "time_s": 9.0
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1638,
+          "time_s": 9.1
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1656,
+          "time_s": 9.2
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1674,
+          "time_s": 9.3
+        },
+        {
+          "minimum_distance_mm": 58.0,
+          "sample_index": 1692,
+          "time_s": 9.4
+        },
+        {
+          "minimum_distance_mm": 34.50194,
+          "sample_index": 1710,
+          "time_s": 9.5
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1728,
+          "time_s": 9.6
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1746,
+          "time_s": 9.7
+        },
+        {
+          "minimum_distance_mm": 24.82598,
+          "sample_index": 1764,
+          "time_s": 9.8
+        },
+        {
+          "minimum_distance_mm": 21.38517,
+          "sample_index": 1782,
+          "time_s": 9.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1800,
+          "time_s": 10.0
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1818,
+          "time_s": 10.1
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1836,
+          "time_s": 10.2
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1854,
+          "time_s": 10.3
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1872,
+          "time_s": 10.4
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1890,
+          "time_s": 10.5
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1908,
+          "time_s": 10.6
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1926,
+          "time_s": 10.7
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1944,
+          "time_s": 10.8
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1962,
+          "time_s": 10.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1980,
+          "time_s": 11.0
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 1998,
+          "time_s": 11.1
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2016,
+          "time_s": 11.2
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2034,
+          "time_s": 11.3
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2052,
+          "time_s": 11.4
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2070,
+          "time_s": 11.5
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2088,
+          "time_s": 11.6
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2106,
+          "time_s": 11.7
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2124,
+          "time_s": 11.8
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2142,
+          "time_s": 11.9
+        },
+        {
+          "minimum_distance_mm": 15.94594,
+          "sample_index": 2160,
+          "time_s": 12.0
+        }
+      ],
+      "unintended_roller_tyre_pairs_checked": 8712,
+      "vehicle_and_underbody_collision_geom_count": 53
+    },
+    "duration_s": 12.0,
+    "final_platform_pose": {
+      "front": {
+        "candidate_target_position_m": [
+          8.5099999,
+          -1.8,
+          0.0
+        ],
+        "final_position_m": [
+          8.51,
+          -1.8,
+          0.0
+        ],
+        "final_quaternion_wxyz": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "final_yaw_rad": 3.141592654,
+        "position_residual_mm": [
+          0.0001,
+          0.0,
+          0.0
+        ]
+      },
+      "rear": {
+        "candidate_target_position_m": [
+          5.7900001,
+          -1.8,
+          0.0
+        ],
+        "final_position_m": [
+          5.79,
+          -1.8,
+          0.0
+        ],
+        "final_quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "final_yaw_rad": 0.0,
+        "position_residual_mm": [
+          -0.0001,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "final_roller_contacts_per_tyre": {
+      "front_left": 6,
+      "front_right": 6,
+      "rear_left": 6,
+      "rear_right": 6
+    },
+    "first_contact_time_by_tyre_s": {
+      "front_left": 9.616667,
+      "front_right": 9.616667,
+      "rear_left": 9.616667,
+      "rear_right": 9.616667
+    },
+    "first_six_contact_time_by_tyre_s": {
+      "front_left": 10.077778,
+      "front_right": 10.077778,
+      "rear_left": 10.077778,
+      "rear_right": 10.077778
+    },
+    "first_unintended_contacts": [],
+    "front_yaw_rad": 3.141592653589793,
+    "max_concurrent_contact_pairs": 356,
+    "maximum_time_step_ms": 5.555556,
+    "rear_yaw_rad": 0.0,
+    "source_trajectory_30hz_frame_consistency_max_m": 0.0,
+    "source_trajectory_frames": 361,
+    "subdivisions_per_source_frame_interval": 6,
+    "unintended_robot_to_underbody_contact_pairs": [],
+    "unintended_robot_to_underbody_contact_sample_count": 0
+  },
+  "limitations": [
+    "The comparison changes only the rear yaw. It replays the same archived x/y insertion and arm/extension progress values; it does not optimize a path.",
+    "The additional adaptive interval screen provides a conservative continuous-time separation lower bound only for the simplified MuJoCo proxy geoms and the specified analytic kinematic motion; it is not a continuous swept-volume certificate for the 508-mesh CAD assembly or OEM vehicle.",
+    "Signed geom distances are sampled at 10 Hz over the legacy model collision geoms; they use simplified car and robot proxies and exclude intended roller-to-tyre pairs.",
+    "The detailed 508-mesh static screen remains a separate CAD proxy comparison; the legacy insertion world uses a simplified 620x384x90mm robot envelope and provisional underbody geoms.",
+    "Six roller-to-tyre geom contacts per tire are kinematic/geometric contact markers, not proof of clamp force, tyre deformation, friction, structural strength, or lift capacity.",
+    "No continuous actuator dynamics, perception, safety controller, physical robot survey, suspension travel, floor uncertainty or loaded test is included."
+  ],
+  "schema_version": "1.0",
+  "scope": "Replay of the archived 361-state plan 9-11 trajectory with the legacy rear yaw and with the candidate CAD rear yaw, while keeping all other trajectory states unchanged.",
+  "source_files": {
+    "base_frame_report": "cad/reports/vehicle/dual_platform_base_frames_v1.json",
+    "simulation_script": "simulation/experiments/mission-scenarios/simulate_underbody_insertion_v1.py",
+    "source_world": "simulation/worlds/parking_robot_approach_scene_v1.xml",
+    "trajectory_csv": "simulation/results/robot_underbody_insertion_trajectory_v1.csv"
+  },
+  "status": "CONTINUOUS_MUJOCO_PROXY_SWEPT_CLEARANCE_PASSES_NOT_OEM_OR_PHYSICAL_INSERTION_VALIDATION",
+  "trajectory": {
+    "duration_s": 12.0,
+    "frame_count": 361,
+    "front_final_insert_error_m": 0.0,
+    "front_final_x_m": 8.51,
+    "front_start_x_m": 9.9,
+    "rear_final_insert_error_m": 0.0,
+    "rear_final_x_m": 5.79,
+    "rear_start_x_m": 4.4
+  }
+}

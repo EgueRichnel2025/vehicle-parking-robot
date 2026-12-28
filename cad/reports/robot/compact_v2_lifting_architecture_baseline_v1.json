@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_lifting_architecture_baseline_v1",
+  "status": "PROVISIONAL_WORKING_BASELINE_FROZEN_GEOMETRY_ONLY",
+  "decision_date": "2026-12-27",
+  "scope": "Compact V2 Mecanum mobile-platform concept family only; does not select components or authorize structural design, fabrication or lifting.",
+  "selected_working_baseline": {
+    "architecture_id": "RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM",
+    "description": "Mecanum mobile platform with raised pivot path, guided pivot elevator, lateral telescopic arm and tire-side pad contact.",
+    "evidence": [
+      "docs/mechanical/compact-v2-mecanum-pivot-lift-arm-path-study-v1.md",
+      "docs/mechanical/compact-v2-mecanum-pivot-elevator-guide-study-v1.md",
+      "docs/mechanical/compact-v2-mecanum-arm-two-stage-telescopic-retraction-study-v1.md",
+      "docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-v1.md",
+      "docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-vehicle-study-v1.md"
+    ],
+    "selection_basis": "Best continuity with the existing compact V2 Mecanum packaging and in-vehicle arm-path CAD work; selected as the reference geometry family only, not as a mechanically superior or qualified solution.",
+    "current_scope": "Geometry and kinematic reference; actuation, telescopic drive, support anchors, tire contact, materials, loads, bearings, locks and chassis attachment remain open."
+  },
+  "separate_alternative": {
+    "architecture_id": "TR24X5_WEDGE_TREAD_ROLLER_LIFT",
+    "description": "Two arms per tire, rollers under the tread, paired TR24x5 screws synchronized through a cross-shaft, and an 8-degree wedge lift.",
+    "status": "SEPARATE_TEST_BENCH_AND_ALTERNATIVE_NOT_TRANSFERRED_TO_COMPACT_V2",
+    "evidence": [
+      "docs/mechanical/wheel-lift-mechanism-design.md",
+      "docs/mechanical/tr24x5-wedge-mujoco-v3-audit.md",
+      "simulation/results/four_wheel_vehicle_lift_summary_v1.json",
+      "docs/mechanical/tr24x5-v3-remaining-work-register-v1.md"
+    ],
+    "transfer_status": "NOT_STUDIED_TO_A_COMPLETE_COMPACT_V2_ASSEMBLY"
+  },
+  "decision_gates": {
+    "compact_v2_geometry_family_selected": true,
+    "two_architectures_must_not_be_mixed_without_transfer_study": true,
+    "tire_sidewall_contact_pressure_validated": false,
+    "vehicle_design_loads_verified": false,
+    "physical_chassis_interface_measured": false,
+    "pivot_load_path_accepted": false,
+    "telescopic_support_and_drive_selected": false,
+    "independent_positive_load_locks_designed": false,
+    "four_arm_mechanical_integration_validated": false,
+    "manufacturing_release_authorized": false,
+    "loaded_motion_authorized": false,
+    "vehicle_lifting_authorized": false
+  },
+  "next_gate": {
+    "priority": "P1",
+    "task": "Obtain the physical chassis interface metrology and an approved vehicle/design-load basis, then redesign and review the pivot support, guidance and independent locks.",
+    "work_allowed_before_inputs": "Non-committal geometry and access studies only; no structural sizing based on invented chassis or load values.",
+    "input_readiness_audit": "simulation/results/compact_v2_lift_p1_input_readiness_v1.json",
+    "input_readiness_status": "P1_BLOCKED_PHYSICAL_CHASSIS_METROLOGY_AND_VERIFIED_LOAD_BASIS_MISSING",
+    "explicit_caution": "The 1600 kg / 4237.92 N / 3680 N·m historical sensitivity case belongs to an under-tread TR24x5 wedge-roller study and is not a qualified load basis for the selected raised-pivot sidewall-arm family."
+  },
+  "decision_document": "docs/decisions/compact-v2-lifting-architecture-baseline-v1.md",
+  "supersession_scope": {
+    "historical_reference": "docs/mechanical/wheel-lift-mechanism-design.md",
+    "historical_principle": "Under-tread roller support with paired TR24x5 wedge actuation.",
+    "current_compact_v2_decision": "Raised-pivot telescopic sidewall-arm family is the compact V2 geometry working baseline only.",
+    "historical_reference_deleted_or_invalidated": false,
+    "sidewall_contact_pressure_or_tire_damage_risk_resolved": false
+  }
+}

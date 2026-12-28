@@ -1,0 +1,623 @@
+{
+  "audit": "compact_v2_mecanum_opencascade_boolean_refinement_v1",
+  "status": "OPEN_CASCADE_THIRD_KERNEL_REFINEMENT_PARTIAL_OR_WITH_FAILURES",
+  "kernel": {
+    "name": "Open CASCADE Technology",
+    "python_binding": "cadquery-ocp",
+    "python_binding_version": "8.0.1.2.0",
+    "vtk_dependency_version": "9.6.2",
+    "algorithm": "BRepAlgoAPI_Common",
+    "boolean_strategy": "one Common per male key solid; empty constructor; SetArguments/SetTools; SetNonDestructive(True); numerical options before one Build()",
+    "mesh_reconstruction": "StlAPI_Reader \u2192 BRepBuilderAPI_Sewing \u2192 BRepBuilderAPI_MakeSolid \u2192 ShapeFix_Solid",
+    "input_mesh_format": "ASCII STL, 9 decimal places, units mm",
+    "sewing_tolerance_mm": 1e-06,
+    "boolean_fuzzy_tolerance_mm": 1e-06
+  },
+  "local_key_windowing": {
+    "enabled": true,
+    "padding_mm": 1.0,
+    "method": "For each key, Common(female, padded AABB(key)) precedes Common(key, local_female_patch).",
+    "geometric_invariant": "The AABB is computed from the complete male key and expanded by a positive margin; it contains the whole key, so the exact common region is not truncated.",
+    "fallback": "If the local female patch is invalid or its clipping Common fails, the runner falls back to the complete posed female B-Rep and records the reason."
+  },
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend",
+  "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_unchanged": true,
+  "source_input_manifest": "/tmp/mecanum-occt-140/manifest.json",
+  "source_input_manifest_sha256": "cb8952a09e4cea05fe75a56f84153ef438684f23f48e2f52eaad451c7e17d6c1",
+  "source_combined_report": "simulation/results/compact_v2_mecanum_dimensional_pose_interaction_v1.json",
+  "source_manifold_report": "simulation/results/compact_v2_mecanum_independent_boolean_refinement_v1.json",
+  "scope": {
+    "interfaces": 16,
+    "unique_mesh_pair_templates": 4,
+    "interfaces_covered_by_templates": 16,
+    "key_sites": 144,
+    "dimension_states": 5,
+    "pose_states": 7,
+    "cases_checked_by_open_cascade": 1,
+    "cases_targeted": 1,
+    "unique_male_stl_meshes_reconstructed": 1,
+    "unique_female_stl_meshes_reconstructed": 1,
+    "all_input_solids_valid": true,
+    "maximum_male_stl_to_brep_relative_volume_delta": 8.299228540473604e-06,
+    "maximum_female_stl_to_brep_relative_volume_delta": 1.7027582223013842e-06
+  },
+  "counts": {
+    "occt_robust_interference_cases": 0,
+    "occt_empty_cases": 0,
+    "occt_contact_or_topology_only_cases": 0,
+    "occt_positive_topology_uncertain_cases": 1,
+    "occt_boolean_failures": 0,
+    "manifold_classification_agreements": 0,
+    "exact_classification_agreements": 1,
+    "occt_vs_manifold_positive_shared_cases": 0,
+    "occt_vs_manifold_positive_shared_median_volume_delta_mm3": null,
+    "occt_vs_manifold_positive_shared_maximum_volume_delta_mm3": null
+  },
+  "occt_summary_by_dimension_state": {
+    "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO": {
+      "cases": 1,
+      "occt_robust_interferences": 0,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 1,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 1
+    }
+  },
+  "occt_summary_by_pose_state": {
+    "P0_NOMINAL": {
+      "cases": 1,
+      "occt_robust_interferences": 0,
+      "occt_empty_cases": 0,
+      "occt_contact_or_topology_cases": 0,
+      "occt_uncertain_positive_cases": 1,
+      "occt_boolean_failures": 0,
+      "manifold_robust_interferences": 1
+    }
+  },
+  "cases_with_classification_disagreement_vs_manifold": [
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "occt_classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+      "occt_volume_mm3": 0.5472383017893354,
+      "manifold_classification": "VOLUMETRIC_INTERFERENCE",
+      "manifold_volume_mm3": 0.005693997490200491
+    }
+  ],
+  "input_reconstruction": [
+    {
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "male_stl": "/tmp/mecanum-occt-140/template_2_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_male.stl",
+      "female_stl": "/tmp/mecanum-occt-140/template_2_D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO_female_base.stl",
+      "male_stl_sha256": "06985540e738dab883d7ef4931c878a34b55f99471f6149d1a92d3a0338dcb97",
+      "female_stl_sha256": "2634079cb001c2620f76de063674b78a67ce57b7a17c6a7f100febe2055c2cbb",
+      "male_rebuild": {
+        "input_faces": 756,
+        "sewn_shells": 9,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          17.941499107349955,
+          17.9417461350228,
+          17.94169853620917,
+          17.941784984097342,
+          17.942095966089934,
+          17.941972970508854,
+          17.942009986683413,
+          17.94193822904198,
+          17.94209147556077
+        ],
+        "total_solid_volume_mm3": 161.4768373905642
+      },
+      "female_rebuild": {
+        "input_faces": 7262,
+        "sewn_shells": 1,
+        "free_edges": 0,
+        "multiple_edges": 0,
+        "contiguous_edges": 0,
+        "solids_valid": true,
+        "solid_volumes_mm3": [
+          13556.042082902284
+        ],
+        "total_solid_volume_mm3": 13556.042082902284
+      },
+      "female_coplanar_unification": {
+        "attempted": false,
+        "accepted": false,
+        "fallback_reason": "OPTION_DISABLED"
+      },
+      "male_brep_to_blender_mesh_relative_volume_delta": 8.299228540473604e-06,
+      "female_brep_to_blender_mesh_relative_volume_delta": 1.7027582223013842e-06,
+      "reconstruction_seconds": 2.773968879999302
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO__P0_NOMINAL",
+      "representative_interface": [
+        "Front",
+        "front_left",
+        "RIGHT"
+      ],
+      "dimension_state_id": "D2_ZERO_SIDE_CLEARANCE_AXIAL_ZERO",
+      "pose_state_id": "P0_NOMINAL",
+      "analytical_clearances_mm": {
+        "radial_clearance_per_side": -2.636779683484747e-16,
+        "tangential_clearance_per_side": -4.163336342344337e-17,
+        "axial_floor_clearance": -1.3877787807814457e-16
+      },
+      "open_cascade": {
+        "kernel": "Open CASCADE Technology",
+        "operation": "BRepAlgoAPI_Common",
+        "fuzzy_tolerance_mm": 1e-06,
+        "female_coplanar_unification": {
+          "attempted": false,
+          "accepted": false,
+          "fallback_reason": "OPTION_DISABLED"
+        },
+        "orientation_normalized_components": 3,
+        "result_valid": false,
+        "kernel_is_done": true,
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "intersection_volume_mm3": 0.5472383017893354,
+        "result_solid_components": 10,
+        "solid_components": [
+          {
+            "male_key_solid_index": 1,
+            "valid": false,
+            "volume_mm3": 0.2509473268627171,
+            "raw_signed_volume_mm3": -0.2509473268627171,
+            "orientation_normalized": true
+          },
+          {
+            "male_key_solid_index": 2,
+            "valid": true,
+            "volume_mm3": 0.14745180721611123,
+            "raw_signed_volume_mm3": 0.14745180721611123,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 3,
+            "valid": false,
+            "volume_mm3": 5.272313339660384e-07,
+            "raw_signed_volume_mm3": 5.272313339660384e-07,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 3,
+            "valid": false,
+            "volume_mm3": 4.198305304703561e-07,
+            "raw_signed_volume_mm3": 4.198305304703561e-07,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 4,
+            "valid": true,
+            "volume_mm3": 0.00047681972478985646,
+            "raw_signed_volume_mm3": 0.00047681972478985646,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 5,
+            "valid": true,
+            "volume_mm3": 0.0004370851924041519,
+            "raw_signed_volume_mm3": 0.0004370851924041519,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 6,
+            "valid": false,
+            "volume_mm3": 0.09815279319004734,
+            "raw_signed_volume_mm3": -0.09815279319004734,
+            "orientation_normalized": true
+          },
+          {
+            "male_key_solid_index": 7,
+            "valid": true,
+            "volume_mm3": 0.00042777330393236506,
+            "raw_signed_volume_mm3": 0.00042777330393236506,
+            "orientation_normalized": false
+          },
+          {
+            "male_key_solid_index": 8,
+            "valid": false,
+            "volume_mm3": 0.048897722733339685,
+            "raw_signed_volume_mm3": -0.048897722733339685,
+            "orientation_normalized": true
+          },
+          {
+            "male_key_solid_index": 9,
+            "valid": true,
+            "volume_mm3": 0.00044602650412928376,
+            "raw_signed_volume_mm3": 0.00044602650412928376,
+            "orientation_normalized": false
+          }
+        ],
+        "male_key_boolean_operations": 9,
+        "male_key_results": [
+          {
+            "male_key_solid_index": 1,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1167.606903076,
+                186.270954251,
+                71.77546823,
+                -1159.965204239,
+                189.368752599,
+                80.260371625
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 166,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.44497180600046704,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+            "intersection_volume_mm3": 0.2509473268627171,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": false,
+                "volume_mm3": 0.2509473268627171,
+                "raw_signed_volume_mm3": -0.2509473268627171,
+                "orientation_normalized": true
+              }
+            ],
+            "all_result_solids_valid": false,
+            "elapsed_boolean_seconds": 0.6356576819998736
+          },
+          {
+            "male_key_solid_index": 2,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1211.983395576,
+                186.270954251,
+                62.280656934,
+                -1203.500198364,
+                189.368752599,
+                70.399155676
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 162,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.46481752899853745,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUMETRIC_INTERFERENCE",
+            "intersection_volume_mm3": 0.14745180721611123,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": true,
+                "volume_mm3": 0.14745180721611123,
+                "raw_signed_volume_mm3": 0.14745180721611123,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": true,
+            "elapsed_boolean_seconds": 0.5318591890008975
+          },
+          {
+            "male_key_solid_index": 3,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1210.004998207,
+                186.270954251,
+                17.206194043,
+                -1201.595591545,
+                189.368752599,
+                25.493146688
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 174,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.48467721300039557,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+            "intersection_volume_mm3": 9.470618644363945e-07,
+            "result_solid_components": 2,
+            "solid_components": [
+              {
+                "valid": false,
+                "volume_mm3": 5.272313339660384e-07,
+                "raw_signed_volume_mm3": 5.272313339660384e-07,
+                "orientation_normalized": false
+              },
+              {
+                "valid": false,
+                "volume_mm3": 4.198305304703561e-07,
+                "raw_signed_volume_mm3": 4.198305304703561e-07,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": false,
+            "elapsed_boolean_seconds": 0.6538540580004337
+          },
+          {
+            "male_key_solid_index": 4,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1188.807202339,
+                186.270954251,
+                6.466670126,
+                -1182.471918106,
+                189.368752599,
+                14.448089361
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 125,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.5168842700004461,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUMETRIC_INTERFERENCE",
+            "intersection_volume_mm3": 0.00047681972478985646,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": true,
+                "volume_mm3": 0.00047681972478985646,
+                "raw_signed_volume_mm3": 0.00047681972478985646,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": true,
+            "elapsed_boolean_seconds": 0.6111546080010157
+          },
+          {
+            "male_key_solid_index": 5,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1165.508700371,
+                186.270954251,
+                10.98669523,
+                -1157.646345139,
+                189.368752599,
+                19.494801596
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 166,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.647432192999986,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUMETRIC_INTERFERENCE",
+            "intersection_volume_mm3": 0.0004370851924041519,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": true,
+                "volume_mm3": 0.0004370851924041519,
+                "raw_signed_volume_mm3": 0.0004370851924041519,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": true,
+            "elapsed_boolean_seconds": 0.7382680819991947
+          },
+          {
+            "male_key_solid_index": 6,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1218.772245407,
+                186.270954251,
+                41.497444898,
+                -1211.213635445,
+                189.368752599,
+                47.102900058
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 121,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.5060215299999982,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+            "intersection_volume_mm3": 0.09815279319004734,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": false,
+                "volume_mm3": 0.09815279319004734,
+                "raw_signed_volume_mm3": -0.09815279319004734,
+                "orientation_normalized": true
+              }
+            ],
+            "all_result_solids_valid": false,
+            "elapsed_boolean_seconds": 0.5703860899993742
+          },
+          {
+            "male_key_solid_index": 7,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1190.409613609,
+                186.270954251,
+                75.220594347,
+                -1183.867024422,
+                189.368752599,
+                83.308098674
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 155,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.44108246600080747,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUMETRIC_INTERFERENCE",
+            "intersection_volume_mm3": 0.00042777330393236506,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": true,
+                "volume_mm3": 0.00042777330393236506,
+                "raw_signed_volume_mm3": 0.00042777330393236506,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": true,
+            "elapsed_boolean_seconds": 0.49800338199929683
+          },
+          {
+            "male_key_solid_index": 8,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1151.599598885,
+                186.270954251,
+                54.125780404,
+                -1143.213199615,
+                189.368752599,
+                61.38223207
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 152,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.42658701300024404,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+            "intersection_volume_mm3": 0.048897722733339685,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": false,
+                "volume_mm3": 0.048897722733339685,
+                "raw_signed_volume_mm3": -0.048897722733339685,
+                "orientation_normalized": true
+              }
+            ],
+            "all_result_solids_valid": false,
+            "elapsed_boolean_seconds": 0.4825815030017111
+          },
+          {
+            "male_key_solid_index": 9,
+            "female_local_window": {
+              "enabled": true,
+              "applied": true,
+              "method": "BRepAlgoAPI_Common(female, padded_AABB_of_complete_male_key)",
+              "padding_mm": 1.0,
+              "male_key_bounds_mm": [
+                -1150.952888489,
+                186.270954251,
+                30.405568123,
+                -1142.639206886,
+                189.368752599,
+                37.458551884
+              ],
+              "female_faces_before": 7262,
+              "female_local_faces": 155,
+              "female_local_solids": 1,
+              "female_local_shape_valid": true,
+              "elapsed_clip_seconds": 0.4321944170005736,
+              "geometric_invariant": "The padded AABB contains the entire male key; clipping the female to that box cannot remove any point of the male/female intersection."
+            },
+            "classification": "VOLUMETRIC_INTERFERENCE",
+            "intersection_volume_mm3": 0.00044602650412928376,
+            "result_solid_components": 1,
+            "solid_components": [
+              {
+                "valid": true,
+                "volume_mm3": 0.00044602650412928376,
+                "raw_signed_volume_mm3": 0.00044602650412928376,
+                "orientation_normalized": false
+              }
+            ],
+            "all_result_solids_valid": true,
+            "elapsed_boolean_seconds": 0.49408675800077617
+          }
+        ],
+        "male_key_boolean_elapsed_seconds": 5.2158513520025735,
+        "all_result_solids_valid": false
+      },
+      "exact_solver": {
+        "classification": "VOLUME_PRESENT_TOPOLOGY_UNCERTAIN",
+        "volume_mm3": 33.73350544262008
+      },
+      "manifold_solver": {
+        "classification": "VOLUMETRIC_INTERFERENCE",
+        "volume_mm3": 0.005693997490200491
+      },
+      "occt_vs_manifold_classification_agreement": false,
+      "occt_vs_exact_classification_agreement": true,
+      "occt_vs_manifold_volume_delta_mm3": 0.5415443042991349,
+      "occt_vs_manifold_relative_volume_delta": 95.10792817017321,
+      "occt_vs_exact_volume_delta_mm3": 33.18626714083074,
+      "elapsed_boolean_seconds": 5.876320471001236
+    }
+  ],
+  "authorizations": {
+    "third_party_cad_kernel_used": true,
+    "all_140_cases_checked": false,
+    "all_input_solids_closed_and_valid": true,
+    "candidate_scene_unchanged": true,
+    "continuous_tolerance_proof": false,
+    "drawing_tolerances_selected": false,
+    "manufacturing_fit_approved": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  },
+  "limitations": [
+    "Open CASCADE is a third-party CAD kernel, independent of Blender Boolean Exact and Manifold, but geometry is reconstructed from faceted ASCII STL; this validates the triangulated mesh geometry, not the original analytic CAD surfaces.",
+    "Blender source mesh vertices are single-precision values; ASCII STL exports them in mm to nine decimal places without an additional binary-STL float32 quantization.",
+    "Sewing tolerance and Boolean fuzzy tolerance are numerical kernel parameters, not drawing tolerances, fit allowances or manufacturing limits.",
+    "Very small intersections near the kernel sewing/fuzzy tolerance may be classified differently; disagreements are retained explicitly and not silently resolved.",
+    "Open CASCADE B-Rep Boolean results do not evaluate material, load, contact pressure, assembly force, elastic deformation, strength, fatigue, wear, surface finish, burrs, temperature or physical fit.",
+    "The four mesh-pair templates are repeated across the 16 interfaces; no interface-specific local manufacturing variation is introduced.",
+    "ROB-02 remains blocked; no tolerance, manufacturing, structural or loaded-operation release is granted."
+  ],
+  "elapsed_total_seconds": 8.670745069000986
+}

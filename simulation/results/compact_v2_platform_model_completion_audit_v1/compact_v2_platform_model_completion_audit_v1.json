@@ -352,6 +352,127 @@
       },
       "interface_validation_status": "boolean_screen_completed_pending_engineering_review"
     },
+    "v5_v8_interface_disposition": {
+      "status": "P2_GEOMETRIC_RELIEF_VERIFIED_IN_ISOLATED_V8_SCENARIO_HOST_MISMATCH_AND_ACCESS_UNRESOLVED",
+      "all_checks_passed": true,
+      "host_section_comparison": {
+        "v5_section_description": "open U-channel, not a closed RHS",
+        "v5_outer_envelope_width_height_mm": [
+          54.0,
+          16.0
+        ],
+        "v5_nominal_wall_mm_in_builder": 2.0,
+        "v5_physical_measurement": false,
+        "v8_host_description": "RHS_76x88x4p5_R4p5_SCENARIO",
+        "v8_outer_envelope_width_height_mm": [
+          76.0,
+          88.0
+        ],
+        "v8_wall_mm_scenario": 4.5,
+        "v8_physical_measurement": false,
+        "width_difference_v5_minus_v8_mm": -22.0,
+        "height_difference_v5_minus_v8_mm": -72.0,
+        "v5_is_open_section": true,
+        "v8_is_closed_section": true,
+        "direct_section_substitution_possible": false,
+        "registration_is_only_a_coordinate_mapping": true,
+        "direct_part_correspondence": false
+      },
+      "static_saddle_weld_relief": {
+        "original_v8_assembly_status": "assembled_but_saddle_weld_interference_detected_redesign_required",
+        "original_overlap_finding": "Exact Boolean INTERSECT reports 4.725329 mm3 overlap per side. An independent strict-coordinate scan identifies 62 bead vertices per side inside the saddle sidewall region. This is an actual geometric intrusion in the current tessellated scenario.",
+        "relief_variant_status": "GEOMETRIC_RELIEF_SCENARIO_CREATED_PENDING_INDEPENDENT_REOPEN_VALIDATION",
+        "relief_removed_volume_total_mm3": 9.450658857735107,
+        "relief_removed_volume_per_side_mm3": 4.725329428867553,
+        "independent_reopen_validation_status": "INDEPENDENT_REOPEN_GEOMETRY_SCREEN_PASSED_NOT_ENGINEERING_RELEASE",
+        "pair_intersection_residuals_mm3": {
+          "rhs_to_saddle_mm3": 1.5095400832812122e-10,
+          "saddle_to_left_weld_mm3": 1.0772185266095776e-08,
+          "saddle_to_right_weld_mm3": 2.7169525250121062e-08,
+          "left_weld_to_right_weld_mm3": 0.0
+        },
+        "numeric_tolerance_mm3": 1e-06,
+        "static_intersection_screen_passed_for_isolated_variant": true,
+        "interpretation": "The initial saddle/weld intrusion is removed in one isolated Boolean relief scenario. This is not a weld preparation, conformal fusion definition, accepted fit, or V5-compatible adapter.",
+        "scenario_assumptions": {
+          "rhs_outer_width_mm": 76.0,
+          "rhs_outer_height_mm": 88.0,
+          "rhs_wall_mm": 4.5,
+          "rhs_outer_corner_radius_mm": 4.5,
+          "saddle_plate_mm": 12.0,
+          "interface_gap_mm": 0.0,
+          "saddle_x_mm": [
+            3.0,
+            25.0
+          ],
+          "weld_leg_mm_assumed_not_selected": 3.0,
+          "junction_radius_mm_scenario": 2.0,
+          "runout_mm_scenario": 3.0
+        }
+      },
+      "assembly_and_access": {
+        "source_status": "geometric_access_blockage_and_insertion_collision_screen",
+        "side_access_probe_count": 50,
+        "side_access_probe_hits": 50,
+        "side_access_chord_range_mm": [
+          11.998995207250118,
+          11.99900358915329
+        ],
+        "all_probes_cross_saddle_wall": true,
+        "installation_paths": {
+          "axial_from_minus_x": {
+            "sample_count": 8,
+            "first_sampled_collision_translation_mm": [
+              -24,
+              0.0,
+              0.0
+            ],
+            "collision_free_to_final_pose": false,
+            "final_pose_below_intersection_tolerance": true
+          },
+          "vertical_from_below": {
+            "sample_count": 8,
+            "first_sampled_collision_translation_mm": [
+              0.0,
+              0.0,
+              -40
+            ],
+            "collision_free_to_final_pose": false,
+            "final_pose_below_intersection_tolerance": true
+          },
+          "lateral_from_minus_y": {
+            "sample_count": 8,
+            "first_sampled_collision_translation_mm": [
+              0.0,
+              -40,
+              0.0
+            ],
+            "collision_free_to_final_pose": false,
+            "final_pose_below_intersection_tolerance": true
+          }
+        },
+        "scope_limit": "Only the three sampled straight translation paths and 50 normal-to-side rays were tested; no complete six-degree-of-freedom swept-volume search or tool envelope exists.",
+        "decision_from_source": "The current relieved wraparound saddle has no demonstrated weld/access/assembly sequence. Do not proceed to FEM or manufacturing on this interface. Redesign the attachment so the weld is externally accessible after assembly, or develop and prove a different split/sequence concept with a continuous swept-volume and real tool envelope."
+      },
+      "disposition": {
+        "v8_static_saddle_weld_overlap": "RELIEVED_IN_ONE_ISOLATED_SCENARIO_ONLY",
+        "v5_v8_host_mismatch": "UNRESOLVED_NO_DIRECT_SECTION_SUBSTITUTION",
+        "v8_installation_and_weld_access": "UNRESOLVED_TESTED_STRAIGHT_PATHS_BLOCKED",
+        "v8_to_v5_adapter": "NOT_STARTED_NOT_AUTHORIZED",
+        "compact_v2_architecture_transfer": "DO_NOT_TRANSFER_V8_RHS_OR_WELD_GEOMETRY",
+        "next_permitted_step": "After P1 host metrology and interface datum review, create a new V5-host-specific interface study from the measured V5 member; do not inherit the V8 RHS dimensions."
+      },
+      "authorizations": {
+        "physical_metrology_accepted": false,
+        "interface_fit_accepted": false,
+        "adapter_selected": false,
+        "structural_design_approved": false,
+        "fea_authorized": false,
+        "manufacturing_release_authorized": false,
+        "loaded_motion_authorized": false,
+        "vehicle_lifting_authorized": false
+      }
+    },
     "separate_four_wheel_tr24x5_simulation": {
       "model": "four_wheel_vehicle_lift_v1",
       "source": "four copies of CAD-aligned wheel_lift module V10 plus one rigid vehicle chassis",
@@ -385,22 +506,82 @@
     "The presentation-only platforms scene contains two compact base CAD assemblies, but its 32 arm objects are animated arm proxies, not the detailed V5 mechanisms.",
     "The detailed V5 vertical-lift/telescopic/tip-drop scene is one front-left arm integration, not four completed load-bearing arms.",
     "The V5 readiness gate has all six prerequisites blocked; the current V5 carriage/load path is not accepted for service load.",
-    "The V8 RHS/saddle joint remains an isolated scenario, has no direct physical correspondence with the V5 host, and its current weld-to-saddle geometry reports interference.",
+    "The original V8 RHS/saddle scene still records weld-to-saddle interference; a separate relief variant passes a static geometry-only intersection screen, but its installation/access paths remain blocked and it has no direct physical correspondence with the V5 host.",
+    "The V5/V8 disposition confirms a 54 x 16 mm nominal open U host versus an assumed 76 x 88 mm closed RHS; the V8 geometry remains isolated and no adapter transfer is authorized.",
     "A separate four-wheel TR24x5 MuJoCo simulation passes its own numerical checks, but it is not the compact V2 platform master assembly and retains rigid-chassis/ideal-transmission limitations.",
+    "The compact V2 raised-pivot/telescopic sidewall-arm family is now recorded as the provisional geometry baseline; the TR24x5 tread-roller lift remains a separate alternative/test-bench lineage.",
     "Therefore the full mobile parking-platform CAD model is not complete or released."
   ],
+  "lifting_architecture_decision": {
+    "schema_version": "1.0",
+    "study": "compact_v2_lifting_architecture_baseline_v1",
+    "status": "PROVISIONAL_WORKING_BASELINE_FROZEN_GEOMETRY_ONLY",
+    "decision_date": "2026-12-27",
+    "scope": "Compact V2 Mecanum mobile-platform concept family only; does not select components or authorize structural design, fabrication or lifting.",
+    "selected_working_baseline": {
+      "architecture_id": "RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM",
+      "description": "Mecanum mobile platform with raised pivot path, guided pivot elevator, lateral telescopic arm and tire-side pad contact.",
+      "evidence": [
+        "docs/mechanical/compact-v2-mecanum-pivot-lift-arm-path-study-v1.md",
+        "docs/mechanical/compact-v2-mecanum-pivot-elevator-guide-study-v1.md",
+        "docs/mechanical/compact-v2-mecanum-arm-two-stage-telescopic-retraction-study-v1.md",
+        "docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-v1.md",
+        "docs/mechanical/compact-v2-telescopic-distal-anchor-reeving-vehicle-study-v1.md"
+      ],
+      "selection_basis": "Best continuity with the existing compact V2 Mecanum packaging and in-vehicle arm-path CAD work; selected as the reference geometry family only, not as a mechanically superior or qualified solution.",
+      "current_scope": "Geometry and kinematic reference; actuation, telescopic drive, support anchors, tire contact, materials, loads, bearings, locks and chassis attachment remain open."
+    },
+    "separate_alternative": {
+      "architecture_id": "TR24X5_WEDGE_TREAD_ROLLER_LIFT",
+      "description": "Two arms per tire, rollers under the tread, paired TR24x5 screws synchronized through a cross-shaft, and an 8-degree wedge lift.",
+      "status": "SEPARATE_TEST_BENCH_AND_ALTERNATIVE_NOT_TRANSFERRED_TO_COMPACT_V2",
+      "evidence": [
+        "docs/mechanical/wheel-lift-mechanism-design.md",
+        "docs/mechanical/tr24x5-wedge-mujoco-v3-audit.md",
+        "simulation/results/four_wheel_vehicle_lift_summary_v1.json",
+        "docs/mechanical/tr24x5-v3-remaining-work-register-v1.md"
+      ],
+      "transfer_status": "NOT_STUDIED_TO_A_COMPLETE_COMPACT_V2_ASSEMBLY"
+    },
+    "decision_gates": {
+      "compact_v2_geometry_family_selected": true,
+      "two_architectures_must_not_be_mixed_without_transfer_study": true,
+      "tire_sidewall_contact_pressure_validated": false,
+      "vehicle_design_loads_verified": false,
+      "physical_chassis_interface_measured": false,
+      "pivot_load_path_accepted": false,
+      "telescopic_support_and_drive_selected": false,
+      "independent_positive_load_locks_designed": false,
+      "four_arm_mechanical_integration_validated": false,
+      "manufacturing_release_authorized": false,
+      "loaded_motion_authorized": false,
+      "vehicle_lifting_authorized": false
+    },
+    "next_gate": {
+      "priority": "P1",
+      "task": "Obtain the physical chassis interface metrology and an approved vehicle/design-load basis, then redesign and review the pivot support, guidance and independent locks.",
+      "work_allowed_before_inputs": "Non-committal geometry and access studies only; no structural sizing based on invented chassis or load values.",
+      "input_readiness_audit": "simulation/results/compact_v2_lift_p1_input_readiness_v1.json",
+      "input_readiness_status": "P1_BLOCKED_PHYSICAL_CHASSIS_METROLOGY_AND_VERIFIED_LOAD_BASIS_MISSING",
+      "explicit_caution": "The 1600 kg / 4237.92 N / 3680 N\u00b7m historical sensitivity case belongs to an under-tread TR24x5 wedge-roller study and is not a qualified load basis for the selected raised-pivot sidewall-arm family."
+    },
+    "decision_document": "docs/decisions/compact-v2-lifting-architecture-baseline-v1.md",
+    "supersession_scope": {
+      "historical_reference": "docs/mechanical/wheel-lift-mechanism-design.md",
+      "historical_principle": "Under-tread roller support with paired TR24x5 wedge actuation.",
+      "current_compact_v2_decision": "Raised-pivot telescopic sidewall-arm family is the compact V2 geometry working baseline only.",
+      "historical_reference_deleted_or_invalidated": false,
+      "sidewall_contact_pressure_or_tire_damage_risk_resolved": false
+    }
+  },
   "next_work": [
     {
-      "priority": "P0",
-      "task": "Freeze the intended lifting architecture for the mobile platform: compact pivot/telescopic sidewall-arm concept or TR24x5 tread-roller concept; do not mix them by visual similarity."
-    },
-    {
       "priority": "P1",
-      "task": "Resolve the V5 mechanical readiness gates using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."
+      "task": "Resolve the remaining mechanical readiness gates for the selected geometry family using physical chassis metrology, verified loads, rated guidance, bearing retention, attachment and independent positive load locks."
     },
     {
       "priority": "P2",
-      "task": "Resolve the V5-to-V8 host/section mismatch and correct the isolated V8 saddle/weld overlap before any adapter integration."
+      "task": "Disposition recorded: the isolated V8 relief variant passes a static overlap screen, but host mismatch and access/installation remain unresolved. Do not integrate an adapter; after P1 host metrology, start a new interface study from the measured V5 member."
     },
     {
       "priority": "P3",

@@ -701,30 +701,6 @@ Répertoire : `assets/references/underbody_photos/`.
 - Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
 
 
-## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
-
-- Built the first outdoor parking environment from `docs/DEMO_STORYBOARD_V1.md` (not a covered garage).
-- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
-- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
-- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
-- Source: `simulation/models/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
-- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
-- Validation: PASS — 10/10 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
-- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
-
-
-## 2026-12-10 — Parking exterior reference scene V1 — visual refinement
-
-- Built the first outdoor parking environment from `docs/DEMO_STORYBOARD_V1.md` (not a covered garage).
-- Reused the project Elantra SE 2025 envelope (4676 × 1826 × 1415 mm; wheelbase 2720 mm) as a reference proxy.
-- Layout: 14 perpendicular stalls, 13 occupied and exactly one vacant center stall between two parked cars; 5.00 m stall depth, 2.50 m clear width, 2.55 m pitch, 6.00 m circulation aisle.
-- Added the approach vehicle, a marked pickup/transfer zone, north/south protected sidewalks, static pedestrian placeholders, trees, lighting poles, kerbs, wheel stops, lane markings and four fixed cameras.
-- Source: `simulation/models/build_parking_scene_v1.py`; config: `simulation/scenarios/parking_layout_v1.json`; MJCF: `simulation/worlds/parking_surface_scene_v1.xml`.
-- Visuals: `assets/renders/parking_scene_preview_board_v1.png` and separate CAM_MAIN/CAM_TOP/CAM_SIDE/CAM_APPROACH renders plus `parking_scene_layout_v1.png`.
-- Validation: PASS — 10/10 checks. Details in `simulation/results/parking_scene_validation_v1.json`.
-- Limitation: this first phase is the static reference environment; driving maneuvers, collision event, pedestrian yielding and robot transport are not simulated yet.
-
-
 ## 2026-12-10 — Storyboard plans 2–4: conventional parking attempt V1
 
 - Implemented a prescribed planar vehicle pose sequence in the outdoor reference parking scene. The car approaches, enters partially, reverses, makes a corrective entry, and is stopped on the first MuJoCo collision with a parked neighbor.
@@ -2121,7 +2097,6 @@ Répertoire : `assets/references/underbody_photos/`.
 - Aucun commit/push pour cette extension au moment de l'entrée ; à faire après tests et contrôles de cohérence.
 
 
-
 ## 2026-12-15 — Contrat métrologique du joint V8
 
 - Suite au non-aboutissement de la convergence locale sur les arêtes idéalisées, préparation d'une étape préalable de métrologie plutôt que d'un raffinement supplémentaire sans géométrie physique.
@@ -2562,3 +2537,793 @@ Répertoire : `assets/references/underbody_photos/`.
 - L'emploi vertical et toute fonction liée au levage/maintien d'un véhicule sont soumis à une autorisation explicite et écrite du fabricant. La capacité catalogue n'est pas assimilée à une approbation de levage.
 - La demande couvre les recommandations constructeur de retenue locale du patin et de protection indépendante contre la chute. Les données de charge, de dynamique, de structure et de sécurité toujours manquantes sont listées comme prérequis à une revue d'application ; aucun effort de retenue ni dispositif n'est dimensionné.
 - Contrôle documentaire : présence des versions française et anglaise, traçabilité des références et documents amont, statut non envoyé/non approuvé, et git diff --check. Aucune validation mécanique nouvelle ni autorisation de fabrication/levage n'est revendiquée.
+
+## 2026-12-27 — Décision d'architecture de levage compact V2 et audit de complétude
+
+- Réexécution de l'audit natif des scènes maîtresses compact V2 : la scène rétractée contient198 objets/176 maillages, la scène déployée208/184 et la scène de présentation233/187 ; les contrôles d'inventaire passent. La scène détaillée V5 reste un seul bras avant gauche (385 objets/345 maillages), et la scène V8 est un assemblage local isolé.
+- Le rapport conserve le statut global `INVENTORY_PASS_ENGINEERING_INTEGRATION_BLOCKED` : aucune assemblée maître complète et mécaniquement libérée n'est présente. Le gate V5 reste bloqué à0/6 ; l'interface V5/V8 n'est pas directement compatible et l'étude de joint V8 conserve une interférence selle/cordons.
+- Clôture du jalon P0 de cohérence d'architecture : la famille bras latéral à pivot relevable et télescopage est retenue comme référence géométrique de travail pour le compact V2. Le TR24×5 + cale + rouleaux sous bande de roulement est conservé comme alternative/banc distinct, non transféré à la plateforme Mecanum. Cette décision formalise une référence de modélisation ; elle n'affirme pas que le contact latéral est mécaniquement supérieur au contact sous bande de roulement.
+- La décision est enregistrée dans `docs/decisions/compact-v2-lifting-architecture-baseline-v1.md` et `cad/reports/robot/compact_v2_lifting_architecture_baseline_v1.json`. L'audit maître consomme désormais ce registre et présente P1 comme prochain blocage.
+- Les portes restent fermées : pression/glissement/dommage possible du flanc du pneu, charges véhicule vérifiées, métrologie du châssis, chemin de charge du pivot, guidage, retenue axiale, ancrage, verrous positifs indépendants, intégration des quatre bras, fatigue et essais. Aucune FEA, fabrication, mouvement chargé ou opération de levage n'est autorisée.
+- Tests ciblés `tests/test_compact_v2_platform_model_completion_audit.py` :8 passés. `git diff --check` propre après correction du terminateur LF de l'inventaire CSV.
+- Prochaine tâche P1 : réunir les relevés physiques du châssis hôte et la base de charges approuvée ; redessiner ensuite le support de pivot, le guidage et les verrous. Ne pas inventer les cotes ou charges absentes.
+
+## 2026-12-27 — Audit P1 des entrées de métrologie et de charges compact V2
+
+- Réutilisation en lecture seule du formulaire V5 existant : 17 définitions attendues, 0 mesure complète, 0 observation enregistrée ; aucun sample ID, section physique identifiée, certificat matière, permission perçage/soudage ou référence photo. L'enveloppe mesurée reste bloquée ; le longeron du modèle est une boîte VTK nominale 560×40×42mm sans paramètre de cavité ou d'épaisseur.
+- Revue du registre de véhicule : Elantra SE 2025 USA toujours candidat provisoire ; plage de masse de gamme 1 236–1 301kg, masse exacte de finition non confirmée ; aucun GVWR/état chargé ni mesure d'essieu/roue fourni. Le conflit 4 676/4 710mm reste tracé.
+- Identification de la base de charge historique : 1 600kg, 60/40 avant/arrière, facteur dynamique1,5, déséquilibre bras60/40, S355 et friction supposés. Elle donne4 237,92N par bras et3 680N·m pour le pivot ; sa source est la cassette à rouleaux sous bande de roulement TR24×5, pas le bras latéral compact V2 désormais retenu. Aucune réconciliation physique ou d'architecture n'est présente.
+- Ajout d'un audit P1 en lecture seule, d'un rapport JSON, d'une note mécanique et de sept tests. Le rapport est lié au baseline `RAISED_PIVOT_TELESCOPIC_SIDEWALL_ARM`, conserve deux bloqueurs P1 et toutes les autorisations structurelles/fabrication/mouvement/levage à false. Aucun formulaire existant n'a été remplacé et aucune donnée n'a été inventée.
+- Batterie complète du dépôt : **2 130 tests passés** ; les cinq CSV historiques réécrits par la suite ont été restaurés ; `git diff --check` passe.
+- Prochaine action reste l'obtention des preuves de la section hôte réelle et d'une base de charge véhicule/bras approuvée, y compris la tenue du contact latéral pneu/patin ; le dimensionnement doit attendre ces entrées.
+
+
+## 2026-12-27 — Disposition P2 V5/V8 : relief statique confirmé, accès et correspondance non résolus
+
+- Audit en lecture seule des rapports d'enregistrement V5/V8, d'assemblage V8 initial, de la variante de relief, de sa validation après réouverture, de l'écran d'accès et de l'intégration globale. Aucun .blend source n'a été modifié.
+- L'intersection selle/cordons de l'assemblage V8 initial (4,725329 mm³ par côté) est supprimée sous 10⁻⁶ mm³ dans une seule variante isolée ; le résidu maximal observé après réouverture est 2,72×10⁻⁸ mm³. Ce résultat est un screen de maillages, pas une préparation de soudage ni une validation de joint.
+- L'accès normal aux côtés est bloqué sur 50/50 rayons. Les trois translations rectilignes testées rencontrent une collision avant la pose finale ; la pose finale est géométriquement complémentaire. Aucune recherche six degrés de liberté ni enveloppe d'outil n'est faite.
+- Confirmation de la non-correspondance des sections : V5 U ouvert 54×16 mm, épaisseur 2 mm nominale du builder, non mesuré ; V8 RHS fermé 76×88 mm, paroi 4,5 mm hypothétique, non mesuré. La transformation existante reste une inscription de repères, pas une interface physique.
+- Ajout du rapport `simulation/results/compact_v2_v5_v8_interface_disposition_v1.json`, du script d'audit en lecture seule, de sept tests ciblés et d'une note mécanique. La disposition interdit explicitement l'adaptateur V8→V5 tant que P1 n'a pas fourni le membre V5 réel et ses datums. Toutes les autorisations de fit, structure, FEA, fabrication, mouvement chargé et levage restent fausses.
+- Suite complète du dépôt après ajout de l'audit : **2 138 tests passés** ; cinq CSV historiques restaurés et `git diff --check` propre.
+
+## 2026-12-27 — Couche visuelle capteurs et faisceaux pour compact V2
+
+- Reprise du task register : ROB-05 était TODO et pouvait avancer comme livrable de présentation indépendant des entrées physiques P1. Lecture de la scène présentation d'origine et vérification de ses collections base CAD (56 objets) et bras animés (32 objets).
+- Création d'une scène dérivée `elantra_se_2025_robot_presentation_sensor_layout_v1.blend` sans modifier la scène source. Une collection distincte contient 2 boîtiers de commande/IMU, 4 enveloppes de télémètres avant/arrière, 8 capteurs de proximité, des protections/supports, 8 courbes de faisceau, 16 clips et 2 indicateurs. Les courbes représentent un routage visuel seulement.
+- Ajout de deux rendus : vue globale des deux modules et vue rapprochée d'un module. Le contrôle AABB des maillages de capteurs/boîtiers/protections contre les bras proxies ne trouve aucun recouvrement sur les frames 1, 46, 91, 136 et 181. Les courbes de câbles sont explicitement hors périmètre de ce contrôle.
+- Les nouveaux objets sont marqués `VISUAL_PROXY_ONLY`. Aucun matériel, fournisseur, champ de vision, brochage, connecteur, tension, calibre de conducteur, indice IP, montage, résistance ou fonction de sécurité n'est sélectionné. Aucun codeur de roue n'est ajouté puisque la continuité axe–moyeu reste bloquée.
+- ROB-05 passe à `PARTIAL`, pas DONE. Ajout d'une note mécanique, d'un rapport JSON, d'un générateur Blender et de tests ; le jalon P1 de métrologie/charges et les autres blocages ne sont pas modifiés.
+- Réouverture indépendante de la scène .blend : 82 objets dans la collection ajoutée (80 proxies, 72 maillages, 8 courbes, 2 caméras), statut proxy présent pour chaque objet visuel, aucun changement des 56 objets base CAD et 32 bras animés ; toutes les assertions du validateur passent. ROB-05 reste PARTIAL.
+
+## 2026-12-27 — Audit de paire des plateformes et du calendrier des bras proxies
+
+- Réouverture indépendante de la scène de présentation V2 : deux groupes de base de 28 maillages, centrés à X=−1360 mm et +1360 mm, enveloppe 620×384×90 mm chacun. La distance longitudinale entre centres est 2720 mm.
+- Chaque groupe a quatre chaînes de bras proxies (16 objets, dont 12 maillages et 4 empties pivot). Les 12 maillages animés de chaque plateforme portent la même séquence de frames (1, 31, 76, 91, 106, 151, 181). Les deux plateformes partagent le même calendrier de présentation ; les bases et les empties pivot sont statiques.
+- La couche capteurs/câbles compte 40 objets visuels par plateforme ; quatre pneus de référence sont présents. Création d'un audit Blender en lecture seule, d'un rapport JSON, de sept tests et d'une note mécanique.
+- Interprétation stricte : calendrier visuel des bras proxies aligné, mais aucune trajectoire propre des bases, aucun contrôleur de mission, aucune boucle de retour codeur ou coordination de panne n'est démontré. Les bras détaillés ne sont pas assemblés en quatre exemplaires, et cela ne valide ni collision continue, ni interface structurelle, ni contact chargé. ROB-06 et ROB-07 restent PARTIAL.
+
+## 2026-12-27 — Raffinement de la frontière de support des congés de clé Mecanum
+
+- Reprise du balayage racine R0.15/R0.25/R0.35 passés, R0.50 rejeté. Audit indépendant, lecture seule, réouverture de la scène V1 validée et construction de BVH sur les 16 plaques latérales.
+- Premier balayage à pas spatial maximal 0,25 mm, rayons R0.15 à R0.50 : R0.40 passe 144/144 sites, R0.41 échoue à 16 sites. Le contrôle des contre-alésages a été corrigé pour inclure le centre de vis correspondant, comme le constructeur V2 ; les résultats retrouvent les marges historiques R0.15/R0.25/R0.35.
+- Raffinement de R0.400 à R0.410 mm par pas 0,001 mm et échantillonnage spatial maximal 0,10 mm : R0.400 et R0.401 passent 144/144 ; R0.402 échoue à 16 sites, un point de contour manquant par interface. Premier défaut relevé sur Front/front_left/LEFT, site 3, au point X=−26,6636 mm, Z=+27,22531 mm.
+- À R0.401, jeu minimal au contre-alésage 2,4508 mm, ligament radial externe 5,0237 mm et interne 12,2237 mm. Le critère limitant est la proximité d'une ouverture, pas ces trois enveloppes. Le seuil R0.401/0.402 est un résultat d'échantillonnage et n'est ni une tolérance ni une valeur de production.
+- Aucun nouveau .blend n'est créé, la scène source reste inchangée. Ajout d'un rapport de frontière, d'un script reproductible, de tests et d'une note mécanique ; ROB-02 reste BLOCKED, l'architecture de locomotion et les interfaces d'entraînement n'étant pas arrêtées ni qualifiées.
+
+
+## 2026-12-27 — Sensibilité positionnelle du pourtour de clé Mecanum compact V2
+
+- Reprise de l'audit de sensibilité interrompu : scène source inchangée, hachage SHA-256 traçable, 16 plaques latérales et 144 sites dans chacun des cinq cas et trois rayons testés.
+- Résultats : nominal 144/144 pour R0,350, R0,400 et R0,401 mm ; radial +0,05 mm : 0/144, 88/144, 0/144 ; radial −0,05 mm : 0/144, 144/144, 0/144 ; tangentiel +0,05 mm : 0/144, 128/144, 0/144 ; tangentiel −0,05 mm : 0/144, 120/144, 0/144.
+- Les offsets sont des sondes géométriques de l'enveloppe échantillonnée par rapport au maillage nominal ; ils ne déplacent ni les corps CAO ni un assemblage réel et ne constituent pas une tolérance de fabrication.
+- Point de vigilance corrigé dans le rapport : jeux de contre-alésage et ligaments radiaux hérités du calcul de base aux centres nominaux ; ils ne sont pas recalculés pour l'enveloppe décalée.
+- Ajout du rapport, du script reproductible, de six tests et d'une note mécanique. ROB-02 reste BLOCKED ; aucune sélection de rayon, tolérance, validation structurelle, fabrication ou opération chargée n'est revendiquée.
+
+## 2026-12-27 — Audit d'épaisseur locale des reliefs de mortaise Mecanum R0,402 mm
+
+- Nouvelle vérification au-delà du support de face : lancer de rayon depuis la face opposée vers le plan de contact sur les 16 plaques et 9 bouches par plaque (144 régions), sur la zone du relief située hors de la mortaise principale inchangée.
+- 335 440 échantillons : 104/144 régions ont au moins un point avec épaisseur ≤0,402 mm, ce qui signale un risque de percement pour un relief uniforme de cette profondeur ; 112/144 régions sont sous le seuil exploratoire épaisseur ≥0,552 mm (0,402 mm de profondeur + 0,15 mm de fond). Ce fond de 0,15 mm est une marge d'analyse uniquement, pas une exigence qualifiée.
+- Sur le site 3, le retrait de coin de 0,10 mm de la scène expérimentale ne résout pas l'épaisseur : minimum 0,0520 mm, et le validateur indépendant ne retrouve aucun fond sur le rayon local dans les 16 interfaces. Un essai diagnostic de 0,85 mm monte le minimum à 0,5756 mm, mais sa diagonale traverse l'enveloppe de l'angle de mortaise principale ; il n'est pas retenu et aucun test d'interférence clé/mortaise ne le valide.
+- Le rayon racine R0,402 reste indépendantement ray-verifié sur 144/144 clés, mais cela ne valide pas les fonds de relief. Le candidat site3 V1 est marqué rejeté ; aucun rayon ou relief n'est sélectionné.
+- Ajout d'un audit Blender en lecture seule, de son rapport, d'un test ciblé et d'une note mécanique. La scène source n'a pas changé. ROB-02 reste BLOCKED ; aucune autorisation structurelle, fabrication ou opération chargée.
+
+## 2026-12-27 — Candidat de congé de racine Mecanum R0,175 mm
+
+- Balayage couplé rayon/profondeur de bouche R0,150, R0,175 et R0,200 mm sur 16 plaques / 144 positions, pas spatial 0,025 mm. Les trois variantes passent l'écran nominal de paroi et de support ; minimum de fond estimé après relief : 0,3098 / 0,2357 / 0,1682 mm respectivement. Les dégagements contre-alésage et ligaments radiaux passent pour les trois.
+- Construction isolée du candidat V3 R0,175 mm : 144 congés de racine (4 segments), 144 reliefs de bouche 5,65 × 3,65 × 0,175 mm, mortaises principales inchangées. Tous les 32 maillages modifiés sont fermés/manifold à composante unique. La scène source V1 est reliée par SHA-256 et demeure inchangée.
+- Validation indépendante après réouverture : 144/144 rayons de racine, extrémités de languette, fonds de mortaise principale et profondeur de bouche vérifiés ; 721 728 échantillons de fond résiduel, aucun point traversant et aucun point sous le seuil exploratoire de 0,15 mm ; fond résiduel minimal observé 0,2588 mm.
+- Les 16 interfaces se réduisent à quatre gabarits locaux monobloc/plaque, chacun répété quatre fois avec transformation relative identité. Booléen exact INTERSECT sur les quatre gabarits : contact coplanaire uniquement, étendue normale 0,000000 mm, aucun chevauchement volumique. Le booléen produit une feuille de contact ouverte ; son volume signé n'est pas interprété.
+- Ajout du balayage, de la scène V3, du constructeur, du validateur indépendant, des tests et de la note mécanique. Ce candidat reste géométrique : matière, charges, tolérances, FEA, contact mécanique, fatigue, essai et fonctionnement chargé ne sont pas validés. ROB-02 reste BLOCKED.
+
+
+## 2026-12-27 — Ajustement réel clé/mortaise Mecanum sous translation XZ
+
+- Reprise de la scène candidate V3 R0,175 mm en lecture seule. Extraction booléenne du volume de languette réellement engagé (0,996 mm) ; les neuf composantes mâles sont retrouvées et attribuées dans chacun des quatre gabarits de maillages indépendants, répétés quatre fois sur les 16 interfaces (144 clés).
+- Booléens exacts entre le coupon mâle et le maillage réel de la plaque femelle, après translation XZ complète de celle-ci : 196 cas, un nominal et huit directions × six amplitudes pour chacun des quatre gabarits. Tous les nominaux sont vides en volume ; tous les échantillons à 0,10/0,14/0,15 mm restent sans intersection volumique ; les 32 cas à 0,16 mm et les échantillons supérieurs présentent des interférences positives. Les composantes sont toutes attribuées à des sites de clés.
+- Seuil discret observé : dernier échantillon sans intersection 0,15 mm, premier échantillon avec interférence 0,16 mm. À 0,16 mm, 4 sites entrent en interférence par cas ; à 0,175 mm, 6 ; à 0,20 mm, 8. Cela confirme la sensibilité attendue au jeu nominal de 0,15 mm par côté, sans constituer une tolérance continue ou de fabrication.
+- La scène candidate est intacte, son SHA-256 avant/après est identique. Ajout d'un audit reproductible, de son rapport, de sept tests ciblés et d'une note mécanique ; roadmap et registre ROB-02 mis à jour sans changer le statut `BLOCKED`. Yaw, inclinaison, empilage, matière, contact chargé, résistance, fatigue et essai physique restent non validés.
+
+
+## 2026-12-27 — Sensibilité au lacet, aux inclinaisons et aux défauts combinés clé/mortaise Mecanum
+
+- Réouverture en lecture seule du candidat V3 R0,175 mm et extraction exacte des neuf volumes de languette engagés (0,996 mm) pour chacun des quatre gabarits locaux indépendants couvrant les 16 interfaces et 144 clés. Transformations de la plaque femelle autour du centre du plan d'interface, puis intersections booléennes exactes avec les coupons mâles.
+- 156 cas évalués : nominal, lacet ±0,10/0,20/0,25/0,30/0,50°, inclinaisons X et Z ±0,10/0,20/0,25/0,35/0,50°, et huit combinaisons translation+angles. Résultats cohérents dans les quatre gabarits : premier lacet interférent échantillonné à ±0,25° ; première inclinaison X/Z à ±0,35°. Les cas combinés 07/08 interfèrent dans tous les gabarits ; 05/06 donnent quatre petites intersections positives au total (0,000073–0,000808 mm³), étiquetées quasi-tangences de faible volume.
+- 4/4 cas nominaux sans interférence volumique ; 68/156 cas angulaires/combinés avec volume positif ; zéro composante non attribuée et zéro cas de topologie incertaine. La scène candidate reste inchangée (SHA-256 avant/après identique).
+- Ajout de l'audit Blender, du rapport JSON, de dix tests ciblés et d'une note mécanique ; intégration dans la note R0,175, la roadmap, le registre ROB-02 et le journal. Tests croisés translation + lacet/inclinaisons + candidate V3 : 24 passés. ROB-02 reste BLOCKED. Ces angles/décalages restent des points de sensibilité discrets, non des tolérances, et aucune validation de contact chargé, résistance, matière ou fabrication n'est revendiquée.
+
+
+## 2026-12-27 — Sensibilité dimensionnelle réelle clé/mortaise Mecanum compact V2
+
+- Audit en lecture seule de la scène candidate V3 R0,175 mm. Extraction par booléen exact de la projection mâle complète de 1,00 mm, variation locale des dimensions radiale/tangentielle des clés et modification booléenne des mortaises femelles, profondeurs et projections. Quatre gabarits locaux répétés quatre fois couvrent 16 interfaces et 144 clés.
+- Matrice de 43 cas par gabarit : 172 booléens exacts. Contrôle de chaque plaque femelle modifiée par fermeture/manifold/composante unique et 3 rayons par site : 172/172 variantes validées, 4 644 rayons, erreur maximale 0,002003 mm pour une tolérance de contrôle de 0,005 mm. La scène candidate a un SHA-256 identique avant/après.
+- Résultats : 4/4 nominaux sans intersection volumique ; variations dimensionnelles individuelles ±0,10 mm et empilages laissant 0,05 mm par côté sans volume ; au jeu nul, sorties partiellement ambiguës (faibles volumes ou topologie incertaine) ; à −0,03 mm par côté, empilages radial, tangentiel et deux axes en interférence fermée 4/4. Le jeu axial nul reste sans volume ; un dépassement axial de 0,02 mm provoque une intersection fermée 4/4 (~2,70 mm³/interface pour neuf clés).
+- Bilan booléen : 36 interférences fermées, 12 sorties positives à topologie incertaine, 5 petits volumes de quasi-tangence (sous-ensemble des interférences robustes), zéro composante non attribuée. Les cas incertains de jeu nul ne sont ni déclarés sûrs ni comptés comme interférences physiques établies.
+- Correction du générateur de remplissage : la réduction simultanée de la mortaise et la remontée de son fond sont fusionnées en un outil fermé avant une seule union à la plaque ; les deux unions séquentielles directes avaient produit un maillage femelle non-manifold. Les contrôles indépendants de dimension et de topologie passent pour les 172 variantes.
+- Ajout de l'audit, du rapport JSON, de 11 tests de régression et d'une note mécanique ; mise à jour de la note R0,175, de la roadmap et du registre ROB-02. Les variations sont des points de sensibilité et non des tolérances de plan ; leur combinaison avec translations/lacet/inclinaisons reste à étudier. ROB-02 reste `BLOCKED` et aucune autorisation de fabrication, structure ou opération chargée n'est créée.
+
+
+## 2026-12-27 — Interaction entre empilages dimensionnels et défauts de pose Mecanum
+
+- Audit de la scène candidate V3 R0,175 mm en lecture seule ; cinq états dimensionnels (nominal, +0,05 mm de jeu latéral, jeu nul, −0,01 mm par côté avec dépassement axial −0,02 mm, et jeu latéral +0,05 mm avec dépassement axial −0,02 mm) croisés avec sept poses de plaque femelle (translations X ±0,05 mm, lacet/inclinaison X ±0,10°, poses combinées X/Z ±0,05 mm et angles ±0,10°).
+- 35 cas par gabarit × 4 gabarits = 140 intersections booléennes exactes, couvrant 16 interfaces / 144 clés. Les 140 plaques femelles modifiées restent fermées/manifold et sont vérifiées par 3 780 rayons dimensionnels (erreur maximale 0,00000331 mm). Les composantes positives sont toutes attribuées à un site de clé.
+- Résultats : 40 intersections fermées/manifold robustes, 76 sorties positives à topologie incertaine, 24 cas vides et 4 faibles volumes robustes ≤0,01 mm³ (sous-ensemble des 40). Au nominal, les poses simples échantillonnées restent vides ; les poses complètes reproduisent les faibles intersections de l'audit angulaire. Les états de jeu nul restent incertains dans les 28 cas. L'empilage −0,01 mm par côté / −0,02 mm axial interfère au repos et sous ±0,05 mm de translation X dans 4/4 gabarits ; ses variantes tournées restent topologiquement incertaines. Le dépassement axial −0,02 mm avec jeu latéral +0,05 mm interfère au repos dans 4/4.
+- Les volumes positifs non-manifold peuvent atteindre 289,34 mm³ ; ces sorties ne sont pas interprétées comme des interférences physiques ou des volumes de collision fiables. Aucun composant positif non attribué. La scène `.blend` garde son SHA-256 identique avant/après.
+- Ajout de l'audit Blender, du rapport JSON, de huit tests ciblés et de la note mécanique ; mise à jour de la note dimensionnelle, de la note candidate R0,175, de la roadmap, du registre et du journal. `ROB-02` reste `BLOCKED` ; aucune tolérance de plan, approbation de fabrication, libération structurelle ou opération chargée n'est accordée.
+
+
+## 2026-12-27 — Raffinement Exact / Manifold des intersections Mecanum dimensions-pose
+
+- Recalcul des 140 combinaisons dimensions × pose sur quatre gabarits avec `Blender Boolean Manifold`, en plus du moteur Exact initial. Les deux moteurs reçoivent des duplicatas séparés des mêmes géométries mâles/femelles modifiées et transformées. Contrôle avant intersection : 140 coupons mâles de neuf composants fermés/manifold et 140 plaques femelles fermées/manifold avec vérification de 27 rayons dimensionnels chacune.
+- Le premier moteur Exact avait laissé 76 sorties positives non-manifold. Manifold requalifie 75 de ces cas en intersections volumétriques fermées et un cas en absence de volume. Les 40 intersections Exact déjà fermées restent positives ; les 24 cas Exact vides restent vides. Bilan Manifold : 115 intersections fermées, 25 cas vides, zéro sortie positive incertaine, zéro composante positive non attribuée.
+- Les volumes Exact non-manifold étaient parfois très fortement gonflés (ex. 289,341 mm³ contre 5,441 mm³ pour Manifold sur D2/P3 ; 219,856 mm³ contre 2,846 mm³ sur D4/P1). Les deux volumes restent dans le rapport pour traçabilité ; les volumes Exact non-manifold ne sont pas utilisés pour quantifier l'interférence. Sur les 40 cas Exact déjà fermés, les classifications sont toutes confirmées et l'écart absolu de volume médian est 0,001084 mm³ (maximum 0,274420 mm³).
+- 19 des 115 intersections Manifold sont de très faible volume (≤0,01 mm³) : 4 cas D0, 11 D1, 4 D2 ; elles restent marquées comme quasi-tangences. D0 ne devient positif que sous les poses complètes (4 cas de très faible volume) ; D1 est positif dans 27/28 cas ; D2, D3 et D4 sont positifs dans 28/28 cas chacun. Les cas de jeu nul ne sont donc pas une disposition de montage sûre.
+- Contrôle de répétabilité additionnel : quatre probes représentatives rejouées trois fois chacune (12 booléens). Les classifications et volumes sont strictement identiques sur chaque série, y compris le cas D1 positif très faible et le cas D1 vide du gabarit `Front/front_right/LEFT`. SHA-256 de la scène candidate inchangé avant/après.
+- Ajout de l'audit double moteur, du rapport JSON, du script et rapport de répétabilité, de deux fichiers de tests et d'une note mécanique dédiée. Mise à jour de la matrice dimension/pose, de la note dimensionnelle, de la note candidate R0,175, de la roadmap, du registre et du journal. Les deux moteurs sont internes à Blender : aucune certification CAO tierce ni validation physique n'est revendiquée. `ROB-02` reste `BLOCKED`, sans tolérance de plan, libération structurelle, fabrication ou opération chargée.
+
+
+## 2026-12-27 — Pilote booléen tiers Open CASCADE pour les clés Mecanum
+
+- Ajout d'un export Blender en lecture seule des vrais coupons mâles et plaques femelles, en STL ASCII millimétrique à neuf décimales, et d'une reconstruction B-Rep indépendante dans Open CASCADE Technology 8.0.1.2.0 (`cadquery-ocp`). Les 20 maillages mâles et 20 femelles du pilote sont reconstruits en solides fermés et valides ; écarts volumiques relatifs maximaux STL→B-Rep : 0,00302 % mâle et 0,000226 % femelle.
+- Pilote de 20 cas (cinq combinaisons dimension/pose × quatre gabarits) avec `BRepAlgoAPI_Common`, sewing/fuzzy `1e-6 mm` : 16 intersections volumétriques positives, 4 cas vides, zéro sortie incertaine, zéro échec. Les 20 classifications concordent avec Blender Manifold ; médiane/max de l'écart volumique sur les 16 cas positifs partagés : 0,000541 / 0,001836 mm³.
+- La sensibilité au fuzzy est documentée : sur un probe D3/P3, `1e-7` et `1e-6 mm` donnent environ 1,6087 mm³, `1e-5 mm` efface l'intersection et `1e-4 mm` la gonfle à environ 18,357 mm³. Ce paramètre numérique ne doit pas être confondu avec une tolérance de dessin ou de fabrication.
+- La matrice complète de 140 cas a été tentée, mais un calcul booléen isolé est resté fortement consommateur de CPU pendant plusieurs minutes ; le processus a été interrompu. Le rapport conservé reste explicitement un pilote de 20 cas et n'autorise aucune affirmation sur les 120 autres. Les solides sont reconstruits depuis STL facettisés, pas depuis les surfaces analytiques d'origine.
+- Ajout de l'exporteur, du runner OCCT, du rapport JSON, de cinq tests et d'une note mécanique ; mise à jour de la roadmap et du registre ROB-02 sans modifier son statut `BLOCKED`. La scène source reste inchangée ; aucune tolérance, validation physique, approbation de fit, libération structurelle, fabrication ou opération chargée n'est accordée.
+
+
+## 2026-12-28 — OCCT Mecanum Boolean execution correction
+
+- Corrected the OCCT runner to avoid the two-shape constructor's implicit early `Build()`: empty constructor, explicit argument/tool lists, `SetNonDestructive(True)`, settings before one `Build()`.
+- Split each case into nine independent male-key Boolean operations to avoid pathological Compound intersections; each key result is retained with validity and signed volume.
+- Added per-case JSONL checkpoints. A partial diagnostic completed 33/140 cases on representative template 1; summary: {'EMPTY_NO_INTERSECTION': 7, 'VOLUMETRIC_INTERFERENCE': 24, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 1}; Manifold agreement 30/33.
+- Case 34 (`D4...P5`) timed out while processing male key solid 5 after 180 seconds. OBB (90s) and OBB+parallel (75s) retries also timed out. Recorded as unresolved execution timeout, not geometric evidence.
+- Full 140-case matrix remains incomplete. `ROB-02` remains BLOCKED; no engineering release approvals.
+
+
+## 2026-12-28 — OCCT per-key matrix consolidated (138/140)
+
+- Completed the 90-case continuation using the corrected empty-constructor, non-destructive, per-male-key Boolean strategy and per-case JSONL checkpoints.
+- Combined 33 + 15 + 90 unique case results = 138/140 across all four templates; 1,242 key-level `Common` operations completed.
+- Classifications: {'EMPTY_NO_INTERSECTION': 28, 'VOLUMETRIC_INTERFERENCE': 106, 'CONTACT_OR_BOOLEAN_TOPOLOGY_ONLY': 1, 'VOLUME_PRESENT_TOPOLOGY_UNCERTAIN': 3}; Manifold agreement 131/138; Exact agreement 67/138.
+- Two native execution timeouts remain explicitly unresolved; no false geometric classification assigned. See the consolidated JSON report for per-case and per-key details.
+- `ROB-02` remains BLOCKED; no manufacturing, structural, tolerance, or physical release authorization.
+
+
+## 2026-12-28 — OCCT female-face refinement and 139/140 consolidation
+
+- Added optional validation-gated coplanar face unification for female B-Reps only; original female input is retained whenever the unified shape fails BRepCheck. Boolean fuzzy tolerance unchanged at 1e-6 mm.
+- Recovered D4/P5 case on template Front/front_left/LEFT: 9/9 keys, all components valid, total 6.9456477 mm3 vs Manifold 6.94517518 mm3, in 3.28s.
+- Added negative-volume orientation normalization on Boolean output solids; geometry unchanged, input solids protected. Four negative but valid historical components were verified to remain valid after orientation reversal.
+- GlueShift/GlueFull rejected after results disagreed with physical bounds/reference.
+- Second unresolved case Front/front_left/RIGHT D2/P0 remains incomplete: under female unification keys 1 and 2 completed (0.20335041 and 0.14160077 mm3), key 3 exceeded the 240s batch limit; keys 4–9 not run.
+- Consolidated report now covers 139/140 cases; one unresolved. ROB-02 remains BLOCKED.
+
+
+## 2026-12-28 — Révision de l'écran de tête M6 selon ISO 7380-1:2022
+
+- Comparaison du proxy V2/V3 (tête Ø10×4 mm, empreinte 2,5 mm) avec ISO 7380-1 M6 : diamètre de tête 10,07–10,50 mm, hauteur 3,00–3,30 mm, empreinte hexagonale 4,020–4,095 mm sur plats, profondeur maximale 2,26 mm et diamètre minimal de face d'appui 9,26 mm. Le proxy n'est pas une géométrie de vis normalisée.
+- Recalcul de l'aire de contact projetée autour du passage Ø6,5 mm : 34,1629 mm² au diamètre minimal de face d'appui, contre 45,3567 mm² utilisé précédemment. À 5 kN hypothétiques, la pression moyenne idéale devient 146,36 MPa au lieu de 110,24 MPa (+32,8 %).
+- ISO 7380-1 décrit une chargeabilité de tête égale à 80 % de la capacité ultime du filetage ; cette relation ne constitue pas une charge de preuve ni une précharge admissible. Aucune vis, classe marquée, matière ou précharge n'est sélectionnée.
+- Ajout d'un script reproductible, JSON, CSV, note mécanique, test ciblé et mise à jour des limites ROB-02. Tests ciblés : 4 passés ; `git diff --check` propre. Aucun .blend source ou candidat n'a été modifié. ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Dégagement V4 de l'enveloppe de tête M6 ISO 7380-1
+
+- Construction d'une scène dérivée V4 en lecture de V3, avec huit vis enveloppes cylindriques max Ø10,5×3,3 mm, empreinte hexagonale max 4,095 mm et profondeur 2,26 mm ; aucun filet hélicoïdal ni profil bombé produit n'est affirmé. V3 et scène de base vérifiées inchangées.
+- Réouverture de la V4 et audit nominal contre 16 maillages de base, 13 keep-outs sous caisse (masqués inclus), 16 enveloppes réducteur/contrôleur et les pièces adjacentes : 64 paires booléennes Exact, zéro intersection positive >1e-6 mm3. Proximité échantillonnée minimale : vis 8,695 mm, capuchon 3,506 mm.
+- Le balayage d'effort axial reprend l'aire minimale de face d'appui ISO 7380-1 autour du passage Ø6,5, 34,1629 mm2 ; pression moyenne idéale 58,54 MPa à 2 kN et 146,36 MPa à 5 kN hypothétiques. Ces valeurs ne sont pas des admissibles.
+- Ajout du script d'audit, du JSON/CSV, de cinq tests et de la note mécanique ; registre ROB-02 complété sans changer le statut BLOCKED. Aucun mouvement, jeu/tolérance, matériau, classe de vis, précharge, FEA, essai ou libération.
+
+
+## 2026-12-28 — Écran d'accès axial à l'outil M6 sur V4
+
+- Création d'une enveloppe cylindrique temporaire circonscrivant un embout AF4 nominal, débutant 0,10 mm après la face de tête et s'étendant sur 25 mm le long de l'axe de chaque vis V4.
+- 8 coins × 147 obstacles par coin : 13 recouvrements AABB déclenchent 13 booléens Blender Exact ; zéro intersection volumique positive au seuil 1e-6 mm3. La V4 source est inchangée.
+- Jeu théorique par plat entre embout AF4 et minimum d'empreinte ISO 7380-1 : 0,010 mm seulement ; il ne couvre aucune tolérance fournisseur ou désalignement. Le cylindre circonscrit est un proxy conservateur de corridor, pas un outil produit.
+- Ajout du rapport JSON, CSV, test et note mécanique ; ROB-02 reste BLOCKED. Pas de poignée, porte-embout, clé coudée, rotation de serrage, accès main, dynamique, ni sélection d'outil/vis.
+
+
+## 2026-12-28 — Réserve de longueur de clé ISO 2936 pour l'accès M6
+
+- Vérification du tableau 1 ISO 2936:2014, édition confirmée en 2025 : clé 4 mm AF, 3,95–4,00 mm, dimension sur coins maximale 4,53 mm, branche courte 29 mm avec limite 0/−2 (minimum 27 mm).
+- Après engagement maximal d'empreinte ISO 7380-1 de 2,26 mm et garde axiale 0,10 mm, longueur extérieure minimale disponible =24,64 mm. Le corridor géométrique 25 mm dépasse la longueur minimale de 0,36 mm ; la branche nominale conserve 1,64 mm, avant prise en compte du coude.
+- Le test de non-collision reste vrai pour le cylindre d'encombrement, mais ne prouve pas qu'une clé L standard à la longueur minimale convienne. `tool_access_accepted=false` reste explicite ; aucune tolérance de produit ou clé fabricant vérifiée.
+
+
+## 2026-12-28 — Régression complète du dépôt — 2 326 tests
+
+- Commande : `python3 -m pytest -q`.
+- Résultat : **2 326 passed in 36.19s**, exit code 0.
+- Sous-ensemble de contrôle Mecanum/compact V2 : 189 modules, **1 280 passed in 23.60s**.
+- Sous-ensemble M6/ISO 7380 + accès outil : **18 passed in 4.86s**.
+- Les contrôles de format `git diff --check` sont passés avant l'enregistrement des livrables. Aucun test ne transforme ROB-02 en validation physique ou structurelle ; statut inchangé `BLOCKED`.
+
+
+## 2026-12-28 — Enveloppe complète de clé L ISO 2936 sur les vis M6
+
+- Contrôle d'une clé mâle coudée AF4 selon ISO 2936:2014, Tableau 1/Figure 1 : AF 3,95–4,00 mm, dimension sur coins max 4,53 mm, branche longue standard 74 mm (minimum 70 mm), branche courte 29 mm (minimum 27 mm), rayon intérieur minimal 4 mm.
+- Construction d'une enveloppe circulaire balayée autour de la section hexagonale maximale, avec branche courte, coude à 90° et branche longue minimale ; 6 orientations hexagonales par vis × 8 vis = 48 cas.
+- Contrôle contre 147 maillages proxies/cas : 78 paires AABB nécessitant raffinement, 78 booléens Blender Exact, zéro intersection positive >1e-6 mm3 ; 48 maillages outil fermés/manifold.
+- Distance sommet-triangle BVH échantillonnée minimale 1,94185 mm au coin Front|13 contre KEEP_OUT_front_under_cover_left, pour 60/120/240/300°. Mesure discrète, pas minimum analytique continu.
+- Correction de l'interprétation du corridor axial de 25 mm : la projection de la petite branche minimale après insertion de 2,26 mm et garde 0,10 mm est 24,64 mm ; 0,36 mm reste libre dans le corridor. Ce n'est pas une incompatibilité de longueur. Le balayage de la clé L complète traite désormais le coude et la branche latérale.
+- Aucun accès opérateur réel, poignée, swing, mouvement, tolérances, clé de fabricant ou couple de serrage vérifiés ; tool_access_accepted reste False ; ROB-02 reste BLOCKED.
+- Tests ciblés clé L + ancien écran : 10 passés avant le nettoyage final ; nouvelle exécution consignée au commit de correction.
+
+
+## 2026-12-28 — Sensibilité à la tolérance angulaire de la clé L ISO 2936
+
+- Extension de l'écran de clé L nominal à 89°, 90° et 92°, conformément à la tolérance d'angle `90° +2°/−1°` de la Figure 1 ISO 2936:2014. Six orientations de l'empreinte sur chacun des huit coins donnent 144 cas.
+- Les arcs de coude et tangentes de branche longue sont tournés ensemble ; la projection minimale de la petite branche et la longueur droite de référence de la grande branche sont conservées dans l'enveloppe paramétrique.
+- 147 maillages proxies/cas ; 234 paires AABB candidates, 234 booléens Blender Exact, zéro intersection positive >1e-6 mm3 ; 144/144 maillages outil fermés/manifold.
+- Proximité sommet-triangle BVH minimale : 2,03654 mm à 89°, 1,94185 mm à 90°, 1,75250 mm à 92°. Le cas limite 92° reste sans intersection volumique positive, mais fournit la proximité la plus faible.
+- Les 48 cas à 90° reproduisent les classifications et distances BVH du rapport nominal précédent à 1e-6 mm. Scène V4 source inchangée.
+- Limites : centreline paramétrique et enveloppe circulaire, pas modèle de clé fabricant ; pas de chaîne de tolérances dimensionnelles/angulaires combinée, poignée, main, swing, dynamique ou essai. Accès outil non accepté ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Jeu angulaire clé/empreinte hexagonale M6 ISO
+
+- Création d'un pré-écran de section de clé AF4 construit comme polygone à 12 sommets satisfaisant simultanément AFmax 4,00 mm et sur-coins max 4,53 mm ; empreinte prise au minimum AF 4,020 mm ISO 7380-1.
+- Jeu géométrique centré et parfaitement orienté : 0,010 mm par face. Rotation relative max avant contact du modèle : 0,5438027° ; jeu restant à 0,50° : 0,0007988 mm ; support projeté supérieur à l'apothème femelle à 0,75° (interférence du modèle 0,003744 mm).
+- Balayage 0–2° par pas 0,025° (81 points) ; seuil angulaire affiné par dichotomie. Quatre tests passés.
+- Profil polygonal construit depuis AF et sur-coins uniquement, pas rayon de coin/chanfrein normalisé ni dessin fournisseur ; cette limite angulaire est un indice de sensibilité, pas une tolérance d'assemblage. Pas d'essai d'insertion ni de manipulation réelle. ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression Mecanum/compact V2 après les écrans ISO clé M6
+
+- Commande : sélection des 192 modules `tests/*mecanum*` et `tests/*compact_v2*`, puis `python3 -m pytest -q` sur ce sous-ensemble.
+- Résultat : **1 295 passed in 13.76s**, code retour 0.
+- Les nouveaux écrans L-key ISO 2936, tolérance d'angle de coude et alignement clé/empreinte sont inclus dans ces 192 modules.
+- Répertoire Git resté propre après exécution des tests. Cette régression logicielle n'ajoute aucune preuve physique ou structurelle ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression complète après les audits ISO 2936/7380 de l'accès M6
+
+- Commande : `python3 -m pytest -q` sur tout le dépôt.
+- Résultat : **2 341 passed in 20.98s**, code retour 0.
+- Sous-ensemble Mecanum/compact V2 : 192 modules, **1 295 passed in 13.76s**.
+- Les cinq CSV historiques régénérés par des tests ont été restaurés ; aucun résultat historique étranger à cette tâche n'est inclus dans les commits.
+- Les tests logiciels ne valent pas essai physique, FEA ni validation de résistance ; `ROB-02` reste `BLOCKED`.
+
+
+## 2026-12-28 — Affinage de la section de la clé L ISO 2936
+
+- Remplacement du tube circulaire circonscrit par une section polygonale à 12 sommets : six plats à AFmax/2 = 2,000 mm, enveloppe de sommets à emax/2 = 2,265 mm, arêtes de troncature aux intersections. Le modèle satisfait les deux limites dimensionnelles reprises pour ISO 2936 AF4, mais ne spécifie pas le rayon fournisseur réel.
+- Rejeu des 144 cas aux angles 89°/90°/92° et six orientations sur huit coins ; 234 recouvrements AABB et booléens Exact, zéro volume positif >1e-6 mm3, 144 maillages fermés/manifold.
+- Distance BVH minimale 1,750831 mm à 92° au coin Front|13. Comparaison avec le tube circulaire : les minima BVH globaux par angle diffèrent de moins de 0,002 mm ; mêmes nombres de recouvrements AABB et aucune interférence positive.
+- Quatre tests ciblés passés ; aucune scène CAO source modifiée. Le rayon/chanfrein exact de la clé et le dessin fabricant restent inconnus ; tool_access_accepted=False et ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Budget combiné de centrage/angle de la clé M6
+
+- Dérivation d'une borne circulaire suffisante pour le déplacement du centre de clé, en fonction de l'erreur angulaire, à partir du support du profil polygonal 12 sommets sur six normales de l'empreinte.
+- Jeu worst-case au centrage idéal : 0,010 mm par face. Décalage radial garanti pour toute direction : 0,010 mm à 0°, 0,005380 mm à 0,25°, 0,000799 mm à 0,50° ; à 0,75°, le profil est déjà en interférence à centrage parfait.
+- 81 points de balayage (0–2° / 0,025°), seuil angulaire recopié de l'écran d'orientation AF/empreinte. Quatre tests passés.
+- Borne circulaire suffisante et conservative, pas domaine exact de translation ni tolérance de fabrication. Aucune référence fournisseur, chaîne dimensionnelle, insertion réelle ou acceptation d'accès outil ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Synthèse consolidée de la retenue axiale M6 et de l'accès outil
+
+- Création d'un point d'entrée unique `docs/mechanical/compact-v2-mecanum-m6-axial-retention-tool-interface-summary-v1.md` regroupant les preuves V3/V4, pré-écrans de filetage et précharge, géométrie ISO7380 de tête, dégagements, accès clé L ISO2936, tolérance angulaire, section polygonale et alignement section clé/empreinte.
+- La note liste explicitement les inconnues qui bloquent ROB-02 : arbre/matière constructeur, vis M6 produit/classe, process de taraudage/calibres, dessin fabricant de clé, matériaux/charges de service et CAO/essais physiques de maintenance.
+- Aucun statut de validation ni d'autorisation n'a été rehaussé ; ROB-02 reste BLOCKED.
+
+
+## 2026-12-28 — Régression finale complète après le bundle M6/ISO clé outil
+
+- Commande : `python3 -m pytest -q` sur l'ensemble du dépôt après les écrans de section polygonale et de budget angle/centrage.
+- Résultat : **2 349 passed in 20.77s**, code retour 0.
+- Sous-ensemble Mecanum/compact V2 : 194 modules, **1 303 passed in 12.14s**.
+- Les cinq CSV historiques régénérés par les tests ont été restaurés ; les sorties de calcul préexistantes non liées à cette tâche ne sont pas incluses dans les commits.
+- Régression logicielle uniquement : aucun FEA, essai physique, validation structurelle ou libération ne découle des tests. `ROB-02` reste `BLOCKED`.
+
+
+## 2026-12-28 — Première chaîne logicielle de télémétrie de portée
+
+- Définition de la convention plane des repères dans `docs/project/specifications/sensor-coordinate-frames-v1.md` : `map`, repères plateformes/capteurs, axes +X avant/+Y gauche/+Z haut, mètres/radians et composition SE(2). Le raccord aux poses CAO/MuJoCo reste à faire.
+- Ajout d'un LiDAR géométrique 2D cercle/segment : FOV, faisceaux, portées, bruit, pertes déterministes, identifiants d'obstacles et nuages de points dans les repères capteur/monde.
+- Ajout d'un capteur de proximité par éventail discret avec seuil de détection, portée, bruit et état de perte séparé d'une absence d'obstacle.
+- Scénario synthétique de parking et exports JSON/CSV : 11 primitives proxies ; LiDAR avant 120 hits/121 et 1 dropout ; arrière 119/121 et 2 dropouts ; proximité avant 0,558217 m et arrière 0,564545 m, butées proxies détectées.
+- Les résultats sont entièrement logiciels et géométriques ; aucun capteur matériel, profil fabricant, hauteur, réflectivité, données réelles, CAO/scene extraction ou performance de détection n'est validé. `PER-03` reste `PARTIAL`.
+- Audit de la tâche `PER-04` : le plant Mecanum existant simule déjà le bruit d'encodeurs, biais/bruit gyroscope de lacet, dropout aléatoire et panne persistante/récupération ; statut ajusté à `PARTIAL`, pas `DONE`, car il manque modèle IMU 6 axes, calibration, horodatage matériel et validation.
+- Régression ciblée perception + frontières packages : 45 tests passés avant la dernière extension de test ; sous-suite LiDAR/proximité/scénario : 44 tests passés après l'ajout des métadonnées d'entrée. Aucune validation physique.
+
+
+## 2026-12-28 — Noyau de carte d'occupation plane
+
+- Ajout de `src/navigation/occupancy_grid.py` : grille fixe en repère monde, résolution/origine configurables, états UNKNOWN/FREE/OCCUPIED/UNCERTAIN et mise à jour log-odds bornée.
+- Intégration des rayons LiDAR : cases traversées libres, cellule de hit occupée, rayons clairs libres jusqu'à la portée, pertes ignorées, extrémités hors carte tronquées sans ajouter d'occupation hors carte.
+- Contrats invalides rejetés : origine de capteur hors grille, plage non finie/négative ou rayon non perdu sans portée.
+- Tests ciblés : 25 passés. Les seuils par défaut sont exploratoires ; une seule observation libre donne un état `UNCERTAIN`, ce qui évite de classer trop vite une cellule comme libre.
+- Limites : grille 2D statique, log-odds non calibrés, rayons discrets, sans fusion/localisation/planification ni données de scène réelles. `PER-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Intégration LiDAR vers carte d'occupation synthétique
+
+- Le générateur `simulation/experiments/navigation/build_synthetic_occupancy_map_v1.py` reconstruit les deux scans depuis les lignes de faisceau de la démonstration PER-03, puis alimente `PlanarOccupancyGrid`.
+- Grille 240×240, résolution 0,10 m, bornes monde [−12,12]×[−12,12] m ; 120 rayons avant et 119 arrière intégrés, 3 pertes ignorées, 5 836 mises à jour libres cumulées et 239 mises à jour occupées.
+- État final : 2 597 cellules observées (1 408 FREE, 147 OCCUPIED, 1 042 UNCERTAIN) et 55 003 UNKNOWN. Les comptes sont propres à ce scénario/profil de log-odds et ne sont pas une estimation de couverture réelle.
+- Exports : JSON compact pour paramètres/statistiques et CSV creux pour toutes les cellules connues. Éviter d'embarquer la totalité des cellules dans le JSON ; le premier export indenté produisait un artefact de 28k lignes, remplacé par la séparation JSON/CSV.
+- Tests ciblés : 27 tests de grille + export, et 72 tests d'intégration perception/navigation avant la dernière optimisation d'export. Aucun raccord à la CAO/MuJoCo, aucune localisation ni validation de navigation ; `PER-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Audit de fusion de localisation plane
+
+- Rejoué `generate_compact_v2_localized_multiwaypoint_route_v2.py` : 4 waypoints complets en 7,98 s simulées ; erreur position finale fusion 1,95 mm vs roues seules 9,94 mm ; cap 0,00112 rad vs 0,00960 rad ; biais gyro estimé 0,01783 rad/s vs 0,018 injecté.
+- Rejoué l'audit de panne : perte IMU seule (1 s) = 40 échantillons dégradés, récupération et route terminée en8,46 s ; perte pose externe = dégradé puis défaut/arrêt à1,78 s.
+- Ajouté un balayage de 12 graines/10 s/50 Hz sous glissement distinct avant/arrière, bruit encodeurs, retard actionneur, biais/bruit/pertes IMU, bruit/pertes pose externe et poses aberrantes injectées à 1,5 % des mesures disponibles.
+- Moyennes sur12 graines : erreur position finale fusion 8,343 mm vs odométrie seule18,496 mm ; cap final0,001532 rad vs0,015573 rad ; biais estimé0,018170 rad/s ; fusion meilleure en position finale 12/12 ; poses aberrantes injectées/rejetées sur chaque seed.
+- Artifacts : `docs/navigation/planar-localization-robustness-audit-v1.md`; `simulation/experiments/navigation/audit_planar_localization_seed_sweep_v1.py`; `simulation/results/planar_localization_multiseed_robustness_v1.json/.csv`; `tests/test_planar_localization_seed_sweep_v1.py`.
+- Limites : référence externe simulée depuis vérité terrain, pas de scan matching LiDAR, capteurs/calibration/horodatage matériels, 6 axes ni validation terrain. `PER-07` reclassé `PARTIAL` ; `NAV-01/02` ne sont pas débloqués, MOB-01/ROB-02 inchangés.
+
+
+## 2026-12-28 — Captures caméra RGB-D et segmentation géométrique
+
+- Ajout de `simulation/experiments/perception/capture_parking_robot_rgb_depth_segmentation_v1.py` utilisant les caméras MuJoCo existantes `CAM_ROBOT_FRONT_SENSOR` et `CAM_ROBOT_REAR_SENSOR` de `parking_robot_approach_scene_v1.xml`.
+- 6 échantillons à320×240 : 2 caméras×3 snapshots (attente0,0s, alignement grossier5,6s, pré-aligné7,3s). Sorties : RGB PNG, profondeur z-buffer (npz float32 en mètres/NaN invalides + PNG uint16 mm), segmentation IDs géométriques (npz int32 + PNG uint16), poses/extrinsics et intrinsics dérivées du FOV dans le manifeste.
+- Fraction de profondeur valide de51,49 à68,23 % selon caméra/snapshot ; 1,0865 MB environ d'artefacts. Les valeurs proviennent du moteur MuJoCo et du seuil 8 m.
+- SHA-256 du fichier MJCF source vérifié identique après capture ; le script n'écrit que dans un nouveau dossier de résultats et ne réécrit pas la scène.
+- Test d'intégration MuJoCo exécuté dans l'environnement optionnel : 1 passed (6 vues à64×48 dans tmp_path). `PER-02` reste `PARTIAL` : pas de modèle optique/calibration/bruit réel, profondeur z-buffer, segmentation IDs non sémantiques et aucune dynamique caméra.
+
+
+## 2026-12-28 — Labels pseudo-sémantiques depuis les géométries de scène
+
+- Ajout d'une correspondance déterministe `geom_name -> semantic_class_id` au pipeline caméra : fond, surface, véhicule, robot, piéton/conducteur, équipement parking, obstacle d'environnement, géométrie inconnue et overlays à ignorer.
+- Chaque capture ajoute `semantic_class_id` dans le NPZ et un masque PNG 8 bits ; le manifeste publie la légende et les comptes de pixels par classe.
+- Sur 6 vues, les pixels cumulés incluent 181 516 véhicule, 6 480 plateformes robot, 1 781 humain/conducteur, 363 environnement fixe, 87 003 surface, 12 604 infrastructures/marquages, 169 828 fond et 1 225 overlays.
+- Ces annotations sont déduites des noms géométriques MJCF, pas des pixels. Aucune détection entraînée, score, tracking ou vérité terrain visuelle indépendante. `PER-05` reste `PARTIAL`.
+- Re-exécution capture MuJoCo 4.1 : 6 vues ; tests optionnels capture/labels : 3 passed ; hash source MJCF encore identique.
+
+
+## 2026-12-28 — Régression complète après chaîne de perception et localisation
+
+- Environnement de validation : `/home/richnel/.venvs/vehicle-parking-robot-mujoco` avec MuJoCo 4.1.0, Pytest 9.0.2, dépendances du système visibles. Le `.venv` local du dépôt reste propre/isole mais n'a pas les dépendances de test installées ; l'interpréteur système seul ne collecte pas l'intégralité des tests optionnels.
+- Collecte complète : 2 426 tests.
+- Résultat complet : **2 426 passed in 20.64s** (`MUJOCO_GL=egl python -m pytest -q tests`).
+- Les 5 CSV historiques de résultats mécaniques listés par `git status` ont été régénérés pendant les tests et restaurés à leurs versions suivies ; aucun artefact mécanique historique n'est inclus dans les commits de cette passe.
+- Les tests caméra MuJoCo sont réellement exercés dans le profil optionnel ; les nouveaux tests logiciels range sensing, occupation et localisation sont dans la même régression.
+- Ce résultat est une régression logicielle uniquement : aucun FEA additionnel ni validation physique n'a été exécuté.
+
+
+## 2026-12-28 — Animation articulée des deux piétons sur trottoir protégé
+
+- Ajout du modèle `src/simulation/pedestrian_motion.py` : deux routes aller-retour sinusoïdales, vitesse bornée, vitesse/pose échantillonnées et modèle de pivot alterné bras/jambes à 1,6 Hz. Les amplitudes diminuent à l'approche de l'arrêt et la phase s'inverse au changement de direction.
+- L'expérience `simulation/experiments/perception/animate_protected_sidewalk_pedestrians_v1.py` dérive temporairement la scène d'approche sans toucher à `parking_robot_approach_scene_v1.xml` : racines mocap et 8 charnières de membres au total ; le MJCF temporaire est supprimé après compilation.
+- Routes : NW −7,80→−6,80 m et NE 7,90→6,80 m, y=7,15 m, durée10 s ; vitesses max 0,3142/0,3456 m/s. CSV 202 états à10 Hz ; audit 501 points par personnage à50 Hz.
+- Audit de dégagement 2D par disque de corps r=0,20 m et mobilier proxy : marge minimale0,22 m, routes dans le trottoir et aucune intersection statique proxy. Cette marge vient de la limite sud du trottoir.
+- Exports : 16 vues RGB (480×360), 16 masques pseudo-sémantiques, 16 masques d'instance distinguant les deux piétons, CSV de trajectoire, manifeste et deux GIF de revue CAM_TOP/CAM_MAIN.
+- Tous les deux personnages sont visibles dans les 16 vues ; les IDs d'instance sont distincts. SHA-256 de la scène source identique avant/après : `52d8d171c0fb5d71ed5edf86cf458b2897e829ec25292972f9dacda1a1259fda`.
+- Tests ciblés : 28 passed in3,75s. Tests de génération couvrent également le nettoyage des anciens fichiers générés sans supprimer les autres fichiers du dossier.
+- Limites : animation mocap et charnières 1-DOF stylisées, pas de marche biomécanique, contact pied-sol, collision/réponse dynamique, piéton traversant, perception visuelle IA ni arrêt des plateformes. `ENV-06` reste `PARTIAL`.
+
+
+## 2026-12-28 — Régression complète après animation des piétons
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco` avec MuJoCo 4.1.0, Pytest 9.0.2 et `MUJOCO_GL=egl`.
+- Régression complète du dépôt : **2 454 passed in 21.93s** (`python -m pytest -q tests`).
+- Cette régression comprend les 25 tests unitaires de trajectoire/piétons et les 3 tests d'intégration de la scène d'animation, des masques d'instance et de la reproductibilité.
+- Cinq CSV historiques des expériences TR24x5 ont été régénérés par les tests ; leurs versions suivies ont été restaurées. Aucun résultat mécanique historique n'est inclus dans cette série de commits.
+- `git diff --check` doit être vérifié après la restauration ; aucun FEA, test physique ou validation de sûreté n'a été effectué.
+
+
+## 2026-12-28 — Scénario de stationnement lent dans la place nord centrale
+
+- Ajout de `src/simulation/parking_geometry.py` : rectangles orientés 2D, coins monde et marge SAT signée, avec 12 tests dédiés.
+- Ajout de `src/simulation/slow_parking_path.py` : segments lignes/arcs, loi temporelle quintique C2, vitesse nulle aux jonctions, courbure/vitesse angulaire et échantillonnage ; 17 tests.
+- Scénario `simulation/experiments/parking/simulate_tight_bay_parking_maneuver_v1.py` : place centrale libre (2,50×5,00m), 13 véhicules stationnés, enveloppe provisoire Elantra4,676×1,826m ; trajectoire ligne3,80m + arc rayon2,00m (90°) + entrée ligne3,50m.
+- Durée76,7316s, 1 536 états à0,05s, vitesses segment max0,35/0,25/0,20m/s. Le véhicule rejoint centre(0,3,70) avec capπ/2 ; vitesse nulle au début/fin de chacun des 3 segments.
+- Marges finale dans le bay : 0,337m gauche/droite, 0,162m avant/fond. Minimum de projection SAT vers les voitures stationnées le long du trajet0,073735m ; en cible0,724m.
+- MuJoCo `mj_forward` à chaque état : 13 voitures stationnées, 1 036 contacts pneus-asphalte cumulés, zéro contact non-sol de la voiture principale, aucune paire interdite ; 12/12 checks valident.
+- SHA-256 de `parking_surface_scene_v1.xml` identique avant/après : `ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1`.
+- Tests ciblés des trois modules : 32 passed. Limites : poses qpos prescrites et non pilotées, pas de modèle dynamique, braquage, contrôleur ni CCD entre états ; résultat cinématique/géométrique seulement. `ENV-08` passe à `PARTIAL`, `ENV-09` reste `TODO`.
+
+
+## 2026-12-28 — Sensibilité des marges de stationnement serré
+
+- Ajout de `simulation/experiments/parking/audit_tight_bay_parking_envelope_sensitivity_v1.py`, balayage 3×3×3×3 =81 cas : longueur enveloppe4,636/4,676/4,716m ; largeur1,786/1,826/1,866m ; largeur place2,40/2,50/2,60m ; profondeur4,70/5,00/5,10m.
+- Résultats :72/81 cas passent emprise du slot et séparation SAT aux voitures ;9/81 échouent tous pour profondeur4,70m et longueur4,716m, marge extrémité−8mm. Le cas nominal garde marge longitudinale0,162m, latérale0,337m ; marge SAT minimale sur le chemin0,0811m au ré-échantillonnage0,10s.
+- Minimum SAT de tout le balayage0,0537m, positif ; les 9 échecs sont des insuffisances de profondeur de place, pas des collisions avec véhicules voisins.
+- Valeurs de perturbation choisies pour explorer la sensibilité, pas des tolérances OEM/fabrication. Les véhicules voisins restent aux dimensions nominales, aucune dynamique ni validation physique.
+- Tests ciblés après ajout du balayage :35 passed (géométrie, chemin, scénario et sensibilités). `ENV-08` demeure `PARTIAL`.
+
+
+## 2026-12-28 — Régression complète du scénario de stationnement serré
+
+- Régression complète du dépôt dans `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo4.1.0/Pytest9.0.2 : **2 489 passed in31.79s** (`MUJOCO_GL=egl python -m pytest -q tests`).
+- Le total comprend les tests du modèle de rectangles orientés, de la trajectoire lente, du scénario MuJoCo de stationnement serré et du balayage dimensionnel à81 cas.
+- Les cinq CSV historiques TR24x5 régénérés automatiquement par des tests ont été restaurés à leurs versions suivies. Ils ne sont pas inclus dans cette série de commits.
+- `git diff --check` a été exécuté sur les mises à jour de registre et de journal ; aucune scène source MJCF n'a été modifiée.
+- La régression est logicielle uniquement : la trajectoire de parking est cinématique (poses prescrites) et ne constitue pas un essai de dynamique, de direction réelle ou de stationnement physique.
+
+
+## 2026-12-28 — Reset et rejeu déterministe du stationnement lent (ENV-09)
+
+- Ajout de `simulation/experiments/parking/replay_tight_bay_parking_maneuver_v1.py` : deux appels indépendants à `run_scenario()`, chacun rechargeant un `MjModel` et allouant un `MjData` neufs ; sorties isolées dans `pass_01` et `pass_02`.
+- Campagne nominale à 0,05 s : deux passages de 1 536 états et 76,731587759 s chacun. Les deux scénarios passent leurs contrôles internes ; les huit contrôles de rejeu passent également.
+- Les SHA-256 du résumé JSON, de la trajectoire CSV et du rendu PNG sont identiques entre passages. Hash MJCF source avant/après : `ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1`.
+- Tests `tests/test_tight_bay_parking_replay_v1.py` : 2 passed in 5,00 s. Vérification du maintien de la scène source et d'un fichier utilisateur indépendant.
+- Documentation : `docs/parking/tight-bay-parking-replay-v1.md`; rapport ENV-08 lié et registre mis à jour : `ENV-09` passe à `DONE`, `ENV-08` reste `PARTIAL`.
+- Limites : rejeu déterministe logiciel d'une trajectoire cinématique avec poses prescrites et collisions échantillonnées ; aucune dynamique, direction, commande, CCD ni validation physique/sûreté n'est démontrée.
+
+
+## 2026-12-28 — Convention commune unités, repères et nommage (P0-03)
+
+- Ajout de `docs/project/specifications/units-frames-and-naming-conventions-v1.md` après audit des contrats hardware, de la cinématique Mecanum/odométrie, des repères capteurs, de la géométrie CAO et des scripts de simulation.
+- Convention approuvée pour les nouveaux travaux : SI (m, kg, s, rad) dans mobilité/simulation ; mm en CAO et pour les interfaces de hauteur de cassette déjà contractuelles ; conversions explicites aux frontières ; champs et colonnes suffixés avec leur unité.
+- Repères directs X avant/Y gauche/Z haut, yaw antihoraire autour de +Z, poses planes (x_m, y_m, yaw_rad), transformations T_A_B et ordre quaternion MuJoCo `wxyz` documentés ; ordre stable des roues et identifiants front/rear/cassettes précisés.
+- Les conventions logicielles ne prétendent pas confirmer les origines mécaniques, les poses réelles de capteurs, les polarités moteur ou l'architecture Mecanum physique. Migration des noms hérités incrémentale ; `PER-01` reste PARTIAL et `ROB-02` reste BLOCKED.
+- `P0-03` passe à `DONE` ; `P0-04` peut maintenant être audité avec une convention de référence.
+
+
+## 2026-12-28 — Prototype du pipeline CAO → MuJoCo → rendu Python (P0-04)
+
+- Audit des voies existantes : exports glTF/STL par VTK dans les constructeurs CAO ; imports OBJ dans les scènes MJCF ; `mujoco.Renderer` existant pour captures RGB/profondeur/segmentation.
+- Ajout de `simulation/experiments/scenes/probe_cad_stl_mujoco_pipeline_v1.py` : le STL compact V2 de 620×384×90 mm (1 472 points, 2 752 triangles) est importé dans un MJCF dérivé avec échelle explicite 0,001, compilé avec MuJoCo 4.1.0 et rendu en RGB 1280×720.
+- Dimensions compilées : 0,090×0,384×0,620 m ; 6/6 contrôles passés. Le STL source conserve son SHA-256 `4b27d727b93dfabfcc46fbde7016153cd7c6d64a5b9af2edb77348018bb1fda2`.
+- Tests `tests/test_cad_stl_mujoco_pipeline_v1.py` : 2 passed in 5,61s après configuration du framebuffer offscreen. La géométrie importée est strictement visuelle (collision désactivée).
+- Rapport et rendu archivés dans `simulation/results/cad_to_mujoco_bridge_v1/`; documentation `docs/software/architecture/cad-mujoco-python-render-pipeline-v1.md`.
+- `P0-04` passe à `PARTIAL` : l'import STL → MJCF → RGB est prouvé, mais glTF générique, validation complète des axes, séparation des maillages de collision et export inverse restent à faire. Aucun essai mécanique ou physique.
+
+
+## 2026-12-28 — Architecture système des deux plateformes (P0-02)
+
+- Réconcilié le cahier fonctionnel, la décision de levage Compact V2, l'audit CAO de complétude, l'audit de synchronisation de présentation, le layout historique quatre modules, les architectures logicielles et les contrats hardware.
+- Nouveau document `docs/decisions/dual-platform-system-architecture-baseline-v1.md` : fixe le schéma fonctionnel de deux bases avant/arrière, la supervision de mission commune, les contrôleurs locaux, la surveillance de synchronisation, les quatre chaînes de levage par base comme objectif de layout, et les limites réelles de preuve.
+- Clarifié la distinction : bras latéral à pivot relevable/télescopage = famille de levage de travail géométrique ; Mecanum en X = candidat de mobilité non libéré ; TR24×5 = banc/alternative distincte.
+- Point de cohérence important : l'audit de présentation CAO place Front à X=−1360 mm et Rear à X=+1360 mm, alors que le layout historique quatre modules place l'avant à +1360 mm et l'arrière à −1360 mm. La convention `map +X avant` ne résout pas l'écart de repère natif ; mapping explicite requis avant fusion.
+- ROB-02 reste BLOCKED : le candidat Mecanum garde des flasques à rayon 47,0 mm contre 44,2 mm pour l'enveloppe galets ; surface de contact non démontrée. L'assemblage détaillé reste incomplet (V5 un coin détaillé), P1 reste sans métrologie physique (0/17 observations) ni charges approuvées (0/6 gates V5 satisfaites).
+- `P0-02` passe à `PARTIAL` : l'architecture fonctionnelle/système est documentée, mais l'architecture mécanique exacte, les repères et interfaces physiques ne sont pas confirmés.
+
+
+## 2026-12-28 — Carrosserie masquable et vues techniques (VEH-05)
+
+- Audit de `cad/vehicle/blender/elantra_se_2025_body_reference_v1.blend` : 100 objets, pas de collections fonctionnelles préexistantes ; la coque, les vitrages, roues/pneus, éléments de finition, lumières et sol de studio sont séparés par noms d'objets.
+- Ajout de `cad/vehicle/tools/build_vehicle_technical_views_v1.py`, qui ouvre la source sans la réécrire et sauvegarde un dérivé dans `cad/vehicle/blender/derived/`. Les 100 objets sources sont répartis en six collections : coque (4), vitrages (8), roues/pneus (52), éléments extérieurs (31), studio (4), caméra source (1) ; cinq caméras techniques supplémentaires complètent la collection caméras (6 objets au total).
+- Cinq rendus orthographiques PNG 1280×800 générés : dessus, avant, arrière, côté gauche, isométrique. La vue isométrique est la caméra active à l'ouverture.
+- SHA-256 source avant/après identique : `b6b416f2ff0bc07b178f9c28429d868d90ff4b061e953eb5572fcea59231f3db`. Les 7 contrôles de génération sont passés ; une réouverture indépendante du `.blend` a vérifié les collections, caméras et la bascule de masquage de `01_BODY_SHELL`.
+- Test `tests/test_vehicle_technical_views_v1.py` : 2 passed in 6,13 s ; validation du manifeste, des comptes, hashes, résolutions et non-vacuité des images.
+- Notice `docs/project/presentation/vehicle-body-maskable-technical-views-v1.md`. `VEH-05` passe à `DONE` pour la coque extérieure masquable et les cinq vues ; le modèle reste une référence simplifiée non OEM et ne prouve pas le dessous du véhicule, les jeux de fabrication ou la métrologie.
+
+
+## 2026-12-28 — Zones de prise en charge et de destination explicites (ENV-07)
+
+- Complété `simulation/experiments/scenes/build_parking_scene_v1.py` avec deux IDs de zone stables dans `simulation/scenarios/parking_layout_v1.json` : `PICKUP_EAST_01` et `DESTINATION_NORTH_CENTER_01`.
+- La destination est la place libre nord centrale (centre 0,00 / 3,70 m, enveloppe intérieure 2,36 × 4,72 m, orientation de référence yaw=π/2 rad), entre deux véhicules stationnés.
+- Ajout de sept géométries visuelles nommées (pad, quatre bordures, croix centrale), toutes avec `contype=0` et `conaffinity=0` ; aucune collision ni contrainte supplémentaire n'est introduite. La zone de prise en charge est désormais également identifiée dans le manifeste.
+- Plan de présentation mis à jour et copié dans `simulation/results/parking_destination_zone_v1/parking_destination_layout_v1.png` pour conserver un artefact versionné. Scène MuJoCo recompilée : 17 bodies, 564 geoms, 3 meshes, 1 joint, 4 caméras ; 12/12 contrôles passent.
+- Tests `tests/test_parking_destination_zone_v1.py` : 3 passed in 5,58 s ; vérification de la configuration, de l'intérieur de la place, des masques de collision et de la compilation MuJoCo.
+- `ENV-07` passe à `DONE` pour la définition spatiale des zones uniquement. Aucun trajet, planificateur, contrôleur de mission, synchronisation de plateformes ou scénario complet n'est validé ; `ENV-08` reste PARTIAL et `ROB-02` BLOCKED.
+
+
+## 2026-12-28 — Habillage visuel statique du parking (ENV-03)
+
+- Ajout de textures procédurales `asphalt_grain` et `walkway_grain` et de matériaux nommés pour asphalte, trottoirs, bordures, bois stylisé, métal de banc et corbeilles.
+- Ajout de trois sources locales chaudes `pole_light_source_0..2` aux mâts existants ; les deux éclairages directionnels sont conservés. Le modèle compile avec cinq sources lumineuses, trois textures et six matériaux.
+- Conservation des quatre arbres/jardinières existants ; ajout de deux bancs au trottoir sud et deux corbeilles. Les quatorze géométries de mobilier ont `contype=0` et `conaffinity=0`, sans modification des collisions de scène.
+- Planche de revue versionnée `simulation/results/parking_environment_dressing_v1/parking_environment_dressing_review_v1.png`, hash dans le rapport `simulation/results/parking_scene_validation_v1.json`. Le constructeur vérifie 17/17 critères.
+- Tests combinés `tests/test_parking_environment_dressing_v1.py` et `tests/test_parking_destination_zone_v1.py` : 6 passed in 5,61 s, sans avertissement.
+- `ENV-03` passe à `DONE` pour l'habillage statique de présentation ; pas de photométrie/lux, conformité éclairage, collision des accessoires, simulation nocturne ni essai physique.
+
+
+## 2026-12-28 — Plan de parking vectoriel à l'échelle 1:100 (ENV-01)
+
+- Ajout de `simulation/experiments/scenes/audit_parking_site_plan_scale_v1.py` et du plan A3 SVG `simulation/results/parking_site_plan_scale_v1/parking_site_plan_a3_1_100_v1.svg` avec largeur/hauteur physiques 420×297 mm et viewBox correspondant ; échelle 1:100, soit 10 mm de dessin par mètre de scène.
+- Barre graphique de 10 m pour 100 mm sur papier, instruction d'impression à 100 %, emprise 21,20×21,50 m, 14 places (13 occupées/1 libre), zones pickup/destination, chaussée, trottoirs, marquages piétons, mobiliers et éclairages.
+- Rapport `parking_site_plan_scale_audit_v1.json` conserve hashes des entrées, paramètres d'échelle, comptes MuJoCo, checks et limites d'usage. 8/8 contrôles du générateur et 2 tests ciblés passés.
+- Document `docs/environment/parking-site-plan-a3-1-100-v1.md`. `ENV-01` passe à `DONE` pour le plan paramétrique à l'échelle ; aucune topographie réelle, conformité civile, accessibilité, drainage, réseaux, implantation ou usage chantier ne sont validés.
+
+
+## 2026-12-28 — Variantes visuelles des véhicules voisins (ENV-04)
+
+- Remplacement de la silhouette unique répétée par trois familles paramétriques : berline (5), compacte à hayon (4) et crossover (4), soit 13 voitures stationnées dans les deux rangées et la place nord centrale toujours libre.
+- Création de neuf assets OBJ dédiés : body/cabin/glazing pour chaque famille. Dimensions déclarées et vérifiées dans les fichiers : berline 4,676×1,826×1,405 m, hatchback 4,350×1,780×1,320 m, crossover 4,550×1,900×1,640 m.
+- Le JSON de layout garde les affectations véhicule par véhicule ; le MJCF compile 9 meshes. Le plan de parking au 1:100 emploie désormais l'enveloppe propre à chaque véhicule. Le rapport scène passe 22/22 contrôles et le rapport plan 8/8.
+- Nouveaux tests `tests/test_parking_vehicle_variants_v1.py` : 3 tests ; campagne combinée variantes, plan, zones, mobilier, manœuvre lente, sensibilité et capture caméra : 20 passed in 9,53 s.
+- `ENV-04` passe à `DONE` pour la variété visuelle des véhicules stationnés. Limite importante : les meshes visuels sont non collidables et les boîtes `collision_lower/collision_cabin` restent les proxies communs de berline ; elles ne reflètent pas les dimensions individuelles, en particulier celles du crossover. Aucun usage comme obstacles de navigation sûre n'est validé.
+
+
+## 2026-12-28 — Régression complète après les variantes véhicule
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, Python 3.14.4, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 506 passed in 34,30 s**, exit code 0.
+- `git diff --check` réussi après la campagne.
+- Cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés vers leurs versions suivies par Git ; aucun de ces artefacts de référence n'est inclus dans la modification.
+- Le worktree était propre après les commits ENV-04 ; aucun push distant.
+
+
+## 2026-12-28 — Marquages, voies et séparation des zones piétonnes (ENV-02)
+
+- Audit des géométries nommées : 28 lignes de place, 13 butées, 4 bandes de traversée, 3 tirets de voie, 4 flèches directionnelles (8 pointes), 2 trottoirs, 4 bornes et 2 piétons placeholder.
+- Ajout de deux barres d'arrêt transversales aux abords du passage piéton ; barres et peintures sont non collidables. Les butées de roue et surfaces de trottoir conservent leurs masques de collision.
+- L'audit a identifié une intersection de 0,17 m entre l'ancien trottoir sud et l'enveloppe de la rangée sud. Le trottoir a été déplacé à Y=−10,62 m, enveloppe [−11,34 ; −9,90] m ; la limite des places est −9,80 m, soit une séparation positive de 0,10 m. Les bancs/corbeilles restent dans la zone de marche. Le plan A3 est régénéré.
+- Audit `simulation/experiments/scenes/audit_parking_markings_and_pedestrian_zones_v1.py` et test `tests/test_parking_markings_and_pedestrian_zones_v1.py` ajoutés ; l'audit enregistre les hashes d'entrée et les masques de collision.
+- `ENV-02` passe à `DONE` pour la disposition statique, les marquages et les zones piétonnes de la scène ; aucune conformité réglementaire, métrologie terrain, perception robot ou validation comportementale n'est revendiquée. `ENV-06` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après ENV-02
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, Python 3.14.4, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 510 passed in 30,87 s**, exit code 0.
+- Campagne ciblée parking/piétons/variantes/plan/manœuvre : **43 passed**, sans avertissement.
+- Audits machine-readable : parking scène **24/24**, plan de masse **8/8**, marquages et zones piétonnes **17/17**.
+- `git diff --check` réussi. Cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés vers leurs versions suivies ; aucun artefact historique n'est modifié.
+- Les six blocs anglais répétés que le constructeur de scène ajoutait au journal ont été retirés ; le constructeur ne modifie désormais plus le journal lors de la génération.
+
+
+## 2026-12-28 — Pont glTF multi-objets vers MuJoCo et rendu Python (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_mujoco_bridge_v1.py` : import de scènes glTF par `vtkGLTFImporter`, application des matrices d'acteurs, fusion des surfaces, STL dérivé, compilation MJCF avec échelle 0,001 et rendu RGB MuJoCo.
+- Deux exports ont passé 7/7 contrôles : robot Compact V2 (48 acteurs, 3 200 sommets, 2 752 triangles, 620×384×90 mm) et enveloppe Elantra (31 acteurs, 4 904 sommets, 4 748 triangles, 4 676×1 825×1 415 mm). Les hashes des sources sont inchangés.
+- MuJoCo réoriente les sommets dans un repère principal interne ; la comparaison des boîtes alignées sur les axes utilise une marge de 10 mm pour absorber l'écart observé sur l'enveloppe véhicule. Cette marge est une tolérance de dépistage géométrique, pas une tolérance de fabrication ni une preuve d'alignement sémantique.
+- Tests `tests/test_cad_gltf_mujoco_bridge_v1.py` : 3 passed. Les maillages importés restent visuels uniquement, collision désactivée. Hiérarchie, matériaux, animations, collisions et export inverse non préservés.
+- Notice `docs/software/architecture/cad-gltf-mujoco-python-render-bridge-v1.md`. `P0-04` reste PARTIAL : deux assets représentatifs sont démontrés, pas le pipeline général complet.
+
+
+## 2026-12-28 — Régression complète après le pont glTF (P0-04)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest ; rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 513 passed in 31,55 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés vers leurs versions suivies ; aucun résultat de référence historique n'est remplacé.
+- `git diff --check` est vérifié après restauration ; le pont glTF reste limité à deux assets visuels et P0-04 demeure PARTIAL.
+
+
+## 2026-12-28 — Inventaire en lecture seule des exports glTF CAO (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_asset_inventory_v1.py` et de son test automatisé. Le script parcourt `cad/exports`, importe chaque scène glTF/GLB par VTK, relève les acteurs, sommets, cellules et enveloppes, puis vérifie le hash source avant/après.
+- Résultat : **22/22 imports VTK réussis, 0 échec, 22/22 sources inchangées**. Manifeste détaillé `simulation/results/cad_gltf_asset_inventory_v1/cad_gltf_asset_inventory_v1.json` ; test `tests/test_cad_gltf_asset_inventory_v1.py` : 1 passed.
+- Audit de disponibilité d'import uniquement : aucune compilation MuJoCo des 22 assets, validation des unités/axes/matériaux, collisions ou qualification mécanique. `P0-04` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après l'inventaire glTF (P0-04)
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement MuJoCo 4.1.0.
+- Résultat : **2 514 passed in 43,04 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git ; `git diff --check` est passé après restauration.
+- Le nouvel inventaire VTK ne change pas le périmètre de validation : disponibilité d'import glTF uniquement, sans qualification mécanique ou physique.
+
+
+## 2026-12-28 — Arrivée cinématique du véhicule de démonstration (ENV-05)
+
+- Ajout de `simulation/experiments/visualization/animate_demo_vehicle_pickup_v1.py`. Le scénario dérive temporairement le MJCF parking, transforme les quatre roues du véhicule principal en assemblages à charnière avec six rayons visuels chacun, puis supprime le MJCF temporaire après compilation. La scène suivie et ses maillages restent en lecture seule.
+- Trajet quintique rectiligne entre (-5,80 ; -1,80) m et la zone `PICKUP_EAST_01` (7,15 ; -1,80) m : 12,95 m, 37,3558 s, 375 états à 0,10 s, vitesse max 0,65 m/s. Les quatre angles de roue suivent `theta=-distance/0,317`.
+- Écrans : 13 véhicules stationnés conservés, marge SAT minimale 2,249 m avec rectangles conservateurs, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit dans un état. Marge de l'enveloppe à l'intérieur du pad pickup : 0,112 m longitudinal / 0,437 m transversal. Tous les 14 contrôles passent.
+- Artefacts : CSV de 375 états, résumé JSON, 24 captures RGB sur CAM_SIDE/CAM_TOP, deux GIF de 12 images et planche `demo_vehicle_pickup_storyboard_v1.png` sous `simulation/results/demo_vehicle_pickup_animation_v1/`.
+- Tests `tests/test_demo_vehicle_pickup_animation_v1.py` : 2 passed. `ENV-05` reste PARTIAL : mouvement et roues prescrits cinématiquement, pas de dynamique/contrôleur/CCD ; le véhicule demeure une enveloppe extérieure simplifiée non OEM.
+
+
+## 2026-12-28 — Régression complète après l'animation ENV-05
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans `/home/richnel/.venvs/vehicle-parking-robot-mujoco`.
+- Résultat : **2 516 passed in 37,27 s**, exit code 0.
+- `git status` après la régression : aucun artefact historique modifié ; aucun CSV TR24×5 à restaurer pour cette exécution.
+- Les 2 tests de l'animation, 2 tests véhicule techniques et 3 tests variantes parking passent également dans la régression ciblée de 7 tests.
+- Aucun MJCF temporaire d'animation ne subsiste dans `simulation/worlds/` ; la scène source est restée inchangée.
+
+
+## 2026-12-28 — Compilation MuJoCo de l'ensemble des exports glTF (P0-04)
+
+- Ajout de `simulation/experiments/scenes/audit_cad_gltf_mujoco_compile_inventory_v1.py` : parcours des 22 exports glTF/GLB sous `cad/exports`, import VTK, bake des transformations dans des STL temporaires, génération d'un MJCF minimal et compilation MuJoCo.
+- Résultat : **22/22 compilations réussies, 0 échec**, hashes SHA-256 des 22 sources inchangés et 22 géométries compilées avec collisions désactivées. Les intermédiaires sont supprimés ; seul le manifeste JSON est conservé.
+- Tests `tests/test_cad_gltf_mujoco_compile_inventory_v1.py` : 2 tests passés ; campagne combinée avec les audits glTF précédents : **6 passed in 7,11 s**.
+- Notice `docs/software/architecture/cad-gltf-mujoco-full-asset-compile-inventory-v1.md`. `P0-04` reste PARTIAL : unité mm supposée, transformations sémantiques non validées, hiérarchie/matériaux/animations aplatis, maillages visuels non collidables ; aucune validation mécanique ou physique.
+
+
+## 2026-12-28 — Régression complète après l'inventaire de compilation glTF
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 518 passed in 38,46 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés depuis Git ; aucun résultat historique n'est remplacé.
+- `git diff --check` est vérifié après restauration. Le nouvel audit P0-04 reste limité à la compilation visuelle ; aucune qualification mécanique/physique n'est revendiquée.
+
+
+## 2026-12-28 — Ré-audit géométrique du candidat Elantra 2024 (VEH-01)
+
+- Ajout de `cad/vehicle/audits/audit_elantra_2024_candidate_geometry_v2.py` : import de la source GLB dans une scène Blender vierge, relevé des dimensions globales et de carrosserie sans cinq maillages candidats de rétroviseurs, et mesure des quatre pneus identifiés.
+- Résultat : 133 objets maillés, 318 299 triangles par triangulation en éventail des polygones et 23 matériaux ; hash SHA-256 source inchangé (`d796ee...dd3325e6`). Dimensions : 4,72895×2,03780×1,41293 m globalement ; largeur carrosserie sans les cinq maillages candidats de rétroviseurs 1,78582 m ; empattement 2,69610 m.
+- Le contrôle confirme les deux espacements de centres des boîtes pneus à 1,530690 m, reproduisant la valeur v1. La distance entre origines d'objets (1,486887 m) est inférieure de 43,80 mm et n'est pas assimilée à la voie. Diamètre de boîte pneus moyen 627,779 mm ; dimension minimale moyenne 225,898 mm.
+- Test d'intégration Blender `tests/test_elantra_2024_candidate_geometry_audit_v2.py` : 1 passed in 5,78 s. Notice `docs/mechanical/elantra-2024-candidate-geometry-audit-v2.md` ; registre et source review actualisés.
+- Le GLB demeure une Elantra 2024 visuelle, non vérifiée comme finition US SE 2025. Les dimensions sont dérivées de boîtes englobantes ; aucun montage robot, dégagement, calcul mécanique, dynamique ou essai physique n'est approuvé. `VEH-01` reste PARTIAL.
+
+
+## 2026-12-28 — Audit et correction du repère de la référence véhicule (VEH-01)
+
+- Audit en lecture seule du dérivé Blender véhicule v1 : les dimensions de la coque, l'empattement, les voies et le diamètre des pneus correspondaient aux paramètres de référence à 2 mm près, mais les objets nommés Front/Rear et Left/Right étaient inversés dans le repère projet (+X avant, +Y gauche).
+- Ajout de cad/vehicle/tools/audit_vehicle_reference_geometry_v1.py et d'un rapport pré-correction. La correction ne réécrit ni le fichier Blender maître ni la scène dérivée v1.
+- Création de cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend : rotation propre Rz(pi) des seuls maillages véhicule, caméras conservées dans le repère projet, cinq nouvelles vues techniques 1280×800. Hash source v1 préservé.
+- Audit post-correction : longueur coque 4,676140 m, largeur coque 1,826261 m, empattement 2,720340 m, voie avant 1,592580 m, voie arrière 1,602740 m, diamètre pneu 0,634500 m ; tous les seuils dimensionnels de 2 mm et les six contrôles d'orientation/signent passent (12/12 checks au total). La largeur maximale accessoires/rétroviseurs de 2,05 m est enregistrée séparément.
+- Export d'échange GLB : 79 objets maillés des collections véhicule, GLB binaire 652 844 octets, matériaux exportés, aucun mesh maître modifié ; rapport cad/reports/vehicle/vehicle_reference_coordinate_aligned_glb_v2.json.
+- Pont glTF VTK → MuJoCo : import de 79 acteurs / 23 824 triangles, conversion explicite du repère glTF +Y-up vers le repère projet +Z-up par Rx(+90°), dimensions globales après conversion 4,676140 × 2,050000 × 1,414780 m, échelle MJCF 1:1 parce que le GLB Blender est déjà en mètres. Le mesh MuJoCo est visuel avec les masques de collision désactivés ; un rendu RGB est archivé.
+- Contrôles : 9/9 sur le pont GLB/MuJoCo ; 5 tests ciblés passés pour l'audit des axes, le mapping des plateformes, l'intégrité du dérivé, l'export GLB et le pont de rendu.
+- Mise à jour du registre P0-02, P0-04 et VEH-01. Tous restent à leurs statuts PARTIAL actuels : la correction de repère ne démontre ni fit mécanique, ni contact, ni dynamique, ni corridor d'insertion.
+- Un mapping candidat Rz(pi) est appliqué dans un rapport aux huit centres de sièges de l'étude arm-reach V2. Il confirme les signes avant/arrière et gauche/droite, mais ne transforme aucun assemblage robot et ne dérive aucune pose de base. ROB-02/MOB-01 restent BLOCKED.
+
+
+## 2026-12-28 — Inventaires glTF rendus dynamiques après ajout d'un export (P0-04)
+
+- Après la génération du manifeste 22/22, un 23e export GLB (`cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb`) est apparu dans l'arbre de travail. La première régression complète a ainsi donné 2 521 passed et 3 failed ; les trois échecs provenaient uniquement d'assertions historiques figées à 22 fichiers.
+- Modification des tests `test_cad_gltf_asset_inventory_v1.py` et `test_cad_gltf_mujoco_compile_inventory_v1.py` pour comparer les résultats au nombre effectivement découvert, tout en gardant 22 comme seuil minimal historique. Les critères de réussite (tous importés/compilés, hashes sources inchangés, masques de collision désactivés) sont inchangés.
+- Tests ciblés des deux inventaires et du pont glTF précédent : **6 passed in 7,43 s**, avec les 23 exports détectés. Le manifeste versionné reste l'instantané initial 22/22 ; le GLB ajouté reste non suivi et n'est pas intégré à ce commit.
+
+
+## 2026-12-28 — Régression complète après correction des inventaires glTF dynamiques
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement MuJoCo 4.1.0.
+- Résultat : **2 524 passed in 44,54 s**, exit code 0.
+- Les tests d'inventaire incluent dynamiquement le nouvel export glTF/GLB présent dans `cad/exports` ; tous les contrôles VTK/MuJoCo ont passé.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés exactement depuis Git. `git diff --check` est passé après restauration.
+- Les fichiers non suivis du travail distinct d'alignement du véhicule sont conservés hors de ces commits.
+
+
+## 2026-12-28 — Audit des écarts de centres patins ↔ axes de pneus (P0-02)
+
+- Ajout de cad/vehicle/tools/audit_vehicle_platform_seat_reference_offsets_v1.py et du test associé. Le script mesure les huit vecteurs de différence entre centres des sièges rapportés par l'étude arm-reach V2 et centres d'axes des pneus du proxy véhicule v2, après mapping candidat Rz(pi).
+- Deux sièges sont associés à chaque axe de pneu. Les décalages absolus longitudinaux sont de 100,000 mm en moyenne ; les décalages transversaux absolus de 118,684 mm en moyenne ; la composante verticale signée vaut −232,3255 mm en moyenne et varie de moins de 0,013 mm entre les huit points.
+- Les sept contrôles de structure, signes et cohérence passent ; tests/test_vehicle_platform_seat_reference_offsets_v1.py : 1 passed. Le détail est archivé dans cad/reports/vehicle/vehicle_platform_seat_reference_offsets_v1.json.
+- Important : ces valeurs sont des différences entre centres de référence seulement. Elles ne sont ni des jeux de surface, ni des mesures de contact, de pression, d'orientation de pad, de pose de base ou de dégagement sous caisse. Aucune transformation mécanique n'est appliquée et P0-02 reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après l'audit des sièges de patins (P0-02)
+
+- Commande : MUJOCO_GL=egl python -m pytest -q tests.
+- Résultat : **2 524 passed in 41,75 s**, exit code 0, avec Python 3.14.4 / pytest 9.0.2 / MuJoCo 4.1.0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés depuis Git.
+- L'audit des offsets patins/axes pneus reste un audit de points de référence uniquement ; aucun jeu de surface ou contact mécanique n'est validé.
+
+
+## 2026-12-28 — Carrosserie détaillée dans l'animation pickup (ENV-05)
+
+- Ajout de `cad/vehicle/tools/export_vehicle_body_visual_without_wheels_v1.py` : export GLB des trois collections coque/vitrages/garnitures depuis le Blender aligné. 27 maillages, 2 330 triangles, 6 matériaux ; 52 maillages roue/jante/moyeu, sol, lumières et caméras exclus ; hash du .blend source inchangé.
+- Généralisation du pont `audit_vehicle_glb_mujoco_axis_bridge_v2.py` : source GLB et dimensions attendues paramétrables en API et CLI. Le corps seul mesure 4,67614×2,05000×1,09753 m (base carrosserie à z≈0,31725 m, sans roues) ; 27 acteurs VTK, 2 330 triangles ; 9/9 checks passent, géométrie visuelle non-collidable.
+- `animate_demo_vehicle_pickup_v1.py` accepte maintenant `--body-visual-stl`. Le MJCF temporaire remplace les anciennes primitives d'apparence par le corps détaillé, tout en maintenant quatre roues articulées, les deux boîtes de collision et quatre cylindres de pneus. Les six proxies conservent leurs masques `1/1`; le mesh détaillé est `0/0`.
+- Résultat complet `simulation/results/demo_vehicle_pickup_animation_visual_v2/` : 375 états/37,3558 s, 24 captures RGB, 2 GIF de 12 images, storyboard et CSV. Contrôles : 13 stationnements, marge SAT minimale 2,249 m, 1 473 contacts pneu/asphalte cumulés, zéro contact interdit, 18/18 checks vrais.
+- Test bout-en-bout `tests/test_demo_vehicle_pickup_detailed_visual_v2.py` : vérifie Blender → GLB → VTK/MuJoCo → MJCF pickup, hashes sources, roues et masques de collision.
+- Limites : carrosserie de référence paramétrique non OEM, matériaux GLB aplatis dans le STL monochrome, collisions proxies, pose/roues prescrites, aucune dynamique/CCD/mission de transfert ou validation physique. `ENV-05` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après intégration visuelle détaillée ENV-05
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 525 passed in 43,57 s**, exit code 0.
+- Le test bout-en-bout Blender → GLB → pont VTK/MuJoCo → animation pickup détaillée est inclus dans la suite.
+- Les cinq CSV historiques TR24×5 modifiés par la suite ont été restaurés depuis Git ; `git diff --check` passe après restauration.
+- Aucune publication distante ; `ENV-05` reste PARTIAL et `ROB-02` reste BLOCKED.
+
+
+## 2026-12-28 — Préservation des six apparences du corps véhicule dans MuJoCo (ENV-05)
+
+- Ajout de `simulation/experiments/scenes/export_vehicle_body_material_groups_v1.py` : import VTK du GLB body-only, bake des transformations, rotation glTF +Y-up vers repère projet +Z-up, regroupement par RGBA de base et export de six STL distincts. Les six meshes sont compilés en six geoms MuJoCo, collisions désactivées. Source GLB inchangée, enveloppe 4,67614×2,05000×1,09753 m, 7/7 checks vrais.
+- `animate_demo_vehicle_pickup_v1.py` accepte `--body-visual-manifest`, vérifie le hash du manifeste et de chaque STL, puis ajoute les six geoms visuels dans le MJCF temporaire. Les quatre roues articulées et les six proxies de collision restent actifs avec masques 1/1 ; les six groupes de carrosserie gardent masques 0/0.
+- Tests `test_vehicle_body_material_groups_v1.py`, intégration `test_demo_vehicle_pickup_detailed_visual_v2.py` et tests pickup/bridge voisins : **7 passed in 7,08 s**.
+- Rejeu complet `simulation/results/demo_vehicle_pickup_animation_material_v3/` : 375 états sur37,3558s ; vitesse max0,6500m/s ; 13 véhicules stationnés ; marge SAT minimale2,249m ; 1 473 contacts pneu/asphalte cumulés ; zéro contact interdit ; 18/18 checks ; 24 PNG, deux GIF 12 images et storyboard.
+- Limites : couleurs de base/opacité seulement, pas textures/PBR ; géométrie proxy non OEM ; collision proxies et mouvements prescrits cinématiquement ; pas de dynamique, CCD, transfert/levage ou essai physique. `ENV-05` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après rendu pickup multi-apparences
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 527 passed in 53,40 s**, exit code 0.
+- Les tests intègrent l'export de six groupes d'apparence et le trajet pickup avec manifeste, hashes source et masques de collision vérifiés.
+- Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `ENV-05` reste PARTIAL ; `ROB-02` reste BLOCKED.
+
+
+## 2026-12-28 — Scène de soubassement réalignée sur le repère projet (VEH-02)
+
+- Ajout de `cad/vehicle/audits/build_underbody_coordinate_aligned_v2.py` : import read-only du véhicule détaillé aligné, conversion glTF +Y-up vers +Z-up, relecture des 25 enveloppes composants du rapport v1, conversion mm→m et contrôles d'AABB dans l'enveloppe véhicule.
+- Véhicule : 79 acteurs maillés, 19 314 points, 23 824 cellules, dimensions 4,676140×2,050000×1,414780 m. Composants : 25, AABB agrégée X[-2,130;+2,250] m, Y[-0,784;+0,784] m, Z[0,146;0,355] m ; les 25 sont contenus dans l'AABB visuelle du véhicule.
+- Livrable VTK PolyData `cad/exports/vehicle/vehicle_underbody_components_aligned_v2.vtp` : 104 objets identifiés (79 véhicule +25 composants), 24 602 points, 30 586 cellules. Round-trip réussi ; enveloppe restituée à moins de 2 mm ; attributs cellule `rgba` (4 composantes), `object_id` et `object_name` préservés. Trois vues PNG isométrique/dessus/côté.
+- Tests `tests/test_underbody_coordinate_aligned_v2.py` : 2 passed. Audit : 22/22 contrôles, hashes des trois entrées inchangés.
+- Limites : toutes positions/sections/hauteurs de composants restent les hypothèses du rapport v1 ; garde au sol publiée139,7mm globale, point bas composant146mm hypothétique, écart de36mm avec robot110mm purement arithmétique. Aucun corridor d'insertion, contact, dynamique, FEA, métrologie ou essai physique validé. `VEH-02` reste PARTIAL ; `VEH-04`/`ROB-02` BLOCKED.
+
+
+## 2026-12-28 — Régression complète après scène de soubassement alignée (VEH-02)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 529 passed in 85,26 s**, exit code 0.
+- La suite couvre aussi le nouvel audit du soubassement : 25 enveloppes, contrôle de repère projet et round-trip VTK PolyData avec identifiants/couleurs.
+- Les cinq CSV historiques TR24×5 régénérés pendant la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `VEH-02` reste PARTIAL ; `VEH-04` et `ROB-02` restent BLOCKED.
+
+
+## 2026-12-28 — Quatre repères de roue dans le repère projet (VEH-03)
+
+- Ajout de `cad/vehicle/tools/audit_wheel_reference_frames_v1.py` : audit read-only de la scène Blender alignée, centres de boîtes englobantes des quatre maillages pneus et recoupement avec jantes/moyeux. Les quatre origines locales d'objets pneus étant à (0,0,0), elles ne sont pas utilisées comme centres de roue.
+- Repères `T_V_W` définis avec +X avant, +Y gauche/axe d'essieu nominal, +Z haut, rotation identité dans le proxy et direction extérieure signée selon le côté. Points nominaux : FL (+1,360170 ; +0,796290 ;0,317250)m, FR (+1,360170 ;−0,796290 ;0,317250)m, RL (−1,360170 ;+0,801370 ;0,317250)m, RR (−1,360170 ;−0,801370 ;0,317250)m.
+- Centres jante et moyeu concordants à 1mm avec les centres des pneus ; axe mince de la boîte pneu = Y ; empattement2,720340m, voies1,592580/1,602740m, rayon moyen0,317250m ; quatre points de contact nominaux Z=0. Les paramètres proxy sont retrouvés à 2mm ; hash .blend et spec inchangés.
+- Test d'intégration `tests/test_four_wheel_reference_frames_v1.py` : 2 passed in8,99s.
+- Limites : repères maillages proxy, pas de datums OEM, pivot de direction, alignement, charge/suspension, freins/roulements, fitment ou essai réel. `VEH-03` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après les repères des quatre roues (VEH-03)
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, MuJoCo 4.1.0, pytest 9.0.2, `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 531 passed in 80,51 s**, exit code 0.
+- Le test Blender des quatre repères roues est inclus : centres de maillages pneus, cohérence jante/moyeu, repères, voies et empattement dans le proxy aligné.
+- Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git ; `git diff --check` passe après restauration.
+- Aucun push GitHub. `VEH-03` reste PARTIAL ; `VEH-04` et `ROB-02` restent BLOCKED.
+
+## 2026-12-28 — Audit géométrique des huit patins contre les pneus proxy (P0-02)
+
+- Ajout de `cad/vehicle/tools/audit_vehicle_platform_shoe_tyre_clearance_v1.py`, exécuté sous Blender 5.2.6, et du rapport `cad/reports/vehicle/vehicle_platform_shoe_tyre_clearance_v1.json`. Le mapping candidat Rz(π) est appliqué à des copies temporaires des 32 objets de contact ; aucune scène source, aucun assemblage et aucun MJCF n'est modifié ou sauvegardé.
+- Les 8 caoutchoucs, 8 platines, 8 tiges et 8 sièges sont présents et parentés à leur rotor respectif. Les origines de sièges reproduisent les coordonnées du rapport d'intégration à moins de 0,001 mm ; les tiges sont 16×16×26 mm (+Z vertical) et les sièges sphériques 20 mm.
+- Pour chaque patin, la face active du caoutchouc est échantillonnée sur le quadrillage source V6 121×89 (10 769 sommets, 10 560 quads). Le jeu échantillonné avec le maillage de pneu correspondant est min 1,9997–2,0002 mm, p95 5,7397–5,7401 mm et max 5,9999–6,0003 mm ; la platine a un minimum sommet-surface de 5,9997–6,0002 mm. Aucun couple caoutchouc/pneu ou platine/pneu ne retourne de paire de triangles en recouvrement BVH. Le produit scalaire médian de la normale des faces actives avec l'axe latéral extérieur attendu est ~0,973.
+- Cette mesure explique pourquoi le décalage vertical de 232,3 mm entre siège et axe pneu ne prouvait pas une erreur d'origine : sous le repère candidat, la face active du patin se trouve près du flanc intérieur inférieur du pneu proxy. Cela demeure une correspondance conditionnelle au mapping à origine commune, et un échantillonnage de sommets, pas une preuve continue de distance ni de contact sous charge.
+- Tests `tests/test_vehicle_platform_shoe_tyre_clearance_v1.py` : 2 passed ; groupe ciblé incluant mapping, offsets, export GLB et pont MuJoCo : 5 passed en 5,84 s. Régression complète : `MUJOCO_GL=egl python -m pytest -q tests` → **2 533 passed in 75,58 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés exactement depuis Git. Les hashes des deux `.blend` sources concordent avec les rapports et sont inchangés. `git diff --check` et validation de la largeur du CSV de tâches passent.
+- Limites : proxies visuels non OEM, mapping de points sous origine commune supposée, pas de pose réelle des plateformes, contact chargé, frottement, pression, déformation, tolérance, fabrication ou corridor d'insertion validé. P0-02 reste PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED. Aucun push GitHub.
+
+
+## 2026-12-28 — Récupération des repères racines candidats des deux bases (P0-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_base_frames_v1.py` et `cad/reports/vehicle/dual_platform_base_frames_v1.json`. L'audit ouvre en lecture seule la scène V5 dont le SHA-256 est validé par son propre rapport et par le rapport d'intégration arm-reach V2.
+- La collection `Compact_v2_Actual_Base_CAD` contient 16 meshes de base réels (8 par plateforme). Les huit origines monde de chaque base concordent à moins de 0,00012 mm : Front X=−1 359,9999 mm, Rear X=+1 359,9999 mm, Y=Z=0. AABB de ces huit pièces : 620,0001×370,0001×48,0001 mm par base. Les quatre `DRIVE_CORNER_ROOT` de chaque plateforme confirment des offsets locaux (±180; ±170;45) mm et une orientation monde identité.
+- Les objets mesh ont une matrice d'import commune (facteur0,001 et permutation d'axes locaux) ; elle n'est pas traitée comme orientation châssis. Le repère natif est reconstruit dans les axes globaux de la scène depuis l'origine commune, l'enveloppe et les quatre racines roues.
+- La transformation candidate Rz(π) donne Front (+1 359,9999;0;0)mm et Rear (−1 359,9999;0;0)mm, avec lacet π pour les deux. Écarts aux origines de datums d'essieux du véhicule : −0,1701 mm et +0,1701 mm ; écart entre espacements : ~0,3402 mm. Les 17 contrôles passent.
+- Test `tests/test_dual_platform_base_frames_v1.py` : 2 passed. Statut : pose absolue candidate issue de CAO, non mesurée physiquement ; les trajectoires, les dégagements continus sous caisse et les conditions de levage restent non démontrés. P0-02/ROB-01 restent PARTIAL ; ROB-02/MOB-01/VEH-04 restent BLOCKED ; INT-02 reste PARTIAL.
+
+## 2026-12-28 — Régression complète après récupération des repères candidats des deux bases
+
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests` dans l'environnement `/home/richnel/.venvs/vehicle-parking-robot-mujoco`.
+- Résultat : **2 535 passed in 102,73 s**, exit code 0.
+- Groupe ciblé incluant l'audit des bases, le mapping des huit sièges, l'offset des sièges, les huit patins et les repères de roues : 7 passed en 50,14 s. `py_compile` et `git diff --check` passent.
+- Les cinq CSV historiques TR24×5 régénérés par la suite complète ont été restaurés depuis Git. Les deux scènes source du nouvel audit sont vérifiées par SHA-256 ; aucune scène Blender n'a été écrite.
+- Aucun push GitHub. Les transformations récupérées restent des poses CAO candidates ; ROB-02/MOB-01/VEH-04 restent BLOCKED et P0-02/ROB-01/INT-02 restent PARTIAL.
+
+## 2026-12-28 — Écran statique des 508 maillages robot contre 25 composants underbody (VEH-04 / INT-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_underbody_clearance_candidate_v1.py` et `cad/reports/vehicle/dual_platform_underbody_clearance_candidate_v1.json`. Le contrôle compare la scène arm-reach V2 au rapport de bases candidat Rz(π) et aux 25 enveloppes underbody alignées ; la scène source et les rapports d'entrée sont vérifiés par SHA-256. Aucune scène Blender ni aucun MJCF n'est transformé ou sauvegardé.
+- Inventaire actif audité : 508 maillages (base CAO16, entraînements Mecanum168, transmission40, rails/guidages28, bras relevés32, élévateur80, yaw88, adaptateurs8, reach/contact48). Paires examinées : 12 700.
+- Premier niveau : 18 recouvrements AABB. Après raffinement adapté aux formes (distance segment-tube→OBB moins rayon supposé, SAT OBB/boîte, AABB pour ellipsoïde), les 18 cas ont un jeu positif ; zéro borne raffinée nulle ou négative. Minimum global : 0,980575 mm, coulisseau télescopique avant droit contre `front_right_lower_arm_outer`. Marges minimales par famille : base95,0mm ; Mecanum63,0mm ; transmission65,0mm ; pivot16,0mm ; bras relevé6,5mm ; yaw7,0mm ; racine4,5mm ; reach0,981mm.
+- Test `tests/test_dual_platform_underbody_clearance_candidate_v1.py` : 3 passed. Le résultat est limité à la pose déployée statique et aux 25 enveloppes proxy ; les positions/sections de plusieurs composants sous caisse sont estimées. Aucun volume balayé d'insertion, suspension chargée, déformation, tolérance, pression, FEA ou levage n'est validé. VEH-04 reste BLOCKED ; INT-02 reste PARTIAL ; ROB-02/MOB-01 restent BLOCKED.
+
+## 2026-12-28 — Régression complète après l'écran statique underbody des deux plateformes
+
+- Groupe ciblé (nouvel écran underbody, repères candidats des bases, dégagement des patins, alignement des 25 composants underbody et validation V2 du reach) : **13 passed in 7,12 s**.
+- Suite complète : `MUJOCO_GL=egl python -m pytest -q tests` → **2 538 passed in 55,22 s**, exit code 0.
+- Les cinq CSV historiques TR24×5 régénérés par les tests ont été restaurés depuis Git ; les hashes de la scène V2 source et des rapports géométriques n'ont pas été altérés.
+- Aucun push GitHub. L'écran reste une pose statique candidate ; trajectoire continue/swept volume d'insertion, charges, déformations et validation physique ne sont pas démontrés. VEH-04 reste BLOCKED ; INT-02 reste PARTIAL ; ROB-02/MOB-01 restent BLOCKED.
+
+
+## 2026-12-28 — Rejeu discret de l'insertion des deux plateformes à 180 Hz (VEH-04 / INT-02)
+
+- Ajout du script simulation/experiments/mission-scenarios/audit_dual_platform_insertion_frame_alignment_v1.py, exécuté sous l'environnement MuJoCo du projet, et génération du rapport simulation/results/dual_platform_insertion_frame_alignment_v1.json. La fonction de rejeu échantillonne Sim.state(t) analytiquement à 180 Hz sur 12 s : 2 161 configurations par convention de lacet arrière, 6 sous-intervalles par période source de 30 Hz. Les 361 états CSV coïncident avec le modèle analytique (écart longitudinal contrôlé nul).
+- Les manifolds sont contrôlés à chaque configuration : zéro échantillon de contact parasite pour Rear yaw 0 et Rear yaw π. Les distances mj_geomDistance sont interrogées à 10 Hz : 121 échantillons, 58 géométries robot × 53 géométries véhicule/soubassement, 3 050 paires évaluées par échantillon en moyenne (369 050 au total pour chaque rejeu) ; seuls les 24 couples rouleau–pneu affectés sont exclus, tandis que les 72 couples croisés restent vérifiés. Distance minimale candidate : 15,945942 mm à 10,8 s. Les deux rejeux terminent avec six contacts géométriques par pneu ; premier contact 9,616667 s, six contacts 10,077778 s. Résiduel final aux cibles candidates ±0,0001 mm.
+- Neuf contrôles machine-readable passent. Ajout du test tests/test_dual_platform_insertion_frame_alignment_v1.py, du document docs/mechanical/dual-platform-insertion-frame-alignment-v1.md, et références dans les documents mapping/underbody et le registre (P0-02, VEH-04, INT-02).
+- Validation logicielle : compilation Python réussie ; tests ciblés (nouvel audit, repères candidats, écran underbody et patins) : **11 passed in 6,86 s** ; régression complète MUJOCO_GL=egl python -m pytest -q tests : **2 542 passed in 96,05 s**, exit code 0. Les cinq CSV historiques TR24×5 modifiés par les tests ont été restaurés depuis Git après la fin de pytest. git diff --check passe.
+- Limites : contrôle d'états discret, pas de preuve de volume balayé continu ; géométries MuJoCo simplifiées/proxy, distances 10 Hz ; contacts rouleau/pneu géométriques uniquement ; pas de force de serrage, déformation, charge, dynamique ou essai physique. Aucune libération mécanique. VEH-04 reste BLOCKED ; INT-02 PARTIAL ; ROB-02/MOB-01 BLOCKED ; P0-02/ROB-01 PARTIAL.
+
+
+## 2026-12-28 — Borne conservatrice de dégagement continu sur proxies MuJoCo (VEH-04 / INT-02)
+
+- Le rejeu d'insertion reçoit une méthode d'intervalle adaptatif : pour chaque couple de géométries et chaque intervalle temporel, le script évalue la distance signée au milieu et soustrait une borne de mouvement V_pair(interval) × Δt/2. Les maxima des dérivées quintiques sont calculés exactement sur chaque intervalle ; la borne articulée inclut translation base, vitesse de charnière, glissière télescopique, évolution du centre/demi-taille du bras principal et rayon de 1 m. Un rayon compilé supérieur vérifié sur les 56 géométries articulées atteint 0,789503 m ; si cette vérification excède 1 m, le certificat échoue fermé.
+- Le filtre rouleau/pneu a été renforcé : seuls les 24 couples affectés (six par pneu, selon plateforme, côté et lacet) sont exemptés ; les 72 couples croisés restent examinés. Les contrôles discrets 10 Hz évaluent maintenant 3 050 paires par échantillon (369 050 par rejeu) ; le certificat intervalle examine 3 050 paires (366 768 évaluations adaptatives). Le contrôle contact 180 Hz utilise la même correspondance stricte ; aucun contact rouleau/pneu non affecté ni autre contact parasite n'est détecté.
+- Pour Rear yaw 0 et Rear yaw π : 3 050 paires par convention (24 couples affectés exclus, 72 croisés inclus), 120 intervalles initiaux de 0,1 s par paire, 366 768 évaluations adaptatives, 384 intervalles subdivisés, profondeur maximale 1, zéro collision observée, zéro intervalle non résolu et zéro intervalle positif restant sous l'objectif de raffinement de 5 mm. Borne inférieure continue minimale : **5,085795 mm** (robot_F01_arm_-1_-1_roller_2 contre underbody_front_subframe_center_brace_1, intervalle 7,4–7,5 s). Les dix contrôles d'audit passent.
+- Ajout des assertions au test tests/test_dual_platform_insertion_frame_alignment_v1.py et documentation des hypothèses, de la formule, du témoin limitant et des limites dans le rapport mécanique, le rapport underbody, le mapping des repères et les lignes P0-02/VEH-04/INT-02 du registre. Statuts inchangés.
+- Validation logicielle : compilation Python réussie ; tests ciblés (audit insertion, repères candidats, écran underbody et patins) : **12 passed in 3,61 s** ; régression complète MUJOCO_GL=egl python -m pytest -q tests : **2 543 passed in 60,20 s**, exit code 0. Les cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés depuis Git après la fin de pytest ; la scène MJCF source est inchangée ; git diff --check passe.
+- Portée : certificat continu pour les géométries collision et le mouvement analytique simplifiés du monde MuJoCo, véhicule fixe. Ce n'est pas le volume balayé de la CAO détaillée 508 maillages ni la géométrie OEM ; suspension, tolérances, charges, déformations et levage restent non validés. VEH-04 demeure BLOCKED ; INT-02 PARTIAL ; ROB-02/MOB-01 BLOCKED ; P0-02/ROB-01 PARTIAL.
+
+
+## 2026-12-28 — Écran continu des AABB balayées des 508 maillages CAO (VEH-04 / INT-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_underbody_swept_aabb_v1.py` et génération de `cad/reports/vehicle/dual_platform_underbody_swept_aabb_v1.json`. L'audit vérifie les hashes de la scène CAO et des rapports de construction/repères, réconcilie les 25 enveloppes underbody alignées, et vérifie la cohérence de la trajectoire source.
+- Les 508 maillages actifs (254 Front, 254 Rear) sont confrontés aux 25 composants proxy sur 12 700 paires. L'AABB de chaque maillage est étendue sur toute la translation X monotone du scénario : Front +1,39→0 m, Rear −1,39→0 m ; monotonie contrôlée sur 1 201 instants. Les 12 700 bornes inférieures sont strictement positives ; zéro candidat non résolu. Minimum **0,934278 mm**, coulisseau télescopique Front sx−1 sy+1 contre `front_right_lower_arm_outer`. Minimums par famille : base95,389 mm ; Mecanum62,99997 mm ; transmission64,99994 mm ; rails84,440 mm ; bras relevés6,500 mm ; élévateur16,000 mm ; yaw7,000 mm ; adaptateurs4,500 mm ; reach/contact0,934 mm.
+- Ajout du test `tests/test_dual_platform_underbody_swept_aabb_v1.py` et du document `docs/mechanical/dual-platform-underbody-swept-aabb-v1.md`. Le rapport distingue explicitement le balayage continu de translation rigide des AABB et le volume balayé exact non démontré.
+- Limites : les maillages sont ceux de la scène CAO statique déployée ; l'audit n'anime pas le pivot des bras, l'extension télescopique ou l'élévateur. Les obstacles restent des proxies, sans géométrie OEM, suspension, charge, tolérances, déformation ni essai physique. Statuts conservés : VEH-04 BLOCKED ; INT-02 PARTIAL ; ROB-02/MOB-01 BLOCKED ; P0-02/ROB-01 PARTIAL.
+
+
+## 2026-12-28 — Écran synchronisé des mouvements articulés CAO (VEH-04 / INT-02)
+
+- Ajout de `cad/vehicle/tools/audit_dual_platform_underbody_synchronized_articulated_sweep_v1.py` et génération de `cad/reports/vehicle/dual_platform_underbody_synchronized_articulated_sweep_v1.json`. Variante utilisée : scène CAO candidate séparée à télescope à deux étages ; elle ne remplace pas la scène V2 à coulisseau unique. Les hashes de scène et rapports de référence sont contrôlés.
+- Inventaire : 516 maillages actifs (254 par plateforme) contre 25 composants underbody proxy ; 12 900 paires uniques. Phase A : translation complète des deux plateformes bras repliés. Phase B : cycle synchronisé de 241 images (yaw signé 90°, élévateur47mm, étage1 96mm, étage2 190mm relatifs/286mm absolus), subdivisé en 2 400 intervalles. Évaluations : 12 900 paires pendant l'insertion et 11 520 000 évaluations paire/intervalle pendant le cycle.
+- Correction méthodologique pendant l'audit : quaternion q/−q (même orientation physique) désormais converti en angle court invariant au signe ; delta yaw traité en radians de bout en bout. Sans ces corrections, les bornes de mouvement étaient artificiellement gonflées ou mal dimensionnées.
+- Les 69 intervalles tube aux bornes AABB non positives ont été raffinés par BVH triangle–centreline échantillonnée ; 36 raffinements adaptatifs supplémentaires ; 105 refinements au total. Résultat final : zéro des 12 900 paires avec borne finale nulle ou négative. Minimum global **0,000011mm** au premier étage télescopique avant contre `front_subframe_left_rail` ; minima également très faibles : chemin de bras0,024011mm, reach/contact0,026686mm, adaptateur de racine0,031059mm. Résultat mathématique strictement positif mais quasi nul, donc non assimilable à une marge de conception.
+- Source variant mismatch conservé comme limitation : les 32 solides V6 de contact pneu sont parentés au rotor, pas au deuxième étage télescopique ; le suivi axial attendu n'est pas modélisé ou validé. Le télescope à deux étages est une variante d'étude, son actionneur/rétention/anti-rotation/charge ne sont pas qualifiés. Les composants sous caisse restent proxies estimés ; pas de CAO OEM, tolérances, suspension, déformation, charge ou validation physique.
+- Ajout du test `tests/test_dual_platform_underbody_synchronized_articulated_sweep_v1.py` et du document `docs/mechanical/dual-platform-underbody-synchronized-articulated-sweep-v1.md`; références intégrées au rapport underbody existant et au registre VEH-04/INT-02. Statuts inchangés : VEH-04 BLOCKED ; INT-02 PARTIAL ; ROB-02/MOB-01 BLOCKED ; P0-02/ROB-01 PARTIAL.
+- Tests ciblés du nouvel audit : **4 passed** ; compilation Python réussie. La régression complète du dépôt est à effectuer avant commit.

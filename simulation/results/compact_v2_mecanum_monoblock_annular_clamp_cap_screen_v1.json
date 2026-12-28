@@ -1,0 +1,3543 @@
+{
+  "audit": "compact_v2_mecanum_monoblock_annular_clamp_cap_screen_v1",
+  "status": "ANNULAR_AND_NINE_LOBE_CLAMP_CAP_GEOMETRY_SCREEN_COMPLETED_NO_STRUCTURAL_RELEASE",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_external_spider_monoblock_candidate_v1.blend",
+  "reference_candidate_centres_csv": "simulation/results/compact_v2_mecanum_monoblock_attachment_zone_reference_centres_v1.csv",
+  "concepts": {
+    "full_annular_bridge": {
+      "type": "continuous external annular cap over monoblock outer face",
+      "inner_radius_mm": 19.6,
+      "outer_radius_mm": 43.7
+    },
+    "nine_lobe_hub_caps": {
+      "type": "central annular web with nine integral radial head-seat lobes",
+      "hub_ring_inner_radius_mm": 19.6,
+      "hub_ring_outer_radius_mm": 22.5,
+      "lobe_pad_radii_mm": [
+        4.5,
+        5.0,
+        6.0
+      ]
+    },
+    "shaft_clearance_holes_per_cap": 9,
+    "illustrative_shaft_clearance_diameter_mm": 3.2,
+    "head_or_washer_envelope_diameters_mm": [
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ],
+    "planar_edge_margin_for_head_envelope_mm": 0.5
+  },
+  "method": {
+    "grid_step_mm": 0.5,
+    "conservative_half_cell_diagonal_buffer_mm": 0.3535533905932738,
+    "cap_underside_support_method": "intersection of each cap planform less nine shaft holes with the monoblock outer planar face mask",
+    "full_annulus_head_envelope_method": "radial annulus containment around each shaft centre, including edge margin and raster buffer",
+    "nine_lobe_head_envelope_method": "each head-seat disk plus edge margin and raster buffer must fit within its concentric lobe pad"
+  },
+  "counts": {
+    "monoblocks": 16,
+    "side_plates": 16,
+    "interfaces": 16,
+    "reference_holes_per_cap": 9,
+    "reference_centres_total": 144
+  },
+  "cap_style_aggregate": [
+    {
+      "cap_style": "full_annular_bridge",
+      "minimum_underside_supported_area_mm2": 1910.0,
+      "maximum_underside_supported_area_mm2": 1910.0,
+      "mean_underside_supported_area_mm2": 1910.0,
+      "minimum_underside_supported_fraction": 0.4195266597111636,
+      "maximum_underside_supported_fraction": 0.4195266597111636,
+      "connected_planform_regions_minimum": 1,
+      "connected_planform_regions_maximum": 1,
+      "maximum_central_aperture_intrusion_mm": 0.0,
+      "head_envelope_scenarios": [
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 128,
+          "interfaces_with_all_nine": 0
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        }
+      ]
+    },
+    {
+      "cap_style": "nine_lobe_cap_r4.5mm",
+      "minimum_underside_supported_area_mm2": 585.5,
+      "maximum_underside_supported_area_mm2": 588.5,
+      "mean_underside_supported_area_mm2": 587.0,
+      "minimum_underside_supported_fraction": 0.9323248407643312,
+      "maximum_underside_supported_fraction": 0.9356120826709062,
+      "connected_planform_regions_minimum": 1,
+      "connected_planform_regions_maximum": 1,
+      "maximum_central_aperture_intrusion_mm": 0.0,
+      "head_envelope_scenarios": [
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        }
+      ]
+    },
+    {
+      "cap_style": "nine_lobe_cap_r5.0mm",
+      "minimum_underside_supported_area_mm2": 639.75,
+      "maximum_underside_supported_area_mm2": 642.5,
+      "mean_underside_supported_area_mm2": 641.125,
+      "minimum_underside_supported_fraction": 0.8888502952414032,
+      "maximum_underside_supported_fraction": 0.8908145580589255,
+      "connected_planform_regions_minimum": 1,
+      "connected_planform_regions_maximum": 1,
+      "maximum_central_aperture_intrusion_mm": 0.18176910585044226,
+      "head_envelope_scenarios": [
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        }
+      ]
+    },
+    {
+      "cap_style": "nine_lobe_cap_r6.0mm",
+      "minimum_underside_supported_area_mm2": 744.25,
+      "maximum_underside_supported_area_mm2": 746.0,
+      "mean_underside_supported_area_mm2": 745.125,
+      "minimum_underside_supported_fraction": 0.790493892724376,
+      "maximum_underside_supported_fraction": 0.791721942159724,
+      "connected_planform_regions_minimum": 1,
+      "connected_planform_regions_maximum": 1,
+      "maximum_central_aperture_intrusion_mm": 1.1817691058504423,
+      "head_envelope_scenarios": [
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 144,
+          "interfaces_with_all_nine": 16
+        },
+        {
+          "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+          "sites_checked": 144,
+          "sites_with_head_envelope": 0,
+          "interfaces_with_all_nine": 0
+        }
+      ]
+    }
+  ],
+  "axial_thickness_sweep": [
+    {
+      "cap_thickness_per_side_mm": 1.0,
+      "number_of_caps_per_wheel_assembly": 2,
+      "added_total_axial_width_mm": 2.0,
+      "resulting_maximum_axial_width_mm": 42.741875767707825,
+      "axial_package_limit_mm": 44.0,
+      "remaining_axial_margin_mm": 1.2581242322921753,
+      "axial_package_fits": true
+    },
+    {
+      "cap_thickness_per_side_mm": 1.25,
+      "number_of_caps_per_wheel_assembly": 2,
+      "added_total_axial_width_mm": 2.5,
+      "resulting_maximum_axial_width_mm": 43.241875767707825,
+      "axial_package_limit_mm": 44.0,
+      "remaining_axial_margin_mm": 0.7581242322921753,
+      "axial_package_fits": true
+    },
+    {
+      "cap_thickness_per_side_mm": 1.5,
+      "number_of_caps_per_wheel_assembly": 2,
+      "added_total_axial_width_mm": 3.0,
+      "resulting_maximum_axial_width_mm": 43.741875767707825,
+      "axial_package_limit_mm": 44.0,
+      "remaining_axial_margin_mm": 0.2581242322921753,
+      "axial_package_fits": true
+    },
+    {
+      "cap_thickness_per_side_mm": 1.75,
+      "number_of_caps_per_wheel_assembly": 2,
+      "added_total_axial_width_mm": 3.5,
+      "resulting_maximum_axial_width_mm": 44.241875767707825,
+      "axial_package_limit_mm": 44.0,
+      "remaining_axial_margin_mm": -0.2418757677078247,
+      "axial_package_fits": false
+    }
+  ],
+  "radial_package": {
+    "full_annular_cap_outer_radius_mm": 43.7,
+    "full_annular_radial_clearance_to_tread_mm": 0.5,
+    "maximum_nine_lobe_cap_radius_mm": 31.298221281347036,
+    "minimum_nine_lobe_cap_radius_mm": 18.41823089414956,
+    "nominal_tread_radius_mm": 44.2,
+    "nominal_side_plate_outer_radius_mm": 43.7
+  },
+  "interfaces": [
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_left | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_right | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | front_right | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_left | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_right | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Front | rear_right | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_left | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_left | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_right | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_left | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_left | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | LEFT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_right | LEFT",
+      "face_side": "LEFT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": -20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": -22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": -15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": 16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -5.0,
+          "z_mm": -24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": -25.0,
+          "z_mm": 0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": 8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": 13.0,
+          "z_mm": 21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -4.0,
+          "z_mm": 24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": -9.5,
+          "radial_position_mm": 24.88473427625861
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2516,
+          "cap_planform_area_mm2": 629.0,
+          "cap_underside_supported_grid_cells": 2354,
+          "cap_underside_supported_area_mm2": 588.5,
+          "cap_underside_supported_fraction": 0.9356120826709062,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2885,
+          "cap_planform_area_mm2": 721.25,
+          "cap_underside_supported_grid_cells": 2570,
+          "cap_underside_supported_area_mm2": 642.5,
+          "cap_underside_supported_fraction": 0.8908145580589255,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3769,
+          "cap_planform_area_mm2": 942.25,
+          "cap_underside_supported_grid_cells": 2984,
+          "cap_underside_supported_area_mm2": 746.0,
+          "cap_underside_supported_fraction": 0.791721942159724,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | RIGHT",
+      "side_plate": "MECANUM_SIDE_PLATE | Rear | rear_right | RIGHT",
+      "face_side": "RIGHT",
+      "reference_sites": 9,
+      "outer_monoblock_face_local_y_mm": 20.370937883853912,
+      "candidate_sites": [
+        {
+          "candidate_index": 1,
+          "x_mm": 11.5,
+          "z_mm": 22.0,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 2,
+          "x_mm": -19.5,
+          "z_mm": 15.0,
+          "radial_position_mm": 24.60182920028509
+        },
+        {
+          "candidate_index": 3,
+          "x_mm": -18.0,
+          "z_mm": -16.5,
+          "radial_position_mm": 24.41823089414956
+        },
+        {
+          "candidate_index": 4,
+          "x_mm": -4.0,
+          "z_mm": -24.5,
+          "radial_position_mm": 24.82438317461282
+        },
+        {
+          "candidate_index": 5,
+          "x_mm": 13.0,
+          "z_mm": -21.0,
+          "radial_position_mm": 24.698178070456937
+        },
+        {
+          "candidate_index": 6,
+          "x_mm": 24.0,
+          "z_mm": -8.0,
+          "radial_position_mm": 25.298221281347036
+        },
+        {
+          "candidate_index": 7,
+          "x_mm": -25.0,
+          "z_mm": -0.5,
+          "radial_position_mm": 25.004999500099974
+        },
+        {
+          "candidate_index": 8,
+          "x_mm": -5.0,
+          "z_mm": 24.0,
+          "radial_position_mm": 24.515301344262525
+        },
+        {
+          "candidate_index": 9,
+          "x_mm": 23.0,
+          "z_mm": 9.0,
+          "radial_position_mm": 24.698178070456937
+        }
+      ],
+      "cap_styles": [
+        {
+          "cap_style": "full_annular_bridge",
+          "cap_inner_radius_or_local_minimum_mm": 19.6,
+          "cap_outer_radius_or_local_maximum_mm": 43.7,
+          "lobe_pad_radius_mm": null,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 18211,
+          "cap_planform_area_mm2": 4552.75,
+          "cap_underside_supported_grid_cells": 7640,
+          "cap_underside_supported_area_mm2": 1910.0,
+          "cap_underside_supported_fraction": 0.4195266597111636,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 8
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r4.5mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.91823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 29.798221281347036,
+          "lobe_pad_radius_mm": 4.5,
+          "central_aperture_intrusion_mm": 0.0,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2512,
+          "cap_planform_area_mm2": 628.0,
+          "cap_underside_supported_grid_cells": 2342,
+          "cap_underside_supported_area_mm2": 585.5,
+          "cap_underside_supported_fraction": 0.9323248407643312,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r5.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 19.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 30.298221281347036,
+          "lobe_pad_radius_mm": 5.0,
+          "central_aperture_intrusion_mm": 0.18176910585044226,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 2879,
+          "cap_planform_area_mm2": 719.75,
+          "cap_underside_supported_grid_cells": 2559,
+          "cap_underside_supported_area_mm2": 639.75,
+          "cap_underside_supported_fraction": 0.8888502952414032,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        },
+        {
+          "cap_style": "nine_lobe_cap_r6.0mm",
+          "cap_inner_radius_or_local_minimum_mm": 18.41823089414956,
+          "cap_outer_radius_or_local_maximum_mm": 31.298221281347036,
+          "lobe_pad_radius_mm": 6.0,
+          "central_aperture_intrusion_mm": 1.1817691058504423,
+          "connected_planform_regions": 1,
+          "cap_planform_grid_cells": 3766,
+          "cap_planform_area_mm2": 941.5,
+          "cap_underside_supported_grid_cells": 2977,
+          "cap_underside_supported_area_mm2": 744.25,
+          "cap_underside_supported_fraction": 0.790493892724376,
+          "head_envelope_scenarios": [
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 6.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 8.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 10.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 9
+            },
+            {
+              "illustrative_head_or_washer_envelope_diameter_mm": 12.0,
+              "minimum_planar_edge_margin_mm": 0.5,
+              "sites_with_envelope_clearance": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The full annular bridge and nine-lobe hub cap are separate geometry concepts, not selected or validated clamp plates.",
+    "The cap is assumed to use a 3.2 mm clearance opening at each inherited candidate centre; no actual fastener is selected.",
+    "The cap underside support fraction measures projected contact with the monoblock outer planar face. Regions between radial arms are potential bridging spans and have no stiffness or deflection validation.",
+    "No cap material, thickness strength, plate bending, fastener preload, bearing pressure, local stress, fatigue or load transfer is validated.",
+    "No manufacturing tolerances, flatness, surface finish, tool access, thread engagement or serviceability is evaluated.",
+    "The 1.5 mm cap leaves only about 0.258 mm nominal axial package margin; real tolerances and deflection are not included.",
+    "No hub bearing, axle-pin retention or structural release is authorized."
+  ],
+  "authorizations": {
+    "annular_cap_architecture_selected": false,
+    "nine_lobe_cap_architecture_selected": false,
+    "fastener_family_selected": false,
+    "cap_stiffness_validated": false,
+    "joint_capacity_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

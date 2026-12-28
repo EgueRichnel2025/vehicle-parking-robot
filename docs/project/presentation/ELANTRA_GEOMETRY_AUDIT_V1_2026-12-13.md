@@ -45,3 +45,8 @@ Source officielle : https://www.hyundaiusa.com/us/en/vehicles/2025-elantra/se
 Le modèle est une ressource utile pour les vues cinématiques et pour repérer la silhouette, les éléments de carrosserie et l'agencement visuel. Mais l'empattement, les voies et les pneus diffèrent suffisamment pour interdire son utilisation directe comme référence de dégagements, de positionnement des supports ou de dimensionnement du mécanisme de levage.
 
 Pour les calculs de conception, conserver les dimensions constructeur SE 2025 comme enveloppe de référence. Tout dérivé ajusté devra être une nouvelle version clairement identifiée, et non une modification silencieuse du GLB téléchargé. Aucun commit ni push n'a été effectué.
+
+
+## Reproduction de la voie par audit géométrique v2 — 2026-12-28
+
+Le nouvel audit Blender à partir d'une scène vierge confirme les espacements des centres des boîtes englobantes des maillages pneus : 1,530690 m pour les deux paires d'essieux. Cette valeur reproduit le chiffre v1 ; elle n'est pas retirée. Une mesure distincte entre les origines des objets pneus est plus faible (1,486887 m) et ne doit pas être assimilée à la voie, car les origines ne coïncident pas avec les centres géométriques des maillages. Le diamètre moyen des boîtes pneus est de 627,779 mm et leur plus petite dimension moyenne de 225,898 mm. L'audit v2 et son manifeste détaillent les méthodes et limites : `docs/mechanical/elantra-2024-candidate-geometry-audit-v2.md` et `cad/reports/vehicle/elantra_2024_visual_candidate_geometry_audit_v2.json`. Le candidat demeure visuel seulement ; aucune approbation de fitment n'en découle.

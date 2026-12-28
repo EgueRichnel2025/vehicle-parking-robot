@@ -1,0 +1,590 @@
+{
+  "schema_version": "1.0",
+  "study": "compact_v2_mecanum_relief_position_tolerance_v1",
+  "status": "RELATIVE_POSITION_SENSITIVITY_SCREEN_GEOMETRY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_integral_positive_shear_key_candidate_v1.blend",
+  "source_scene_sha256": "1d3a2c2b65fc777343ce329098cbebfc9483fa18ef1d661f93ce59726aa3c0fc",
+  "method": {
+    "base_auditor": "simulation/experiments/mechanical-design/audit_compact_v2_mecanum_shear_key_root_fillet_fine_face_support_v1.py",
+    "sample_pitch_mm": 0.1,
+    "radii_mm": [
+      0.35,
+      0.4,
+      0.401
+    ],
+    "offset_frame": "local key frame: radial and tangential translation of the relief sampling envelope relative to the nominal side-plate mesh",
+    "offset_cases": [
+      {
+        "case": "NOMINAL",
+        "radial_mm": 0.0,
+        "tangential_mm": 0.0
+      },
+      {
+        "case": "RADIAL_PLUS_005",
+        "radial_mm": 0.05,
+        "tangential_mm": 0.0
+      },
+      {
+        "case": "RADIAL_MINUS_005",
+        "radial_mm": -0.05,
+        "tangential_mm": 0.0
+      },
+      {
+        "case": "TANGENTIAL_PLUS_005",
+        "radial_mm": 0.0,
+        "tangential_mm": 0.05
+      },
+      {
+        "case": "TANGENTIAL_MINUS_005",
+        "radial_mm": 0.0,
+        "tangential_mm": -0.05
+      }
+    ],
+    "offsets_are_manufacturing_tolerances": false,
+    "plate_or_key_geometry_physically_translated": false,
+    "first_order_clearance_metrics_recomputed_for_offset": false,
+    "first_order_clearance_metrics_scope": "counterbore and radial-ligament values use nominal key/site centres; they are not recomputed for the shifted sampling envelope",
+    "source_scene_modified": false,
+    "cad_variant_created": false
+  },
+  "results": [
+    {
+      "case": "NOMINAL",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.35,
+      "sites_passed": 144,
+      "sites_total": 144,
+      "ring_samples_missing": 0,
+      "first_failure": null,
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601
+    },
+    {
+      "case": "NOMINAL",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.4,
+      "sites_passed": 144,
+      "sites_total": 144,
+      "ring_samples_missing": 0,
+      "first_failure": null,
+      "minimum_counterbore_edge_gap_mm": 2.451778718652964,
+      "minimum_outer_radial_ligament_mm": 5.02508503499741,
+      "minimum_inner_radial_ligament_mm": 12.225085034997406
+    },
+    {
+      "case": "NOMINAL",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.401,
+      "sites_passed": 144,
+      "sites_total": 144,
+      "ring_samples_missing": 0,
+      "first_failure": null,
+      "minimum_counterbore_edge_gap_mm": 2.4507787186529635,
+      "minimum_outer_radial_ligament_mm": 5.023697237712867,
+      "minimum_inner_radial_ligament_mm": 12.223697237712866
+    },
+    {
+      "case": "RADIAL_PLUS_005",
+      "radial_offset_mm": 0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.35,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 2552,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 752,
+        "ring_sample_pass_count": 746,
+        "ring_sample_missing_count": 6,
+        "ring_support_fraction": 0.9920212765957447,
+        "first_missing_points_local_xz_mm": [
+          [
+            13.56831,
+            -29.4106
+          ],
+          [
+            13.65694,
+            -29.36427
+          ],
+          [
+            13.74556,
+            -29.31795
+          ],
+          [
+            14.01143,
+            -29.17897
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.975616825387182,
+        "minimum_outer_radial_ligament_mm": 5.094448724536015,
+        "minimum_inner_radial_ligament_mm": 12.29444872453601,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601
+    },
+    {
+      "case": "RADIAL_PLUS_005",
+      "radial_offset_mm": 0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.4,
+      "sites_passed": 88,
+      "sites_total": 144,
+      "ring_samples_missing": 72,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 768,
+        "ring_sample_pass_count": 767,
+        "ring_sample_missing_count": 1,
+        "ring_support_fraction": 0.9986979166666666,
+        "first_missing_points_local_xz_mm": [
+          [
+            15.83322,
+            -34.71486
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.9256168253871824,
+        "minimum_outer_radial_ligament_mm": 5.02508503499741,
+        "minimum_inner_radial_ligament_mm": 12.225085034997406,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.451778718652964,
+      "minimum_outer_radial_ligament_mm": 5.02508503499741,
+      "minimum_inner_radial_ligament_mm": 12.225085034997406
+    },
+    {
+      "case": "RADIAL_PLUS_005",
+      "radial_offset_mm": 0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.401,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 4824,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 960,
+        "ring_sample_pass_count": 926,
+        "ring_sample_missing_count": 34,
+        "ring_support_fraction": 0.9645833333333333,
+        "first_missing_points_local_xz_mm": [
+          [
+            13.62117,
+            -29.43113
+          ],
+          [
+            13.70772,
+            -29.38588
+          ],
+          [
+            13.79428,
+            -29.34064
+          ],
+          [
+            13.88083,
+            -29.29539
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.924616825387182,
+        "minimum_outer_radial_ligament_mm": 5.023697237712867,
+        "minimum_inner_radial_ligament_mm": 12.223697237712866,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.4507787186529635,
+      "minimum_outer_radial_ligament_mm": 5.023697237712867,
+      "minimum_inner_radial_ligament_mm": 12.223697237712866
+    },
+    {
+      "case": "RADIAL_MINUS_005",
+      "radial_offset_mm": -0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.35,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 2892,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 752,
+        "ring_sample_pass_count": 733,
+        "ring_sample_missing_count": 19,
+        "ring_support_fraction": 0.9747340425531915,
+        "first_missing_points_local_xz_mm": [
+          [
+            16.11218,
+            -34.06127
+          ],
+          [
+            16.5553,
+            -33.82964
+          ],
+          [
+            16.82116,
+            -33.69067
+          ],
+          [
+            16.99841,
+            -33.59802
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.975616825387182,
+        "minimum_outer_radial_ligament_mm": 5.094448724536015,
+        "minimum_inner_radial_ligament_mm": 12.29444872453601,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601
+    },
+    {
+      "case": "RADIAL_MINUS_005",
+      "radial_offset_mm": -0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.4,
+      "sites_passed": 144,
+      "sites_total": 144,
+      "ring_samples_missing": 0,
+      "first_failure": null,
+      "minimum_counterbore_edge_gap_mm": 2.451778718652964,
+      "minimum_outer_radial_ligament_mm": 5.02508503499741,
+      "minimum_inner_radial_ligament_mm": 12.225085034997406
+    },
+    {
+      "case": "RADIAL_MINUS_005",
+      "radial_offset_mm": -0.05,
+      "tangential_offset_mm": 0.0,
+      "radius_mm": 0.401,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 4752,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 960,
+        "ring_sample_pass_count": 927,
+        "ring_sample_missing_count": 33,
+        "ring_support_fraction": 0.965625,
+        "first_missing_points_local_xz_mm": [
+          [
+            16.03688,
+            -34.05248
+          ],
+          [
+            16.12343,
+            -34.00723
+          ],
+          [
+            16.20998,
+            -33.96199
+          ],
+          [
+            16.29654,
+            -33.91674
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.924616825387182,
+        "minimum_outer_radial_ligament_mm": 5.023697237712867,
+        "minimum_inner_radial_ligament_mm": 12.223697237712866,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.4507787186529635,
+      "minimum_outer_radial_ligament_mm": 5.023697237712867,
+      "minimum_inner_radial_ligament_mm": 12.223697237712866
+    },
+    {
+      "case": "TANGENTIAL_PLUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.05,
+      "radius_mm": 0.35,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 3360,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 752,
+        "ring_sample_pass_count": 732,
+        "ring_sample_missing_count": 20,
+        "ring_support_fraction": 0.973404255319149,
+        "first_missing_points_local_xz_mm": [
+          [
+            13.54716,
+            -29.47807
+          ],
+          [
+            13.59349,
+            -29.5667
+          ],
+          [
+            13.63982,
+            -29.65532
+          ],
+          [
+            13.68614,
+            -29.74394
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.975616825387182,
+        "minimum_outer_radial_ligament_mm": 5.094448724536015,
+        "minimum_inner_radial_ligament_mm": 12.29444872453601,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601
+    },
+    {
+      "case": "TANGENTIAL_PLUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.05,
+      "radius_mm": 0.4,
+      "sites_passed": 128,
+      "sites_total": 144,
+      "ring_samples_missing": 16,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "RIGHT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 768,
+        "ring_sample_pass_count": 767,
+        "ring_sample_missing_count": 1,
+        "ring_support_fraction": 0.9986979166666666,
+        "first_missing_points_local_xz_mm": [
+          [
+            15.76575,
+            34.69371
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.9256168253871824,
+        "minimum_outer_radial_ligament_mm": 5.02508503499741,
+        "minimum_inner_radial_ligament_mm": 12.225085034997406,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.451778718652964,
+      "minimum_outer_radial_ligament_mm": 5.02508503499741,
+      "minimum_inner_radial_ligament_mm": 12.225085034997406
+    },
+    {
+      "case": "TANGENTIAL_PLUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": 0.05,
+      "radius_mm": 0.401,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 7648,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 960,
+        "ring_sample_pass_count": 907,
+        "ring_sample_missing_count": 53,
+        "ring_support_fraction": 0.9447916666666667,
+        "first_missing_points_local_xz_mm": [
+          [
+            13.60136,
+            -29.49612
+          ],
+          [
+            13.64695,
+            -29.58334
+          ],
+          [
+            13.69254,
+            -29.67056
+          ],
+          [
+            13.73814,
+            -29.75778
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.924616825387182,
+        "minimum_outer_radial_ligament_mm": 5.023697237712867,
+        "minimum_inner_radial_ligament_mm": 12.223697237712866,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.4507787186529635,
+      "minimum_outer_radial_ligament_mm": 5.023697237712867,
+      "minimum_inner_radial_ligament_mm": 12.223697237712866
+    },
+    {
+      "case": "TANGENTIAL_MINUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": -0.05,
+      "radius_mm": 0.35,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 3480,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 752,
+        "ring_sample_pass_count": 721,
+        "ring_sample_missing_count": 31,
+        "ring_support_fraction": 0.9587765957446809,
+        "first_missing_points_local_xz_mm": [
+          [
+            16.47171,
+            -27.94933
+          ],
+          [
+            16.51803,
+            -28.03796
+          ],
+          [
+            16.61068,
+            -28.2152
+          ],
+          [
+            16.65701,
+            -28.30383
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.975616825387182,
+        "minimum_outer_radial_ligament_mm": 5.094448724536015,
+        "minimum_inner_radial_ligament_mm": 12.29444872453601,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601
+    },
+    {
+      "case": "TANGENTIAL_MINUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": -0.05,
+      "radius_mm": 0.4,
+      "sites_passed": 120,
+      "sites_total": 144,
+      "ring_samples_missing": 24,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 768,
+        "ring_sample_pass_count": 767,
+        "ring_sample_missing_count": 1,
+        "ring_support_fraction": 0.9986979166666666,
+        "first_missing_points_local_xz_mm": [
+          [
+            15.76575,
+            -34.69371
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.9256168253871824,
+        "minimum_outer_radial_ligament_mm": 5.02508503499741,
+        "minimum_inner_radial_ligament_mm": 12.225085034997406,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.451778718652964,
+      "minimum_outer_radial_ligament_mm": 5.02508503499741,
+      "minimum_inner_radial_ligament_mm": 12.225085034997406
+    },
+    {
+      "case": "TANGENTIAL_MINUS_005",
+      "radial_offset_mm": 0.0,
+      "tangential_offset_mm": -0.05,
+      "radius_mm": 0.401,
+      "sites_passed": 0,
+      "sites_total": 144,
+      "ring_samples_missing": 7656,
+      "first_failure": {
+        "interface": [
+          "Front",
+          "front_left",
+          "LEFT"
+        ],
+        "site_index": 1,
+        "ring_sample_count": 960,
+        "ring_sample_pass_count": 906,
+        "ring_sample_missing_count": 54,
+        "ring_support_fraction": 0.94375,
+        "first_missing_points_local_xz_mm": [
+          [
+            16.45559,
+            -28.00413
+          ],
+          [
+            16.50119,
+            -28.09135
+          ],
+          [
+            16.54678,
+            -28.17858
+          ],
+          [
+            16.59237,
+            -28.2658
+          ]
+        ],
+        "minimum_counterbore_edge_gap_mm": 2.924616825387182,
+        "minimum_outer_radial_ligament_mm": 5.023697237712867,
+        "minimum_inner_radial_ligament_mm": 12.223697237712866,
+        "site_screen_passes": false
+      },
+      "minimum_counterbore_edge_gap_mm": 2.4507787186529635,
+      "minimum_outer_radial_ligament_mm": 5.023697237712867,
+      "minimum_inner_radial_ligament_mm": 12.223697237712866
+    }
+  ],
+  "interpretation": [
+    "Offsets are analyst-selected geometric probes only; they are not a proposed tolerance class, process capability or probability distribution.",
+    "A pass means only that the sampled relief perimeter rays hit the nominal side-plate mesh and the inherited first-order envelope screens pass.",
+    "The offsets translate only the sampled relief envelope; they do not translate the CAD key, side plate or a physical assembly.",
+    "Counterbore and radial-ligament metrics remain based on nominal key/site centres and are not recomputed for the shifted envelope.",
+    "No continuous perimeter proof, material condition, deformation, burr, flatness, stress, contact pressure, fatigue or joint capacity is evaluated."
+  ],
+  "authorizations": {
+    "source_scene_modified": false,
+    "cad_variant_created": false,
+    "manufacturing_tolerance_stack_validated": false,
+    "root_fillet_radius_selected_for_release": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  }
+}

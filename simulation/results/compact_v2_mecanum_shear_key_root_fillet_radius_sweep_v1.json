@@ -1,0 +1,100 @@
+{
+  "audit": "compact_v2_mecanum_shear_key_root_fillet_radius_sweep_v1",
+  "status": "ROOT_FILLET_RADIUS_GEOMETRY_SWEEP_COMPLETE_WITH_REJECTED_VARIANTS",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_integral_positive_shear_key_candidate_v1.blend",
+  "source_validation": "simulation/results/compact_v2_mecanum_integral_positive_shear_key_candidate_v1_validation.json",
+  "method": {
+    "baseline": "Previously built and independently reopened V2 R0.25 mm candidate.",
+    "variants": "Independent builds from the validated V1 scene; only root-fillet radius and matching shallow mortise entry-relief dimensions vary.",
+    "radii_mm": [
+      0.25,
+      0.15,
+      0.35,
+      0.5
+    ],
+    "relief_dimensions": "5.0 x 3.0 mm key with 0.15 mm nominal side clearance; entry mouth expands by the selected radius on each side, and its shallow depth equals the radius.",
+    "screens": "CAD mesh topology, 0.5 mm face-grid ring support, conservative counterbore gap and radial ligament screens, monoblock volume delta."
+  },
+  "accepted_variants": [
+    {
+      "variant_id": "r025_baseline",
+      "root_fillet_radius_mm": 0.25,
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v2.blend",
+      "build_report": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v2.json",
+      "status": "MECANUM_SHEAR_KEY_ROOT_FILLET_V2_GEOMETRY_BUILT_NOT_STRUCTURAL",
+      "all_modified_meshes_closed_manifold_single_component": true,
+      "minimum_counterbore_edge_gap_mm": 2.6017787186529633,
+      "minimum_outer_radial_ligament_mm": 5.233012835328061,
+      "minimum_inner_radial_ligament_mm": 12.433012835328057,
+      "minimum_entry_relief_ring_samples_per_interface": 360,
+      "maximum_entry_relief_ring_samples_per_interface": 360,
+      "mean_monoblock_volume_delta_mm3_per_interface": 2.17390409923496,
+      "total_root_fillets": 144,
+      "total_entry_reliefs": 144,
+      "independent_validation": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_candidate_v2_validation.json"
+    },
+    {
+      "variant_id": "r015",
+      "root_fillet_radius_mm": 0.15,
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_r015.blend",
+      "build_report": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_r015.json",
+      "status": "MECANUM_SHEAR_KEY_ROOT_FILLET_RADIUS_VARIANT_BUILT_NOT_STRUCTURAL",
+      "all_modified_meshes_closed_manifold_single_component": true,
+      "minimum_counterbore_edge_gap_mm": 2.701778718652964,
+      "minimum_outer_radial_ligament_mm": 5.371336604581359,
+      "minimum_inner_radial_ligament_mm": 12.57133660458135,
+      "minimum_entry_relief_ring_samples_per_interface": 360,
+      "maximum_entry_relief_ring_samples_per_interface": 360,
+      "mean_monoblock_volume_delta_mm3_per_interface": 0.7736764823728208,
+      "total_root_fillets": 144,
+      "total_entry_reliefs": 144,
+      "independent_validation": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_r015_validation.json"
+    },
+    {
+      "variant_id": "r035",
+      "root_fillet_radius_mm": 0.35,
+      "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_r035.blend",
+      "build_report": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_r035.json",
+      "status": "MECANUM_SHEAR_KEY_ROOT_FILLET_RADIUS_VARIANT_BUILT_NOT_STRUCTURAL",
+      "all_modified_meshes_closed_manifold_single_component": true,
+      "minimum_counterbore_edge_gap_mm": 2.5017787186529636,
+      "minimum_outer_radial_ligament_mm": 5.094448724536015,
+      "minimum_inner_radial_ligament_mm": 12.29444872453601,
+      "minimum_entry_relief_ring_samples_per_interface": 360,
+      "maximum_entry_relief_ring_samples_per_interface": 360,
+      "mean_monoblock_volume_delta_mm3_per_interface": 4.309492802295267,
+      "total_root_fillets": 144,
+      "total_entry_reliefs": 144,
+      "independent_validation": "simulation/results/compact_v2_mecanum_shear_key_root_fillet_r035_validation.json"
+    }
+  ],
+  "rejected_variants": [
+    {
+      "variant_id": "r050",
+      "root_fillet_radius_mm": 0.5,
+      "status": "REJECTED_GEOMETRY_SCREEN",
+      "rejection_reason": "('Front', 'front_left', 'LEFT') site 1: enlarged mortise entry relief crosses a face opening",
+      "screen": "enlarged mortise entry-relief ring face-support ray-cast",
+      "scene_created": false,
+      "build_report_created": false,
+      "entry_relief_radial_length_mm": 6.3,
+      "entry_relief_tangential_width_mm": 4.3,
+      "entry_relief_depth_mm": 0.5
+    }
+  ],
+  "authorizations": {
+    "all_built_variants_from_independently_validated_v1_source": true,
+    "all_built_variants_closed_manifold_single_component": true,
+    "all_requested_radii_evaluated": true,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation_authorized": false
+  },
+  "comparative_limitations": [
+    "The volume delta measures the local BMesh bevel operation only; it is not a strength or stress-concentration metric.",
+    "A rejected candidate has no saved candidate scene; it failed before Boolean relief cutting and saving.",
+    "No material, certified allowables, torque ceiling, measured load path or key load-sharing distribution is available.",
+    "The geometry screens do not replace tolerance analysis, contact analysis, mesh-converged FEA or physical testing.",
+    "No variant receives structural, manufacturing or loaded-operation release from this study."
+  ]
+}

@@ -1,0 +1,1107 @@
+{
+  "all_checks_passed": true,
+  "candidate_mapping": {
+    "description": "Rz(+pi) about shared origin; rotate native robot scene points and axes 180 degrees around +Z",
+    "homogeneous_matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scope": "Applied to temporary copies of the shoe geometry for this comparison only; platform roots and source assemblies are not transformed.",
+    "shared_origin_assumption": true
+  },
+  "checks": {
+    "all_32_contact_components_exist_and_are_parented_to_matching_rotors": true,
+    "all_backing_mesh_sampled_minimum_vertex_distances_are_at_least_5_99mm": true,
+    "all_contact_stems_are_vertical_and_seats_are_20mm_spheres": true,
+    "all_rubber_and_backing_meshes_have_zero_bvh_triangle_overlap_pairs": true,
+    "all_rubber_front_face_vertex_profiles_reproduce_v6_2_to_6mm_clearance": true,
+    "all_spherical_seat_origins_match_integration_report_within_0_02mm": true,
+    "exactly_eight_modules_audited": true,
+    "median_rubber_face_normal_tracks_expected_tyre_side_axis": true
+  },
+  "limitations": [
+    "The Rz(pi) transform is a candidate mapping around a presumed common origin; it is not a recovered pose of either robot platform.",
+    "Only temporary copies of the four contact-shoe meshes per module are mapped for comparison; no robot assembly or source mesh is transformed or saved.",
+    "The vehicle and tyre meshes are simplified visual reference geometry, not OEM-authenticated or physically scanned tyre/body surfaces.",
+    "Front-face distances sample the 121x89 rubber grid vertices and reproduce the V6 prototype's 2..6 mm stand-off profile; they are not an exact continuous triangle-to-triangle minimum-distance proof.",
+    "BVH triangle-pair overlap counts do not establish loaded contact, friction, pressure, tyre deformation, structural strength, tolerances or operation.",
+    "The 20 mm spherical seat, 16x16x26 mm stem and pad/backing mesh shapes are geometric study proxies, not selected or released components.",
+    "ROB-02 and MOB-01 remain blocked; VEH-04 remains blocked; P0-02 remains partial."
+  ],
+  "mechanical_release": {
+    "contact_patch_under_load": "NOT_VALIDATED",
+    "continuous_surface_clearance": "NOT_PROVED_BY_VERTEX_SAMPLING",
+    "robot_platform_base_poses": "UNRESOLVED_NOT_DERIVED_FROM_SHOE_CENTRES",
+    "status": "NOT_RELEASED",
+    "structural_or_manufacturing_release": "NOT_AUTHORIZED",
+    "tyre_deformation_or_pressure": "NOT_MODELLED",
+    "underbody_insertion_corridors": "NOT_VALIDATED"
+  },
+  "method": {
+    "blender_version": "5.2.6 LTS",
+    "distance_method": "Every tyre-facing rubber grid vertex is queried against the corresponding tyre triangle BVH; full-mesh and reverse-direction vertex queries are recorded as secondary screens.",
+    "front_face_partition_source": "V6 grid_solid() writes the tyre-facing grid before the backing-side grid.",
+    "front_face_vertex_count_per_rubber_mesh": 10769,
+    "front_face_vertex_grid": [
+      121,
+      89
+    ],
+    "intersection_method": "BVHTree.overlap triangle-pair query; a zero pair count is a mesh-intersection screen, not a loaded contact or continuum proof.",
+    "normal_method": "Rubber grid vertex normals are compared with the vector from each vertex to its nearest point on the tyre surface.",
+    "units": "Blender scene coordinates in metres; distances and reported coordinates converted to millimetres."
+  },
+  "module_count": 8,
+  "modules": [
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4434,
+        "median_mm": 10.0,
+        "min_mm": 5.9998,
+        "p05_mm": 6.0408,
+        "p95_mm": 20.415
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            73.3358,
+            24.5941,
+            66.9383
+          ],
+          "exists": true,
+          "object": "Front_Left_sx+1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy-1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.6434,
+            16.4461,
+            57.2207
+          ],
+          "exists": true,
+          "object": "Front_Left_sx+1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy-1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Front_Left_sx+1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy-1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Front_Left_sx+1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy-1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Front | sx-1 sy-1",
+        "shoe_tag": "Front_Left_sx+1",
+        "station": "front",
+        "sx": -1,
+        "sy": -1,
+        "tyre_object": "Front_Left_Tyre_195_65_R15",
+        "wheel_side": "left"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.7058,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.8277,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.94485,
+        "median_dot": 0.973,
+        "minimum_dot": -0.8772,
+        "p05_dot": 0.81742
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0,
+        "median_mm": 3.055,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0105,
+        "p95_mm": 5.7398
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.7922,
+        "median_mm": 5.9269,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0408,
+        "p95_mm": 9.0667
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          -1260.17,
+          -677.8975,
+          84.9308
+        ],
+        "integration_report_world_seat_centre_mm": [
+          -1260.17,
+          -677.897,
+          84.931
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0005,
+          -0.0002
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          -1260.17,
+          -677.8975,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4433,
+        "median_mm": 10.0003,
+        "min_mm": 6.0001,
+        "p05_mm": 6.0412,
+        "p95_mm": 20.4136
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            73.802,
+            24.593,
+            66.9383
+          ],
+          "exists": true,
+          "object": "Front_Right_sx+1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy+1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.9217,
+            16.4458,
+            57.2208
+          ],
+          "exists": true,
+          "object": "Front_Right_sx+1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy+1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Front_Right_sx+1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy+1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Front_Right_sx+1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Front | sx-1 sy+1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Front | sx-1 sy+1",
+        "shoe_tag": "Front_Right_sx+1",
+        "station": "front",
+        "sx": -1,
+        "sy": 1,
+        "tyre_object": "Front_Right_Tyre_195_65_R15",
+        "wheel_side": "right"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.6845,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.8084,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.94542,
+        "median_dot": 0.97301,
+        "minimum_dot": -0.90265,
+        "p05_dot": 0.81747
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0003,
+        "median_mm": 3.0553,
+        "min_mm": 2.0001,
+        "p05_mm": 2.0109,
+        "p95_mm": 5.7401
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.7924,
+        "median_mm": 5.9272,
+        "min_mm": 2.0001,
+        "p05_mm": 2.0412,
+        "p95_mm": 9.0608
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          -1260.17,
+          677.9226,
+          84.9308
+        ],
+        "integration_report_world_seat_centre_mm": [
+          -1260.17,
+          677.923,
+          84.931
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0004,
+          -0.0002
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          -1260.17,
+          677.9226,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4438,
+        "median_mm": 9.9999,
+        "min_mm": 5.9997,
+        "p05_mm": 6.0407,
+        "p95_mm": 20.4178
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            73.802,
+            24.5932,
+            65.8269
+          ],
+          "exists": true,
+          "object": "Front_Left_sx-1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy-1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.9217,
+            16.4459,
+            56.0352
+          ],
+          "exists": true,
+          "object": "Front_Left_sx-1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy-1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Front_Left_sx-1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy-1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Front_Left_sx-1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy-1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Front | sx+1 sy-1",
+        "shoe_tag": "Front_Left_sx-1",
+        "station": "front",
+        "sx": 1,
+        "sy": -1,
+        "tyre_object": "Front_Left_Tyre_195_65_R15",
+        "wheel_side": "left"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.6841,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.808,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.94493,
+        "median_dot": 0.973,
+        "minimum_dot": -0.90265,
+        "p05_dot": 0.81742
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 5.9999,
+        "median_mm": 3.0549,
+        "min_mm": 1.9997,
+        "p05_mm": 2.0105,
+        "p95_mm": 5.7397
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.7922,
+        "median_mm": 5.9269,
+        "min_mm": 1.9997,
+        "p05_mm": 2.0408,
+        "p95_mm": 9.0657
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          -1460.17,
+          -677.9233,
+          84.9308
+        ],
+        "integration_report_world_seat_centre_mm": [
+          -1460.17,
+          -677.923,
+          84.931
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0003,
+          -0.0002
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          -1460.17,
+          -677.9233,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4449,
+        "median_mm": 10.0003,
+        "min_mm": 6.0002,
+        "p05_mm": 6.0412,
+        "p95_mm": 20.4142
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            72.9669,
+            24.594,
+            66.9384
+          ],
+          "exists": true,
+          "object": "Front_Right_sx-1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy+1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.614,
+            16.446,
+            57.2208
+          ],
+          "exists": true,
+          "object": "Front_Right_sx-1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy+1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Front_Right_sx-1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy+1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Front_Right_sx-1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Front | sx+1 sy+1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Front | sx+1 sy+1",
+        "shoe_tag": "Front_Right_sx-1",
+        "station": "front",
+        "sx": 1,
+        "sy": 1,
+        "tyre_object": "Front_Right_Tyre_195_65_R15",
+        "wheel_side": "right"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.7062,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.8281,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.94567,
+        "median_dot": 0.97301,
+        "minimum_dot": -0.87384,
+        "p05_dot": 0.81746
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0003,
+        "median_mm": 3.0554,
+        "min_mm": 2.0002,
+        "p05_mm": 2.0109,
+        "p95_mm": 5.7401
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.7928,
+        "median_mm": 5.9275,
+        "min_mm": 2.0002,
+        "p05_mm": 2.0412,
+        "p95_mm": 9.0636
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          -1460.17,
+          677.8982,
+          84.9308
+        ],
+        "integration_report_world_seat_centre_mm": [
+          -1460.17,
+          677.898,
+          84.931
+        ],
+        "residual_mm": [
+          0.0,
+          0.0002,
+          -0.0002
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          -1460.17,
+          677.8982,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4967,
+        "median_mm": 10.0003,
+        "min_mm": 6.0002,
+        "p05_mm": 6.0412,
+        "p95_mm": 20.5612
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            72.5352,
+            22.7857,
+            64.8085
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx+1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.1563,
+            14.6088,
+            54.949
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx+1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx+1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx+1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy-1",
+        "shoe_tag": "Rear_Left_sx+1",
+        "station": "rear",
+        "sx": -1,
+        "sy": -1,
+        "tyre_object": "Rear_Left_Tyre_195_65_R15",
+        "wheel_side": "left"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.8013,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.9209,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.89703,
+        "median_dot": 0.97302,
+        "minimum_dot": -1.0,
+        "p05_dot": 0.25117
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0003,
+        "median_mm": 3.0554,
+        "min_mm": 2.0002,
+        "p05_mm": 2.0109,
+        "p95_mm": 5.7401
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.8122,
+        "median_mm": 5.9481,
+        "min_mm": 2.0002,
+        "p05_mm": 2.0412,
+        "p95_mm": 9.088
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          1460.17,
+          -682.3352,
+          84.9177
+        ],
+        "integration_report_world_seat_centre_mm": [
+          1460.17,
+          -682.335,
+          84.918
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0002,
+          -0.0003
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          1460.17,
+          -682.3352,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4944,
+        "median_mm": 9.9999,
+        "min_mm": 5.9998,
+        "p05_mm": 6.0408,
+        "p95_mm": 20.4932
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            73.0139,
+            22.7855,
+            64.8087
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx+1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.1563,
+            14.6114,
+            54.9491
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx+1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx+1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx+1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Rear | sx-1 sy+1",
+        "shoe_tag": "Rear_Right_sx+1",
+        "station": "rear",
+        "sx": -1,
+        "sy": 1,
+        "tyre_object": "Rear_Right_Tyre_195_65_R15",
+        "wheel_side": "right"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.7883,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.9158,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 0.99998,
+        "mean_dot": 0.90442,
+        "median_dot": 0.97305,
+        "minimum_dot": -1.0,
+        "p05_dot": 0.61706
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 5.9999,
+        "median_mm": 3.0549,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0105,
+        "p95_mm": 5.7397
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.8114,
+        "median_mm": 5.9472,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0408,
+        "p95_mm": 9.0833
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          1460.17,
+          682.4178,
+          84.9177
+        ],
+        "integration_report_world_seat_centre_mm": [
+          1460.17,
+          682.418,
+          84.918
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0002,
+          -0.0003
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          1460.17,
+          682.4178,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4954,
+        "median_mm": 10.0003,
+        "min_mm": 6.0001,
+        "p05_mm": 6.0412,
+        "p95_mm": 20.4962
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            73.0139,
+            22.7856,
+            64.8085
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx-1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            71.1563,
+            14.6114,
+            54.949
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx-1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx-1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Rear_Left_sx-1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy-1",
+        "shoe_tag": "Rear_Left_sx-1",
+        "station": "rear",
+        "sx": 1,
+        "sy": -1,
+        "tyre_object": "Rear_Left_Tyre_195_65_R15",
+        "wheel_side": "left"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.7887,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.9162,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 0.99998,
+        "mean_dot": 0.90232,
+        "median_dot": 0.97303,
+        "minimum_dot": -1.0,
+        "p05_dot": 0.61705
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0003,
+        "median_mm": 3.0553,
+        "min_mm": 2.0001,
+        "p05_mm": 2.0109,
+        "p95_mm": 5.7401
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.8119,
+        "median_mm": 5.9476,
+        "min_mm": 2.0001,
+        "p05_mm": 2.0412,
+        "p95_mm": 9.0877
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          1260.17,
+          -682.4166,
+          84.9177
+        ],
+        "integration_report_world_seat_centre_mm": [
+          1260.17,
+          -682.417,
+          84.918
+        ],
+        "residual_mm": [
+          0.0,
+          0.0004,
+          -0.0003
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          1260.17,
+          -682.4166,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    },
+    {
+      "backing_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 21.4976,
+        "median_mm": 10.0,
+        "min_mm": 5.9998,
+        "p05_mm": 6.0408,
+        "p95_mm": 20.5065
+      },
+      "bvh_triangle_overlap_pair_count": {
+        "backing_to_tyre": 0,
+        "rubber_to_tyre": 0
+      },
+      "component_inventory": {
+        "contact_backing": {
+          "dimensions_mm": [
+            71.8694,
+            22.7846,
+            64.8085
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx-1_Contact_Backing",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1"
+        },
+        "contact_rubber": {
+          "dimensions_mm": [
+            70.6751,
+            14.6085,
+            54.949
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx-1_Contact_Rubber",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1"
+        },
+        "contact_seat": {
+          "dimensions_mm": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx-1_Spherical_Seat",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1"
+        },
+        "contact_stem": {
+          "dimensions_mm": [
+            16.0,
+            16.0,
+            26.0
+          ],
+          "exists": true,
+          "object": "Rear_Right_sx-1_Lift_Stem",
+          "parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1"
+        }
+      },
+      "module": {
+        "expected_rotor_parent": "YAW_ROTOR_ROOT | Rear | sx+1 sy+1",
+        "shoe_tag": "Rear_Right_sx-1",
+        "station": "rear",
+        "sx": 1,
+        "sy": 1,
+        "tyre_object": "Rear_Right_Tyre_195_65_R15",
+        "wheel_side": "right"
+      },
+      "reverse_tyre_vertices_to_backing_surface_min_mm": 5.8129,
+      "reverse_tyre_vertices_to_rubber_surface_min_mm": 1.9378,
+      "rubber_front_face_polygon_normal_to_expected_tyre_side_axis": {
+        "expected_axis_vehicle_frame": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "front_face_quad_count": 10560,
+        "maximum_dot": 1.0,
+        "mean_dot": 0.90213,
+        "median_dot": 0.97314,
+        "minimum_dot": -1.0,
+        "p05_dot": 0.61696
+      },
+      "rubber_front_face_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 6.0,
+        "median_mm": 3.055,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0105,
+        "p95_mm": 5.7398
+      },
+      "rubber_full_mesh_to_tyre_surface_vertex_distance_mm": {
+        "max_mm": 9.812,
+        "median_mm": 5.9468,
+        "min_mm": 1.9998,
+        "p05_mm": 2.0408,
+        "p95_mm": 9.0878
+      },
+      "seat_reference": {
+        "blender_world_origin_mm": [
+          1260.17,
+          682.3565,
+          84.9177
+        ],
+        "integration_report_world_seat_centre_mm": [
+          1260.17,
+          682.357,
+          84.918
+        ],
+        "residual_mm": [
+          0.0,
+          -0.0005,
+          -0.0003
+        ],
+        "stem_world_axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "stem_world_origin_mm": [
+          1260.17,
+          682.3565,
+          73.0
+        ]
+      },
+      "source_v6_clearance_profile_mm": {
+        "max": 6.0,
+        "min": 2.0,
+        "p95": 5.74
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "Read-only comparison of the eight integrated V6 shoe meshes with their corresponding tyres in the aligned vehicle visual reference.",
+  "source_files": {
+    "mapping_report": {
+      "path": "cad/reports/vehicle/vehicle_dual_platform_reference_frame_mapping_v1.json",
+      "sha256": "9941d110321da7c0ba86d48ab8c10c3da0767ca2a03e1aa91b0d21e535e7ce41"
+    },
+    "robot_integration_blend": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+      "sha256": "a1039884df0bfe76b8946856c28b52168c95487476d85f0544f2e82a0f1197e0"
+    },
+    "robot_integration_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_reach_integration_study_v2.json",
+      "sha256": "9afabff6a5e3afa8706839d606bd3192d803993a18128375c3807c157a37629a"
+    },
+    "v6_contact_shoe_report": {
+      "path": "cad/reports/robot/wheel_contact_shoes_prototype_v6.json",
+      "sha256": "3acf4e8a586cb0a58f249877a6d4c2864693b4e25e7396397ee80e6d86a5f3ad"
+    },
+    "vehicle_alignment_report": {
+      "path": "cad/reports/vehicle/vehicle_reference_coordinate_alignment_v2.json",
+      "sha256": "5d1e73b6348cf3ce8f2d0a0e37af094141b6948908a475c92dd040d728154f38"
+    },
+    "vehicle_reference_blend": {
+      "path": "cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend",
+      "sha256": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c"
+    }
+  },
+  "status": "GEOMETRIC_STANDOFF_SCREEN_PASSES_IN_CANDIDATE_FRAME_NOT_MECHANICAL_FITMENT"
+}

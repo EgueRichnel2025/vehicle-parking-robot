@@ -1,0 +1,131 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_path_samples_clear_of_mujoco_non_ground_contacts": true,
+    "all_path_samples_clear_of_parked_vehicle_envelopes": true,
+    "all_segment_speeds_within_declared_limits": true,
+    "at_least_one_expected_tire_ground_contact_observed": true,
+    "exactly_one_vacant_target_slot": true,
+    "final_heading_aligned_with_slot": true,
+    "final_vehicle_inside_slot_with_positive_clearance": true,
+    "low_speed_parking_profile": true,
+    "path_finishes_at_slot_center": true,
+    "path_starts_at_reference_start": true,
+    "source_scene_hash_preserved": true,
+    "stops_at_all_segment_junctions": true
+  },
+  "limitations": [
+    "The main vehicle free-joint pose is prescribed kinematically at sampled instants; no dynamic vehicle integration or controller tracking is evaluated.",
+    "The circular turn is a geometric reference path, not a calibrated steering model or minimum turning radius for the real Elantra.",
+    "The vehicle envelope is the project's provisional 4.676 x 1.826 m reference; it is not a complete OEM exterior model.",
+    "The SAT margin is a separating-axis projection margin, not exact Euclidean edge-to-edge distance.",
+    "MuJoCo collision checks are evaluated at discrete 0.05 s snapshots; no continuous collision detection along the inter-sample motion is claimed.",
+    "The target bay and surrounding cars are parametric scene proxies. No physical parking trial or driver safety validation is performed."
+  ],
+  "maximum_absolute_yaw_rate_rad_s": 0.124999745578762,
+  "maximum_speed_by_segment_m_s": {
+    "aisle_approach": 0.3499968975138005,
+    "northbound_turn": 0.249999491157524,
+    "slow_bay_entry": 0.19999909613010247
+  },
+  "mujoco_contact_screen": {
+    "forbidden_contact_pairs": [],
+    "maximum_forbidden_vehicle_contact_count_in_one_sample": 0,
+    "minimum_expected_tire_asphalt_contacts_in_one_sample": 0,
+    "parked_vehicle_bodies": 13,
+    "sampled_mj_forward_states": 1536,
+    "total_expected_tire_asphalt_contacts": 1036
+  },
+  "mujoco_version": "4.1.0",
+  "parking_clearances_m": {
+    "final_far_y": 0.16199999999999992,
+    "final_left_x": 0.33699999999999986,
+    "final_minimum_slot_margin": 0.16199999999999992,
+    "final_near_y": 0.16200000000000014,
+    "final_right_x": 0.33699999999999986,
+    "minimum_sat_margin_to_parked_vehicles_along_path": 0.07373526576456002,
+    "minimum_sat_margin_to_parked_vehicles_at_target": 0.7239999999999995,
+    "nearest_parked_vehicle_at_target": "north_parked_2"
+  },
+  "path_model": {
+    "motion_direction": "forward_only",
+    "path_duration_s": 76.7315877590663,
+    "sample_count": 1536,
+    "sample_period_s": 0.05,
+    "segment_type": "quintic_time_law_line_and_circular_arc",
+    "segments": [
+      {
+        "duration_s": 20.357142857142858,
+        "end_pose": [
+          -2.0,
+          -1.8,
+          0.0
+        ],
+        "length_m": 3.8,
+        "maximum_speed_m_s": 0.35,
+        "segment_id": "aisle_approach",
+        "start_pose": [
+          -5.8,
+          -1.8,
+          0.0
+        ]
+      },
+      {
+        "duration_s": 23.561944901923447,
+        "end_pose": [
+          0.0,
+          0.2,
+          1.5707963267948966
+        ],
+        "length_m": 3.141592653589793,
+        "maximum_speed_m_s": 0.25,
+        "segment_id": "northbound_turn",
+        "start_pose": [
+          -1.9999999999999998,
+          -1.8,
+          0.0
+        ]
+      },
+      {
+        "duration_s": 32.8125,
+        "end_pose": [
+          0.0,
+          3.7,
+          1.5707963267948966
+        ],
+        "length_m": 3.5,
+        "maximum_speed_m_s": 0.2,
+        "segment_id": "slow_bay_entry",
+        "start_pose": [
+          0.0,
+          0.2,
+          1.5707963267948966
+        ]
+      }
+    ]
+  },
+  "scenario": "tight_north_bay_slow_forward_parking_v1",
+  "schema_version": 1,
+  "source_scene": "simulation/worlds/parking_surface_scene_v1.xml",
+  "source_scene_sha256": "ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1",
+  "status": "KINEMATIC_REFERENCE_PATH_AND_STATIC_CONTACT_SCREEN_NOT_VEHICLE_DYNAMICS_VALIDATION",
+  "target_slot_m": {
+    "center_x_m": 0.0,
+    "center_y_m": 3.7,
+    "depth_m": 5.0,
+    "width_m": 2.5,
+    "x_bounds_m": [
+      -1.25,
+      1.25
+    ],
+    "y_bounds_m": [
+      1.2,
+      6.2
+    ]
+  },
+  "trajectory_csv": "tight_bay_parking_trajectory_v1.csv",
+  "vehicle_reference_envelope_m": {
+    "length_m": 4.676,
+    "width_m": 1.826
+  }
+}

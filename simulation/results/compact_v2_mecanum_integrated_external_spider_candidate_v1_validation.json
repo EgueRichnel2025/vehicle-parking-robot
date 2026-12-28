@@ -1,0 +1,64 @@
+{
+  "audit": "compact_v2_mecanum_integrated_external_spider_candidate_v1_validation",
+  "status": "INDEPENDENT_REOPEN_VALIDATION_PASSED_INTEGRATED_EXTERNAL_SPIDER_GEOMETRY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_integrated_external_spider_candidate_v1.blend",
+  "counts": {
+    "rings": 16,
+    "arms": 144,
+    "pads": 144,
+    "reinforcement": 304,
+    "rollers": 72,
+    "pins": 72,
+    "cartridges": 144,
+    "standoffs": 144,
+    "plates": 16,
+    "hubs": 8
+  },
+  "geometry": {
+    "support_pad_radial_semiminor_mm": 4.5,
+    "support_pad_tangential_semimajor_mm": 7.0710678118654755,
+    "maximum_reinforcement_outer_diameter_mm": 87.76023567356725,
+    "nominal_tread_envelope_diameter_mm": 88.4,
+    "minimum_radial_clearance_to_tread_envelope_mm": 0.3198821632163771,
+    "maximum_axial_wheel_width_mm": 40.741875767707825,
+    "axial_packaging_limit_mm": 44.0,
+    "remaining_axial_margin_mm": 3.2581242322921753,
+    "minimum_sideplate_outer_radius_mm": 43.700001181904874,
+    "maximum_reinforcement_radial_overhang_beyond_sideplate_mm": 0.18011665487875206,
+    "maximum_support_pad_centre_xz_deviation_mm": 2.4473787610844063e-07,
+    "maximum_support_pad_contact_plane_deviation_mm": 0.0,
+    "tread_envelope_passes": true,
+    "axial_package_passes": true
+  },
+  "property_failures": [],
+  "collision_screen": {
+    "reinforcement_to_rollers_hubs_cartridges_standoffs_and_pins": {
+      "aabb_candidates": 0,
+      "surface_intersection_object_pairs": 0,
+      "collisions": []
+    },
+    "replacement_pin_to_roller": {
+      "aabb_candidates": 216,
+      "surface_intersection_object_pairs": 0,
+      "collisions": []
+    },
+    "integrated_standoff_to_roller": {
+      "aabb_candidates": 288,
+      "surface_intersection_object_pairs": 0,
+      "collisions": []
+    }
+  },
+  "engineering_flags": [
+    "The reinforcement proxies are envelope geometry, not a fused or manufacturable one-piece carrier.",
+    "The radial reinforcement only clears the tread envelope by the recomputed geometric margin; local plate attachment, contact and strength are not validated.",
+    "Replacement axle pin axial retention remains undefined.",
+    "No material, weld or fastener design, stress, stiffness, fatigue, bearing-life or loaded motion analysis is included."
+  ],
+  "authorizations": {
+    "bearing_selected": false,
+    "carrier_load_path_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

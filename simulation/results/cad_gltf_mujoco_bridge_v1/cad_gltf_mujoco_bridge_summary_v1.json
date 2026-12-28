@@ -1,0 +1,82 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "compiled_dimensions_match_source_mm_to_m": true,
+    "gltf_source_unchanged": true,
+    "mesh_compiled_in_mujoco": true,
+    "multiple_scene_actors_imported": true,
+    "rgb_render_written": true,
+    "triangle_mesh_exported": true,
+    "visual_geom_collision_disabled": true
+  },
+  "limitations": [
+    "glTF actor meshes are flattened into one derived STL; scene hierarchy, names, materials and animation are not preserved in MJCF.",
+    "Millimetres are an explicit project convention for this selected CAD export, not a unit inferred from glTF metadata.",
+    "The imported mesh is visual-only; no collision geometry, contact, dynamics, load or mechanical validation is performed.",
+    "This bridge does not reconstruct editable parametric CAD or export MuJoCo state back to CAD/glTF."
+  ],
+  "merged_stl": {
+    "bounds": [
+      -310.0,
+      310.0,
+      -192.0,
+      192.0,
+      0.0,
+      90.0
+    ],
+    "dimensions": [
+      620.0,
+      384.0,
+      90.0
+    ],
+    "path": "cad_gltf_scene_merged_v1.stl",
+    "sha256": "4234a9a86529505943461e3f8f345a5d4cd45c2951587ebe7aa9d6b09d05e4b9",
+    "triangle_count": 2752
+  },
+  "mjcf": {
+    "compiled_dimensions_m": [
+      0.09000000357627869,
+      0.3840000033378601,
+      0.6200000047683716
+    ],
+    "mesh_scale": [
+      0.001,
+      0.001,
+      0.001
+    ],
+    "path": "cad_gltf_scene_mujoco_probe_v1.xml",
+    "sha256": "fb72de54364ab27b542829e98acb165a9e328b945604710165cabdb598723177"
+  },
+  "mujoco_version": "4.1.0",
+  "render": {
+    "height_px": 640,
+    "path": "cad_gltf_scene_mujoco_rgb_v1.png",
+    "sha256": "5c0e14208a776ebff46c8f9317d5cba3d2577f80b5159dcb8ababd9a6e0ebf65",
+    "width_px": 960
+  },
+  "scene": {
+    "actor_count": 48,
+    "cell_count_before_merge": 2752,
+    "point_count_before_merge": 3200,
+    "scene_bounds_source_units": [
+      -310.0,
+      310.0,
+      -192.0,
+      192.0,
+      0.0,
+      90.0
+    ],
+    "scene_dimensions_source_units": [
+      620.0,
+      384.0,
+      90.0
+    ]
+  },
+  "schema_version": 1,
+  "source_gltf": "cad/exports/robot/parking_robot_compact_v2_retracted.gltf",
+  "source_gltf_sha256_after": "40f38d2a36ee603d7646bba315f302b42a30e345dd6c750c0cb118da93d7318b",
+  "source_gltf_sha256_before": "40f38d2a36ee603d7646bba315f302b42a30e345dd6c750c0cb118da93d7318b",
+  "source_units_assumed": "mm; verified only by comparison with exported envelope dimensions, not embedded glTF metadata",
+  "status": "GLTF_SCENE_TO_VISUAL_ONLY_MUJOCO_RGB_BRIDGE_AUDIT",
+  "vtk_version": "9.5.2"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="cad_stl_import_probe_v1">
+  <compiler angle="radian" meshdir="../../../cad/exports/robot" />
+  <option gravity="0 0 -9.81" timestep="0.002" />
+  <visual><global offwidth="1280" offheight="720" /></visual>
+  <asset>
+    <mesh name="cad_robot_mesh" file="parking_robot_compact_v2_retracted.stl" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <light name="probe_key_light" pos="1 -2 3" dir="-1 2 -3" directional="true" />
+    <geom name="probe_floor" type="plane" pos="0 0 -0.005" size="2 2 0.1"
+          rgba="0.18 0.20 0.22 1" contype="0" conaffinity="0" />
+    <body name="cad_robot_body" pos="0 0 0">
+      <geom name="cad_robot_visual" type="mesh" mesh="cad_robot_mesh"
+            rgba="0.20 0.38 0.58 1" contype="0" conaffinity="0" group="1" />
+    </body>
+  </worldbody>
+</mujoco>

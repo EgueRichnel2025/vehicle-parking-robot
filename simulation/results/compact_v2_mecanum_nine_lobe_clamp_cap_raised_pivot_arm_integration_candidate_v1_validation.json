@@ -1,0 +1,1424 @@
+{
+  "audit": "compact_v2_mecanum_nine_lobe_clamp_cap_raised_pivot_arm_integration_candidate_v1_validation",
+  "status": "INDEPENDENT_REOPEN_VALIDATION_PASSED_RAISED_PIVOT_CAP_INTEGRATION_GEOMETRY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_nine_lobe_clamp_cap_raised_pivot_arm_integration_candidate_v1.blend",
+  "counts": {
+    "caps": 16,
+    "monoblocks": 16,
+    "raised_arm_meshes": 32,
+    "raised_pivot_datums": 8,
+    "legacy_hidden_arm_meshes": 24,
+    "animated_raised_path_objects": 40,
+    "cap_holes_checked": 144,
+    "cap_hole_centres_clear": 144,
+    "cap_hole_wall_rays_hit": 144,
+    "visible_mecanum_obstacle_meshes": 488,
+    "static_cap_collision_object_pairs": 0,
+    "raised_arm_dynamic_aabb_candidate_pairs": 0
+  },
+  "topology": {
+    "all_caps_watertight": true,
+    "all_caps_single_connected_component": true,
+    "minimum_signed_volume_mm3": 1090.4584826410562,
+    "maximum_signed_volume_mm3": 1092.424394843364
+  },
+  "interfaces": {
+    "maximum_cap_to_monoblock_contact_plane_deviation_mm": 0.0,
+    "minimum_cap_thickness_mm": 1.2500006705522537,
+    "maximum_cap_thickness_mm": 1.2500006705522537
+  },
+  "packaging": {
+    "maximum_radial_extent_mm": 30.298158115525446,
+    "tread_radius_mm": 44.2,
+    "radial_clearance_to_tread_mm": 13.901841884474557,
+    "resulting_maximum_axial_width_mm": 43.24187710881233,
+    "axial_package_limit_mm": 44.0,
+    "remaining_axial_margin_mm": 0.7581228911876678
+  },
+  "static_collision_screen": {
+    "method": "world-space AABB broad phase followed by BVHTree overlap from BMesh transformed to world space",
+    "excluded_intentional_contact": "matching monoblock-to-cap contact plane",
+    "aabb_candidate_pairs": 8,
+    "surface_intersection_object_pairs": 0,
+    "collisions": []
+  },
+  "dynamic_arm_sweep": {
+    "method": "181-frame world-space AABB sweep of all 32 active raised-path arm meshes against all visible Mecanum components, monoblocks and caps",
+    "frame_range": [
+      1,
+      181
+    ],
+    "swept_aabb_candidate_pairs": 0,
+    "frames_with_candidate_pairs": 0,
+    "per_frame_candidates": [],
+    "minimum_aabb_clearance_to_mecanum_mm": 6.799973547458649,
+    "minimum_clearance_pair": {
+      "frame": 33,
+      "arm": "Front_Arm_1_1_RAISED_PATH_pad",
+      "obstacle": "MECANUM_ROLLER | Front | rear_left | 02",
+      "aabb_clearance_mm": 6.799973547458649
+    },
+    "candidate_pairs_sample": [],
+    "legacy_low_pivot_collection_excluded": true
+  },
+  "checks": {
+    "cap_topology_pass": true,
+    "144_hole_ray_checks_pass": true,
+    "cap_to_monoblock_contact_plane_pass": true,
+    "cap_thickness_pass": true,
+    "radial_tread_package_pass": true,
+    "axial_package_pass": true,
+    "static_cap_collision_pass": true,
+    "raised_pivot_arm_181_frame_sweep_pass": true,
+    "cap_and_monoblock_counts_pass": true,
+    "all_raised_path_actions_preserved": true
+  },
+  "caps": [
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | front_left | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.424394843364,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | front_left | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410567,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | front_right | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410562,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | front_right | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.4243948433636,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | rear_left | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410562,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | rear_left | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.4243948433636,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | rear_right | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.424394843364,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Front | rear_right | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410567,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | front_left | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.424394843364,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | front_left | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410567,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | front_right | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410562,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | front_right | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.4243948433636,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | rear_left | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410562,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | rear_left | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.4243948433636,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | rear_right | LEFT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | LEFT",
+      "face_side": "LEFT",
+      "topology": {
+        "vertices": 3802,
+        "edges": 5665,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1092.424394843364,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": -22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": -15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": 16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": -24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": 0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": 8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": 21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": 24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": -9.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    },
+    {
+      "cap": "MECANUM_EXTERNAL_SPIDER_NINE_LOBE_CLAMP_CAP | Rear | rear_right | RIGHT",
+      "matching_monoblock": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | RIGHT",
+      "face_side": "RIGHT",
+      "topology": {
+        "vertices": 3815,
+        "edges": 5678,
+        "faces": 1845,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 1090.4584826410567,
+        "watertight": true
+      },
+      "cap_thickness_mm": 1.2500006705522537,
+      "cap_contact_plane_deviation_mm": 0.0,
+      "maximum_radial_extent_mm": 30.298158115525446,
+      "hole_checks": [
+        {
+          "candidate_index": 1,
+          "centre_x_mm": 11.5,
+          "centre_z_mm": 22.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 2,
+          "centre_x_mm": -19.5,
+          "centre_z_mm": 15.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 3,
+          "centre_x_mm": -18.0,
+          "centre_z_mm": -16.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 4,
+          "centre_x_mm": -4.0,
+          "centre_z_mm": -24.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 5,
+          "centre_x_mm": 13.0,
+          "centre_z_mm": -21.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 6,
+          "centre_x_mm": 24.0,
+          "centre_z_mm": -8.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 7,
+          "centre_x_mm": -25.0,
+          "centre_z_mm": -0.5,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 8,
+          "centre_x_mm": -5.0,
+          "centre_z_mm": 24.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        },
+        {
+          "candidate_index": 9,
+          "centre_x_mm": 23.0,
+          "centre_z_mm": 9.0,
+          "centre_ray_clear": true,
+          "wall_sample_at_1_75mm_hits": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The validation independently reopens the saved merged scene and screens geometry and AABB kinematics only.",
+    "The original low-pivot arm geometry is retained hidden as a comparison reference; it remains known to collide with Mecanum drive components.",
+    "The active raised-pivot arm path is an abstract kinematic proxy with 47 mm pivot lift; no physical guide, actuator, lock or rated mechanism is designed.",
+    "AABB clearance is a conservative package screen and not a tolerance stack, deformation, dynamic-deflection or loaded-motion proof.",
+    "Cap material, stiffness, bending, contact pressure, fastener preload, joint capacity and the carrier load path remain unvalidated.",
+    "No bearing selection, axle-pin axial retention, strength, fatigue, FEA or physical test is completed.",
+    "No vehicle lifting, structural release or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "raised_pivot_mechanism_selected": false,
+    "fastener_selected": false,
+    "cap_stiffness_validated": false,
+    "joint_capacity_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

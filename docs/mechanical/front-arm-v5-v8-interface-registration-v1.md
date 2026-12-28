@@ -81,3 +81,7 @@ Aucune architecture d'adaptateur n'est sélectionnée. Aucun calcul de résistan
 ## Limites
 
 Toutes les dimensions sont extraites de maillages et paramètres de la CAO nominale. Elles ne remplacent ni un relevé physique, ni un plan coté, ni des tolérances. Le booléen prouve l'intersection des deux solides dans cette scène et à cette pose seulement ; il ne permet pas de déduire l'intention de conception. Les matrices sont des transformations de repères, pas des matrices d'assemblage mécaniques.
+
+## Mise à jour de disposition — 27 décembre 2026
+
+Le rapport de disposition `docs/mechanical/compact-v2-v5-v8-interface-disposition-v1.md` réconcilie les études apparues depuis ce relevé : le relief selle/cordons passe un écran d'intersection statique dans une variante V8 séparée, mais les chemins d'installation testés et l'accès latéral restent bloqués. La différence de section V5/V8 demeure non résolue et aucune correspondance physique n'est établie. Ne pas poursuivre un adaptateur V8→V5 sur cette seule transformation de repères.

@@ -1,0 +1,1276 @@
+{
+  "animations": {
+    "CAM_MAIN": "pedestrians_cam_main_v1.gif",
+    "CAM_TOP": "pedestrians_cam_top_v1.gif"
+  },
+  "articulated_limb_joint_count": 8,
+  "cameras": [
+    "CAM_TOP",
+    "CAM_MAIN"
+  ],
+  "clearance_audit": {
+    "all_clearance_checks_passed": true,
+    "body_footprint_model": "horizontal_circle_proxy",
+    "duration_s": 10.0,
+    "limitations": [
+      "Clearance audit is 2D with a circular body-footprint proxy; it is not a full capsule/mesh collision test.",
+      "The protected sidewalk bounds and obstacle dimensions are scene design inputs; they are not a code-compliance or safety certification.",
+      "Pedestrians translate as mocap roots with simple one-axis arm/leg swing hinges; this visual gait proxy does not model foot placement, foot-ground contact, human biomechanics, intent or dynamic collision response."
+    ],
+    "minimum_clearance_m": 0.21999999999999975,
+    "routes": [
+      {
+        "all_samples_clear_of_proxy_furniture": true,
+        "all_samples_within_sidewalk": true,
+        "max_speed_m_s": 0.3141592653589793,
+        "minimum_proxy_obstacle_clearance_m": 0.21999999999999975,
+        "minimum_sidewalk_edge_clearance_m": 0.21999999999999975,
+        "nearest_limiting_proxy": "sidewalk_edge",
+        "pedestrian_id": "pedestrian_north_west",
+        "sample_count": 501,
+        "x_range_m": [
+          -7.8,
+          -6.8
+        ],
+        "y_range_m": [
+          7.15,
+          7.15
+        ]
+      },
+      {
+        "all_samples_clear_of_proxy_furniture": true,
+        "all_samples_within_sidewalk": true,
+        "max_speed_m_s": 0.3455751918948774,
+        "minimum_proxy_obstacle_clearance_m": 0.21999999999999975,
+        "minimum_sidewalk_edge_clearance_m": 0.21999999999999975,
+        "nearest_limiting_proxy": "sidewalk_edge",
+        "pedestrian_id": "pedestrian_north_east",
+        "sample_count": 501,
+        "x_range_m": [
+          6.799999999999999,
+          7.9
+        ],
+        "y_range_m": [
+          7.15,
+          7.15
+        ]
+      }
+    ],
+    "sample_period_s": 0.02,
+    "static_obstacle_model": "axis_aligned_planter_rectangles_and_circle_poles_bollards"
+  },
+  "dataset": "protected_sidewalk_pedestrian_kinematic_animation_v1",
+  "duration_s": 10.0,
+  "image_height_px": 360,
+  "image_width_px": 480,
+  "limb_motion_model": {
+    "amplitude_scales_with_speed": true,
+    "cadence_hz": 1.6,
+    "description": "alternating 1-DOF hinge swing for left/right arms and legs; kinematic pose only",
+    "direction_reverses_gait_phase": true,
+    "maximum_arm_swing_rad": 0.2,
+    "maximum_leg_swing_rad": 0.35
+  },
+  "limitations": [
+    "Pedestrians are moved as whole-body mocap placeholders; their limbs do not articulate and no gait/foot-ground contact is modelled.",
+    "Mocap snapshots call mj_forward without advancing physical time or collision response.",
+    "The clearance audit uses a circular 2D body proxy and approximate static furniture footprints, not full 3D collision geometry.",
+    "The pedestrian semantic mask is derived from known geometry IDs and names; it is not a visual detector prediction or independent ground truth.",
+    "All route and sidewalk dimensions are simulation design inputs and are not evidence of pedestrian safety compliance."
+  ],
+  "mujoco_version": "4.1.0",
+  "pedestrian_instance_ids": {
+    "0": "background_or_other_geometry",
+    "1": "pedestrian_north_west",
+    "2": "pedestrian_north_east",
+    "annotation_method": "exact pedestrian geometry-name prefix mapping"
+  },
+  "routes": [
+    {
+      "body_clearance_radius_m": 0.2,
+      "cycle_period_s": 10.0,
+      "maximum_speed_m_s": 0.8,
+      "pedestrian_id": "pedestrian_north_west",
+      "phase_rad": 0.0,
+      "sidewalk_y_max_m": 8.37,
+      "sidewalk_y_min_m": 6.73,
+      "x_end_m": -6.8,
+      "x_start_m": -7.8,
+      "y_center_m": 7.15,
+      "yaw_rad": 0.15
+    },
+    {
+      "body_clearance_radius_m": 0.2,
+      "cycle_period_s": 10.0,
+      "maximum_speed_m_s": 0.8,
+      "pedestrian_id": "pedestrian_north_east",
+      "phase_rad": 0.0,
+      "sidewalk_y_max_m": 8.37,
+      "sidewalk_y_min_m": 6.73,
+      "x_end_m": 6.8,
+      "x_start_m": 7.9,
+      "y_center_m": 7.15,
+      "yaw_rad": 2.991592653589793
+    }
+  ],
+  "sample_count": 16,
+  "samples": [
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_00p0s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 54,
+        "pedestrian_north_west": 56
+      },
+      "pedestrian_semantic_pixels": 1430,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.0,
+            "arm_1": -0.0,
+            "leg_-1": 0.0,
+            "leg_1": 0.0
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.0,
+            "time_s": 0.0,
+            "vx_m_s": -0.0,
+            "vy_m_s": 0.0,
+            "x_m": 7.9,
+            "y_m": 7.15,
+            "yaw_rad": 2.991592653589793,
+            "z_m": 0.0
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.0,
+            "arm_1": -0.0,
+            "leg_-1": 0.0,
+            "leg_1": 0.0
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.0,
+            "time_s": 0.0,
+            "vx_m_s": 0.0,
+            "vy_m_s": 0.0,
+            "x_m": -7.8,
+            "y_m": 7.15,
+            "yaw_rad": 0.15,
+            "z_m": 0.0
+          }
+        }
+      },
+      "rgb_file": "cam_top_00p0s_rgb.png",
+      "sample_id": "cam_top_00p0s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60478,
+        "2": 26297,
+        "3": 54,
+        "4": 1430,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_00p0s_semantic.png",
+      "time_s": 0.0,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_00p0s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 75,
+        "pedestrian_north_west": 46
+      },
+      "pedestrian_semantic_pixels": 1032,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.0,
+            "arm_1": -0.0,
+            "leg_-1": 0.0,
+            "leg_1": 0.0
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.0,
+            "time_s": 0.0,
+            "vx_m_s": -0.0,
+            "vy_m_s": 0.0,
+            "x_m": 7.9,
+            "y_m": 7.15,
+            "yaw_rad": 2.991592653589793,
+            "z_m": 0.0
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.0,
+            "arm_1": -0.0,
+            "leg_-1": 0.0,
+            "leg_1": 0.0
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.0,
+            "time_s": 0.0,
+            "vx_m_s": 0.0,
+            "vy_m_s": 0.0,
+            "x_m": -7.8,
+            "y_m": 7.15,
+            "yaw_rad": 0.15,
+            "z_m": 0.0
+          }
+        }
+      },
+      "rgb_file": "cam_main_00p0s_rgb.png",
+      "sample_id": "cam_main_00p0s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29482,
+        "2": 16663,
+        "3": 43,
+        "4": 1032,
+        "5": 1951,
+        "6": 1958,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_00p0s_semantic.png",
+      "time_s": 0.0,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_01p6s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 50,
+        "pedestrian_north_west": 58
+      },
+      "pedestrian_semantic_pixels": 1428,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.07362491053693576,
+            "arm_1": -0.07362491053693575,
+            "leg_-1": -0.12884359343963758,
+            "leg_1": 0.12884359343963753
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2917787848775626,
+            "time_s": 1.6,
+            "vx_m_s": -0.2917787848775626,
+            "vy_m_s": 0.0,
+            "x_m": 7.644704737238448,
+            "y_m": 7.15,
+            "yaw_rad": 3.0127008517273435,
+            "z_m": 0.008554675749390436
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.07362491053693572,
+            "arm_1": 0.07362491053693575,
+            "leg_-1": 0.1288435934396375,
+            "leg_1": -0.12884359343963753
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.26525344079778407,
+            "time_s": 1.6,
+            "vx_m_s": 0.26525344079778407,
+            "vy_m_s": 0.0,
+            "x_m": -7.567913397489498,
+            "y_m": 7.15,
+            "yaw_rad": 0.17110819813755038,
+            "z_m": 0.008554675749390436
+          }
+        }
+      },
+      "rgb_file": "cam_top_01p6s_rgb.png",
+      "sample_id": "cam_top_01p6s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60480,
+        "2": 26297,
+        "3": 54,
+        "4": 1428,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_01p6s_semantic.png",
+      "time_s": 1.6,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_01p6s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 73,
+        "pedestrian_north_west": 40
+      },
+      "pedestrian_semantic_pixels": 1024,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.07362491053693576,
+            "arm_1": -0.07362491053693575,
+            "leg_-1": -0.12884359343963758,
+            "leg_1": 0.12884359343963753
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2917787848775626,
+            "time_s": 1.6,
+            "vx_m_s": -0.2917787848775626,
+            "vy_m_s": 0.0,
+            "x_m": 7.644704737238448,
+            "y_m": 7.15,
+            "yaw_rad": 3.0127008517273435,
+            "z_m": 0.008554675749390436
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.07362491053693572,
+            "arm_1": 0.07362491053693575,
+            "leg_-1": 0.1288435934396375,
+            "leg_1": -0.12884359343963753
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.26525344079778407,
+            "time_s": 1.6,
+            "vx_m_s": 0.26525344079778407,
+            "vy_m_s": 0.0,
+            "x_m": -7.567913397489498,
+            "y_m": 7.15,
+            "yaw_rad": 0.17110819813755038,
+            "z_m": 0.008554675749390436
+          }
+        }
+      },
+      "rgb_file": "cam_main_01p6s_rgb.png",
+      "sample_id": "cam_main_01p6s",
+      "semantic_class_pixel_counts": {
+        "0": 121649,
+        "1": 29481,
+        "2": 16663,
+        "3": 43,
+        "4": 1024,
+        "5": 1952,
+        "6": 1965,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_01p6s_semantic.png",
+      "time_s": 1.6,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_03p2s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 55,
+        "pedestrian_north_west": 52
+      },
+      "pedestrian_semantic_pixels": 1427,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.13690942118573798,
+            "arm_1": 0.13690942118573798,
+            "leg_-1": 0.23959148707504146,
+            "leg_1": -0.23959148707504144
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.31268578228762095,
+            "time_s": 3.2,
+            "vx_m_s": -0.31268578228762095,
+            "vy_m_s": 0.0,
+            "x_m": 7.115821389639209,
+            "y_m": 7.15,
+            "yaw_rad": 3.0142133299014437,
+            "z_m": 0.009824543938492138
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.13690942118573846,
+            "arm_1": -0.13690942118573798,
+            "leg_-1": -0.23959148707504227,
+            "leg_1": 0.23959148707504144
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2842598020796553,
+            "time_s": 3.2,
+            "vx_m_s": 0.2842598020796553,
+            "vy_m_s": 0.0,
+            "x_m": -7.087110354217463,
+            "y_m": 7.15,
+            "yaw_rad": 0.17262067631165048,
+            "z_m": 0.009824543938492138
+          }
+        }
+      },
+      "rgb_file": "cam_top_03p2s_rgb.png",
+      "sample_id": "cam_top_03p2s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60480,
+        "2": 26298,
+        "3": 54,
+        "4": 1427,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_03p2s_semantic.png",
+      "time_s": 3.2,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_03p2s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 66,
+        "pedestrian_north_west": 44
+      },
+      "pedestrian_semantic_pixels": 1021,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.13690942118573798,
+            "arm_1": 0.13690942118573798,
+            "leg_-1": 0.23959148707504146,
+            "leg_1": -0.23959148707504144
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.31268578228762095,
+            "time_s": 3.2,
+            "vx_m_s": -0.31268578228762095,
+            "vy_m_s": 0.0,
+            "x_m": 7.115821389639209,
+            "y_m": 7.15,
+            "yaw_rad": 3.0142133299014437,
+            "z_m": 0.009824543938492138
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.13690942118573846,
+            "arm_1": -0.13690942118573798,
+            "leg_-1": -0.23959148707504227,
+            "leg_1": 0.23959148707504144
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2842598020796553,
+            "time_s": 3.2,
+            "vx_m_s": 0.2842598020796553,
+            "vy_m_s": 0.0,
+            "x_m": -7.087110354217463,
+            "y_m": 7.15,
+            "yaw_rad": 0.17262067631165048,
+            "z_m": 0.009824543938492138
+          }
+        }
+      },
+      "rgb_file": "cam_main_03p2s_rgb.png",
+      "sample_id": "cam_main_03p2s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29482,
+        "2": 16663,
+        "3": 43,
+        "4": 1021,
+        "5": 1953,
+        "6": 1967,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_03p2s_semantic.png",
+      "time_s": 3.2,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_04p2s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 51,
+        "pedestrian_north_west": 53
+      },
+      "pedestrian_semantic_pixels": 1424,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.18170362483650132,
+            "arm_1": -0.18170362483650143,
+            "leg_-1": -0.3179813434638773,
+            "leg_1": 0.3179813434638775
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.16648211837376245,
+            "time_s": 4.2,
+            "vx_m_s": -0.16648211837376245,
+            "vy_m_s": 0.0,
+            "x_m": 6.868031325975874,
+            "y_m": 7.15,
+            "yaw_rad": 3.0036364954423362,
+            "z_m": 0.0027850392301260194
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.16518511348772857,
+            "arm_1": 0.1651851134877285,
+            "leg_-1": 0.289073948603525,
+            "leg_1": -0.2890739486035248
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.15134738033978398,
+            "time_s": 4.2,
+            "vx_m_s": 0.15134738033978398,
+            "vy_m_s": 0.0,
+            "x_m": -6.861846659978068,
+            "y_m": 7.15,
+            "yaw_rad": 0.16204384185254286,
+            "z_m": 0.0027850392301260194
+          }
+        }
+      },
+      "rgb_file": "cam_top_04p2s_rgb.png",
+      "sample_id": "cam_top_04p2s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60484,
+        "2": 26297,
+        "3": 54,
+        "4": 1424,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_04p2s_semantic.png",
+      "time_s": 4.2,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_04p2s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 71,
+        "pedestrian_north_west": 45
+      },
+      "pedestrian_semantic_pixels": 1027,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.18170362483650132,
+            "arm_1": -0.18170362483650143,
+            "leg_-1": -0.3179813434638773,
+            "leg_1": 0.3179813434638775
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.16648211837376245,
+            "time_s": 4.2,
+            "vx_m_s": -0.16648211837376245,
+            "vy_m_s": 0.0,
+            "x_m": 6.868031325975874,
+            "y_m": 7.15,
+            "yaw_rad": 3.0036364954423362,
+            "z_m": 0.0027850392301260194
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.16518511348772857,
+            "arm_1": 0.1651851134877285,
+            "leg_-1": 0.289073948603525,
+            "leg_1": -0.2890739486035248
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.15134738033978398,
+            "time_s": 4.2,
+            "vx_m_s": 0.15134738033978398,
+            "vy_m_s": 0.0,
+            "x_m": -6.861846659978068,
+            "y_m": 7.15,
+            "yaw_rad": 0.16204384185254286,
+            "z_m": 0.0027850392301260194
+          }
+        }
+      },
+      "rgb_file": "cam_main_04p2s_rgb.png",
+      "sample_id": "cam_main_04p2s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29503,
+        "2": 16663,
+        "3": 43,
+        "4": 1027,
+        "5": 1952,
+        "6": 1941,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_04p2s_semantic.png",
+      "time_s": 4.2,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_05p8s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 51,
+        "pedestrian_north_west": 54
+      },
+      "pedestrian_semantic_pixels": 1425,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.18170362483650138,
+            "arm_1": -0.18170362483650151,
+            "leg_-1": -0.31798134346387735,
+            "leg_1": 0.3179813434638775
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.1664821183737624,
+            "time_s": 5.8,
+            "vx_m_s": 0.1664821183737624,
+            "vy_m_s": 0.0,
+            "x_m": 6.868031325975874,
+            "y_m": 7.15,
+            "yaw_rad": 2.97954881173725,
+            "z_m": 0.0027850392301260168
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.16518511348772866,
+            "arm_1": 0.16518511348772855,
+            "leg_-1": 0.2890739486035251,
+            "leg_1": -0.2890739486035249
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.15134738033978393,
+            "time_s": 5.8,
+            "vx_m_s": -0.15134738033978393,
+            "vy_m_s": 0.0,
+            "x_m": -6.861846659978068,
+            "y_m": 7.15,
+            "yaw_rad": 0.13795615814745713,
+            "z_m": 0.0027850392301260168
+          }
+        }
+      },
+      "rgb_file": "cam_top_05p8s_rgb.png",
+      "sample_id": "cam_top_05p8s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60483,
+        "2": 26297,
+        "3": 54,
+        "4": 1425,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_05p8s_semantic.png",
+      "time_s": 5.8,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_05p8s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 71,
+        "pedestrian_north_west": 45
+      },
+      "pedestrian_semantic_pixels": 1027,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.18170362483650138,
+            "arm_1": -0.18170362483650151,
+            "leg_-1": -0.31798134346387735,
+            "leg_1": 0.3179813434638775
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.1664821183737624,
+            "time_s": 5.8,
+            "vx_m_s": 0.1664821183737624,
+            "vy_m_s": 0.0,
+            "x_m": 6.868031325975874,
+            "y_m": 7.15,
+            "yaw_rad": 2.97954881173725,
+            "z_m": 0.0027850392301260168
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.16518511348772866,
+            "arm_1": 0.16518511348772855,
+            "leg_-1": 0.2890739486035251,
+            "leg_1": -0.2890739486035249
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.15134738033978393,
+            "time_s": 5.8,
+            "vx_m_s": -0.15134738033978393,
+            "vy_m_s": 0.0,
+            "x_m": -6.861846659978068,
+            "y_m": 7.15,
+            "yaw_rad": 0.13795615814745713,
+            "z_m": 0.0027850392301260168
+          }
+        }
+      },
+      "rgb_file": "cam_main_05p8s_rgb.png",
+      "sample_id": "cam_main_05p8s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29503,
+        "2": 16663,
+        "3": 43,
+        "4": 1027,
+        "5": 1952,
+        "6": 1941,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_05p8s_semantic.png",
+      "time_s": 5.8,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_06p8s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 55,
+        "pedestrian_north_west": 49
+      },
+      "pedestrian_semantic_pixels": 1424,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.13690942118573804,
+            "arm_1": 0.13690942118573854,
+            "leg_-1": 0.23959148707504155,
+            "leg_1": -0.23959148707504244
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.31268578228762095,
+            "time_s": 6.8,
+            "vx_m_s": 0.31268578228762095,
+            "vy_m_s": 0.0,
+            "x_m": 7.115821389639209,
+            "y_m": 7.15,
+            "yaw_rad": 2.9689719772781427,
+            "z_m": 0.009824543938492136
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.13690942118573904,
+            "arm_1": -0.13690942118573854,
+            "leg_-1": -0.2395914870750433,
+            "leg_1": 0.23959148707504244
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2842598020796553,
+            "time_s": 6.8,
+            "vx_m_s": -0.2842598020796553,
+            "vy_m_s": 0.0,
+            "x_m": -7.087110354217463,
+            "y_m": 7.15,
+            "yaw_rad": 0.1273793236883495,
+            "z_m": 0.009824543938492136
+          }
+        }
+      },
+      "rgb_file": "cam_top_06p8s_rgb.png",
+      "sample_id": "cam_top_06p8s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60482,
+        "2": 26299,
+        "3": 54,
+        "4": 1424,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_06p8s_semantic.png",
+      "time_s": 6.8,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_06p8s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 65,
+        "pedestrian_north_west": 45
+      },
+      "pedestrian_semantic_pixels": 1021,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.13690942118573804,
+            "arm_1": 0.13690942118573854,
+            "leg_-1": 0.23959148707504155,
+            "leg_1": -0.23959148707504244
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.31268578228762095,
+            "time_s": 6.8,
+            "vx_m_s": 0.31268578228762095,
+            "vy_m_s": 0.0,
+            "x_m": 7.115821389639209,
+            "y_m": 7.15,
+            "yaw_rad": 2.9689719772781427,
+            "z_m": 0.009824543938492136
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.13690942118573904,
+            "arm_1": -0.13690942118573854,
+            "leg_-1": -0.2395914870750433,
+            "leg_1": 0.23959148707504244
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2842598020796553,
+            "time_s": 6.8,
+            "vx_m_s": -0.2842598020796553,
+            "vy_m_s": 0.0,
+            "x_m": -7.087110354217463,
+            "y_m": 7.15,
+            "yaw_rad": 0.1273793236883495,
+            "z_m": 0.009824543938492136
+          }
+        }
+      },
+      "rgb_file": "cam_main_06p8s_rgb.png",
+      "sample_id": "cam_main_06p8s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29481,
+        "2": 16664,
+        "3": 43,
+        "4": 1021,
+        "5": 1953,
+        "6": 1967,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_06p8s_semantic.png",
+      "time_s": 6.8,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_08p4s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 50,
+        "pedestrian_north_west": 56
+      },
+      "pedestrian_semantic_pixels": 1426,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.07362491053693451,
+            "arm_1": -0.07362491053693515,
+            "leg_-1": -0.1288435934396354,
+            "leg_1": 0.1288435934396365
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2917787848775626,
+            "time_s": 8.4,
+            "vx_m_s": 0.2917787848775626,
+            "vy_m_s": 0.0,
+            "x_m": 7.644704737238448,
+            "y_m": 7.15,
+            "yaw_rad": 2.970484455452243,
+            "z_m": 0.008554675749390435
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.07362491053693579,
+            "arm_1": 0.07362491053693515,
+            "leg_-1": 0.1288435934396376,
+            "leg_1": -0.1288435934396365
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.265253440797784,
+            "time_s": 8.4,
+            "vx_m_s": -0.265253440797784,
+            "vy_m_s": 0.0,
+            "x_m": -7.567913397489498,
+            "y_m": 7.15,
+            "yaw_rad": 0.1288918018624496,
+            "z_m": 0.008554675749390435
+          }
+        }
+      },
+      "rgb_file": "cam_top_08p4s_rgb.png",
+      "sample_id": "cam_top_08p4s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60481,
+        "2": 26298,
+        "3": 54,
+        "4": 1426,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_08p4s_semantic.png",
+      "time_s": 8.4,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_08p4s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 72,
+        "pedestrian_north_west": 39
+      },
+      "pedestrian_semantic_pixels": 1022,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 0.07362491053693451,
+            "arm_1": -0.07362491053693515,
+            "leg_-1": -0.1288435934396354,
+            "leg_1": 0.1288435934396365
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.2917787848775626,
+            "time_s": 8.4,
+            "vx_m_s": 0.2917787848775626,
+            "vy_m_s": 0.0,
+            "x_m": 7.644704737238448,
+            "y_m": 7.15,
+            "yaw_rad": 2.970484455452243,
+            "z_m": 0.008554675749390435
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -0.07362491053693579,
+            "arm_1": 0.07362491053693515,
+            "leg_-1": 0.1288435934396376,
+            "leg_1": -0.1288435934396365
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 0.265253440797784,
+            "time_s": 8.4,
+            "vx_m_s": -0.265253440797784,
+            "vy_m_s": 0.0,
+            "x_m": -7.567913397489498,
+            "y_m": 7.15,
+            "yaw_rad": 0.1288918018624496,
+            "z_m": 0.008554675749390435
+          }
+        }
+      },
+      "rgb_file": "cam_main_08p4s_rgb.png",
+      "sample_id": "cam_main_08p4s",
+      "semantic_class_pixel_counts": {
+        "0": 121649,
+        "1": 29481,
+        "2": 16664,
+        "3": 43,
+        "4": 1022,
+        "5": 1952,
+        "6": 1966,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_08p4s_semantic.png",
+      "time_s": 8.4,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_TOP",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_top_10p0s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 54,
+        "pedestrian_north_west": 56
+      },
+      "pedestrian_semantic_pixels": 1430,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -4.5952887847817437e-32,
+            "arm_1": 3.685545064459314e-31,
+            "leg_-1": 8.041755373368051e-32,
+            "leg_1": -6.4497038628038e-31
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 8.464151052375879e-17,
+            "time_s": 10.0,
+            "vx_m_s": 8.464151052375879e-17,
+            "vy_m_s": 0.0,
+            "x_m": 7.9,
+            "y_m": 7.15,
+            "yaw_rad": 2.991592653589793,
+            "z_m": 0.0
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 6.28323750040041e-31,
+            "arm_1": -3.3504955131448298e-31,
+            "leg_-1": -1.0995665625700717e-30,
+            "leg_1": 5.863367148003451e-31
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 7.694682774887159e-17,
+            "time_s": 10.0,
+            "vx_m_s": -7.694682774887159e-17,
+            "vy_m_s": 0.0,
+            "x_m": -7.8,
+            "y_m": 7.15,
+            "yaw_rad": 0.15,
+            "z_m": 0.0
+          }
+        }
+      },
+      "rgb_file": "cam_top_10p0s_rgb.png",
+      "sample_id": "cam_top_10p0s",
+      "semantic_class_pixel_counts": {
+        "0": 77752,
+        "1": 60478,
+        "2": 26297,
+        "3": 54,
+        "4": 1430,
+        "5": 3995,
+        "6": 2756,
+        "8": 38
+      },
+      "semantic_mask_file": "cam_top_10p0s_semantic.png",
+      "time_s": 10.0,
+      "visible_pedestrian_labels": true
+    },
+    {
+      "both_pedestrians_visible": true,
+      "camera_name": "CAM_MAIN",
+      "image_shape": [
+        360,
+        480
+      ],
+      "pedestrian_instance_mask_file": "cam_main_10p0s_pedestrian_instances.png",
+      "pedestrian_instance_pixel_counts": {
+        "pedestrian_north_east": 75,
+        "pedestrian_north_west": 46
+      },
+      "pedestrian_semantic_pixels": 1032,
+      "pedestrian_states": {
+        "pedestrian_north_east": {
+          "gait_joint_angles_rad": {
+            "arm_-1": -4.5952887847817437e-32,
+            "arm_1": 3.685545064459314e-31,
+            "leg_-1": 8.041755373368051e-32,
+            "leg_1": -6.4497038628038e-31
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_east",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 8.464151052375879e-17,
+            "time_s": 10.0,
+            "vx_m_s": 8.464151052375879e-17,
+            "vy_m_s": 0.0,
+            "x_m": 7.9,
+            "y_m": 7.15,
+            "yaw_rad": 2.991592653589793,
+            "z_m": 0.0
+          }
+        },
+        "pedestrian_north_west": {
+          "gait_joint_angles_rad": {
+            "arm_-1": 6.28323750040041e-31,
+            "arm_1": -3.3504955131448298e-31,
+            "leg_-1": -1.0995665625700717e-30,
+            "leg_1": 5.863367148003451e-31
+          },
+          "motion": {
+            "pedestrian_id": "pedestrian_north_west",
+            "sidewalk_clearance_m": 0.21999999999999992,
+            "speed_m_s": 7.694682774887159e-17,
+            "time_s": 10.0,
+            "vx_m_s": -7.694682774887159e-17,
+            "vy_m_s": 0.0,
+            "x_m": -7.8,
+            "y_m": 7.15,
+            "yaw_rad": 0.15,
+            "z_m": 0.0
+          }
+        }
+      },
+      "rgb_file": "cam_main_10p0s_rgb.png",
+      "sample_id": "cam_main_10p0s",
+      "semantic_class_pixel_counts": {
+        "0": 121648,
+        "1": 29482,
+        "2": 16663,
+        "3": 43,
+        "4": 1032,
+        "5": 1951,
+        "6": 1958,
+        "8": 23
+      },
+      "semantic_mask_file": "cam_main_10p0s_semantic.png",
+      "time_s": 10.0,
+      "visible_pedestrian_labels": true
+    }
+  ],
+  "schema_version": 1,
+  "semantic_classes": {
+    "4": "pedestrian_or_driver",
+    "8": "visualization_overlay_ignore",
+    "annotation_method": "MuJoCo geometry ID to known MJCF geometry-name mapping"
+  },
+  "snapshot_times_s": [
+    0.0,
+    1.6,
+    3.2,
+    4.2,
+    5.8,
+    6.8,
+    8.4,
+    10.0
+  ],
+  "source_scene": "simulation/worlds/parking_robot_approach_scene_v1.xml",
+  "source_scene_sha256": "52d8d171c0fb5d71ed5edf86cf458b2897e829ec25292972f9dacda1a1259fda",
+  "status": "KINEMATIC_MOCAP_PLACEHOLDERS_NOT_HUMAN_GAIT_OR_COLLISION_VALIDATION",
+  "trajectory_csv": "pedestrian_trajectory_v1.csv",
+  "trajectory_sample_period_s": 0.1
+}

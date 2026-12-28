@@ -1,0 +1,5575 @@
+{
+  "audit": "compact_v2_mecanum_inboard_nut_envelope_candidate_v1_validation",
+  "status": "INDEPENDENT_REOPEN_VALIDATION_PASSED_INBOARD_NUT_ENVELOPES_GEOMETRY_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_inboard_nut_envelope_candidate_v1.blend",
+  "counts": {
+    "nut_envelopes": 144,
+    "side_plates": 16,
+    "interfaces": 16,
+    "nut_envelopes_per_interface": 9,
+    "bore_centre_rays_clear": 144,
+    "bore_clear_radius_rays_clear": 144,
+    "bore_wall_rays_hit": 144,
+    "internal_wheel_groups_checked": 8,
+    "internal_surface_intersection_nut_pairs": 0,
+    "pairwise_nut_aabb_candidate_pairs": 0,
+    "pairwise_nut_surface_intersections": 0,
+    "raised_arm_meshes": 32,
+    "raised_pivot_datums": 8,
+    "animated_raised_path_objects": 40,
+    "legacy_hidden_arm_meshes": 24,
+    "raised_arm_nut_aabb_candidate_pairs": 0,
+    "raised_arm_frames_checked": 181
+  },
+  "dimensions": {
+    "outer_circumdiameter_mm": 7.0,
+    "across_flats_mm": 6.062177826491071,
+    "central_bore_diameter_mm": 3.6,
+    "axial_thickness_mm": 2.5
+  },
+  "topology": {
+    "all_watertight": true,
+    "all_single_component": true,
+    "minimum_signed_volume_mm3": 54.19179709960171,
+    "maximum_signed_volume_mm3": 54.191810411226385
+  },
+  "seat_support_cross_check": {
+    "seven_mm_seats_with_full_sampled_support": 144,
+    "seven_mm_interfaces_with_all_nine_seats": 16,
+    "minimum_seat_supported_area_mm2": 15.0,
+    "minimum_seat_supported_fraction": 1.0
+  },
+  "internal_clearance_cross_check": {
+    "seven_by_two_point_five_sites_clear": 144,
+    "seven_by_two_point_five_interfaces_with_all_nine_clear": 16,
+    "minimum_first_obstacle_distance_mm": 5.0,
+    "required_free_depth_with_safety_gap_mm": 2.7
+  },
+  "interfaces": {
+    "maximum_nut_to_plate_contact_plane_deviation_mm": 0.0,
+    "minimum_nut_thickness_mm": 2.500000409781933,
+    "maximum_nut_thickness_mm": 2.500000409781933,
+    "maximum_nut_circumradius_mm": 3.5000012332775103
+  },
+  "collision_screen": {
+    "method": "world-space BVHTree surface overlaps against combined 55-mesh internal wheel BVHs; pairwise nut AABB/BVH; raised-arm 181-frame AABB sweep",
+    "nut_to_internal_component_intersection_pairs": [],
+    "nut_to_nut_aabb_candidates": 0,
+    "nut_to_nut_surface_intersections": [],
+    "raised_arm_nut_aabb_candidate_pairs": 0,
+    "raised_arm_candidate_samples": [],
+    "minimum_raised_arm_to_nut_aabb_clearance_mm": 13.62907886505127,
+    "minimum_raised_arm_to_nut_pair": {
+      "frame": 1,
+      "arm": "Front_Arm_-1_1_RAISED_PATH_beam",
+      "nut_envelope": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 03",
+      "aabb_clearance_mm": 13.62907886505127
+    },
+    "legacy_low_pivot_references_hidden": true
+  },
+  "checks": {
+    "144_nut_envelopes_present": true,
+    "all_nuts_watertight_and_single_component": true,
+    "all_nuts_coincident_with_inboard_plate_faces": true,
+    "all_nuts_have_25mm_thickness": true,
+    "all_nuts_within_7mm_circumdiameter": true,
+    "all_central_bores_open_with_material_wall": true,
+    "no_intersections_with_internal_wheel_components": true,
+    "no_nut_to_nut_intersections": true,
+    "raised_pivot_arm_181_frame_sweep_clear": true,
+    "seat_support_cross_check_pass": true,
+    "internal_clearance_cross_check_pass": true
+  },
+  "limitations": [
+    "The objects are abstract hexagonal retention envelopes, not standard or selected nuts.",
+    "The central bore is an unthreaded 3.6 mm geometric opening; no thread engagement, thread form or bolt is modelled.",
+    "The 181-frame arm check is AABB-only and does not include tolerances, deformation or loaded motion.",
+    "The inboard face support and internal clearance references are raster and ray sample screens, not continuous contact or tolerance proofs.",
+    "No material, wrench socket, tightening access, preload, torque, contact pressure, fatigue or joint capacity is validated.",
+    "No bearing, axle-pin axial retention or physical arm-lift hardware is selected.",
+    "Structural release, loaded motion and manufacturing release remain unauthorized."
+  ],
+  "authorizations": {
+    "fastener_standard_selected": false,
+    "thread_defined": false,
+    "material_selected": false,
+    "joint_capacity_validated": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  },
+  "nut_details": [
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065254,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273882,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122633,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761144,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602976,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472665,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649819,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797099601736,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | LEFT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598191,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065255,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273881,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122632,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960171,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649821,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726664,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602969,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191809317611416,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_left | RIGHT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180312517934,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065247,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797672738865,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810411226385,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649816,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726714,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.1918039460298,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | LEFT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803125179355,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065251,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273883,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122637,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803946029765,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472676,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649811,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | front_right | RIGHT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598188,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065247,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797672738865,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810411226385,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649816,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726714,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.1918039460298,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | LEFT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803125179355,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065251,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273883,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122637,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803946029765,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472676,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649811,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_left | RIGHT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598188,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065254,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273882,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122633,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761144,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602976,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472665,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649819,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797099601736,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | LEFT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598191,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 01",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065255,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 02",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273881,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 03",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122632,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 04",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960171,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 05",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649821,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 06",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726664,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 07",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602969,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 08",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191809317611416,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Front | rear_right | RIGHT | SITE 09",
+      "robot_end": "Front",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180312517934,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065254,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273882,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122633,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761144,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602976,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472665,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649819,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797099601736,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | LEFT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598191,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065255,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273881,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122632,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960171,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649821,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726664,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602969,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191809317611416,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_left | RIGHT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "front_left",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180312517934,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065247,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797672738865,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810411226385,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649816,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726714,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.1918039460298,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | LEFT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803125179355,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065251,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273883,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122637,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803946029765,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472676,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649811,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | front_right | RIGHT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "front_right",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598188,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065247,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797672738865,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810411226385,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649816,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726714,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.1918039460298,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | LEFT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803125179355,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065251,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273883,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122637,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761137,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191803946029765,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472676,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649811,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960178,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_left | RIGHT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "rear_left",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598188,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065254,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273882,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122633,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180931761144,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602976,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181037472665,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649819,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191797099601736,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | LEFT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "LEFT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.499999843890119,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180271598191,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 01",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 1,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000006747514605,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180507065255,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 02",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 2,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000004517881247,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179767273881,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 03",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 3,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000012332775103,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19181041122632,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 04",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 4,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000003497438383,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19179709960171,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 05",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 5,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000655733377,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180392649821,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 06",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 6,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.500000393644935,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191810374726664,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 07",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 7,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000000755530123,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180394602969,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 08",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 8,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.5000007630981345,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.191809317611416,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    },
+    {
+      "name": "MECANUM_INBOARD_RETENTION_NUT_ENVELOPE | Rear | rear_right | RIGHT | SITE 09",
+      "robot_end": "Rear",
+      "wheel_position": "rear_right",
+      "face_side": "RIGHT",
+      "candidate_index": 9,
+      "contact_plane_deviation_mm": 0.0,
+      "thickness_mm": 2.500000409781933,
+      "maximum_circumradius_mm": 3.4999999148664322,
+      "topology": {
+        "vertices": 192,
+        "edges": 384,
+        "faces": 192,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "signed_volume_mm3": 54.19180312517934,
+        "watertight": true
+      },
+      "bore_ray_samples": [
+        {
+          "radius_mm": 0.0,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.75,
+          "clear": true,
+          "wall_hit": false
+        },
+        {
+          "radius_mm": 1.85,
+          "clear": false,
+          "wall_hit": true
+        }
+      ],
+      "internal_surface_intersection_pairs": 0
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "blender_version": "5.2.6 LTS",
+  "coordinate_correction": {
+    "collection_mesh_object_counts": {
+      "01_BODY_SHELL": 4,
+      "02_GLAZING": 8,
+      "03_WHEELS_AND_TYRES": 52,
+      "04_EXTERIOR_TRIM_AND_LIGHTS": 15
+    },
+    "matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "operation": "180 degree proper rotation about world +Z",
+    "reason": "source named FRONT and LEFT groups occupied -X and -Y, contrary to project +X front/+Y left convention",
+    "technical_cameras_kept_in_project_world_frame": {
+      "front": "TECH_FRONT_ORTHO",
+      "isometric": "TECH_ISOMETRIC_ORTHO",
+      "left_side": "TECH_LEFT_SIDE_ORTHO",
+      "rear": "TECH_REAR_ORTHO",
+      "top": "TECH_TOP_ORTHO"
+    },
+    "transformed_mesh_objects": 79
+  },
+  "limitations": [
+    "This operation corrects a coordinate-frame orientation in a derived visual reference; it does not alter or authenticate the underlying vehicle design.",
+    "The model remains simplified visual CAD, not complete OEM body/chassis CAD.",
+    "A coordinate-aligned vehicle reference does not resolve ROB-02/MOB-01 or prove platform-to-tire fit.",
+    "The 2 mm comparisons belong to the geometry audit and are not manufacturing tolerances."
+  ],
+  "note": "Final file hash recorded after the isometric camera and final scene settings were saved.",
+  "output_blend": "cad/vehicle/blender/derived/elantra_se_2025_body_reference_coordinate_aligned_v2.blend",
+  "output_blend_sha256": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "output_blend_sha256_after_final_scene_save": "b43c0cccfceeb077b9c21664082d2d05ea4f0f8b4f53ba9a38c49726c649ce2c",
+  "post_alignment_geometry_audit": "cad/reports/vehicle/vehicle_reference_geometry_coordinate_aligned_v2.json",
+  "post_alignment_geometry_audit_passed": true,
+  "post_alignment_measured": {
+    "body_shell_length_m": 4.676140308380127,
+    "body_shell_width_m": 1.8262606859207153,
+    "front_axle_x_m": 1.3601700067520142,
+    "front_grille_center_x_m": 2.315000057220459,
+    "front_left_y_m": 0.7962898015975952,
+    "front_track_m": 1.5925800204277039,
+    "mirror_to_mirror_width_m": 2.0500000715255737,
+    "rear_axle_x_m": -1.3601700067520142,
+    "rear_lamps_mean_x_m": -2.299999952316284,
+    "rear_left_y_m": 0.8013702034950256,
+    "rear_track_m": 1.6027399897575378,
+    "tire_diameter_m": 0.6345000267028809,
+    "wheelbase_m": 2.7203400135040283
+  },
+  "renders": {
+    "front": {
+      "camera": "TECH_FRONT_ORTHO",
+      "height_px": 800,
+      "path": "assets/renders/vehicle_technical_views_v2/vehicle_front.png",
+      "sha256": "7bc7bd37abcaba5fb8caa9e9bb688ccfa7b760e082fef19cad71800384097aa4",
+      "size_bytes": 822005,
+      "width_px": 1280
+    },
+    "isometric": {
+      "camera": "TECH_ISOMETRIC_ORTHO",
+      "height_px": 800,
+      "path": "assets/renders/vehicle_technical_views_v2/vehicle_isometric.png",
+      "sha256": "fc48e1287ca058d27db3bcfcadff6035a28dda603b7a4b08cb8d812e214443b1",
+      "size_bytes": 1159025,
+      "width_px": 1280
+    },
+    "left_side": {
+      "camera": "TECH_LEFT_SIDE_ORTHO",
+      "height_px": 800,
+      "path": "assets/renders/vehicle_technical_views_v2/vehicle_left_side.png",
+      "sha256": "62309b8d94b422f1f4b0a42fd5633dea45b310ea25577384450c2d1fea7e61eb",
+      "size_bytes": 642156,
+      "width_px": 1280
+    },
+    "rear": {
+      "camera": "TECH_REAR_ORTHO",
+      "height_px": 800,
+      "path": "assets/renders/vehicle_technical_views_v2/vehicle_rear.png",
+      "sha256": "5ba5679f1d9c53ea0154e6fbc6fa0995d8cbcfdd29b5e8d1d7c6680cbc2ea736",
+      "size_bytes": 882929,
+      "width_px": 1280
+    },
+    "top": {
+      "camera": "TECH_TOP_ORTHO",
+      "height_px": 800,
+      "path": "assets/renders/vehicle_technical_views_v2/vehicle_top.png",
+      "sha256": "a0e24345017b91a20eee7e119b0e64fa2b34f45889484d6f39c3b176b3578052",
+      "size_bytes": 1302003,
+      "width_px": 1280
+    }
+  },
+  "schema_version": 1,
+  "source_blend": "cad/vehicle/blender/derived/elantra_se_2025_body_reference_technical_views_v1.blend",
+  "source_blend_sha256_after": "534879643ccd51904cb99aae0513c7d79ca08ab434d965e6f731b3d321712206",
+  "source_blend_sha256_before": "534879643ccd51904cb99aae0513c7d79ca08ab434d965e6f731b3d321712206",
+  "source_blend_unchanged": true,
+  "status": "DERIVED_REFERENCE_ROTATED_180_DEG_Z_TO_MATCH_PROJECT_MAP_AXES"
+}

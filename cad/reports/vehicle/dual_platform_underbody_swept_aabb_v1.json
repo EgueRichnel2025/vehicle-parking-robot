@@ -1,0 +1,671 @@
+{
+  "all_checks_passed": true,
+  "candidate_frame": {
+    "homogeneous_matrix": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "mapping": "Rz(pi) about the shared CAD/vehicle origin; same proper rotation applied to each complete platform frame."
+  },
+  "checks": {
+    "all_12700_robot_underbody_pairs_evaluated": true,
+    "all_508_meshes_assigned_to_exactly_two_platforms": true,
+    "all_meshes_have_continuous_rigid_translation_swept_aabbs": true,
+    "candidate_base_frames_pass": true,
+    "candidate_rotation_is_proper": true,
+    "insertion_source_assumptions_match_and_translation_is_monotone": true,
+    "platform_mesh_inventory_is_254_each": true,
+    "robot_scene_hash_matches_builder_report": true,
+    "underbody_alignment_passes_with_25_components": true,
+    "underbody_source_aabbs_reconcile_within_2mm": true
+  },
+  "clearance_screen_passes": true,
+  "engineering_release": {
+    "articulated_arm_swing_and_telescopic_extension": "NOT_INCLUDED_IN_CAD_SWEEP",
+    "continuous_rigid_translation_of_static_deployed_mesh_bounds": "SCREENED",
+    "exact_mesh_swept_volume": "NOT_PROVED; AABB_ENVELOPES_ONLY",
+    "loaded_vehicle_lifting_or_physical_operation": "NOT_AUTHORIZED",
+    "status": "NOT_RELEASED",
+    "suspension_floor_tolerances_and_loaded_deflection": "NOT_VALIDATED",
+    "underbody_oem_geometry_and_fitment": "NOT_VALIDATED"
+  },
+  "engineering_status": {
+    "INT-02": "PARTIAL",
+    "MOB-01": "BLOCKED",
+    "P0-02": "PARTIAL",
+    "ROB-01": "PARTIAL",
+    "ROB-02": "BLOCKED",
+    "VEH-04": "BLOCKED"
+  },
+  "limitations": [
+    "The swept envelope is the exact endpoint-union AABB for rigid translation of each mesh with fixed candidate yaw, y and z; it is not the exact swept mesh volume.",
+    "The CAD scene represents a static deployed-state study. Arm swing, telescopic extension/retraction, elevator travel and changing component geometry are not animated in this audit.",
+    "Underbody components remain estimated proxies rather than OEM CAD or surveyed installed geometry.",
+    "Box and ellipsoid refinements use component AABBs; nonpositive results are unresolved candidates, not proof of physical collision.",
+    "No suspension travel, floor unevenness, vehicle load, tyre deformation, elastic deflection, manufacturing tolerance stack or metrology uncertainty is included.",
+    "The candidate mounting frame is inferred from CAD reconciliation and is not a physically surveyed or approved mounting pose."
+  ],
+  "method": {
+    "box_and_ellipsoid": "Swept-AABB to component bounding-AABB distance; conservative lower bound only.",
+    "pair_count": 12700,
+    "sweep": "Each deployed-state mesh AABB is transformed into vehicle coordinates and expanded along the complete monotone longitudinal translation interval. Since yaw, y and z are fixed, endpoint union encloses every intermediate rigidly translated mesh position.",
+    "tube": "Minimum segment-to-swept-AABB distance minus assumed tube radius.",
+    "units": "mm"
+  },
+  "robot_inventory": {
+    "front_meshes": 254,
+    "mesh_count": 508,
+    "mesh_count_by_category": {
+      "base_chassis": 16,
+      "deployed_reach_contact": 48,
+      "drive_transmission": 40,
+      "mecanum_drive": 168,
+      "pivot_elevator": 80,
+      "rails_and_axle_guides": 28,
+      "raised_arm_path": 32,
+      "root_adapters": 8,
+      "yaw_root_hardware": 88
+    },
+    "rear_meshes": 254
+  },
+  "schema_version": "1.0",
+  "scope": "Conservative continuous-translation swept-AABB screen of all 508 deployed-state CAD meshes against 25 aligned underbody proxy components, using the archived two-platform longitudinal insertion path and candidate Rz(pi) frame.",
+  "source_files": {
+    "archived_insertion_scenario": {
+      "path": "simulation/experiments/mission-scenarios/simulate_underbody_insertion_v1.py",
+      "sha256": "250357b135c783f65616ffe9583732ce2cfd79fc6029ea4ead69cc30fdf10729"
+    },
+    "candidate_base_frames": {
+      "path": "cad/reports/vehicle/dual_platform_base_frames_v1.json",
+      "sha256": "96cbc1461346d6de9ef14ea500ff447b7d2281c6befa2c7a1e55a9ee852f2c6e"
+    },
+    "robot_build_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_reach_integration_study_v2.json",
+      "sha256": "9afabff6a5e3afa8706839d606bd3192d803993a18128375c3807c157a37629a"
+    },
+    "robot_scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_reach_integration_study_v2.blend",
+      "sha256": "a1039884df0bfe76b8946856c28b52168c95487476d85f0544f2e82a0f1197e0"
+    },
+    "underbody_alignment": {
+      "path": "cad/reports/robot/underbody_component_coordinate_alignment_v2.json",
+      "sha256": "9008c77e66b0e5731eaf04f1cd1a6b17b6a4e4b030fb283400e945a86e006af6"
+    },
+    "underbody_components": {
+      "path": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+      "sha256": "e7282cbacb987c3bf0722cc27566198b5105b68b2fc22b8cc66d8715bda81589"
+    }
+  },
+  "status": "CONTINUOUS_RIGID_TRANSLATION_SWEPT_AABB_SCREEN_PASSES_PROXY_ENVELOPES",
+  "summary": {
+    "closest_pairs": [
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 0.934278,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 2.976879,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "root_adapters",
+        "clearance_lower_bound_mm": 4.50001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "root_adapters",
+        "clearance_lower_bound_mm": 4.50001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 5.136163,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "root_adapters",
+        "clearance_lower_bound_mm": 5.597977,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 5.971614,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 6.121236,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 6.127466,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 6.500017,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 6.510488,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "root_adapters",
+        "clearance_lower_bound_mm": 6.610016,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 7.000008,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 7.000008,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 7.375647,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 7.610063,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 8.5,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 8.5,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 12.419747,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "root_adapters",
+        "clearance_lower_bound_mm": 12.49654,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 12.500016,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 13.000005,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_SPINDLE_AXIAL_COLLAR_UPPER | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 13.000005,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_SPINDLE_AXIAL_COLLAR_UPPER | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 13.382127,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_HOUSING_BODY | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_OUTER_RACE_UPPER | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_INNER_RACE_UPPER | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_HOUSING_BODY | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_OUTER_RACE_UPPER | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 14.000007,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_INNER_RACE_UPPER | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 14.75647,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 15.164035,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 15.571014,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_A | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 16.000001,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_UPPER_STOP_COLLAR_B | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 16.122302,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "clearance_lower_bound_mm": 17.139317,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 17.311625,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 17.311625,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_LEAD_SCREW_D12_PROXY | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "clearance_lower_bound_mm": 17.812091,
+        "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 18.0,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_OUTER_SPACER | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 18.0,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_INNER_SPACER | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 18.0,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_OUTER_SPACER | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "clearance_lower_bound_mm": 18.0,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "YAW_BEARING_INNER_SPACER | Rear | sx-1 sy+1",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 18.000005,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy-1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "pivot_elevator",
+        "clearance_lower_bound_mm": 18.000005,
+        "method": "SWEPT_AABB_TO_COMPONENT_BOUNDING_AABB_LOWER_BOUND",
+        "part": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx+1 sy+1",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      }
+    ],
+    "minimum_by_robot_category": {
+      "base_chassis": {
+        "clearance_lower_bound_mm": 95.389342,
+        "part": "Front_Compact_v2_Base_01",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "deployed_reach_contact": {
+        "clearance_lower_bound_mm": 0.934278,
+        "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+        "platform": "Front",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      "drive_transmission": {
+        "clearance_lower_bound_mm": 64.999937,
+        "part": "DRIVE_WHEEL_RING | Front | 23",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "mecanum_drive": {
+        "clearance_lower_bound_mm": 62.99997,
+        "part": "MECANUM_SIDE_PLATE | Front | rear_left | LEFT",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "pivot_elevator": {
+        "clearance_lower_bound_mm": 16.000001,
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx+1 sy-1",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "rails_and_axle_guides": {
+        "clearance_lower_bound_mm": 84.440087,
+        "part": "RAIL_TOP_ACCESS_COVER | Front | 1",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "raised_arm_path": {
+        "clearance_lower_bound_mm": 6.500017,
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "platform": "Front",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      "root_adapters": {
+        "clearance_lower_bound_mm": 4.50001,
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "underbody_component": "rear_muffler"
+      },
+      "yaw_root_hardware": {
+        "clearance_lower_bound_mm": 7.000008,
+        "part": "YAW_ROTATING_SPINDLE_D10 | Rear | sx-1 sy-1",
+        "platform": "Rear",
+        "underbody_component": "rear_muffler"
+      }
+    },
+    "minimum_pair": {
+      "category": "deployed_reach_contact",
+      "clearance_lower_bound_mm": 0.934278,
+      "method": "CONTINUOUS_TRANSLATION_SWEPT_AABB_TO_TUBE_CENTERLINE_MINUS_RADIUS",
+      "part": "ARM_REACH_TELESCOPIC_SLIDER | Front | sx-1 sy+1",
+      "platform": "Front",
+      "shape": "tube",
+      "underbody_component": "front_right_lower_arm_outer"
+    },
+    "minimum_swept_aabb_clearance_lower_bound_mm": 0.934278,
+    "pair_count": 12700,
+    "unresolved_nonpositive_lower_bound_count": 0,
+    "unresolved_pairs": [],
+    "unresolved_pairs_truncated": false
+  },
+  "trajectory": {
+    "duration_s": 12.0,
+    "front_target_x_m": 8.51,
+    "front_translation_range_m": [
+      0.0,
+      1.3900000000000006
+    ],
+    "monotonicity_samples": 1201,
+    "path": "Archived smoothstep longitudinal translation; fixed y, z and candidate yaw.",
+    "rear_target_x_m": 5.79,
+    "rear_translation_range_m": [
+      -1.3899999999999997,
+      0.0
+    ],
+    "vehicle_reference_x_m": 7.15
+  },
+  "underbody_inventory": {
+    "component_count": 25,
+    "shape_counts": {
+      "box": 6,
+      "ellipsoid": 4,
+      "tube": 15
+    },
+    "source_alignment_max_residual_m": 2.220446049250313e-16
+  }
+}

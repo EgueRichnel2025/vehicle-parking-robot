@@ -1,0 +1,46 @@
+{
+  "audit": "compact_v2_mecanum_nine_lobe_clamp_cap_raised_pivot_arm_integration_candidate_v1",
+  "status": "RAISED_PIVOT_ARM_PATH_IMPORTED_VALIDATION_PENDING",
+  "source_cap_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_nine_lobe_clamp_cap_candidate_v1.blend",
+  "source_arm_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_pivot_lift_arm_path_study_v1.blend",
+  "output_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_nine_lobe_clamp_cap_raised_pivot_arm_integration_candidate_v1.blend",
+  "counts": {
+    "caps": 16,
+    "monoblocks": 16,
+    "raised_arm_meshes": 32,
+    "raised_pivot_datums": 8,
+    "legacy_hidden_arm_meshes": 24,
+    "raised_animated_meshes_and_datums": 40
+  },
+  "arm_path": {
+    "source_study": "compact_v2_mecanum_pivot_lift_arm_path_study_v1",
+    "frame_range": [
+      1,
+      181
+    ],
+    "pivot_lift_stroke_mm": 47.0,
+    "motion_sequence": "folded-low / raise-pivot / swing-high / telescope / pad-contact / recover / retract / swing-high / lower",
+    "arm_parts_per_corner": [
+      "outer beam",
+      "telescopic slide",
+      "sidewall pad",
+      "tip-drop carriage"
+    ]
+  },
+  "interpretation": [
+    "The original low-pivot arm proxies are retained but hidden as comparison references; they are not the active path in this candidate scene.",
+    "The raised-pivot arm collection is imported from the later 181-frame kinematic study with its animation actions preserved.",
+    "The Mecanum and cap geometry is not modified by this scene integration.",
+    "This builder only assembles existing geometry proxies. Dynamic clearance validation must be run after reopening the saved scene.",
+    "The pivot-lift mechanism remains abstract and is not a physical guide, actuator, lock or rated support.",
+    "No structural, loaded-motion or manufacturing release is authorized."
+  ],
+  "authorizations": {
+    "pivot_lift_hardware_selected": false,
+    "arm_structure_validated": false,
+    "cap_fastener_selected": false,
+    "loaded_motion_authorized": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false
+  }
+}

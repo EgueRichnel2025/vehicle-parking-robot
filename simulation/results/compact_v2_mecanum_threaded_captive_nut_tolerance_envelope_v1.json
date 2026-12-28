@@ -1,0 +1,183 @@
+{
+  "audit": "compact_v2_mecanum_threaded_captive_nut_tolerance_envelope_v1",
+  "status": "PROVISIONAL_THREAD_AND_CAPTURE_TOLERANCE_ENVELOPE_SCREEN_GEOMETRY_ONLY",
+  "inputs": {
+    "pocket_across_flats_plus_minus_mm": 0.02,
+    "nut_across_flats_plus_minus_mm": 0.02,
+    "monoblock_pocket_depth_plus_minus_mm": 0.01,
+    "cap_seat_depth_plus_minus_mm": 0.01,
+    "nut_thickness_plus_minus_mm": 0.02,
+    "nominal_nut_af_mm": 5.3,
+    "nominal_nut_thickness_mm": 2.4,
+    "nominal_monoblock_depth_mm": 2.0,
+    "nominal_cap_seat_depth_mm": 0.5,
+    "proposed_process_capability_confirmed": false,
+    "tolerances_are_design_targets_not_selected_manufacturing_limits": true
+  },
+  "hex_fit_comparison": [
+    {
+      "candidate": "V3_AF5P5",
+      "source_validation_report": "simulation/results/compact_v2_mecanum_outboard_drive_threaded_captive_nut_candidate_v3_validation.json",
+      "nominal_pocket_across_flats_mm": 5.5,
+      "nominal_nut_across_flats_mm": 5.3,
+      "nominal_total_af_clearance_mm": 0.2,
+      "nominal_clearance_per_flat_mm": 0.1,
+      "pocket_af_range_mm": [
+        5.48,
+        5.52
+      ],
+      "nut_af_range_mm": [
+        5.28,
+        5.32
+      ],
+      "worst_case_total_af_clearance_range_mm": [
+        0.16,
+        0.24
+      ],
+      "worst_case_clearance_per_flat_range_mm": [
+        0.08,
+        0.12
+      ],
+      "guaranteed_noninterfering_across_flats_fit": true,
+      "rigid_hex_total_backlash_range_deg": [
+        6.269376,
+        9.751774
+      ],
+      "interpretation": "Guaranteed positive AF clearance in the provisional independent tolerance box."
+    },
+    {
+      "candidate": "V4_AF5P4",
+      "source_validation_report": "simulation/results/compact_v2_mecanum_outboard_drive_threaded_captive_nut_candidate_v4_validation.json",
+      "nominal_pocket_across_flats_mm": 5.4,
+      "nominal_nut_across_flats_mm": 5.3,
+      "nominal_total_af_clearance_mm": 0.1,
+      "nominal_clearance_per_flat_mm": 0.05,
+      "pocket_af_range_mm": [
+        5.38,
+        5.42
+      ],
+      "nut_af_range_mm": [
+        5.28,
+        5.32
+      ],
+      "worst_case_total_af_clearance_range_mm": [
+        0.06,
+        0.14
+      ],
+      "worst_case_clearance_per_flat_range_mm": [
+        0.03,
+        0.07
+      ],
+      "guaranteed_noninterfering_across_flats_fit": true,
+      "rigid_hex_total_backlash_range_deg": [
+        2.277839,
+        5.492757
+      ],
+      "interpretation": "Guaranteed positive AF clearance in the provisional independent tolerance box."
+    }
+  ],
+  "axial_and_thread_stack": {
+    "monoblock_pocket_depth_nominal_mm": 2.0,
+    "cap_seat_depth_nominal_mm": 0.5,
+    "combined_pocket_depth_nominal_mm": 2.5,
+    "combined_pocket_depth_range_mm": [
+      2.48,
+      2.52
+    ],
+    "nut_thickness_nominal_mm": 2.4,
+    "nut_thickness_range_mm": [
+      2.38,
+      2.42
+    ],
+    "worst_case_axial_free_clearance_range_mm": [
+      0.06,
+      0.14
+    ],
+    "guaranteed_positive_axial_clearance": true,
+    "thread_designation": "M3x0.5",
+    "thread_tolerance_pair_candidate": "6H/6g",
+    "nominal_thread_engagement_mm": 2.4,
+    "engagement_range_mm": [
+      2.38,
+      2.42
+    ],
+    "pitch_range": [
+      4.76,
+      4.84
+    ],
+    "iso_965_1_2026_group_N_limits_for_M3x0p5_mm": [
+      1.5,
+      4.5
+    ],
+    "all_engagement_cases_in_normal_group_N": true,
+    "scope_note": "Engagement length is the nominal axial thread envelope. Tap lead, entry chamfer, runout and actual full-form thread length are not represented."
+  },
+  "comparison": {
+    "v4_nominal_total_hex_backlash_reduction_percent_vs_v3": 51.634,
+    "v4_minimum_af_clearance_mm": 0.06,
+    "v3_minimum_af_clearance_mm": 0.16
+  },
+  "inspection_plan": [
+    {
+      "feature": "Captive nut and pocket across flats",
+      "proposed_check": "Measure across flats at multiple orientations with calibrated micrometer/CMM; inspect burrs and corner breaks.",
+      "acceptance_basis": "Use the drawing's explicit limit dimensions, derived from the selected process after supplier capability confirmation."
+    },
+    {
+      "feature": "Combined nut-pocket depth",
+      "proposed_check": "Measure monoblock pocket and cap seat depths from their defined mating-face datums; record both components and the stack.",
+      "acceptance_basis": "Provisional \u00b10.01 mm per depth component; verify stack clearance remains positive."
+    },
+    {
+      "feature": "Captive-nut thickness",
+      "proposed_check": "Measure each insert thickness with calibrated micrometer; record maximum and minimum.",
+      "acceptance_basis": "Provisional 2.40 \u00b10.02 mm target, subject to supplier process capability."
+    },
+    {
+      "feature": "Internal M3x0.5 thread",
+      "proposed_check": "Use calibrated GO/NO-GO plug gauges for the selected internal thread class.",
+      "acceptance_basis": "6H candidate under ISO 965-2:2024; actual gauge limits must be derived from the purchased standard and released drawing."
+    },
+    {
+      "feature": "External M3x0.5 thread",
+      "proposed_check": "Use calibrated GO/NO-GO ring gauges for the selected external thread class.",
+      "acceptance_basis": "6g candidate under ISO 965-2:2024; actual gauge limits must be derived from the purchased standard and released drawing."
+    }
+  ],
+  "limitations": [
+    "The \u00b10.02 / \u00b10.01 mm values are proposed sensitivity targets only. No shop, machining process, inspection capability or cost has been confirmed.",
+    "Across-flats tolerance is applied as independent symmetric dimensional variation; corner radii, coatings, burrs, orientation error and elastic deformation are excluded.",
+    "The rigid regular-hex backlash model estimates first contact only. It is not anti-rotation torque capacity or wall-bearing strength.",
+    "The axial stack is worst-case arithmetic using independent variations; cap/monoblock clamp closure, preload, deformation and assembly sequence are not simulated.",
+    "6H/6g class labels are proposed drawing callouts, not proof of gauge acceptance; the actual thread helix and flank geometry remain absent from CAD.",
+    "The 2.4 mm engagement is a geometric envelope. Effective full-form thread length can be lower due to tap lead, entry chamfer and runout.",
+    "No material, strength class, preload, torque, thread stripping capacity, fatigue or joint load capacity is selected or validated.",
+    "The V3 and V4 source validations are geometry-only and do not authorize structural or manufacturing release."
+  ],
+  "authorizations": {
+    "tolerance_class_selected": false,
+    "manufacturing_process_confirmed": false,
+    "thread_gauge_acceptance_validated": false,
+    "anti_rotation_torque_capacity_validated": false,
+    "thread_strength_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false
+  },
+  "references": [
+    {
+      "reference": "ISO 965-2:2024",
+      "use": "Standard defines limits of sizes and contains tolerance classes 6H and 6g for M1.6 to M100.",
+      "url": "https://www.iso.org/standard/87890.html"
+    },
+    {
+      "reference": "ISO 965-1:2026",
+      "use": "Current tolerance-system edition; Table 6 classifies thread engagement length groups. For M3x0.5, normal group N spans >1.5 mm to 4.5 mm.",
+      "url": "https://www.iso.org/standard/87889.html"
+    },
+    {
+      "reference": "Tissenbach metric thread data",
+      "use": "Basic M3x0.5 reference sizes: pitch 0.5 mm, external root 2.387 mm and recommended tap drill 2.5 mm.",
+      "url": "https://www.tissenbach.com/en/tools/threads"
+    }
+  ]
+}
