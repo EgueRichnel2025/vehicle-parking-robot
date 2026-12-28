@@ -2959,3 +2959,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Les cinq CSV historiques TR24x5 régénérés automatiquement par des tests ont été restaurés à leurs versions suivies. Ils ne sont pas inclus dans cette série de commits.
 - `git diff --check` a été exécuté sur les mises à jour de registre et de journal ; aucune scène source MJCF n'a été modifiée.
 - La régression est logicielle uniquement : la trajectoire de parking est cinématique (poses prescrites) et ne constitue pas un essai de dynamique, de direction réelle ou de stationnement physique.
+
+
+## 2026-12-28 — Reset et rejeu déterministe du stationnement lent (ENV-09)
+
+- Ajout de `simulation/experiments/parking/replay_tight_bay_parking_maneuver_v1.py` : deux appels indépendants à `run_scenario()`, chacun rechargeant un `MjModel` et allouant un `MjData` neufs ; sorties isolées dans `pass_01` et `pass_02`.
+- Campagne nominale à 0,05 s : deux passages de 1 536 états et 76,731587759 s chacun. Les deux scénarios passent leurs contrôles internes ; les huit contrôles de rejeu passent également.
+- Les SHA-256 du résumé JSON, de la trajectoire CSV et du rendu PNG sont identiques entre passages. Hash MJCF source avant/après : `ecf49a4ff21f9afbebe20846dbfabe0302f6e77b8036bc44eda768e6e0bb9ca1`.
+- Tests `tests/test_tight_bay_parking_replay_v1.py` : 2 passed in 5,00 s. Vérification du maintien de la scène source et d'un fichier utilisateur indépendant.
+- Documentation : `docs/parking/tight-bay-parking-replay-v1.md`; rapport ENV-08 lié et registre mis à jour : `ENV-09` passe à `DONE`, `ENV-08` reste `PARTIAL`.
+- Limites : rejeu déterministe logiciel d'une trajectoire cinématique avec poses prescrites et collisions échantillonnées ; aucune dynamique, direction, commande, CCD ni validation physique/sûreté n'est démontrée.

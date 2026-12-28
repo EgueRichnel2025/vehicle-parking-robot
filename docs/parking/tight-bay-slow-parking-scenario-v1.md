@@ -85,4 +85,4 @@ SHA-256 du MJCF source avant et après l'expérience : `ecf49a4ff21f9afbebe20846
 - Le SAT est un test de séparation de rectangles ; les géométries et véhicules voisins restent paramétriques.
 - Aucune manœuvre physique, donnée de capteur réel ni validation de sûreté n'a été effectuée.
 
-**Décision :** le scénario cinématique de stationnement lent et son écran de contact géométrique sont reproductibles. `ENV-08` reste `PARTIAL` jusqu'à l'ajout d'un modèle dynamique de direction/véhicule, d'un contrôleur suivi et de validations avec paramètres réels. `ENV-09` (reset/rejouer) reste `TODO`.
+**Décision :** le scénario cinématique de stationnement lent et son écran de contact géométrique sont reproductibles. `ENV-08` reste `PARTIAL` jusqu'à l'ajout d'un modèle dynamique de direction/véhicule, d'un contrôleur suivi et de validations avec paramètres réels. Le reset/rejeu logiciel à deux passages comparables (`ENV-09`) est terminé ; voir `tight-bay-parking-replay-v1.md`.
