@@ -2988,3 +2988,13 @@ Répertoire : `assets/references/underbody_photos/`.
 - Tests `tests/test_cad_stl_mujoco_pipeline_v1.py` : 2 passed in 5,61s après configuration du framebuffer offscreen. La géométrie importée est strictement visuelle (collision désactivée).
 - Rapport et rendu archivés dans `simulation/results/cad_to_mujoco_bridge_v1/`; documentation `docs/software/architecture/cad-mujoco-python-render-pipeline-v1.md`.
 - `P0-04` passe à `PARTIAL` : l'import STL → MJCF → RGB est prouvé, mais glTF générique, validation complète des axes, séparation des maillages de collision et export inverse restent à faire. Aucun essai mécanique ou physique.
+
+
+## 2026-12-28 — Architecture système des deux plateformes (P0-02)
+
+- Réconcilié le cahier fonctionnel, la décision de levage Compact V2, l'audit CAO de complétude, l'audit de synchronisation de présentation, le layout historique quatre modules, les architectures logicielles et les contrats hardware.
+- Nouveau document `docs/decisions/dual-platform-system-architecture-baseline-v1.md` : fixe le schéma fonctionnel de deux bases avant/arrière, la supervision de mission commune, les contrôleurs locaux, la surveillance de synchronisation, les quatre chaînes de levage par base comme objectif de layout, et les limites réelles de preuve.
+- Clarifié la distinction : bras latéral à pivot relevable/télescopage = famille de levage de travail géométrique ; Mecanum en X = candidat de mobilité non libéré ; TR24×5 = banc/alternative distincte.
+- Point de cohérence important : l'audit de présentation CAO place Front à X=−1360 mm et Rear à X=+1360 mm, alors que le layout historique quatre modules place l'avant à +1360 mm et l'arrière à −1360 mm. La convention `map +X avant` ne résout pas l'écart de repère natif ; mapping explicite requis avant fusion.
+- ROB-02 reste BLOCKED : le candidat Mecanum garde des flasques à rayon 47,0 mm contre 44,2 mm pour l'enveloppe galets ; surface de contact non démontrée. L'assemblage détaillé reste incomplet (V5 un coin détaillé), P1 reste sans métrologie physique (0/17 observations) ni charges approuvées (0/6 gates V5 satisfaites).
+- `P0-02` passe à `PARTIAL` : l'architecture fonctionnelle/système est documentée, mais l'architecture mécanique exacte, les repères et interfaces physiques ne sont pas confirmés.
