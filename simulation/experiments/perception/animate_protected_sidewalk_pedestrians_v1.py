@@ -398,6 +398,33 @@ def capture_animation(output_dir: Path, *, width: int = IMAGE_WIDTH,
     finally:
         renderer.close()
 
+    animation_files = {}
+    for camera_name in CAMERAS:
+        camera_samples = [sample for sample in samples if sample["camera_name"] == camera_name]
+        camera_samples.sort(key=lambda sample: sample["time_s"])
+        frames = [Image.open(output_dir / sample["rgb_file"]).convert("RGB")
+                  for sample in camera_samples]
+        durations_ms = []
+        for index, sample in enumerate(camera_samples):
+            if index + 1 < len(camera_samples):
+                interval_s = camera_samples[index + 1]["time_s"] - sample["time_s"]
+            else:
+                interval_s = camera_samples[-1]["time_s"] - camera_samples[-2]["time_s"]
+            durations_ms.append(max(250, int(round(interval_s * 300.0))))
+        gif_name = f"pedestrians_{camera_name.lower()}_v1.gif"
+        frames[0].save(
+            output_dir / gif_name,
+            save_all=True,
+            append_images=frames[1:],
+            duration=durations_ms,
+            loop=0,
+            disposal=2,
+            optimize=True,
+        )
+        for frame in frames:
+            frame.close()
+        animation_files[camera_name] = gif_name
+
     csv_path = output_dir / "pedestrian_trajectory_v1.csv"
     if not trajectory_rows:
         raise RuntimeError("no pedestrian trajectory rows were generated")
@@ -444,6 +471,7 @@ def capture_animation(output_dir: Path, *, width: int = IMAGE_WIDTH,
         "sample_count": len(samples),
         "samples": samples,
         "trajectory_csv": csv_path.name,
+        "animations": animation_files,
         "limitations": [
             "Pedestrians are moved as whole-body mocap placeholders; their limbs do not articulate and no gait/foot-ground contact is modelled.",
             "Mocap snapshots call mj_forward without advancing physical time or collision response.",

@@ -25,6 +25,11 @@ def test_mujoco_pedestrian_animation_exports_distinct_instances_and_preserves_so
     assert len(list(tmp_path.glob("*_rgb.png"))) == 16
     assert len(list(tmp_path.glob("*_semantic.png"))) == 16
     assert len(list(tmp_path.glob("*_pedestrian_instances.png"))) == 16
+    assert set(manifest["animations"]) == {"CAM_TOP", "CAM_MAIN"}
+    for gif_name in manifest["animations"].values():
+        with Image.open(tmp_path / gif_name) as gif:
+            assert gif.is_animated
+            assert gif.n_frames == 8
     assert not list(SOURCE_SCENE.parent.glob(".pedestrian_motion_*.xml"))
 
     articulated_motion_detected = False
