@@ -3038,3 +3038,14 @@ Répertoire : `assets/references/underbody_photos/`.
 - L'audit a identifié une intersection de 0,17 m entre l'ancien trottoir sud et l'enveloppe de la rangée sud. Le trottoir a été déplacé à Y=−10,62 m, enveloppe [−11,34 ; −9,90] m ; la limite des places est −9,80 m, soit une séparation positive de 0,10 m. Les bancs/corbeilles restent dans la zone de marche. Le plan A3 est régénéré.
 - Audit `simulation/experiments/scenes/audit_parking_markings_and_pedestrian_zones_v1.py` et test `tests/test_parking_markings_and_pedestrian_zones_v1.py` ajoutés ; l'audit enregistre les hashes d'entrée et les masques de collision.
 - `ENV-02` passe à `DONE` pour la disposition statique, les marquages et les zones piétonnes de la scène ; aucune conformité réglementaire, métrologie terrain, perception robot ou validation comportementale n'est revendiquée. `ENV-06` reste PARTIAL.
+
+
+## 2026-12-28 — Régression complète après ENV-02
+
+- Environnement : `/home/richnel/.venvs/vehicle-parking-robot-mujoco`, Python 3.14.4, MuJoCo 4.1.0, pytest 9.0.2, rendu `MUJOCO_GL=egl`.
+- Commande : `MUJOCO_GL=egl python -m pytest -q tests`.
+- Résultat : **2 510 passed in 30,87 s**, exit code 0.
+- Campagne ciblée parking/piétons/variantes/plan/manœuvre : **43 passed**, sans avertissement.
+- Audits machine-readable : parking scène **24/24**, plan de masse **8/8**, marquages et zones piétonnes **17/17**.
+- `git diff --check` réussi. Cinq CSV historiques TR24×5 régénérés par la suite ont été restaurés vers leurs versions suivies ; aucun artefact historique n'est modifié.
+- Les six blocs anglais répétés que le constructeur de scène ajoutait au journal ont été retirés ; le constructeur ne modifie désormais plus le journal lors de la génération.
