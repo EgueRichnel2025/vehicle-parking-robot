@@ -1,0 +1,3433 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "active_516_mesh_inventory_matches_expected_categories": true,
+    "all_12900_final_pair_records_reconciled": true,
+    "all_24_raised_path_meshes_have_181_frame_animation": true,
+    "all_active_meshes_classified_and_sampled": true,
+    "all_eight_telescopes_match_96_plus_190_mm_keyframe_law": true,
+    "all_insertion_pairs_screened": true,
+    "candidate_base_frames_and_underbody_alignment_pass": true,
+    "deployed_rotor_yaw_matches_recovered_90_degree_endpoints": true,
+    "eight_rotor_and_eight_yoke_modules_found": true,
+    "every_negative_exact_bound_received_adaptive_interval_refinement": true,
+    "every_nonpositive_tube_aabb_interval_received_exact_bvh_refinement": true,
+    "exact_tube_centreline_sampling_spacing_at_most_1mm_half_step": true,
+    "synchronized_deployment_intervals_screened": true,
+    "two_stage_scene_hash_matches_builder_report": true
+  },
+  "clearance_screen_passes": true,
+  "engineering_release": {
+    "contact_shoe_following_stage2": "NOT_MODELLED; SOURCE_HIERARCHY_PARENTS_CONTACT_MESHES_TO_ROTOR",
+    "exact_mesh_swept_volume": "NOT_PROVED; SWEPT_AABB_FOR_ALL_PAIRS_WITH_EXACT_MESH_BVH_REFINEMENT_ONLY_FOR_NONPOSITIVE_TUBE_CANDIDATE_INTERVALS",
+    "loaded_vehicle_lifting_or_physical_operation": "NOT_AUTHORIZED",
+    "status": "NOT_RELEASED",
+    "suspension_floor_tolerance_and_loaded_deflection": "NOT_VALIDATED",
+    "time_correlated_insertion_and_articulated_proxy_motion": "SCREENED",
+    "underbody_oem_geometry_and_fitment": "NOT_VALIDATED"
+  },
+  "engineering_status": {
+    "INT-02": "PARTIAL",
+    "MOB-01": "BLOCKED",
+    "P0-02": "PARTIAL",
+    "ROB-01": "PARTIAL",
+    "ROB-02": "BLOCKED",
+    "VEH-04": "BLOCKED"
+  },
+  "limitations": [
+    "The cycle uses the existing linear keyframe laws as a kinematic candidate, not actuator dynamics or a closed-loop controller.",
+    "All 12,900 unique pairs use interval swept-AABB bounds; intervals with nonpositive AABB lower bounds against tube obstacles are refined using Blender BVH nearest-surface queries to the sampled tube centreline, subtracting half the centreline sample spacing, tube radius and half-interval point-path bound. This is not a complete exact mesh swept-volume or mesh-mesh Boolean calculation.",
+    "The telescope is a separate packaging candidate variant; its actuator, bearing/liner design, stage retention, anti-rotation and loaded motion are not qualified.",
+    "The 32 V6 tyre-contact meshes are parented to the rotor rather than stage 2 in the source hierarchy. This audit preserves that hierarchy; the intended axial follow motion and mechanical coupling to stage 2 are not modelled or validated.",
+    "The 25 underbody components are estimated proxies, not OEM CAD or surveyed installed surfaces.",
+    "No suspension travel, floor irregularity, tyre deformation, vehicle load, elastic deflection, manufacturing tolerance stack or metrology uncertainty is included."
+  ],
+  "motion_models": {
+    "deployment_phase": {
+      "frames": [
+        1,
+        241
+      ],
+      "intervals": 2400,
+      "pivot_elevator_stroke_mm": 47.0,
+      "pivot_yaw": "0 to signed 90 degrees and return, from the source pose law",
+      "stage1_stroke_mm": 96.0,
+      "stage2_absolute_stroke_mm": 286.0,
+      "stage2_relative_stroke_mm": 190.0,
+      "stage_keyframes": [
+        1,
+        61,
+        121,
+        181,
+        241
+      ],
+      "stage_offsets_by_module_mm": {
+        "('Front', -1, -1)": [
+          [
+            2e-06,
+            2e-06
+          ],
+          [
+            95.999993,
+            2e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            2e-06
+          ],
+          [
+            2e-06,
+            2e-06
+          ]
+        ],
+        "('Front', -1, 1)": [
+          [
+            2e-06,
+            2e-06
+          ],
+          [
+            95.999993,
+            2e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            2e-06
+          ],
+          [
+            2e-06,
+            2e-06
+          ]
+        ],
+        "('Front', 1, -1)": [
+          [
+            1e-06,
+            1e-06
+          ],
+          [
+            95.999993,
+            1e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            1e-06
+          ],
+          [
+            1e-06,
+            1e-06
+          ]
+        ],
+        "('Front', 1, 1)": [
+          [
+            1e-06,
+            1e-06
+          ],
+          [
+            95.999993,
+            1e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            1e-06
+          ],
+          [
+            1e-06,
+            1e-06
+          ]
+        ],
+        "('Rear', -1, -1)": [
+          [
+            -1e-06,
+            -1e-06
+          ],
+          [
+            95.999993,
+            -1e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            -1e-06
+          ],
+          [
+            -1e-06,
+            -1e-06
+          ]
+        ],
+        "('Rear', -1, 1)": [
+          [
+            -1e-06,
+            -1e-06
+          ],
+          [
+            95.999993,
+            -1e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            -1e-06
+          ],
+          [
+            -1e-06,
+            -1e-06
+          ]
+        ],
+        "('Rear', 1, -1)": [
+          [
+            -2e-06,
+            -2e-06
+          ],
+          [
+            95.999993,
+            -2e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            -2e-06
+          ],
+          [
+            -2e-06,
+            -2e-06
+          ]
+        ],
+        "('Rear', 1, 1)": [
+          [
+            -2e-06,
+            -2e-06
+          ],
+          [
+            95.999993,
+            -2e-06
+          ],
+          [
+            95.999993,
+            286.000013
+          ],
+          [
+            95.999993,
+            -2e-06
+          ],
+          [
+            -2e-06,
+            -2e-06
+          ]
+        ]
+      }
+    },
+    "insertion_phase": {
+      "arm_configuration": "stowed yaw, lowered pivot elevator, telescope retracted",
+      "platform_translation_vehicle_x_mm": {
+        "Front": [
+          0.0,
+          1390.0
+        ],
+        "Rear": [
+          -1390.0,
+          0.0
+        ]
+      }
+    },
+    "interval_bound": "For rotor descendants: r_pivot*|delta_yaw_rad| + local_corner_motion + |delta_lift|. For yoke descendants: local_corner_motion + |delta_lift|. For independent animated path objects: translation + max_radius*shortest_quaternion_angle + half-diagonal scale change. Quaternion angles are sign-invariant (q and -q are treated as the same orientation). Half of the path bound inflates the endpoint AABB union."
+  },
+  "robot_inventory": {
+    "contact_shoe_meshes_parented_to_rotor_not_stage2": 32,
+    "independently_animated_raised_path_meshes": 24,
+    "mesh_count": 516,
+    "mesh_count_by_category": {
+      "base_chassis": 16,
+      "deployed_reach_contact": 40,
+      "drive_transmission": 40,
+      "mecanum_drive": 168,
+      "pivot_elevator": 80,
+      "rails_and_axle_guides": 28,
+      "raised_arm_path": 32,
+      "root_adapters": 8,
+      "two_stage_telescopic": 16,
+      "yaw_root_hardware": 88
+    },
+    "rotor_descendant_meshes": 120,
+    "yoke_descendant_meshes": 48
+  },
+  "schema_version": "1.0",
+  "scope": "Two-phase, time-correlated conservative continuous interval screen of the active two-platform two-stage CAD candidate: full platform insertion while arms are stowed, followed by the 241-frame pivot yaw/lift and two-stage telescope deployment/retraction at the final axle positions.",
+  "screen_assessment": {
+    "all_proxy_pair_lower_bounds_strictly_positive": true,
+    "minimum_lower_bound_is_acceptable_design_margin": false,
+    "minimum_lower_bound_mm": 1.1e-05,
+    "warning": "The minimum proxy lower bound is effectively near-contact; it is not an engineering clearance allowance or a release criterion."
+  },
+  "source_files": {
+    "candidate_base_frames": {
+      "path": "cad/reports/vehicle/dual_platform_base_frames_v1.json",
+      "sha256": "96cbc1461346d6de9ef14ea500ff447b7d2281c6befa2c7a1e55a9ee852f2c6e"
+    },
+    "raised_arm_path_builder": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_pivot_lift_arm_path_study_v1.py",
+      "sha256": "e0da05e31679b01a658790dc3b62bef945202ffdc7f89768832d3edb9baaab7d"
+    },
+    "two_stage_builder": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.py",
+      "sha256": "390998530158609cf617820461a4a73ec3c8891865ce7d0ab536fd79913cbd8b"
+    },
+    "two_stage_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.json",
+      "sha256": "2bdd29e9fcfe857fb309179bfd0cfb68577c4aae463ae8b4272466fb2c4880da"
+    },
+    "two_stage_scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_telescopic_retraction_study_v1.blend",
+      "sha256": "56f09d5f6fe30243141206530f4e0f6a47f444396ac966b0c73f8783be295d3e"
+    },
+    "underbody_alignment": {
+      "path": "cad/reports/robot/underbody_component_coordinate_alignment_v2.json",
+      "sha256": "9008c77e66b0e5731eaf04f1cd1a6b17b6a4e4b030fb283400e945a86e006af6"
+    },
+    "underbody_components": {
+      "path": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+      "sha256": "e7282cbacb987c3bf0722cc27566198b5105b68b2fc22b8cc66d8715bda81589"
+    },
+    "yaw_builder": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_yaw_bearing_cartridge_study_v1.py",
+      "sha256": "28b3f9ded6de0e2537ea39144006c3dab0ee8cbe1338a59bdf253d07e011e3a7"
+    }
+  },
+  "status": "SYNCHRONIZED_ARTICULATED_SWEPT_INTERVAL_SCREEN_PASSES_PROXY_ENVELOPES",
+  "summary": {
+    "aabb_nonpositive_tube_interval_candidates": 69,
+    "adaptive_exact_mesh_bvh_refinements": 36,
+    "adaptive_refinement_depth_limit": 4,
+    "adaptive_refinement_rows": [
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.642826,
+        "interval": [
+          166.0,
+          166.1
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.05,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877632,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.823432,
+        "interval": [
+          166.0,
+          166.05
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.025,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 2.938842,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.830086,
+        "interval": [
+          166.05,
+          166.1
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.075,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 2.938871,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.168346,
+        "interval": [
+          166.1,
+          166.2
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797662,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 1.361591,
+        "interval": [
+          166.1,
+          166.15
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.125,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898885,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 1.1988,
+        "interval": [
+          166.15,
+          166.2
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.175,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898855,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.602813,
+        "interval": [
+          166.1,
+          166.2
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877685,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.836488,
+        "interval": [
+          166.1,
+          166.15
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.125,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 2.938852,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.948887,
+        "interval": [
+          166.15,
+          166.2
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.175,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 2.938838,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.506681,
+        "interval": [
+          166.2,
+          166.3
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.25,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797746,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 1.029651,
+        "interval": [
+          166.2,
+          166.25
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.225,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898918,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.88377,
+        "interval": [
+          166.25,
+          166.3
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.275,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898848,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": 0.03658,
+        "interval": [
+          166.2,
+          166.3
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.25,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877739,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.571697,
+        "interval": [
+          166.3,
+          166.4
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.35,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797653,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.876314,
+        "interval": [
+          166.3,
+          166.35
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.325,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898868,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.879096,
+        "interval": [
+          166.35,
+          166.4
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.375,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898854,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.566342,
+        "interval": [
+          166.4,
+          166.5
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.45,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.79768,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.881771,
+        "interval": [
+          166.4,
+          166.45
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.425,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898929,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.884176,
+        "interval": [
+          166.45,
+          166.5
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.475,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898983,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.56243,
+        "interval": [
+          166.5,
+          166.6
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.55,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797732,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.886177,
+        "interval": [
+          166.5,
+          166.55
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.525,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898952,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.887492,
+        "interval": [
+          166.55,
+          166.6
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.575,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898848,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.561452,
+        "interval": [
+          166.6,
+          166.7
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.65,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797652,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.887874,
+        "interval": [
+          166.6,
+          166.65
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.625,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898904,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.88787,
+        "interval": [
+          166.65,
+          166.7
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.675,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898904,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.562317,
+        "interval": [
+          166.7,
+          166.8
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.75,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797728,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.887453,
+        "interval": [
+          166.7,
+          166.75
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.725,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898896,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.886378,
+        "interval": [
+          166.75,
+          166.8
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.775,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.89884,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.566118,
+        "interval": [
+          166.8,
+          166.9
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.85,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797649,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.884372,
+        "interval": [
+          166.8,
+          166.85
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.825,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898971,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.88198,
+        "interval": [
+          166.85,
+          166.9
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.875,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898956,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": -0.344517,
+        "interval": [
+          166.9,
+          167.0
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.95,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797779,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 0.9789,
+        "interval": [
+          166.9,
+          166.95
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.925,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898981,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 2,
+        "gap_mm": 1.281638,
+        "interval": [
+          166.95,
+          167.0
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.975,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 2.898843,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.249857,
+        "depth": 1,
+        "gap_mm": 0.663524,
+        "interval": [
+          167.0,
+          167.1
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.05,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797906,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.249952,
+        "depth": 1,
+        "gap_mm": 0.402169,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.95,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.790467,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      }
+    ],
+    "closest_pairs": [
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.1e-05,
+        "interval": [
+          165.9,
+          166.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.1e-05,
+        "interval": [
+          165.9,
+          166.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.1e-05,
+        "interval": [
+          165.9,
+          166.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.1e-05,
+        "interval": [
+          165.9,
+          166.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.001894,
+        "interval": [
+          168.2,
+          168.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.024011,
+        "interval": [
+          14.9,
+          15.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.024061,
+        "interval": [
+          14.9,
+          15.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.026686,
+        "interval": [
+          12.7,
+          12.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.027326,
+        "interval": [
+          49.6,
+          49.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.031059,
+        "interval": [
+          34.6,
+          34.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.03658,
+        "interval": [
+          166.2,
+          166.3
+        ],
+        "method": "ADAPTIVE_EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.038753,
+        "interval": [
+          42.3,
+          42.4
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.038784,
+        "interval": [
+          42.3,
+          42.4
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.045305,
+        "interval": [
+          49.5,
+          49.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.045334,
+        "interval": [
+          49.5,
+          49.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.067492,
+        "interval": [
+          48.0,
+          48.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.082112,
+        "interval": [
+          172.0,
+          172.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.082231,
+        "interval": [
+          172.0,
+          172.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.082919,
+        "interval": [
+          26.4,
+          26.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.105667,
+        "interval": [
+          42.1,
+          42.2
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.111017,
+        "interval": [
+          11.5,
+          11.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.115484,
+        "interval": [
+          26.9,
+          27.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.125354,
+        "interval": [
+          18.1,
+          18.2
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.125356,
+        "interval": [
+          18.1,
+          18.2
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 0.13611,
+        "interval": [
+          40.8,
+          40.9
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.15914,
+        "interval": [
+          48.7,
+          48.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.168947,
+        "interval": [
+          175.4,
+          175.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.18693,
+        "interval": [
+          44.3,
+          44.4
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.187031,
+        "interval": [
+          173.7,
+          173.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.187037,
+        "interval": [
+          173.7,
+          173.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.229665,
+        "interval": [
+          26.6,
+          26.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.253156,
+        "interval": [
+          25.5,
+          25.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.261648,
+        "interval": [
+          165.4,
+          165.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.261648,
+        "interval": [
+          165.4,
+          165.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.263176,
+        "interval": [
+          173.5,
+          173.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.265007,
+        "interval": [
+          10.9,
+          11.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.265007,
+        "interval": [
+          10.9,
+          11.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.265007,
+        "interval": [
+          10.9,
+          11.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.272391,
+        "interval": [
+          44.5,
+          44.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.279215,
+        "interval": [
+          25.7,
+          25.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.367395,
+        "interval": [
+          26.7,
+          26.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.367455,
+        "interval": [
+          26.7,
+          26.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.38679,
+        "interval": [
+          171.1,
+          171.2
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.423487,
+        "interval": [
+          25.7,
+          25.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.448633,
+        "interval": [
+          49.7,
+          49.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.648511,
+        "interval": [
+          29.6,
+          29.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.657491,
+        "interval": [
+          23.4,
+          23.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.657521,
+        "interval": [
+          23.4,
+          23.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.663905,
+        "interval": [
+          174.2,
+          174.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.663926,
+        "interval": [
+          172.0,
+          172.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 0.862904,
+        "interval": [
+          167.0,
+          167.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.888592,
+        "interval": [
+          48.9,
+          49.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.888644,
+        "interval": [
+          45.9,
+          46.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.917015,
+        "interval": [
+          43.6,
+          43.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "gap_mm": 0.926357,
+        "interval": [
+          43.6,
+          43.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.963975,
+        "interval": [
+          29.6,
+          29.7
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 0.964044,
+        "interval": [
+          31.8,
+          31.9
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_inner"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.061106,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.061155,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.325279,
+        "interval": [
+          170.2,
+          170.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.325316,
+        "interval": [
+          170.2,
+          170.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.825535,
+        "interval": [
+          169.5,
+          169.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 1.825535,
+        "interval": [
+          169.5,
+          169.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_right_rail"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 2.711941,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 2.712,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "exhaust_front_pipe"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 3.061109,
+        "interval": [
+          175.5,
+          175.6
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 3.101095,
+        "interval": [
+          175.0,
+          175.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "gap_mm": 3.530008,
+        "interval": [
+          176.0,
+          176.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "yaw_root_hardware",
+        "gap_mm": 3.530008,
+        "interval": [
+          176.0,
+          176.1
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 3.663905,
+        "interval": [
+          170.9,
+          171.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 3.862898,
+        "interval": [
+          173.7,
+          173.8
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "ellipsoid",
+        "underbody_component": "rear_muffler"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 4.104683,
+        "interval": [
+          175.2,
+          175.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "rear_torsion_beam"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 4.104717,
+        "interval": [
+          174.2,
+          174.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "rear_torsion_beam"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 4.272928,
+        "interval": [
+          174.8,
+          174.9
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "rear_torsion_beam"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 4.272939,
+        "interval": [
+          174.8,
+          174.9
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "rear_torsion_beam"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 4.297198,
+        "interval": [
+          173.2,
+          173.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      },
+      {
+        "category": "root_adapters",
+        "gap_mm": 4.531043,
+        "interval": [
+          168.9,
+          169.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "box",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 5.10114,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "gap_mm": 5.101178,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "gap_mm": 5.104659,
+        "interval": [
+          174.2,
+          174.3
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_subframe_center_brace"
+      }
+    ],
+    "deployment_interval_pair_evaluations": 11520000,
+    "deployment_intervals": 2400,
+    "exact_mesh_bvh_coarse_refinements": 69,
+    "exact_mesh_bvh_total_refinements": 105,
+    "exact_mesh_refinement_rows": [
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 31.858873,
+        "interval": [
+          11.0,
+          11.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.05,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.238241,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 23.470399,
+        "interval": [
+          11.0,
+          11.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.05,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238472,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 32.735122,
+        "interval": [
+          11.1,
+          11.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.15,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.23824,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 24.304853,
+        "interval": [
+          11.1,
+          11.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.15,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238472,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 33.614972,
+        "interval": [
+          11.2,
+          11.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.25,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.238255,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 25.147266,
+        "interval": [
+          11.2,
+          11.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.25,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.23849,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 34.498241,
+        "interval": [
+          11.3,
+          11.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.35,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.238308,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 25.99717,
+        "interval": [
+          11.3,
+          11.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.35,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238621,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 35.384819,
+        "interval": [
+          11.4,
+          11.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.45,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.23831,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 26.854344,
+        "interval": [
+          11.4,
+          11.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.45,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238636,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 27.718407,
+        "interval": [
+          11.5,
+          11.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.55,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238576,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 28.585018,
+        "interval": [
+          11.6,
+          11.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.65,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238546,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 29.451467,
+        "interval": [
+          11.7,
+          11.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.75,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238504,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 30.324257,
+        "interval": [
+          11.8,
+          11.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.85,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238513,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 31.203114,
+        "interval": [
+          11.9,
+          12.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 11.95,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238524,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 32.087707,
+        "interval": [
+          12.0,
+          12.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.05,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238636,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 32.97788,
+        "interval": [
+          12.1,
+          12.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.15,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238606,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 33.873338,
+        "interval": [
+          12.2,
+          12.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.25,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238547,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 34.770057,
+        "interval": [
+          12.3,
+          12.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.35,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238517,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 35.666838,
+        "interval": [
+          12.4,
+          12.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.45,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238533,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 36.56859,
+        "interval": [
+          12.5,
+          12.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.55,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.238487,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 37.475041,
+        "interval": [
+          12.6,
+          12.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 12.65,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.23849,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.387476,
+        "interval": [
+          166.0,
+          166.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.05,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877632,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -0.915529,
+        "interval": [
+          166.1,
+          166.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797662,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.346532,
+        "interval": [
+          166.1,
+          166.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877685,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.253097,
+        "interval": [
+          166.2,
+          166.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.25,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797746,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -0.710119,
+        "interval": [
+          166.2,
+          166.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.25,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877739,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.309887,
+        "interval": [
+          166.3,
+          166.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.35,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797653,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 0.72725,
+        "interval": [
+          166.3,
+          166.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.35,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877637,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.304972,
+        "interval": [
+          166.4,
+          166.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.45,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.79768,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 2.893278,
+        "interval": [
+          166.4,
+          166.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.45,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877662,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.304435,
+        "interval": [
+          166.5,
+          166.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.55,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797732,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 5.691275,
+        "interval": [
+          166.5,
+          166.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.55,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877701,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.304112,
+        "interval": [
+          166.6,
+          166.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.65,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797652,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 8.995019,
+        "interval": [
+          166.6,
+          166.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.65,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877708,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.304463,
+        "interval": [
+          166.7,
+          166.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.75,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797728,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 12.732864,
+        "interval": [
+          166.7,
+          166.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.75,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877708,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.304979,
+        "interval": [
+          166.8,
+          166.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.85,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797649,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 16.825323,
+        "interval": [
+          166.8,
+          166.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.85,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "path_bound_mm": 5.877632,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -1.091968,
+        "interval": [
+          166.9,
+          167.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 166.95,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797779,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": -0.083734,
+        "interval": [
+          167.0,
+          167.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.05,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797906,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 1.692024,
+        "interval": [
+          167.1,
+          167.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797904,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 4.150221,
+        "interval": [
+          167.2,
+          167.3
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.25,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797685,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 7.170787,
+        "interval": [
+          167.3,
+          167.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.35,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797672,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 10.669265,
+        "interval": [
+          167.4,
+          167.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.45,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.79763,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 14.563119,
+        "interval": [
+          167.5,
+          167.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.55,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797791,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 18.758835,
+        "interval": [
+          167.6,
+          167.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.65,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797672,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 23.211482,
+        "interval": [
+          167.7,
+          167.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.75,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797706,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 27.867682,
+        "interval": [
+          167.8,
+          167.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.85,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797705,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 32.69082,
+        "interval": [
+          167.9,
+          168.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 167.95,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.79765,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 37.648859,
+        "interval": [
+          168.0,
+          168.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 168.05,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.79767,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "two_stage_telescopic",
+        "centreline_sample_spacing_half_mm": 0.997155,
+        "gap_mm": 42.72761,
+        "interval": [
+          168.1,
+          168.2
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 168.15,
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "path_bound_mm": 5.797693,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 43.988345,
+        "interval": [
+          175.3,
+          175.4
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.35,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.822432,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 39.979855,
+        "interval": [
+          175.4,
+          175.5
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.45,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.815332,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 6.436165,
+        "interval": [
+          175.5,
+          175.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.55,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.790586,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 36.053408,
+        "interval": [
+          175.5,
+          175.6
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.55,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.808354,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 4.7009,
+        "interval": [
+          175.6,
+          175.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.65,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.79048,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 32.175396,
+        "interval": [
+          175.6,
+          175.7
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.65,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.801469,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 2.985752,
+        "interval": [
+          175.7,
+          175.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.75,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.790409,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 41.555958,
+        "interval": [
+          175.7,
+          175.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.75,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 5.793828,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 28.326765,
+        "interval": [
+          175.7,
+          175.8
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.75,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.794644,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 1.29993,
+        "interval": [
+          175.8,
+          175.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.85,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.790409,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 37.509638,
+        "interval": [
+          175.8,
+          175.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.85,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 5.786733,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 24.521135,
+        "interval": [
+          175.8,
+          175.9
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.85,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.78779,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "raised_arm_path",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": -0.345247,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.95,
+        "part": "Rear_Arm_-1_1_RAISED_PATH_beam",
+        "path_bound_mm": 2.790467,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 33.531661,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.95,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 5.77997,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 20.775899,
+        "interval": [
+          175.9,
+          176.0
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 175.95,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 5.780698,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 33.932352,
+        "interval": [
+          176.0,
+          176.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 176.05,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "path_bound_mm": 1.416718,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      {
+        "category": "deployed_reach_contact",
+        "centreline_sample_spacing_half_mm": 0.997368,
+        "gap_mm": 21.369593,
+        "interval": [
+          176.0,
+          176.1
+        ],
+        "method": "EXACT_MESH_BVH_TO_SAMPLED_TUBE_CENTRELINE_MINUS_RADIUS_AND_INTERVAL_MOTION_BOUND",
+        "midpoint_time": 176.05,
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "path_bound_mm": 1.416599,
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "shape": "tube",
+        "underbody_component": "center_exhaust_pipe_rear"
+      }
+    ],
+    "insertion_phase_pair_evaluations": 12900,
+    "maximum_centreline_sample_half_spacing_mm": 0.997368,
+    "maximum_interval_point_path_bound_mm": 9.591137,
+    "maximum_interval_point_path_bound_record": {
+      "group": "rotor",
+      "interval": [
+        167.3,
+        167.4
+      ],
+      "part": "Rear_Left_sx-1_Contact_Rubber",
+      "point_path_bound_mm": 9.591137
+    },
+    "minimum_by_robot_category": {
+      "base_chassis": {
+        "clearance_lower_bound_mm": 90.244117,
+        "interval": [
+          1,
+          1
+        ],
+        "part": "Rear_Compact_v2_Base_04",
+        "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+        "platform": "Rear",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      "deployed_reach_contact": {
+        "clearance_lower_bound_mm": 0.026686,
+        "interval": [
+          12.7,
+          12.8
+        ],
+        "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      "drive_transmission": {
+        "clearance_lower_bound_mm": 64.999892,
+        "interval": [
+          1,
+          1
+        ],
+        "part": "DRIVE_WHEEL_RING | Front | 8",
+        "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "mecanum_drive": {
+        "clearance_lower_bound_mm": 62.99997,
+        "interval": [
+          1,
+          1
+        ],
+        "part": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+        "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "pivot_elevator": {
+        "clearance_lower_bound_mm": 16.000001,
+        "interval": [
+          1,
+          1
+        ],
+        "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx-1 sy-1",
+        "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+        "platform": "Front",
+        "underbody_component": "front_engine_sump_guard"
+      },
+      "rails_and_axle_guides": {
+        "clearance_lower_bound_mm": 78.644762,
+        "interval": [
+          1,
+          1
+        ],
+        "part": "RAIL_TOP_ACCESS_COVER | Rear | -1",
+        "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+        "platform": "Rear",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      "raised_arm_path": {
+        "clearance_lower_bound_mm": 0.024011,
+        "interval": [
+          14.9,
+          15.0
+        ],
+        "part": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      "root_adapters": {
+        "clearance_lower_bound_mm": 0.031059,
+        "interval": [
+          34.6,
+          34.7
+        ],
+        "part": "YAW_ARM_ROOT_ADAPTER_PAD | Rear | sx+1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Rear",
+        "underbody_component": "center_exhaust_pipe_rear"
+      },
+      "two_stage_telescopic": {
+        "clearance_lower_bound_mm": 1.1e-05,
+        "interval": [
+          165.9,
+          166.0
+        ],
+        "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "underbody_component": "front_subframe_left_rail"
+      },
+      "yaw_root_hardware": {
+        "clearance_lower_bound_mm": 3.530008,
+        "interval": [
+          176.0,
+          176.1
+        ],
+        "part": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "underbody_component": "front_subframe_center_brace"
+      }
+    },
+    "minimum_pair": {
+      "category": "two_stage_telescopic",
+      "gap_mm": 1.1e-05,
+      "interval": [
+        165.9,
+        166.0
+      ],
+      "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+      "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+      "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+      "platform": "Front",
+      "shape": "tube",
+      "underbody_component": "front_subframe_left_rail"
+    },
+    "minimum_swept_clearance_lower_bound_mm": 1.1e-05,
+    "nonrefinable_nonpositive_bounds": [],
+    "pairs_with_minimum_by_phase": {
+      "PLATFORM_INSERTION_WITH_ARMS_STOWED": 8500,
+      "SYNCHRONIZED_ARTICULATED_CYCLE": 4400
+    },
+    "substeps_per_source_frame": 10,
+    "unique_robot_underbody_pairs": 12900,
+    "unresolved_nonpositive_pair_count": 0,
+    "unresolved_pairs": [],
+    "unresolved_pairs_truncated": false
+  },
+  "underbody_inventory": {
+    "component_count": 25,
+    "shape_counts": {
+      "box": 6,
+      "ellipsoid": 4,
+      "tube": 15
+    }
+  }
+}
