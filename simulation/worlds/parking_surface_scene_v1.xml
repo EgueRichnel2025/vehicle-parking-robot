@@ -11,6 +11,14 @@
   </default>
   <asset>
     <texture name="sky_gradient" type="skybox" builtin="gradient" rgb1=".58 .72 .85" rgb2=".93 .96 .98" width="512" height="3072" />
+    <texture name="asphalt_grain" type="2d" builtin="checker" rgb1=".18 .20 .22" rgb2=".22 .24 .26" width="512" height="512" />
+    <texture name="walkway_grain" type="2d" builtin="checker" rgb1=".52 .54 .53" rgb2=".59 .60 .58" width="256" height="256" />
+    <material name="asphalt_material" texture="asphalt_grain" texrepeat="9 9" texuniform="true" rgba="1 1 1 1" specular=".14" shininess=".18" reflectance=".04" />
+    <material name="walkway_material" texture="walkway_grain" texrepeat="12 4" texuniform="true" rgba="1 1 1 1" specular=".10" shininess=".12" reflectance=".02" />
+    <material name="curb_material" rgba=".70 .72 .70 1" specular=".16" shininess=".16" reflectance=".02" />
+    <material name="bench_seat_material" rgba=".28 .20 .13 1" specular=".18" shininess=".20" reflectance=".03" />
+    <material name="bench_frame_material" rgba=".13 .16 .18 1" specular=".48" shininess=".42" reflectance=".08" />
+    <material name="litter_bin_material" rgba=".19 .24 .25 1" specular=".38" shininess=".35" reflectance=".05" />
     <mesh name="sedan_body" file="sedan_body.obj" />
     <mesh name="sedan_cabin" file="sedan_cabin.obj" />
     <mesh name="sedan_glazing" file="sedan_glazing.obj" />
@@ -18,7 +26,10 @@
   <worldbody>
     <light name="sun_key" pos="-7 -10 22" dir="0.3 0.35 -1" diffuse="0.86 0.84 0.78" specular="0.18 0.18 0.18" directional="true" />
     <light name="sky_fill" pos="8 4 15" dir="-0.2 -0.1 -1" diffuse="0.35 0.40 0.48" specular="0.05 0.05 0.05" directional="true" />
-    <geom name="parking_asphalt" type="box" pos="0 -0.8 -0.12" size="10.6 10.75 0.12" rgba="0.17 0.19 0.205 1" friction="1.2 0.02 0.002" />
+    <light name="pole_light_source_0" pos="-8.9 6.95 4.52" dir="0 0 -1" diffuse=".20 .17 .12" specular=".12 .10 .07" directional="false" cutoff="58" exponent="8" />
+    <light name="pole_light_source_1" pos="0.0 6.95 4.52" dir="0 0 -1" diffuse=".20 .17 .12" specular=".12 .10 .07" directional="false" cutoff="58" exponent="8" />
+    <light name="pole_light_source_2" pos="8.9 6.95 4.52" dir="0 0 -1" diffuse=".20 .17 .12" specular=".12 .10 .07" directional="false" cutoff="58" exponent="8" />
+    <geom name="parking_asphalt" type="box" pos="0 -0.8 -0.12" size="10.6 10.75 0.12" material="asphalt_material" friction="1.2 0.02 0.002" />
     <geom name="asphalt_joint_00" type="box" pos="-9.500 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
     <geom name="asphalt_joint_01" type="box" pos="-8.320 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
     <geom name="asphalt_joint_02" type="box" pos="-7.140 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
@@ -36,10 +47,10 @@
     <geom name="asphalt_joint_14" type="box" pos="7.020 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
     <geom name="asphalt_joint_15" type="box" pos="8.200 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
     <geom name="asphalt_joint_16" type="box" pos="9.380 -0.8 0.002" size="0.003 10.55 0.001" rgba="0.20 0.22 0.235 1" contype="0" conaffinity="0" />
-    <geom name="north_walk" type="box" pos="0 7.55 -0.035" size="10.3 0.82 .035" rgba="0.57 0.59 0.58 1" contype="1" conaffinity="1" />
-    <geom name="south_walk" type="box" pos="0 -10.35 -0.035" size="10.3 0.72 .035" rgba="0.57 0.59 0.58 1" contype="1" conaffinity="1" />
-    <geom name="north_curb" type="box" pos="0 6.55 .095" size="10.3 .10 .095" rgba="0.73 0.75 0.73 1" />
-    <geom name="south_curb" type="box" pos="0 -9.9 .095" size="10.3 .10 .095" rgba="0.73 0.75 0.73 1" />
+    <geom name="north_walk" type="box" pos="0 7.55 -0.035" size="10.3 0.82 .035" material="walkway_material" contype="1" conaffinity="1" />
+    <geom name="south_walk" type="box" pos="0 -10.35 -0.035" size="10.3 0.72 .035" material="walkway_material" contype="1" conaffinity="1" />
+    <geom name="north_curb" type="box" pos="0 6.55 .095" size="10.3 .10 .095" material="curb_material" />
+    <geom name="south_curb" type="box" pos="0 -9.9 .095" size="10.3 .10 .095" material="curb_material" />
     <geom name="stall_line_3.7_0_L" type="box" pos="-8.9000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
     <geom name="stall_line_3.7_0_R" type="box" pos="-6.4000 3.7000 .010" size=".024 2.50 .006" rgba="0.88 0.89 0.86 1" contype="0" conaffinity="0" />
     <geom name="wheel_stop_3.7_0" type="box" pos="-7.650 6.090 .045" size=".34 .075 .045" rgba="0.70 0.71 0.68 1" />
@@ -610,6 +621,20 @@
     <geom name="light_head_1" type="box" pos="0 6.95 4.58" size=".34 .18 .08" rgba=".18 .20 .22 1" />
     <geom name="light_pole_2" type="cylinder" pos="8.9 6.95 2.35" size=".055 2.25" rgba=".25 .28 .30 1" />
     <geom name="light_head_2" type="box" pos="8.9 6.95 4.58" size=".34 .18 .08" rgba=".18 .20 .22 1" />
+    <geom name="bench_0_seat" type="box" pos="-5.40 -10.48 .50" size=".82 .22 .05" material="bench_seat_material" contype="0" conaffinity="0" />
+    <geom name="bench_0_backrest" type="box" pos="-5.40 -10.25 .79" size=".82 .045 .28" material="bench_seat_material" contype="0" conaffinity="0" />
+    <geom name="bench_0_leg_0" type="box" pos="-6.04 -10.47 .245" size=".055 .06 .245" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="bench_0_leg_1" type="box" pos="-4.76 -10.47 .245" size=".055 .06 .245" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="bench_0_crossbar" type="box" pos="-5.40 -10.47 .32" size=".68 .045 .04" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="bench_1_seat" type="box" pos="5.40 -10.48 .50" size=".82 .22 .05" material="bench_seat_material" contype="0" conaffinity="0" />
+    <geom name="bench_1_backrest" type="box" pos="5.40 -10.25 .79" size=".82 .045 .28" material="bench_seat_material" contype="0" conaffinity="0" />
+    <geom name="bench_1_leg_0" type="box" pos="4.76 -10.47 .245" size=".055 .06 .245" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="bench_1_leg_1" type="box" pos="6.04 -10.47 .245" size=".055 .06 .245" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="bench_1_crossbar" type="box" pos="5.40 -10.47 .32" size=".68 .045 .04" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="litter_bin_0_body" type="cylinder" pos="-7.00 -10.42 .28" size=".17 .28" material="litter_bin_material" contype="0" conaffinity="0" />
+    <geom name="litter_bin_0_lid" type="cylinder" pos="-7.00 -10.42 .565" size=".19 .025" material="bench_frame_material" contype="0" conaffinity="0" />
+    <geom name="litter_bin_1_body" type="cylinder" pos="7.00 -10.42 .28" size=".17 .28" material="litter_bin_material" contype="0" conaffinity="0" />
+    <geom name="litter_bin_1_lid" type="cylinder" pos="7.00 -10.42 .565" size=".19 .025" material="bench_frame_material" contype="0" conaffinity="0" />
     <geom name="bollard_0" type="cylinder" pos="-9.7 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
     <geom name="bollard_1" type="cylinder" pos="-8.8 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />
     <geom name="bollard_2" type="cylinder" pos="8.8 6.75 .40" size=".065 .40" rgba=".82 .65 .16 1" />

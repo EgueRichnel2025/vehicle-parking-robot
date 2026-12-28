@@ -2,10 +2,13 @@
   "scene": "parking_surface_scene_v1",
   "mujoco_version": "4.1.0",
   "nbody": 17,
-  "ngeom": 564,
+  "ngeom": 578,
   "nmesh": 3,
   "njnt": 1,
   "ncam": 4,
+  "nlight": 5,
+  "ntex": 3,
+  "nmat": 6,
   "checks": {
     "mjcf_compiles": true,
     "main_vehicle_has_free_joint": true,
@@ -17,6 +20,11 @@
     "pedestrian_areas_separate_from_stalls": true,
     "destination_zone_declared_in_center_north_bay": true,
     "destination_markers_are_visual_only": true,
+    "textured_asphalt_and_walkways_loaded": true,
+    "three_local_pole_lights_compiled": true,
+    "two_benches_and_two_bins_present": true,
+    "decorative_furniture_is_visual_only": true,
+    "environment_review_board_written": true,
     "four_reference_cameras_present": true,
     "main_vehicle_has_physical_collision_proxies": true
   },
@@ -81,6 +89,23 @@
         "destination_center_marker_y"
       ]
     }
+  },
+  "environment_dressing": {
+    "surface_materials": [
+      "asphalt_material",
+      "walkway_material",
+      "curb_material"
+    ],
+    "local_lights": [
+      "pole_light_source_0",
+      "pole_light_source_1",
+      "pole_light_source_2"
+    ],
+    "benches": 2,
+    "litter_bins": 2,
+    "decorative_furniture_collision_masks_enabled": false,
+    "review_board_path": "simulation/results/parking_environment_dressing_v1/parking_environment_dressing_review_v1.png",
+    "review_board_sha256": "c0dd8761a8e5349140ebcf90ef4dac74cb362245f86d967899467d56d0f978fc"
   },
   "limitations": [
     "Static scene rendering only; no parking trajectory or collision event has yet been simulated.",
