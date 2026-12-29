@@ -193,7 +193,7 @@ Les scripts de construction et les expériences peuvent écrire ou remplacer des
 | Verrouillage vertical V5 | [Dépistage de l’architecture des verrous du chariot](docs/mechanical/front-arm-v5-lift-lock-architecture-screen-v1.md) |
 | Guidages verticaux V5 | [Écran de packaging à grand entraxe](docs/mechanical/front-arm-v5-wide-guide-packaging-screen-v1.md) · [Schéma comparatif](assets/diagrams/mechanical/front-arm-v5-wide-guide-layout-screen-v1.svg) |
 | Chariot transversal Y100 V5 | [Concept de packaging](docs/mechanical/front-arm-v5-y100-transverse-carriage-concept-v1.md) · [Schéma](assets/diagrams/mechanical/front-arm-v5-y100-transverse-carriage-concept-v1.svg) · [Validateur indépendant](simulation/experiments/mechanical-design/validate_front_arm_v5_y100_transverse_carriage_concept_v1.py) |
-| Dégagement sous caisse | [Étude du soubassement](docs/mechanical/underbody-clearance-study.md) |
+| Dégagement sous caisse | [Étude du soubassement](docs/mechanical/underbody-clearance-study.md) · [Écran synchronisé d’insertion et d’articulation — v1](docs/mechanical/dual-platform-underbody-synchronized-articulated-sweep-v1.md) · [Raffinement des bornes quasi nulles — v2](docs/mechanical/dual-platform-underbody-synchronized-articulated-sweep-v2.md) |
 | Catalogue CAO | [Catalogue des modèles robot](docs/mechanical/cad/CAD_ROBOT_CATALOGUE_2026-12-11.md) |
 | Architecture logicielle | [Frontières et environnements logiciels](docs/software/architecture/STACKS_AND_BOUNDARIES.md) |
 | Migration du dépôt | [Matrice de migration fichier par fichier](docs/REPOSITORY_MIGRATION_MAP_2026-12-11.csv) |
