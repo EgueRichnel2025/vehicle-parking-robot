@@ -1,0 +1,282 @@
+{
+  "all_checks_passed": true,
+  "authorizations": {
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false,
+    "structural_design_approved": false,
+    "vehicle_lifting_authorized": false
+  },
+  "checks": {
+    "all_32_contact_meshes_directly_parented_to_matching_stage2": true,
+    "builder_report_matches_output_scene_sha256": true,
+    "contact_mesh_transforms_follow_stage2_at_all_five_keyframes": true,
+    "eight_stage2_modules_found": true,
+    "four_contact_meshes_per_module": true,
+    "full_extension_restores_original_wheel_side_datum": true,
+    "stage1_and_stage2_keyframes_match_sequential_motion_law": true,
+    "stowed_and_retracted_frames_hold_contact_meshes_back_by_286mm": true
+  },
+  "coverage": {
+    "contact_meshes": 32,
+    "keyframes_checked": [
+      1,
+      61,
+      121,
+      181,
+      241
+    ],
+    "meshes_per_module": 4,
+    "modules": 8,
+    "retraction_offset_mm": 286.0
+  },
+  "engineering_release": "NOT_RELEASED",
+  "frame_results": [
+    {
+      "contact_meshes_checked": 32,
+      "expected_stage1_x_mm": 0.0,
+      "expected_stage2_x_mm": 0.0,
+      "frame": 1,
+      "max_contact_transform_residual_m": 1.1920928244535389e-07,
+      "max_stage1_position_error_mm": 2.4333886017302575e-06,
+      "max_stage2_position_error_mm": 2.4333886017302575e-06,
+      "observed_stage1_x_mm_mean": 1.6557901716396373e-06,
+      "observed_stage2_x_mm_mean": 1.6557901716396373e-06,
+      "passed": true
+    },
+    {
+      "contact_meshes_checked": 32,
+      "expected_stage1_x_mm": 96.0,
+      "expected_stage2_x_mm": 0.0,
+      "frame": 61,
+      "max_contact_transform_residual_m": 1.1920928244535389e-07,
+      "max_stage1_position_error_mm": 6.616115570068359e-06,
+      "max_stage2_position_error_mm": 2.4333886017302575e-06,
+      "observed_stage1_x_mm_mean": 96.00000661611557,
+      "observed_stage2_x_mm_mean": 1.6557901716396373e-06,
+      "passed": true
+    },
+    {
+      "contact_meshes_checked": 32,
+      "expected_stage1_x_mm": 96.0,
+      "expected_stage2_x_mm": 286.0,
+      "frame": 121,
+      "max_contact_transform_residual_m": 1.1920928244535389e-07,
+      "max_stage1_position_error_mm": 6.616115570068359e-06,
+      "max_stage2_position_error_mm": 1.33514404296875e-05,
+      "observed_stage1_x_mm_mean": 96.00000661611557,
+      "observed_stage2_x_mm_mean": 286.00001335144043,
+      "passed": true
+    },
+    {
+      "contact_meshes_checked": 32,
+      "expected_stage1_x_mm": 96.0,
+      "expected_stage2_x_mm": 0.0,
+      "frame": 181,
+      "max_contact_transform_residual_m": 1.1920928244535389e-07,
+      "max_stage1_position_error_mm": 6.616115570068359e-06,
+      "max_stage2_position_error_mm": 2.4333886017302575e-06,
+      "observed_stage1_x_mm_mean": 96.00000661611557,
+      "observed_stage2_x_mm_mean": 1.6557901716396373e-06,
+      "passed": true
+    },
+    {
+      "contact_meshes_checked": 32,
+      "expected_stage1_x_mm": 0.0,
+      "expected_stage2_x_mm": 0.0,
+      "frame": 241,
+      "max_contact_transform_residual_m": 1.1920928244535389e-07,
+      "max_stage1_position_error_mm": 2.4333886017302575e-06,
+      "max_stage2_position_error_mm": 2.4333886017302575e-06,
+      "observed_stage1_x_mm_mean": 1.6557901716396373e-06,
+      "observed_stage2_x_mm_mean": 1.6557901716396373e-06,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "The audit verifies kinematic transforms only; it does not establish the physical attachment, bearing design, fasteners or load path between the shoe assembly and stage 2.",
+    "The V6 pads remain generated from idealized tyre meshes. Contact pressure, tyre deformation, friction, sidewall loading and retention under load are not modelled.",
+    "The 286 mm stage-2 motion is an imposed keyframe law, not actuator dynamics or a closed-loop controller.",
+    "No underbody or self-collision, structural FEA, fatigue, stability, loaded lifting or manufacturing qualification is performed by this audit."
+  ],
+  "maximum_contact_transform_residual_m": 1.1920928244535389e-07,
+  "maximum_stage_position_error_mm": 1.33514404296875e-05,
+  "parentage": [
+    {
+      "module": "Front_sx-1_sy-1",
+      "object": "Front_Left_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1"
+    },
+    {
+      "module": "Front_sx-1_sy-1",
+      "object": "Front_Left_sx+1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1"
+    },
+    {
+      "module": "Front_sx-1_sy-1",
+      "object": "Front_Left_sx+1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1"
+    },
+    {
+      "module": "Front_sx-1_sy-1",
+      "object": "Front_Left_sx+1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1"
+    },
+    {
+      "module": "Front_sx-1_sy+1",
+      "object": "Front_Right_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1"
+    },
+    {
+      "module": "Front_sx-1_sy+1",
+      "object": "Front_Right_sx+1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1"
+    },
+    {
+      "module": "Front_sx-1_sy+1",
+      "object": "Front_Right_sx+1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1"
+    },
+    {
+      "module": "Front_sx-1_sy+1",
+      "object": "Front_Right_sx+1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1"
+    },
+    {
+      "module": "Front_sx+1_sy-1",
+      "object": "Front_Left_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1"
+    },
+    {
+      "module": "Front_sx+1_sy-1",
+      "object": "Front_Left_sx-1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1"
+    },
+    {
+      "module": "Front_sx+1_sy-1",
+      "object": "Front_Left_sx-1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1"
+    },
+    {
+      "module": "Front_sx+1_sy-1",
+      "object": "Front_Left_sx-1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1"
+    },
+    {
+      "module": "Front_sx+1_sy+1",
+      "object": "Front_Right_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1"
+    },
+    {
+      "module": "Front_sx+1_sy+1",
+      "object": "Front_Right_sx-1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1"
+    },
+    {
+      "module": "Front_sx+1_sy+1",
+      "object": "Front_Right_sx-1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1"
+    },
+    {
+      "module": "Front_sx+1_sy+1",
+      "object": "Front_Right_sx-1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1"
+    },
+    {
+      "module": "Rear_sx-1_sy-1",
+      "object": "Rear_Left_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1"
+    },
+    {
+      "module": "Rear_sx-1_sy-1",
+      "object": "Rear_Left_sx+1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1"
+    },
+    {
+      "module": "Rear_sx-1_sy-1",
+      "object": "Rear_Left_sx+1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1"
+    },
+    {
+      "module": "Rear_sx-1_sy-1",
+      "object": "Rear_Left_sx+1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1"
+    },
+    {
+      "module": "Rear_sx-1_sy+1",
+      "object": "Rear_Right_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1"
+    },
+    {
+      "module": "Rear_sx-1_sy+1",
+      "object": "Rear_Right_sx+1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1"
+    },
+    {
+      "module": "Rear_sx-1_sy+1",
+      "object": "Rear_Right_sx+1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1"
+    },
+    {
+      "module": "Rear_sx-1_sy+1",
+      "object": "Rear_Right_sx+1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1"
+    },
+    {
+      "module": "Rear_sx+1_sy-1",
+      "object": "Rear_Left_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1"
+    },
+    {
+      "module": "Rear_sx+1_sy-1",
+      "object": "Rear_Left_sx-1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1"
+    },
+    {
+      "module": "Rear_sx+1_sy-1",
+      "object": "Rear_Left_sx-1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1"
+    },
+    {
+      "module": "Rear_sx+1_sy-1",
+      "object": "Rear_Left_sx-1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1"
+    },
+    {
+      "module": "Rear_sx+1_sy+1",
+      "object": "Rear_Right_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1"
+    },
+    {
+      "module": "Rear_sx+1_sy+1",
+      "object": "Rear_Right_sx-1_Contact_Backing",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1"
+    },
+    {
+      "module": "Rear_sx+1_sy+1",
+      "object": "Rear_Right_sx-1_Lift_Stem",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1"
+    },
+    {
+      "module": "Rear_sx+1_sy+1",
+      "object": "Rear_Right_sx-1_Spherical_Seat",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1"
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "Direct parentage and rotor-local transform audit for the four V6 contact-shoe meshes on each of eight two-stage telescope modules.",
+  "source_files": {
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    }
+  },
+  "status": "TWO_STAGE_CONTACT_SHOE_FOLLOW_AUDIT_PASSES_KINEMATIC_TRANSFORMS"
+}
