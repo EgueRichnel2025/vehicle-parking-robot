@@ -1,0 +1,2742 @@
+{
+  "all_checks_passed": false,
+  "authorizations": {
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false,
+    "production_scene_modified": false,
+    "structural_design_approved": false,
+    "vehicle_lifting_authorized": false
+  },
+  "candidate": {
+    "bias_by_module": {
+      "Front/sx+1/sy+1": 0.0,
+      "Front/sx+1/sy-1": 0.0,
+      "Front/sx-1/sy+1": 60.0,
+      "Front/sx-1/sy-1": 60.0,
+      "Rear/sx+1/sy+1": 40.0,
+      "Rear/sx+1/sy-1": 40.0,
+      "Rear/sx-1/sy+1": 10.0,
+      "Rear/sx-1/sy-1": 10.0
+    },
+    "bias_groups_deg": {
+      "0": [
+        "Front/sx+1/sy+1",
+        "Front/sx+1/sy-1"
+      ],
+      "10": [
+        "Rear/sx-1/sy+1",
+        "Rear/sx-1/sy-1"
+      ],
+      "40": [
+        "Rear/sx+1/sy+1",
+        "Rear/sx+1/sy-1"
+      ],
+      "60": [
+        "Front/sx-1/sy+1",
+        "Front/sx-1/sy-1"
+      ]
+    },
+    "pose_law": "effective_yaw = pivot_yaw + module_bias * clamp(1 - pivot_yaw/90, 0, 1); added fold bias returns to zero at deployed 90-degree pivot yaw",
+    "selection_basis": "Candidate map shortlisted through incremental frame-1 pairwise BVH sweeps: Front/sx+1 modules at 0 degrees, Front/sx-1 modules at 60 degrees, Rear/sx+1 modules at 40 degrees, and Rear/sx-1 modules at 10 degrees. The map still requires the full 241-frame intermodule and underbody proxy screens."
+  },
+  "checks": {
+    "all_241_intermodule_frames_sampled": true,
+    "all_32_deployed_pad_origins_unchanged": true,
+    "all_32_v6_contact_meshes_stage2_parented": true,
+    "all_aabb_candidates_received_bvh_tests": true,
+    "eight_module_bias_map_complete": true,
+    "no_sampled_intermodule_surface_intersections": false,
+    "only_0_10_40_60_degree_biases_are_used": true,
+    "source_scene_matches_builder_report": true,
+    "source_scene_unchanged_after_both_audits": true,
+    "two_front_sx_minus_one_modules_use_60_degree_bias": true,
+    "two_front_sx_plus_one_modules_use_zero_bias": true,
+    "two_rear_sx_minus_one_modules_use_10_degree_bias": true,
+    "two_rear_sx_plus_one_modules_use_40_degree_bias": true,
+    "underbody_all_24_raised_path_meshes_transformed": true,
+    "underbody_audit_all_checks_passed": true,
+    "underbody_audit_all_pairs_reconciled": true,
+    "underbody_deployment_intervals_screened": true,
+    "underbody_insertion_phase_pairs_screened": true
+  },
+  "engineering_release": "NOT_RELEASED",
+  "intermodule": {
+    "all_checks_passed": true,
+    "coverage": {
+      "aabb_candidate_pair_frames": 4145,
+      "bvh_surface_pair_frame_tests": 4145,
+      "cross_module_pairs_per_frame": 12348,
+      "frames_with_surface_intersections": 114,
+      "integer_frame_count": 241,
+      "integer_frames_sampled": [
+        1,
+        241
+      ],
+      "modules": 8,
+      "moving_meshes": {
+        "moving_module_meshes": 168,
+        "rotor_descendant_meshes": 120,
+        "yoke_descendant_meshes": 48
+      },
+      "moving_meshes_per_module": {
+        "Front/sx+1/sy+1": 21,
+        "Front/sx+1/sy-1": 21,
+        "Front/sx-1/sy+1": 21,
+        "Front/sx-1/sy-1": 21,
+        "Rear/sx+1/sy+1": 21,
+        "Rear/sx+1/sy-1": 21,
+        "Rear/sx-1/sy+1": 21,
+        "Rear/sx-1/sy-1": 21
+      },
+      "nearest_cross_module_aabb_pair": {
+        "frame": 1,
+        "gap_mm": 0.0,
+        "part_a": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "part_b": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1"
+      },
+      "surface_intersection_pair_frame_events": 1346,
+      "unique_surface_intersection_pairs": 100
+    },
+    "status": "INTERMODULE_SURFACE_INTERSECTION_CANDIDATES_DETECTED",
+    "surface_intersection_pairs": [
+      {
+        "maximum_triangle_pairs_in_one_frame": 6,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 6
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 21,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "sampled_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 211
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 25,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "Front_Right_sx+1_Contact_Backing",
+        "sampled_frames": [
+          39
+        ],
+        "surface_triangle_pair_count": 25
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 18,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 18
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 14,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          170,
+          171
+        ],
+        "surface_triangle_pair_count": 165
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          170
+        ],
+        "surface_triangle_pair_count": 140
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 6,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+        "part_b": "YAW_SUPPORT_BRIDGE | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 6
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 10
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 12,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "sampled_frames": [
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 28
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 26,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "Front_Left_sx+1_Contact_Backing",
+        "sampled_frames": [
+          39
+        ],
+        "surface_triangle_pair_count": 26
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 9,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "Front_Left_sx+1_Lift_Stem",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 9
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 18,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "PIVOT_LIFT_MONOLITHIC_CARRIAGE_YOKE | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179
+        ],
+        "surface_triangle_pair_count": 56
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 11,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          172,
+          173
+        ],
+        "surface_triangle_pair_count": 22
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 8,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 22
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 239,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "part_b": "Front_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          169,
+          170
+        ],
+        "surface_triangle_pair_count": 1070
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 421,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "part_b": "Front_Right_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          169,
+          170
+        ],
+        "surface_triangle_pair_count": 1601
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 13,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          169
+        ],
+        "surface_triangle_pair_count": 55
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 245,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "part_b": "Front_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          169,
+          170
+        ],
+        "surface_triangle_pair_count": 959
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 225,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+        "part_b": "Front_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          169,
+          170
+        ],
+        "surface_triangle_pair_count": 1113
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 55,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "part_b": "Rear_Right_sx+1_Contact_Backing",
+        "sampled_frames": [
+          35,
+          169
+        ],
+        "surface_triangle_pair_count": 77
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 132,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "part_b": "Rear_Right_sx+1_Contact_Rubber",
+        "sampled_frames": [
+          35,
+          169
+        ],
+        "surface_triangle_pair_count": 179
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 11,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          28,
+          29,
+          171
+        ],
+        "surface_triangle_pair_count": 27
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 14,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "part_b": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          170,
+          171
+        ],
+        "surface_triangle_pair_count": 64
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 55,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "part_b": "Rear_Left_sx+1_Contact_Backing",
+        "sampled_frames": [
+          35,
+          169
+        ],
+        "surface_triangle_pair_count": 75
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 134,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "part_b": "Rear_Left_sx+1_Contact_Rubber",
+        "sampled_frames": [
+          35,
+          169
+        ],
+        "surface_triangle_pair_count": 179
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          172
+        ],
+        "surface_triangle_pair_count": 10
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 15,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "part_b": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "sampled_frames": [
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 25
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 73,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "part_b": "Rear_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          35,
+          36,
+          169
+        ],
+        "surface_triangle_pair_count": 168
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 12,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+        "sampled_frames": [
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 42
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+        "sampled_frames": [
+          172,
+          173,
+          174
+        ],
+        "surface_triangle_pair_count": 26
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 297,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "part_b": "Rear_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          169,
+          170
+        ],
+        "surface_triangle_pair_count": 1291
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 165,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "part_b": "Rear_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          170
+        ],
+        "surface_triangle_pair_count": 548
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 45,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+        "part_b": "Rear_Left_sx-1_Lift_Stem",
+        "sampled_frames": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          170
+        ],
+        "surface_triangle_pair_count": 179
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 36,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "sampled_frames": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240
+        ],
+        "surface_triangle_pair_count": 1554
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "sampled_frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180
+        ],
+        "surface_triangle_pair_count": 162
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 40,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "sampled_frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          171,
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 810
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 20,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "sampled_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          171,
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 320
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 1020,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Contact_Backing",
+        "part_b": "Front_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 4910
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 992,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Contact_Backing",
+        "part_b": "Front_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 7162
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Contact_Backing",
+        "part_b": "Front_Left_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          39
+        ],
+        "surface_triangle_pair_count": 10
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 582,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Contact_Rubber",
+        "part_b": "Front_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1351
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 628,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Contact_Rubber",
+        "part_b": "Front_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 2226
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 356,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Lift_Stem",
+        "part_b": "Front_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          169
+        ],
+        "surface_triangle_pair_count": 1056
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 359,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Lift_Stem",
+        "part_b": "Front_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1585
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 202,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Spherical_Seat",
+        "part_b": "Front_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          169
+        ],
+        "surface_triangle_pair_count": 884
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 382,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Spherical_Seat",
+        "part_b": "Front_Left_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1861
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 22,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "Front_Left_sx+1_Spherical_Seat",
+        "part_b": "Front_Left_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 22
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 1055,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Contact_Backing",
+        "part_b": "Front_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 4903
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 1002,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Contact_Backing",
+        "part_b": "Front_Right_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 7282
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 8,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Contact_Backing",
+        "part_b": "Front_Right_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          39
+        ],
+        "surface_triangle_pair_count": 8
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 588,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Contact_Rubber",
+        "part_b": "Front_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1321
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 628,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Contact_Rubber",
+        "part_b": "Front_Right_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 2185
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 349,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Lift_Stem",
+        "part_b": "Front_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          169
+        ],
+        "surface_triangle_pair_count": 999
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 348,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Lift_Stem",
+        "part_b": "Front_Right_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1575
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 202,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Spherical_Seat",
+        "part_b": "Front_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          169
+        ],
+        "surface_triangle_pair_count": 888
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 382,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Spherical_Seat",
+        "part_b": "Front_Right_sx-1_Contact_Rubber",
+        "sampled_frames": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          169
+        ],
+        "surface_triangle_pair_count": 1860
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 22,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "Front_Right_sx+1_Spherical_Seat",
+        "part_b": "Front_Right_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 22
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 33,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224
+        ],
+        "surface_triangle_pair_count": 900
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 6,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "Rear_Arm_1_-1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 6
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 39,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237
+        ],
+        "surface_triangle_pair_count": 1775
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 8,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "Rear_Arm_1_1_RAISED_PATH_beam",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          174,
+          175,
+          176,
+          177,
+          178
+        ],
+        "surface_triangle_pair_count": 84
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 195,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Backing",
+        "part_b": "Rear_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          37,
+          38
+        ],
+        "surface_triangle_pair_count": 350
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 134,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Backing",
+        "part_b": "Rear_Left_sx-1_Lift_Stem",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 134
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 30,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Backing",
+        "part_b": "Rear_Left_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 30
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 417,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Rubber",
+        "part_b": "Rear_Left_sx-1_Contact_Backing",
+        "sampled_frames": [
+          37,
+          38,
+          39,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 1063
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 264,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Rubber",
+        "part_b": "Rear_Left_sx-1_Lift_Stem",
+        "sampled_frames": [
+          36,
+          169
+        ],
+        "surface_triangle_pair_count": 325
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 182,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "Rear_Left_sx+1_Contact_Rubber",
+        "part_b": "Rear_Left_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 182
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 195,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Backing",
+        "part_b": "Rear_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          37,
+          38
+        ],
+        "surface_triangle_pair_count": 347
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 136,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Backing",
+        "part_b": "Rear_Right_sx-1_Lift_Stem",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 136
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 34,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Backing",
+        "part_b": "Rear_Right_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 34
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 414,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Rubber",
+        "part_b": "Rear_Right_sx-1_Contact_Backing",
+        "sampled_frames": [
+          37,
+          38,
+          39,
+          168,
+          169
+        ],
+        "surface_triangle_pair_count": 1052
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 259,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Rubber",
+        "part_b": "Rear_Right_sx-1_Lift_Stem",
+        "sampled_frames": [
+          36,
+          169
+        ],
+        "surface_triangle_pair_count": 320
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 186,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "Rear_Right_sx+1_Contact_Rubber",
+        "part_b": "Rear_Right_sx-1_Spherical_Seat",
+        "sampled_frames": [
+          169
+        ],
+        "surface_triangle_pair_count": 186
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 32,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          169,
+          170,
+          171,
+          172,
+          173
+        ],
+        "surface_triangle_pair_count": 724
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 16,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        "surface_triangle_pair_count": 452
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 768,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_BEARING_HOUSING_BODY | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 768
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_BEARING_INNER_RACE_UPPER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 384
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_BEARING_INNER_SPACER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 384
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_BEARING_OUTER_RACE_UPPER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 384
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_BEARING_OUTER_SPACER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 384
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+        "part_b": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy+1",
+        "sampled_frames": [
+          175
+        ],
+        "surface_triangle_pair_count": 384
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 33,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          171,
+          172,
+          173,
+          174,
+          233
+        ],
+        "surface_triangle_pair_count": 672
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 18,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          171,
+          172,
+          173,
+          174,
+          175,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229
+        ],
+        "surface_triangle_pair_count": 754
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 768,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_BEARING_HOUSING_BODY | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219
+        ],
+        "surface_triangle_pair_count": 29316
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_BEARING_INNER_RACE_UPPER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217
+        ],
+        "surface_triangle_pair_count": 14648
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_BEARING_INNER_SPACER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217
+        ],
+        "surface_triangle_pair_count": 14648
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_BEARING_OUTER_RACE_UPPER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218
+        ],
+        "surface_triangle_pair_count": 14656
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_BEARING_OUTER_SPACER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218
+        ],
+        "surface_triangle_pair_count": 14656
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 384,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+        "part_b": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+        "sampled_frames": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216
+        ],
+        "surface_triangle_pair_count": 14628
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 16,
+        "module_a": "Front/sx-1/sy+1",
+        "module_b": "Front/sx+1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "sampled_frames": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          170,
+          171,
+          172
+        ],
+        "surface_triangle_pair_count": 304
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 16,
+        "module_a": "Front/sx-1/sy-1",
+        "module_b": "Front/sx+1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "sampled_frames": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          171,
+          172,
+          173
+        ],
+        "surface_triangle_pair_count": 68
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 31,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229
+        ],
+        "surface_triangle_pair_count": 1659
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 12,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          17,
+          18,
+          19,
+          20,
+          171,
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 60
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 31,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216
+        ],
+        "surface_triangle_pair_count": 961
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 4,
+        "module_a": "Rear/sx+1/sy-1",
+        "module_b": "Rear/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+        "sampled_frames": [
+          174
+        ],
+        "surface_triangle_pair_count": 4
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 18,
+        "module_a": "Rear/sx-1/sy+1",
+        "module_b": "Rear/sx+1/sy+1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+        "sampled_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224
+        ],
+        "surface_triangle_pair_count": 996
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 18,
+        "module_a": "Rear/sx-1/sy-1",
+        "module_b": "Rear/sx+1/sy-1",
+        "part_a": "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+        "sampled_frames": [
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211
+        ],
+        "surface_triangle_pair_count": 510
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx+1/sy+1",
+        "module_b": "Front/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+        "sampled_frames": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          170,
+          171,
+          172,
+          173,
+          174
+        ],
+        "surface_triangle_pair_count": 140
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 10,
+        "module_a": "Front/sx+1/sy-1",
+        "module_b": "Front/sx-1/sy-1",
+        "part_a": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+        "sampled_frames": [
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 26
+      },
+      {
+        "maximum_triangle_pairs_in_one_frame": 8,
+        "module_a": "Rear/sx+1/sy+1",
+        "module_b": "Rear/sx-1/sy+1",
+        "part_a": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+        "part_b": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+        "sampled_frames": [
+          172,
+          173,
+          174,
+          175
+        ],
+        "surface_triangle_pair_count": 24
+      }
+    ]
+  },
+  "limitations": [
+    "The 25 underbody parts remain estimated proxies, not OEM CAD or a surveyed installed vehicle; positive proxy lower bounds do not prove real-vehicle fitment.",
+    "The V3 underbody method uses conservative swept AABB bounds with BVH refinement to sampled tube centrelines for nonpositive and positive near-zero intervals; it is not a complete exact mesh-mesh continuous collision proof.",
+    "The intermodule audit samples integer frames 1 through 241; sub-frame intermodule intersections are not ruled out.",
+    "AABB candidate overlaps in the intermodule audit are BVH-tested for triangle-surface intersection, but no positive minimum intermodule surface clearance or tolerance margin is established.",
+    "Same-module telescope, bearing, joint and contact interfaces are not qualified by the cross-module audit.",
+    "The 32 V6 contact meshes remain idealized geometry following their matching stage-2 members; tyre deformation, loaded contact pressure, retention, fasteners and load transfer are not validated.",
+    "The stowed pad-origin offsets remain large; this is a relative optimization among tested fold-bias assignments, not a compact or mechanically approved stow solution.",
+    "No actuator dynamics, structural strength, fatigue, tolerance stack, physical fit, loaded motion or lifting operation is qualified."
+  ],
+  "pad_origin_displacement_vs_zero_fold": {
+    "by_frame_markers": {
+      "1": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 1221.449915,
+        "mean_origin_shift_mm": 360.83458
+      },
+      "121": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      }
+    },
+    "stowed_by_module": {
+      "Front/sx+1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      },
+      "Front/sx+1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      },
+      "Front/sx-1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1221.449912,
+        "mean_origin_shift_mm": 757.048811
+      },
+      "Front/sx-1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1221.449915,
+        "mean_origin_shift_mm": 757.037113
+      },
+      "Rear/sx+1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 835.520911,
+        "mean_origin_shift_mm": 519.26248
+      },
+      "Rear/sx+1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 835.520911,
+        "mean_origin_shift_mm": 519.281603
+      },
+      "Rear/sx-1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 282.334335,
+        "mean_origin_shift_mm": 167.026768
+      },
+      "Rear/sx-1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 282.333982,
+        "mean_origin_shift_mm": 167.019866
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "source_files": {
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "candidate_controller": {
+      "path": "cad/vehicle/tools/audit_compact_v2_low_angle_stow_pack_v1.py",
+      "sha256": "172c44c5aeca2b6e2ca36d2ad7fc42ec5fa38f8557a2093d5d8aa297543280bf"
+    },
+    "fold_candidate_report": {
+      "path": "cad/reports/robot/compact_v2_intra_platform_fold_candidates_v1.json",
+      "sha256": "8a999312908d03bc156d284f9996e42398d968d2cc7d5d2a48c028c1f16f00b3"
+    },
+    "intermodule_auditor": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "intermodule_baseline": {
+      "path": "cad/reports/robot/compact_v2_intermodule_self_collision_v1.json",
+      "sha256": "b08922ec6c910bcdfdb4e908238b79dd3983dd5187d90ff57e2e3e29baf8c269"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    },
+    "underbody_auditor_source": {
+      "path": "cad/vehicle/tools/audit_dual_platform_underbody_contact_follow_sweep_v3.py",
+      "sha256": "061d7c064b78e1e292e7d4b8253ddc19e03f98f8205294d08dd84ce46160e37a"
+    },
+    "v6_registration_report": {
+      "path": "cad/reports/robot/compact_v2_wheel_contact_target_registration_v1.json",
+      "sha256": "a7b12325eb953082352abae5d533ce84de04901ad73bb18f7c261c0885cfe02f"
+    }
+  },
+  "status": "LOW_ANGLE_STOW_PACK_INTERMODULE_AND_UNDERBODY_SCREENED",
+  "underbody": {
+    "all_checks_passed": true,
+    "clearance_screen_passes": true,
+    "component_count": 25,
+    "contact_shoe_follow": {
+      "mesh_count": 32,
+      "parent_mismatches": [],
+      "retraction_offset_mm": 286.0,
+      "stage2_parented_mesh_count": 32,
+      "status": "KINEMATIC_FOLLOW_MODELLED"
+    },
+    "path_handler": {
+      "bias_by_module": {
+        "Front/sx+1/sy+1": 0.0,
+        "Front/sx+1/sy-1": 0.0,
+        "Front/sx-1/sy+1": 60.0,
+        "Front/sx-1/sy-1": 60.0,
+        "Rear/sx+1/sy+1": 40.0,
+        "Rear/sx+1/sy-1": 40.0,
+        "Rear/sx-1/sy+1": 10.0,
+        "Rear/sx-1/sy-1": 10.0
+      },
+      "bias_groups_deg": {
+        "0": [
+          "Front/sx+1/sy+1",
+          "Front/sx+1/sy-1"
+        ],
+        "10": [
+          "Rear/sx-1/sy+1",
+          "Rear/sx-1/sy-1"
+        ],
+        "40": [
+          "Rear/sx+1/sy+1",
+          "Rear/sx+1/sy-1"
+        ],
+        "60": [
+          "Front/sx-1/sy+1",
+          "Front/sx-1/sy-1"
+        ]
+      },
+      "builder_source_modified": false,
+      "path_handler_callback_count": 12426,
+      "path_handler_last_callback_mesh_count": 24,
+      "path_handler_last_frame": 177.4499969482422,
+      "source_scene_modified": false
+    },
+    "report_path": "cad/reports/vehicle/compact_v2_low_angle_stow_pack_underbody_v1.json",
+    "robot_mesh_count": 516,
+    "status": "SYNCHRONIZED_ARTICULATED_CONTACT_FOLLOW_CLEARANCE_SCREEN_V3_PASSES_PROXY_BOUNDS",
+    "summary": {
+      "deployment_interval_pair_evaluations": 11520000,
+      "deployment_intervals": 2400,
+      "exact_mesh_bvh_total_refinements": 9984,
+      "insertion_phase_pair_evaluations": 12900,
+      "maximum_interval_point_path_bound_mm": 6.462699,
+      "minimum_by_robot_category": {
+        "base_chassis": {
+          "clearance_lower_bound_mm": 90.244117,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "Rear_Compact_v2_Base_04",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Rear",
+          "underbody_component": "center_exhaust_pipe_rear"
+        },
+        "deployed_reach_contact": {
+          "clearance_lower_bound_mm": 1.013115,
+          "interval": [
+            26.3,
+            26.4
+          ],
+          "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_right_lower_arm_outer"
+        },
+        "drive_transmission": {
+          "clearance_lower_bound_mm": 64.999892,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "DRIVE_WHEEL_RING | Front | 8",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "mecanum_drive": {
+          "clearance_lower_bound_mm": 62.99997,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "pivot_elevator": {
+          "clearance_lower_bound_mm": 16.000001,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx-1 sy-1",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "rails_and_axle_guides": {
+          "clearance_lower_bound_mm": 78.644762,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "RAIL_TOP_ACCESS_COVER | Rear | -1",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Rear",
+          "underbody_component": "center_exhaust_pipe_rear"
+        },
+        "raised_arm_path": {
+          "clearance_lower_bound_mm": 1.001536,
+          "interval": [
+            19.4,
+            19.5
+          ],
+          "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_left_lower_arm_outer"
+        },
+        "root_adapters": {
+          "clearance_lower_bound_mm": 1.012452,
+          "interval": [
+            16.4,
+            16.5
+          ],
+          "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx+1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "exhaust_front_pipe"
+        },
+        "two_stage_telescopic": {
+          "clearance_lower_bound_mm": 1.035009,
+          "interval": [
+            10.4,
+            10.5
+          ],
+          "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_left_lower_arm_inner"
+        },
+        "yaw_root_hardware": {
+          "clearance_lower_bound_mm": 3.530008,
+          "interval": [
+            176.0,
+            176.1
+          ],
+          "part": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_subframe_center_brace"
+        }
+      },
+      "minimum_pair": {
+        "category": "raised_arm_path",
+        "gap_mm": 1.001536,
+        "interval": [
+          19.4,
+          19.5
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_-1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_left_lower_arm_outer"
+      },
+      "minimum_swept_clearance_lower_bound_mm": 1.001536,
+      "unique_robot_underbody_pairs": 12900,
+      "unresolved_nonpositive_pair_count": 0
+    }
+  }
+}

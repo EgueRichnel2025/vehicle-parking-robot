@@ -1,0 +1,3246 @@
+{
+  "angle_grid_deg": [
+    0.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0,
+    12.5,
+    15.0,
+    17.5,
+    20.0,
+    22.5,
+    25.0,
+    27.5,
+    30.0,
+    32.5,
+    35.0,
+    37.5,
+    40.0,
+    42.5,
+    45.0,
+    47.5,
+    50.0,
+    52.5,
+    55.0,
+    57.5,
+    60.0,
+    62.5,
+    65.0,
+    67.5,
+    70.0,
+    72.5,
+    75.0,
+    77.5,
+    80.0,
+    82.5,
+    85.0,
+    87.5,
+    90.0,
+    92.5,
+    95.0,
+    97.5,
+    100.0
+  ],
+  "limitations": [
+    "Frame-241 static pairwise screen only; it does not test the complete robot at each path state.",
+    "Other six modules are fixed at the safe PR #21 map, not at all possible already-transitioned combinations.",
+    "The 5-degree grid does not prove collision-free continuous interpolation between neighboring states.",
+    "No underbody, static chassis, same-module interface, loaded geometry or mechanical release is evaluated."
+  ],
+  "method": "At each grid state, 21x21 cross-module moving mesh pairs are checked with world-space AABB and BVH triangle-surface overlap. BFS explores axis-aligned 5-degree changes between collision-free states.",
+  "pairs": [
+    {
+      "blocked_state_count": 1250,
+      "collision_free_states": 431,
+      "grid_angle_step_deg": 2.5,
+      "grid_states": 1681,
+      "module_high_sx": "Front/sx+1/sy+1",
+      "module_low_sx": "Front/sx-1/sy+1",
+      "pair": "Front sy+1",
+      "path": [],
+      "path_found": false,
+      "sample_blocked_states": [
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              24
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              18
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+              12
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              11
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy+1",
+              5
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              19
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              6
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              6
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              31
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              12
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              21
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              11
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              27
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              20
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              10
+            ],
+            [
+              "Front_Arm_-1_1_RAISED_PATH_beam",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              20
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              13
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              18
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              12
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 27.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 30.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              29
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 32.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              29
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 35.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              29
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 37.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              27
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              10
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              21
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              6
+            ]
+          ],
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              21
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+              4
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+              "Front_Arm_1_1_RAISED_PATH_beam",
+              6
+            ]
+          ],
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 0.0
+        }
+      ],
+      "start_angles_deg": {
+        "high_sx": 72.5,
+        "low_sx": 85.0
+      },
+      "target_angles_deg": {
+        "high_sx": 0.0,
+        "low_sx": 60.0
+      }
+    },
+    {
+      "blocked_state_count": 855,
+      "collision_free_states": 826,
+      "grid_angle_step_deg": 2.5,
+      "grid_states": 1681,
+      "module_high_sx": "Front/sx+1/sy-1",
+      "module_low_sx": "Front/sx-1/sy-1",
+      "pair": "Front sy-1",
+      "path": [
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 80.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 70.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 67.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 65.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 62.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 60.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 57.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 55.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 80.0
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 37.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 35.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 32.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 30.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 27.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 70.0
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 62.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 60.0
+        }
+      ],
+      "path_found": true,
+      "sample_blocked_states": [
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              22
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              27
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              16
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+              13
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              14
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              15
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              16
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              29
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              14
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              6
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              27
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              22
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              11
+            ],
+            [
+              "Front_Arm_-1_-1_RAISED_PATH_beam",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              20
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              18
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              10
+            ]
+          ],
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 27.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 30.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 32.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              4
+            ]
+          ],
+          "high_sx_deg": 35.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 37.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              9
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Front | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+              "Front_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 0.0
+        }
+      ],
+      "start_angles_deg": {
+        "high_sx": 75.0,
+        "low_sx": 75.0
+      },
+      "target_angles_deg": {
+        "high_sx": 0.0,
+        "low_sx": 60.0
+      }
+    },
+    {
+      "blocked_state_count": 450,
+      "collision_free_states": 1231,
+      "grid_angle_step_deg": 2.5,
+      "grid_states": 1681,
+      "module_high_sx": "Rear/sx+1/sy+1",
+      "module_low_sx": "Rear/sx-1/sy+1",
+      "pair": "Rear sy+1",
+      "path": [
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 70.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 62.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 60.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 57.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 55.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 52.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 50.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 47.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 45.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 42.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 40.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 37.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 35.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 32.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 30.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 27.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 25.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 22.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 20.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 17.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 15.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 12.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 82.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 80.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 70.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 67.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 65.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 62.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 60.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 57.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 55.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 10.0
+        }
+      ],
+      "path_found": true,
+      "sample_blocked_states": [
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              23
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              10
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              14
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              6
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              11
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              18
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              17
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              7
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              18
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              10
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              7
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              11
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              10
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              13
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              18
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              5
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              16
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              20
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              8
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              13
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              11
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              16
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              12
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 5.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "Rear_Arm_1_1_RAISED_PATH_beam",
+              10
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy+1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy+1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy+1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy+1",
+              8
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 5.0
+        }
+      ],
+      "start_angles_deg": {
+        "high_sx": 85.0,
+        "low_sx": 72.5
+      },
+      "target_angles_deg": {
+        "high_sx": 40.0,
+        "low_sx": 10.0
+      }
+    },
+    {
+      "blocked_state_count": 379,
+      "collision_free_states": 1302,
+      "grid_angle_step_deg": 2.5,
+      "grid_states": 1681,
+      "module_high_sx": "Rear/sx+1/sy-1",
+      "module_low_sx": "Rear/sx-1/sy-1",
+      "pair": "Rear sy-1",
+      "path": [
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 70.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 62.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 60.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 57.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 55.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 52.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 50.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 47.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 45.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 42.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 40.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 37.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 35.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 32.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 30.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 27.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 25.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 22.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 20.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 17.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 15.0
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 12.5
+        },
+        {
+          "high_sx_deg": 85.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 82.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 80.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 70.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 67.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 65.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 62.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 60.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 57.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 55.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 10.0
+        },
+        {
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 10.0
+        }
+      ],
+      "path_found": true,
+      "sample_blocked_states": [
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              24
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              10
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              13
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              12
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              6
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              16
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              4
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              9
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 0.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              13
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              38
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              10
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              12
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              13
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              12
+            ]
+          ],
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              9
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              12
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ]
+          ],
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              9
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              8
+            ]
+          ],
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              4
+            ]
+          ],
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              20
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              4
+            ]
+          ],
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              7
+            ]
+          ],
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 2.5
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              15
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              12
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ]
+          ],
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 5.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              12
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              6
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              14
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              33
+            ]
+          ],
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 5.0
+        },
+        {
+          "examples": [
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              11
+            ],
+            [
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx-1 sy-1",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              8
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE1_OUTER | Rear | sx+1 sy-1",
+              17
+            ],
+            [
+              "Rear_Arm_-1_-1_RAISED_PATH_beam",
+              "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+              4
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Rear | sx+1 sy-1",
+              11
+            ],
+            [
+              "TELESCOPE_STAGE1_OUTER | Rear | sx-1 sy-1",
+              "Rear_Arm_1_-1_RAISED_PATH_beam",
+              15
+            ]
+          ],
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 5.0
+        }
+      ],
+      "start_angles_deg": {
+        "high_sx": 85.0,
+        "low_sx": 72.5
+      },
+      "target_angles_deg": {
+        "high_sx": 40.0,
+        "low_sx": 10.0
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "Frame 241 only; each same-side/same-sy opposing module pair is searched in a two-dimensional 5-degree fold-bias grid while the other six modules remain at PR #21 safe biases.",
+  "source_files": {
+    "auditor": {
+      "path": "cad/vehicle/tools/search_compact_v2_pairwise_stow_angle_paths_v1.py",
+      "sha256": "fe16593ac62ce4fde319f47effe2a1cfe1f0d5abdd6494819ca48f4b2b8a82bc"
+    },
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "intermodule_core": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "safe_report": {
+      "path": "cad/reports/robot/compact_v2_fold_bias_optimization_mixed_72_5_75_85_v1.json",
+      "sha256": "b9b1c3f4f33bda529696d87ad32f1554c4bb41719516d184b58597b638d10f7f"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    }
+  },
+  "status": "PAIRWISE_STATIC_ANGLE_PATH_SEARCH_COMPLETE"
+}

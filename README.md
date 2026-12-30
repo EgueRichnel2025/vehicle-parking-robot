@@ -219,3 +219,5 @@ Consulter [LICENSE](LICENSE) et [LICENSES/README.md](LICENSES/README.md) avant t
 
 
 - [Compact V2 mixed per-module fold-bias screen (72.5° / 75° / 85°)](docs/mechanical/compact-v2-fold-bias-optimization-mixed-72-5-75-85-v1.md) — sampled intermodule BVH and underbody proxy interval results; not a mechanical release.
+
+- [Compact V2 staged stow transition](docs/mechanical/compact-v2-staged-stow-transition-v1.md) — post-retraction module reorientation, intermodule sample audit and underbody proxy interval screen; not an engineering release.
