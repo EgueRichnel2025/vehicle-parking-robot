@@ -1,0 +1,1855 @@
+{
+  "audit": "compact_v2_mecanum_global_pin_base_clearance_v1",
+  "date": "2026-12-30",
+  "status": "VEHICLE_GLOBAL_PIN_BASE_CLEARANCE_NOT_DEMONSTRATED_COAXIAL_SEAT_CANDIDATE_REJECTED",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_through_pin_carrier_screen_v1.blend",
+  "pin_report": "simulation/results/compact_v2_mecanum_through_pin_carrier_screen_v1.json",
+  "seat_report": "simulation/results/compact_v2_mecanum_coaxial_retainer_seat_carrier_screen_v1.json",
+  "source_scene_sha256_before": "f0593d2b801b7353432fb7e20e315d0869f0b89fc0a9406177e2097757090bc0",
+  "source_scene_sha256_after": "f0593d2b801b7353432fb7e20e315d0869f0b89fc0a9406177e2097757090bc0",
+  "source_scene_unchanged": true,
+  "pin_report_sha256": "70ee68eb56c76e225e8bfb84a6e03c3fa857ae6dcf51c68c9c2cac55a5d3c266",
+  "seat_report_sha256": "992602e4f1c52d2d1c6452e4da4b23f889730ed5743f0044b0e601412e8f5635",
+  "counts": {
+    "through_pin_shafts": 72,
+    "visible_mesh_obstacles": 746,
+    "base_proxy_meshes": 4,
+    "seat_pads": 144
+  },
+  "base_proxy_topology": {
+    "records": [
+      {
+        "object": "Front_Compact_v2_Base_00",
+        "topology": {
+          "vertices": 24,
+          "edges": 30,
+          "faces": 12,
+          "connected_components": 6,
+          "component_vertex_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "nonmanifold_edges": 24,
+          "boundary_edges": 24,
+          "closed_manifold": false
+        }
+      },
+      {
+        "object": "Front_Compact_v2_Base_03",
+        "topology": {
+          "vertices": 24,
+          "edges": 30,
+          "faces": 12,
+          "connected_components": 6,
+          "component_vertex_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "nonmanifold_edges": 24,
+          "boundary_edges": 24,
+          "closed_manifold": false
+        }
+      },
+      {
+        "object": "Rear_Compact_v2_Base_00",
+        "topology": {
+          "vertices": 24,
+          "edges": 30,
+          "faces": 12,
+          "connected_components": 6,
+          "component_vertex_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "nonmanifold_edges": 24,
+          "boundary_edges": 24,
+          "closed_manifold": false
+        }
+      },
+      {
+        "object": "Rear_Compact_v2_Base_03",
+        "topology": {
+          "vertices": 24,
+          "edges": 30,
+          "faces": 12,
+          "connected_components": 6,
+          "component_vertex_counts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "nonmanifold_edges": 24,
+          "boundary_edges": 24,
+          "closed_manifold": false
+        }
+      }
+    ],
+    "all_base_meshes_closed_manifold": false,
+    "interpretation": "Each base object is six disconnected open quad patches, not a stitched watertight solid. Boolean volumes against these surfaces are diagnostic only."
+  },
+  "through_pin_vehicle_global_surface_screen": {
+    "method": "BVH triangle-surface overlap after world-space AABB prefilter against every visible mesh object; exclude only the tested shaft itself.",
+    "shafts_total": 72,
+    "shafts_with_surface_overlaps": 32,
+    "total_triangle_pair_hits": 3928,
+    "obstacle_pair_totals": {
+      "Front_Compact_v2_Base_00": 983,
+      "Front_Compact_v2_Base_03": 981,
+      "Rear_Compact_v2_Base_00": 983,
+      "Rear_Compact_v2_Base_03": 981
+    },
+    "records": [
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 00",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 01",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 06",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 00",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 01",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 06",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 04",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 122
+          }
+        ],
+        "triangle_pair_count": 122
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 07",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 08",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 04",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 120
+          }
+        ],
+        "triangle_pair_count": 120
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 07",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 08",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 00",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 01",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 06",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 00",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 01",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 06",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 04",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 122
+          }
+        ],
+        "triangle_pair_count": 122
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 07",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 08",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 04",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 120
+          }
+        ],
+        "triangle_pair_count": 120
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 07",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 08",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      }
+    ],
+    "interpretation": "32/72 shaft proxies intersect the four base-envelope meshes. This is a blocking surface-clearance signal, not authoritative closed-solid interference volume."
+  },
+  "through_pin_base_exact_boolean_diagnostics": {
+    "method": "Blender Boolean INTERSECT / EXACT for each shaft against its side-specific base envelope.",
+    "positive_exact_outputs": 32,
+    "empty_or_near_zero_outputs": 40,
+    "errors": 0,
+    "authoritative_solid_interference_proof": false,
+    "records": [
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78605593370938,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 260,
+          "faces": 132,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 210.09448860807387,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 98.22167516985179,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78699488211853,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 8",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78908648777173,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 260,
+          "faces": 132,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 210.08365385010035,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 98.21442060905342,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.79255435491447,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 13",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.57017555228597,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 140,
+          "faces": 72,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 95.2419505762079,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 194,
+          "faces": 99,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 184.5186482013312,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 18",
+        "base_proxy": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.61613417329545,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.5842125320078,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 95.23553087964595,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 194,
+          "faces": 99,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 184.51657219590356,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Front | 23",
+        "base_proxy": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.59798486631823,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78605593370926,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 260,
+          "faces": 132,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 210.08163690500717,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 98.21215922994486,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78723847167595,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 8",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.79848083038868,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 260,
+          "faces": 132,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 210.10087227569582,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 98.21902746986117,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.78660346891624,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 13",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.57128579716564,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 140,
+          "faces": 72,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 95.23329013504434,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 194,
+          "faces": 99,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 184.52925330114937,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 18",
+        "base_proxy": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.601386478732,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.579253199008,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "faces": 71,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 95.2335166421251,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 0.0,
+          "classification": "EMPTY_OR_NEAR_ZERO_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 194,
+          "faces": 99,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 184.5168773226978,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "root": "DRIVE_CORNER_ROOT | Rear | 23",
+        "base_proxy": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "exact_boolean_output_volume_mm3_diagnostic_only": 217.62263208329296,
+          "classification": "POSITIVE_EXACT_OUTPUT_DIAGNOSTIC",
+          "authoritative_solid_interference_proof": false
+        }
+      }
+    ],
+    "interpretation": "The four target base meshes are open/non-manifold; even positive closed Boolean outputs are diagnostic only and cannot certify true solid-overlap volume."
+  },
+  "coaxial_retainer_seat_screen": {
+    "seat_pads_with_surface_overlaps": 40,
+    "seat_pads_total": 144,
+    "total_triangle_pair_hits": 4164,
+    "seat_to_seat_overlap_count": 0,
+    "obstacle_pair_totals": {
+      "Front_Compact_v2_Base_00": 1040,
+      "Front_Compact_v2_Base_03": 1042,
+      "Rear_Compact_v2_Base_00": 1040,
+      "Rear_Compact_v2_Base_03": 1042
+    },
+    "all_overlapping_obstacles_are_base_proxies": true,
+    "carrier_topology": {
+      "carrier_count": 16,
+      "carriers_single_closed_manifold": 16,
+      "carriers_with_nonmanifold_edges": 0,
+      "carriers_with_boundary_edges": 0
+    },
+    "interpretation": "40/144 seat sleeves intersect the same four open base envelopes. The diagnostic seat scene is rejected, despite the 16 carrier unions passing mesh-topology checks."
+  },
+  "decision": {
+    "vehicle_global_pin_clearance_proven": false,
+    "coaxial_retainer_seat_candidate_accepted": false,
+    "coaxial_retainer_seat_candidate_rejected": true,
+    "base_proxy_geometry_authoritative": false,
+    "retainer_standard_selected": false,
+    "shaft_groove_or_thread_selected": false,
+    "roller_bushing_thrust_path_closed": false,
+    "next_gate": "Reconstruct or obtain authoritative closed chassis/base solids, then re-run all 72 shaft and 144 seat-site clearance checks before redesigning or selecting retention hardware."
+  },
+  "authorizations": {
+    "vehicle_global_pin_clearance_accepted": false,
+    "base_proxy_geometry_authoritative": false,
+    "coaxial_retainer_seat_selected": false,
+    "retainer_hardware_selected": false,
+    "shaft_groove_or_thread_selected": false,
+    "roller_bushing_thrust_solution_selected": false,
+    "measured_axial_load_available": false,
+    "structural_fea_ready": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  },
+  "limitations": [
+    "Each of the four base objects has 24 vertices, 30 edges, 12 faces, six disconnected components, 24 non-manifold edges and 24 boundary edges.",
+    "Base objects are non-watertight surface-envelope proxies. Their signed volume and Exact Boolean intersection outputs are not authoritative solid-interference measurements.",
+    "BVH overlap detects intersecting surfaces, not qualified contact pressure, tolerance stack, deflection or collision-free motion.",
+    "The 11 mm OD / 8.2 mm bore tubular seat, 2.5 mm face offset and 1.5 mm embed margin are diagnostic geometry only; the candidate is rejected by global base-envelope overlaps.",
+    "Seat carrier union topology does not establish seat strength, wall thickness, attachment load path, shaft stress, fatigue, FEA or physical performance.",
+    "Tool access, retainer installation/removal, service sequence and operational clearance remain unverified.",
+    "Pin axial retention and roller/bushing thrust retention remain separate open interfaces.",
+    "ROB-02 and MOB-01 remain BLOCKED."
+  ]
+}
