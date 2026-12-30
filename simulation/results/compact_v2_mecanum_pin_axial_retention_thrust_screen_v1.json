@@ -1,0 +1,253 @@
+{
+  "audit": "compact_v2_mecanum_pin_axial_retention_thrust_screen_v1",
+  "date": "2026-12-30",
+  "status": "AXIAL_RETENTION_AND_THRUST_PATH_UNCLOSED_GEOMETRY_SCREEN_ONLY",
+  "source_reports": {
+    "support_kinematics": "simulation/results/compact_v2_mecanum_roller_support_kinematics_v1.json",
+    "C93200_catalog_screen": "simulation/results/compact_v2_mecanum_c93200_plain_bushing_candidate_v1.json",
+    "isolated_boolean_seat_prototype": "simulation/results/compact_v2_mecanum_internal_c93200_counterbore_boolean_prototype_v1.json",
+    "source_file_sha256": {
+      "simulation/results/compact_v2_mecanum_roller_support_kinematics_v1.json": "2c4bf785e3aa1611c70a1393ad725b0c49cacf097f772a695d7377424e7c3b8e",
+      "simulation/results/compact_v2_mecanum_c93200_plain_bushing_candidate_v1.json": "1283e8a74101f51b453af334f7a986b8909511ad47878e0985565782efb59fc9",
+      "simulation/results/compact_v2_mecanum_internal_c93200_counterbore_boolean_prototype_v1.json": "c0a5198725391b15ba3a20de9a6d06fcd6a6b3b6c2e14bbdcc0bc10ebbafa098"
+    },
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2"
+  },
+  "baseline_geometry": {
+    "roller_count": 72,
+    "pin_count": 72,
+    "internal_sleeve_count": 144,
+    "pin_diameter_mm": 7.888530451,
+    "pin_length_mm": 30.493245276,
+    "support_center_span_mm": 28.493245276,
+    "support_center_station_each_side_mm": 14.246622638,
+    "support_envelope_width_mm": 2.0,
+    "support_outer_face_span_mm": 30.493245276,
+    "pin_end_overhang_beyond_support_outer_face_each_side_mm": 0.0,
+    "roller_length_mm": 25.993245276,
+    "roller_end_to_support_inner_face_gap_each_side_mm": 0.25,
+    "sleeve_catalog_designation": "Bunting CBM008012008",
+    "sleeve_is_unflanged": true,
+    "sleeve_id_min_max_mm": [
+      7.975,
+      8.025
+    ],
+    "sleeve_od_min_max_mm": [
+      12.05,
+      12.076
+    ],
+    "sleeve_length_max_mm": 8.12,
+    "hypothetical_seat_diameter_mm": 12.076,
+    "hypothetical_seat_depth_each_end_mm": 8.12,
+    "remaining_central_web_mm": 9.753245276,
+    "pin_to_sleeve_bore_diametral_clearance_mm": [
+      0.08646954876720336,
+      0.13646954876720407
+    ],
+    "all_dimensions_are_study_scenarios_not_released_dimensions": true
+  },
+  "pin_retention_concept_screen": [
+    {
+      "id": "carrier_keeper_plate_capturing_flush_pin_ends",
+      "status": "MOST_COMPATIBLE_WITH_CURRENT_ZERO_OVERHANG_ENVELOPE_CONCEPTUALLY",
+      "principle": "A removable keeper plate or local cap fixed to a real carrier covers the flush pin end face and blocks axial withdrawal.",
+      "required_new_geometry": [
+        "connected cartridge carrier",
+        "keeper plate or cap",
+        "positive plate-to-carrier fasteners",
+        "service access",
+        "controlled pin-end contact"
+      ],
+      "unresolved": [
+        "carrier is not structurally defined",
+        "no fastener pattern or plate thickness",
+        "nine-pin plate topology and roller/standoff clearance unverified",
+        "pin contact stress and fastener loads unknown"
+      ],
+      "selection": false
+    },
+    {
+      "id": "shaft_snap_ring_or_circlip",
+      "status": "NOT_COMPATIBLE_WITH_CURRENT_END_LENGTH_AS_DRAWN",
+      "principle": "A ring seated in a machined shaft groove reacts against the outside face of the carrier.",
+      "required_new_geometry": [
+        "pin extension beyond support face",
+        "standard-specific groove geometry",
+        "ring installation/removal access",
+        "groove fatigue and net-section check"
+      ],
+      "blocking_baseline_fact": "pin end is flush with the support outer face; nominal projection is zero",
+      "selection": false
+    },
+    {
+      "id": "threaded_pin_end_with_locknut_or_screw_retainer",
+      "status": "REQUIRES_PIN_AND_SUPPORT_RELAYOUT",
+      "principle": "A threaded end and captured washer/nut or screw-retained cap reacts against the carrier.",
+      "required_new_geometry": [
+        "additional pin end length",
+        "thread and engagement selection",
+        "anti-loosening method",
+        "wrench/tool access",
+        "carrier bearing face"
+      ],
+      "unresolved": [
+        "thread class and pin material unknown",
+        "no allowance for thread root under bending/fatigue",
+        "no tool access check"
+      ],
+      "selection": false
+    },
+    {
+      "id": "radial_set_screw_or_friction_clamp",
+      "status": "NOT_ACCEPTED_AS_SOLE_POSITIVE_RETENTION",
+      "principle": "A radial screw or clamp frictionally prevents pin migration.",
+      "limitation": "Retention depends on preload and friction; it does not provide a geometric axial stop if preload is lost.",
+      "selection": false
+    },
+    {
+      "id": "cross_pin_through_axle",
+      "status": "DEFER_PENDING_PIN_STRESS_AND_FATIGUE_REVIEW",
+      "principle": "A transverse pin or cotter passes through a cross-hole near the axle end.",
+      "limitation": "The cross-hole removes load-bearing section and adds a stress concentration to a bending-critical pin.",
+      "selection": false
+    }
+  ],
+  "roller_thrust_concept_screen": {
+    "nominal_gap_each_end_mm": 0.25,
+    "unflanged_sleeve_end_face_projected_area_min_mm2": 63.461644,
+    "illustrative_thrust_washer_envelope": {
+      "inner_diameter_mm": 8.1,
+      "outer_diameter_mm": 12.05,
+      "annular_projected_area_mm2": 62.511803,
+      "note": "Envelope assumption only; no washer product, material, lubrication or tolerance is selected."
+    },
+    "symmetric_washer_thickness_sensitivity": [
+      {
+        "washer_thickness_mm": 0.1,
+        "nominal_residual_gap_each_side_mm": 0.15,
+        "nominal_total_endplay_mm": 0.3,
+        "status": "POSITIVE_NOMINAL_CLEARANCE"
+      },
+      {
+        "washer_thickness_mm": 0.15,
+        "nominal_residual_gap_each_side_mm": 0.1,
+        "nominal_total_endplay_mm": 0.2,
+        "status": "POSITIVE_NOMINAL_CLEARANCE"
+      },
+      {
+        "washer_thickness_mm": 0.2,
+        "nominal_residual_gap_each_side_mm": 0.05,
+        "nominal_total_endplay_mm": 0.1,
+        "status": "POSITIVE_NOMINAL_CLEARANCE"
+      },
+      {
+        "washer_thickness_mm": 0.25,
+        "nominal_residual_gap_each_side_mm": 0.0,
+        "nominal_total_endplay_mm": 0.0,
+        "status": "ZERO_NOMINAL_CLEARANCE_NO_TOLERANCE_MARGIN"
+      },
+      {
+        "washer_thickness_mm": 0.3,
+        "nominal_residual_gap_each_side_mm": -0.05,
+        "nominal_total_endplay_mm": -0.1,
+        "status": "NOMINAL_INTERFERENCE_REQUIRES_RELAYOUT"
+      },
+      {
+        "washer_thickness_mm": 0.4,
+        "nominal_residual_gap_each_side_mm": -0.15,
+        "nominal_total_endplay_mm": -0.3,
+        "status": "NOMINAL_INTERFERENCE_REQUIRES_RELAYOUT"
+      }
+    ],
+    "single_thrust_face_average_pressure_sensitivity": [
+      {
+        "hypothetical_axial_force_n": 50.0,
+        "average_pressure_on_illustrative_washer_mpa": 0.799849,
+        "load_assignment": "one thrust face takes the complete force; no load sharing credited"
+      },
+      {
+        "hypothetical_axial_force_n": 100.0,
+        "average_pressure_on_illustrative_washer_mpa": 1.599698,
+        "load_assignment": "one thrust face takes the complete force; no load sharing credited"
+      },
+      {
+        "hypothetical_axial_force_n": 250.0,
+        "average_pressure_on_illustrative_washer_mpa": 3.999245,
+        "load_assignment": "one thrust face takes the complete force; no load sharing credited"
+      },
+      {
+        "hypothetical_axial_force_n": 500.0,
+        "average_pressure_on_illustrative_washer_mpa": 7.998489,
+        "load_assignment": "one thrust face takes the complete force; no load sharing credited"
+      },
+      {
+        "hypothetical_axial_force_n": 1000.0,
+        "average_pressure_on_illustrative_washer_mpa": 15.996979,
+        "load_assignment": "one thrust face takes the complete force; no load sharing credited"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "two_separate_thrust_washers",
+        "status": "PACKAGING_SENSITIVITY_ONLY",
+        "principle": "One washer per roller end, with one face assigned to the rotating sleeve/roller and the opposing face positively located to the stationary carrier.",
+        "critical_condition": "The washer must have a defined rotation owner; a loose, unlocated washer does not close the thrust path.",
+        "baseline_constraint": "At 0.25 mm washer thickness the nominal gap is fully consumed; a 0.20 mm envelope leaves 0.05 mm per side (0.10 mm total nominal endplay).",
+        "selection": false
+      },
+      {
+        "id": "custom_flanged_C93200_sleeve",
+        "status": "CUSTOM_PART_REQUIRED_NOT_CATALOG_MATCH",
+        "principle": "An integral flange on the sleeve rotates with the roller and provides a thrust face against a stationary carrier washer/face.",
+        "critical_condition": "The catalogued CBM008012008 is unflanged; flange thickness, flange OD and roller-end geometry need a new section design.",
+        "selection": false
+      },
+      {
+        "id": "unflanged_sleeve_without_thrust_face",
+        "status": "INCOMPLETE_LOAD_PATH",
+        "principle": "Radial sleeve support only.",
+        "limitation": "Does not define a reaction for axial force or retain the sleeve/roller axially.",
+        "selection": false
+      }
+    ]
+  },
+  "checks": {
+    "fixed_internal_C93200_architecture_exists": true,
+    "source_scene_hashes_reconcile": true,
+    "source_scene_unchanged_in_boolean_prototype": true,
+    "bushing_is_unflanged": true,
+    "bushing_seat_fit_not_selected": true,
+    "pin_axial_retention_not_defined_in_source": true,
+    "axial_thrust_not_defined_in_source": true,
+    "pin_end_overhang_is_nominally_zero": true,
+    "reconstructed_support_gap_matches_source": true,
+    "sleeve_length_matches_hypothetical_seat_depth": true,
+    "central_web_is_9_753245_mm": true,
+    "all_source_authorizations_remain_false": true
+  },
+  "all_checks_passed": true,
+  "authorizations": {
+    "pin_retention_selected": false,
+    "roller_thrust_solution_selected": false,
+    "sleeve_axial_retention_selected": false,
+    "carrier_to_cartridge_load_path_closed": false,
+    "washer_or_flange_product_selected": false,
+    "measured_axial_load_available": false,
+    "material_allowables_selected": false,
+    "structural_fea_ready": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  },
+  "limitations": [
+    "The source assembly and all input reports describe study proxies and illustrative geometry, not validated physical parts.",
+    "The existing pin ends are nominally flush with the 2 mm support-envelope outer faces; no extra end length exists for a circlip groove or nut as drawn.",
+    "The 0.25 mm roller-to-support gap is a packaging scenario, not a tolerance or a validated running endplay.",
+    "The Bunting CBM008012008 candidate is unflanged; catalog dimensions and P/V/PV maxima are not design allowables.",
+    "A 0.20 mm washer leaves only 0.05 mm nominal clearance per side, before tolerances, runout, deflection, thermal growth and surface finish.",
+    "The thrust-pressure values are average projected sensitivities under hypothetical axial forces; no measured axial load or allowable is available.",
+    "The cartridge envelopes do not constitute a connected, precision carrier, and no physical revolute/fixed joint is encoded in the source scene.",
+    "No fit, lubrication, wear, seal, contact stress, pin groove stress, thread strength, bolt preload, fatigue, impact, FEA or physical test is completed."
+  ],
+  "next_gate": "Define a connected carrier around the two pin supports, then build a separate CAD comparison of a flush-end keeper-cap arrangement and a thrust-washer/flanged-sleeve interface. Validate service access, seat geometry, the complete 72-roller envelope and an evidence-based axial load case before selecting hardware."
+}
