@@ -323,7 +323,7 @@ def write_csv(report: dict[str, Any]) -> None:
         "vertical_support_speed_mm_s", "equilibrium_screen_pass",
     ] + [f"roller_{index:02d}_normal_load_n" for index in range(ROLLER_COUNT)]
     with CSV_OUTPUT.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in report["cases"]:
             record = {key: row[key] for key in fields if key in row}

@@ -1,8 +1,10 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Compact V2 — écran de partage de réaction sol entre les galets Mecanum
 
-**Date :** 30 décembre 2026  
-**Statut :** MUJOCO_STATIC_ROLLER_CONTACT_DISTRIBUTION_SCREEN_NOT_PHYSICAL_VALIDATION  
+**Date :** 30 décembre 2026
+
+**Statut :** MUJOCO_STATIC_ROLLER_CONTACT_DISTRIBUTION_SCREEN_NOT_PHYSICAL_VALIDATION
+
 **Tâches concernées :** ROB-02, MOB-02 — demeurent bloquées/non terminées.
 
 ## 1. Objectif
@@ -76,10 +78,10 @@ Ces valeurs sont des sorties du modèle géométrique et numérique défini ici.
 - Les paramètres de friction et de compliance sont des paramètres numériques, pas des propriétés mesurées.
 - L'écran ne fournit pas de capacité de charge, d'admissible de contrainte, de durée de vie, de freinage, de traction garantie ou d'autorisation de fonctionnement chargé.
 
-roller_contact_capacity_validated = false  
-pin_strength_validated = false  
-loaded_motion_authorized = false  
-manufacturing_release_authorized = false
+- roller_contact_capacity_validated = false
+- pin_strength_validated = false
+- loaded_motion_authorized = false
+- manufacturing_release_authorized = false
 
 ROB-02 demeure BLOCKED.
 
