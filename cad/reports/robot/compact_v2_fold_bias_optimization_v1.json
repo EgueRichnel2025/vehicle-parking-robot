@@ -1,0 +1,369 @@
+{
+  "all_checks_passed": true,
+  "authorizations": {
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false,
+    "production_scene_modified": false,
+    "structural_design_approved": false,
+    "vehicle_lifting_authorized": false
+  },
+  "candidate": {
+    "base_bias_deg": 75.0,
+    "bias_by_module": {
+      "Front/sx+1/sy+1": 75.0,
+      "Front/sx+1/sy-1": 75.0,
+      "Front/sx-1/sy+1": 85.0,
+      "Front/sx-1/sy-1": 75.0,
+      "Rear/sx+1/sy+1": 85.0,
+      "Rear/sx+1/sy-1": 85.0,
+      "Rear/sx-1/sy+1": 75.0,
+      "Rear/sx-1/sy-1": 75.0
+    },
+    "override_bias_deg": 85.0,
+    "override_modules": [
+      "Front/sx-1/sy+1",
+      "Rear/sx+1/sy+1",
+      "Rear/sx+1/sy-1"
+    ],
+    "pose_law": "effective_yaw = pivot_yaw + module_bias * clamp(1 - pivot_yaw/90, 0, 1); added fold bias returns to zero at deployed 90-degree pivot yaw",
+    "selection_basis": "Best maximum stowed pad-origin displacement among the eight one-module-per-residual-pair 75/90-degree assignments, then refined from 90 to 85 degrees on the selected modules; the 85-degree variant was rechecked by full intermodule BVH."
+  },
+  "checks": {
+    "all_241_intermodule_frames_sampled": true,
+    "all_32_deployed_pad_origins_unchanged": true,
+    "all_32_v6_contact_meshes_stage2_parented": true,
+    "all_aabb_candidates_received_bvh_tests": true,
+    "eight_module_bias_map_complete": true,
+    "no_sampled_intermodule_surface_intersections": true,
+    "only_three_modules_use_85_degree_bias": true,
+    "source_scene_matches_builder_report": true,
+    "source_scene_unchanged_after_both_audits": true,
+    "underbody_all_24_raised_path_meshes_transformed": true,
+    "underbody_audit_all_checks_passed": true,
+    "underbody_audit_all_pairs_reconciled": true,
+    "underbody_deployment_intervals_screened": true,
+    "underbody_insertion_phase_pairs_screened": true
+  },
+  "engineering_release": "NOT_RELEASED",
+  "intermodule": {
+    "all_checks_passed": true,
+    "coverage": {
+      "aabb_candidate_pair_frames": 342,
+      "bvh_surface_pair_frame_tests": 342,
+      "cross_module_pairs_per_frame": 12348,
+      "frames_with_surface_intersections": 0,
+      "integer_frame_count": 241,
+      "integer_frames_sampled": [
+        1,
+        241
+      ],
+      "modules": 8,
+      "moving_meshes": {
+        "moving_module_meshes": 168,
+        "rotor_descendant_meshes": 120,
+        "yoke_descendant_meshes": 48
+      },
+      "moving_meshes_per_module": {
+        "Front/sx+1/sy+1": 21,
+        "Front/sx+1/sy-1": 21,
+        "Front/sx-1/sy+1": 21,
+        "Front/sx-1/sy-1": 21,
+        "Rear/sx+1/sy+1": 21,
+        "Rear/sx+1/sy-1": 21,
+        "Rear/sx-1/sy+1": 21,
+        "Rear/sx-1/sy-1": 21
+      },
+      "nearest_cross_module_aabb_pair": {
+        "frame": 1,
+        "gap_mm": 0.0,
+        "part_a": "Front_Left_sx+1_Contact_Backing",
+        "part_b": "Front_Left_sx-1_Contact_Backing"
+      },
+      "surface_intersection_pair_frame_events": 0,
+      "unique_surface_intersection_pairs": 0
+    },
+    "status": "NO_INTERMODULE_SURFACE_INTERSECTIONS_DETECTED_AT_SAMPLED_FRAMES",
+    "surface_intersection_pairs": []
+  },
+  "limitations": [
+    "The 25 underbody parts remain estimated proxies, not OEM CAD or a surveyed installed vehicle; positive proxy lower bounds do not prove real-vehicle fitment.",
+    "The V3 underbody method uses conservative swept AABB bounds with BVH refinement to sampled tube centrelines for nonpositive and positive near-zero intervals; it is not a complete exact mesh-mesh continuous collision proof.",
+    "The intermodule audit samples integer frames 1 through 241; sub-frame intermodule intersections are not ruled out.",
+    "AABB candidate overlaps in the intermodule audit are BVH-tested for triangle-surface intersection, but no positive minimum intermodule surface clearance or tolerance margin is established.",
+    "Same-module telescope, bearing, joint and contact interfaces are not qualified by the cross-module audit.",
+    "The 32 V6 contact meshes remain idealized geometry following their matching stage-2 members; tyre deformation, loaded contact pressure, retention, fasteners and load transfer are not validated.",
+    "The stowed pad-origin offsets remain large; this is a relative optimization among tested fold-bias assignments, not a compact or mechanically approved stow solution.",
+    "No actuator dynamics, structural strength, fatigue, tolerance stack, physical fit, loaded motion or lifting operation is qualified."
+  ],
+  "pad_origin_displacement_vs_zero_fold": {
+    "by_frame_markers": {
+      "1": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 1972.033898,
+        "mean_origin_shift_mm": 1064.36199
+      },
+      "121": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      }
+    },
+    "stowed_by_module": {
+      "Front/sx+1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1854.419478,
+        "mean_origin_shift_mm": 1092.799464
+      },
+      "Front/sx+1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1854.419478,
+        "mean_origin_shift_mm": 1092.814729
+      },
+      "Front/sx-1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1650.399219,
+        "mean_origin_shift_mm": 1022.909542
+      },
+      "Front/sx-1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1487.143208,
+        "mean_origin_shift_mm": 921.709982
+      },
+      "Rear/sx+1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1650.399184,
+        "mean_origin_shift_mm": 1025.695908
+      },
+      "Rear/sx+1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1650.399184,
+        "mean_origin_shift_mm": 1025.733673
+      },
+      "Rear/sx-1/sy+1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1972.033852,
+        "mean_origin_shift_mm": 1166.639726
+      },
+      "Rear/sx-1/sy-1": {
+        "contact_mesh_count": 4,
+        "maximum_origin_shift_mm": 1972.033898,
+        "mean_origin_shift_mm": 1166.592893
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "source_files": {
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "candidate_controller": {
+      "path": "cad/vehicle/tools/audit_compact_v2_fold_bias_optimization_v1.py",
+      "sha256": "91d8a06adb70144e5d04e28cb22edb7b7c53e1a162e9d295b97b991804937761"
+    },
+    "fold_candidate_report": {
+      "path": "cad/reports/robot/compact_v2_intra_platform_fold_candidates_v1.json",
+      "sha256": "8a999312908d03bc156d284f9996e42398d968d2cc7d5d2a48c028c1f16f00b3"
+    },
+    "intermodule_auditor": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "intermodule_baseline": {
+      "path": "cad/reports/robot/compact_v2_intermodule_self_collision_v1.json",
+      "sha256": "b08922ec6c910bcdfdb4e908238b79dd3983dd5187d90ff57e2e3e29baf8c269"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    },
+    "underbody_auditor_source": {
+      "path": "cad/vehicle/tools/audit_dual_platform_underbody_contact_follow_sweep_v3.py",
+      "sha256": "061d7c064b78e1e292e7d4b8253ddc19e03f98f8205294d08dd84ce46160e37a"
+    },
+    "v6_registration_report": {
+      "path": "cad/reports/robot/compact_v2_wheel_contact_target_registration_v1.json",
+      "sha256": "a7b12325eb953082352abae5d533ce84de04901ad73bb18f7c261c0885cfe02f"
+    }
+  },
+  "status": "ASYMMETRIC_FOLD_BIAS_INTERMODULE_AND_UNDERBODY_SCREENED",
+  "underbody": {
+    "all_checks_passed": true,
+    "clearance_screen_passes": true,
+    "component_count": 25,
+    "contact_shoe_follow": {
+      "mesh_count": 32,
+      "parent_mismatches": [],
+      "retraction_offset_mm": 286.0,
+      "stage2_parented_mesh_count": 32,
+      "status": "KINEMATIC_FOLLOW_MODELLED"
+    },
+    "path_handler": {
+      "base_bias_deg": 75.0,
+      "bias_by_module": {
+        "Front/sx+1/sy+1": 75.0,
+        "Front/sx+1/sy-1": 75.0,
+        "Front/sx-1/sy+1": 85.0,
+        "Front/sx-1/sy-1": 75.0,
+        "Rear/sx+1/sy+1": 85.0,
+        "Rear/sx+1/sy-1": 85.0,
+        "Rear/sx-1/sy+1": 75.0,
+        "Rear/sx-1/sy-1": 75.0
+      },
+      "builder_source_modified": false,
+      "override_bias_deg": 85.0,
+      "override_modules": [
+        "Front/sx-1/sy+1",
+        "Rear/sx+1/sy+1",
+        "Rear/sx+1/sy-1"
+      ],
+      "path_handler_callback_count": 12820,
+      "path_handler_last_callback_mesh_count": 24,
+      "path_handler_last_frame": 177.14999389648438,
+      "source_scene_modified": false
+    },
+    "report_path": "cad/reports/vehicle/compact_v2_fold_bias_optimization_underbody_v1.json",
+    "robot_mesh_count": 516,
+    "status": "SYNCHRONIZED_ARTICULATED_CONTACT_FOLLOW_CLEARANCE_SCREEN_V3_PASSES_PROXY_BOUNDS",
+    "summary": {
+      "deployment_interval_pair_evaluations": 11520000,
+      "deployment_intervals": 2400,
+      "exact_mesh_bvh_total_refinements": 10378,
+      "insertion_phase_pair_evaluations": 12900,
+      "maximum_interval_point_path_bound_mm": 2.089118,
+      "minimum_by_robot_category": {
+        "base_chassis": {
+          "clearance_lower_bound_mm": 90.244117,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "Rear_Compact_v2_Base_04",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Rear",
+          "underbody_component": "center_exhaust_pipe_rear"
+        },
+        "deployed_reach_contact": {
+          "clearance_lower_bound_mm": 1.019167,
+          "interval": [
+            11.0,
+            11.1
+          ],
+          "part": "ARM_REACH_DISTAL_DROP_AND_OFFSET_BRACKET | Front | sx+1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_left_lower_arm_outer"
+        },
+        "drive_transmission": {
+          "clearance_lower_bound_mm": 64.999892,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "DRIVE_WHEEL_RING | Front | 8",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "mecanum_drive": {
+          "clearance_lower_bound_mm": 62.99997,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "pivot_elevator": {
+          "clearance_lower_bound_mm": 16.000001,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "PIVOT_LIFT_GUIDE_ROD_A | Front | sx-1 sy-1",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Front",
+          "underbody_component": "front_engine_sump_guard"
+        },
+        "rails_and_axle_guides": {
+          "clearance_lower_bound_mm": 78.644762,
+          "interval": [
+            1,
+            1
+          ],
+          "part": "RAIL_TOP_ACCESS_COVER | Rear | -1",
+          "phase": "PLATFORM_INSERTION_WITH_ARMS_STOWED",
+          "platform": "Rear",
+          "underbody_component": "center_exhaust_pipe_rear"
+        },
+        "raised_arm_path": {
+          "clearance_lower_bound_mm": 1.002136,
+          "interval": [
+            174.8,
+            174.9
+          ],
+          "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_right_lower_arm_inner"
+        },
+        "root_adapters": {
+          "clearance_lower_bound_mm": 1.030003,
+          "interval": [
+            176.0,
+            176.1
+          ],
+          "part": "YAW_ARM_ROOT_ADAPTER_PAD | Front | sx-1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_subframe_center_brace"
+        },
+        "two_stage_telescopic": {
+          "clearance_lower_bound_mm": 1.035009,
+          "interval": [
+            10.4,
+            10.5
+          ],
+          "part": "TELESCOPE_STAGE1_OUTER | Front | sx-1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_left_lower_arm_inner"
+        },
+        "yaw_root_hardware": {
+          "clearance_lower_bound_mm": 3.53,
+          "interval": [
+            176.0,
+            176.1
+          ],
+          "part": "YAW_ROTATING_SPINDLE_D10 | Front | sx-1 sy-1",
+          "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+          "platform": "Front",
+          "underbody_component": "front_subframe_center_brace"
+        }
+      },
+      "minimum_pair": {
+        "category": "raised_arm_path",
+        "gap_mm": 1.002136,
+        "interval": [
+          174.8,
+          174.9
+        ],
+        "method": "SYNCHRONIZED_INTERVAL_SWEPT_AABB_LOWER_BOUND",
+        "part": "Front_Arm_-1_1_RAISED_PATH_beam",
+        "phase": "SYNCHRONIZED_ARTICULATED_CYCLE",
+        "platform": "Front",
+        "shape": "tube",
+        "underbody_component": "front_right_lower_arm_inner"
+      },
+      "minimum_swept_clearance_lower_bound_mm": 1.002136,
+      "unique_robot_underbody_pairs": 12900,
+      "unresolved_nonpositive_pair_count": 0
+    }
+  }
+}
