@@ -1,0 +1,665 @@
+{
+  "edge_validation_step_deg": 0.5,
+  "grid_angles_deg": [
+    0.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0,
+    12.5,
+    15.0,
+    17.5,
+    20.0,
+    22.5,
+    25.0,
+    27.5,
+    30.0,
+    32.5,
+    35.0,
+    37.5,
+    40.0,
+    42.5,
+    45.0,
+    47.5,
+    50.0,
+    52.5,
+    55.0,
+    57.5,
+    60.0,
+    62.5,
+    65.0,
+    67.5,
+    70.0,
+    72.5,
+    75.0,
+    77.5,
+    80.0,
+    82.5,
+    85.0,
+    87.5,
+    90.0,
+    92.5,
+    95.0,
+    97.5,
+    100.0,
+    102.5,
+    105.0,
+    107.5,
+    110.0,
+    112.5,
+    115.0,
+    117.5,
+    120.0,
+    122.5,
+    125.0,
+    127.5,
+    130.0,
+    132.5,
+    135.0,
+    137.5,
+    140.0,
+    142.5,
+    145.0,
+    147.5,
+    150.0,
+    152.5,
+    155.0,
+    157.5,
+    160.0,
+    162.5,
+    165.0,
+    167.5,
+    170.0,
+    172.5,
+    175.0,
+    177.5,
+    180.0
+  ],
+  "limitations": [
+    "Only same-side/same-sy module-pair collisions are checked during path search; other six modules remain at safe-map biases.",
+    "Only 0.5-degree angular samples are checked; this is not a continuous exact swept-volume proof.",
+    "Static chassis, underbody proxies, same-module interfaces and loads are excluded."
+  ],
+  "method": "Breadth-first search on a 2.5-degree two-angle grid; each candidate edge is accepted only after checking every 0.5-degree interpolant using AABB and BVH surface overlap between all 21x21 cross-module mesh pairs.",
+  "pairs": [
+    {
+      "collision_free_state_cache": 15529,
+      "edge_validation_step_deg": 0.5,
+      "evaluated_unique_pair_states": 15625,
+      "failed_edge_count": 101,
+      "grid_step_deg": 2.5,
+      "high_module": "Front/sx+1/sy-1",
+      "low_module": "Front/sx-1/sy-1",
+      "pair": "Front sy-1",
+      "path": [
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 80.0
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 77.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 75.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 70.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 67.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 65.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 62.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 60.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 57.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 55.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 80.0
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 37.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 35.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 32.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 30.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 27.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 70.0
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 62.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 60.0
+        }
+      ],
+      "path_found": true,
+      "start": {
+        "high_sx_deg": 75.0,
+        "low_sx_deg": 75.0
+      },
+      "target": {
+        "high_sx_deg": 0.0,
+        "low_sx_deg": 60.0
+      }
+    },
+    {
+      "collision_free_state_cache": 19857,
+      "edge_validation_step_deg": 0.5,
+      "evaluated_unique_pair_states": 20017,
+      "failed_edge_count": 166,
+      "grid_step_deg": 2.5,
+      "high_module": "Front/sx+1/sy+1",
+      "low_module": "Front/sx-1/sy+1",
+      "pair": "Front sy+1",
+      "path": [
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 87.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 90.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 92.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 95.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 97.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 100.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 102.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 105.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 107.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 110.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 112.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 115.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 117.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 120.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 122.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 125.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 127.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 130.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 132.5
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 135.0
+        },
+        {
+          "high_sx_deg": 72.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 70.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 67.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 65.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 62.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 60.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 57.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 55.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 52.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 50.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 47.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 45.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 42.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 40.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 37.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 35.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 32.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 30.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 27.5,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 137.5
+        },
+        {
+          "high_sx_deg": 25.0,
+          "low_sx_deg": 135.0
+        },
+        {
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 135.0
+        },
+        {
+          "high_sx_deg": 22.5,
+          "low_sx_deg": 132.5
+        },
+        {
+          "high_sx_deg": 20.0,
+          "low_sx_deg": 132.5
+        },
+        {
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 132.5
+        },
+        {
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 130.0
+        },
+        {
+          "high_sx_deg": 17.5,
+          "low_sx_deg": 127.5
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 127.5
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 125.0
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 122.5
+        },
+        {
+          "high_sx_deg": 15.0,
+          "low_sx_deg": 120.0
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 120.0
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 117.5
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 115.0
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 112.5
+        },
+        {
+          "high_sx_deg": 12.5,
+          "low_sx_deg": 110.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 110.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 107.5
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 105.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 102.5
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 100.0
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 97.5
+        },
+        {
+          "high_sx_deg": 10.0,
+          "low_sx_deg": 95.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 95.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 92.5
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 90.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 87.5
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 85.0
+        },
+        {
+          "high_sx_deg": 7.5,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 82.5
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 80.0
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 77.5
+        },
+        {
+          "high_sx_deg": 5.0,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 75.0
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 72.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 70.0
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 67.5
+        },
+        {
+          "high_sx_deg": 2.5,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 65.0
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 62.5
+        },
+        {
+          "high_sx_deg": 0.0,
+          "low_sx_deg": 60.0
+        }
+      ],
+      "path_found": true,
+      "start": {
+        "high_sx_deg": 72.5,
+        "low_sx_deg": 85.0
+      },
+      "target": {
+        "high_sx_deg": 0.0,
+        "low_sx_deg": 60.0
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "scope": "Frame 241, two front opposing module pairs, all other six modules held at PR #21 safe biases.",
+  "source_files": {
+    "auditor": {
+      "path": "cad/vehicle/tools/search_compact_v2_front_pair_edge_safe_paths_v1.py",
+      "sha256": "59d4d69951de8aad98c48814a9a8507cfa7b880e1775c0d15140dc8dc77b3d4d"
+    },
+    "intermodule_core": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "safe_report": {
+      "path": "cad/reports/robot/compact_v2_fold_bias_optimization_mixed_72_5_75_85_v1.json",
+      "sha256": "b9b1c3f4f33bda529696d87ad32f1554c4bb41719516d184b58597b638d10f7f"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    }
+  },
+  "status": "FRONT_PAIR_EDGE_SAFE_PATH_SEARCH_COMPLETE"
+}
