@@ -1,0 +1,4514 @@
+{
+  "audit": "compact_v2_mecanum_phase_aware_roller_pin_load_v1",
+  "status": "PHASE_AWARE_STATIC_ROLLER_PIN_LOAD_SCREEN_NOT_STRUCTURAL_VALIDATION",
+  "source_revisions": {
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "roller_mesh_sha256": "3192143590ac2ad600ab5c91e31a5992e017d288793bbea00d96588f61c7f948",
+    "contact_report": "simulation/results/compact_v2_mecanum_roller_ground_contact_v1.json",
+    "physical_load_path_report": "simulation/results/compact_v2_mecanum_physical_load_path_v1.json"
+  },
+  "contact_screen": {
+    "engine": "MuJoCo 4.1.0",
+    "scenario_count": 324,
+    "all_equilibrium_screens_pass": true,
+    "phase_interval_deg": [
+      0.0,
+      40.0
+    ],
+    "phase_step_deg": 0.5,
+    "wheel_roller_count": 9,
+    "single_active_roller_cases": 320,
+    "two_active_roller_cases": 4,
+    "maximum_roller_load_share_percent": 100.00000000197267,
+    "interpretation": "In this rigid static proxy, one roller carries essentially the full wheel reaction in most sampled phases; only the symmetric handoff phase has two active rollers."
+  },
+  "current_scene_geometry": {
+    "pin_diameter_mm": 7.888530451232796,
+    "roller_bore_diameter_mm": 8.088530451232796,
+    "bearing_support_span_mm": 28.493245276417486,
+    "roller_axis_length_mm": 25.993245276417486,
+    "cartridges_per_roller": 2,
+    "cartridge_outer_diameter_mm": 12.0,
+    "cartridge_axial_width_mm": 2.0,
+    "bearing_is_selected": false,
+    "cartridge_is_solid_envelope_not_bearing": true,
+    "pin_axial_retention_defined": false
+  },
+  "load_basis": {
+    "vehicle_mass_kg": 1268.5,
+    "front_share_assumption": 0.6,
+    "front_mecanum_wheel_normal_load_n": 1865.96032875,
+    "rear_mecanum_wheel_normal_load_n": 1243.9735525,
+    "measured_physical_wheel_reaction": false
+  },
+  "beam_model": {
+    "support_model": "simply_supported_circular_pin_between_two_inboard_cartridge_support_centres",
+    "uniform_case": "roller normal load distributed uniformly over the full roller axial length",
+    "point_bound": "entire roller normal load concentrated at pin midspan",
+    "young_modulus_mpa": 200000.0,
+    "young_modulus_is_material_selection": false,
+    "illustrative_bending_threshold_mpa": 150.0,
+    "threshold_is_material_allowable": false,
+    "dynamic_load_factors": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "cartridge_reaction_model": "symmetric two-support reaction; half the roller load per cartridge"
+  },
+  "group_summaries": {
+    "RIGHT:front_provisional": {
+      "phase_case_count": 81,
+      "single_active_roller_case_count": 80,
+      "two_active_roller_case_count": 1,
+      "maximum_active_roller_count": 2,
+      "maximum_roller_load_share_percent": 99.99999999879309,
+      "minimum_roller_load_share_percent_when_one_active": 99.99983571322274,
+      "dynamic_factor_sensitivity": {
+        "1.0": {
+          "maximum_pin_load_n": 1865.9599999774794,
+          "maximum_symmetric_cartridge_reaction_n": 932.9799999887397,
+          "maximum_uniform_load_bending_stress_mpa": 149.99997357077893,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 275.80113023274697,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "1.5": {
+          "maximum_pin_load_n": 2798.939999966219,
+          "maximum_symmetric_cartridge_reaction_n": 1399.4699999831096,
+          "maximum_uniform_load_bending_stress_mpa": 224.99996035616843,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 413.70169534912054,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "2.0": {
+          "maximum_pin_load_n": 3731.9199999549587,
+          "maximum_symmetric_cartridge_reaction_n": 1865.9599999774794,
+          "maximum_uniform_load_bending_stress_mpa": 299.99994714155787,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 551.6022604654939,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        }
+      }
+    },
+    "RIGHT:rear_provisional": {
+      "phase_case_count": 81,
+      "single_active_roller_case_count": 80,
+      "two_active_roller_case_count": 1,
+      "maximum_active_roller_count": 2,
+      "maximum_roller_load_share_percent": 100.00000000197264,
+      "minimum_roller_load_share_percent_when_one_active": 99.9997650455164,
+      "dynamic_factor_sensitivity": {
+        "1.0": {
+          "maximum_pin_load_n": 1243.970000024539,
+          "maximum_symmetric_cartridge_reaction_n": 621.9850000122696,
+          "maximum_uniform_load_bending_stress_mpa": 99.99971442516174,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 183.86692747247474,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "1.5": {
+          "maximum_pin_load_n": 1865.9550000368085,
+          "maximum_symmetric_cartridge_reaction_n": 932.9775000184043,
+          "maximum_uniform_load_bending_stress_mpa": 149.9995716377426,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 275.80039120871214,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "2.0": {
+          "maximum_pin_load_n": 2487.940000049078,
+          "maximum_symmetric_cartridge_reaction_n": 1243.970000024539,
+          "maximum_uniform_load_bending_stress_mpa": 199.99942885032348,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 367.7338549449495,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        }
+      }
+    },
+    "LEFT:front_provisional": {
+      "phase_case_count": 81,
+      "single_active_roller_case_count": 80,
+      "two_active_roller_case_count": 1,
+      "maximum_active_roller_count": 2,
+      "maximum_roller_load_share_percent": 99.99999999879306,
+      "minimum_roller_load_share_percent_when_one_active": 99.99983571322274,
+      "dynamic_factor_sensitivity": {
+        "1.0": {
+          "maximum_pin_load_n": 1865.959999977479,
+          "maximum_symmetric_cartridge_reaction_n": 932.9799999887395,
+          "maximum_uniform_load_bending_stress_mpa": 149.9999735707789,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 275.80113023274697,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "1.5": {
+          "maximum_pin_load_n": 2798.9399999662182,
+          "maximum_symmetric_cartridge_reaction_n": 1399.4699999831091,
+          "maximum_uniform_load_bending_stress_mpa": 224.99996035616837,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 413.70169534912037,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "2.0": {
+          "maximum_pin_load_n": 3731.919999954958,
+          "maximum_symmetric_cartridge_reaction_n": 1865.959999977479,
+          "maximum_uniform_load_bending_stress_mpa": 299.9999471415578,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 551.6022604654939,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        }
+      }
+    },
+    "LEFT:rear_provisional": {
+      "phase_case_count": 81,
+      "single_active_roller_case_count": 80,
+      "two_active_roller_case_count": 1,
+      "maximum_active_roller_count": 2,
+      "maximum_roller_load_share_percent": 100.00000000197267,
+      "minimum_roller_load_share_percent_when_one_active": 99.9997650455164,
+      "dynamic_factor_sensitivity": {
+        "1.0": {
+          "maximum_pin_load_n": 1243.9700000245393,
+          "maximum_symmetric_cartridge_reaction_n": 621.9850000122697,
+          "maximum_uniform_load_bending_stress_mpa": 99.99971442516176,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 183.8669274724748,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "1.5": {
+          "maximum_pin_load_n": 1865.955000036809,
+          "maximum_symmetric_cartridge_reaction_n": 932.9775000184045,
+          "maximum_uniform_load_bending_stress_mpa": 149.99957163774263,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 275.8003912087122,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": false,
+          "point_bound_exceeds_150_mpa_scenario": true
+        },
+        "2.0": {
+          "maximum_pin_load_n": 2487.9400000490787,
+          "maximum_symmetric_cartridge_reaction_n": 1243.9700000245393,
+          "maximum_uniform_load_bending_stress_mpa": 199.9994288503235,
+          "uniform_load_worst_phase_deg": 19.5,
+          "maximum_point_load_bound_bending_stress_mpa": 367.7338549449496,
+          "point_load_bound_worst_phase_deg": 19.5,
+          "uniform_screen_exceeds_150_mpa_scenario": true,
+          "point_bound_exceeds_150_mpa_scenario": true
+        }
+      }
+    }
+  },
+  "global_dynamic_factor_sensitivity": {
+    "1.0": {
+      "maximum_uniform_load_bending_stress_mpa": 149.99997357077893,
+      "uniform_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_point_load_bound_bending_stress_mpa": 275.80113023274697,
+      "point_bound_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_cartridge_reaction_n": 932.9799999887397
+    },
+    "1.5": {
+      "maximum_uniform_load_bending_stress_mpa": 224.99996035616843,
+      "uniform_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_point_load_bound_bending_stress_mpa": 413.70169534912054,
+      "point_bound_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_cartridge_reaction_n": 1399.4699999831096
+    },
+    "2.0": {
+      "maximum_uniform_load_bending_stress_mpa": 299.99994714155787,
+      "uniform_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_point_load_bound_bending_stress_mpa": 551.6022604654939,
+      "point_bound_worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6,
+        "roller_load_share_percent": 99.99999999879309
+      },
+      "maximum_cartridge_reaction_n": 1865.9599999774794
+    }
+  },
+  "phase_records": [
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 0.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9599030108873,
+      "maximum_roller_load_share_percent": 99.99999480218693,
+      "normal_load_balance_error_percent": -5.197813070079627e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 0.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9599999774548,
+      "maximum_roller_load_share_percent": 99.99999999879176,
+      "normal_load_balance_error_percent": -1.2082379466105209e-09
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 1.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9599165501832,
+      "maximum_roller_load_share_percent": 99.99999552778105,
+      "normal_load_balance_error_percent": -4.472218958832994e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 1.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9581905424131,
+      "maximum_roller_load_share_percent": 99.99990302806133,
+      "normal_load_balance_error_percent": -9.697193867431348e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 2.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9583895319693,
+      "maximum_roller_load_share_percent": 99.99991369225327,
+      "normal_load_balance_error_percent": -8.63077467242731e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 2.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9585759811328,
+      "maximum_roller_load_share_percent": 99.99992368438406,
+      "normal_load_balance_error_percent": -7.631561594476511e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 3.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9569344813517,
+      "maximum_roller_load_share_percent": 99.99983571359255,
+      "normal_load_balance_error_percent": -0.00016428640744320724
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 3.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9573214462407,
+      "maximum_roller_load_share_percent": 99.99985645170533,
+      "normal_load_balance_error_percent": -0.00014354829467534843
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 4.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.957681585247,
+      "maximum_roller_load_share_percent": 99.99987575217298,
+      "normal_load_balance_error_percent": -0.0001242478270200232
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 4.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9580150951933,
+      "maximum_roller_load_share_percent": 99.9998936255436,
+      "normal_load_balance_error_percent": -0.00010637445640337601
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 5.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9583221646617,
+      "maximum_roller_load_share_percent": 99.9999100819236,
+      "normal_load_balance_error_percent": -8.991807639721847e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 5.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9586029701832,
+      "maximum_roller_load_share_percent": 99.9999251307736,
+      "normal_load_balance_error_percent": -7.4869226396681e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 6.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9588576761269,
+      "maximum_roller_load_share_percent": 99.99993878090243,
+      "normal_load_balance_error_percent": -6.121909757884677e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 6.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9590864346112,
+      "maximum_roller_load_share_percent": 99.99995104046235,
+      "normal_load_balance_error_percent": -4.8959537655036517e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 7.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9592893778058,
+      "maximum_roller_load_share_percent": 99.99996191653658,
+      "normal_load_balance_error_percent": -3.808346343005573e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 7.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959466647213,
+      "maximum_roller_load_share_percent": 99.99997141670845,
+      "normal_load_balance_error_percent": -2.8583291549012933e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 8.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959618358341,
+      "maximum_roller_load_share_percent": 99.99997954716827,
+      "normal_load_balance_error_percent": -2.0452831734471203e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 8.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959744614379,
+      "maximum_roller_load_share_percent": 99.9999863134461,
+      "normal_load_balance_error_percent": -1.3686553898834879e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 9.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9598452230275,
+      "maximum_roller_load_share_percent": 99.99999170523631,
+      "normal_load_balance_error_percent": -8.294763688508113e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 9.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959921077459,
+      "maximum_roller_load_share_percent": 99.99999577040553,
+      "normal_load_balance_error_percent": -4.229594470351192e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 10.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 2,
+      "active_roller_indices": [
+        6,
+        7
+      ],
+      "maximum_roller_normal_load_n": 932.980049673853,
+      "maximum_roller_load_share_percent": 50.000002662107065,
+      "normal_load_balance_error_percent": -6.520553188073664e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 10.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599210763904,
+      "maximum_roller_load_share_percent": 99.99999577034825,
+      "normal_load_balance_error_percent": -4.229651741475686e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 11.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598452327286,
+      "maximum_roller_load_share_percent": 99.99999170575622,
+      "normal_load_balance_error_percent": -8.294243788551177e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 11.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9597446124412,
+      "maximum_roller_load_share_percent": 99.99998631334226,
+      "normal_load_balance_error_percent": -1.3686657742350395e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 12.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596183559636,
+      "maximum_roller_load_share_percent": 99.99997954704085,
+      "normal_load_balance_error_percent": -2.0452959144445182e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 12.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9594666443982,
+      "maximum_roller_load_share_percent": 99.99997141655759,
+      "normal_load_balance_error_percent": -2.8583442403591917e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 13.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592893745494,
+      "maximum_roller_load_share_percent": 99.99996191636205,
+      "normal_load_balance_error_percent": -3.808363794857594e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 13.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590864309087,
+      "maximum_roller_load_share_percent": 99.99995104026392,
+      "normal_load_balance_error_percent": -4.895973608120486e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 14.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958857671977,
+      "maximum_roller_load_share_percent": 99.99993878068003,
+      "normal_load_balance_error_percent": -6.121931997359e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 14.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95860296558,
+      "maximum_roller_load_share_percent": 99.99992513052692,
+      "normal_load_balance_error_percent": -7.486947308900343e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 15.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9583221596047,
+      "maximum_roller_load_share_percent": 99.99991008165259,
+      "normal_load_balance_error_percent": -8.991834741149079e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 15.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958015089678,
+      "maximum_roller_load_share_percent": 99.99989362524802,
+      "normal_load_balance_error_percent": -0.00010637475198330511
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 16.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9576815792652,
+      "maximum_roller_load_share_percent": 99.99987575185241,
+      "normal_load_balance_error_percent": -0.0001242481475920962
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 16.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9573214397956,
+      "maximum_roller_load_share_percent": 99.99985645135992,
+      "normal_load_balance_error_percent": -0.00014354864008115585
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 17.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9569344744511,
+      "maximum_roller_load_share_percent": 99.99983571322274,
+      "normal_load_balance_error_percent": -0.000164286777256262
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 17.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9585759783677,
+      "maximum_roller_load_share_percent": 99.99992368423587,
+      "normal_load_balance_error_percent": -7.63157641307534e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 18.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9583895291848,
+      "maximum_roller_load_share_percent": 99.99991369210404,
+      "normal_load_balance_error_percent": -8.630789594601577e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 18.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958190539627,
+      "maximum_roller_load_share_percent": 99.999903027912,
+      "normal_load_balance_error_percent": -9.697208799353891e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 19.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959916550322,
+      "maximum_roller_load_share_percent": 99.99999552778849,
+      "normal_load_balance_error_percent": -4.47221151358681e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 19.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599999774794,
+      "maximum_roller_load_share_percent": 99.99999999879309,
+      "normal_load_balance_error_percent": -1.2069219292817534e-09
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 20.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599030123438,
+      "maximum_roller_load_share_percent": 99.999994802265,
+      "normal_load_balance_error_percent": -5.197735010755478e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 20.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9582249577882,
+      "maximum_roller_load_share_percent": 99.99990487244035,
+      "normal_load_balance_error_percent": -9.5127559640892e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 21.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958402605912,
+      "maximum_roller_load_share_percent": 99.99991439290831,
+      "normal_load_balance_error_percent": -8.560709168974717e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 21.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9585847394605,
+      "maximum_roller_load_share_percent": 99.99992415375787,
+      "normal_load_balance_error_percent": -7.584624212139446e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 22.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9587434137609,
+      "maximum_roller_load_share_percent": 99.99993265738605,
+      "normal_load_balance_error_percent": -6.73426139440903e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 22.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9589020202045,
+      "maximum_roller_load_share_percent": 99.99994115737768,
+      "normal_load_balance_error_percent": -5.884262232478192e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 23.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590416140832,
+      "maximum_roller_load_share_percent": 99.99994863845329,
+      "normal_load_balance_error_percent": -5.136154670380122e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 23.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959177769827,
+      "maximum_roller_load_share_percent": 99.99995593527338,
+      "normal_load_balance_error_percent": -4.4064726632465214e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 24.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592982064996,
+      "maximum_roller_load_share_percent": 99.99996238968143,
+      "normal_load_balance_error_percent": -3.761031857121485e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 24.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959412791627,
+      "maximum_roller_load_share_percent": 99.99996853049514,
+      "normal_load_balance_error_percent": -3.146950486413307e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 25.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9595140161684,
+      "maximum_roller_load_share_percent": 99.9999739552921,
+      "normal_load_balance_error_percent": -2.6044707903446443e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 25.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596071125384,
+      "maximum_roller_load_share_percent": 99.9999789444864,
+      "normal_load_balance_error_percent": -2.1055513604668104e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 26.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596899150895,
+      "maximum_roller_load_share_percent": 99.99998338201726,
+      "normal_load_balance_error_percent": -1.6617982730185935e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 26.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9597628874521,
+      "maximum_roller_load_share_percent": 99.99998729273146,
+      "normal_load_balance_error_percent": -1.2707268531643123e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 27.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598259171728,
+      "maximum_roller_load_share_percent": 99.9999906706024,
+      "normal_load_balance_error_percent": -9.329397588543307e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 27.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598792078398,
+      "maximum_roller_load_share_percent": 99.99999352654075,
+      "normal_load_balance_error_percent": -6.4734592520714616e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 28.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95992267013,
+      "maximum_roller_load_share_percent": 99.99999585575951,
+      "normal_load_balance_error_percent": -4.144240498704943e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 28.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95995657594,
+      "maximum_roller_load_share_percent": 99.99999767283008,
+      "normal_load_balance_error_percent": -2.327169933721849e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 29.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599806716362,
+      "maximum_roller_load_share_percent": 99.9999989641598,
+      "normal_load_balance_error_percent": -1.0358402005118476e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 29.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95999514477,
+      "maximum_roller_load_share_percent": 99.99999973979988,
+      "normal_load_balance_error_percent": -2.60200119243712e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 30.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959999766913,
+      "maximum_roller_load_share_percent": 99.99999998750846,
+      "normal_load_balance_error_percent": -1.2491539001895516e-08
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 30.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599951469208,
+      "maximum_roller_load_share_percent": 99.99999973991515,
+      "normal_load_balance_error_percent": -2.600848458739885e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 31.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599806718318,
+      "maximum_roller_load_share_percent": 99.99999896417029,
+      "normal_load_balance_error_percent": -1.0358297211146e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 31.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959956576135,
+      "maximum_roller_load_share_percent": 99.99999767284052,
+      "normal_load_balance_error_percent": -2.327159478695293e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 32.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599226701553,
+      "maximum_roller_load_share_percent": 99.99999585576086,
+      "normal_load_balance_error_percent": -4.144239146131578e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 32.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598792098425,
+      "maximum_roller_load_share_percent": 99.99999352664807,
+      "normal_load_balance_error_percent": -6.473351923547093e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 33.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598258962405,
+      "maximum_roller_load_share_percent": 99.99999066948062,
+      "normal_load_balance_error_percent": -9.33051938364797e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 33.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9597628871352,
+      "maximum_roller_load_share_percent": 99.99998729271448,
+      "normal_load_balance_error_percent": -1.270728551801494e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 34.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596898916193,
+      "maximum_roller_load_share_percent": 99.99998338075946,
+      "normal_load_balance_error_percent": -1.6619240538118596e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 34.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596071563717,
+      "maximum_roller_load_share_percent": 99.9999789468355,
+      "normal_load_balance_error_percent": -2.105316450155091e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 35.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9595140161382,
+      "maximum_roller_load_share_percent": 99.99997395529049,
+      "normal_load_balance_error_percent": -2.604470952409741e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 35.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9594127915927,
+      "maximum_roller_load_share_percent": 99.99996853049329,
+      "normal_load_balance_error_percent": -3.1469506704120265e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 36.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592982064498,
+      "maximum_roller_load_share_percent": 99.99996238967876,
+      "normal_load_balance_error_percent": -3.761032123980554e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 36.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9591777697706,
+      "maximum_roller_load_share_percent": 99.99995593527035,
+      "normal_load_balance_error_percent": -4.406472965443093e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 37.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590416140186,
+      "maximum_roller_load_share_percent": 99.99994863844984,
+      "normal_load_balance_error_percent": -5.136155016443938e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 37.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958902020133,
+      "maximum_roller_load_share_percent": 99.99994115737385,
+      "normal_load_balance_error_percent": -5.884262615098045e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 38.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9587434137022,
+      "maximum_roller_load_share_percent": 99.99993265738291,
+      "normal_load_balance_error_percent": -6.734261708790946e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 38.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9585847394005,
+      "maximum_roller_load_share_percent": 99.99992415375466,
+      "normal_load_balance_error_percent": -7.584624533832571e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 39.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9584026057585,
+      "maximum_roller_load_share_percent": 99.99991439290008,
+      "normal_load_balance_error_percent": -8.560709991485548e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 39.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9582249576194,
+      "maximum_roller_load_share_percent": 99.99990487243132,
+      "normal_load_balance_error_percent": -9.512756868241847e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 40.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599030108855,
+      "maximum_roller_load_share_percent": 99.99999480218683,
+      "normal_load_balance_error_percent": -5.197813167562392e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 0.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698728502035,
+      "maximum_roller_load_share_percent": 99.99998977870877,
+      "normal_load_balance_error_percent": -1.0221291231000944e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 0.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9700000245145,
+      "maximum_roller_load_share_percent": 100.00000000197068,
+      "normal_load_balance_error_percent": 1.9706681183298236e-09
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 1.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698902477298,
+      "maximum_roller_load_share_percent": 99.99999117725747,
+      "normal_load_balance_error_percent": -8.822742525234993e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 1.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9682357283118,
+      "maximum_roller_load_share_percent": 99.99985817409679,
+      "normal_load_balance_error_percent": -0.0001418259032144238
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 2.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9684294949298,
+      "maximum_roller_load_share_percent": 99.99987375056712,
+      "normal_load_balance_error_percent": -0.00012624943288635097
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 2.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9686110962302,
+      "maximum_roller_load_share_percent": 99.99988834909445,
+      "normal_load_balance_error_percent": -0.0001116509055518714
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 3.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9670772432894,
+      "maximum_roller_load_share_percent": 99.99976504604527,
+      "normal_load_balance_error_percent": -0.00023495395472815275
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 3.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9674458342195,
+      "maximum_roller_load_share_percent": 99.9997946762558,
+      "normal_load_balance_error_percent": -0.000205323744187248
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 4.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9677889554946,
+      "maximum_roller_load_share_percent": 99.99982225901707,
+      "normal_load_balance_error_percent": -0.00017774098293604564
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 4.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9681067790289,
+      "maximum_roller_load_share_percent": 99.99984780814881,
+      "normal_load_balance_error_percent": -0.00015219185118365273
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 5.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9683994698155,
+      "maximum_roller_load_share_percent": 99.99987133691451,
+      "normal_load_balance_error_percent": -0.00012866308548699284
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 5.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.968667182327,
+      "maximum_roller_load_share_percent": 99.99989285773185,
+      "normal_load_balance_error_percent": -0.00010714226814744769
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 6.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9689100603118,
+      "maximum_roller_load_share_percent": 99.99991238215647,
+      "normal_load_balance_error_percent": -8.761784353317143e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 6.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.969128236748,
+      "maximum_roller_load_share_percent": 99.99992992087816,
+      "normal_load_balance_error_percent": -7.007912184437247e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 7.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9693218264301,
+      "maximum_roller_load_share_percent": 99.999945483125,
+      "normal_load_balance_error_percent": -5.4516874996589925e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 7.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9694909538991,
+      "maximum_roller_load_share_percent": 99.99995907890857,
+      "normal_load_balance_error_percent": -4.092109141600236e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 8.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9696357197022,
+      "maximum_roller_load_share_percent": 99.99997071631167,
+      "normal_load_balance_error_percent": -2.9283688340132276e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 8.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9697562134459,
+      "maximum_roller_load_share_percent": 99.9999804025375,
+      "normal_load_balance_error_percent": -1.9597462492272827e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 9.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698524763137,
+      "maximum_roller_load_share_percent": 99.99998814089678,
+      "normal_load_balance_error_percent": -1.1859103220904122e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 9.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.969924687921,
+      "maximum_roller_load_share_percent": 99.99999394582836,
+      "normal_load_balance_error_percent": -6.054171638711186e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 10.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 2,
+      "active_roller_indices": [
+        6,
+        7
+      ],
+      "maximum_roller_normal_load_n": 621.9850305382682,
+      "maximum_roller_load_share_percent": 50.000002454903914,
+      "normal_load_balance_error_percent": -9.224851253561283e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 10.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699246860714,
+      "maximum_roller_load_share_percent": 99.99999394567968,
+      "normal_load_balance_error_percent": -6.054320330789752e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 11.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698524753567,
+      "maximum_roller_load_share_percent": 99.99998814081984,
+      "normal_load_balance_error_percent": -1.1859180153289946e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 11.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9697562115941,
+      "maximum_roller_load_share_percent": 99.99998040238864,
+      "normal_load_balance_error_percent": -1.9597611348854e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 12.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696357174334,
+      "maximum_roller_load_share_percent": 99.99997071612928,
+      "normal_load_balance_error_percent": -2.928387071868912e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 12.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9694909512123,
+      "maximum_roller_load_share_percent": 99.99995907869258,
+      "normal_load_balance_error_percent": -4.0921307407925216e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 13.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969321823322,
+      "maximum_roller_load_share_percent": 99.99994548287515,
+      "normal_load_balance_error_percent": -5.451712485777173e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 13.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969128233215,
+      "maximum_roller_load_share_percent": 99.99992992059414,
+      "normal_load_balance_error_percent": -7.007940584898425e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 14.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9689100563535,
+      "maximum_roller_load_share_percent": 99.99991238183827,
+      "normal_load_balance_error_percent": -8.761816173604737e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 14.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968667177936,
+      "maximum_roller_load_share_percent": 99.99989285737887,
+      "normal_load_balance_error_percent": -0.00010714262113348595
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 15.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9683994649918,
+      "maximum_roller_load_share_percent": 99.99987133652675,
+      "normal_load_balance_error_percent": -0.00012866347325619343
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 15.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968106773767,
+      "maximum_roller_load_share_percent": 99.99984780772581,
+      "normal_load_balance_error_percent": -0.00015219227417468927
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 16.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9677889497923,
+      "maximum_roller_load_share_percent": 99.99982225855867,
+      "normal_load_balance_error_percent": -0.00017774144133169878
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 16.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.967445828073,
+      "maximum_roller_load_share_percent": 99.99979467576172,
+      "normal_load_balance_error_percent": -0.00020532423827996683
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 17.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9670772367103,
+      "maximum_roller_load_share_percent": 99.9997650455164,
+      "normal_load_balance_error_percent": -0.00023495448360403393
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 17.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968611093543,
+      "maximum_roller_load_share_percent": 99.99988834887841,
+      "normal_load_balance_error_percent": -0.00011165112158035038
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 18.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.96842949222,
+      "maximum_roller_load_share_percent": 99.99987375034927,
+      "normal_load_balance_error_percent": -0.00012624965072435864
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 18.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9682357256002,
+      "maximum_roller_load_share_percent": 99.99985817387879,
+      "normal_load_balance_error_percent": -0.000141826121198656
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 19.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698902478674,
+      "maximum_roller_load_share_percent": 99.99999117726854,
+      "normal_load_balance_error_percent": -8.822731467004195e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 19.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.970000024539,
+      "maximum_roller_load_share_percent": 100.00000000197264,
+      "normal_load_balance_error_percent": 1.972642149612561e-09
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 20.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698728520134,
+      "maximum_roller_load_share_percent": 99.99998977885426,
+      "normal_load_balance_error_percent": -1.0221145737584179e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 20.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9682680070216,
+      "maximum_roller_load_share_percent": 99.99986076891095,
+      "normal_load_balance_error_percent": -0.00013923108904722372
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 21.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968441394662,
+      "maximum_roller_load_share_percent": 99.9998747071603,
+      "normal_load_balance_error_percent": -0.00012529283969909093
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 21.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9686185167752,
+      "maximum_roller_load_share_percent": 99.99988894561567,
+      "normal_load_balance_error_percent": -0.00011105438433438663
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 22.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9687734359454,
+      "maximum_roller_load_share_percent": 99.9999013992255,
+      "normal_load_balance_error_percent": -9.86007745045902e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 22.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9689278588257,
+      "maximum_roller_load_share_percent": 99.99991381293968,
+      "normal_load_balance_error_percent": -8.618706032224764e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 23.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9690641882794,
+      "maximum_roller_load_share_percent": 99.99992477216327,
+      "normal_load_balance_error_percent": -7.522783673541185e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 23.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9691968855,
+      "maximum_roller_load_share_percent": 99.99993543939966,
+      "normal_load_balance_error_percent": -6.45606003407361e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 24.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969314535147,
+      "maximum_roller_load_share_percent": 99.99994489699488,
+      "normal_load_balance_error_percent": -5.510300513273916e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 24.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969426304002,
+      "maximum_roller_load_share_percent": 99.99995388184617,
+      "normal_load_balance_error_percent": -4.611815382426685e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 25.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9695252071976,
+      "maximum_roller_load_share_percent": 99.99996183245557,
+      "normal_load_balance_error_percent": -3.816754442461978e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 25.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696165976095,
+      "maximum_roller_load_share_percent": 99.99996917912888,
+      "normal_load_balance_error_percent": -3.082087112435099e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 26.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696965842693,
+      "maximum_roller_load_share_percent": 99.99997560907974,
+      "normal_load_balance_error_percent": -2.439092025861619e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 26.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969768428534,
+      "maximum_roller_load_share_percent": 99.99998138448146,
+      "normal_load_balance_error_percent": -1.861551853938694e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 27.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698296727022,
+      "maximum_roller_load_share_percent": 99.99998630776483,
+      "normal_load_balance_error_percent": -1.3692235169457669e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 27.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969881985009,
+      "maximum_roller_load_share_percent": 99.99999051303558,
+      "normal_load_balance_error_percent": -9.486964406747883e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 28.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699244409173,
+      "maximum_roller_load_share_percent": 99.99999392597228,
+      "normal_load_balance_error_percent": -6.07402772481768e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 28.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699575160607,
+      "maximum_roller_load_share_percent": 99.99999658480998,
+      "normal_load_balance_error_percent": -3.4151900203613804e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 29.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969981100987,
+      "maximum_roller_load_share_percent": 99.99999848075011,
+      "normal_load_balance_error_percent": -1.5192498980894265e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 29.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699954222995,
+      "maximum_roller_load_share_percent": 99.99999963200877,
+      "normal_load_balance_error_percent": -3.679912349395938e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 30.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699999436223,
+      "maximum_roller_load_share_percent": 99.99999999546792,
+      "normal_load_balance_error_percent": -4.532083376086262e-09
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 30.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699954088405,
+      "maximum_roller_load_share_percent": 99.99999963092682,
+      "normal_load_balance_error_percent": -3.6907316858514075e-07
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 31.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699811042542,
+      "maximum_roller_load_share_percent": 99.99999848101274,
+      "normal_load_balance_error_percent": -1.5189872605384852e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 31.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699575160275,
+      "maximum_roller_load_share_percent": 99.9999965848073,
+      "normal_load_balance_error_percent": -3.4151926889592255e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 32.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699244402357,
+      "maximum_roller_load_share_percent": 99.99999392591748,
+      "normal_load_balance_error_percent": -6.074082522463843e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 32.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698819851083,
+      "maximum_roller_load_share_percent": 99.99999051304358,
+      "normal_load_balance_error_percent": -9.486956419232415e-06
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 33.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698296730508,
+      "maximum_roller_load_share_percent": 99.99998630779285,
+      "normal_load_balance_error_percent": -1.3692207149180293e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 33.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9697684285168,
+      "maximum_roller_load_share_percent": 99.99998138448008,
+      "normal_load_balance_error_percent": -1.861551992852006e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 34.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969696590237,
+      "maximum_roller_load_share_percent": 99.99997560955947,
+      "normal_load_balance_error_percent": -2.439044053245835e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 34.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696165950807,
+      "maximum_roller_load_share_percent": 99.99996917892558,
+      "normal_load_balance_error_percent": -3.0821074413016976e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 35.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9695252071674,
+      "maximum_roller_load_share_percent": 99.99996183245315,
+      "normal_load_balance_error_percent": -3.8167546855602755e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 35.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969426303971,
+      "maximum_roller_load_share_percent": 99.9999538818437,
+      "normal_load_balance_error_percent": -4.611815631008402e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 36.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9693145350989,
+      "maximum_roller_load_share_percent": 99.99994489699098,
+      "normal_load_balance_error_percent": -5.5103009007689455e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 36.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9691968854452,
+      "maximum_roller_load_share_percent": 99.99993543939524,
+      "normal_load_balance_error_percent": -6.456060474575035e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 37.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9690641882166,
+      "maximum_roller_load_share_percent": 99.99992477215821,
+      "normal_load_balance_error_percent": -7.522784178015845e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 37.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968927858755,
+      "maximum_roller_load_share_percent": 99.999913812934,
+      "normal_load_balance_error_percent": -8.618706600672661e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 38.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9687734358886,
+      "maximum_roller_load_share_percent": 99.99990139922093,
+      "normal_load_balance_error_percent": -9.860077907410705e-05
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 38.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968618516714,
+      "maximum_roller_load_share_percent": 99.99988894561075,
+      "normal_load_balance_error_percent": -0.00011105438925118678
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 39.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9684413945185,
+      "maximum_roller_load_share_percent": 99.99987470714878,
+      "normal_load_balance_error_percent": -0.00012529285123255148
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 39.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.96826800686,
+      "maximum_roller_load_share_percent": 99.99986076889795,
+      "normal_load_balance_error_percent": -0.00013923110204292966
+    },
+    {
+      "handedness": "RIGHT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 40.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969872850205,
+      "maximum_roller_load_share_percent": 99.9999897787089,
+      "normal_load_balance_error_percent": -1.0221291103054472e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 0.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9599030108716,
+      "maximum_roller_load_share_percent": 99.99999480218608,
+      "normal_load_balance_error_percent": -5.197813910868476e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 0.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959999977455,
+      "maximum_roller_load_share_percent": 99.99999999879178,
+      "normal_load_balance_error_percent": -1.208225761264884e-09
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 1.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9599165501943,
+      "maximum_roller_load_share_percent": 99.99999552778164,
+      "normal_load_balance_error_percent": -4.4722183617510575e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 1.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9581905424131,
+      "maximum_roller_load_share_percent": 99.99990302806133,
+      "normal_load_balance_error_percent": -9.697193867431348e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 2.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9583895319693,
+      "maximum_roller_load_share_percent": 99.99991369225327,
+      "normal_load_balance_error_percent": -8.63077467242731e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 2.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9585759811328,
+      "maximum_roller_load_share_percent": 99.99992368438406,
+      "normal_load_balance_error_percent": -7.631561594476511e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 3.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9569344813517,
+      "maximum_roller_load_share_percent": 99.99983571359255,
+      "normal_load_balance_error_percent": -0.00016428640744320724
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 3.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9573214462407,
+      "maximum_roller_load_share_percent": 99.99985645170533,
+      "normal_load_balance_error_percent": -0.00014354829467534843
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 4.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.957681585247,
+      "maximum_roller_load_share_percent": 99.99987575217298,
+      "normal_load_balance_error_percent": -0.0001242478270200232
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 4.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9580150951933,
+      "maximum_roller_load_share_percent": 99.9998936255436,
+      "normal_load_balance_error_percent": -0.00010637445640337601
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 5.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9583221646617,
+      "maximum_roller_load_share_percent": 99.9999100819236,
+      "normal_load_balance_error_percent": -8.991807639721847e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 5.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9586029701832,
+      "maximum_roller_load_share_percent": 99.9999251307736,
+      "normal_load_balance_error_percent": -7.4869226396681e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 6.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9588576761269,
+      "maximum_roller_load_share_percent": 99.99993878090243,
+      "normal_load_balance_error_percent": -6.121909757884677e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 6.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9590864346112,
+      "maximum_roller_load_share_percent": 99.99995104046235,
+      "normal_load_balance_error_percent": -4.8959537655036517e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 7.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9592893778058,
+      "maximum_roller_load_share_percent": 99.99996191653658,
+      "normal_load_balance_error_percent": -3.808346343005573e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 7.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959466647213,
+      "maximum_roller_load_share_percent": 99.99997141670845,
+      "normal_load_balance_error_percent": -2.8583291549012933e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 8.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959618358341,
+      "maximum_roller_load_share_percent": 99.99997954716827,
+      "normal_load_balance_error_percent": -2.0452831734471203e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 8.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959744614379,
+      "maximum_roller_load_share_percent": 99.9999863134461,
+      "normal_load_balance_error_percent": -1.3686553898834879e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 9.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.9598452230275,
+      "maximum_roller_load_share_percent": 99.99999170523631,
+      "normal_load_balance_error_percent": -8.294763688508113e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 9.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1865.959921077459,
+      "maximum_roller_load_share_percent": 99.99999577040553,
+      "normal_load_balance_error_percent": -4.229594470351192e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 10.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 2,
+      "active_roller_indices": [
+        6,
+        7
+      ],
+      "maximum_roller_normal_load_n": 932.980049673853,
+      "maximum_roller_load_share_percent": 50.000002662107065,
+      "normal_load_balance_error_percent": -6.520553188073664e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 10.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599210763904,
+      "maximum_roller_load_share_percent": 99.99999577034825,
+      "normal_load_balance_error_percent": -4.229651741475686e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 11.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598452327286,
+      "maximum_roller_load_share_percent": 99.99999170575622,
+      "normal_load_balance_error_percent": -8.294243788551177e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 11.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9597446124412,
+      "maximum_roller_load_share_percent": 99.99998631334226,
+      "normal_load_balance_error_percent": -1.3686657742350395e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 12.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596183559636,
+      "maximum_roller_load_share_percent": 99.99997954704085,
+      "normal_load_balance_error_percent": -2.0452959144445182e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 12.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9594666443982,
+      "maximum_roller_load_share_percent": 99.99997141655759,
+      "normal_load_balance_error_percent": -2.8583442403591917e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 13.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592893745494,
+      "maximum_roller_load_share_percent": 99.99996191636205,
+      "normal_load_balance_error_percent": -3.808363794857594e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 13.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590864309087,
+      "maximum_roller_load_share_percent": 99.99995104026392,
+      "normal_load_balance_error_percent": -4.895973608120486e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 14.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958857671977,
+      "maximum_roller_load_share_percent": 99.99993878068003,
+      "normal_load_balance_error_percent": -6.121931997359e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 14.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95860296558,
+      "maximum_roller_load_share_percent": 99.99992513052692,
+      "normal_load_balance_error_percent": -7.486947308900343e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 15.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9583221596047,
+      "maximum_roller_load_share_percent": 99.99991008165259,
+      "normal_load_balance_error_percent": -8.991834741149079e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 15.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958015089678,
+      "maximum_roller_load_share_percent": 99.99989362524802,
+      "normal_load_balance_error_percent": -0.00010637475198330511
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 16.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9576815792652,
+      "maximum_roller_load_share_percent": 99.99987575185241,
+      "normal_load_balance_error_percent": -0.0001242481475920962
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 16.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9573214397956,
+      "maximum_roller_load_share_percent": 99.99985645135992,
+      "normal_load_balance_error_percent": -0.00014354864008115585
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 17.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9569344744511,
+      "maximum_roller_load_share_percent": 99.99983571322274,
+      "normal_load_balance_error_percent": -0.000164286777256262
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 17.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9585759783677,
+      "maximum_roller_load_share_percent": 99.99992368423587,
+      "normal_load_balance_error_percent": -7.63157641307534e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 18.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9583895291817,
+      "maximum_roller_load_share_percent": 99.99991369210387,
+      "normal_load_balance_error_percent": -8.630789611661062e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 18.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958190539627,
+      "maximum_roller_load_share_percent": 99.999903027912,
+      "normal_load_balance_error_percent": -9.697208799353891e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 19.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599165503098,
+      "maximum_roller_load_share_percent": 99.99999552778783,
+      "normal_load_balance_error_percent": -4.472212171595475e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 19.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959999977479,
+      "maximum_roller_load_share_percent": 99.99999999879306,
+      "normal_load_balance_error_percent": -1.2069462999730268e-09
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 20.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95990301236,
+      "maximum_roller_load_share_percent": 99.99999480226585,
+      "normal_load_balance_error_percent": -5.1977341455959375e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 20.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9582249577177,
+      "maximum_roller_load_share_percent": 99.99990487243659,
+      "normal_load_balance_error_percent": -9.512756341834915e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 21.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958402605841,
+      "maximum_roller_load_share_percent": 99.99991439290451,
+      "normal_load_balance_error_percent": -8.560709549157501e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 21.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9585847394005,
+      "maximum_roller_load_share_percent": 99.99992415375466,
+      "normal_load_balance_error_percent": -7.584624533832571e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 22.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9587434137022,
+      "maximum_roller_load_share_percent": 99.99993265738291,
+      "normal_load_balance_error_percent": -6.734261708790946e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 22.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9589020201515,
+      "maximum_roller_load_share_percent": 99.99994115737483,
+      "normal_load_balance_error_percent": -5.884262516396745e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 23.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590416140336,
+      "maximum_roller_load_share_percent": 99.99994863845065,
+      "normal_load_balance_error_percent": -5.136154936020657e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 23.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9591777697829,
+      "maximum_roller_load_share_percent": 99.999955935271,
+      "normal_load_balance_error_percent": -4.4064728996422266e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 24.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592982064587,
+      "maximum_roller_load_share_percent": 99.99996238967923,
+      "normal_load_balance_error_percent": -3.7610320764577064e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 24.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9594127915873,
+      "maximum_roller_load_share_percent": 99.999968530493,
+      "normal_load_balance_error_percent": -3.146950699656856e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 25.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9595140161339,
+      "maximum_roller_load_share_percent": 99.99997395529024,
+      "normal_load_balance_error_percent": -2.604470975561898e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 25.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959607142472,
+      "maximum_roller_load_share_percent": 99.9999789460906,
+      "normal_load_balance_error_percent": -2.1053909416100375e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 26.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959689903211,
+      "maximum_roller_load_share_percent": 99.99998338138067,
+      "normal_load_balance_error_percent": -1.6618619317012688e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 26.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9597628875824,
+      "maximum_roller_load_share_percent": 99.99998729273845,
+      "normal_load_balance_error_percent": -1.2707261549440074e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 27.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9598258959759,
+      "maximum_roller_load_share_percent": 99.99999066946643,
+      "normal_load_balance_error_percent": -9.330533567390292e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 27.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.95987920813,
+      "maximum_roller_load_share_percent": 99.9999935265563,
+      "normal_load_balance_error_percent": -6.47344370357043e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 28.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599226701664,
+      "maximum_roller_load_share_percent": 99.99999585576145,
+      "normal_load_balance_error_percent": -4.144238549049641e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 28.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959956575184,
+      "maximum_roller_load_share_percent": 99.99999767278955,
+      "normal_load_balance_error_percent": -2.3272104499960913e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 29.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599806721326,
+      "maximum_roller_load_share_percent": 99.99999896418639,
+      "normal_load_balance_error_percent": -1.0358135999023226e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 29.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959995151704,
+      "maximum_roller_load_share_percent": 99.99999974017149,
+      "normal_load_balance_error_percent": -2.5982850275782845e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 30.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959999776467,
+      "maximum_roller_load_share_percent": 99.99999998802048,
+      "normal_load_balance_error_percent": -1.1979522963585523e-08
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 30.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959995148933,
+      "maximum_roller_load_share_percent": 99.999999740023,
+      "normal_load_balance_error_percent": -2.5997700556510334e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 31.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599806717167,
+      "maximum_roller_load_share_percent": 99.9999989641641,
+      "normal_load_balance_error_percent": -1.0358358868994923e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 31.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599565761607,
+      "maximum_roller_load_share_percent": 99.99999767284189,
+      "normal_load_balance_error_percent": -2.327158101751236e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 32.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599226701366,
+      "maximum_roller_load_share_percent": 99.99999585575986,
+      "normal_load_balance_error_percent": -4.14424014532992e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 32.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959879207848,
+      "maximum_roller_load_share_percent": 99.99999352654119,
+      "normal_load_balance_error_percent": -6.473458813399019e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 33.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959825917325,
+      "maximum_roller_load_share_percent": 99.99999067061056,
+      "normal_load_balance_error_percent": -9.329389436547075e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 33.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.959762904217,
+      "maximum_roller_load_share_percent": 99.99998729362993,
+      "normal_load_balance_error_percent": -1.270637006955329e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 34.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596899146736,
+      "maximum_roller_load_share_percent": 99.99998338199498,
+      "normal_load_balance_error_percent": -1.6618005017183103e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 34.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9596071426129,
+      "maximum_roller_load_share_percent": 99.99997894609814,
+      "normal_load_balance_error_percent": -2.105390186118608e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 35.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9595140161714,
+      "maximum_roller_load_share_percent": 99.99997395529226,
+      "normal_load_balance_error_percent": -2.604470774503695e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 35.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9594127916318,
+      "maximum_roller_load_share_percent": 99.9999685304954,
+      "normal_load_balance_error_percent": -3.146950460824081e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 36.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9592982064912,
+      "maximum_roller_load_share_percent": 99.99996238968097,
+      "normal_load_balance_error_percent": -3.7610319022072635e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 36.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9591777698195,
+      "maximum_roller_load_share_percent": 99.99995593527296,
+      "normal_load_balance_error_percent": -4.4064727034581617e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 37.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9590416140695,
+      "maximum_roller_load_share_percent": 99.99994863845257,
+      "normal_load_balance_error_percent": -5.1361547434921957e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 37.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9589020201865,
+      "maximum_roller_load_share_percent": 99.99994115737672,
+      "normal_load_balance_error_percent": -5.8842623287424226e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 38.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9587434137613,
+      "maximum_roller_load_share_percent": 99.99993265738608,
+      "normal_load_balance_error_percent": -6.73426139197196e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 38.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.958584739464,
+      "maximum_roller_load_share_percent": 99.99992415375806,
+      "normal_load_balance_error_percent": -7.584624193861428e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 39.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9584026058258,
+      "maximum_roller_load_share_percent": 99.99991439290369,
+      "normal_load_balance_error_percent": -8.560709630799316e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 39.5,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9582249576902,
+      "maximum_roller_load_share_percent": 99.99990487243511,
+      "normal_load_balance_error_percent": -9.512756489277597e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "front_provisional",
+      "wheel_phase_deg": 40.0,
+      "target_normal_load_n": 1865.96,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1865.9599030108716,
+      "maximum_roller_load_share_percent": 99.99999480218608,
+      "normal_load_balance_error_percent": -5.197813910868476e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 0.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698728501867,
+      "maximum_roller_load_share_percent": 99.99998977870742,
+      "normal_load_balance_error_percent": -1.0221292583577935e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 0.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9700000245145,
+      "maximum_roller_load_share_percent": 100.00000000197068,
+      "normal_load_balance_error_percent": 1.9706681183298236e-09
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 1.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698902477464,
+      "maximum_roller_load_share_percent": 99.9999911772588,
+      "normal_load_balance_error_percent": -8.82274119093607e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 1.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9682357283118,
+      "maximum_roller_load_share_percent": 99.99985817409679,
+      "normal_load_balance_error_percent": -0.0001418259032144238
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 2.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9684294949295,
+      "maximum_roller_load_share_percent": 99.9998737505671,
+      "normal_load_balance_error_percent": -0.00012624943290462902
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 2.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9686110962302,
+      "maximum_roller_load_share_percent": 99.99988834909445,
+      "normal_load_balance_error_percent": -0.0001116509055518714
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 3.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9670772432894,
+      "maximum_roller_load_share_percent": 99.99976504604527,
+      "normal_load_balance_error_percent": -0.00023495395472815275
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 3.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9674458342195,
+      "maximum_roller_load_share_percent": 99.9997946762558,
+      "normal_load_balance_error_percent": -0.000205323744187248
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 4.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9677889554946,
+      "maximum_roller_load_share_percent": 99.99982225901707,
+      "normal_load_balance_error_percent": -0.00017774098293604564
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 4.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9681067790289,
+      "maximum_roller_load_share_percent": 99.99984780814881,
+      "normal_load_balance_error_percent": -0.00015219185118365273
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 5.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9683994698155,
+      "maximum_roller_load_share_percent": 99.99987133691451,
+      "normal_load_balance_error_percent": -0.00012866308548699284
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 5.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.968667182327,
+      "maximum_roller_load_share_percent": 99.99989285773185,
+      "normal_load_balance_error_percent": -0.00010714226814744769
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 6.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9689100603118,
+      "maximum_roller_load_share_percent": 99.99991238215647,
+      "normal_load_balance_error_percent": -8.761784353317143e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 6.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.969128236748,
+      "maximum_roller_load_share_percent": 99.99992992087816,
+      "normal_load_balance_error_percent": -7.007912184437247e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 7.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9693218264301,
+      "maximum_roller_load_share_percent": 99.999945483125,
+      "normal_load_balance_error_percent": -5.4516874996589925e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 7.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9694909538991,
+      "maximum_roller_load_share_percent": 99.99995907890857,
+      "normal_load_balance_error_percent": -4.092109141600236e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 8.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9696357197022,
+      "maximum_roller_load_share_percent": 99.99997071631167,
+      "normal_load_balance_error_percent": -2.9283688340132276e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 8.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9697562134459,
+      "maximum_roller_load_share_percent": 99.9999804025375,
+      "normal_load_balance_error_percent": -1.9597462492272827e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 9.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.9698524763137,
+      "maximum_roller_load_share_percent": 99.99998814089678,
+      "normal_load_balance_error_percent": -1.1859103220904122e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 9.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        7
+      ],
+      "maximum_roller_normal_load_n": 1243.969924687921,
+      "maximum_roller_load_share_percent": 99.99999394582836,
+      "normal_load_balance_error_percent": -6.054171638711186e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 10.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 2,
+      "active_roller_indices": [
+        6,
+        7
+      ],
+      "maximum_roller_normal_load_n": 621.9850305382682,
+      "maximum_roller_load_share_percent": 50.000002454903914,
+      "normal_load_balance_error_percent": -9.224851253561283e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 10.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699246860714,
+      "maximum_roller_load_share_percent": 99.99999394567968,
+      "normal_load_balance_error_percent": -6.054320330789752e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 11.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698524753567,
+      "maximum_roller_load_share_percent": 99.99998814081984,
+      "normal_load_balance_error_percent": -1.1859180153289946e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 11.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9697562115941,
+      "maximum_roller_load_share_percent": 99.99998040238864,
+      "normal_load_balance_error_percent": -1.9597611348854e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 12.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696357174334,
+      "maximum_roller_load_share_percent": 99.99997071612928,
+      "normal_load_balance_error_percent": -2.928387071868912e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 12.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9694909512123,
+      "maximum_roller_load_share_percent": 99.99995907869258,
+      "normal_load_balance_error_percent": -4.0921307407925216e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 13.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969321823322,
+      "maximum_roller_load_share_percent": 99.99994548287515,
+      "normal_load_balance_error_percent": -5.451712485777173e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 13.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969128233215,
+      "maximum_roller_load_share_percent": 99.99992992059414,
+      "normal_load_balance_error_percent": -7.007940584898425e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 14.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9689100563535,
+      "maximum_roller_load_share_percent": 99.99991238183827,
+      "normal_load_balance_error_percent": -8.761816173604737e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 14.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968667177936,
+      "maximum_roller_load_share_percent": 99.99989285737887,
+      "normal_load_balance_error_percent": -0.00010714262113348595
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 15.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9683994649918,
+      "maximum_roller_load_share_percent": 99.99987133652675,
+      "normal_load_balance_error_percent": -0.00012866347325619343
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 15.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968106773767,
+      "maximum_roller_load_share_percent": 99.99984780772581,
+      "normal_load_balance_error_percent": -0.00015219227417468927
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 16.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9677889497923,
+      "maximum_roller_load_share_percent": 99.99982225855867,
+      "normal_load_balance_error_percent": -0.00017774144133169878
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 16.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.967445828073,
+      "maximum_roller_load_share_percent": 99.99979467576172,
+      "normal_load_balance_error_percent": -0.00020532423827996683
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 17.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9670772367103,
+      "maximum_roller_load_share_percent": 99.9997650455164,
+      "normal_load_balance_error_percent": -0.00023495448360403393
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 17.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968611093543,
+      "maximum_roller_load_share_percent": 99.99988834887841,
+      "normal_load_balance_error_percent": -0.00011165112158035038
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 18.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.96842949222,
+      "maximum_roller_load_share_percent": 99.99987375034927,
+      "normal_load_balance_error_percent": -0.00012624965072435864
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 18.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9682357256002,
+      "maximum_roller_load_share_percent": 99.99985817387879,
+      "normal_load_balance_error_percent": -0.000141826121198656
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 19.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.96989024785,
+      "maximum_roller_load_share_percent": 99.99999117726712,
+      "normal_load_balance_error_percent": -8.822732874415388e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 19.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9700000245393,
+      "maximum_roller_load_share_percent": 100.00000000197267,
+      "normal_load_balance_error_percent": 1.972660427679994e-09
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 20.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698728520316,
+      "maximum_roller_load_share_percent": 99.99998977885572,
+      "normal_load_balance_error_percent": -1.0221144275338784e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 20.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9682680069538,
+      "maximum_roller_load_share_percent": 99.9998607689055,
+      "normal_load_balance_error_percent": -0.00013923109449408782
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 21.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9684413945993,
+      "maximum_roller_load_share_percent": 99.99987470715526,
+      "normal_load_balance_error_percent": -0.00012529284474383754
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 21.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9686185167145,
+      "maximum_roller_load_share_percent": 99.99988894561078,
+      "normal_load_balance_error_percent": -0.00011105438921463064
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 22.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9687734358884,
+      "maximum_roller_load_share_percent": 99.9999013992209,
+      "normal_load_balance_error_percent": -9.860077909238513e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 22.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9689278587732,
+      "maximum_roller_load_share_percent": 99.99991381293546,
+      "normal_load_balance_error_percent": -8.618706454448122e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 23.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9690641882296,
+      "maximum_roller_load_share_percent": 99.99992477215926,
+      "normal_load_balance_error_percent": -7.52278407383086e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 23.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9691968854545,
+      "maximum_roller_load_share_percent": 99.999935439396,
+      "normal_load_balance_error_percent": -6.456060399634958e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 24.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9693145351062,
+      "maximum_roller_load_share_percent": 99.99994489699158,
+      "normal_load_balance_error_percent": -5.51030084227913e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 24.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9694263039648,
+      "maximum_roller_load_share_percent": 99.9999538818432,
+      "normal_load_balance_error_percent": -4.611815680359184e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 25.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9695252071633,
+      "maximum_roller_load_share_percent": 99.99996183245281,
+      "normal_load_balance_error_percent": -3.816754718460796e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 25.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696165977105,
+      "maximum_roller_load_share_percent": 99.99996917913698,
+      "normal_load_balance_error_percent": -3.082086300888905e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 26.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969696583917,
+      "maximum_roller_load_share_percent": 99.99997560905143,
+      "normal_load_balance_error_percent": -2.4390948571342644e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 26.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9697684285175,
+      "maximum_roller_load_share_percent": 99.99998138448012,
+      "normal_load_balance_error_percent": -1.861551987368586e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 27.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698296731337,
+      "maximum_roller_load_share_percent": 99.99998630779953,
+      "normal_load_balance_error_percent": -1.369220047768568e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 27.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698819851105,
+      "maximum_roller_load_share_percent": 99.99999051304377,
+      "normal_load_balance_error_percent": -9.48695623645174e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 28.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699244399521,
+      "maximum_roller_load_share_percent": 99.99999392589469,
+      "normal_load_balance_error_percent": -6.074105315213932e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 28.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969957516294,
+      "maximum_roller_load_share_percent": 99.99999658482874,
+      "normal_load_balance_error_percent": -3.4151712670641945e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 29.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699811042783,
+      "maximum_roller_load_share_percent": 99.99999848101467,
+      "normal_load_balance_error_percent": -1.5189853230633373e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 29.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969995411623,
+      "maximum_roller_load_share_percent": 99.9999996311505,
+      "normal_load_balance_error_percent": -3.6884949987396617e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 30.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699999419156,
+      "maximum_roller_load_share_percent": 99.99999999533073,
+      "normal_load_balance_error_percent": -4.669278550236515e-09
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 30.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699954111043,
+      "maximum_roller_load_share_percent": 99.9999996311088,
+      "normal_load_balance_error_percent": -3.6889119214578025e-07
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 31.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699811042894,
+      "maximum_roller_load_share_percent": 99.99999848101558,
+      "normal_load_balance_error_percent": -1.5189844274380333e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 31.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699575137577,
+      "maximum_roller_load_share_percent": 99.99999658462484,
+      "normal_load_balance_error_percent": -3.415375158906407e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 32.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9699244403396,
+      "maximum_roller_load_share_percent": 99.99999392592582,
+      "normal_load_balance_error_percent": -6.074074169387026e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 32.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698819850348,
+      "maximum_roller_load_share_percent": 99.99999051303769,
+      "normal_load_balance_error_percent": -9.486962323048195e-06
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 33.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9698296731642,
+      "maximum_roller_load_share_percent": 99.99998630780198,
+      "normal_load_balance_error_percent": -1.3692198028424644e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 33.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9697684284924,
+      "maximum_roller_load_share_percent": 99.9999813844781,
+      "normal_load_balance_error_percent": -1.861552188427328e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 34.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696965838175,
+      "maximum_roller_load_share_percent": 99.99997560904342,
+      "normal_load_balance_error_percent": -2.439095657713618e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 34.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9696166095675,
+      "maximum_roller_load_share_percent": 99.99996918009016,
+      "normal_load_balance_error_percent": -3.081990984422857e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 35.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9695252072008,
+      "maximum_roller_load_share_percent": 99.99996183245582,
+      "normal_load_balance_error_percent": -3.816754416872684e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 35.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9694263040067,
+      "maximum_roller_load_share_percent": 99.99995388184655,
+      "normal_load_balance_error_percent": -4.611815344042743e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 36.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9693145351405,
+      "maximum_roller_load_share_percent": 99.99994489699434,
+      "normal_load_balance_error_percent": -5.5103005662803116e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 36.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9691968854906,
+      "maximum_roller_load_share_percent": 99.99993543939891,
+      "normal_load_balance_error_percent": -6.456060109013686e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 37.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9690641882648,
+      "maximum_roller_load_share_percent": 99.9999247721621,
+      "normal_load_balance_error_percent": -7.522783790520817e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 37.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968927858808,
+      "maximum_roller_load_share_percent": 99.99991381293826,
+      "normal_load_balance_error_percent": -8.618706174793689e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 38.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9687734359459,
+      "maximum_roller_load_share_percent": 99.99990139922554,
+      "normal_load_balance_error_percent": -9.860077446803407e-05
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 38.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9686185167748,
+      "maximum_roller_load_share_percent": 99.99988894561562,
+      "normal_load_balance_error_percent": -0.00011105438437094277
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 39.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.9684413945838,
+      "maximum_roller_load_share_percent": 99.999874707154,
+      "normal_load_balance_error_percent": -0.00012529284598674614
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 39.5,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.968268006929,
+      "maximum_roller_load_share_percent": 99.99986076890352,
+      "normal_load_balance_error_percent": -0.00013923109648639716
+    },
+    {
+      "handedness": "LEFT",
+      "load_case": "rear_provisional",
+      "wheel_phase_deg": 40.0,
+      "target_normal_load_n": 1243.97,
+      "active_roller_count": 1,
+      "active_roller_indices": [
+        6
+      ],
+      "maximum_roller_normal_load_n": 1243.969872850187,
+      "maximum_roller_load_share_percent": 99.99998977870744,
+      "normal_load_balance_error_percent": -1.0221292565299867e-05
+    }
+  ],
+  "limitations": [
+    "The roller contact model is a rigid-body static MuJoCo proxy with simplified roller inertia, contact parameters and a vertical-only support degree of freedom.",
+    "Front/rear wheel reactions are provisional synthetic vehicle-load inputs, not measured physical reactions.",
+    "The pin beam model is simply supported and uses idealized uniform-load and concentrated-midspan bounds; it is not a nonlinear contact or finite-element model.",
+    "The 200 GPa modulus and 150 MPa comparison threshold are illustrative calculation inputs, not selected material properties or allowables.",
+    "The cartridge bodies are solid packaging envelopes, not selected bearings or bushings; no bearing rating, life, fit, preload, lubrication or sealing is established.",
+    "Pin axial retention, cartridge/standoff attachment, carrier flexibility, stress concentrations, fatigue, impact spectrum and load coupling remain unresolved.",
+    "No measured load, material certificate, structural FEA, proof test, roller capacity, loaded operation or manufacturing release is established."
+  ],
+  "authorizations": {
+    "pin_strength_validated": false,
+    "bearing_capacity_or_life_validated": false,
+    "roller_contact_capacity_validated": false,
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false
+  }
+}
