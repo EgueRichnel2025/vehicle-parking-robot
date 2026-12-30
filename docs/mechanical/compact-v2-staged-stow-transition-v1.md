@@ -7,7 +7,7 @@
 
 Le candidat de la PR #21 évitait les intersections intermodules sur le cycle normal, mais le déplacement maximal d’un patin V6 dans la configuration repliée restait de 1 915,50 mm, pour une moyenne de 1 052,08 mm.
 
-Abaisser simplement les angles de repli réduit fortement ces valeurs à l’image de rangement, mais provoque des collisions pendant l’extension et la rétraction synchronisées. La nouvelle proposition sépare donc les deux opérations : le cycle télescopique existant se termine d’abord, puis les modules changent d’orientation alors que Stage1 et Stage2 sont entièrement rentrés (image 241).
+Abaisser simplement les angles de repli réduit fortement ces valeurs à l’image de rangement, mais le premier essai de cette carte d’angles sur le cycle synchronisé a échoué (100 paires distinctes, 1 346 événements d’intersection). Cette carte n’est donc utilisée qu’après la rétraction complète. La nouvelle proposition sépare donc les deux opérations : le cycle télescopique existant se termine d’abord, puis les modules changent d’orientation alors que Stage1 et Stage2 sont entièrement rentrés (image 241).
 
 ## Carte finale de rangement
 

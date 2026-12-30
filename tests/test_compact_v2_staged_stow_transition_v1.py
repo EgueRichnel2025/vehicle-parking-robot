@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTE = ROOT / "cad/reports/robot/compact_v2_staged_stow_route_candidate_v2.json"
 INTERMODULE = ROOT / "cad/reports/robot/compact_v2_full_staged_stow_transition_v1.json"
 UNDERBODY = ROOT / "cad/reports/vehicle/compact_v2_stow_transition_underbody_v1.json"
+LOW_ANGLE = ROOT / "cad/reports/robot/compact_v2_low_angle_stow_pack_v1.json"
 
 
 def load(path):
@@ -107,5 +108,7 @@ def test_both_audits_keep_vehicle_lifting_and_release_unauthorized():
 
 def test_source_hashes_match_all_reported_inputs():
     assert_source_hashes(load(ROUTE))
+    assert_source_hashes(load(ROUTE))
+    assert_source_hashes(load(LOW_ANGLE))
     assert_source_hashes(load(INTERMODULE))
     assert_source_hashes(load(UNDERBODY))
