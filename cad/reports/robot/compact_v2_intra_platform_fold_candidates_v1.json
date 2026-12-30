@@ -1,0 +1,593 @@
+{
+  "authorizations": {
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false,
+    "production_scene_modified": false,
+    "structural_design_approved": false,
+    "vehicle_lifting_authorized": false
+  },
+  "baseline": {
+    "frames_with_surface_intersections": 119,
+    "surface_intersection_pair_frame_events": 6462,
+    "unique_surface_intersection_pairs": 190
+  },
+  "candidate_angles_deg": [
+    30.0,
+    45.0,
+    60.0,
+    75.0,
+    90.0
+  ],
+  "candidates": [
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "21_tracked_moving_meshes_per_module": true,
+        "all_120_rotor_descendant_meshes_included": true,
+        "all_241_integer_frames_sampled": true,
+        "all_48_yoke_descendant_meshes_included": true,
+        "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+        "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+        "eight_matching_rotor_and_yoke_modules_found": true,
+        "scene_hash_matches_builder_report": true
+      },
+      "contact_mesh_origin_shift_vs_baseline": {
+        "1": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 838.423754,
+          "mean_origin_shift_mm": 436.358855
+        },
+        "11": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 838.423754,
+          "mean_origin_shift_mm": 436.358855
+        },
+        "121": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "166": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "176": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 835.416617,
+          "mean_origin_shift_mm": 440.455307
+        },
+        "181": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 838.423754,
+          "mean_origin_shift_mm": 436.358855
+        },
+        "21": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 631.979392,
+          "mean_origin_shift_mm": 328.914655
+        },
+        "241": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 838.423754,
+          "mean_origin_shift_mm": 436.358855
+        },
+        "31": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 422.829327,
+          "mean_origin_shift_mm": 220.062155
+        },
+        "41": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 211.868625,
+          "mean_origin_shift_mm": 110.267163
+        },
+        "51": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "61": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        }
+      },
+      "coverage": {
+        "aabb_candidate_pair_frames": 6650,
+        "bvh_surface_pair_frame_tests": 6650,
+        "cross_module_pairs_per_frame": 12348,
+        "frames_with_surface_intersections": 116,
+        "integer_frame_count": 241,
+        "integer_frames_sampled": [
+          1,
+          241
+        ],
+        "module_pair_count_with_intersections": 4,
+        "module_pairs_with_intersections": [
+          "Front/sx+1/sy+1 <> Front/sx-1/sy+1",
+          "Front/sx+1/sy-1 <> Front/sx-1/sy-1",
+          "Rear/sx+1/sy+1 <> Rear/sx-1/sy+1",
+          "Rear/sx+1/sy-1 <> Rear/sx-1/sy-1"
+        ],
+        "moving_meshes": 168,
+        "surface_intersection_pair_frame_events": 3320,
+        "unique_surface_intersection_pairs": 113
+      },
+      "engineering_release": "NOT_RELEASED",
+      "limitations": [
+        "The fold bias is a geometric what-if only; it is not a validated mechanism trajectory or a command to change the production scene.",
+        "Contact-mesh origin shifts are measured against the baseline pose, not against a validated wheel contact target or suspension envelope.",
+        "The screen samples integer frames 1 through 241 and does not prove continuous swept-volume clearance between frames.",
+        "Only cross-module surfaces among the 168 moving meshes are screened; same-module joints, static chassis, suspension, rails, drivetrain and environment remain excluded.",
+        "No actuator limits, joint loads, structural stiffness, fasteners, manufacturing tolerances, wheel contact forces or physical fit are validated."
+      ],
+      "pose_law": "effective_yaw = pivot_yaw + fold_angle * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at 90-degree deployed yaw",
+      "status": "INTERMODULE_SURFACE_INTERSECTION_CANDIDATES_DETECTED",
+      "stow_fold_angle_deg": 30.0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "21_tracked_moving_meshes_per_module": true,
+        "all_120_rotor_descendant_meshes_included": true,
+        "all_241_integer_frames_sampled": true,
+        "all_48_yoke_descendant_meshes_included": true,
+        "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+        "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+        "eight_matching_rotor_and_yoke_modules_found": true,
+        "scene_hash_matches_builder_report": true
+      },
+      "contact_mesh_origin_shift_vs_baseline": {
+        "1": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672427,
+          "mean_origin_shift_mm": 645.18938
+        },
+        "11": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672427,
+          "mean_origin_shift_mm": 645.18938
+        },
+        "121": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "166": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "176": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1235.226236,
+          "mean_origin_shift_mm": 651.246295
+        },
+        "181": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672427,
+          "mean_origin_shift_mm": 645.18938
+        },
+        "21": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 940.35391,
+          "mean_origin_shift_mm": 489.408606
+        },
+        "241": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672427,
+          "mean_origin_shift_mm": 645.18938
+        },
+        "31": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 631.979466,
+          "mean_origin_shift_mm": 328.914695
+        },
+        "41": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 317.518815,
+          "mean_origin_shift_mm": 165.253076
+        },
+        "51": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "61": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        }
+      },
+      "coverage": {
+        "aabb_candidate_pair_frames": 5741,
+        "bvh_surface_pair_frame_tests": 5741,
+        "cross_module_pairs_per_frame": 12348,
+        "frames_with_surface_intersections": 112,
+        "integer_frame_count": 241,
+        "integer_frames_sampled": [
+          1,
+          241
+        ],
+        "module_pair_count_with_intersections": 4,
+        "module_pairs_with_intersections": [
+          "Front/sx+1/sy+1 <> Front/sx-1/sy+1",
+          "Front/sx+1/sy-1 <> Front/sx-1/sy-1",
+          "Rear/sx+1/sy+1 <> Rear/sx-1/sy+1",
+          "Rear/sx+1/sy-1 <> Rear/sx-1/sy-1"
+        ],
+        "moving_meshes": 168,
+        "surface_intersection_pair_frame_events": 2706,
+        "unique_surface_intersection_pairs": 103
+      },
+      "engineering_release": "NOT_RELEASED",
+      "limitations": [
+        "The fold bias is a geometric what-if only; it is not a validated mechanism trajectory or a command to change the production scene.",
+        "Contact-mesh origin shifts are measured against the baseline pose, not against a validated wheel contact target or suspension envelope.",
+        "The screen samples integer frames 1 through 241 and does not prove continuous swept-volume clearance between frames.",
+        "Only cross-module surfaces among the 168 moving meshes are screened; same-module joints, static chassis, suspension, rails, drivetrain and environment remain excluded.",
+        "No actuator limits, joint loads, structural stiffness, fasteners, manufacturing tolerances, wheel contact forces or physical fit are validated."
+      ],
+      "pose_law": "effective_yaw = pivot_yaw + fold_angle * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at 90-degree deployed yaw",
+      "status": "INTERMODULE_SURFACE_INTERSECTION_CANDIDATES_DETECTED",
+      "stow_fold_angle_deg": 45.0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "21_tracked_moving_meshes_per_module": true,
+        "all_120_rotor_descendant_meshes_included": true,
+        "all_241_integer_frames_sampled": true,
+        "all_48_yoke_descendant_meshes_included": true,
+        "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+        "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+        "eight_matching_rotor_and_yoke_modules_found": true,
+        "scene_hash_matches_builder_report": true
+      },
+      "contact_mesh_origin_shift_vs_baseline": {
+        "1": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1619.709932,
+          "mean_origin_shift_mm": 842.980623
+        },
+        "11": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1619.709932,
+          "mean_origin_shift_mm": 842.980623
+        },
+        "121": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "166": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "176": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1613.900651,
+          "mean_origin_shift_mm": 850.894377
+        },
+        "181": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1619.709932,
+          "mean_origin_shift_mm": 842.980623
+        },
+        "21": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672104,
+          "mean_origin_shift_mm": 645.189346
+        },
+        "241": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1619.709932,
+          "mean_origin_shift_mm": 842.980623
+        },
+        "31": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 838.423788,
+          "mean_origin_shift_mm": 436.358875
+        },
+        "41": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 422.829059,
+          "mean_origin_shift_mm": 220.062032
+        },
+        "51": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "61": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        }
+      },
+      "coverage": {
+        "aabb_candidate_pair_frames": 6753,
+        "bvh_surface_pair_frame_tests": 6753,
+        "cross_module_pairs_per_frame": 12348,
+        "frames_with_surface_intersections": 105,
+        "integer_frame_count": 241,
+        "integer_frames_sampled": [
+          1,
+          241
+        ],
+        "module_pair_count_with_intersections": 4,
+        "module_pairs_with_intersections": [
+          "Front/sx+1/sy+1 <> Front/sx-1/sy+1",
+          "Front/sx+1/sy-1 <> Front/sx-1/sy-1",
+          "Rear/sx+1/sy+1 <> Rear/sx-1/sy+1",
+          "Rear/sx+1/sy-1 <> Rear/sx-1/sy-1"
+        ],
+        "moving_meshes": 168,
+        "surface_intersection_pair_frame_events": 3286,
+        "unique_surface_intersection_pairs": 89
+      },
+      "engineering_release": "NOT_RELEASED",
+      "limitations": [
+        "The fold bias is a geometric what-if only; it is not a validated mechanism trajectory or a command to change the production scene.",
+        "Contact-mesh origin shifts are measured against the baseline pose, not against a validated wheel contact target or suspension envelope.",
+        "The screen samples integer frames 1 through 241 and does not prove continuous swept-volume clearance between frames.",
+        "Only cross-module surfaces among the 168 moving meshes are screened; same-module joints, static chassis, suspension, rails, drivetrain and environment remain excluded.",
+        "No actuator limits, joint loads, structural stiffness, fasteners, manufacturing tolerances, wheel contact forces or physical fit are validated."
+      ],
+      "pose_law": "effective_yaw = pivot_yaw + fold_angle * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at 90-degree deployed yaw",
+      "status": "INTERMODULE_SURFACE_INTERSECTION_CANDIDATES_DETECTED",
+      "stow_fold_angle_deg": 60.0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "21_tracked_moving_meshes_per_module": true,
+        "all_120_rotor_descendant_meshes_included": true,
+        "all_241_integer_frames_sampled": true,
+        "all_48_yoke_descendant_meshes_included": true,
+        "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+        "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+        "eight_matching_rotor_and_yoke_modules_found": true,
+        "scene_hash_matches_builder_report": true
+      },
+      "contact_mesh_origin_shift_vs_baseline": {
+        "1": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1972.033898,
+          "mean_origin_shift_mm": 1026.348129
+        },
+        "11": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1972.033898,
+          "mean_origin_shift_mm": 1026.348129
+        },
+        "121": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "166": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "176": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1964.960941,
+          "mean_origin_shift_mm": 1035.983307
+        },
+        "181": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1972.033898,
+          "mean_origin_shift_mm": 1026.348129
+        },
+        "21": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1527.051792,
+          "mean_origin_shift_mm": 794.756512
+        },
+        "241": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1972.033898,
+          "mean_origin_shift_mm": 1026.348129
+        },
+        "31": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1041.277341,
+          "mean_origin_shift_mm": 541.934388
+        },
+        "41": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 527.687308,
+          "mean_origin_shift_mm": 274.635514
+        },
+        "51": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "61": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        }
+      },
+      "coverage": {
+        "aabb_candidate_pair_frames": 1604,
+        "bvh_surface_pair_frame_tests": 1604,
+        "cross_module_pairs_per_frame": 12348,
+        "frames_with_surface_intersections": 84,
+        "integer_frame_count": 241,
+        "integer_frames_sampled": [
+          1,
+          241
+        ],
+        "module_pair_count_with_intersections": 3,
+        "module_pairs_with_intersections": [
+          "Front/sx+1/sy+1 <> Front/sx-1/sy+1",
+          "Rear/sx+1/sy+1 <> Rear/sx-1/sy+1",
+          "Rear/sx+1/sy-1 <> Rear/sx-1/sy-1"
+        ],
+        "moving_meshes": 168,
+        "surface_intersection_pair_frame_events": 831,
+        "unique_surface_intersection_pairs": 11
+      },
+      "engineering_release": "NOT_RELEASED",
+      "limitations": [
+        "The fold bias is a geometric what-if only; it is not a validated mechanism trajectory or a command to change the production scene.",
+        "Contact-mesh origin shifts are measured against the baseline pose, not against a validated wheel contact target or suspension envelope.",
+        "The screen samples integer frames 1 through 241 and does not prove continuous swept-volume clearance between frames.",
+        "Only cross-module surfaces among the 168 moving meshes are screened; same-module joints, static chassis, suspension, rails, drivetrain and environment remain excluded.",
+        "No actuator limits, joint loads, structural stiffness, fasteners, manufacturing tolerances, wheel contact forces or physical fit are validated."
+      ],
+      "pose_law": "effective_yaw = pivot_yaw + fold_angle * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at 90-degree deployed yaw",
+      "status": "INTERMODULE_SURFACE_INTERSECTION_CANDIDATES_DETECTED",
+      "stow_fold_angle_deg": 75.0
+    },
+    {
+      "all_checks_passed": true,
+      "checks": {
+        "21_tracked_moving_meshes_per_module": true,
+        "all_120_rotor_descendant_meshes_included": true,
+        "all_241_integer_frames_sampled": true,
+        "all_48_yoke_descendant_meshes_included": true,
+        "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+        "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+        "eight_matching_rotor_and_yoke_modules_found": true,
+        "scene_hash_matches_builder_report": true
+      },
+      "contact_mesh_origin_shift_vs_baseline": {
+        "1": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 2290.615718,
+          "mean_origin_shift_mm": 1192.154574
+        },
+        "11": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 2290.615718,
+          "mean_origin_shift_mm": 1192.154574
+        },
+        "121": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "166": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "176": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 2282.400235,
+          "mean_origin_shift_mm": 1203.346316
+        },
+        "181": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 2290.615718,
+          "mean_origin_shift_mm": 1192.154574
+        },
+        "21": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1799.725159,
+          "mean_origin_shift_mm": 936.669811
+        },
+        "241": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 2290.615718,
+          "mean_origin_shift_mm": 1192.154574
+        },
+        "31": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 1239.672319,
+          "mean_origin_shift_mm": 645.189428
+        },
+        "41": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 631.979698,
+          "mean_origin_shift_mm": 328.914745
+        },
+        "51": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        },
+        "61": {
+          "contact_mesh_count": 32,
+          "maximum_origin_shift_mm": 0.0,
+          "mean_origin_shift_mm": 0.0
+        }
+      },
+      "coverage": {
+        "aabb_candidate_pair_frames": 0,
+        "bvh_surface_pair_frame_tests": 0,
+        "cross_module_pairs_per_frame": 12348,
+        "frames_with_surface_intersections": 0,
+        "integer_frame_count": 241,
+        "integer_frames_sampled": [
+          1,
+          241
+        ],
+        "module_pair_count_with_intersections": 0,
+        "module_pairs_with_intersections": [],
+        "moving_meshes": 168,
+        "surface_intersection_pair_frame_events": 0,
+        "unique_surface_intersection_pairs": 0
+      },
+      "engineering_release": "NOT_RELEASED",
+      "limitations": [
+        "The fold bias is a geometric what-if only; it is not a validated mechanism trajectory or a command to change the production scene.",
+        "Contact-mesh origin shifts are measured against the baseline pose, not against a validated wheel contact target or suspension envelope.",
+        "The screen samples integer frames 1 through 241 and does not prove continuous swept-volume clearance between frames.",
+        "Only cross-module surfaces among the 168 moving meshes are screened; same-module joints, static chassis, suspension, rails, drivetrain and environment remain excluded.",
+        "No actuator limits, joint loads, structural stiffness, fasteners, manufacturing tolerances, wheel contact forces or physical fit are validated."
+      ],
+      "pose_law": "effective_yaw = pivot_yaw + fold_angle * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at 90-degree deployed yaw",
+      "status": "NO_INTERMODULE_SURFACE_INTERSECTIONS_DETECTED_AT_SAMPLED_FRAMES",
+      "stow_fold_angle_deg": 90.0
+    }
+  ],
+  "comparative_checks": {
+    "all_candidate_sweeps_passed_their_audit_integrity_checks": true,
+    "all_candidates_reached_zero_fold_bias_at_deployed_yaw": true,
+    "baseline_collision_report_checks_passed": true
+  },
+  "engineering_release": "NOT_RELEASED",
+  "limitations": [
+    "No candidate is designated mechanically acceptable by this screening alone.",
+    "Contact-mesh origin displacement does not establish wheel-contact feasibility; the target patch, steering/suspension envelope and deployment sequence need a separate check.",
+    "Only integer frames are sampled; continuous collision detection and tolerance-aware clearance analysis are still required.",
+    "Only cross-module moving-mesh intersections are screened; static structure and same-module interfaces remain outside scope."
+  ],
+  "schema_version": "1.0",
+  "source_files": {
+    "baseline_audit_core": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "baseline_collision_report": {
+      "path": "cad/reports/robot/compact_v2_intermodule_self_collision_v1.json",
+      "sha256": "b08922ec6c910bcdfdb4e908238b79dd3983dd5187d90ff57e2e3e29baf8c269"
+    },
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "candidate_controller": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intra_platform_fold_candidates_v1.py",
+      "sha256": "2c7da77baec408ba02597d1875b4b972e13d2defb96041e05f7eea2dcd21593b"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    }
+  },
+  "status": "FOLD_ANGLE_CANDIDATES_SCREENED",
+  "study_scope": "Non-destructive what-if screening of additional stow-fold yaw bias on the eight moving modules; committed source scene and builder remain unchanged."
+}
