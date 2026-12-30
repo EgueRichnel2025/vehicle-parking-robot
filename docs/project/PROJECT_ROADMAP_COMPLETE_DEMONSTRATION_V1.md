@@ -175,6 +175,8 @@ L'audit `docs/mechanical/compact-v2-dual-platform-presentation-synchronization-a
 
 **Critère de fin :** les deux plateformes transportent ensemble le véhicule sur une trajectoire test sans divergence non maîtrisée.
 
+**État au 30 décembre 2026 :** le dépistage statique MuJoCo des galets Mecanum couvre 324 phases/chiralités/charges ; 320 cas ont un galet actif et 4 cas correspondent au transfert symétrique vers deux galets. Le calcul phase-résolu de flexion du pin utilise désormais la géométrie V3 courante (Ø7,8885 mm, portée 28,4932 mm), et non l’ancienne variante à pin Ø3 mm. Les contraintes restent des sensibilités de poutre sur charges véhicule provisoires : les roulements, matériaux, attaches, contact tangentiel et charges physiques ne sont pas qualifiés. Le candidat Mecanum n’est pas sélectionné ; MOB-01 et ROB-02 restent BLOCKED. Voir `docs/mechanical/compact-v2-mecanum-phase-aware-roller-pin-load-v1.md`.
+
 ### Phase 6 — Perception, localisation et navigation
 - [ ] Définir les repères du parking, du véhicule, de chaque plateforme et de chaque capteur.
 - [ ] Ajouter des caméras RGB et/ou profondeur simulées.
