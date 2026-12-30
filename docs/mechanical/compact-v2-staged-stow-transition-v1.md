@@ -1,6 +1,6 @@
 # Compact V2 — séquence de rangement après rétraction des télescopes
 
-**Date :** 30 décembre 2026  
+**Date :** 30 décembre 2026
 **Statut :** séquence cinématique échantillonnée et écrans proxy réussis — NOT_RELEASED
 
 ## Pourquoi cette étude
