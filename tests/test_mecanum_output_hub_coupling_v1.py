@@ -104,6 +104,6 @@ def test_no_coupling_or_structural_release_is_authorized_and_rob02_blocked():
     with REGISTER.open(newline='',encoding='utf-8-sig') as f:
         row=next(x for x in csv.DictReader(f) if x['id']=='ROB-02')
     assert row['statut']=='BLOCKED'
-    assert row['date_revue']=='2026-12-28'
+    assert row['date_revue']=='2026-12-30'
     assert 'compact_v2_mecanum_output_hub_coupling_v1.json' in row['preuves_et_limites']
     assert SCENE.is_file()
