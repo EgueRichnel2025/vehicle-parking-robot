@@ -1,0 +1,560 @@
+{
+  "audit": "compact_v2_mecanum_integrated_pin_stem_screen_v1",
+  "date": "2026-12-30",
+  "status": "STEM_ONLY_RETROFIT_REJECTED_BY_STRUCTURAL_INTERSECTION_AND_DISCONNECTED_SUPPORT",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend",
+  "candidate_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_integrated_pin_stem_screen_v1.blend",
+  "input_report": "simulation/results/compact_v2_mecanum_pin_keeper_cap_packaging_v1.json",
+  "source_scene_sha256_before": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_sha256_after": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_scene_unchanged": true,
+  "input_report_sha256": "237b049f7e51e25029d128591cad304c299da31a7606fc606183ca606c0033d7",
+  "counts": {
+    "roller_pins": 72,
+    "pin_end_sites": 144,
+    "candidate_stems": 144,
+    "wheel_interfaces": 8
+  },
+  "parameters": {
+    "stem_diameter_mm": 7.95,
+    "nominal_pin_end_gap_mm": 0.1,
+    "cylinder_segments": 128,
+    "fit_basis": "previously measured discrete support-tunnel ray screen; not a tolerance fit",
+    "stem_length_min_max_mm": [
+      10.719296,
+      10.72371
+    ],
+    "nominal_pin_end_gap_is_an_illustrative_geometry_target": true
+  },
+  "candidate_stem_mesh": {
+    "vertices": 256,
+    "edges": 384,
+    "faces": 130,
+    "nonmanifold_edges": 0,
+    "connected_components": 1,
+    "volume_mm3": 532.101832
+  },
+  "inherited_support_tunnel_screen": {
+    "sampled_rays": 19904,
+    "sampled_minimum_bore_radius_mm": 4.035442,
+    "candidate_stem_radius_mm": 3.975,
+    "minimum_sampled_radial_clearance_mm": 0.060442,
+    "source": "PR #34 cap-boss tunnel ray screen, reused without upgrading its discrete sampling limits"
+  },
+  "representative_support_union": {
+    "operation": "EXACT_UNION_STEM_WITH_EXISTING_STANDOFF",
+    "mesh": {
+      "vertices": 448,
+      "edges": 768,
+      "faces": 322,
+      "nonmanifold_edges": 0,
+      "connected_components": 2,
+      "volume_mm3": 785.329622
+    },
+    "single_connected_component": false,
+    "closed_manifold": true
+  },
+  "representative_exact_intersections": [
+    {
+      "target": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+      "operation": "INTERSECT",
+      "rotation_transform_applied_before_boolean": false,
+      "mesh": {
+        "vertices": 352,
+        "edges": 529,
+        "faces": 175,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "volume_mm3": 129.310313
+      },
+      "positive_volume": true
+    },
+    {
+      "target": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT",
+      "operation": "INTERSECT",
+      "rotation_transform_applied_before_boolean": false,
+      "mesh": {
+        "vertices": 168,
+        "edges": 256,
+        "faces": 90,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "volume_mm3": 45.666447
+      },
+      "positive_volume": true
+    },
+    {
+      "target": "DRIVE_WHEEL_RING | Front | 8",
+      "operation": "INTERSECT",
+      "rotation_transform_applied_before_boolean": false,
+      "mesh": {
+        "vertices": 256,
+        "edges": 384,
+        "faces": 130,
+        "nonmanifold_edges": 0,
+        "connected_components": 1,
+        "volume_mm3": 532.101832
+      },
+      "positive_volume": true
+    },
+    {
+      "target": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+      "operation": "INTERSECT",
+      "rotation_transform_applied_before_boolean": false,
+      "mesh": {
+        "vertices": 0,
+        "edges": 0,
+        "faces": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 0,
+        "volume_mm3": 0.0
+      },
+      "positive_volume": false
+    },
+    {
+      "target": "MECANUM_INBOARD_SUPPORT_CARTRIDGE_ENVELOPE | Front | front_left | 00 | NEG",
+      "operation": "INTERSECT",
+      "rotation_transform_applied_before_boolean": false,
+      "mesh": {
+        "vertices": 0,
+        "edges": 0,
+        "faces": 0,
+        "nonmanifold_edges": 0,
+        "connected_components": 0,
+        "volume_mm3": 0.0
+      },
+      "positive_volume": false
+    }
+  ],
+  "representative_boolean_transform_sensitivity": {
+    "rotation_applied_results": [
+      {
+        "target": "MECANUM_SIDE_PLATE | Front | front_left | LEFT",
+        "operation": "INTERSECT",
+        "rotation_transform_applied_before_boolean": true,
+        "mesh": {
+          "vertices": 352,
+          "edges": 529,
+          "faces": 175,
+          "nonmanifold_edges": 0,
+          "connected_components": 1,
+          "volume_mm3": 129.310244
+        },
+        "positive_volume": true
+      },
+      {
+        "target": "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT",
+        "operation": "INTERSECT",
+        "rotation_transform_applied_before_boolean": true,
+        "mesh": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "nonmanifold_edges": 0,
+          "connected_components": 0,
+          "volume_mm3": 0.0
+        },
+        "positive_volume": false
+      },
+      {
+        "target": "DRIVE_WHEEL_RING | Front | 8",
+        "operation": "INTERSECT",
+        "rotation_transform_applied_before_boolean": true,
+        "mesh": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "nonmanifold_edges": 0,
+          "connected_components": 1,
+          "volume_mm3": 532.101822
+        },
+        "positive_volume": true
+      }
+    ],
+    "classification_sensitive_targets": [
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT"
+    ],
+    "interpretation": "A classification change after applying the candidate object rotation is treated as Boolean-method sensitivity, not as a confirmed solid intersection."
+  },
+  "all_site_surface_collision_screen": {
+    "candidate_stems_with_surface_overlaps": 144,
+    "candidate_stems_with_side_plate_surface_overlaps": 144,
+    "candidate_stems_with_spider_monoblock_surface_overlaps": 144,
+    "candidate_stems_total": 144,
+    "surface_triangle_pair_count": 52998,
+    "blocker_triangle_pair_totals": {
+      "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 2145,
+      "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 2145,
+      "MECANUM_SIDE_PLATE | Front | front_right | RIGHT": 2145,
+      "MECANUM_SIDE_PLATE | Front | rear_right | LEFT": 2145,
+      "MECANUM_SIDE_PLATE | Rear | front_left | LEFT": 2145,
+      "MECANUM_SIDE_PLATE | Rear | rear_right | LEFT": 2145,
+      "MECANUM_SIDE_PLATE | Rear | rear_left | RIGHT": 2145,
+      "MECANUM_SIDE_PLATE | Front | rear_left | RIGHT": 2145,
+      "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 2135,
+      "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 2135,
+      "MECANUM_SIDE_PLATE | Front | front_right | LEFT": 2135,
+      "MECANUM_SIDE_PLATE | Front | rear_right | RIGHT": 2135,
+      "MECANUM_SIDE_PLATE | Rear | front_left | RIGHT": 2135,
+      "MECANUM_SIDE_PLATE | Rear | rear_right | RIGHT": 2135,
+      "MECANUM_SIDE_PLATE | Rear | rear_left | LEFT": 2135,
+      "MECANUM_SIDE_PLATE | Front | rear_left | LEFT": 2135,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | LEFT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | RIGHT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | RIGHT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | RIGHT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | LEFT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | LEFT": 1115,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_right | RIGHT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_right | LEFT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_left | LEFT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_right | LEFT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | rear_left | RIGHT": 1110,
+      "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | rear_left | RIGHT": 1110,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08": 32,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01": 31,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07": 31,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00": 31,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00": 31,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03": 31,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04": 30,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04": 29,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05": 28,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06": 28,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07": 27,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02": 27,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01": 25,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02": 25,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04": 23,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03": 23,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08": 23,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02": 22,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03": 22,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04": 21,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05": 21,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00": 19,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00": 19,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00": 19,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00": 19,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02": 19,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06": 18,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05": 17,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08": 16,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02": 16,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08": 16,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00": 14,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01": 14,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01": 14,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01": 14,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07": 12,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00": 12,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05": 12,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08": 11,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01": 11,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07": 11,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07": 10,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07": 10,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08": 9,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01": 8,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05": 8,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04": 7,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06": 5,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03": 5,
+      "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05": 4,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05": 4,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03": 4,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06": 4,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02": 3,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06": 3,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06": 3,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02": 3,
+      "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04": 3,
+      "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02": 1
+    },
+    "examples": [
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 00 | NEG",
+        "surface_pair_count": 376,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 237,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 120,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00": 19
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 00 | POS",
+        "surface_pair_count": 364,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 239,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 125
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 01 | NEG",
+        "surface_pair_count": 395,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 124,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01": 31
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 01 | POS",
+        "surface_pair_count": 356,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 234,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 122
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 02 | NEG",
+        "surface_pair_count": 385,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 123,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02": 22
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 02 | POS",
+        "surface_pair_count": 365,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 125
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 03 | NEG",
+        "surface_pair_count": 390,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 241,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 127,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03": 22
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 03 | POS",
+        "surface_pair_count": 355,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 233,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 122
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 04 | NEG",
+        "surface_pair_count": 359,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 236,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 123
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 04 | POS",
+        "surface_pair_count": 362,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 239,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 123
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 05 | NEG",
+        "surface_pair_count": 369,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 242,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 127
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 05 | POS",
+        "surface_pair_count": 362,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 235,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 123,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05": 4
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 06 | NEG",
+        "surface_pair_count": 355,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 233,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 122
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 06 | POS",
+        "surface_pair_count": 371,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 239,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 127,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06": 5
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 07 | NEG",
+        "surface_pair_count": 361,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 238,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 123
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 07 | POS",
+        "surface_pair_count": 371,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 236,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 123,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07": 12
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 08 | NEG",
+        "surface_pair_count": 359,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | LEFT": 238,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | LEFT": 121
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Front | front_left | 08 | POS",
+        "surface_pair_count": 381,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Front | front_left | RIGHT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Front | front_left | RIGHT": 125,
+          "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08": 16
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 00 | NEG",
+        "surface_pair_count": 364,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 239,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 125
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 00 | POS",
+        "surface_pair_count": 369,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 237,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 120,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00": 12
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 01 | NEG",
+        "surface_pair_count": 381,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 234,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 122,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01": 25
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 01 | POS",
+        "surface_pair_count": 364,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 124
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 02 | NEG",
+        "surface_pair_count": 368,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 125,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02": 3
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 02 | POS",
+        "surface_pair_count": 363,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 240,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 123
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 03 | NEG",
+        "surface_pair_count": 355,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 233,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 122
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 03 | POS",
+        "surface_pair_count": 368,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 241,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 127
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 04 | NEG",
+        "surface_pair_count": 382,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 239,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 123,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04": 20
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 04 | POS",
+        "surface_pair_count": 362,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 236,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 123,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04": 3
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 05 | NEG",
+        "surface_pair_count": 358,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | LEFT": 235,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | LEFT": 123
+        }
+      },
+      {
+        "stem": "INTEGRATED_PIN_STEM_SCREEN | Rear | front_right | 05 | POS",
+        "surface_pair_count": 381,
+        "blockers": {
+          "MECANUM_SIDE_PLATE | Rear | front_right | RIGHT": 242,
+          "MECANUM_EXTERNAL_SPIDER_REINFORCEMENT_MONOBLOCK | Rear | front_right | RIGHT": 127,
+          "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05": 12
+        }
+      }
+    ],
+    "limitation": "BVH surface-overlap only; fully contained solids can have no surface-surface overlap. Representative exact Boolean volumes are reported separately."
+  },
+  "authorizations": {
+    "pin_retention_selected": false,
+    "carrier_architecture_selected": false,
+    "stem_fit_or_interference_selected": false,
+    "assembly_sequence_validated": false,
+    "fastener_standard_selected": false,
+    "thrust_solution_selected": false,
+    "measured_axial_load_available": false,
+    "material_allowables_selected": false,
+    "structural_fea_ready": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  },
+  "limitations": [
+    "The 7.95 mm stem uses a discrete sampled tunnel-clearance proxy; it does not establish a press fit, running fit, tolerance or retention force.",
+    "The exact union with the target standoff preserves two connected components, so the candidate stem is not physically attached to that support in the tested geometry.",
+    "The representative stem has positive exact-volume intersection with existing side-plate and drive-wheel-ring meshes; it cannot be added as a drop-in stem without a structural cut/re-layout.",
+    "The all-site BVH check is a triangle-surface screen; only one representative site receives exact Boolean volume probes.",
+    "The stem has no independent mechanical lock or validated assembly sequence; a solid stopper may require a split/removable carrier to install after pin placement.",
+    "The V3 source scene consists of faceted study meshes/proxies and has no qualified physical joints, material allowables or measured axial pin loads.",
+    "Pin retention and roller/bushing thrust remain separate open interfaces."
+  ],
+  "next_gate": "Do not refine this stem as a retrofit. Redesign a split/connected carrier and sideplate/monoblock geometry first, then re-open assembly sequence, load path, axial thrust and service access as a unified architecture."
+}
