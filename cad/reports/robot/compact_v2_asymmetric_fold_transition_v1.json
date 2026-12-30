@@ -1,0 +1,402 @@
+{
+  "all_checks_passed": true,
+  "authorizations": {
+    "loaded_motion_authorized": false,
+    "manufacturing_release_authorized": false,
+    "production_scene_modified": false,
+    "structural_design_approved": false,
+    "vehicle_lifting_authorized": false
+  },
+  "candidate": {
+    "base_fold_bias_deg": 75.0,
+    "fold_bias_by_module": {
+      "Front/sx+1/sy+1": 90.0,
+      "Front/sx+1/sy-1": 75.0,
+      "Front/sx-1/sy+1": 75.0,
+      "Front/sx-1/sy-1": 75.0,
+      "Rear/sx+1/sy+1": 90.0,
+      "Rear/sx+1/sy-1": 90.0,
+      "Rear/sx-1/sy+1": 75.0,
+      "Rear/sx-1/sy-1": 75.0
+    },
+    "override_fold_bias_deg": 90.0,
+    "override_modules": [
+      "Front/sx+1/sy+1",
+      "Rear/sx+1/sy+1",
+      "Rear/sx+1/sy-1"
+    ],
+    "pose_law": "effective_yaw = pivot_yaw + module_fold_bias * clamp(1 - pivot_yaw/90, 0, 1); fold bias is zero at the deployed 90-degree pivot yaw",
+    "reference_75_degree_residual_module_pairs": [
+      "Front/sx+1/sy+1 <> Front/sx-1/sy+1",
+      "Rear/sx+1/sy+1 <> Rear/sx-1/sy+1",
+      "Rear/sx+1/sy-1 <> Rear/sx-1/sy-1"
+    ]
+  },
+  "checks": {
+    "21_tracked_moving_meshes_per_module": true,
+    "all_120_rotor_descendant_meshes_included": true,
+    "all_241_integer_frames_sampled": true,
+    "all_48_yoke_descendant_meshes_included": true,
+    "all_aabb_overlapping_pairs_received_bvh_surface_test": true,
+    "all_cross_module_pairs_enumerated_at_every_integer_frame": true,
+    "baseline_collision_report_integrity_passed": true,
+    "candidate_bias_map_covers_exactly_eight_modules": true,
+    "deployed_frame_121_contact_mesh_origins_unchanged": true,
+    "eight_matching_rotor_and_yoke_modules_found": true,
+    "every_aabb_candidate_received_a_bvh_test": true,
+    "no_intermodule_surface_intersections_at_sampled_integer_frames": true,
+    "production_scene_file_unchanged": true,
+    "scene_hash_matches_builder_report": true,
+    "uniform_75_degree_reference_has_three_residual_module_pairs": true
+  },
+  "coverage": {
+    "aabb_candidate_pair_frames": 342,
+    "bvh_surface_pair_frame_tests": 342,
+    "cross_module_pairs_per_frame": 12348,
+    "frames_with_surface_intersections": 0,
+    "integer_frame_count": 241,
+    "integer_frames_sampled": [
+      1,
+      241
+    ],
+    "modules": 8,
+    "moving_meshes": {
+      "moving_module_meshes": 168,
+      "rotor_descendant_meshes": 120,
+      "yoke_descendant_meshes": 48
+    },
+    "moving_meshes_per_module": {
+      "Front/sx+1/sy+1": 21,
+      "Front/sx+1/sy-1": 21,
+      "Front/sx-1/sy+1": 21,
+      "Front/sx-1/sy-1": 21,
+      "Rear/sx+1/sy+1": 21,
+      "Rear/sx+1/sy-1": 21,
+      "Rear/sx-1/sy+1": 21,
+      "Rear/sx-1/sy-1": 21
+    },
+    "nearest_cross_module_aabb_pair": {
+      "frame": 1,
+      "gap_mm": 0.0,
+      "part_a": "Front_Left_sx+1_Contact_Backing",
+      "part_b": "Front_Left_sx-1_Contact_Backing"
+    },
+    "surface_intersection_pair_frame_events": 0,
+    "unique_surface_intersection_pairs": 0
+  },
+  "engineering_release": "NOT_RELEASED",
+  "limitations": [
+    "Only integer frames 1 through 241 are sampled; collisions between frames are not ruled out. This is not a continuous swept-volume proof.",
+    "Only the 168 meshes descending from the eight yaw-rotor and pivot-yoke roots are included; same-module interfaces are excluded.",
+    "Static chassis, suspension, tyre, drivetrain, rail, underbody and environment geometry are excluded from this intermodule-only audit.",
+    "342 broad-phase AABB candidate pair-frame cases were BVH-tested. A zero AABB gap indicates overlapping bounds, not a measured zero surface gap; positive clearance is not certified.",
+    "The stowed V6 contact-mesh origins move substantially relative to the zero-fold pose; this candidate is not a compact-stow solution.",
+    "The deployed frame-121 contact-mesh origins return to the zero-fold reference, but this preserves only the existing idealized V6 target registration, not tyre deformation or loaded contact.",
+    "No actuator, joint limits, structural stiffness, load path, fasteners, tolerances, fatigue, physical fit or safe lifting operation is qualified."
+  ],
+  "pad_origin_displacement_vs_zero_fold_bias": {
+    "by_frame_markers": {
+      "1": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 2154.000831,
+        "mean_origin_shift_mm": 1085.744061
+      },
+      "11": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 2154.000831,
+        "mean_origin_shift_mm": 1085.744061
+      },
+      "121": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      },
+      "166": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      },
+      "176": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 2145.262346,
+        "mean_origin_shift_mm": 1095.955073
+      },
+      "181": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 2154.000831,
+        "mean_origin_shift_mm": 1085.744061
+      },
+      "21": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 1692.387566,
+        "mean_origin_shift_mm": 845.593336
+      },
+      "241": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 2154.000831,
+        "mean_origin_shift_mm": 1085.744061
+      },
+      "31": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 1165.736889,
+        "mean_origin_shift_mm": 578.922867
+      },
+      "41": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 594.287558,
+        "mean_origin_shift_mm": 294.079668
+      },
+      "51": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      },
+      "61": {
+        "contact_mesh_count": 32,
+        "maximum_origin_shift_mm": 0.0,
+        "mean_origin_shift_mm": 0.0
+      }
+    },
+    "deployed_frame_121_maximum_shift_mm": 0.0,
+    "stowed_detail": {
+      "at_stow_frame_1": [
+        {
+          "module": "Front/sx-1/sy-1",
+          "name": "Front_Left_sx+1_Contact_Backing",
+          "shift_mm": 1487.143208
+        },
+        {
+          "module": "Front/sx-1/sy-1",
+          "name": "Front_Left_sx+1_Contact_Rubber",
+          "shift_mm": 1487.143208
+        },
+        {
+          "module": "Front/sx-1/sy-1",
+          "name": "Front_Left_sx+1_Lift_Stem",
+          "shift_mm": 356.276755
+        },
+        {
+          "module": "Front/sx-1/sy-1",
+          "name": "Front_Left_sx+1_Spherical_Seat",
+          "shift_mm": 356.276755
+        },
+        {
+          "module": "Front/sx+1/sy-1",
+          "name": "Front_Left_sx-1_Contact_Backing",
+          "shift_mm": 1854.419478
+        },
+        {
+          "module": "Front/sx+1/sy-1",
+          "name": "Front_Left_sx-1_Contact_Rubber",
+          "shift_mm": 1854.419478
+        },
+        {
+          "module": "Front/sx+1/sy-1",
+          "name": "Front_Left_sx-1_Lift_Stem",
+          "shift_mm": 331.20998
+        },
+        {
+          "module": "Front/sx+1/sy-1",
+          "name": "Front_Left_sx-1_Spherical_Seat",
+          "shift_mm": 331.20998
+        },
+        {
+          "module": "Front/sx-1/sy+1",
+          "name": "Front_Right_sx+1_Contact_Backing",
+          "shift_mm": 1487.143174
+        },
+        {
+          "module": "Front/sx-1/sy+1",
+          "name": "Front_Right_sx+1_Contact_Rubber",
+          "shift_mm": 1487.143174
+        },
+        {
+          "module": "Front/sx-1/sy+1",
+          "name": "Front_Right_sx+1_Lift_Stem",
+          "shift_mm": 356.305267
+        },
+        {
+          "module": "Front/sx-1/sy+1",
+          "name": "Front_Right_sx+1_Spherical_Seat",
+          "shift_mm": 356.305267
+        },
+        {
+          "module": "Front/sx+1/sy+1",
+          "name": "Front_Right_sx-1_Contact_Backing",
+          "shift_mm": 2154.000831
+        },
+        {
+          "module": "Front/sx+1/sy+1",
+          "name": "Front_Right_sx-1_Contact_Rubber",
+          "shift_mm": 2154.000831
+        },
+        {
+          "module": "Front/sx+1/sy+1",
+          "name": "Front_Right_sx-1_Lift_Stem",
+          "shift_mm": 384.681506
+        },
+        {
+          "module": "Front/sx+1/sy+1",
+          "name": "Front_Right_sx-1_Spherical_Seat",
+          "shift_mm": 384.681506
+        },
+        {
+          "module": "Rear/sx-1/sy-1",
+          "name": "Rear_Left_sx+1_Contact_Backing",
+          "shift_mm": 1972.033898
+        },
+        {
+          "module": "Rear/sx-1/sy-1",
+          "name": "Rear_Left_sx+1_Contact_Rubber",
+          "shift_mm": 1972.033898
+        },
+        {
+          "module": "Rear/sx-1/sy-1",
+          "name": "Rear_Left_sx+1_Lift_Stem",
+          "shift_mm": 361.151887
+        },
+        {
+          "module": "Rear/sx-1/sy-1",
+          "name": "Rear_Left_sx+1_Spherical_Seat",
+          "shift_mm": 361.151887
+        },
+        {
+          "module": "Rear/sx+1/sy-1",
+          "name": "Rear_Left_sx-1_Contact_Backing",
+          "shift_mm": 1727.391121
+        },
+        {
+          "module": "Rear/sx+1/sy-1",
+          "name": "Rear_Left_sx-1_Contact_Rubber",
+          "shift_mm": 1727.391121
+        },
+        {
+          "module": "Rear/sx+1/sy-1",
+          "name": "Rear_Left_sx-1_Lift_Stem",
+          "shift_mm": 419.778185
+        },
+        {
+          "module": "Rear/sx+1/sy-1",
+          "name": "Rear_Left_sx-1_Spherical_Seat",
+          "shift_mm": 419.778185
+        },
+        {
+          "module": "Rear/sx-1/sy+1",
+          "name": "Rear_Right_sx+1_Contact_Backing",
+          "shift_mm": 1972.033852
+        },
+        {
+          "module": "Rear/sx-1/sy+1",
+          "name": "Rear_Right_sx+1_Contact_Rubber",
+          "shift_mm": 1972.033852
+        },
+        {
+          "module": "Rear/sx-1/sy+1",
+          "name": "Rear_Right_sx+1_Lift_Stem",
+          "shift_mm": 361.245601
+        },
+        {
+          "module": "Rear/sx-1/sy+1",
+          "name": "Rear_Right_sx+1_Spherical_Seat",
+          "shift_mm": 361.245601
+        },
+        {
+          "module": "Rear/sx+1/sy+1",
+          "name": "Rear_Right_sx-1_Contact_Backing",
+          "shift_mm": 1727.391121
+        },
+        {
+          "module": "Rear/sx+1/sy+1",
+          "name": "Rear_Right_sx-1_Contact_Rubber",
+          "shift_mm": 1727.391121
+        },
+        {
+          "module": "Rear/sx+1/sy+1",
+          "name": "Rear_Right_sx-1_Lift_Stem",
+          "shift_mm": 419.699116
+        },
+        {
+          "module": "Rear/sx+1/sy+1",
+          "name": "Rear_Right_sx-1_Spherical_Seat",
+          "shift_mm": 419.699116
+        }
+      ],
+      "by_module_at_stow_frame_1": {
+        "Front/sx+1/sy+1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 2154.000831,
+          "mean_origin_shift_mm": 1269.341168
+        },
+        "Front/sx+1/sy-1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1854.419478,
+          "mean_origin_shift_mm": 1092.814729
+        },
+        "Front/sx-1/sy+1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1487.143174,
+          "mean_origin_shift_mm": 921.724221
+        },
+        "Front/sx-1/sy-1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1487.143208,
+          "mean_origin_shift_mm": 921.709981
+        },
+        "Rear/sx+1/sy+1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1727.391121,
+          "mean_origin_shift_mm": 1073.545119
+        },
+        "Rear/sx+1/sy-1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1727.391121,
+          "mean_origin_shift_mm": 1073.584653
+        },
+        "Rear/sx-1/sy+1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1972.033852,
+          "mean_origin_shift_mm": 1166.639727
+        },
+        "Rear/sx-1/sy-1": {
+          "contact_mesh_count": 4,
+          "maximum_origin_shift_mm": 1972.033898,
+          "mean_origin_shift_mm": 1166.592892
+        }
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "scope": "Asymmetric per-module fold-yaw candidate screen for cross-module triangle-surface intersections among the eight moving rotor/yoke modules over integer frames 1..241.",
+  "source_files": {
+    "baseline_audit_core": {
+      "path": "cad/vehicle/tools/audit_compact_v2_intermodule_self_collision_v1.py",
+      "sha256": "be8daafc5c4bd4bf7f3a932f26c3c6794e1e5efb07ca2156f4a90e6a621f609d"
+    },
+    "baseline_collision_report": {
+      "path": "cad/reports/robot/compact_v2_intermodule_self_collision_v1.json",
+      "sha256": "b08922ec6c910bcdfdb4e908238b79dd3983dd5187d90ff57e2e3e29baf8c269"
+    },
+    "builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "candidate_controller": {
+      "path": "cad/vehicle/tools/audit_compact_v2_asymmetric_fold_transition_v1.py",
+      "sha256": "0c59aee4c22df3a6fae01c21c562db5b52203de573b6da85aa683335df14907b"
+    },
+    "fold_candidate_report": {
+      "path": "cad/reports/robot/compact_v2_intra_platform_fold_candidates_v1.json",
+      "sha256": "8a999312908d03bc156d284f9996e42398d968d2cc7d5d2a48c028c1f16f00b3"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    }
+  },
+  "status": "NO_INTERMODULE_SURFACE_INTERSECTIONS_DETECTED_AT_SAMPLED_FRAMES",
+  "surface_intersection_pairs": []
+}
