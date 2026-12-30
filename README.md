@@ -217,3 +217,5 @@ Le dépôt utilise plusieurs licences selon la nature des fichiers : Apache-2.0 
 
 Consulter [LICENSE](LICENSE) et [LICENSES/README.md](LICENSES/README.md) avant toute réutilisation. L’[audit des droits des ressources tierces](docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md) et son [registre de provenance](docs/project/repository/THIRD_PARTY_ASSET_REGISTER_2026-12-12.csv) précisent le statut des médias de référence.
 
+
+- [Compact V2 mixed per-module fold-bias screen (72.5° / 75° / 85°)](docs/mechanical/compact-v2-fold-bias-optimization-mixed-72-5-75-85-v1.md) — sampled intermodule BVH and underbody proxy interval results; not a mechanical release.
