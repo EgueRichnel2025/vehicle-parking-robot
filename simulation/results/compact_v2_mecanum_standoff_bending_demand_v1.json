@@ -1,0 +1,76 @@
+{
+  "audit": "compact_v2_mecanum_standoff_bending_demand_v1",
+  "status": "IDEALIZED_STANDOFF_CANTILEVER_DEMAND_SCREEN_NOT_STRUCTURAL_VALIDATION",
+  "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+  "source_reports": [
+    "simulation/results/compact_v2_mecanum_physical_load_path_v1.json",
+    "simulation/results/compact_v2_mecanum_phase_aware_roller_pin_load_v1.json"
+  ],
+  "source_contact_case_count": 324,
+  "geometry": {
+    "standoff_count": 144,
+    "standoff_axial_length_mm": 6.491166341582547,
+    "root_outer_diameter_at_sideplate_mm": 10.0,
+    "tip_outer_diameter_at_cartridge_mm": 12.0,
+    "constant_bore_diameter_mm": 8.088530451232796,
+    "measured_clipped_end_minimum_radial_wall_mm": 0.28828201761054295,
+    "ideal_root_annular_wall_mm": 0.9557347743836022,
+    "elastic_modulus_mpa_assumption": 200000.0,
+    "model": "fixed-at-sideplate cantilever, transverse cartridge reaction at free end, linearly tapered circular annulus, Euler-Bernoulli beam"
+  },
+  "dynamic_factor_sensitivity": {
+    "1.0": {
+      "case_count": 328,
+      "maximum_cartridge_reaction_n": 932.9799999887397,
+      "maximum_nominal_bending_stress_mpa": 107.85123886793033,
+      "worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6
+      },
+      "maximum_tip_deflection_mm": 0.0011401392374984116
+    },
+    "1.5": {
+      "case_count": 328,
+      "maximum_cartridge_reaction_n": 1399.4699999831096,
+      "maximum_nominal_bending_stress_mpa": 161.7768583018955,
+      "worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6
+      },
+      "maximum_tip_deflection_mm": 0.0017102088562476175
+    },
+    "2.0": {
+      "case_count": 328,
+      "maximum_cartridge_reaction_n": 1865.9599999774794,
+      "maximum_nominal_bending_stress_mpa": 215.70247773586067,
+      "worst_case": {
+        "handedness": "RIGHT",
+        "load_case": "front_provisional",
+        "wheel_phase_deg": 19.5,
+        "roller_index": 6
+      },
+      "maximum_tip_deflection_mm": 0.0022802784749968233
+    }
+  },
+  "limitations": [
+    "Wheel reactions are provisional synthetic assumptions, not measured loads.",
+    "The contact model is rigid and static; the one-active-roller cases dominate its sampled phases.",
+    "The standoff is treated as an ideal circular annular beam; the oblique clipped end has a measured local minimum radial wall and is not represented in section stiffness.",
+    "The plate attachment is assumed perfectly fixed; no weld, bolt, contact, plate flexibility or load sharing is modeled.",
+    "No stress concentration, buckling, fatigue, nonlinear contact, material allowable, FEA or physical test is included.",
+    "The 200 GPa modulus is illustrative, not a selected material property."
+  ],
+  "authorizations": {
+    "bearing_selected": false,
+    "material_selected": false,
+    "carrier_load_path_validated": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  },
+  "detail_rows": 984
+}
