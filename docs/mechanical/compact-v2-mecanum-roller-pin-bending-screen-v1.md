@@ -1,5 +1,7 @@
 # Compact V2 Mecanum roller axle-pin bending screen
 
+> **Revision warning (30 December 2026):** This V1 screen uses an earlier 3.0 mm pin and 47.718 mm support span. It is historical evidence only and is not the geometry basis for the current V3 scene. Use `compact-v2-mecanum-phase-aware-roller-pin-load-v1.md` together with the V3 physical-load-path report for current phase-aware screening. The updated screen still does not qualify pin strength.
+
 ## Purpose and load basis
 
 The narrowed Mecanum packaging candidate retains Ø3.0 mm roller axle-pin proxies passing through Ø3.2 mm roller bores. The independent CAD geometry check confirms the pins clear the roller meshes, but that geometric result says nothing about the pins' ability to carry the vehicle load.
