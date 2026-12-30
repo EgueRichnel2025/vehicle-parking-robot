@@ -1,0 +1,139 @@
+{
+  "audit": "compact_v2_mecanum_c93200_plain_bushing_candidate_v1",
+  "date": "2026-12-30",
+  "status": "CONDITIONAL_PLAIN_BUSHING_CATALOG_SCREEN_NOT_DESIGN_APPROVAL",
+  "source_reports": {
+    "scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "scene_sha256_match_across_phase_and_physical_load_path": true,
+    "bearing_catalog_audit_scene_sha256_match": true,
+    "front_load_basis_matches": true,
+    "rear_load_basis_matches": true,
+    "source_scene_unchanged": true
+  },
+  "contact_basis": {
+    "scenario_count": 324,
+    "one_active_roller_cases": 320,
+    "two_active_roller_handoff_cases": 4,
+    "more_than_two_active_roller_cases": 0,
+    "wheel_rollers": 9,
+    "all_equilibrium_screens_pass": true,
+    "interpretation": "rigid static simulation proxy; not measured physical contact or load sharing"
+  },
+  "candidate": {
+    "designation": "Bunting CBM008012008",
+    "type": "unflanged cast bronze plain sleeve bushing",
+    "material": "C93200 cast bronze / SAE 660",
+    "id_nominal_mm": 8.0,
+    "id_min_mm": 7.975,
+    "id_max_mm": 8.025,
+    "od_nominal_mm": 12.0,
+    "od_min_mm": 12.05,
+    "od_max_mm": 12.076,
+    "length_nominal_mm": 8.0,
+    "length_min_mm": 7.88,
+    "length_max_mm": 8.12,
+    "has_flange": false,
+    "groove_type": "No Groove",
+    "maximum_pressure_psi": 4000.0,
+    "maximum_velocity_ft_min": 750.0,
+    "maximum_pv_psi_ft_min": 75000.0,
+    "product_url": "https://www.applied.com/c-brands/c-bunting-bearings-llc/cbm008012008/Cast-Bronze-C93200-SAE-660-Sleeve-Plain-Metric-Bearing/p/101511149",
+    "manufacturer_catalog_url": "https://buntingbearings.com/wp-content/uploads/Product-Catalog-9-24-20.pdf#page=28",
+    "manufacturer_pv_chart_url": "https://buntingbearings.com/pv-data-chart/",
+    "manufacturer_lubrication_guidance": "Bunting lists oil/grease grooves and graphite-filled/plugged variants as options; the standard part is not assumed to be self-lubricating.",
+    "bearing_selected": false,
+    "purchase_approved": false,
+    "catalog_maxima_are_design_allowables": false
+  },
+  "load_and_pressure_screen": {
+    "load_basis_is_measured": false,
+    "reaction_model": "one active roller; symmetric two-end support; half wheel normal load per sleeve",
+    "force_vector_resolved_against_roller_axis": false,
+    "projected_area_formula": "projected_area = journal_diameter × sleeve_length",
+    "conservative_pressure_uses_minimum_catalog_ID_and_length": true,
+    "pressure_maxima_are_catalog_limits_not_design_allowables": true,
+    "front_pressure_1x_tolerance_bound_mpa": 14.846206647916237,
+    "front_pressure_1_5x_tolerance_bound_mpa": 22.269309971874357,
+    "front_pressure_2x_tolerance_bound_mpa": 29.692413295832473,
+    "front_pressure_1x_passes_catalog_Pmax": true,
+    "front_pressure_1_5x_passes_catalog_Pmax": true,
+    "front_pressure_2x_passes_catalog_Pmax": false,
+    "csv_rows": 6
+  },
+  "speed_screen": {
+    "surface_speed_formula": "V = 0.262 × RPM × journal_diameter_inch",
+    "pv_formula": "PV = P_psi × V_ft_per_min",
+    "journal_diameter_for_conditional_rpm_screen_mm": 7.888530451232796,
+    "rotation_owner_defined": false,
+    "rpm_is_only_a_conditional_upper_bound_if_pin_rotates_inside_fixed_bushing": true
+  },
+  "dimensional_fit_screen": {
+    "current_pin_diameter_mm": 7.888530451232796,
+    "bushing_bore_min_mm": 7.975,
+    "bushing_bore_max_mm": 8.025,
+    "resulting_diametral_clearance_min_mm": 0.08646954876720336,
+    "resulting_diametral_clearance_max_mm": 0.13646954876720407,
+    "shaft_fit_selected": false,
+    "available_axial_space_per_side_mm": 8.491166341582547,
+    "nominal_axial_margin_mm": 0.4911663415825469,
+    "axial_margin_at_max_catalog_length_mm": 0.3711663415825477,
+    "housing_seat_fit_selected": false,
+    "bushing_OD_tolerance_mm": [
+      12.05,
+      12.076
+    ],
+    "current_integrated_root_is_precision_cylindrical_housing_seat": false,
+    "radial_boss_sensitivities": [
+      {
+        "target_nominal_wall_mm": 0.5,
+        "boss_outer_diameter_mm": 13.076,
+        "minimum_wall_at_max_bushing_od_mm": 0.5,
+        "tread_radial_clearance_mm": 0.2350892469389052,
+        "interpretation": "radial-envelope estimate only; no housing-seat CAD, tolerance stack or Boolean interference validation"
+      },
+      {
+        "target_nominal_wall_mm": 1.0,
+        "boss_outer_diameter_mm": 14.076,
+        "minimum_wall_at_max_bushing_od_mm": 1.0,
+        "tread_radial_clearance_mm": -0.2649107530610948,
+        "interpretation": "radial-envelope estimate only; no housing-seat CAD, tolerance stack or Boolean interference validation"
+      }
+    ]
+  },
+  "kinematic_architecture_gate": {
+    "status": "UNRESOLVED_TRANSFORM_PARENTING_ONLY_NO_PHYSICAL_JOINT_OR_ROTATION_OWNERSHIP",
+    "all_relevant_objects_share_transform_parenting_only": true,
+    "parenting_is_physical_joint_evidence": false,
+    "pin_to_roller_coupling_defined": false,
+    "pin_axial_retention_defined": false,
+    "bearing_or_bushing_relative_rotation_defined": false,
+    "required_decision": "Decide whether the roller rotates around a stationary axle or whether the roller and pin rotate together in a fixed carrier sleeve. This catalog speed screen assumes only the latter."
+  },
+  "limitations": [
+    "Front/rear wheel loads are provisional model values, not measured wheel reactions.",
+    "The rigid static contact proxy has one active roller in most sampled phases; it is not a physical contact test.",
+    "A plain sleeve bushing is not a rolling-element bearing; P/PV limits do not establish fatigue life or wear life.",
+    "Pressure assumes the full projected journal area is effective; edge loading, misalignment, interrupted contact and elastic deformation are not modeled.",
+    "The vertical wheel-normal reaction is not vector-resolved into radial and axial components at the 45-degree roller axis.",
+    "The conditional RPM screen is not usable until rotation ownership, actual journal speed and load spectrum are defined.",
+    "Lubrication, contamination, temperature, oscillation, start-stop duty and maintenance interval remain unspecified.",
+    "Current pin diameter is smaller than the catalog bore minimum; resulting clearance is a geometric subtraction, not an accepted fit.",
+    "No precision housing bore, interference fit, wall-strength check or retention feature exists in the current integrated support.",
+    "The bushing is unflanged; axial location and thrust reaction require a separate engineered solution.",
+    "No material, shaft finish/hardness, tolerance stack, structural FEA, physical test or manufacturing inspection plan is approved.",
+    "This screen does not authorize purchase, CAD modification, structural release, manufacturing or loaded operation."
+  ],
+  "authorizations": {
+    "plain_bushing_selected": false,
+    "shaft_fit_selected": false,
+    "housing_seat_selected": false,
+    "lubrication_solution_selected": false,
+    "axial_thrust_solution_selected": false,
+    "kinematic_rotation_ownership_defined": false,
+    "structural_fea_ready": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false,
+    "loaded_operation_authorized": false
+  },
+  "next_required_gate": "Freeze the roller/pin rotation topology first; then define measured radial/axial loads, journal speed, shaft fit and finish, housing fit/wall, lubrication, thrust retention and a full tolerance stack."
+}
