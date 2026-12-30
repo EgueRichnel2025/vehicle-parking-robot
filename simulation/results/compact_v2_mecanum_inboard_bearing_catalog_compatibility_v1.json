@@ -1,0 +1,513 @@
+{
+  "audit": "compact_v2_mecanum_inboard_bearing_catalog_compatibility_v1",
+  "date": "2026-12-30",
+  "status": "NO_BEARING_SELECTED_CATALOG_SCREEN_IDENTIFIES_HK0810_AS_RELAYOUT_CANDIDATE_ONLY",
+  "source_reports": {
+    "physical_load_path": "simulation/results/compact_v2_mecanum_physical_load_path_v1.json",
+    "phase_aware_contact": "simulation/results/compact_v2_mecanum_phase_aware_roller_pin_load_v1.json",
+    "support_architecture_parameters": "simulation/results/compact_v2_mecanum_roller_support_architectures_v1.json",
+    "roller_centreline_radius_mm": 35.2,
+    "source_scene_sha256_match": true,
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "front_load_basis_matches": true,
+    "rear_load_basis_matches": true
+  },
+  "current_support_envelope": {
+    "roller_axis_length_mm": 25.993245276417486,
+    "roller_inner_face_clearance_mm": 0.25,
+    "current_cartridge_width_mm": 2.0,
+    "current_bearing_support_span_mm": 28.493245276417486,
+    "available_axial_length_from_roller_inner_face_to_sideplate_inner_face_mm": 8.491166341582547,
+    "current_pin_diameter_mm": 7.888530451232796,
+    "nominal_pin_to_8mm_raceway_diametral_difference_mm": 0.11146954876720372,
+    "nominal_tread_envelope_radius_mm": 44.2,
+    "measured_scene_tread_radius_mm": 44.26321619858573,
+    "measured_sideplate_radial_extent_mm": 43.70004757125042,
+    "front_wheel_normal_load_n": 1865.96032875,
+    "rear_wheel_normal_load_n": 1243.9735525,
+    "load_sharing_is_measured": false
+  },
+  "contact_distribution": {
+    "cases_total": 324,
+    "one_active_roller": 320,
+    "two_active_rollers": 4,
+    "more_than_two_active_rollers": 0,
+    "phase_interval_deg": [
+      0.0,
+      40.0
+    ],
+    "phase_step_deg": 0.5,
+    "wheel_roller_count": 9,
+    "all_equilibrium_screens_pass": true,
+    "maximum_roller_load_share_percent": 100.00000000197267,
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "source_file": "simulation/results/compact_v2_mecanum_phase_aware_roller_pin_load_v1.json",
+    "interpretation": "Static rigid MuJoCo contact screen; active-count distribution is sourced from the report and is not a measured road-contact history."
+  },
+  "bearing_candidates": [
+    {
+      "designation": "EZO MR128ZZ",
+      "type": "single-row miniature deep-groove ball bearing",
+      "bore_or_Fw_mm": 8.0,
+      "outer_diameter_mm": 12.0,
+      "width_mm": 3.5,
+      "dynamic_load_C_N": 545.0,
+      "static_load_C0_N": 274.0,
+      "fatigue_limit_Pu_N": null,
+      "limiting_speed_rpm": 46000.0,
+      "speed_rating_basis": "manufacturer grease limiting speed",
+      "source": "Kitanihon Seiki / EZO manufacturer product specification",
+      "source_url": "https://www.ezo-brg.co.jp/english/product/spec.php?eid=00829",
+      "data_quality": "manufacturer product page",
+      "static_safety_rule": "No MR128-specific S0 criterion asserted in this screen; compare C0/P0 only.",
+      "radial_only": false,
+      "requires_hardened_ground_shaft_raceway": false,
+      "radial_load_only": false,
+      "lubricant_as_supplied": "manufacturer page does not expose lubricant fill in this screen",
+      "sealing_as_supplied": "ZZ shielded designation",
+      "suitable_inner_ring_reference": null,
+      "bearing_selected": false,
+      "support_station_from_roller_midplane_mm": 14.996622638208743,
+      "support_station_shift_vs_current_mm": 0.75,
+      "support_span_mm": 29.993245276417486,
+      "support_span_growth_vs_current_mm": 1.5,
+      "pin_length_for_1mm_end_overhang_mm": 31.993245276417486,
+      "pin_length_growth_vs_current_mm": 1.5,
+      "axial_space_available_mm": 8.491166341582547,
+      "axial_margin_to_sideplate_mm": 4.991166341582547,
+      "axial_relayout_required_mm": 0.0,
+      "sideplate_normal_translation_required_per_side_mm": 0.0,
+      "total_wheel_width_growth_if_both_sideplates_move_outward_mm": 0.0,
+      "support_centre_radial_radius_mm": 36.76260797707934,
+      "outer_envelope_radial_max_mm": 42.76260797707934,
+      "tread_clearance_to_nominal_envelope_mm": 1.4373920229206618,
+      "tread_clearance_to_measured_scene_extent_mm": 1.5006082215063898,
+      "plate_outer_radius_margin_mm": 0.9374395941710816,
+      "static_dynamic_load_sensitivity": {
+        "1.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 932.980164375,
+          "C0_over_P0_basic_static_ratio": 0.29368255667423715,
+          "C_over_P_dynamic_ratio_not_a_life_result": 0.5841496109031359,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        },
+        "1.5": {
+          "front_reaction_per_bearing_one_active_roller_n": 1399.4702465625,
+          "C0_over_P0_basic_static_ratio": 0.19578837111615807,
+          "C_over_P_dynamic_ratio_not_a_life_result": 0.3894330739354239,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        },
+        "2.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 1865.96032875,
+          "C0_over_P0_basic_static_ratio": 0.14684127833711857,
+          "C_over_P_dynamic_ratio_not_a_life_result": 0.29207480545156794,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        }
+      },
+      "needle_bearing_static_gate": "BASIC_RATINGS_BELOW_OR_ABOVE_LOAD_ONLY_APPLICATION_SAFETY_NOT_ASSESSED",
+      "fits_current_axial_envelope": true,
+      "fits_current_nominal_tread_envelope": true
+    },
+    {
+      "designation": "INA HK0808",
+      "type": "drawn-cup needle roller bearing, open ends, no inner ring",
+      "bore_or_Fw_mm": 8.0,
+      "outer_diameter_mm": 12.0,
+      "width_mm": 8.0,
+      "dynamic_load_C_N": 2750.0,
+      "static_load_C0_N": 2600.0,
+      "fatigue_limit_Pu_N": 300.0,
+      "limiting_speed_rpm": 17700.0,
+      "speed_rating_basis": "manufacturer grease limiting speed",
+      "source": "Schaeffler/INA product datasheet via MSC Direct; Schaeffler design guidance",
+      "source_url": "https://cdn.mscdirect.com/global/images/ProductDataSheet/pds_sku_1660608_technicaldatasheet_technicalspecifications_spec.pdf",
+      "design_guidance_url": "https://medias.schaeffler.com.au/en/knowledge-center/rolling-bearings/drawn-cup-needle-roller-bearings",
+      "data_quality": "manufacturer product datasheet and manufacturer design guidance",
+      "static_safety_rule": "S0 = C0/P0 >= 3 required by Schaeffler for drawn-cup needle roller bearings.",
+      "radial_only": true,
+      "requires_hardened_ground_shaft_raceway": true,
+      "radial_load_only": true,
+      "lubricant_as_supplied": "not specified in the linked product sheet",
+      "sealing_as_supplied": "open ends; seal variant not included in this designation",
+      "suitable_inner_ring_reference": null,
+      "bearing_selected": false,
+      "support_station_from_roller_midplane_mm": 17.24662263820874,
+      "support_station_shift_vs_current_mm": 2.9999999999999982,
+      "support_span_mm": 34.49324527641748,
+      "support_span_growth_vs_current_mm": 5.9999999999999964,
+      "pin_length_for_1mm_end_overhang_mm": 36.49324527641748,
+      "pin_length_growth_vs_current_mm": 5.9999999999999964,
+      "axial_space_available_mm": 8.491166341582547,
+      "axial_margin_to_sideplate_mm": 0.4911663415825469,
+      "axial_relayout_required_mm": 0.0,
+      "sideplate_normal_translation_required_per_side_mm": 0.0,
+      "total_wheel_width_growth_if_both_sideplates_move_outward_mm": 0.0,
+      "support_centre_radial_radius_mm": 37.252691127117075,
+      "outer_envelope_radial_max_mm": 43.252691127117075,
+      "tread_clearance_to_nominal_envelope_mm": 0.9473088728829282,
+      "tread_clearance_to_measured_scene_extent_mm": 1.0105250714686562,
+      "plate_outer_radius_margin_mm": 0.44735644413334796,
+      "static_dynamic_load_sensitivity": {
+        "1.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 932.980164375,
+          "C0_over_P0_basic_static_ratio": 2.7867687859599144,
+          "C_over_P_dynamic_ratio_not_a_life_result": 2.9475439082268324,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": false,
+          "C0_required_for_S0_3_n": 2798.940493125,
+          "C0_shortfall_for_S0_3_n": 198.9404931250001
+        },
+        "1.5": {
+          "front_reaction_per_bearing_one_active_roller_n": 1399.4702465625,
+          "C0_over_P0_basic_static_ratio": 1.8578458573066094,
+          "C_over_P_dynamic_ratio_not_a_life_result": 1.9650292721512215,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": false,
+          "C0_required_for_S0_3_n": 4198.410739687501,
+          "C0_shortfall_for_S0_3_n": 1598.4107396875006
+        },
+        "2.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 1865.96032875,
+          "C0_over_P0_basic_static_ratio": 1.3933843929799572,
+          "C_over_P_dynamic_ratio_not_a_life_result": 1.4737719541134162,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": false,
+          "C0_required_for_S0_3_n": 5597.88098625,
+          "C0_shortfall_for_S0_3_n": 2997.88098625
+        }
+      },
+      "needle_bearing_static_gate": "FAILS_S0_3_AT_NOMINAL",
+      "fits_current_axial_envelope": true,
+      "fits_current_nominal_tread_envelope": true
+    },
+    {
+      "designation": "INA HK0810",
+      "type": "drawn-cup needle roller bearing, open ends, no inner ring",
+      "bore_or_Fw_mm": 8.0,
+      "outer_diameter_mm": 12.0,
+      "width_mm": 10.0,
+      "dynamic_load_C_N": 3800.0,
+      "static_load_C0_N": 3950.0,
+      "fatigue_limit_Pu_N": 510.0,
+      "limiting_speed_rpm": 17700.0,
+      "speed_rating_basis": "manufacturer grease limiting speed",
+      "source": "Schaeffler/INA product datasheet via Schaeffler medias",
+      "source_url": "https://medias-at.schaeffler.com/en/p/pdf/381626?timezone=America%2FLos_Angeles&unit=Metric",
+      "design_guidance_url": "https://medias.schaeffler.com.au/en/knowledge-center/rolling-bearings/drawn-cup-needle-roller-bearings",
+      "data_quality": "manufacturer product datasheet and manufacturer design guidance",
+      "static_safety_rule": "S0 = C0/P0 >= 3 required by Schaeffler for drawn-cup needle roller bearings.",
+      "radial_only": true,
+      "requires_hardened_ground_shaft_raceway": true,
+      "radial_load_only": true,
+      "lubricant_as_supplied": "without lubricant",
+      "sealing_as_supplied": "without sealing",
+      "suitable_inner_ring_reference": "IR5X8X12-XL (5 mm bore; not a drop-in match for the current 7.8885 mm pin)",
+      "bearing_selected": false,
+      "support_station_from_roller_midplane_mm": 18.24662263820874,
+      "support_station_shift_vs_current_mm": 3.9999999999999982,
+      "support_span_mm": 36.49324527641748,
+      "support_span_growth_vs_current_mm": 7.9999999999999964,
+      "pin_length_for_1mm_end_overhang_mm": 38.49324527641748,
+      "pin_length_growth_vs_current_mm": 7.9999999999999964,
+      "axial_space_available_mm": 8.491166341582547,
+      "axial_margin_to_sideplate_mm": -1.508833658417453,
+      "axial_relayout_required_mm": 1.508833658417453,
+      "sideplate_normal_translation_required_per_side_mm": 1.0669065115494878,
+      "total_wheel_width_growth_if_both_sideplates_move_outward_mm": 2.1338130230989756,
+      "support_centre_radial_radius_mm": 37.49012695164683,
+      "outer_envelope_radial_max_mm": 43.49012695164683,
+      "tread_clearance_to_nominal_envelope_mm": 0.7098730483531739,
+      "tread_clearance_to_measured_scene_extent_mm": 0.7730892469389019,
+      "plate_outer_radius_margin_mm": 0.20992061960359365,
+      "static_dynamic_load_sensitivity": {
+        "1.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 932.980164375,
+          "C0_over_P0_basic_static_ratio": 4.233744886362178,
+          "C_over_P_dynamic_ratio_not_a_life_result": 4.07296976409526,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": true,
+          "C0_required_for_S0_3_n": 2798.940493125,
+          "C0_shortfall_for_S0_3_n": 0.0
+        },
+        "1.5": {
+          "front_reaction_per_bearing_one_active_roller_n": 1399.4702465625,
+          "C0_over_P0_basic_static_ratio": 2.822496590908118,
+          "C_over_P_dynamic_ratio_not_a_life_result": 2.715313176063506,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": false,
+          "C0_required_for_S0_3_n": 4198.410739687501,
+          "C0_shortfall_for_S0_3_n": 248.4107396875006
+        },
+        "2.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 1865.96032875,
+          "C0_over_P0_basic_static_ratio": 2.116872443181089,
+          "C_over_P_dynamic_ratio_not_a_life_result": 2.03648488204763,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": false,
+          "C0_required_for_S0_3_n": 5597.88098625,
+          "C0_shortfall_for_S0_3_n": 1647.8809862500002
+        }
+      },
+      "needle_bearing_static_gate": "PASS_ONLY_AT_1X_NOT_AT_1P5X_OR_2X",
+      "fits_current_axial_envelope": false,
+      "fits_current_nominal_tread_envelope": true
+    },
+    {
+      "designation": "SKF 608",
+      "type": "single-row deep-groove ball bearing",
+      "bore_or_Fw_mm": 8.0,
+      "outer_diameter_mm": 22.0,
+      "width_mm": 7.0,
+      "dynamic_load_C_N": 3450.0,
+      "static_load_C0_N": 1370.0,
+      "fatigue_limit_Pu_N": 57.0,
+      "limiting_speed_rpm": 48000.0,
+      "speed_rating_basis": "manufacturer limiting speed; lubrication variant not specified in this screen",
+      "source": "SKF product catalogue page",
+      "source_url": "https://www.skf.com/ca/fr/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-608",
+      "data_quality": "manufacturer product page",
+      "static_safety_rule": "No application-specific SKF S0 target applied; compare C0/P0 only.",
+      "radial_only": false,
+      "requires_hardened_ground_shaft_raceway": false,
+      "radial_load_only": false,
+      "lubricant_as_supplied": "variant-dependent; not resolved in this screen",
+      "sealing_as_supplied": "variant-dependent; not resolved in this screen",
+      "suitable_inner_ring_reference": null,
+      "bearing_selected": false,
+      "support_station_from_roller_midplane_mm": 16.74662263820874,
+      "support_station_shift_vs_current_mm": 2.4999999999999982,
+      "support_span_mm": 33.49324527641748,
+      "support_span_growth_vs_current_mm": 4.9999999999999964,
+      "pin_length_for_1mm_end_overhang_mm": 35.49324527641748,
+      "pin_length_growth_vs_current_mm": 4.9999999999999964,
+      "axial_space_available_mm": 8.491166341582547,
+      "axial_margin_to_sideplate_mm": 1.491166341582547,
+      "axial_relayout_required_mm": 0.0,
+      "sideplate_normal_translation_required_per_side_mm": 0.0,
+      "total_wheel_width_growth_if_both_sideplates_move_outward_mm": 0.0,
+      "support_centre_radial_radius_mm": 37.13845291464472,
+      "outer_envelope_radial_max_mm": 48.13845291464472,
+      "tread_clearance_to_nominal_envelope_mm": -3.9384529146447207,
+      "tread_clearance_to_measured_scene_extent_mm": -3.8752367160589927,
+      "plate_outer_radius_margin_mm": -4.438405343394301,
+      "static_dynamic_load_sensitivity": {
+        "1.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 932.980164375,
+          "C0_over_P0_basic_static_ratio": 1.4684127833711857,
+          "C_over_P_dynamic_ratio_not_a_life_result": 3.697827812139117,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        },
+        "1.5": {
+          "front_reaction_per_bearing_one_active_roller_n": 1399.4702465625,
+          "C0_over_P0_basic_static_ratio": 0.9789418555807904,
+          "C_over_P_dynamic_ratio_not_a_life_result": 2.465218541426078,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        },
+        "2.0": {
+          "front_reaction_per_bearing_one_active_roller_n": 1865.96032875,
+          "C0_over_P0_basic_static_ratio": 0.7342063916855929,
+          "C_over_P_dynamic_ratio_not_a_life_result": 1.8489139060695585,
+          "manufacturer_static_safety_factor_pass_if_S0_3_applies": null,
+          "C0_required_for_S0_3_n": null,
+          "C0_shortfall_for_S0_3_n": null
+        }
+      },
+      "needle_bearing_static_gate": "BASIC_RATINGS_BELOW_OR_ABOVE_LOAD_ONLY_APPLICATION_SAFETY_NOT_ASSESSED",
+      "fits_current_axial_envelope": true,
+      "fits_current_nominal_tread_envelope": false
+    }
+  ],
+  "HK0810_housing_boss_screen": [
+    {
+      "housing_boss_outer_diameter_mm": 12.0,
+      "nominal_wall_around_12mm_cup_mm": 0.0,
+      "radial_extent_mm": 43.49012695164683,
+      "clearance_to_nominal_tread_envelope_mm": 0.7098730483531739,
+      "clearance_to_measured_scene_tread_extent_mm": 0.7730892469389019,
+      "protrusion_beyond_sideplate_radial_extent_mm": 0.0
+    },
+    {
+      "housing_boss_outer_diameter_mm": 13.0,
+      "nominal_wall_around_12mm_cup_mm": 0.5,
+      "radial_extent_mm": 43.99012695164683,
+      "clearance_to_nominal_tread_envelope_mm": 0.20987304835317389,
+      "clearance_to_measured_scene_tread_extent_mm": 0.2730892469389019,
+      "protrusion_beyond_sideplate_radial_extent_mm": 0.29007938039640635
+    },
+    {
+      "housing_boss_outer_diameter_mm": 14.0,
+      "nominal_wall_around_12mm_cup_mm": 1.0,
+      "radial_extent_mm": 44.49012695164683,
+      "clearance_to_nominal_tread_envelope_mm": -0.2901269516468261,
+      "clearance_to_measured_scene_tread_extent_mm": -0.2269107530610981,
+      "protrusion_beyond_sideplate_radial_extent_mm": 0.7900793803964063
+    }
+  ],
+  "load_scenarios": [
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 932.980164375
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 1399.4702465625
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 1865.96032875
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 466.4900821875
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 699.73512328125
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 932.980164375
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 233.24504109375
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 349.867561640625
+    },
+    {
+      "axle": "front",
+      "wheel_load_n": 1865.96032875,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 466.4900821875
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 621.98677625
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 932.9801643750001
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 1,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 1243.9735525
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 310.993388125
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 466.49008218750004
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 2,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 621.98677625
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 1.0,
+      "reaction_per_bearing_n": 155.4966940625
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 1.5,
+      "reaction_per_bearing_n": 233.24504109375002
+    },
+    {
+      "axle": "rear",
+      "wheel_load_n": 1243.9735525,
+      "active_rollers_assumed": 4,
+      "dynamic_sensitivity_factor": 2.0,
+      "reaction_per_bearing_n": 310.993388125
+    }
+  ],
+  "design_guidance": {
+    "Schaeffler_drawn_cup_static_safety_factor": "S0 = C0/P0 >= 3 for drawn-cup needle roller bearings.",
+    "Schaeffler_drawn_cup_load_type": "HK drawn-cup bearings are radial-only; any axial support needs a separate thrust bearing/washer arrangement.",
+    "Schaeffler_drawn_cup_support": "Thin drawn outer cup must be rigidly supported over full circumference and full width by a cylindrical housing seat.",
+    "Schaeffler_direct_raceway": "Without inner ring, shaft raceway requires h6 diameter class, IT3 roundness, IT3 parallelism, Ra <= 0.2 micrometre, and surface hardness >= 670 HV.",
+    "Schaeffler_axial_scope": "HK drawn-cup needle bearings are pure radial bearings; axial reaction requires a separate axial bearing solution.",
+    "Schaeffler_misalignment": "Not suitable for shaft misalignment compensation; no generic permissible angular value is supplied.",
+    "housing_bore_steel_or_cast_iron": "N6 bore tolerance; IT5/2 roundness and parallelism; Ra <= 0.8 micrometre per Schaeffler guidance."
+  },
+  "decision": {
+    "MR128ZZ": "Rejected as a single support bearing for the current one-active-roller nominal load: its basic static rating 274 N is below the provisional 932.98 N per-bearing reaction; radial dimension fits but axial width differs from current proxy.",
+    "HK0808": "Axially fits with only about 0.491 mm remaining, but C0/P0 is about 2.79 at nominal one-roller load, below Schaeffler S0 >= 3. A true 12 mm housing bore and hardened/ground raceway are absent.",
+    "HK0810": "Best catalog lead in the current radial envelope: C0/P0 about 4.23 at nominal one-roller load. However, width 10 mm exceeds the current axial space by about 1.509 mm; the existing support is not a full-width \u00d812 housing seat; the current pin is not a specified 8 mm hardened/ground raceway; S0 falls below 3 at 1.5x and 2.0x sensitivity loads.",
+    "SKF_608": "Basic static rating exceeds the nominal one-bearing reaction, but 22 mm OD exceeds the current nominal radial tread envelope by several millimetres; not a direct packaging candidate.",
+    "overall": "Do not select or purchase any bearing from this screen. HK0810 is only a geometry/load-study lead: it requires roughly 1.509 mm more axial space per side along the roller axis (about 1.067 mm normal movement per side for a 45-degree axis), and its support span/pin length would grow about 8 mm. A separate radial-only seat and axial-load solution are required. The next CAD study must provide a full-circumference rigid cup seat, a viable shaft raceway/inner-ring option, axial location, and vehicle-envelope checks before selection."
+  },
+  "limitations": [
+    "Loads are provisional vehicle-model reactions, not measured wheel loads; the active roller count comes from a rigid static contact screen.",
+    "C/P and C0/P0 ratios are screens, not bearing life, application factors, or approval; the full load spectrum, speed, oscillation, lubrication, contamination and axial loads are missing.",
+    "The Schaeffler S0 >= 3 requirement is applied only to the drawn-cup needle bearing candidates, not generalized to the ball bearings.",
+    "The 8.491 mm axial envelope is a geometric estimate along the roller support axis. It does not account for assembly tolerance, cup shoulders, retaining lips, seals, lead-in chamfers or service access.",
+    "The current \u00d87.8885 pin has no specified material, hardness, surface finish or fit. Relative to an 8 mm HK direct raceway, its nominal diameter is 0.11147 mm smaller; no h6 shaft tolerance, IT3 roundness/parallelism or Ra 0.2 micrometre finish is established.",
+    "The HK0810 sheet lists optional inner ring IR5X8X12-XL, whose 5 mm bore is not a drop-in match for the current \u00d87.8885 mm pin. A direct raceway or a separately engineered inner-ring solution would be required.",
+    "HK0810 is listed without lubricant and without sealing. Lubrication, sealing and contamination control have not been designed.",
+    "The current integrated support is not a 12 mm housing bore: it is a tapered through-bore sleeve. It cannot be treated as the required rigid outer-cup seat.",
+    "No CAD modification, material selection, bearing purchase, FEA, proof test, structural release, manufacturing release or loaded operation is authorized."
+  ],
+  "authorizations": {
+    "bearing_selected": false,
+    "shaft_raceway_selected": false,
+    "housing_seat_selected": false,
+    "material_selected": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false,
+    "loaded_operation_authorized": false
+  }
+}
