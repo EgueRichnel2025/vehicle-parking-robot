@@ -99,3 +99,6 @@ def test_structural_and_track_registration_gates_remain_blocked():
     document = DOC.read_text(encoding="utf-8")
     assert "ROB-02 and MOB-01 BLOCKED" in document
     assert "No chassis holes" in document
+    assert "vertex-derived nominal radial clearance estimate" in document
+    assert "world-AABB axial overlap" in document
+    assert any("Neither is an exact surface-distance" in item for item in data["limitations"])

@@ -420,6 +420,7 @@ def main() -> None:
             "The existing shaft-to-base exact-solid intersection volume remains as before; a passage/portal and its reinforcement require a separate structural design basis.",
             "The 6.5 mm per-side shift increases left/right wheel-center separation by 13.0 mm; wheel track, contact patch, vehicle envelope, steering, suspension, stability and mobility targets are not revalidated.",
             "BVH screens are surface-intersection tests after AABB broad phase; they are not minimum-distance, tolerance-stack, solid-containment or motion-clearance proofs.",
+            "Shaft/hub radial clearance is estimated from the minimum hub-mesh vertex radius and shaft bounding-box radius; axial overlap is derived from world-space AABBs. Neither is an exact surface-distance or tolerance-stack qualification.",
             "No chassis holes, slots, reliefs or material removal are applied. No stress, fatigue, deflection, FEA, manufacturing or physical testing is performed.",
             "ROB-02 and MOB-01 remain BLOCKED; bearing/retention/thrust paths and mechanical load paths are not released.",
         ],
@@ -458,8 +459,8 @@ def render_doc(data: dict[str, Any]) -> str:
         lines.append(f"| {label} | {x['audited']} | {x['positive_intersections']} | {x['boolean_errors']} | {x['total_positive_intersection_volume_mm3']:.6f} |")
     fit = data["shaft_to_hub_fit"]
     lines += ["", "## Output-shaft / hub-ring insertion", "",
-              f"The eight output shafts remain coaxial with the moved annular hub rings. The measured nominal radial clearance is **{fit['minimum_radial_clearance_mm']:.3f} mm minimum**, the maximum radial centerline offset is **{fit['maximum_axis_offset_mm']:.6f} mm**, and the minimum axial insertion overlap is **{fit['minimum_axial_overlap_mm']:.3f} mm**. Exact shaft/hub Boolean intersections are zero for all eight pairs.", "",
-              "This is a nominal mesh-fit screen, not a production tolerance, lubrication, wear, bearing or torque-transfer qualification.", "",
+              f"The eight output shafts remain coaxial with the moved annular hub rings. The **vertex-derived nominal radial clearance estimate** is **{fit['minimum_radial_clearance_mm']:.3f} mm minimum**; the maximum radial centerline offset is **{fit['maximum_axis_offset_mm']:.6f} mm**; and the minimum **world-AABB axial overlap** is **{fit['minimum_axial_overlap_mm']:.3f} mm**. Exact shaft/hub Boolean intersections are zero for all eight pairs.", "",
+              "The radial estimate uses the minimum hub-mesh vertex radius and the shaft bounding-box radius. The axial overlap is derived from world-space bounding boxes. Neither is an exact surface-distance or tolerance-stack qualification; material, temperature, lubrication, wear, bearing and torque transfer remain unqualified.", "",
               "## Global packaging screen", "",
               f"The wheel-side selection moved **{data['translation']['wheel_side_components_moved']} visible and hidden mesh objects** across eight corners. The selective-shift BVH screen reported **{g['baseline']['surface_overlap_pairs']} baseline pairs**, **{g['after_selective_shift']['surface_overlap_pairs']} after the shift**, **{len(g['new_static_overlap_pairs'])} new static pairs**, and **{len(g['new_cross_module_overlap_pairs'])} new cross-module pairs**.", "",
               f"The per-side wheel-center shift changes left/right separation by **{data['translation']['left_right_wheel_center_separation_change_mm']:.1f} mm**. This is not yet compared with an approved track/contact-target specification.", "",

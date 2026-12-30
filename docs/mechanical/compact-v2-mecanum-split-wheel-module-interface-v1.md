@@ -17,9 +17,9 @@ This is a reversible geometry study only. The source scene is unchanged; the can
 
 ## Output-shaft / hub-ring insertion
 
-The eight output shafts remain coaxial with the moved annular hub rings. The measured nominal radial clearance is **0.100 mm minimum**, the maximum radial centerline offset is **0.000002 mm**, and the minimum axial insertion overlap is **8.000 mm**. Exact shaft/hub Boolean intersections are zero for all eight pairs.
+The eight output shafts remain coaxial with the moved annular hub rings. The **vertex-derived nominal radial clearance estimate** is **0.100 mm minimum**; the maximum radial centerline offset is **0.000002 mm**; and the minimum **world-AABB axial overlap** is **8.000 mm**. Exact shaft/hub Boolean intersections are zero for all eight pairs.
 
-This is a nominal mesh-fit screen, not a production tolerance, lubrication, wear, bearing or torque-transfer qualification.
+The radial estimate uses the minimum hub-mesh vertex radius and the shaft bounding-box radius. The axial overlap is derived from world-space bounding boxes. Neither is an exact surface-distance or tolerance-stack qualification; material, temperature, lubrication, wear, bearing and torque transfer remain unqualified.
 
 ## Global packaging screen
 
@@ -50,6 +50,7 @@ However, the **eight continuous output shafts still intersect the four proxy bas
 - The existing shaft-to-base exact-solid intersection volume remains as before; a passage/portal and its reinforcement require a separate structural design basis.
 - The 6.5 mm per-side shift increases left/right wheel-center separation by 13.0 mm; wheel track, contact patch, vehicle envelope, steering, suspension, stability and mobility targets are not revalidated.
 - BVH screens are surface-intersection tests after AABB broad phase; they are not minimum-distance, tolerance-stack, solid-containment or motion-clearance proofs.
+- Shaft/hub radial clearance is estimated from the minimum hub-mesh vertex radius and shaft bounding-box radius; axial overlap is derived from world-space AABBs. Neither is an exact surface-distance or tolerance-stack qualification.
 - No chassis holes, slots, reliefs or material removal are applied. No stress, fatigue, deflection, FEA, manufacturing or physical testing is performed.
 - ROB-02 and MOB-01 remain BLOCKED; bearing/retention/thrust paths and mechanical load paths are not released.
 
