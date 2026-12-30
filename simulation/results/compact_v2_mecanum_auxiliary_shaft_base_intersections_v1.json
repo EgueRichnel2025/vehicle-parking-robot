@@ -1,0 +1,690 @@
+{
+  "audit": "compact_v2_mecanum_auxiliary_shaft_base_intersections_v1",
+  "date": "2026-12-30",
+  "status": "OUTPUT_SHAFT_BASE_INTERSECTIONS_CONFIRMED_WHOLE_MODULE_SHIFT_NOT_FEASIBLE",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_through_pin_carrier_welded_base_solids_candidate_v1.blend",
+  "source_scene_sha256_before": "2ec1aa0c98368f975e1900b06dbd143b49d6794c7a9fa2ca209307d2fd10530b",
+  "source_scene_sha256_after": "2ec1aa0c98368f975e1900b06dbd143b49d6794c7a9fa2ca209307d2fd10530b",
+  "source_scene_unchanged": true,
+  "method": "Blender Boolean INTERSECT / EXACT between each closed welded base proxy and its matching continuous output shaft, gearbox envelope and drive wheel ring; baseline and in-memory 6.5 mm outboard shift.",
+  "shift_mm_per_side": 6.5,
+  "summaries": {
+    "baseline": {
+      "CONTINUOUS_OUTPUT_SHAFT": {
+        "objects_audited": 8,
+        "positive_intersections": 8,
+        "no_positive_intersection": 0,
+        "total_intersection_volume_mm3": 115981.929107223,
+        "minimum_positive_volume_mm3": 14497.723273027,
+        "maximum_positive_volume_mm3": 14497.759001964
+      },
+      "GEARBOX_ENVELOPE": {
+        "objects_audited": 8,
+        "positive_intersections": 0,
+        "no_positive_intersection": 8,
+        "total_intersection_volume_mm3": 0,
+        "minimum_positive_volume_mm3": null,
+        "maximum_positive_volume_mm3": null
+      },
+      "DRIVE_WHEEL_RING": {
+        "objects_audited": 8,
+        "positive_intersections": 6,
+        "no_positive_intersection": 2,
+        "total_intersection_volume_mm3": 0.26863832,
+        "minimum_positive_volume_mm3": 0.019188415,
+        "maximum_positive_volume_mm3": 0.057565377
+      }
+    },
+    "after_shift": {
+      "CONTINUOUS_OUTPUT_SHAFT": {
+        "objects_audited": 8,
+        "positive_intersections": 8,
+        "no_positive_intersection": 0,
+        "total_intersection_volume_mm3": 115981.929107223,
+        "minimum_positive_volume_mm3": 14497.723273027,
+        "maximum_positive_volume_mm3": 14497.759001964
+      },
+      "GEARBOX_ENVELOPE": {
+        "objects_audited": 8,
+        "positive_intersections": 8,
+        "no_positive_intersection": 0,
+        "total_intersection_volume_mm3": 38760.059148935,
+        "minimum_positive_volume_mm3": 4845.007393617,
+        "maximum_positive_volume_mm3": 4845.007393617
+      },
+      "DRIVE_WHEEL_RING": {
+        "objects_audited": 8,
+        "positive_intersections": 0,
+        "no_positive_intersection": 8,
+        "total_intersection_volume_mm3": 0,
+        "minimum_positive_volume_mm3": null,
+        "maximum_positive_volume_mm3": null
+      }
+    }
+  },
+  "records": [
+    {
+      "root": "DRIVE_CORNER_ROOT | Front | 13",
+      "wheel": "front_right",
+      "base": "Front_Compact_v2_Base_03",
+      "outboard_shift_mm": -6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.759001963806,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 143,
+          "edges": 216,
+          "faces": 75,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.019188415281308848,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.759001963803,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.00739361681,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Front | 18",
+      "wheel": "rear_left",
+      "base": "Front_Compact_v2_Base_00",
+      "outboard_shift_mm": 6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723279028407,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723279028407,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616818,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Front | 23",
+      "wheel": "rear_right",
+      "base": "Front_Compact_v2_Base_03",
+      "outboard_shift_mm": -6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.758999592244,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 141,
+          "edges": 213,
+          "faces": 74,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.05756536706569498,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.758999592243,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616818,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Front | 8",
+      "wheel": "front_left",
+      "base": "Front_Compact_v2_Base_00",
+      "outboard_shift_mm": 6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723273027088,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 142,
+          "edges": 214,
+          "faces": 74,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.05756537746684882,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.72327302709,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616804,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Rear | 13",
+      "wheel": "front_right",
+      "base": "Rear_Compact_v2_Base_03",
+      "outboard_shift_mm": -6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.759001963806,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 143,
+          "edges": 216,
+          "faces": 75,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.019188415281308848,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.759001963803,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.00739361681,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Rear | 18",
+      "wheel": "rear_left",
+      "base": "Rear_Compact_v2_Base_00",
+      "outboard_shift_mm": 6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723279028407,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723279028407,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616818,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Rear | 23",
+      "wheel": "rear_right",
+      "base": "Rear_Compact_v2_Base_03",
+      "outboard_shift_mm": -6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.758999592244,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 141,
+          "edges": 213,
+          "faces": 74,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.05756536706569498,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 108,
+          "edges": 162,
+          "faces": 56,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.758999592243,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616818,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    },
+    {
+      "root": "DRIVE_CORNER_ROOT | Rear | 8",
+      "wheel": "front_left",
+      "base": "Rear_Compact_v2_Base_00",
+      "outboard_shift_mm": 6.5,
+      "baseline": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.723273027088,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 142,
+          "edges": 214,
+          "faces": 74,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.05756537746684882,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      "after_shift": {
+        "CONTINUOUS_OUTPUT_SHAFT": {
+          "vertices": 112,
+          "edges": 168,
+          "faces": 58,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 14497.72327302709,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "GEARBOX_ENVELOPE": {
+          "vertices": 14,
+          "edges": 24,
+          "faces": 12,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 4845.007393616804,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        },
+        "DRIVE_WHEEL_RING": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      }
+    }
+  ],
+  "decision": {
+    "continuous_output_shaft_intersections_exist_at_baseline": true,
+    "continuous_output_shaft_intersections_remain_after_shift": true,
+    "gearbox_envelope_intersections_introduced_by_shift": true,
+    "whole_module_outboard_shift_rejected": true,
+    "structural_or_manufacturing_release": false,
+    "next_gate": "Redesign the wheel-to-base interface around both the Mecanum roller-pin axis paths and the continuous drive-output-shaft path. Do not use whole-module outboard translation as a clearance fix."
+  },
+  "limitations": [
+    "The base members are welded cuboid proxy solids reconstructed from the presentation scene; they are not verified production chassis profiles.",
+    "The exact Boolean volumes do not predict stress, bearing reaction, load transfer or acceptable reinforcement design.",
+    "The gearbox and drive wheel ring geometries include proxy/envelope meshes; collision findings require review against authoritative CAD and intended interfaces.",
+    "The 6.5 mm root translation is diagnostic only and was never saved to a scene.",
+    "No holes, slots, bearing bores, shafts, brackets, retainers or structural changes were selected."
+  ]
+}
