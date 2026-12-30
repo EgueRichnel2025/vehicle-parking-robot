@@ -302,3 +302,6 @@ Le registre détaillé est dans docs/project/project-task-register-v1.csv. Mettr
 - FUTURE_PHYSICAL : dépendra de la disponibilité du matériel réel.
 
 Aucune tâche ne doit passer à DONE uniquement parce qu'une animation visuelle existe : le livrable attendu doit être vérifié.
+
+
+**Mise à jour du 30 décembre 2026 :** Un écran paramétrique de profondeur/diamètre de sièges internes C93200 ajoute 25 combinaisons analytiques : profondeur 8,12 mm par côté laisse 9,753245 mm de ligament axial central ; la différence radiale simple au profil d’extrémité et OD catalogue maximal reste 1,996059 mm. L’écran ne connaît pas le profil intérieur complet et ne qualifie ni paroi réelle, fit, siège, retenue ou résistance ; aucune géométrie n’est sélectionnée et ROB-02/MOB-01 restent BLOCKED. Voir docs/mechanical/compact-v2-mecanum-internal-c93200-counterbore-packaging-v1.md.
