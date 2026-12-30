@@ -1,0 +1,6024 @@
+{
+  "audit": "compact_v2_mecanum_closed_base_solids_screen_v1",
+  "date": "2026-12-30",
+  "status": "BASE_CUBOID_TOPOLOGY_REPAIRED_GLOBAL_PIN_INTERSECTIONS_REMEASURED_RETENTION_BLOCKED",
+  "source_presentation_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/elantra_se_2025_robot_presentation_platforms_only_v1.blend",
+  "source_through_pin_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_through_pin_carrier_screen_v1.blend",
+  "candidate_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_through_pin_carrier_welded_base_solids_candidate_v1.blend",
+  "pin_source_report": "simulation/results/compact_v2_mecanum_through_pin_carrier_screen_v1.json",
+  "prior_open_base_clearance_report": "simulation/results/compact_v2_mecanum_global_pin_base_clearance_v1.json",
+  "prior_rejected_seat_report": "simulation/results/compact_v2_mecanum_coaxial_retainer_seat_carrier_screen_v1.json",
+  "source_presentation_scene_sha256": "dc58f8c5c8771c3b6f9a8398a79975cf7667e6b2162a8775f63c7db24ef8e15a",
+  "source_through_pin_scene_sha256_before": "f0593d2b801b7353432fb7e20e315d0869f0b89fc0a9406177e2097757090bc0",
+  "source_through_pin_scene_sha256_after": "f0593d2b801b7353432fb7e20e315d0869f0b89fc0a9406177e2097757090bc0",
+  "source_presentation_scene_unchanged": true,
+  "source_through_pin_scene_unchanged": true,
+  "pin_source_report_sha256": "70ee68eb56c76e225e8bfb84a6e03c3fa857ae6dcf51c68c9c2cac55a5d3c266",
+  "prior_global_report_sha256": "5d2e6c2446418d08a788c6ff560ac11f5503b868bbdf433ea47456805aedf130",
+  "prior_seat_report_sha256": "992602e4f1c52d2d1c6452e4da4b23f889730ed5743f0044b0e601412e8f5635",
+  "counts": {
+    "base_cuboids_repaired": 16,
+    "base_cuboids_reopened_and_verified": 16,
+    "through_pin_shafts": 72,
+    "pin_end_sites": 144,
+    "rejected_retainer_seat_envelopes_rechecked": 144
+  },
+  "repair_method": {
+    "operation": "bmesh.ops.remove_doubles",
+    "distance_in_mesh_local_units": 1e-06,
+    "geometry_operation": "Merge only coincident duplicate vertices at the shared corners of six already-existing triangulated cuboid faces.",
+    "no_geometry_added_or_moved": true,
+    "no_face_added_or_deleted": true,
+    "object_world_transforms_modified": false,
+    "selected_objects": [
+      "Front_Compact_v2_Base_00",
+      "Front_Compact_v2_Base_01",
+      "Front_Compact_v2_Base_02",
+      "Front_Compact_v2_Base_03",
+      "Front_Compact_v2_Base_04",
+      "Front_Compact_v2_Base_05",
+      "Front_Compact_v2_Base_06",
+      "Front_Compact_v2_Base_07",
+      "Rear_Compact_v2_Base_00",
+      "Rear_Compact_v2_Base_01",
+      "Rear_Compact_v2_Base_02",
+      "Rear_Compact_v2_Base_03",
+      "Rear_Compact_v2_Base_04",
+      "Rear_Compact_v2_Base_05",
+      "Rear_Compact_v2_Base_06",
+      "Rear_Compact_v2_Base_07"
+    ],
+    "scope_note": "Only the 16 chassis base members 00–07 on Front and Rear platforms are welded. Other scene meshes are unchanged."
+  },
+  "per_base_cuboid_records": [
+    {
+      "object": "Front_Compact_v2_Base_00",
+      "mesh_data": "mesh0",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1640.0001049041748,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          -1079.9999237060547,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1640.0001049041748,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          -1079.9999237060547,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "cbedd4131ec15fddfcea5fc7764a4f0462adea0f3bebd163e4ea82b2ddd2cbe5",
+      "world_surface_geometry_signature_after": "cbedd4131ec15fddfcea5fc7764a4f0462adea0f3bebd163e4ea82b2ddd2cbe5",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 940800.0,
+      "signed_mesh_volume_mm3": 940800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "cbedd4131ec15fddfcea5fc7764a4f0462adea0f3bebd163e4ea82b2ddd2cbe5",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_01",
+      "mesh_data": "mesh1",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1490.0000095367432,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          -1230.0000190734863,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1490.0000095367432,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          -1230.0000190734863,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "f867dacf1cb8d62afab7b84cc3f05a9700e11e4ecc036dc20670cf3eebb2f49f",
+      "world_surface_geometry_signature_after": "f867dacf1cb8d62afab7b84cc3f05a9700e11e4ecc036dc20670cf3eebb2f49f",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 53040.0,
+      "signed_mesh_volume_mm3": 53040.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "f867dacf1cb8d62afab7b84cc3f05a9700e11e4ecc036dc20670cf3eebb2f49f",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_02",
+      "mesh_data": "mesh2",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1465.000033378601,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          -1254.9999952316284,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1465.000033378601,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          -1254.9999952316284,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "8d25611bf60f981f7b59bb6b7ecbbcb8bc6610015e976cf90b9bcc89cda62025",
+      "world_surface_geometry_signature_after": "8d25611bf60f981f7b59bb6b7ecbbcb8bc6610015e976cf90b9bcc89cda62025",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 163800.0,
+      "signed_mesh_volume_mm3": 163800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "8d25611bf60f981f7b59bb6b7ecbbcb8bc6610015e976cf90b9bcc89cda62025",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_03",
+      "mesh_data": "mesh3",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1640.0001049041748,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          -1079.9999237060547,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1640.0001049041748,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          -1079.9999237060547,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "b356bcbca2f2850271560db9ceb4b7e69b4fa4c55538e5fc2e78f9215dfad63d",
+      "world_surface_geometry_signature_after": "b356bcbca2f2850271560db9ceb4b7e69b4fa4c55538e5fc2e78f9215dfad63d",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 940800.0,
+      "signed_mesh_volume_mm3": 940800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "b356bcbca2f2850271560db9ceb4b7e69b4fa4c55538e5fc2e78f9215dfad63d",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_04",
+      "mesh_data": "mesh4",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1490.0000095367432,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          -1230.0000190734863,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1490.0000095367432,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          -1230.0000190734863,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "8626ff146b25a3affdfc028badbbdbc0f1fa8c0868e11b479e9d955eaf32a522",
+      "world_surface_geometry_signature_after": "8626ff146b25a3affdfc028badbbdbc0f1fa8c0868e11b479e9d955eaf32a522",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 53040.0,
+      "signed_mesh_volume_mm3": 53040.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "8626ff146b25a3affdfc028badbbdbc0f1fa8c0868e11b479e9d955eaf32a522",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_05",
+      "mesh_data": "mesh5",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1465.000033378601,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          -1254.9999952316284,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1465.000033378601,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          -1254.9999952316284,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "fed4e3e009f1915635122bf6a62a883fd373a704724fc063ad93dba82f77d8e7",
+      "world_surface_geometry_signature_after": "fed4e3e009f1915635122bf6a62a883fd373a704724fc063ad93dba82f77d8e7",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 163800.0,
+      "signed_mesh_volume_mm3": 163800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "fed4e3e009f1915635122bf6a62a883fd373a704724fc063ad93dba82f77d8e7",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_06",
+      "mesh_data": "mesh6",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1110.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          -1049.9999523162842,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1110.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          -1049.9999523162842,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "ea76112860b301921830b14c085b416036ff2ba3d191633348ffbf90dfef391c",
+      "world_surface_geometry_signature_after": "ea76112860b301921830b14c085b416036ff2ba3d191633348ffbf90dfef391c",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 799200.0,
+      "signed_mesh_volume_mm3": 799200.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "ea76112860b301921830b14c085b416036ff2ba3d191633348ffbf90dfef391c",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Front_Compact_v2_Base_07",
+      "mesh_data": "mesh7",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          -1670.0000762939453,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          -1610.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          -1670.0000762939453,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          -1610.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "7d8506dba03e1b65c4dabb6ee0eaf49f0b4020ae9ecaae7c6333120fa631affb",
+      "world_surface_geometry_signature_after": "7d8506dba03e1b65c4dabb6ee0eaf49f0b4020ae9ecaae7c6333120fa631affb",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 799200.0,
+      "signed_mesh_volume_mm3": 799200.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "7d8506dba03e1b65c4dabb6ee0eaf49f0b4020ae9ecaae7c6333120fa631affb",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_00",
+      "mesh_data": "mesh0.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1079.9999237060547,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          1640.0001049041748,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1079.9999237060547,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          1640.0001049041748,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "d916cc9f52ee3b38c683600a67a4479cbfda6d31e0d16dd7d8a7d5c5122a6cd5",
+      "world_surface_geometry_signature_after": "d916cc9f52ee3b38c683600a67a4479cbfda6d31e0d16dd7d8a7d5c5122a6cd5",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 940800.0,
+      "signed_mesh_volume_mm3": 940800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "d916cc9f52ee3b38c683600a67a4479cbfda6d31e0d16dd7d8a7d5c5122a6cd5",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_01",
+      "mesh_data": "mesh1.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1230.0000190734863,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          1490.0000095367432,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1230.0000190734863,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          1490.0000095367432,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "784f784375f758404ce0ec0a84300f3a546a0735fadb55bbacd70ea841e9a147",
+      "world_surface_geometry_signature_after": "784f784375f758404ce0ec0a84300f3a546a0735fadb55bbacd70ea841e9a147",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 53040.0,
+      "signed_mesh_volume_mm3": 53040.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "784f784375f758404ce0ec0a84300f3a546a0735fadb55bbacd70ea841e9a147",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_02",
+      "mesh_data": "mesh2.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1254.9999952316284,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          1465.000033378601,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1254.9999952316284,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          1465.000033378601,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "4524434e72400c7f1869b5c639181582c3c01b2226549d3c2b61e137e7f0ffcc",
+      "world_surface_geometry_signature_after": "4524434e72400c7f1869b5c639181582c3c01b2226549d3c2b61e137e7f0ffcc",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 163800.0,
+      "signed_mesh_volume_mm3": 163800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "4524434e72400c7f1869b5c639181582c3c01b2226549d3c2b61e137e7f0ffcc",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_03",
+      "mesh_data": "mesh3.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1079.9999237060547,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          1640.0001049041748,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1079.9999237060547,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          1640.0001049041748,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "2b2771ba47d3ba21ec0c7c2a7e28ecf8dffc229f3f4075c8fa1d28c6ca1ef464",
+      "world_surface_geometry_signature_after": "2b2771ba47d3ba21ec0c7c2a7e28ecf8dffc229f3f4075c8fa1d28c6ca1ef464",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 940800.0,
+      "signed_mesh_volume_mm3": 940800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "2b2771ba47d3ba21ec0c7c2a7e28ecf8dffc229f3f4075c8fa1d28c6ca1ef464",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_04",
+      "mesh_data": "mesh4.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1230.0000190734863,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          1490.0000095367432,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1230.0000190734863,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          1490.0000095367432,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "fef4120968db92dd16d9e6ba01e67a554798fd7d845911eaffc18404d75ccde2",
+      "world_surface_geometry_signature_after": "fef4120968db92dd16d9e6ba01e67a554798fd7d845911eaffc18404d75ccde2",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 53040.0,
+      "signed_mesh_volume_mm3": 53040.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "fef4120968db92dd16d9e6ba01e67a554798fd7d845911eaffc18404d75ccde2",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_05",
+      "mesh_data": "mesh5.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1254.9999952316284,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          1465.000033378601,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1254.9999952316284,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          1465.000033378601,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "36ba4f2729464adbf8fec16580b91cb1451516975f5c7a51941c05e238287043",
+      "world_surface_geometry_signature_after": "36ba4f2729464adbf8fec16580b91cb1451516975f5c7a51941c05e238287043",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 163800.0,
+      "signed_mesh_volume_mm3": 163800.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "36ba4f2729464adbf8fec16580b91cb1451516975f5c7a51941c05e238287043",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_06",
+      "mesh_data": "mesh6.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1610.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          1670.0000762939453,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1610.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          1670.0000762939453,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "0f84805125b78a6227a0cf4d54c79d012078cd053c4216b18c52ef80aa119b1a",
+      "world_surface_geometry_signature_after": "0f84805125b78a6227a0cf4d54c79d012078cd053c4216b18c52ef80aa119b1a",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 799200.0,
+      "signed_mesh_volume_mm3": 799200.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "0f84805125b78a6227a0cf4d54c79d012078cd053c4216b18c52ef80aa119b1a",
+      "matches_presentation_source_geometry": true
+    },
+    {
+      "object": "Rear_Compact_v2_Base_07",
+      "mesh_data": "mesh7.001",
+      "pre_repair": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "component_vertex_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": false
+      },
+      "post_repair": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_bbox_before_mm": {
+        "min": [
+          1049.9999523162842,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          1110.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      },
+      "world_bbox_after_mm": {
+        "min": [
+          1049.9999523162842,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          1110.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      },
+      "world_matrix_unchanged": true,
+      "world_surface_geometry_signature_before": "e69d69167da6b1a7e233863fe67659c991fd1102926db3b469852aee8745d313",
+      "world_surface_geometry_signature_after": "e69d69167da6b1a7e233863fe67659c991fd1102926db3b469852aee8745d313",
+      "world_surface_geometry_unchanged": true,
+      "unique_local_vertex_positions_before": 8,
+      "unique_local_vertex_positions_after": 8,
+      "local_coordinate_set_unchanged": true,
+      "analytic_local_bbox_volume_mm3": 799200.0,
+      "signed_mesh_volume_mm3": 799200.0,
+      "volume_error_mm3": 0.0,
+      "presentation_source_world_signature": "e69d69167da6b1a7e233863fe67659c991fd1102926db3b469852aee8745d313",
+      "matches_presentation_source_geometry": true
+    }
+  ],
+  "reopened_candidate_records": [
+    {
+      "object": "Front_Compact_v2_Base_00",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "cbedd4131ec15fddfcea5fc7764a4f0462adea0f3bebd163e4ea82b2ddd2cbe5",
+      "world_bbox_mm": {
+        "min": [
+          -1640.0001049041748,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          -1079.9999237060547,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_01",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "f867dacf1cb8d62afab7b84cc3f05a9700e11e4ecc036dc20670cf3eebb2f49f",
+      "world_bbox_mm": {
+        "min": [
+          -1490.0000095367432,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          -1230.0000190734863,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_02",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "8d25611bf60f981f7b59bb6b7ecbbcb8bc6610015e976cf90b9bcc89cda62025",
+      "world_bbox_mm": {
+        "min": [
+          -1465.000033378601,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          -1254.9999952316284,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_03",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "b356bcbca2f2850271560db9ceb4b7e69b4fa4c55538e5fc2e78f9215dfad63d",
+      "world_bbox_mm": {
+        "min": [
+          -1640.0001049041748,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          -1079.9999237060547,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_04",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "8626ff146b25a3affdfc028badbbdbc0f1fa8c0868e11b479e9d955eaf32a522",
+      "world_bbox_mm": {
+        "min": [
+          -1490.0000095367432,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          -1230.0000190734863,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_05",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "fed4e3e009f1915635122bf6a62a883fd373a704724fc063ad93dba82f77d8e7",
+      "world_bbox_mm": {
+        "min": [
+          -1465.000033378601,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          -1254.9999952316284,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_06",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "ea76112860b301921830b14c085b416036ff2ba3d191633348ffbf90dfef391c",
+      "world_bbox_mm": {
+        "min": [
+          -1110.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          -1049.9999523162842,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      }
+    },
+    {
+      "object": "Front_Compact_v2_Base_07",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "7d8506dba03e1b65c4dabb6ee0eaf49f0b4020ae9ecaae7c6333120fa631affb",
+      "world_bbox_mm": {
+        "min": [
+          -1670.0000762939453,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          -1610.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_00",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "d916cc9f52ee3b38c683600a67a4479cbfda6d31e0d16dd7d8a7d5c5122a6cd5",
+      "world_bbox_mm": {
+        "min": [
+          1079.9999237060547,
+          107.99999535083771,
+          12.000016868114471
+        ],
+        "max": [
+          1640.0001049041748,
+          148.0000615119934,
+          54.00002747774124
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000661611557,
+          42.00001060962677
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_01",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "784f784375f758404ce0ec0a84300f3a546a0735fadb55bbacd70ea841e9a147",
+      "world_bbox_mm": {
+        "min": [
+          1230.0000190734863,
+          111.00000888109207,
+          54.00002375245094
+        ],
+        "max": [
+          1490.0000095367432,
+          145.00004053115845,
+          60.00002846121788
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_02",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "4524434e72400c7f1869b5c639181582c3c01b2226549d3c2b61e137e7f0ffcc",
+      "world_bbox_mm": {
+        "min": [
+          1254.9999952316284,
+          113.00001293420792,
+          20.000018179416656
+        ],
+        "max": [
+          1465.000033378601,
+          143.0000364780426,
+          46.000026166439056
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.000023543834686,
+          26.0000079870224
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_03",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 940800.0,
+        "surface_area_local": 95200.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "2b2771ba47d3ba21ec0c7c2a7e28ecf8dffc229f3f4075c8fa1d28c6ca1ef464",
+      "world_bbox_mm": {
+        "min": [
+          1079.9999237060547,
+          -148.0000615119934,
+          11.99998240917921
+        ],
+        "max": [
+          1640.0001049041748,
+          -107.99998790025711,
+          53.999993950128555
+        ],
+        "dimensions": [
+          560.0001811981201,
+          40.0000736117363,
+          42.000011540949345
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_04",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 53040.0,
+        "surface_area_local": 21208.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "fef4120968db92dd16d9e6ba01e67a554798fd7d845911eaffc18404d75ccde2",
+      "world_bbox_mm": {
+        "min": [
+          1230.0000190734863,
+          -145.00002562999725,
+          53.99999022483826
+        ],
+        "max": [
+          1490.0000095367432,
+          -110.99999397993088,
+          59.999994933605194
+        ],
+        "dimensions": [
+          259.99999046325684,
+          34.000031650066376,
+          6.000004708766937
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_05",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 163800.0,
+        "surface_area_local": 25080.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "36ba4f2729464adbf8fec16580b91cb1451516975f5c7a51941c05e238287043",
+      "world_bbox_mm": {
+        "min": [
+          1254.9999952316284,
+          -143.0000215768814,
+          19.99998465180397
+        ],
+        "max": [
+          1465.000033378601,
+          -113.00000548362732,
+          45.99999263882637
+        ],
+        "dimensions": [
+          210.00003814697266,
+          30.00001609325409,
+          26.0000079870224
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_06",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "0f84805125b78a6227a0cf4d54c79d012078cd053c4216b18c52ef80aa119b1a",
+      "world_bbox_mm": {
+        "min": [
+          1610.0000143051147,
+          -185.00006198883057,
+          11.999976821243763
+        ],
+        "max": [
+          1670.0000762939453,
+          185.00001728534698,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00007927417755,
+          36.00005712360144
+        ]
+      }
+    },
+    {
+      "object": "Rear_Compact_v2_Base_07",
+      "topology": {
+        "vertices": 8,
+        "edges": 18,
+        "faces": 12,
+        "connected_components": 1,
+        "component_vertex_counts": [
+          8
+        ],
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "signed_local_volume": 799200.0,
+        "surface_area_local": 75360.0,
+        "closed_manifold": true
+      },
+      "world_surface_geometry_signature": "e69d69167da6b1a7e233863fe67659c991fd1102926db3b469852aee8745d313",
+      "world_bbox_mm": {
+        "min": [
+          1049.9999523162842,
+          -185.0000023841858,
+          11.999976821243763
+        ],
+        "max": [
+          1110.0000143051147,
+          185.00006198883057,
+          48.0000339448452
+        ],
+        "dimensions": [
+          60.000061988830566,
+          370.00006437301636,
+          36.00005712360144
+        ]
+      }
+    }
+  ],
+  "topology_summary": {
+    "before_each": {
+      "vertices": 24,
+      "edges": 30,
+      "faces": 12,
+      "connected_components": 6,
+      "nonmanifold_edges": 24,
+      "boundary_edges": 24
+    },
+    "after_each": {
+      "vertices": 8,
+      "edges": 18,
+      "faces": 12,
+      "connected_components": 1,
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "closed_manifold": true
+    },
+    "all_16_base_members_closed_manifold": true,
+    "all_16_world_surface_geometries_preserved": true,
+    "all_16_volumes_equal_local_axis_aligned_bbox_volume": true
+  },
+  "vehicle_global_shaft_surface_screen": {
+    "method": "Vehicle-global BVH triangle-surface overlaps against all visible mesh objects after world AABB prefilter; excludes only the tested shaft object.",
+    "visible_mesh_obstacles": 746,
+    "shafts_total": 72,
+    "shafts_with_surface_overlaps": 32,
+    "total_triangle_pair_hits": 3928,
+    "obstacle_pair_totals": {
+      "Front_Compact_v2_Base_00": 983,
+      "Front_Compact_v2_Base_03": 981,
+      "Rear_Compact_v2_Base_00": 983,
+      "Rear_Compact_v2_Base_03": 981
+    },
+    "records": [
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 00",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 01",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 06",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_left | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 00",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 01",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 06",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | front_right | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 04",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 122
+          }
+        ],
+        "triangle_pair_count": 122
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 07",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_left | 08",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 04",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 120
+          }
+        ],
+        "triangle_pair_count": 120
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 07",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Front | rear_right | 08",
+        "surface_overlaps": [
+          {
+            "object": "Front_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 00",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 01",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 06",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_left | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 00",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 01",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 132
+          }
+        ],
+        "triangle_pair_count": 132
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 04",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 118
+          }
+        ],
+        "triangle_pair_count": 118
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 06",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 07",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | front_right | 08",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 04",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 122
+          }
+        ],
+        "triangle_pair_count": 122
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 07",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_left | 08",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_00",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 00",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 01",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 02",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 03",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 04",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 05",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 120
+          }
+        ],
+        "triangle_pair_count": 120
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 06",
+        "surface_overlaps": [],
+        "triangle_pair_count": 0
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 07",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 99
+          }
+        ],
+        "triangle_pair_count": 99
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "shaft_object": "MECANUM_AXLE_THROUGH_PIN_SCREEN_V1 | Rear | rear_right | 08",
+        "surface_overlaps": [
+          {
+            "object": "Rear_Compact_v2_Base_03",
+            "triangle_pair_count": 128
+          }
+        ],
+        "triangle_pair_count": 128
+      }
+    ]
+  },
+  "shaft_to_closed_base_exact_intersections": {
+    "method": "Blender Boolean INTERSECT / EXACT between each through-pin shaft and its corresponding closed, welded base cuboid.",
+    "shafts_total": 72,
+    "positive_closed_solid_intersections": 32,
+    "no_positive_intersection": 40,
+    "boolean_errors": 0,
+    "positive_intersection_volume_summary_mm3": {
+      "minimum": 95.23329013504434,
+      "median": 213.8355239139909,
+      "maximum": 217.79848083038868,
+      "total": 5835.309708417004
+    },
+    "all_positive_intersections_closed_manifold": true,
+    "records": [
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78605593370938,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 260,
+          "edges": 390,
+          "faces": 132,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 210.09448860807387,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 98.22167516985179,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78699488211853,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78908648777173,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 260,
+          "edges": 390,
+          "faces": 132,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 210.08365385010035,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 98.21442060905342,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.79255435491447,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.57017555228597,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 140,
+          "edges": 210,
+          "faces": 72,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 95.2419505762079,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 194,
+          "edges": 291,
+          "faces": 99,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 184.5186482013312,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.61613417329545,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.5842125320078,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 95.23553087964595,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 194,
+          "edges": 291,
+          "faces": 99,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 184.51657219590356,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.59798486631823,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78605593370926,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 260,
+          "edges": 390,
+          "faces": 132,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 210.08163690500717,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 98.21215922994486,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78723847167595,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.79848083038868,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 260,
+          "edges": 390,
+          "faces": 132,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 210.10087227569582,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 98.21902746986117,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.78660346891624,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.57128579716564,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 140,
+          "edges": 210,
+          "faces": 72,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 95.23329013504434,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 194,
+          "edges": 291,
+          "faces": 99,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 184.52925330114937,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.601386478732,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.579253199008,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 138,
+          "edges": 207,
+          "faces": 71,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 95.2335166421251,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 194,
+          "edges": 291,
+          "faces": 99,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 184.5168773226978,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 384,
+          "faces": 130,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 217.62263208329296,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      }
+    ]
+  },
+  "rejected_v1_seat_to_closed_base_exact_intersections": {
+    "method": "Regenerates the rejected V1 annular pad envelopes from its recorded shaft tips and 24-ray face profile; Blender Boolean INTERSECT / EXACT against the matching closed base cuboid.",
+    "seat_pads_total": 144,
+    "positive_closed_solid_intersections": 40,
+    "no_positive_intersection": 104,
+    "boolean_errors": 0,
+    "positive_intersection_volume_summary_mm3": {
+      "minimum": 0.03890884296365292,
+      "median": 99.73013370590911,
+      "maximum": 111.64344614028832,
+      "total": 3121.5340638706766
+    },
+    "all_positive_intersections_closed_manifold": true,
+    "records": [
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.64344614028832,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 00",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 249,
+          "edges": 429,
+          "faces": 182,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 64.63535257522511,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 01",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 02",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 03",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 04",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 207,
+          "edges": 350,
+          "faces": 145,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.98779108493251,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 05",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 446,
+          "faces": 192,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.63853849021137,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 06",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 12,
+          "edges": 18,
+          "faces": 8,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.03896893657304672,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 07",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 24,
+          "edges": 36,
+          "faces": 14,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.3059660273869809,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_left | 08",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 00",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.64238411043057,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 01",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 251,
+          "edges": 432,
+          "faces": 183,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 64.63167088784796,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 02",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 03",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 04",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 05",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 207,
+          "edges": 350,
+          "faces": 145,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.98675892660194,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 06",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 446,
+          "faces": 192,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.63617532065699,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 07",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 12,
+          "edges": 18,
+          "faces": 8,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.038909357371798486,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | front_right | 08",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 24,
+          "edges": 36,
+          "faces": 14,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.3058654056077474,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 00",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 01",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 02",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 03",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.52344138947498,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 04",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 210,
+          "edges": 354,
+          "faces": 146,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.47189714841156,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 05",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 06",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 157,
+          "edges": 272,
+          "faces": 117,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 69.60167088419387,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 07",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.53988799075778,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_left | 08",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 00",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 01",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 02",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 03",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 04",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.52538264019223,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 05",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 210,
+          "edges": 354,
+          "faces": 146,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.47340145079257,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 06",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 07",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 157,
+          "edges": 272,
+          "faces": 117,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 69.59995037422271,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "end": "POS",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Front | rear_right | 08",
+        "end": "NEG",
+        "base": "Front_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.5400637714205,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.64292910942956,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 00",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 249,
+          "edges": 429,
+          "faces": 182,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 64.63093619741021,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 01",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 02",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 03",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 04",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 207,
+          "edges": 350,
+          "faces": 145,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.986762325999,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 05",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 256,
+          "edges": 446,
+          "faces": 192,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.63929498414699,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 06",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 12,
+          "edges": 18,
+          "faces": 8,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.03896805093271575,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 07",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 24,
+          "edges": 36,
+          "faces": 14,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.30595803851707487,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_left | 08",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 00",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.64224563048151,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 01",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 251,
+          "edges": 432,
+          "faces": 183,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 64.63591288607044,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 02",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 03",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 04",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 05",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 207,
+          "edges": 350,
+          "faces": 145,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.98630929875883,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 06",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 256,
+          "edges": 446,
+          "faces": 192,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.63844833000726,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 07",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 12,
+          "edges": 18,
+          "faces": 8,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.03890884296365292,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | front_right | 08",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 24,
+          "edges": 36,
+          "faces": 14,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 0.30584243473310607,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 00",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 01",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 02",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 03",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.52256322844512,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 04",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 210,
+          "edges": 354,
+          "faces": 146,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.47252316463259,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 05",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 06",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 157,
+          "edges": 272,
+          "faces": 117,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 69.60220693264783,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 07",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.53556364046686,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_left | 08",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_00",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 00",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 01",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 02",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 03",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 04",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.52570138243692,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 05",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 210,
+          "edges": 354,
+          "faces": 146,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 99.47395811305941,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 06",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 07",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 157,
+          "edges": 272,
+          "faces": 117,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 69.59958351532848,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "end": "NEG",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 0,
+          "edges": 0,
+          "faces": 0,
+          "connected_components": 0,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": false,
+          "intersection_volume_mm3": 0.0,
+          "classification": "NO_POSITIVE_INTERSECTION"
+        }
+      },
+      {
+        "pin": "MECANUM_ROLLER_AXLE_PIN | Rear | rear_right | 08",
+        "end": "POS",
+        "base": "Rear_Compact_v2_Base_03",
+        "result": {
+          "vertices": 252,
+          "edges": 439,
+          "faces": 189,
+          "connected_components": 1,
+          "nonmanifold_edges": 0,
+          "boundary_edges": 0,
+          "closed_manifold": true,
+          "intersection_volume_mm3": 111.54192485160836,
+          "classification": "POSITIVE_CLOSED_SOLID_INTERSECTION"
+        }
+      }
+    ]
+  },
+  "decision": {
+    "base_mesh_topology_repaired_without_geometry_change": true,
+    "all_16_selected_base_members_are_closed_solids": true,
+    "through_pin_global_clearance_proven": false,
+    "through_pin_vs_base_intersections_present": true,
+    "prior_coaxial_seat_candidate_released": false,
+    "retainer_standard_selected": false,
+    "shaft_groove_or_thread_selected": false,
+    "roller_bushing_thrust_path_closed": false,
+    "next_gate": "Use the exact closed-solid intersection results to redesign the wheel/base integration: remove the measured shaft/base interferences in a new architecture, then repeat the 72-shaft and 144-retainer-site global checks before selecting hardware."
+  },
+  "authorizations": {
+    "base_geometry_topology_repaired": true,
+    "base_geometry_position_or_dimensions_changed": false,
+    "through_pin_clearance_accepted": false,
+    "coaxial_retainer_seat_accepted": false,
+    "retainer_hardware_selected": false,
+    "shaft_groove_or_thread_selected": false,
+    "bearing_or_thrust_solution_selected": false,
+    "measured_axial_load_available": false,
+    "structural_fea_ready": false,
+    "physical_test_complete": false,
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  },
+  "limitations": [
+    "The sixteen source base members are six-face triangulated cuboids. The operation only welded coincident vertices; it did not add or alter the existing geometric surfaces.",
+    "These are still source CAD/design cuboids, not physically surveyed or OEM-certified chassis measurements.",
+    "The exact shaft intersection volume is valid only for the closed proxy meshes and current static candidate pose; it does not quantify load, stress, tolerances, deflection or motion.",
+    "The prior coaxial retainer-seat V1 is still rejected. Its exact intersections against the closed base members are recorded here, but no replacement seat is selected.",
+    "Pin axial retention and roller/bushing thrust retention remain separate unresolved interfaces.",
+    "ROB-02 and MOB-01 remain BLOCKED."
+  ]
+}
