@@ -1,0 +1,972 @@
+{
+  "all_checks_passed": true,
+  "authorizations": {
+    "contact_pressure_validated": false,
+    "loaded_tyre_contact_authorized": false,
+    "manufacturing_release_authorized": false,
+    "production_scene_modified": false,
+    "structural_design_approved": false,
+    "tyre_deformation_validated": false,
+    "vehicle_lifting_authorized": false
+  },
+  "checks": {
+    "all_32_contact_meshes_retain_matching_stage2_parentage": true,
+    "all_eight_pads_map_to_their_named_nearest_tyre": true,
+    "all_eight_pads_retain_matching_stage2_parentage": true,
+    "all_eight_rubber_face_max_gaps_match_v6_six_mm_edge_relief": true,
+    "all_eight_rubber_face_min_gaps_match_v6_two_mm_stand_off": true,
+    "all_eight_rubber_face_p95_gaps_match_v6_reference": true,
+    "all_eight_telescopes_reach_96_286_mm_at_full_extension": true,
+    "all_fold_candidates_have_zero_additional_yaw_at_full_deployment": true,
+    "all_patch_centres_are_on_the_inboard_tyre_sidewalls": true,
+    "all_patch_centres_match_v6_longitudinal_offsets": true,
+    "all_patch_centres_match_v6_vertical_height": true,
+    "eight_rubber_pads_and_four_tyre_meshes_found": true,
+    "exactly_two_pads_registered_to_each_tyre": true,
+    "no_rubber_tyre_triangle_surface_overlaps": true,
+    "scene_hash_matches_two_stage_builder_report": true,
+    "v6_reference_reports_zero_triangle_overlaps_for_all_eight_pads": true
+  },
+  "engineering_release": "NOT_RELEASED",
+  "limitations": [
+    "The four tyre meshes are idealized 195/65 R15 geometry in the Blender study scene, not a physical tyre scan or OEM-certified tyre deformation model.",
+    "The measured 2.0 mm central stand-off and 4.0 mm perimeter relief reproduce the V6 geometric prototype; they are not proof of loaded rubber contact or contact pressure.",
+    "The V6 validation establishes geometric separation in the idealized Blender tyre meshes only; the 25 underbody obstacles remain estimated proxies.",
+    "The frame-121 registration is a static deployed-pose check; it does not validate actuator force, suspension motion, loaded tyre compression, elastomer stiffness, slip, fatigue, attachment or lift stability.",
+    "The earlier 30/45/75/90 degree candidates share the same deployed yaw endpoint because their additional fold bias is zero at 90 degrees; their stowed and transition poses remain subject to the separate fold and clearance screens."
+  ],
+  "nominal_v6_design": {
+    "axle_specific_tyre_mesh_sampling": true,
+    "backing_thickness_mm": 12,
+    "contact_patch_center_from_wheel_axis_mm": 100,
+    "contact_patch_center_height_mm": 85,
+    "contact_patch_projected_mm": [
+      70,
+      50
+    ],
+    "elastomer_thickness_mm": 4,
+    "perimeter_edge_relief_mm": 4.0,
+    "support": "offset link plus vertical stem and spherical seat",
+    "surface_clearance_to_tyre_mm": 2.0
+  },
+  "pad_registrations": [
+    {
+      "backing_mesh": "Front_Left_sx+1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.443702,
+          "min": 6.000072
+        },
+        "front_face_gap_mm": {
+          "max": 6.0002,
+          "min": 2.000085,
+          "p50": 3.055258,
+          "p95": 5.740013
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1391.83557,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2.000085,
+          "Front_Right": 1391.83557,
+          "Rear_Left": 2278.898239,
+          "Rear_Right": 2702.280283
+        },
+        "pad_face_centroid_world_mm": [
+          -1260.166168,
+          -698.847353,
+          84.924892
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          -1260.192871,
+          -701.976717,
+          84.930792
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          70.262551,
+          49.569037
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.792455,
+          "min": 2.000085
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.931893,
+        "tyre_surface_normal_y_mean": -0.931893,
+        "tyre_surface_normal_y_min": -0.971544
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.930794,
+        "inboard_side_y_mm": 94.313293,
+        "longitudinal_x_mm": 99.977173,
+        "radial_xz_mm": 252.918265,
+        "vertical_offset_from_axis_mm": -232.319206
+      },
+      "measured_target_center_world_mm": [
+        -1260.192871,
+        -701.976746,
+        84.930794
+      ],
+      "pad": "Front_Left_sx+1",
+      "paired_robot_module": "Front_sx-1_sy-1",
+      "rubber_mesh": "Front_Left_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy-1",
+      "target_tyre": "Front_Left_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": 100.0,
+        "patch_center_z_mm": 84.93,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.792,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        -1360.170044,
+        -796.290039,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Front_Left_sx-1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.444127,
+          "min": 6.000131
+        },
+        "front_face_gap_mm": {
+          "max": 6.000261,
+          "min": 2.000145,
+          "p50": 3.055319,
+          "p95": 5.740074
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1391.83557,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2.000145,
+          "Front_Right": 1391.83557,
+          "Rear_Left": 2478.303432,
+          "Rear_Right": 2875.414848
+        },
+        "pad_face_centroid_world_mm": [
+          -1460.16252,
+          -698.852301,
+          84.952943
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          -1460.146427,
+          -701.976776,
+          84.93083
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          70.262432,
+          49.569044
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.792576,
+          "min": 2.000145
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.934757,
+        "tyre_surface_normal_y_mean": -0.934757,
+        "tyre_surface_normal_y_min": -0.971544
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.930832,
+        "inboard_side_y_mm": 94.313293,
+        "longitudinal_x_mm": -99.97644,
+        "radial_xz_mm": 252.91794,
+        "vertical_offset_from_axis_mm": -232.319168
+      },
+      "measured_target_center_world_mm": [
+        -1460.146484,
+        -701.976746,
+        84.930832
+      ],
+      "pad": "Front_Left_sx-1",
+      "paired_robot_module": "Front_sx+1_sy-1",
+      "rubber_mesh": "Front_Left_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy-1",
+      "target_tyre": "Front_Left_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": -100.0,
+        "patch_center_z_mm": 84.93,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.792,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        -1360.170044,
+        -796.290039,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Front_Right_sx+1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.443205,
+          "min": 6.000072
+        },
+        "front_face_gap_mm": {
+          "max": 6.0002,
+          "min": 2.000085,
+          "p50": 3.055258,
+          "p95": 5.740009
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1391.83557,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 1391.83557,
+          "Front_Right": 2.000085,
+          "Rear_Left": 2702.280283,
+          "Rear_Right": 2278.898239
+        },
+        "pad_face_centroid_world_mm": [
+          -1260.170579,
+          698.853314,
+          84.937088
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          -1260.192752,
+          701.976717,
+          84.930785
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          70.262551,
+          49.56907
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.792334,
+          "min": 2.000085
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.936061,
+        "tyre_surface_normal_y_mean": 0.936061,
+        "tyre_surface_normal_y_min": 0.786855
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.930786,
+        "inboard_side_y_mm": 94.313293,
+        "longitudinal_x_mm": 99.977295,
+        "radial_xz_mm": 252.91832,
+        "vertical_offset_from_axis_mm": -232.319214
+      },
+      "measured_target_center_world_mm": [
+        -1260.192749,
+        701.976746,
+        84.930786
+      ],
+      "pad": "Front_Right_sx+1",
+      "paired_robot_module": "Front_sx-1_sy+1",
+      "rubber_mesh": "Front_Right_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx-1 sy+1",
+      "target_tyre": "Front_Right_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": 100.0,
+        "patch_center_z_mm": 84.93,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.792,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        -1360.170044,
+        796.290039,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Front_Right_sx-1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.444807,
+          "min": 6.000131
+        },
+        "front_face_gap_mm": {
+          "max": 6.000261,
+          "min": 2.000145,
+          "p50": 3.055319,
+          "p95": 5.740073
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1391.83557,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 1391.83557,
+          "Front_Right": 2.000145,
+          "Rear_Left": 2875.414848,
+          "Rear_Right": 2478.303432
+        },
+        "pad_face_centroid_world_mm": [
+          -1460.163236,
+          698.848426,
+          84.948257
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          -1460.146308,
+          701.976776,
+          84.93083
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          70.262432,
+          49.569059
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.792681,
+          "min": 2.000145
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.93191,
+        "tyre_surface_normal_y_mean": 0.93191,
+        "tyre_surface_normal_y_min": 0.786855
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.930832,
+        "inboard_side_y_mm": 94.313293,
+        "longitudinal_x_mm": -99.976318,
+        "radial_xz_mm": 252.917892,
+        "vertical_offset_from_axis_mm": -232.319168
+      },
+      "measured_target_center_world_mm": [
+        -1460.146362,
+        701.976746,
+        84.930832
+      ],
+      "pad": "Front_Right_sx-1",
+      "paired_robot_module": "Front_sx+1_sy+1",
+      "rubber_mesh": "Front_Right_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Front | sx+1 sy+1",
+      "target_tyre": "Front_Right_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": -100.0,
+        "patch_center_z_mm": 84.93,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.793,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        -1360.170044,
+        796.290039,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Rear_Left_sx+1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.496287,
+          "min": 5.999829
+        },
+        "front_face_gap_mm": {
+          "max": 5.999965,
+          "min": 1.999841,
+          "p50": 3.054943,
+          "p95": 5.739715
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1401.911616,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2478.976965,
+          "Front_Right": 2875.36025,
+          "Rear_Left": 1.999841,
+          "Rear_Right": 1401.911616
+        },
+        "pad_face_centroid_world_mm": [
+          1460.159302,
+          -703.420281,
+          84.911078
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          1460.13248,
+          -706.581712,
+          84.917508
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          71.010828,
+          47.437996
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.811782,
+          "min": 1.999841
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.94292,
+        "tyre_surface_normal_y_mean": -0.94292,
+        "tyre_surface_normal_y_min": -0.971543
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.917511,
+        "inboard_side_y_mm": 94.788269,
+        "longitudinal_x_mm": 99.962402,
+        "radial_xz_mm": 252.924628,
+        "vertical_offset_from_axis_mm": -232.332489
+      },
+      "measured_target_center_world_mm": [
+        1460.132446,
+        -706.581726,
+        84.917511
+      ],
+      "pad": "Rear_Left_sx+1",
+      "paired_robot_module": "Rear_sx-1_sy-1",
+      "rubber_mesh": "Rear_Left_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy-1",
+      "target_tyre": "Rear_Left_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": 100.0,
+        "patch_center_z_mm": 84.92,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.812,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        1360.170044,
+        -801.369995,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Rear_Left_sx-1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.495068,
+          "min": 5.999771
+        },
+        "front_face_gap_mm": {
+          "max": 5.999934,
+          "min": 1.999783,
+          "p50": 3.055003,
+          "p95": 5.739762
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1401.911616,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2278.563261,
+          "Front_Right": 2702.798843,
+          "Rear_Left": 1.999783,
+          "Rear_Right": 1401.911616
+        },
+        "pad_face_centroid_world_mm": [
+          1260.19609,
+          -703.439116,
+          84.95868
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          1260.205984,
+          -706.581652,
+          84.91753
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          71.010828,
+          47.437947
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.811542,
+          "min": 1.999783
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.946745,
+        "tyre_surface_normal_y_mean": -0.946745,
+        "tyre_surface_normal_y_min": -0.971543
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.917526,
+        "inboard_side_y_mm": 94.78833,
+        "longitudinal_x_mm": -99.964111,
+        "radial_xz_mm": 252.925289,
+        "vertical_offset_from_axis_mm": -232.332474
+      },
+      "measured_target_center_world_mm": [
+        1260.205933,
+        -706.581665,
+        84.917526
+      ],
+      "pad": "Rear_Left_sx-1",
+      "paired_robot_module": "Rear_sx+1_sy-1",
+      "rubber_mesh": "Rear_Left_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy-1",
+      "target_tyre": "Rear_Left_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": -100.0,
+        "patch_center_z_mm": 84.92,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.812,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        1360.170044,
+        -801.369995,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Rear_Right_sx+1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.494508,
+          "min": 5.999831
+        },
+        "front_face_gap_mm": {
+          "max": 5.999963,
+          "min": 1.999831,
+          "p50": 3.055003,
+          "p95": 5.739759
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1401.911616,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2875.36025,
+          "Front_Right": 2478.210211,
+          "Rear_Left": 1401.911616,
+          "Rear_Right": 1.999831
+        },
+        "pad_face_centroid_world_mm": [
+          1460.14595,
+          703.440726,
+          84.947191
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          1460.132718,
+          706.581712,
+          84.917501
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          71.010828,
+          47.437966
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.81142,
+          "min": 1.999831
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.94611,
+        "tyre_surface_normal_y_mean": 0.94611,
+        "tyre_surface_normal_y_min": 0.786856
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.917503,
+        "inboard_side_y_mm": 94.788269,
+        "longitudinal_x_mm": 99.962646,
+        "radial_xz_mm": 252.924731,
+        "vertical_offset_from_axis_mm": -232.332497
+      },
+      "measured_target_center_world_mm": [
+        1460.13269,
+        706.581726,
+        84.917503
+      ],
+      "pad": "Rear_Right_sx+1",
+      "paired_robot_module": "Rear_sx-1_sy+1",
+      "rubber_mesh": "Rear_Right_sx+1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx-1 sy+1",
+      "target_tyre": "Rear_Right_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": 100.0,
+        "patch_center_z_mm": 84.92,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.812,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        1360.170044,
+        801.369995,
+        317.25
+      ]
+    },
+    {
+      "backing_mesh": "Rear_Right_sx-1_Contact_Backing",
+      "current_stage2_follow_scene": {
+        "backing_all_vertex_gap_mm": {
+          "max": 21.497572,
+          "min": 5.999771
+        },
+        "front_face_gap_mm": {
+          "max": 5.999977,
+          "min": 1.999783,
+          "p50": 3.055003,
+          "p95": 5.739762
+        },
+        "front_face_vertex_count": 10769,
+        "nearest_nonassigned_tyre_gap_mm": 1401.911616,
+        "nearest_tyre_by_min_vertex_gap_mm": {
+          "Front_Left": 2702.798843,
+          "Front_Right": 2278.563261,
+          "Rear_Left": 1401.911616,
+          "Rear_Right": 1.999783
+        },
+        "pad_face_centroid_world_mm": [
+          1260.200739,
+          703.427911,
+          84.964998
+        ],
+        "projected_tyre_target_centroid_world_mm": [
+          1260.206103,
+          706.581652,
+          84.91753
+        ],
+        "projected_tyre_target_xz_extent_mm": [
+          71.010828,
+          47.437999
+        ],
+        "rubber_all_vertex_gap_mm": {
+          "max": 9.81204,
+          "min": 1.999783
+        },
+        "rubber_tyre_triangle_overlap_pairs": 0,
+        "tyre_surface_normal_inboard_component_mean": 0.94599,
+        "tyre_surface_normal_y_mean": 0.94599,
+        "tyre_surface_normal_y_min": 0.786856
+      },
+      "measured_target_center_relative_to_tyre_mm": {
+        "height_world_z_mm": 84.917526,
+        "inboard_side_y_mm": 94.78833,
+        "longitudinal_x_mm": -99.963989,
+        "radial_xz_mm": 252.925241,
+        "vertical_offset_from_axis_mm": -232.332474
+      },
+      "measured_target_center_world_mm": [
+        1260.206055,
+        706.581665,
+        84.917526
+      ],
+      "pad": "Rear_Right_sx-1",
+      "paired_robot_module": "Rear_sx+1_sy+1",
+      "rubber_mesh": "Rear_Right_sx-1_Contact_Rubber",
+      "stage2_parent": "TELESCOPE_STAGE2_INNER | Rear | sx+1 sy+1",
+      "target_tyre": "Rear_Right_Tyre_195_65_R15",
+      "v6_nominal_target": {
+        "patch_center_x_offset_from_wheel_axis_mm": -100.0,
+        "patch_center_z_mm": 84.92,
+        "patch_projected_dimensions_mm": [
+          70,
+          50
+        ],
+        "tyre_surface_to_pad_face_vertex_distance_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        }
+      },
+      "v6_reference_validation": {
+        "contact_face_vertex_gap_mm": {
+          "max": 6.0,
+          "min": 2.0,
+          "p95": 5.74
+        },
+        "found": true,
+        "max_vertex_to_tire_mm": 9.812,
+        "mesh_overlap_triangle_pairs": 0,
+        "min_vertex_to_tire_mm": 2.0
+      },
+      "wheel_center_world_mm": [
+        1360.170044,
+        801.369995,
+        317.25
+      ]
+    }
+  ],
+  "pose": {
+    "additional_fold_yaw_at_frame_121_deg": {
+      "30.0": 0.0,
+      "45.0": 0.0,
+      "75.0": 0.0,
+      "90.0": 0.0
+    },
+    "fold_candidate_angles_deg": [
+      30.0,
+      45.0,
+      75.0,
+      90.0
+    ],
+    "frame": 121,
+    "pivot_lift_mm": 47.0,
+    "pivot_yaw_deg": 90.0,
+    "rotor_count": 8,
+    "scene_frame_end": 241,
+    "stage2_absolute_extension_mm": 286.0,
+    "stage2_parentage_mismatches": [],
+    "stage2_parented_contact_mesh_count": 32,
+    "stage_offsets_by_module_mm": {
+      "Front_sx+1_sy+1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Front_sx+1_sy-1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Front_sx-1_sy+1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Front_sx-1_sy-1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Rear_sx+1_sy+1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Rear_sx+1_sy-1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Rear_sx-1_sy+1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      },
+      "Rear_sx-1_sy-1": {
+        "stage1_local_x_mm": 95.999993,
+        "stage2_local_x_mm": 286.000013
+      }
+    },
+    "yoke_count": 8
+  },
+  "schema_version": "1.0",
+  "scope": "Frame-121 registration of eight V6 conformal rubber pads against the four idealized 195/65 R15 tyre meshes in the two-stage contact-follow scene; comparison with V6 prototype design and BVH validation records.",
+  "source_files": {
+    "auditor_source": {
+      "path": "cad/vehicle/tools/audit_compact_v2_wheel_contact_target_registration_v1.py",
+      "sha256": "83ba444975623f689344af5bf32b69da94772e223e4ccc28b94c2981aa9cf1b4"
+    },
+    "fold_candidate_aggregate": {
+      "path": "cad/reports/vehicle/compact_v2_static_obstacle_fold_candidates_v1.json",
+      "sha256": "74eeead55ccab009aa12a762119db08a4d9a52802ca3f668a59fbe469c67e8e4"
+    },
+    "scene": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.blend",
+      "sha256": "a3afdd5c414054df7fa2d28fe69b00ee48793b6aeb79118f8547f2ca8949e1c1"
+    },
+    "two_stage_builder_report": {
+      "path": "cad/reports/robot/compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.json",
+      "sha256": "7ac69b58a9db7bc85ade968d98e07630c191b46db79266902fe6af939e00bc77"
+    },
+    "two_stage_builder_source": {
+      "path": "simulation/experiments/mechanical-design/build_compact_v2_mecanum_arm_two_stage_contact_follow_study_v2.py",
+      "sha256": "aff8020e8719f98a3e2a695af5ed4801877b202f9d79c9ff89a6f8e0d6d6931f"
+    },
+    "v6_prototype_builder": {
+      "path": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/build_contact_shoes_prototype_v6.py",
+      "sha256": "d9abcefc7308089edd6a9fc0dbd774928e070eb9bb7259b7c7198a2621755d0b"
+    },
+    "v6_prototype_report": {
+      "path": "cad/reports/robot/wheel_contact_shoes_prototype_v6.json",
+      "sha256": "3acf4e8a586cb0a58f249877a6d4c2864693b4e25e7396397ee80e6d86a5f3ad"
+    },
+    "v6_validation_report": {
+      "path": "cad/reports/robot/wheel_contact_shoes_prototype_v6_validation.json",
+      "sha256": "43ae6d20944714023ee3dfc0e37f89711b0b89e0769018b15edc634e5042e40e"
+    }
+  },
+  "status": "WHEEL_CONTACT_TARGETS_REGISTERED_TO_V6_NOMINAL_STANDOFF",
+  "tyre_inventory": {
+    "Front_Left": {
+      "object": "Front_Left_Tyre_195_65_R15",
+      "world_bounds_mm": [
+        [
+          -1677.42002,
+          -1042.919993
+        ],
+        [
+          -893.790007,
+          -698.790014
+        ],
+        [
+          0.0,
+          634.500027
+        ]
+      ],
+      "world_center_mm": [
+        -1360.170007,
+        -796.29004,
+        317.250013
+      ]
+    },
+    "Front_Right": {
+      "object": "Front_Right_Tyre_195_65_R15",
+      "world_bounds_mm": [
+        [
+          -1677.42002,
+          -1042.919993
+        ],
+        [
+          698.790014,
+          893.790007
+        ],
+        [
+          0.0,
+          634.500027
+        ]
+      ],
+      "world_center_mm": [
+        -1360.170007,
+        796.29004,
+        317.250013
+      ]
+    },
+    "Rear_Left": {
+      "object": "Rear_Left_Tyre_195_65_R15",
+      "world_bounds_mm": [
+        [
+          1042.919993,
+          1677.42002
+        ],
+        [
+          -898.869991,
+          -703.869998
+        ],
+        [
+          0.0,
+          634.500027
+        ]
+      ],
+      "world_center_mm": [
+        1360.170007,
+        -801.369965,
+        317.250013
+      ]
+    },
+    "Rear_Right": {
+      "object": "Rear_Right_Tyre_195_65_R15",
+      "world_bounds_mm": [
+        [
+          1042.919993,
+          1677.42002
+        ],
+        [
+          703.869998,
+          898.869991
+        ],
+        [
+          0.0,
+          634.500027
+        ]
+      ],
+      "world_center_mm": [
+        1360.170007,
+        801.369965,
+        317.250013
+      ]
+    }
+  },
+  "wheel_pad_counts": {
+    "Front_Left": 2,
+    "Front_Right": 2,
+    "Rear_Left": 2,
+    "Rear_Right": 2
+  }
+}
