@@ -1,0 +1,475 @@
+{
+  "audit": "compact_v2_mecanum_roller_support_kinematics_v1",
+  "date": "2026-12-30",
+  "status": "KINEMATICS_ALTERNATIVES_SCREENED_NOT_SELECTED",
+  "source_reports": {
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "phase_aware_report": "simulation/results/compact_v2_mecanum_phase_aware_roller_pin_load_v1.json",
+    "physical_load_path_report": "simulation/results/compact_v2_mecanum_physical_load_path_v1.json",
+    "bearing_catalog_report": "simulation/results/compact_v2_mecanum_inboard_bearing_catalog_compatibility_v1.json",
+    "plain_bushing_catalog_report": "simulation/results/compact_v2_mecanum_c93200_plain_bushing_candidate_v1.json",
+    "front_wheel_load_n": 1865.96032875,
+    "rear_wheel_load_n": 1243.9735525,
+    "phase_scenarios": 324,
+    "single_active_roller_cases": 320,
+    "two_active_roller_handoff_cases": 4,
+    "load_basis_measured": false
+  },
+  "scene_geometry_audit": {
+    "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_platforms_mecanum_shear_key_root_fillet_candidate_v3.blend",
+    "source_scene_sha256": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "source_scene_sha256_before": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "source_scene_sha256_after": "d1ee8906d981695faadfc6cad96107f2a6bf160d9bb8a2bc2393d4c3b25233d2",
+    "source_scene_unchanged": true,
+    "representative_roller_end_radius_mm": 8.034059490175103,
+    "roller_count": 72,
+    "pin_count": 72,
+    "support_envelope_count": 144,
+    "roller_pin_axis_minimum_absolute_dot": 0.9999999999996037,
+    "roller_pin_axis_maximum_misalignment_error": 3.963496197911809e-13,
+    "roller_pin_maximum_centerline_offset_mm": 3.0975786359745227e-06,
+    "support_axis_minimum_absolute_dot": 0.9999999999996241,
+    "support_axis_maximum_misalignment_error": 3.75921516138078e-13,
+    "support_maximum_centerline_offset_mm": 7.958731961430748e-06,
+    "support_maximum_station_error_mm": 1.3173683885980836e-06,
+    "parent_mismatch_count": 0,
+    "mechanical_constraint_count": 0,
+    "all_relevant_meshes_are_study_proxies": true,
+    "pin_axial_retention_defined_count": 0,
+    "bearing_selected_count": 0
+  },
+  "current_geometry": {
+    "roller_length_mm": 25.993245276417486,
+    "roller_pin_diameter_mm": 7.888530451232796,
+    "roller_bore_diameter_mm": 8.088530451232796,
+    "pin_support_span_mm": 28.493245276417486,
+    "pin_support_station_mm": 14.246622638208743,
+    "roller_axis_angle_deg": 45.0,
+    "roller_count_per_wheel": 9,
+    "wheel_count": 8,
+    "bearing_pair_count_total": 144,
+    "current_support_gap_mm": 0.25,
+    "current_external_cartridge_width_mm": 2.0,
+    "current_pin_axial_retention_defined": false
+  },
+  "internal_roller_shell_packaging_screen": {
+    "roller_length_mm": 25.993245276417486,
+    "C93200_bushing_nominal_length_mm": 8.0,
+    "C93200_bushing_max_length_mm": 8.12,
+    "C93200_central_barrel_length_nominal_mm": 9.993245276417486,
+    "C93200_central_barrel_length_minimum_mm": 9.753245276417488,
+    "HK0810_bearing_width_mm": 10.0,
+    "HK0810_central_barrel_length_remaining_mm": 5.993245276417486,
+    "roller_end_outer_radius_mm": 8.034059490175103,
+    "C93200_seat_wall_at_max_OD_mm": 1.996059490175103,
+    "HK0810_seat_wall_at_OD_mm": 2.0340594901751032,
+    "seat_geometry_or_material_qualified": false
+  },
+  "front_load_pressure_sensitivity": [
+    {
+      "load_case": "front_provisional",
+      "dynamic_factor": 1.0,
+      "reaction_per_support_n": 932.980164375,
+      "c93200_pressure_mpa_conservative": 14.846206647916237,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": true,
+      "c93200_PV_limited_surface_speed_ft_min": 34.83090389693446,
+      "c93200_conditional_journal_speed_rpm": 428.0564682534669,
+      "hk0810_S0_C0_over_P0": 4.233744886362178,
+      "hk0810_S0_ge_3_pass": true
+    },
+    {
+      "load_case": "front_provisional",
+      "dynamic_factor": 1.5,
+      "reaction_per_support_n": 1399.4702465625,
+      "c93200_pressure_mpa_conservative": 22.269309971874357,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": true,
+      "c93200_PV_limited_surface_speed_ft_min": 23.220602597956308,
+      "c93200_conditional_journal_speed_rpm": 285.3709788356446,
+      "hk0810_S0_C0_over_P0": 2.822496590908118,
+      "hk0810_S0_ge_3_pass": false
+    },
+    {
+      "load_case": "front_provisional",
+      "dynamic_factor": 2.0,
+      "reaction_per_support_n": 1865.96032875,
+      "c93200_pressure_mpa_conservative": 29.692413295832473,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": false,
+      "c93200_PV_limited_surface_speed_ft_min": 17.41545194846723,
+      "c93200_conditional_journal_speed_rpm": 214.02823412673345,
+      "hk0810_S0_C0_over_P0": 2.116872443181089,
+      "hk0810_S0_ge_3_pass": false
+    }
+  ],
+  "rear_load_pressure_sensitivity": [
+    {
+      "load_case": "rear_provisional",
+      "dynamic_factor": 1.0,
+      "reaction_per_support_n": 621.98677625,
+      "c93200_pressure_mpa_conservative": 9.897471098610826,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": true,
+      "c93200_PV_limited_surface_speed_ft_min": 52.24635584540169,
+      "c93200_conditional_journal_speed_rpm": 642.0847023802004,
+      "hk0810_S0_C0_over_P0": 6.350617329543265,
+      "hk0810_S0_ge_3_pass": true
+    },
+    {
+      "load_case": "rear_provisional",
+      "dynamic_factor": 1.5,
+      "reaction_per_support_n": 932.9801643750001,
+      "c93200_pressure_mpa_conservative": 14.846206647916238,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": true,
+      "c93200_PV_limited_surface_speed_ft_min": 34.83090389693446,
+      "c93200_conditional_journal_speed_rpm": 428.0564682534669,
+      "hk0810_S0_C0_over_P0": 4.233744886362177,
+      "hk0810_S0_ge_3_pass": true
+    },
+    {
+      "load_case": "rear_provisional",
+      "dynamic_factor": 2.0,
+      "reaction_per_support_n": 1243.9735525,
+      "c93200_pressure_mpa_conservative": 19.79494219722165,
+      "c93200_catalog_Pmax_mpa": 27.579029172672,
+      "c93200_catalog_Pmax_pass": true,
+      "c93200_PV_limited_surface_speed_ft_min": 26.123177922700844,
+      "c93200_conditional_journal_speed_rpm": 321.0423511901002,
+      "hk0810_S0_C0_over_P0": 3.1753086647716326,
+      "hk0810_S0_ge_3_pass": true
+    }
+  ],
+  "support_architecture_alternatives": [
+    {
+      "id": "fixed_axle_internal_C93200_sleeves",
+      "description": "Stationary pin anchored at both wheel-side supports; two C93200 plain sleeves are retained in counterbores at the two roller ends, so the roller turns around the fixed pin.",
+      "load_path": "floor -> roller shell -> internal bronze sleeves -> stationary pin -> fixed flange seats/retention -> spider/hub",
+      "bearing_type": "plain_sleeve",
+      "bearing_count_total": 144,
+      "bearing_width_mm": 8.12,
+      "roller_length_mm": 25.993245276417486,
+      "nominal_central_barrel_length_remaining_mm": 9.753245276417488,
+      "minimum_central_barrel_length_remaining_mm": 9.753245276417488,
+      "internal_bearing_station_from_roller_midplane_mm": 8.936622638208743,
+      "internal_bearing_pair_center_span_mm": 17.873245276417485,
+      "support_station_from_roller_midplane_mm": 14.246622638208743,
+      "support_span_mm": 28.493245276417486,
+      "pin_support_span_mm": 28.493245276417486,
+      "stationary_pin_length_current_mm": 30.493245276417486,
+      "pin_diameter_mm": 7.888530451232796,
+      "internal_cup_shell_radial_wall_min_mm": 1.996059490175103,
+      "counterbore_or_cup_seat_defined_in_current_CAD": false,
+      "shaft_fit_or_raceway_defined": false,
+      "axial_thrust_solution_defined": false,
+      "pin_bending_sensitivity": [
+        {
+          "dynamic_factor": 1.0,
+          "front_pin_load_n": 1865.96032875,
+          "maximum_symmetric_four_point_beam_moment_nmm": 4954.12467283125,
+          "maximum_bending_stress_mpa_idealized": 102.79659234085445
+        },
+        {
+          "dynamic_factor": 1.5,
+          "front_pin_load_n": 2798.940493125,
+          "maximum_symmetric_four_point_beam_moment_nmm": 7431.187009246876,
+          "maximum_bending_stress_mpa_idealized": 154.1948885112817
+        },
+        {
+          "dynamic_factor": 2.0,
+          "front_pin_load_n": 3731.9206575,
+          "maximum_symmetric_four_point_beam_moment_nmm": 9908.2493456625,
+          "maximum_bending_stress_mpa_idealized": 205.5931846817089
+        }
+      ],
+      "pin_bending_model": "simply supported pin at the current outer support stations ±14.2466 mm; each internal bearing transfers half the roller load as a uniform band load across its own axial width at the roller end",
+      "kinematics": {
+        "pin_to_carrier": "FIXED",
+        "roller_to_pin": "REVOLUTE",
+        "relative_rotation_interface": "internal bearing pair installed in roller end bores",
+        "torsional_pin_to_roller_coupling_required": false,
+        "stationary_pin_carrier_retention_required": true
+      },
+      "pin_to_bushing_bore_diametral_clearance_range_mm": [
+        0.08646954876720336,
+        0.13646954876720407
+      ],
+      "shaft_fit_selected": false,
+      "pressure_and_PV": [
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 1.0,
+          "reaction_per_support_n": 932.980164375,
+          "c93200_pressure_mpa_conservative": 14.846206647916237,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": true,
+          "c93200_PV_limited_surface_speed_ft_min": 34.83090389693446,
+          "c93200_conditional_journal_speed_rpm": 428.0564682534669,
+          "hk0810_S0_C0_over_P0": 4.233744886362178,
+          "hk0810_S0_ge_3_pass": true
+        },
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 1.5,
+          "reaction_per_support_n": 1399.4702465625,
+          "c93200_pressure_mpa_conservative": 22.269309971874357,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": true,
+          "c93200_PV_limited_surface_speed_ft_min": 23.220602597956308,
+          "c93200_conditional_journal_speed_rpm": 285.3709788356446,
+          "hk0810_S0_C0_over_P0": 2.822496590908118,
+          "hk0810_S0_ge_3_pass": false
+        },
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 2.0,
+          "reaction_per_support_n": 1865.96032875,
+          "c93200_pressure_mpa_conservative": 29.692413295832473,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": false,
+          "c93200_PV_limited_surface_speed_ft_min": 17.41545194846723,
+          "c93200_conditional_journal_speed_rpm": 214.02823412673345,
+          "hk0810_S0_C0_over_P0": 2.116872443181089,
+          "hk0810_S0_ge_3_pass": false
+        }
+      ]
+    },
+    {
+      "id": "fixed_axle_internal_INA_HK0810",
+      "description": "Stationary pin anchored at both wheel-side supports; two HK0810 drawn cups are installed in rigid internal roller-end seats and the roller turns around the pin raceway.",
+      "load_path": "floor -> roller shell -> HK0810 cups/needles -> stationary hardened pin raceway -> fixed flange seats/retention -> spider/hub",
+      "bearing_type": "drawn_cup_needle",
+      "bearing_count_total": 144,
+      "bearing_width_mm": 10.0,
+      "roller_length_mm": 25.993245276417486,
+      "nominal_central_barrel_length_remaining_mm": 5.993245276417486,
+      "minimum_central_barrel_length_remaining_mm": 5.993245276417486,
+      "internal_bearing_station_from_roller_midplane_mm": 7.996622638208743,
+      "internal_bearing_pair_center_span_mm": 15.993245276417486,
+      "support_station_from_roller_midplane_mm": 14.246622638208743,
+      "support_span_mm": 28.493245276417486,
+      "pin_support_span_mm": 28.493245276417486,
+      "stationary_pin_length_current_mm": 30.493245276417486,
+      "pin_diameter_mm": 7.888530451232796,
+      "internal_cup_shell_radial_wall_min_mm": 2.0340594901751032,
+      "counterbore_or_cup_seat_defined_in_current_CAD": false,
+      "shaft_fit_or_raceway_defined": false,
+      "axial_thrust_solution_defined": false,
+      "pin_bending_sensitivity": [
+        {
+          "dynamic_factor": 1.0,
+          "front_pin_load_n": 1865.96032875,
+          "maximum_symmetric_four_point_beam_moment_nmm": 5831.12602734375,
+          "maximum_bending_stress_mpa_idealized": 120.99410586258763
+        },
+        {
+          "dynamic_factor": 1.5,
+          "front_pin_load_n": 2798.940493125,
+          "maximum_symmetric_four_point_beam_moment_nmm": 8746.689041015625,
+          "maximum_bending_stress_mpa_idealized": 181.49115879388143
+        },
+        {
+          "dynamic_factor": 2.0,
+          "front_pin_load_n": 3731.9206575,
+          "maximum_symmetric_four_point_beam_moment_nmm": 11662.2520546875,
+          "maximum_bending_stress_mpa_idealized": 241.98821172517526
+        }
+      ],
+      "pin_bending_model": "simply supported pin at the current outer support stations ±14.2466 mm; each internal bearing transfers half the roller load as a uniform band load across its own axial width at the roller end",
+      "kinematics": {
+        "pin_to_carrier": "FIXED",
+        "roller_to_pin": "REVOLUTE",
+        "relative_rotation_interface": "internal bearing pair installed in roller end bores",
+        "torsional_pin_to_roller_coupling_required": false,
+        "stationary_pin_carrier_retention_required": true
+      },
+      "pin_diameter_shortfall_vs_HK0810_Fw_mm": 0.11146954876720372,
+      "HK0810_catalog": {
+        "Fw_mm": 8.0,
+        "OD_mm": 12.0,
+        "width_mm": 10.0,
+        "Cr_N": 3800.0,
+        "C0r_N": 3950.0,
+        "Pu_N": 510.0,
+        "grease_limiting_speed_rpm": 17700.0,
+        "as_supplied_lubricant": "without lubricant",
+        "as_supplied_sealing": "without sealing",
+        "manufacturer_guidance_url": "https://medias.schaeffler.com.au/en/knowledge-center/rolling-bearings/drawn-cup-needle-roller-bearings"
+      },
+      "HK0810_static_sensitivities": [
+        {
+          "dynamic_factor": 1.0,
+          "reaction_per_support_n": 932.980164375,
+          "S0": 4.233744886362178,
+          "S0_ge_3": true,
+          "Pu_N": 510.0
+        },
+        {
+          "dynamic_factor": 1.5,
+          "reaction_per_support_n": 1399.4702465625,
+          "S0": 2.822496590908118,
+          "S0_ge_3": false,
+          "Pu_N": 510.0
+        },
+        {
+          "dynamic_factor": 2.0,
+          "reaction_per_support_n": 1865.96032875,
+          "S0": 2.116872443181089,
+          "S0_ge_3": false,
+          "Pu_N": 510.0
+        }
+      ]
+    },
+    {
+      "id": "rotating_pin_roller_external_C93200_sleeves",
+      "description": "The roller and pin are positively coupled and rotate as one assembly; two C93200 sleeves are fixed in the inboard carrier roots outside the roller.",
+      "load_path": "floor -> roller shell + positively coupled rotating pin -> external fixed bronze sleeves -> carrier/flange roots -> spider/hub",
+      "bearing_type": "plain_sleeve",
+      "bearing_count_total": 144,
+      "bearing_width_mm": 8.12,
+      "support_station_from_roller_midplane_mm": 17.306622638208744,
+      "support_span_mm": 34.61324527641749,
+      "pin_diameter_mm": 7.888530451232796,
+      "pin_length_for_1mm_overhang_mm": 36.61324527641749,
+      "pin_length_growth_vs_current_mm": 6.120000000000001,
+      "available_external_axial_space_mm": 8.491166341582547,
+      "remaining_axial_margin_at_max_bushing_length_mm": 0.3711663415825477,
+      "fits_available_axial_space_nominally": true,
+      "front_catalog_pressure_pass_by_dynamic_factor": {
+        "1.0": true,
+        "1.5": true,
+        "2.0": false
+      },
+      "carrier_full_cylindrical_precision_seat_exists": false,
+      "radial_boss_wall_vs_tread": [
+        {
+          "target_wall_mm": 0.5,
+          "boss_OD_mm": 13.076,
+          "tread_clearance_mm": 0.2350892469389052
+        },
+        {
+          "target_wall_mm": 1.0,
+          "boss_OD_mm": 14.076,
+          "tread_clearance_mm": -0.2649107530610948
+        }
+      ],
+      "pin_to_roller_torsional_coupling_defined": false,
+      "rotating_pin_axial_retention_defined": false,
+      "axial_thrust_solution_defined": false,
+      "kinematics": {
+        "pin_to_roller": "FIXED_TOGETHER",
+        "roller_to_carrier": "REVOLUTE",
+        "relative_rotation_interface": "external C93200 bushings in fixed carrier roots",
+        "torsional_pin_to_roller_coupling_required": true,
+        "stationary_pin_carrier_retention_required": false
+      },
+      "bending_sensitivity": [
+        {
+          "dynamic_factor": 1.0,
+          "uniform_load_bending_stress_mpa_idealized": 209.23871423032296,
+          "central_point_load_bound_stress_mpa_idealized": 335.03989305780544
+        },
+        {
+          "dynamic_factor": 1.5,
+          "uniform_load_bending_stress_mpa_idealized": 313.8580713454845,
+          "central_point_load_bound_stress_mpa_idealized": 502.5598395867082
+        },
+        {
+          "dynamic_factor": 2.0,
+          "uniform_load_bending_stress_mpa_idealized": 418.4774284606459,
+          "central_point_load_bound_stress_mpa_idealized": 670.0797861156109
+        }
+      ],
+      "pressure_and_PV": [
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 1.0,
+          "reaction_per_support_n": 932.980164375,
+          "c93200_pressure_mpa_conservative": 14.846206647916237,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": true,
+          "c93200_PV_limited_surface_speed_ft_min": 34.83090389693446,
+          "c93200_conditional_journal_speed_rpm": 428.0564682534669,
+          "hk0810_S0_C0_over_P0": 4.233744886362178,
+          "hk0810_S0_ge_3_pass": true
+        },
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 1.5,
+          "reaction_per_support_n": 1399.4702465625,
+          "c93200_pressure_mpa_conservative": 22.269309971874357,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": true,
+          "c93200_PV_limited_surface_speed_ft_min": 23.220602597956308,
+          "c93200_conditional_journal_speed_rpm": 285.3709788356446,
+          "hk0810_S0_C0_over_P0": 2.822496590908118,
+          "hk0810_S0_ge_3_pass": false
+        },
+        {
+          "load_case": "front_provisional",
+          "dynamic_factor": 2.0,
+          "reaction_per_support_n": 1865.96032875,
+          "c93200_pressure_mpa_conservative": 29.692413295832473,
+          "c93200_catalog_Pmax_mpa": 27.579029172672,
+          "c93200_catalog_Pmax_pass": false,
+          "c93200_PV_limited_surface_speed_ft_min": 17.41545194846723,
+          "c93200_conditional_journal_speed_rpm": 214.02823412673345,
+          "hk0810_S0_C0_over_P0": 2.116872443181089,
+          "hk0810_S0_ge_3_pass": false
+        }
+      ]
+    }
+  ],
+  "kinematic_interpretation": {
+    "fixed_axle_options": "pin fixed to wheel carrier; roller has one revolute degree of freedom around the pin through internal bearings",
+    "rotating_axle_option": "pin positively coupled to roller; combined assembly has one revolute degree of freedom relative to the carrier through external bushings",
+    "existing_scene_joint_state": "transform parenting only; no physical revolute/fixed joint or rotation ownership is encoded",
+    "all_variants_require_separate_axial_thrust_location": true
+  },
+  "checks": {
+    "source_scene_hash_matches_all_four_reports": true,
+    "front_and_rear_load_basis_matches": true,
+    "phase_contact_cases_reconcile": true,
+    "72_rollers_72_pins_144_support_envelopes": true,
+    "roller_pin_axes_aligned": true,
+    "roller_pin_centerlines_coincident": true,
+    "support_axes_aligned": true,
+    "support_centerlines_coaxial": true,
+    "support_stations_match_metadata": true,
+    "scene_graph_contains_no_mechanical_joint_constraints": true,
+    "source_blender_scene_unchanged": true,
+    "all_relevant_meshes_are_proxies": true
+  },
+  "all_checks_passed": true,
+  "authorizations": {
+    "roller_support_kinematics_selected": false,
+    "plain_bushing_selected": false,
+    "rolling_element_bearing_selected": false,
+    "pin_raceway_selected": false,
+    "roller_pin_torsional_coupling_selected": false,
+    "axial_thrust_solution_selected": false,
+    "pin_axial_retention_selected": false,
+    "shaft_fit_or_housing_seat_selected": false,
+    "material_allowables_selected": false,
+    "structural_fea_ready": false,
+    "structural_release": false,
+    "manufacturing_release_authorized": false,
+    "loaded_operation_authorized": false
+  },
+  "limitations": [
+    "The scene audit evaluates mesh principal axes and transform parenting; it does not infer or prove physical joints from geometry.",
+    "All roller, pin and cartridge meshes in the source scene are study proxies and are not physical components or manufacturing geometry.",
+    "The fixed-axle internal-bearing alternatives require two real counterbored seats inside each roller; those seats do not exist in the current CAD scene.",
+    "The internal sleeve wall estimate uses the measured roller end envelope minus half the catalog OD; it is not a section analysis, fit check or proof of cup support stiffness.",
+    "HK0810 requires a rigid full-circumference/full-width housing seat and a hardened/ground shaft raceway; the current pin and roller are not qualified raceways or seats.",
+    "The external rotating-pin C93200 option requires a full cylindrical external housing seat, positive pin-to-roller torsional coupling and axial retention; none is present.",
+    "C93200 P/V/PV limits are published catalogue maxima, not application allowables; relative RPM, duty, lubrication, contamination and temperature remain unknown.",
+    "HK0810 S0=C0/P0 is a static screen only, not bearing life; Cr/Pu, speed spectrum, oscillation, lubrication and misalignment remain unresolved.",
+    "The pin beam calculations are idealized load-shape sensitivities, not FEA, not material allowables and not physical tests.",
+    "The provisional wheel loads and 1-active-roller contact states come from rigid static simulation proxies, not measured wheel loads or validated physical load-sharing.",
+    "All variants are radial-support concepts and require a separate solution for axial load/thrust and axial retention.",
+    "No purchase, CAD modification, FEA qualification, structural release, manufacturing or loaded operation is authorized."
+  ],
+  "next_gate": "Choose the kinematic boundary conditions from an actual joint and retention design, then build a non-destructive roller-end seat/carrier CAD candidate and validate fits, thrust, tolerance stack and measured load spectrum before bearing selection."
+}
