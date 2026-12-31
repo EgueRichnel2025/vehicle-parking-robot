@@ -3,7 +3,15 @@
   "audit": "compact_v2_mecanum_physical_source_readiness_v1",
   "date": "2026-12-31",
   "status": "PHYSICAL_SOURCE_READINESS_NOT_MET",
-  "purpose": "Read-only repository and mechanical-input-register audit; no geometry or physical observations are inferred.",
+  "purpose": "Read-only visible-working-tree and mechanical-input-register audit; no geometry or physical observations are inferred.",
+  "working_tree_scope": {
+    "sparse_checkout_enabled": true,
+    "tracked_file_count": 3263,
+    "skip_worktree_file_count": 869,
+    "visible_tracked_file_count": 2394,
+    "visible_tracked_fraction": 0.733681,
+    "scope": "current working-tree snapshot only; skip-worktree paths are not scanned"
+  },
   "input_register": {
     "path": "docs/mechanical/registers/mechanical-input-evidence-register-v1.csv",
     "sha256": "e84c72e390d2a2f2a011fe0ea8ca7fed5b79b3d368329e8b3992a33c49f70213",
@@ -523,7 +531,8 @@
     }
   ],
   "limitations": [
-    "A zero file count means no matching file is present in this repository snapshot; it does not prove that the user or supplier has no such source outside this repository.",
+    "A zero file count means no matching file is present in the visible working-tree snapshot only; sparse checkout is enabled and skipped paths are not scanned.",
+    "The working tree currently exposes only the reported fraction of tracked paths; absence from this scan must not be interpreted as absence from the complete GitHub repository or an external supplier archive.",
     "Blender scenes, STL and OBJ files are not promoted to authoritative physical geometry by extension, filename or visual similarity.",
     "This audit reads repository paths and the existing evidence register only; it does not alter or open any CAD scene.",
     "No dimensions, materials, loads, ratings, fits or source identities are guessed or populated."
