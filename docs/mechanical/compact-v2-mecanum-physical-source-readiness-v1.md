@@ -1,7 +1,7 @@
 # Compact V2 Mecanum — état de préparation des sources physiques V1
 
-**Date :** 31 décembre 2026  
-**Statut :** `PHYSICAL_SOURCE_READINESS_NOT_MET`  
+**Date :** 31 décembre 2026
+**Statut :** `PHYSICAL_SOURCE_READINESS_NOT_MET`
 **Décision :** aucune source physique suffisante n'est actuellement acceptée dans les onze lignes d'entrée exigées. `ROB-02` et `MOB-01` restent `BLOCKED`.
 
 ## 1. Objet et règle d'autorité
