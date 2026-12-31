@@ -1,0 +1,1544 @@
+{
+  "audit": "compact_v2_mecanum_output_shaft_end_access_v1",
+  "date": "2026-12-31",
+  "status": "OUTPUT_SHAFT_ENDS_RECESSED_NO_EXTERNAL_RETENTION_LAND_DEMONSTRATED",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_output_shaft_62_22_bearing_housing_candidate_v1.blend",
+  "source_scene_sha256_before": "1e5690cf24be3a6ec23e8e7c3c97b046943935ea1a4f872db01663ea4b296dac",
+  "source_scene_sha256_after": "1e5690cf24be3a6ec23e8e7c3c97b046943935ea1a4f872db01663ea4b296dac",
+  "source_scene_unchanged": true,
+  "method": {
+    "shaft_end_locations": "world-space mesh AABB along world Y",
+    "carrier_validation": "exact Boolean intersection against each closed carrier plate; topology checked",
+    "gearbox_validation": "AABB only because gearbox proxy has nonmanifold/open boundaries",
+    "interpretation": "geometric proxy screening; no real hardware or manufacturing access validation"
+  },
+  "inventory": {
+    "output_shafts": 8,
+    "carrier_plates_checked": 16,
+    "shaft_meshes_closed_manifold": 8,
+    "carrier_intersections_clear": 16,
+    "carrier_intersection_errors": 0
+  },
+  "summary_mm": {
+    "inboard_end_setback_inside_gearbox_aabb_min": 13.00002634525299,
+    "inboard_end_setback_inside_gearbox_aabb_max": 13.00002634525299,
+    "outboard_end_setback_inside_carrier_aabb_min": 2.3709237575531006,
+    "outboard_end_setback_inside_carrier_aabb_max": 2.3709535598754883
+  },
+  "sites": [
+    {
+      "platform": "Front",
+      "shaft_code": "8",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "shaft_bbox_mm": {
+        "min": [
+          -1190.999984741211,
+          90.00000357627869,
+          33.99999067187309
+        ],
+        "max": [
+          -1168.9999103546143,
+          188.00002336502075,
+          56.00007250905037
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001978874207,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44871498748,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": 1,
+      "inboard_end_y_mm": 90.00000357627869,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Front | 8",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          -1222.4998474121094,
+          61.00000441074371,
+          15.000014565885067
+        ],
+        "max": [
+          -1137.4998092651367,
+          103.00002992153168,
+          53.000036627054214
+        ],
+        "dimensions": [
+          85.00003814697266,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": 188.00002336502075,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_left | RIGHT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          -1223.699927330017,
+          176.5383630990982,
+          1.3000331819057465
+        ],
+        "max": [
+          -1136.299967765808,
+          190.37094712257385,
+          88.70002627372742
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.832584023475647,
+          87.39999309182167
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709237575531006,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_left | LEFT",
+          "bbox_mm": {
+            "min": [
+              -1223.699927330017,
+              149.62908625602722,
+              1.3000331819057465
+            ],
+            "max": [
+              -1136.299967765808,
+              163.46167027950287,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11805,
+            "edges": 18642,
+            "faces": 6801,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.163857998552,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_left | RIGHT",
+          "bbox_mm": {
+            "min": [
+              -1223.699927330017,
+              176.5383630990982,
+              1.3000331819057465
+            ],
+            "max": [
+              -1136.299967765808,
+              190.37094712257385,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11865,
+            "edges": 18751,
+            "faces": 6850,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17116.180905566973,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Front",
+      "shaft_code": "18",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+      "shaft_bbox_mm": {
+        "min": [
+          -1551.0001182556152,
+          90.00004082918167,
+          33.99999067187309
+        ],
+        "max": [
+          -1529.0000438690186,
+          188.00005316734314,
+          56.00007250905037
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": 1,
+      "inboard_end_y_mm": 90.00004082918167,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Front | 18",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          -1582.5002193450928,
+          61.0000379383564,
+          15.000014565885067
+        ],
+        "max": [
+          -1497.5000619888306,
+          103.00006717443466,
+          53.000036627054214
+        ],
+        "dimensions": [
+          85.0001573562622,
+          42.00002923607826,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": 188.00005316734314,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_left | RIGHT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          -1583.7000608444214,
+          176.5384078025818,
+          1.3000331819057465
+        ],
+        "max": [
+          -1496.3001012802124,
+          190.37100672721863,
+          88.70002627372742
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.83259892463684,
+          87.39999309182167
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709535598754883,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_left | LEFT",
+          "bbox_mm": {
+            "min": [
+              -1583.7000608444214,
+              149.6291160583496,
+              1.3000331819057465
+            ],
+            "max": [
+              -1496.3001012802124,
+              163.46171498298645,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11822,
+            "edges": 18674,
+            "faces": 6816,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.08384286494,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_left | RIGHT",
+          "bbox_mm": {
+            "min": [
+              -1583.7000608444214,
+              176.5384078025818,
+              1.3000331819057465
+            ],
+            "max": [
+              -1496.3001012802124,
+              190.37100672721863,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11843,
+            "edges": 18696,
+            "faces": 6817,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17115.986259213685,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Front",
+      "shaft_code": "13",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+      "shaft_bbox_mm": {
+        "min": [
+          -1190.999984741211,
+          -188.00003826618195,
+          33.99994224309921
+        ],
+        "max": [
+          -1168.9999103546143,
+          -90.00002592802048,
+          56.00002408027649
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": -1,
+      "inboard_end_y_mm": -90.00002592802048,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Front | 13",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          -1222.499966621399,
+          -103.00005227327347,
+          14.999992214143276
+        ],
+        "max": [
+          -1137.4998092651367,
+          -61.000026762485504,
+          53.000014275312424
+        ],
+        "dimensions": [
+          85.0001573562622,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": -188.00003826618195,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_right | LEFT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          -1223.699927330017,
+          -190.37097692489624,
+          1.2999847531318665
+        ],
+        "max": [
+          -1136.299967765808,
+          -176.5383780002594,
+          88.69998157024384
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.83259892463684,
+          87.39999681711197
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709386587142944,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_right | LEFT",
+          "bbox_mm": {
+            "min": [
+              -1223.699927330017,
+              -190.37097692489624,
+              1.2999847531318665
+            ],
+            "max": [
+              -1136.299967765808,
+              -176.5383780002594,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11885,
+            "edges": 18770,
+            "faces": 6849,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.09693960706,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_right | RIGHT",
+          "bbox_mm": {
+            "min": [
+              -1223.699927330017,
+              -163.46168518066406,
+              1.2999847531318665
+            ],
+            "max": [
+              -1136.299967765808,
+              -149.62908625602722,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11862,
+            "edges": 18726,
+            "faces": 6828,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17115.97705803401,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Front",
+      "shaft_code": "23",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+      "shaft_bbox_mm": {
+        "min": [
+          -1551.0001182556152,
+          -188.00000846385956,
+          33.99994224309921
+        ],
+        "max": [
+          -1529.0000438690186,
+          -89.99999612569809,
+          56.00002408027649
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": -1,
+      "inboard_end_y_mm": -89.99999612569809,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Front | 23",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          -1582.5002193450928,
+          -103.00002247095108,
+          14.999992214143276
+        ],
+        "max": [
+          -1497.5001811981201,
+          -60.99999696016312,
+          53.000014275312424
+        ],
+        "dimensions": [
+          85.00003814697266,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": -188.00000846385956,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_right | LEFT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          -1583.7000608444214,
+          -190.37094712257385,
+          1.2999847531318665
+        ],
+        "max": [
+          -1496.3001012802124,
+          -176.5383630990982,
+          88.69998157024384
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.832584023475647,
+          87.39999681711197
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709386587142944,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_right | LEFT",
+          "bbox_mm": {
+            "min": [
+              -1583.7000608444214,
+              -190.37094712257385,
+              1.2999847531318665
+            ],
+            "max": [
+              -1496.3001012802124,
+              -176.5383630990982,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11830,
+            "edges": 18680,
+            "faces": 6814,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.15994763401,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_right | RIGHT",
+          "bbox_mm": {
+            "min": [
+              -1583.7000608444214,
+              -163.46167027950287,
+              1.2999847531318665
+            ],
+            "max": [
+              -1496.3001012802124,
+              -149.62908625602722,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11859,
+            "edges": 18729,
+            "faces": 6834,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17116.186677215144,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Rear",
+      "shaft_code": "8",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "shaft_bbox_mm": {
+        "min": [
+          1529.0000438690186,
+          90.00000357627869,
+          33.99999067187309
+        ],
+        "max": [
+          1551.0001182556152,
+          188.00002336502075,
+          56.00007250905037
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001978874207,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44871498748,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": 1,
+      "inboard_end_y_mm": 90.00000357627869,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Rear | 8",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          1497.5001811981201,
+          61.00000441074371,
+          15.000014565885067
+        ],
+        "max": [
+          1582.5002193450928,
+          103.00002992153168,
+          53.000036627054214
+        ],
+        "dimensions": [
+          85.00003814697266,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": 188.00002336502075,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_left | RIGHT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          1496.3001012802124,
+          176.5383630990982,
+          1.3000331819057465
+        ],
+        "max": [
+          1583.7000608444214,
+          190.37094712257385,
+          88.70002627372742
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.832584023475647,
+          87.39999309182167
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709237575531006,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_left | LEFT",
+          "bbox_mm": {
+            "min": [
+              1496.3001012802124,
+              149.62908625602722,
+              1.3000331819057465
+            ],
+            "max": [
+              1583.7000608444214,
+              163.46167027950287,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11818,
+            "edges": 18663,
+            "faces": 6809,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.166939572195,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_left | RIGHT",
+          "bbox_mm": {
+            "min": [
+              1496.3001012802124,
+              176.5383630990982,
+              1.3000331819057465
+            ],
+            "max": [
+              1583.7000608444214,
+              190.37094712257385,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11844,
+            "edges": 18704,
+            "faces": 6824,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17116.1788798857,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Rear",
+      "shaft_code": "18",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+      "shaft_bbox_mm": {
+        "min": [
+          1168.9999103546143,
+          90.00004082918167,
+          33.99999067187309
+        ],
+        "max": [
+          1190.999984741211,
+          188.00005316734314,
+          56.00007250905037
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": 1,
+      "inboard_end_y_mm": 90.00004082918167,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Rear | 18",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          1137.4998092651367,
+          61.0000379383564,
+          15.000014565885067
+        ],
+        "max": [
+          1222.499966621399,
+          103.00006717443466,
+          53.000036627054214
+        ],
+        "dimensions": [
+          85.0001573562622,
+          42.00002923607826,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": 188.00005316734314,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_left | RIGHT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          1136.299967765808,
+          176.5384078025818,
+          1.3000331819057465
+        ],
+        "max": [
+          1223.699927330017,
+          190.37100672721863,
+          88.70002627372742
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.83259892463684,
+          87.39999309182167
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709535598754883,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_left | LEFT",
+          "bbox_mm": {
+            "min": [
+              1136.299967765808,
+              149.6291160583496,
+              1.3000331819057465
+            ],
+            "max": [
+              1223.699927330017,
+              163.46171498298645,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11860,
+            "edges": 18734,
+            "faces": 6838,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.091607817452,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_left | RIGHT",
+          "bbox_mm": {
+            "min": [
+              1136.299967765808,
+              176.5384078025818,
+              1.3000331819057465
+            ],
+            "max": [
+              1223.699927330017,
+              190.37100672721863,
+              88.70002627372742
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999309182167
+            ]
+          },
+          "topology": {
+            "vertices": 11878,
+            "edges": 18749,
+            "faces": 6835,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17115.98184002628,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Rear",
+      "shaft_code": "13",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+      "shaft_bbox_mm": {
+        "min": [
+          1529.0000438690186,
+          -188.00003826618195,
+          33.99994224309921
+        ],
+        "max": [
+          1551.0001182556152,
+          -90.00002592802048,
+          56.00002408027649
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": -1,
+      "inboard_end_y_mm": -90.00002592802048,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Rear | 13",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          1497.5000619888306,
+          -103.00005227327347,
+          14.999992214143276
+        ],
+        "max": [
+          1582.5002193450928,
+          -61.000026762485504,
+          53.000014275312424
+        ],
+        "dimensions": [
+          85.0001573562622,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": -188.00003826618195,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_right | LEFT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          1496.3001012802124,
+          -190.37097692489624,
+          1.2999847531318665
+        ],
+        "max": [
+          1583.7000608444214,
+          -176.5383780002594,
+          88.69998157024384
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.83259892463684,
+          87.39999681711197
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709386587142944,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_right | LEFT",
+          "bbox_mm": {
+            "min": [
+              1496.3001012802124,
+              -190.37097692489624,
+              1.2999847531318665
+            ],
+            "max": [
+              1583.7000608444214,
+              -176.5383780002594,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11840,
+            "edges": 18696,
+            "faces": 6820,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.085055837626,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_right | RIGHT",
+          "bbox_mm": {
+            "min": [
+              1496.3001012802124,
+              -163.46168518066406,
+              1.2999847531318665
+            ],
+            "max": [
+              1583.7000608444214,
+              -149.62908625602722,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.83259892463684,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11840,
+            "edges": 18688,
+            "faces": 6812,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17115.98892145387,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    },
+    {
+      "platform": "Rear",
+      "shaft_code": "23",
+      "shaft_object": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+      "shaft_bbox_mm": {
+        "min": [
+          1168.9999103546143,
+          -188.00000846385956,
+          33.99994224309921
+        ],
+        "max": [
+          1190.999984741211,
+          -89.99999612569809,
+          56.00002408027649
+        ],
+        "dimensions": [
+          22.00007438659668,
+          98.00001233816147,
+          22.000081837177277
+        ]
+      },
+      "shaft_topology": {
+        "vertices": 128,
+        "edges": 192,
+        "faces": 66,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "volume_mm3": 37193.44588730633,
+        "closed_manifold": true
+      },
+      "shaft_axis": "world Y",
+      "outboard_direction_sign": -1,
+      "inboard_end_y_mm": -89.99999612569809,
+      "gearbox_proxy": "GEARBOX_ENVELOPE | Rear | 23",
+      "gearbox_proxy_bbox_mm": {
+        "min": [
+          1137.4998092651367,
+          -103.00002247095108,
+          14.999992214143276
+        ],
+        "max": [
+          1222.4998474121094,
+          -60.99999696016312,
+          53.000014275312424
+        ],
+        "dimensions": [
+          85.00003814697266,
+          42.000025510787964,
+          38.00002206116915
+        ]
+      },
+      "gearbox_proxy_topology": {
+        "vertices": 24,
+        "edges": 30,
+        "faces": 12,
+        "connected_components": 6,
+        "nonmanifold_edges": 24,
+        "boundary_edges": 24,
+        "volume_mm3": 135660.2070212709,
+        "closed_manifold": false
+      },
+      "inboard_end_setback_inside_gearbox_aabb_mm": 13.00002634525299,
+      "inboard_setback_is_only_aabb_evidence": true,
+      "outboard_end_y_mm": -188.00000846385956,
+      "outboard_carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_right | LEFT",
+      "outboard_carrier_bbox_mm": {
+        "min": [
+          1136.299967765808,
+          -190.37094712257385,
+          1.2999847531318665
+        ],
+        "max": [
+          1223.699927330017,
+          -176.5383630990982,
+          88.69998157024384
+        ],
+        "dimensions": [
+          87.39995956420898,
+          13.832584023475647,
+          87.39999681711197
+        ]
+      },
+      "outboard_end_setback_inside_carrier_aabb_mm": 2.3709386587142944,
+      "outboard_exact_shaft_carrier_intersection": {
+        "volume_mm3": 0.0,
+        "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+        "threshold_mm3": 0.0001,
+        "intersection_closed_manifold": false,
+        "intersection_faces": 0
+      },
+      "all_two_carrier_checks": [
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_right | LEFT",
+          "bbox_mm": {
+            "min": [
+              1136.299967765808,
+              -190.37094712257385,
+              1.2999847531318665
+            ],
+            "max": [
+              1223.699927330017,
+              -176.5383630990982,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11840,
+            "edges": 18699,
+            "faces": 6823,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17113.16320929802,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        },
+        {
+          "name": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_right | RIGHT",
+          "bbox_mm": {
+            "min": [
+              1136.299967765808,
+              -163.46167027950287,
+              1.2999847531318665
+            ],
+            "max": [
+              1223.699927330017,
+              -149.62908625602722,
+              88.69998157024384
+            ],
+            "dimensions": [
+              87.39995956420898,
+              13.832584023475647,
+              87.39999681711197
+            ]
+          },
+          "topology": {
+            "vertices": 11868,
+            "edges": 18750,
+            "faces": 6846,
+            "connected_components": 1,
+            "nonmanifold_edges": 0,
+            "boundary_edges": 0,
+            "volume_mm3": 17116.179213536383,
+            "closed_manifold": true
+          },
+          "shaft_exact_intersection": {
+            "volume_mm3": 0.0,
+            "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+            "threshold_mm3": 0.0001,
+            "intersection_closed_manifold": false,
+            "intersection_faces": 0
+          }
+        }
+      ],
+      "shaft_end_protrudes_beyond_gearbox_or_outboard_carrier": false
+    }
+  ],
+  "carrier_exact_intersection_checks": [
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_left | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_left | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_left | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 18",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_left | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_right | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 13",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | front_right | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_right | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 23",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Front | rear_right | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_left | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_left | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_left | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 18",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_left | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_right | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 13",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | front_right | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_right | LEFT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    },
+    {
+      "shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 23",
+      "carrier": "MECANUM_THROUGH_PIN_CARRIER_SCREEN_V1 | Rear | rear_right | RIGHT",
+      "volume_mm3": 0.0,
+      "classification": "NO_POSITIVE_VOLUME_INTERSECTION",
+      "threshold_mm3": 0.0001,
+      "intersection_closed_manifold": false,
+      "intersection_faces": 0
+    }
+  ],
+  "decision": {
+    "shaft_end_retention_selected": false,
+    "shaft_end_thread_or_bore_selected": false,
+    "shaft_shoulder_or_groove_selected": false,
+    "retention_land_demonstrated": false,
+    "assembly_tool_access_validated": false,
+    "recommendation": "Treat both shaft ends as currently recessed interfaces. The inboard end lies inside a non-authoritative gearbox AABB; the outboard end is recessed into the outboard carrier plate AABB. Do not model an external nut/circlip as a retrofit. Redesign the shaft, gearbox and carrier access interfaces together before selecting a retention architecture."
+  },
+  "limitations": [
+    "The shaft is a closed \u00d822 \u00d7 98 mm continuous cylinder proxy; it has no modeled shoulder, groove, thread, axial bore or machined end feature.",
+    "The gearbox proxy is an open/nonmanifold envelope; its AABB setback is not proof of solid interference or actual assembly obstruction.",
+    "The outboard carrier plates are closed manifold meshes; exact Boolean checks show whether the shaft mesh overlaps their solid material, but do not validate bore clearance, runout, tool access or dynamic operation.",
+    "A shaft end recessed in an envelope does not prove it can be accessed through a bore or assembled in the current sequence.",
+    "No material, fit, tolerance, load, speed, duty, bearing life, FEA, physical assembly or loaded test is defined.",
+    "ROB-02 and MOB-01 remain BLOCKED; no procurement, manufacturing or loaded-operation release."
+  ]
+}
