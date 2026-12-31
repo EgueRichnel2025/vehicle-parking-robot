@@ -1,6 +1,6 @@
 # Compact V2 Mecanum — écran de prolongement des arbres de sortie côté OUTBOARD (V1)
 
-**Date : 31 décembre 2026**  
+**Date : 31 décembre 2026**
 **Statut : prolongement droit Ø22 géométriquement libre sur les solides fermés contrôlés ; géométries de base importées ouvertes encore ambiguës ; aucune retenue sélectionnée.**
 
 ## 1. Objet
