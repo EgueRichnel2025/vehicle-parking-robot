@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "audit": "compact_v2_mecanum_drive_duty_provenance_v1_validation",
+  "status": "MECANUM_DRIVE_DUTY_PROVENANCE_VALIDATION_PASSED",
+  "report_sha256": "8e5fde1898ba2b81206b7840dcc0ff157ef17d720547f95d0e6e8989d4f1af33",
+  "summary": {
+    "checks": 53,
+    "passed": 53,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "source_artifact_set_complete",
+      "passed": true,
+      "detail": "['hardware_runtime', 'lift_motor_design_loads', 'lift_motor_sizing', 'lift_motor_sizing_document', 'mecanum_motor_duty']"
+    },
+    {
+      "name": "source_present:hardware_runtime",
+      "passed": true,
+      "detail": "simulation/results/hardware_runtime_closed_loop_v1.json"
+    },
+    {
+      "name": "source_sha256:hardware_runtime",
+      "passed": true,
+      "detail": "simulation/results/hardware_runtime_closed_loop_v1.json"
+    },
+    {
+      "name": "source_size:hardware_runtime",
+      "passed": true,
+      "detail": "simulation/results/hardware_runtime_closed_loop_v1.json"
+    },
+    {
+      "name": "source_present:mecanum_motor_duty",
+      "passed": true,
+      "detail": "simulation/results/mecanum_motor_duty_v1.csv"
+    },
+    {
+      "name": "source_sha256:mecanum_motor_duty",
+      "passed": true,
+      "detail": "simulation/results/mecanum_motor_duty_v1.csv"
+    },
+    {
+      "name": "source_size:mecanum_motor_duty",
+      "passed": true,
+      "detail": "simulation/results/mecanum_motor_duty_v1.csv"
+    },
+    {
+      "name": "source_present:lift_motor_sizing",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_sizing_v1.json"
+    },
+    {
+      "name": "source_sha256:lift_motor_sizing",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_sizing_v1.json"
+    },
+    {
+      "name": "source_size:lift_motor_sizing",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_sizing_v1.json"
+    },
+    {
+      "name": "source_present:lift_motor_design_loads",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_design_load_sizing_v1.json"
+    },
+    {
+      "name": "source_sha256:lift_motor_design_loads",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_design_load_sizing_v1.json"
+    },
+    {
+      "name": "source_size:lift_motor_design_loads",
+      "passed": true,
+      "detail": "simulation/results/motor_gearbox_design_load_sizing_v1.json"
+    },
+    {
+      "name": "source_present:lift_motor_sizing_document",
+      "passed": true,
+      "detail": "docs/mechanical/motor-gearbox-sizing-v1.md"
+    },
+    {
+      "name": "source_sha256:lift_motor_sizing_document",
+      "passed": true,
+      "detail": "docs/mechanical/motor-gearbox-sizing-v1.md"
+    },
+    {
+      "name": "source_size:lift_motor_sizing_document",
+      "passed": true,
+      "detail": "docs/mechanical/motor-gearbox-sizing-v1.md"
+    },
+    {
+      "name": "duty_row_count_1152",
+      "passed": true,
+      "detail": "rows=1152"
+    },
+    {
+      "name": "six_runtime_cases",
+      "passed": true,
+      "detail": "cases=['emergency_stop_during_transport', 'lock_feedback_loss_during_transport', 'nominal_full_closed_loop_mission', 'rear_drive_rejection_during_transport', 'rear_link_loss_during_transport', 'stale_height_during_transport']"
+    },
+    {
+      "name": "eight_reduction_sensitivities",
+      "passed": true,
+      "detail": "ratios=[6.0, 8.0, 10.0, 12.0, 15.0, 20.0, 25.0, 30.0]"
+    },
+    {
+      "name": "three_efficiency_sensitivities",
+      "passed": true,
+      "detail": "efficiencies=[0.75, 0.85, 0.92]"
+    },
+    {
+      "name": "eight_wheel_channels",
+      "passed": true,
+      "detail": "wheels=8"
+    },
+    {
+      "name": "complete_6x8x3x8_grid",
+      "passed": true,
+      "detail": "six cases × eight ratios × three efficiencies × eight wheels"
+    },
+    {
+      "name": "runtime_model_is_fake_hal",
+      "passed": true,
+      "detail": "closed_loop_deterministic_fake_hal_and_planar_mecanum_plant"
+    },
+    {
+      "name": "runtime_six_of_six_passed",
+      "passed": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "no_motor_torque_limits_configured",
+      "passed": true,
+      "detail": "motor-side limits are disabled"
+    },
+    {
+      "name": "no_wheel_torque_limit_configured",
+      "passed": true,
+      "detail": "wheel output torque limit is not configured"
+    },
+    {
+      "name": "no_physical_hardware_validation",
+      "passed": true,
+      "detail": "all runtime scenarios remain simulated"
+    },
+    {
+      "name": "zero_yaw_moment_basis_disclosed",
+      "passed": true,
+      "detail": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available"
+    },
+    {
+      "name": "conditional_roller_contact_basis_disclosed",
+      "passed": true,
+      "detail": "equivalent wheel output torque uses the conditional 44.2 mm roller-tread scenario radius; the 47 mm annular side-plate rim currently protrudes 2.8 mm, so effective rolling contact is not established and no motor-shaft torque limit is configured"
+    },
+    {
+      "name": "fixed_friction_inputs_disclosed",
+      "passed": true,
+      "detail": "illustrative screening assumptions; not measured floor/roller/tire data"
+    },
+    {
+      "name": "lift_source_is_TR24x5",
+      "passed": true,
+      "detail": "Pré-dimensionnement moteur et transmission — TR24×5 + deux cales / tr24x5_wedge_lift_mujoco_v3"
+    },
+    {
+      "name": "500W_target_is_provisional_lift_only",
+      "passed": true,
+      "detail": "provisional sizing target only; not a selected or validated commercial motor/gearbox"
+    },
+    {
+      "name": "lift_ratio_is_2_to_1_not_mecanum",
+      "passed": true,
+      "detail": "2:1"
+    },
+    {
+      "name": "lift_design_report_is_preliminary",
+      "passed": true,
+      "detail": "PRELIMINARY_SCREEN_ONLY_NO_COMMERCIAL_MOTOR_SELECTED"
+    },
+    {
+      "name": "complete_tracked_path_inventory_count_gt_3000",
+      "passed": true,
+      "detail": "3273"
+    },
+    {
+      "name": "native_supplier_CAD_absent_in_committed_tree",
+      "passed": true,
+      "detail": "no neutral/native CAD file extensions"
+    },
+    {
+      "name": "only_committed_pdf_is_NHTSA_report",
+      "passed": true,
+      "detail": "['assets/references/underbody_photos/nhtsa_2021_elantra_sel_fuel_system_test_report.pdf']"
+    },
+    {
+      "name": "no_supplier_spreadsheets_in_committed_tree",
+      "passed": true,
+      "detail": "no XLS/XLSX files"
+    },
+    {
+      "name": "blender_scene_count_matches",
+      "passed": true,
+      "detail": "blend=150"
+    },
+    {
+      "name": "mesh_export_count_matches",
+      "passed": true,
+      "detail": "mesh=34"
+    },
+    {
+      "name": "DRV-001_remains_missing",
+      "passed": true,
+      "detail": "MISSING"
+    },
+    {
+      "name": "DRV-002_remains_missing",
+      "passed": true,
+      "detail": "MISSING"
+    },
+    {
+      "name": "DRV-003_remains_missing",
+      "passed": true,
+      "detail": "MISSING"
+    },
+    {
+      "name": "ROB02_blocked",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "MOB01_blocked",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "gate_not_promoted:motor_or_gearbox_selected_for_mecanum",
+      "passed": true,
+      "detail": "motor_or_gearbox_selected_for_mecanum=False"
+    },
+    {
+      "name": "gate_not_promoted:Mecanum_reduction_ratio_selected",
+      "passed": true,
+      "detail": "Mecanum_reduction_ratio_selected=False"
+    },
+    {
+      "name": "gate_not_promoted:Mecanum_motor_voltage_current_thermal_limits_defined",
+      "passed": true,
+      "detail": "Mecanum_motor_voltage_current_thermal_limits_defined=False"
+    },
+    {
+      "name": "gate_not_promoted:physical_roller_ground_contact_validated",
+      "passed": true,
+      "detail": "physical_roller_ground_contact_validated=False"
+    },
+    {
+      "name": "gate_not_promoted:wheel_output_torque_limit_configured",
+      "passed": true,
+      "detail": "wheel_output_torque_limit_configured=False"
+    },
+    {
+      "name": "gate_not_promoted:motor_torque_speed_curve_validated",
+      "passed": true,
+      "detail": "motor_torque_speed_curve_validated=False"
+    },
+    {
+      "name": "gate_not_promoted:braking_and_regenerative_behavior_validated",
+      "passed": true,
+      "detail": "braking_and_regenerative_behavior_validated=False"
+    },
+    {
+      "name": "gate_not_promoted:physical_hardware_validation",
+      "passed": true,
+      "detail": "physical_hardware_validation=False"
+    }
+  ],
+  "decisions": {
+    "DRV-001": "MISSING",
+    "DRV-002": "MISSING",
+    "DRV-003": "MISSING",
+    "ROB-02": "BLOCKED",
+    "MOB-01": "BLOCKED",
+    "motor_selection": false,
+    "physical_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  }
+}
