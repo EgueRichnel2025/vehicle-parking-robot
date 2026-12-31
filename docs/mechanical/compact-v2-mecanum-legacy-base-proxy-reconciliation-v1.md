@@ -1,6 +1,6 @@
 # Compact V2 Mecanum — réconciliation des anciens proxies Base_08/Base_09 (V1)
 
-**Date : 31 décembre 2026**  
+**Date : 31 décembre 2026**
 **Statut : anciens proxies classés comme références de comparaison remplacées ; géométrie physique source encore non résolue.**
 
 ## 1. Objet
