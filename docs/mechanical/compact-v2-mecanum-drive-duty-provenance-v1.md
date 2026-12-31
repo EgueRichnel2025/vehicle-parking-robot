@@ -1,7 +1,7 @@
 # Compact V2 Mecanum — provenance du cycle moteur et séparation du pré-dimensionnement de levage V1
 
-**Date :** 31 décembre 2026  
-**Statut :** `MECANUM_DRIVE_DUTY_SIMULATION_ONLY_LIFT_MOTOR_TARGET_NOT_TRANSFERABLE`  
+**Date :** 31 décembre 2026
+**Statut :** `MECANUM_DRIVE_DUTY_SIMULATION_ONLY_LIFT_MOTOR_TARGET_NOT_TRANSFERABLE`
 **Décision :** conserver le cycle Mecanum comme résultat logiciel conditionnel. Ne pas transférer la cible moteur 500 W / 1 500 tr/min / 2:1 issue du module de levage à vis TR24×5. Aucun moteur ni réducteur Mecanum n'est sélectionné. `DRV-001`, `DRV-002`, `DRV-003` restent `MISSING`; `ROB-02` et `MOB-01` restent `BLOCKED`.
 
 ## 1. Pourquoi ce rapprochement est nécessaire
