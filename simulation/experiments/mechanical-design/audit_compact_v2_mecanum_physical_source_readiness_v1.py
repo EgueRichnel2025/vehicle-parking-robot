@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +43,23 @@ def tracked_candidates() -> list[Path]:
     return candidates
 
 
+def checkout_scope() -> dict[str, Any]:
+    sparse = subprocess.run(["git", "config", "--bool", "core.sparseCheckout"], cwd=ROOT, capture_output=True, text=True, check=False).stdout.strip() == "true"
+    tracked_raw = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    status_raw = subprocess.run(["git", "ls-files", "-t", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    tracked_count = sum(1 for item in tracked_raw.split(b"\0") if item)
+    skipped_count = sum(1 for item in status_raw.split(b"\0") if item.startswith(b"S "))
+    visible_count = tracked_count - skipped_count
+    return {
+        "sparse_checkout_enabled": sparse,
+        "tracked_file_count": tracked_count,
+        "skip_worktree_file_count": skipped_count,
+        "visible_tracked_file_count": visible_count,
+        "visible_tracked_fraction": round(visible_count / tracked_count, 6) if tracked_count else 0.0,
+        "scope": "current working-tree snapshot only; skip-worktree paths are not scanned" if sparse else "current working-tree snapshot",
+    }
+
+
 def load_register() -> list[dict[str, str]]:
     with INPUT_REGISTER.open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
@@ -54,6 +72,7 @@ def load_register() -> list[dict[str, str]]:
 
 def build_report() -> dict[str, Any]:
     files = tracked_candidates()
+    scope = checkout_scope()
     source_rows = load_register()
     inventory = {}
     for label, suffixes in FORMAT_GROUPS.items():
@@ -107,7 +126,8 @@ def build_report() -> dict[str, Any]:
         "audit": "compact_v2_mecanum_physical_source_readiness_v1",
         "date": "2026-12-31",
         "status": "PHYSICAL_SOURCE_READINESS_NOT_MET",
-        "purpose": "Read-only repository and mechanical-input-register audit; no geometry or physical observations are inferred.",
+        "purpose": "Read-only visible-working-tree and mechanical-input-register audit; no geometry or physical observations are inferred.",
+        "working_tree_scope": scope,
         "input_register": {
             "path": INPUT_REGISTER.relative_to(ROOT).as_posix(),
             "sha256": sha256(INPUT_REGISTER),
@@ -151,7 +171,8 @@ def build_report() -> dict[str, Any]:
             {"evidence_id": "JNT-001", "action": "Define the complete support-to-rail attachment after the actual rail geometry and material are accepted."},
         ],
         "limitations": [
-            "A zero file count means no matching file is present in this repository snapshot; it does not prove that the user or supplier has no such source outside this repository.",
+            "A zero file count means no matching file is present in the visible working-tree snapshot only; sparse checkout is enabled and skipped paths are not scanned.",
+            "The working tree currently exposes only the reported fraction of tracked paths; absence from this scan must not be interpreted as absence from the complete GitHub repository or an external supplier archive.",
             "Blender scenes, STL and OBJ files are not promoted to authoritative physical geometry by extension, filename or visual similarity.",
             "This audit reads repository paths and the existing evidence register only; it does not alter or open any CAD scene.",
             "No dimensions, materials, loads, ratings, fits or source identities are guessed or populated.",
