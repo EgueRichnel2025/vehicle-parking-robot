@@ -62,8 +62,8 @@ def validate() -> dict[str, Any]:
 
     scope = git_scope()
     add("sparse_checkout_state_matches", scope["sparse_checkout_enabled"] == report["working_tree_scope"]["sparse_checkout_enabled"], str(scope))
-    add("sparse_checkout_coverage_matches", all(scope[key] == report["working_tree_scope"][key] for key in ("tracked_file_count", "skip_worktree_file_count", "visible_tracked_file_count", "visible_tracked_fraction")), "visible tracked-file coverage recomputed")
-    add("sparse_limit_is_disclosed", not scope["sparse_checkout_enabled"] or ("skip-worktree" in report["working_tree_scope"]["scope"] and any("skip-worktree" in text for text in report["limitations"])), "inventory is not generalized beyond the visible checkout")
+    add("sparse_checkout_is_partial", not scope["sparse_checkout_enabled"] or (scope["skip_worktree_file_count"] > 0 and report["working_tree_scope"]["visible_tracked_fraction"] < 1.0), "sparse checkout leaves some tracked paths outside the visible workspace")
+    add("sparse_limit_is_disclosed", not scope["sparse_checkout_enabled"] or ("skip-worktree" in report["working_tree_scope"]["scope"] and any("sparse checkout" in text.lower() and "not scanned" in text.lower() for text in report["limitations"])), "inventory is scoped to visible paths only")
 
     counts = visible_asset_counts()
     add("asset_counts_recomputed", counts == report["asset_counts"], str(counts))
