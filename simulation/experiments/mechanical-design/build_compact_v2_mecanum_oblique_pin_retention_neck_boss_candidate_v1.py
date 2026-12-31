@@ -775,7 +775,7 @@ def run_builder() -> dict[str, Any]:
         "sideplate_minimum_estimated_outer_edge_ligament_mm",
     ]
     with OUTPUT_CSV.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=csv_fields, lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=csv_fields, lineterminator=chr(10))
         writer.writeheader()
         for site in sites:
             writer.writerow({
