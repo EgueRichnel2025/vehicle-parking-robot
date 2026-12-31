@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "audit": "compact_v2_mecanum_drive_duty_provenance_v1",
+  "status": "MECANUM_DRIVE_DUTY_SIMULATION_ONLY_LIFT_MOTOR_TARGET_NOT_TRANSFERABLE",
+  "git_revision": "f48918dad8f77eaebf56f0699feb0c7aa84fe900",
+  "purpose": "Separate Mecanum traction duty estimates from the unrelated TR24x5 screw-lift motor-sizing target and reconcile all source limitations.",
+  "source_artifacts": [
+    {
+      "id": "hardware_runtime",
+      "path": "simulation/results/hardware_runtime_closed_loop_v1.json",
+      "sha256": "6d88c090067bbfb8c9ca781561006a5cf4a2ac923e979e49c30aa3f07ecbeb9a",
+      "size_bytes": 695441,
+      "scope": "tracked Git index path; independent of sparse-checkout working-tree visibility"
+    },
+    {
+      "id": "mecanum_motor_duty",
+      "path": "simulation/results/mecanum_motor_duty_v1.csv",
+      "sha256": "69ab7536065bb1441a76c63585098b0184db1d88d5b953edfc55fd54f5d7f112",
+      "size_bytes": 238279,
+      "scope": "tracked Git index path; independent of sparse-checkout working-tree visibility"
+    },
+    {
+      "id": "lift_motor_sizing",
+      "path": "simulation/results/motor_gearbox_sizing_v1.json",
+      "sha256": "ae9d035b71c6c94eec9ba289804cf48ac80959d607e3e1a28ad00a62c64b6192",
+      "size_bytes": 8543,
+      "scope": "tracked Git index path; independent of sparse-checkout working-tree visibility"
+    },
+    {
+      "id": "lift_motor_design_loads",
+      "path": "simulation/results/motor_gearbox_design_load_sizing_v1.json",
+      "sha256": "1efcd5c22a98060f84c6af8c6f2e04ad3922bcfdc2854525656f660d6e65c63a",
+      "size_bytes": 7456,
+      "scope": "tracked Git index path; independent of sparse-checkout working-tree visibility"
+    },
+    {
+      "id": "lift_motor_sizing_document",
+      "path": "docs/mechanical/motor-gearbox-sizing-v1.md",
+      "sha256": "fa68fa84e9861e0c20219365988b73a8fafa3da04d7acc55a20b5416944207f5",
+      "size_bytes": 7421,
+      "scope": "tracked Git index path; independent of sparse-checkout working-tree visibility"
+    }
+  ],
+  "complete_tracked_path_inventory": {
+    "revision": "HEAD",
+    "tracked_blob_count": 3271,
+    "extension_counts": {
+      ".blend": 150,
+      ".obj": 20,
+      ".pdf": 1,
+      ".stl": 14
+    },
+    "neutral_or_native_supplier_cad_count": 0,
+    "neutral_or_native_supplier_cad_paths": [],
+    "technical_pdf_count": 1,
+    "technical_pdf_paths": [
+      "assets/references/underbody_photos/nhtsa_2021_elantra_sel_fuel_system_test_report.pdf"
+    ],
+    "supplier_spreadsheet_count": 0,
+    "supplier_spreadsheet_paths": [],
+    "blender_scene_count": 150,
+    "derived_mesh_export_count": 34
+  },
+  "mecanum_duty_dataset": {
+    "record_count": 1152,
+    "case_count": 6,
+    "cases": [
+      "emergency_stop_during_transport",
+      "lock_feedback_loss_during_transport",
+      "nominal_full_closed_loop_mission",
+      "rear_drive_rejection_during_transport",
+      "rear_link_loss_during_transport",
+      "stale_height_during_transport"
+    ],
+    "reduction_ratios": [
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      15.0,
+      20.0,
+      25.0,
+      30.0
+    ],
+    "gearbox_efficiencies": [
+      0.75,
+      0.85,
+      0.92
+    ],
+    "wheel_count": 8,
+    "wheels": [
+      "front_platform_W1",
+      "front_platform_W2",
+      "front_platform_W3",
+      "front_platform_W4",
+      "rear_platform_W1",
+      "rear_platform_W2",
+      "rear_platform_W3",
+      "rear_platform_W4"
+    ],
+    "records_per_case": 192,
+    "grid_complete": true,
+    "case_summaries": [
+      {
+        "case": "emergency_stop_during_transport",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          8
+        ],
+        "duration_s_across_all_parameter_variants": [
+          0.16
+        ],
+        "maximum_peak_motor_torque_nm": 0.6637881645968134,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 329.7318918179684,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 4.584047114232754,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      },
+      {
+        "case": "lock_feedback_loss_during_transport",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          8
+        ],
+        "duration_s_across_all_parameter_variants": [
+          0.16
+        ],
+        "maximum_peak_motor_torque_nm": 0.6637881645968134,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 329.7318918179684,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 4.584047114232754,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      },
+      {
+        "case": "nominal_full_closed_loop_mission",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          126
+        ],
+        "duration_s_across_all_parameter_variants": [
+          2.52
+        ],
+        "maximum_peak_motor_torque_nm": 0.8566589748027365,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 1215.0008233967926,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 17.491657830066234,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      },
+      {
+        "case": "rear_drive_rejection_during_transport",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          9
+        ],
+        "duration_s_across_all_parameter_variants": [
+          0.18
+        ],
+        "maximum_peak_motor_torque_nm": 0.7126552979283672,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 415.39256888098174,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 6.200073739089554,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      },
+      {
+        "case": "rear_link_loss_during_transport",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          19
+        ],
+        "duration_s_across_all_parameter_variants": [
+          0.38
+        ],
+        "maximum_peak_motor_torque_nm": 0.8287293818915491,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 803.9019621144737,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 13.017342125523841,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      },
+      {
+        "case": "stale_height_during_transport",
+        "records": 192,
+        "sample_counts_across_all_parameter_variants": [
+          8
+        ],
+        "duration_s_across_all_parameter_variants": [
+          0.16
+        ],
+        "maximum_peak_motor_torque_nm": 0.6637881645968134,
+        "torque_limiting_ratio": 6.0,
+        "torque_limiting_efficiency": 0.75,
+        "torque_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_speed_rpm": 329.7318918179684,
+        "speed_limiting_ratio": 30.0,
+        "speed_limiting_efficiency": 0.75,
+        "speed_limiting_wheel": "front_platform_W2",
+        "maximum_peak_motor_mechanical_power_w": 4.584047114232754,
+        "power_limiting_efficiency": 0.75,
+        "power_limiting_wheel": "front_platform_W2"
+      }
+    ],
+    "nominal_mission_ratio_efficiency_sweep": [
+      {
+        "ratio": 6.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.8566589748027365,
+        "max_peak_motor_speed_rpm": 243.00016467935853,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.2861361565433876
+      },
+      {
+        "ratio": 6.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.7558755660024146,
+        "max_peak_motor_speed_rpm": 243.00016467935853,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.25247307930298923
+      },
+      {
+        "ratio": 6.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.6983632946761438,
+        "max_peak_motor_speed_rpm": 243.00016467935853,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.23326317109515285
+      },
+      {
+        "ratio": 8.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.6424942311020524,
+        "max_peak_motor_speed_rpm": 324.00021957247804,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.21460211740754068
+      },
+      {
+        "ratio": 8.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.5669066745018109,
+        "max_peak_motor_speed_rpm": 324.00021957247804,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.1893548094772418
+      },
+      {
+        "ratio": 8.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.5237724710071079,
+        "max_peak_motor_speed_rpm": 324.00021957247804,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.17494737832136464
+      },
+      {
+        "ratio": 10.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.5139953848816419,
+        "max_peak_motor_speed_rpm": 405.0002744655976,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.17168169392603255
+      },
+      {
+        "ratio": 10.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.4535253396014487,
+        "max_peak_motor_speed_rpm": 405.0002744655976,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.15148384758179345
+      },
+      {
+        "ratio": 10.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.41901797680568625,
+        "max_peak_motor_speed_rpm": 405.0002744655976,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.13995790265709177
+      },
+      {
+        "ratio": 12.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.4283294874013682,
+        "max_peak_motor_speed_rpm": 486.00032935871707,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.1430680782716938
+      },
+      {
+        "ratio": 12.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.3779377830012073,
+        "max_peak_motor_speed_rpm": 486.00032935871707,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.12623653965149462
+      },
+      {
+        "ratio": 12.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.3491816473380719,
+        "max_peak_motor_speed_rpm": 486.00032935871707,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.11663158554757642
+      },
+      {
+        "ratio": 15.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.3426635899210946,
+        "max_peak_motor_speed_rpm": 607.5004116983963,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.11445446261735505
+      },
+      {
+        "ratio": 15.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.3023502264009658,
+        "max_peak_motor_speed_rpm": 607.5004116983963,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.10098923172119559
+      },
+      {
+        "ratio": 15.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.2793453178704575,
+        "max_peak_motor_speed_rpm": 607.5004116983963,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.09330526843806115
+      },
+      {
+        "ratio": 20.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.25699769244082094,
+        "max_peak_motor_speed_rpm": 810.0005489311952,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.08584084696301628
+      },
+      {
+        "ratio": 20.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.22676266980072435,
+        "max_peak_motor_speed_rpm": 810.0005489311952,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.07574192379089673
+      },
+      {
+        "ratio": 20.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.20950898840284313,
+        "max_peak_motor_speed_rpm": 810.0005489311952,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.06997895132854588
+      },
+      {
+        "ratio": 25.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.20559815395265676,
+        "max_peak_motor_speed_rpm": 1012.5006861639939,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.06867267757041302
+      },
+      {
+        "ratio": 25.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.1814101358405795,
+        "max_peak_motor_speed_rpm": 1012.5006861639939,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.060593539032717365
+      },
+      {
+        "ratio": 25.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.16760719072227453,
+        "max_peak_motor_speed_rpm": 1012.5006861639939,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.055983161062836705
+      },
+      {
+        "ratio": 30.0,
+        "efficiency": 0.75,
+        "max_peak_motor_torque_nm": 0.1713317949605473,
+        "max_peak_motor_speed_rpm": 1215.0008233967926,
+        "max_peak_motor_mechanical_power_w": 17.491657830066234,
+        "rms_motor_torque_max_nm": 0.057227231308677524
+      },
+      {
+        "ratio": 30.0,
+        "efficiency": 0.85,
+        "max_peak_motor_torque_nm": 0.1511751132004829,
+        "max_peak_motor_speed_rpm": 1215.0008233967926,
+        "max_peak_motor_mechanical_power_w": 15.433815732411384,
+        "rms_motor_torque_max_nm": 0.050494615860597794
+      },
+      {
+        "ratio": 30.0,
+        "efficiency": 0.92,
+        "max_peak_motor_torque_nm": 0.13967265893522876,
+        "max_peak_motor_speed_rpm": 1215.0008233967926,
+        "max_peak_motor_mechanical_power_w": 14.259503665814865,
+        "rms_motor_torque_max_nm": 0.04665263421903058
+      }
+    ],
+    "interpretation": "Per-wheel motor-side values are ideal ratio/efficiency conversions of simulated wheel demand; they are not component ratings or a qualified duty cycle."
+  },
+  "closed_loop_runtime": {
+    "model": "closed_loop_deterministic_fake_hal_and_planar_mecanum_plant",
+    "scenario_count": 6,
+    "passed_scenarios": 6,
+    "all_passed": true,
+    "mass_kg_assumption": 1268.5,
+    "mass_status": "midpoint of the 1,236-1,301 kg provisional candidate range; not a confirmed curb mass",
+    "front_static_share_assumption": 0.6,
+    "cg_height_m_assumption": 0.55,
+    "wheel_radius_m_assumption": 0.0442,
+    "effective_mu_longitudinal": 0.55,
+    "effective_mu_lateral": 0.35,
+    "friction_coefficients_status": "illustrative screening assumptions; not measured floor/roller/tire data",
+    "yaw_moment_demand_nm": 0.0,
+    "yaw_moment_status": "set to zero because a confirmed vehicle yaw inertia and angular-acceleration load case are not available",
+    "wheel_output_torque_description": "equivalent wheel output torque uses the conditional 44.2 mm roller-tread scenario radius; the 47 mm annular side-plate rim currently protrudes 2.8 mm, so effective rolling contact is not established and no motor-shaft torque limit is configured",
+    "drive_envelope_sensitivity": {
+      "reduction_ratios": [
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        15.0,
+        20.0,
+        25.0,
+        30.0
+      ],
+      "gearbox_efficiencies": [
+        0.75,
+        0.85,
+        0.92
+      ],
+      "motor_limits_configured": false,
+      "status": "parametric sensitivity only; not a selected gearbox, motor rating or duty-cycle qualification",
+      "calculation": "motor speed = wheel speed × ratio; motor torque = wheel output torque / (ratio × efficiency); motor mechanical power = wheel mechanical power / efficiency"
+    },
+    "scenario_results": [
+      {
+        "case": "nominal_full_closed_loop_mission",
+        "passed": true,
+        "runtime_status": "RUNNING",
+        "mission_phase": "COMPLETE",
+        "max_wheel_output_torque_nm": 3.854965386612314,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      },
+      {
+        "case": "lock_feedback_loss_during_transport",
+        "passed": true,
+        "runtime_status": "FAULT",
+        "mission_phase": "FAULT",
+        "max_wheel_output_torque_nm": 2.9870467406856607,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      },
+      {
+        "case": "rear_link_loss_during_transport",
+        "passed": true,
+        "runtime_status": "FAULT",
+        "mission_phase": "FAULT",
+        "max_wheel_output_torque_nm": 3.729282218511971,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      },
+      {
+        "case": "stale_height_during_transport",
+        "passed": true,
+        "runtime_status": "FAULT",
+        "mission_phase": "TRANSPORT",
+        "max_wheel_output_torque_nm": 2.9870467406856607,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      },
+      {
+        "case": "rear_drive_rejection_during_transport",
+        "passed": true,
+        "runtime_status": "FAULT",
+        "mission_phase": "TRANSPORT",
+        "max_wheel_output_torque_nm": 3.2069488406776525,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      },
+      {
+        "case": "emergency_stop_during_transport",
+        "passed": true,
+        "runtime_status": "FAULT",
+        "mission_phase": "FAULT",
+        "max_wheel_output_torque_nm": 2.9870467406856607,
+        "wheel_output_torque_limit_configured": false,
+        "drive_motor_limits_configured": false,
+        "physical_hardware_validation": false
+      }
+    ],
+    "limitations": [
+      "All sensor and actuator ports are deterministic fake-HAL adapters; no physical electronics, motors, sensors, locks, brakes or lift actuators are connected.",
+      "The planar Mecanum plant still applies a fixed configured slip ratio; it does not solve wheel-floor contact forces from the friction-ellipse results or model motor torque limits.",
+      "The eight-wheel allocation is the minimum-norm solution dual to an ideal 45-degree Mecanum kinematic matrix; generalized force projections are not a resolved roller-contact force solution.",
+      "Vehicle yaw moment is set to zero in this audit because candidate vehicle yaw inertia and a validated yaw-acceleration load case are unavailable.",
+      "Robot self-mass, resolved roller contact geometry, measured drivetrain torque-speed curves and transient normal-load dynamics remain unmodeled.",
+      "The current Mecanum CAD side-plate rims protrude 2.8 mm beyond the roller tread envelope; the 44.2 mm rolling-radius input is conditional and effective floor contact is not geometrically established.",
+      "The motor-side envelope is an ideal ratio/efficiency conversion only; motor current, voltage, thermal duty, acceleration torque, regenerative behavior and gearbox ratings are not modeled.",
+      "Cassette deployment, height, contact and ground support remain synthetic idealized signals; load channels are updated from quasi-static support reactions during LIFTING, TRANSPORT and WAIT_FOR_PARKING_SURFACE.",
+      "The four-point support model applies its full vehicle load during the LIFTING phase; it does not model progressive contact, lift height or transient load transfer through the lifting stroke.",
+      "Clearance and parking-surface verification remain externally supplied simulated interlock flags.",
+      "Software stop requests and acknowledgement checks do not constitute an independent emergency-stop circuit, safety-rated controller or hardware watchdog."
+    ]
+  },
+  "non_transferable_lift_motor_sizing": {
+    "document_title": "Pré-dimensionnement moteur et transmission — TR24×5 + deux cales",
+    "source_model": "tr24x5_wedge_lift_mujoco_v3",
+    "provisional_status": "provisional sizing target only; not a selected or validated commercial motor/gearbox",
+    "candidate_motor_class": "48 V BLDC/PMSM servo with encoder, approximately 500 W at 1500 rpm, rated torque at least 3.2 N.m; supply voltage remains unconfirmed.",
+    "candidate_reduction_ratio": "2:1",
+    "candidate_reducer_output": "At least 5 N.m rated output torque and at least 650 rpm output speed, efficiency target at least 85%.",
+    "design_load_status": "PRELIMINARY_SCREEN_ONLY_NO_COMMERCIAL_MOTOR_SELECTED",
+    "design_load_basis_source_model": "not exposed"
+  },
+  "key_findings": [
+    "The 500 W / 1500 rpm / 2:1 servo-class statement belongs to a two-screw TR24x5 lift module, not to Mecanum traction wheels.",
+    "Mecanum duty CSV contains six software scenarios, eight assumed reduction ratios, three assumed gearbox efficiencies and eight wheel motors per combination.",
+    "All six runtime scenarios passed in a deterministic fake-HAL planar Mecanum plant; this is not physical motor, gearbox, contact or braking validation.",
+    "Mecanum drive motor limits and a wheel-output torque limit are both unconfigured; no rated motor torque-speed curve is present.",
+    "The duty results omit motor current, bus voltage, thermal duty, gearbox ratings, rotor/gearbox inertia, regenerative braking and physical contact loads.",
+    "The Mecanum rolling-radius input is conditional: current side-plate rims protrude 2.8 mm beyond the roller tread envelope, so effective ground contact is not established."
+  ],
+  "release_gates": {
+    "DRV-001": "MISSING",
+    "DRV-002": "MISSING",
+    "DRV-003": "MISSING",
+    "motor_or_gearbox_selected_for_mecanum": false,
+    "Mecanum_reduction_ratio_selected": false,
+    "Mecanum_motor_voltage_current_thermal_limits_defined": false,
+    "physical_roller_ground_contact_validated": false,
+    "wheel_output_torque_limit_configured": false,
+    "motor_torque_speed_curve_validated": false,
+    "braking_and_regenerative_behavior_validated": false,
+    "physical_hardware_validation": false,
+    "ROB-02": "BLOCKED",
+    "MOB-01": "BLOCKED"
+  },
+  "recommended_next_steps": [
+    "Keep the Mecanum motor-duty table as simulation-demand evidence only; do not transfer the TR24x5 500 W / 2:1 target.",
+    "Resolve roller-tread versus side-plate ground contact and validate the effective rolling radius.",
+    "Obtain measured/approved wheel and vehicle loads, yaw inertia, acceleration/braking/fault load cases, and a validated contact/traction model.",
+    "Only then convert wheel output demand to a motor-side duty cycle using a selected architecture and verified motor/gearbox loss models.",
+    "Collect actual motor/controller/gearbox datasheets and verify continuous, peak, stall, voltage, current, thermal, speed and brake constraints."
+  ],
+  "limitations": [
+    "This report is a reconciliation of existing source artifacts, not a new physical drive test or component selection.",
+    "The Mecanum duty CSV values inherit the deterministic fake-HAL runtime, idealized allocation, fixed slip and provisional load/contact assumptions documented in the runtime report.",
+    "Short fault-injection duty windows are not a substitute for continuous/intermittent thermal duty-cycle qualification.",
+    "The complete Git tree is enumerated via git objects, so this file inventory is not limited by sparse checkout; it still only inventories files committed to the audited revision.",
+    "No motor, gearbox, reduction ratio, efficiency, brake, rolling radius, torque limit, component rating or physical load is approved by this audit."
+  ]
+}
