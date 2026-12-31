@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "status": "LEGACY_BASE_PROXY_RECONCILED_AS_SUPERSEDED_REFERENCE_ONLY",
+  "source_scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_output_shaft_62_22_bearing_housing_candidate_v1.blend",
+  "source_scene_sha256_before": "1e5690cf24be3a6ec23e8e7c3c97b046943935ea1a4f872db01663ea4b296dac",
+  "source_scene_sha256_after": "1e5690cf24be3a6ec23e8e7c3c97b046943935ea1a4f872db01663ea4b296dac",
+  "source_scene_unchanged": true,
+  "source_scene_saved": false,
+  "tolerance": {
+    "aabb_comparison_m": 1e-07,
+    "aabb_comparison_mm": 9.999999999999999e-05,
+    "purpose": "numeric equality check only; not a fit or manufacturing tolerance"
+  },
+  "summary": {
+    "legacy_objects_audited": 4,
+    "reference_collection_objects": 4,
+    "marked_superseded": 4,
+    "open_nonmanifold_legacy_objects": 4,
+    "legacy_objects_with_two_planar_disk_caps": 4,
+    "matching_current_study_replacements": 4,
+    "closed_manifold_replacements": 4,
+    "prior_positive_boolean_baselines": 4
+  },
+  "decision": {
+    "legacy_base_08_09_are_current_authoritative_collision_solids": false,
+    "current_study_replacement_is_manufacturing_authority": false,
+    "exclude_legacy_objects_from_current_closed_solid_collision_set": true,
+    "retain_legacy_objects_as_hidden_provenance_references": true,
+    "reason": "Each old proxy is explicitly in the hidden-reference collection and marked superseded. Its disconnected open shell has two planar cap components with one boundary loop each (disk topology), while the matching current study ring has a closed manifold mesh and a declared central bore. Their matching AABBs explain why the old solid-cylinder envelope intersects the shaft even though the annular study candidate is a different geometry.",
+    "positive_boolean_interpretation": "LEGACY_FILLED_CENTRAL_BORE_REFERENCE_PROXY_INTERSECTION_NOT_A_CURRENT STUDY_RING_COLLISION",
+    "physical_source_authority": "NOT_RESOLVED",
+    "fit_tolerance_or_manufacturing_release": false,
+    "loaded_or_physical_validation": false,
+    "ROB-02": "BLOCKED",
+    "MOB-01": "BLOCKED"
+  },
+  "records": [
+    {
+      "platform": "Front",
+      "legacy_object": "Front_Compact_v2_Base_08",
+      "legacy_mesh": "mesh8",
+      "legacy_collection_names": [
+        "90 | Original solid wheel, hub and short axle proxies | hidden reference"
+      ],
+      "legacy_reference_collection": true,
+      "superseded_by_study_variant": true,
+      "hidden_for_render": true,
+      "hidden_in_view_layer": true,
+      "visible_in_view_layer": false,
+      "legacy_topology": {
+        "vertices": 160,
+        "edges": 314,
+        "faces": 156,
+        "triangular_faces_only": true,
+        "connected_components": 3,
+        "nonmanifold_edges": 160,
+        "boundary_edges": 160,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 80,
+            "edges": 160,
+            "triangular_faces": 80,
+            "boundary_edges": 80,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.09000015258789062,
+              0.044000014662742615,
+              0.09000002094406945
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.09000003337860107,
+              1.4901161193847656e-08,
+              0.09000002094406945
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.09000003337860107,
+              1.4901161193847656e-08,
+              0.09000001503227928
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          }
+        ]
+      },
+      "legacy_world_aabb": {
+        "minimum_m": [
+          -1.225000024,
+          0.148000017,
+          2e-08
+        ],
+        "maximum_m": [
+          -1.134999871,
+          0.192000031,
+          0.090000041
+        ]
+      },
+      "replacement_object": "DRIVE_WHEEL_RING | Front | 8",
+      "replacement_topology": {
+        "vertices": 256,
+        "edges": 388,
+        "faces": 132,
+        "triangular_faces_only": false,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 256,
+            "edges": 388,
+            "triangular_faces": 132,
+            "boundary_edges": 0,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.09000015258789062,
+              0.04400002956390381,
+              0.09000015424884467
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          }
+        ]
+      },
+      "replacement_world_aabb": {
+        "minimum_m": [
+          -1.225000024,
+          0.148000002,
+          -4.6e-08
+        ],
+        "maximum_m": [
+          -1.134999871,
+          0.192000031,
+          0.090000108
+        ]
+      },
+      "replacement_aabb_max_delta_m": 6.705522537231445e-08,
+      "replacement_aabb_matches": true,
+      "replacement_topology_role": "ANNULAR_DRIVE_WHEEL_PROXY",
+      "replacement_outer_diameter_mm": 90.000153,
+      "replacement_bore_diameter_mm": 38.2,
+      "replacement_axial_width_mm": 44.000014,
+      "legacy_planar_disk_components": 2,
+      "legacy_caps_have_single_boundary_loop": true,
+      "prior_shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "prior_positive_boolean_volume_mm3": 15180.992977966687,
+      "prior_boolean_classification": "POSITIVE_VOLUME_INTERSECTION",
+      "prior_interpretation": "PREEXISTING_INTERSECTION_WITH_OPEN_NONMANIFOLD_PROXY_AMBIGUOUS",
+      "classification": "SUPERSEDED_OPEN_REFERENCE_PROXY_NOT_CURRENT_CLOSED_RING"
+    },
+    {
+      "platform": "Front",
+      "legacy_object": "Front_Compact_v2_Base_09",
+      "legacy_mesh": "mesh9",
+      "legacy_collection_names": [
+        "90 | Original solid wheel, hub and short axle proxies | hidden reference"
+      ],
+      "legacy_reference_collection": true,
+      "superseded_by_study_variant": true,
+      "hidden_for_render": true,
+      "hidden_in_view_layer": true,
+      "visible_in_view_layer": false,
+      "legacy_topology": {
+        "vertices": 160,
+        "edges": 314,
+        "faces": 156,
+        "triangular_faces_only": true,
+        "connected_components": 3,
+        "nonmanifold_edges": 160,
+        "boundary_edges": 160,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 80,
+            "edges": 160,
+            "triangular_faces": 80,
+            "boundary_edges": 80,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              0.008000001311302185,
+              0.03800000436604023
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              1.4901161193847656e-08,
+              0.03800000436604023
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              1.4901161193847656e-08,
+              0.03800000250339508
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          }
+        ]
+      },
+      "legacy_world_aabb": {
+        "minimum_m": [
+          -1.199000001,
+          0.180000022,
+          0.026000028
+        ],
+        "maximum_m": [
+          -1.160999894,
+          0.188000023,
+          0.064000033
+        ]
+      },
+      "replacement_object": "WHEEL_HUB_RING | Front | 8",
+      "replacement_topology": {
+        "vertices": 256,
+        "edges": 388,
+        "faces": 132,
+        "triangular_faces_only": false,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 256,
+            "edges": 388,
+            "triangular_faces": 132,
+            "boundary_edges": 0,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              0.008000016212463379,
+              0.03800010681152344
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          }
+        ]
+      },
+      "replacement_world_aabb": {
+        "minimum_m": [
+          -1.199000001,
+          0.180000022,
+          0.025999978
+        ],
+        "maximum_m": [
+          -1.160999894,
+          0.188000038,
+          0.064000085
+        ]
+      },
+      "replacement_aabb_max_delta_m": 5.21540641784668e-08,
+      "replacement_aabb_matches": true,
+      "replacement_topology_role": "ANNULAR_WHEEL_HUB_PROXY",
+      "replacement_outer_diameter_mm": 38.000107,
+      "replacement_bore_diameter_mm": 22.2,
+      "replacement_axial_width_mm": 8.000001,
+      "legacy_planar_disk_components": 2,
+      "legacy_caps_have_single_boundary_loop": true,
+      "prior_shaft": "CONTINUOUS_OUTPUT_SHAFT | Front | 8",
+      "prior_positive_boolean_volume_mm3": 3036.1929428492126,
+      "prior_boolean_classification": "POSITIVE_VOLUME_INTERSECTION",
+      "prior_interpretation": "PREEXISTING_INTERSECTION_WITH_OPEN_NONMANIFOLD_PROXY_AMBIGUOUS",
+      "classification": "SUPERSEDED_OPEN_REFERENCE_PROXY_NOT_CURRENT_CLOSED_RING"
+    },
+    {
+      "platform": "Rear",
+      "legacy_object": "Rear_Compact_v2_Base_08",
+      "legacy_mesh": "mesh8.001",
+      "legacy_collection_names": [
+        "90 | Original solid wheel, hub and short axle proxies | hidden reference"
+      ],
+      "legacy_reference_collection": true,
+      "superseded_by_study_variant": true,
+      "hidden_for_render": true,
+      "hidden_in_view_layer": true,
+      "visible_in_view_layer": false,
+      "legacy_topology": {
+        "vertices": 160,
+        "edges": 314,
+        "faces": 156,
+        "triangular_faces_only": true,
+        "connected_components": 3,
+        "nonmanifold_edges": 160,
+        "boundary_edges": 160,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 80,
+            "edges": 160,
+            "triangular_faces": 80,
+            "boundary_edges": 80,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.09000015258789062,
+              0.044000014662742615,
+              0.09000002094406945
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.09000003337860107,
+              1.4901161193847656e-08,
+              0.09000002094406945
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.09000003337860107,
+              1.4901161193847656e-08,
+              0.09000001503227928
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          }
+        ]
+      },
+      "legacy_world_aabb": {
+        "minimum_m": [
+          1.495000005,
+          0.148000017,
+          2e-08
+        ],
+        "maximum_m": [
+          1.585000157,
+          0.192000031,
+          0.090000041
+        ]
+      },
+      "replacement_object": "DRIVE_WHEEL_RING | Rear | 8",
+      "replacement_topology": {
+        "vertices": 256,
+        "edges": 388,
+        "faces": 132,
+        "triangular_faces_only": false,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 256,
+            "edges": 388,
+            "triangular_faces": 132,
+            "boundary_edges": 0,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.09000015258789062,
+              0.04400002956390381,
+              0.09000015424884467
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          }
+        ]
+      },
+      "replacement_world_aabb": {
+        "minimum_m": [
+          1.495000005,
+          0.148000002,
+          -4.6e-08
+        ],
+        "maximum_m": [
+          1.585000157,
+          0.192000031,
+          0.090000108
+        ]
+      },
+      "replacement_aabb_max_delta_m": 6.705522537231445e-08,
+      "replacement_aabb_matches": true,
+      "replacement_topology_role": "ANNULAR_DRIVE_WHEEL_PROXY",
+      "replacement_outer_diameter_mm": 90.000152,
+      "replacement_bore_diameter_mm": 38.2,
+      "replacement_axial_width_mm": 44.000014,
+      "legacy_planar_disk_components": 2,
+      "legacy_caps_have_single_boundary_loop": true,
+      "prior_shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "prior_positive_boolean_volume_mm3": 15180.992977966687,
+      "prior_boolean_classification": "POSITIVE_VOLUME_INTERSECTION",
+      "prior_interpretation": "PREEXISTING_INTERSECTION_WITH_OPEN_NONMANIFOLD_PROXY_AMBIGUOUS",
+      "classification": "SUPERSEDED_OPEN_REFERENCE_PROXY_NOT_CURRENT_CLOSED_RING"
+    },
+    {
+      "platform": "Rear",
+      "legacy_object": "Rear_Compact_v2_Base_09",
+      "legacy_mesh": "mesh9.001",
+      "legacy_collection_names": [
+        "90 | Original solid wheel, hub and short axle proxies | hidden reference"
+      ],
+      "legacy_reference_collection": true,
+      "superseded_by_study_variant": true,
+      "hidden_for_render": true,
+      "hidden_in_view_layer": true,
+      "visible_in_view_layer": false,
+      "legacy_topology": {
+        "vertices": 160,
+        "edges": 314,
+        "faces": 156,
+        "triangular_faces_only": true,
+        "connected_components": 3,
+        "nonmanifold_edges": 160,
+        "boundary_edges": 160,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 80,
+            "edges": 160,
+            "triangular_faces": 80,
+            "boundary_edges": 80,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              0.008000001311302185,
+              0.03800000436604023
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              1.4901161193847656e-08,
+              0.03800000436604023
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          },
+          {
+            "vertices": 40,
+            "edges": 77,
+            "triangular_faces": 38,
+            "boundary_edges": 40,
+            "euler_characteristic": 1,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              1.4901161193847656e-08,
+              0.03800000250339508
+            ],
+            "planar": true,
+            "one_boundary_loop_disk": true
+          }
+        ]
+      },
+      "legacy_world_aabb": {
+        "minimum_m": [
+          1.521000028,
+          0.180000022,
+          0.026000028
+        ],
+        "maximum_m": [
+          1.559000134,
+          0.188000023,
+          0.064000033
+        ]
+      },
+      "replacement_object": "WHEEL_HUB_RING | Rear | 8",
+      "replacement_topology": {
+        "vertices": 256,
+        "edges": 388,
+        "faces": 132,
+        "triangular_faces_only": false,
+        "connected_components": 1,
+        "nonmanifold_edges": 0,
+        "boundary_edges": 0,
+        "wire_edges": 0,
+        "components": [
+          {
+            "vertices": 256,
+            "edges": 388,
+            "triangular_faces": 132,
+            "boundary_edges": 0,
+            "euler_characteristic": 0,
+            "world_dimensions_m": [
+              0.03800010681152344,
+              0.008000016212463379,
+              0.03800010681152344
+            ],
+            "planar": false,
+            "one_boundary_loop_disk": false
+          }
+        ]
+      },
+      "replacement_world_aabb": {
+        "minimum_m": [
+          1.521000028,
+          0.180000022,
+          0.025999978
+        ],
+        "maximum_m": [
+          1.559000134,
+          0.188000038,
+          0.064000085
+        ]
+      },
+      "replacement_aabb_max_delta_m": 5.21540641784668e-08,
+      "replacement_aabb_matches": true,
+      "replacement_topology_role": "ANNULAR_WHEEL_HUB_PROXY",
+      "replacement_outer_diameter_mm": 38.000106,
+      "replacement_bore_diameter_mm": 22.2,
+      "replacement_axial_width_mm": 8.000001,
+      "legacy_planar_disk_components": 2,
+      "legacy_caps_have_single_boundary_loop": true,
+      "prior_shaft": "CONTINUOUS_OUTPUT_SHAFT | Rear | 8",
+      "prior_positive_boolean_volume_mm3": 3036.1929428492126,
+      "prior_boolean_classification": "POSITIVE_VOLUME_INTERSECTION",
+      "prior_interpretation": "PREEXISTING_INTERSECTION_WITH_OPEN_NONMANIFOLD_PROXY_AMBIGUOUS",
+      "classification": "SUPERSEDED_OPEN_REFERENCE_PROXY_NOT_CURRENT_CLOSED_RING"
+    }
+  ],
+  "limits": [
+    "The current ring objects are packaging-study proxies, not released parts.",
+    "The legacy full-cylinder references are retained; no source mesh was deleted or edited.",
+    "Matching AABBs establish envelope correspondence, not surface identity.",
+    "The prior positive Boolean results against the open legacy meshes are not accepted as authoritative collisions.",
+    "Whether an actual physical source component should retain the original solid-cylinder form remains unresolved.",
+    "No fits, tolerances, loads, materials, FEA, fatigue, physical assembly, tool access, or manufacturing release are validated."
+  ]
+}
