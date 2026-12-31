@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "audit": "compact_v2_mecanum_physical_source_readiness_v1_validation",
+  "status": "PHYSICAL_SOURCE_READINESS_VALIDATION_PASSED",
+  "report_path": "cad/reports/robot/compact_v2_mecanum_physical_source_readiness_v1.json",
+  "report_sha256": "8650cbabcfcb7ec6c7d38a4c531a03e6c3c59a532e6b056a115b354cf2c2c763",
+  "summary": {
+    "checks": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "required_evidence_ids_complete",
+      "passed": true,
+      "detail": "11 required records"
+    },
+    {
+      "name": "all_required_sources_unaccepted",
+      "passed": true,
+      "detail": "source evidence remains unaccepted"
+    },
+    {
+      "name": "no_source_values_invented",
+      "passed": true,
+      "detail": "no observations or source files are fabricated"
+    },
+    {
+      "name": "input_register_hash_matches",
+      "passed": true,
+      "detail": "mechanical input evidence register SHA-256"
+    },
+    {
+      "name": "sparse_checkout_state_matches",
+      "passed": true,
+      "detail": "{'sparse_checkout_enabled': True, 'tracked_file_count': 3267, 'skip_worktree_file_count': 869, 'visible_tracked_file_count': 2398, 'visible_tracked_fraction': 0.734007}"
+    },
+    {
+      "name": "sparse_checkout_is_partial",
+      "passed": true,
+      "detail": "sparse checkout leaves some tracked paths outside the visible workspace"
+    },
+    {
+      "name": "sparse_limit_is_disclosed",
+      "passed": true,
+      "detail": "inventory is scoped to visible paths only"
+    },
+    {
+      "name": "asset_counts_recomputed",
+      "passed": true,
+      "detail": "{'neutral_or_native_supplier_cad': 0, 'technical_drawings_and_datasheets': 0, 'supplier_spreadsheets': 0, 'derived_mesh_exports': 11, 'blender_scenes': 137}"
+    },
+    {
+      "name": "no_authoritative_supplier_cad_visible",
+      "passed": true,
+      "detail": "no neutral/native supplier CAD in visible workspace"
+    },
+    {
+      "name": "no_datasheet_pdfs_visible",
+      "passed": true,
+      "detail": "no technical drawing/datasheet PDF in visible workspace"
+    },
+    {
+      "name": "no_supplier_spreadsheets_visible",
+      "passed": true,
+      "detail": "no supplier spreadsheet in visible workspace"
+    },
+    {
+      "name": "physical_authority_still_false",
+      "passed": true,
+      "detail": "no physical geometry authority asserted"
+    },
+    {
+      "name": "ROB02_remains_blocked",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "MOB01_remains_blocked",
+      "passed": true,
+      "detail": "BLOCKED"
+    },
+    {
+      "name": "gate_not_promoted:physical_source_authority",
+      "passed": true,
+      "detail": "physical_source_authority=False"
+    },
+    {
+      "name": "gate_not_promoted:motor_gearbox_selected_and_rated",
+      "passed": true,
+      "detail": "motor_gearbox_selected_and_rated=False"
+    },
+    {
+      "name": "gate_not_promoted:output_shaft_geometry_and_ratings_verified",
+      "passed": true,
+      "detail": "output_shaft_geometry_and_ratings_verified=False"
+    },
+    {
+      "name": "gate_not_promoted:chassis_rail_section_and_material_verified",
+      "passed": true,
+      "detail": "chassis_rail_section_and_material_verified=False"
+    },
+    {
+      "name": "gate_not_promoted:wheel_and_corner_loads_measured",
+      "passed": true,
+      "detail": "wheel_and_corner_loads_measured=False"
+    },
+    {
+      "name": "gate_not_promoted:drive_contact_and_fault_loads_validated",
+      "passed": true,
+      "detail": "drive_contact_and_fault_loads_validated=False"
+    },
+    {
+      "name": "gate_not_promoted:bearing_reactions_and_fits_defined",
+      "passed": true,
+      "detail": "bearing_reactions_and_fits_defined=False"
+    },
+    {
+      "name": "gate_not_promoted:rail_joint_and_attachment_defined",
+      "passed": true,
+      "detail": "rail_joint_and_attachment_defined=False"
+    }
+  ],
+  "decisions": {
+    "physical_source_authority": false,
+    "ROB-02": "BLOCKED",
+    "MOB-01": "BLOCKED",
+    "structural_release": false,
+    "manufacturing_release": false,
+    "loaded_operation": false
+  }
+}
