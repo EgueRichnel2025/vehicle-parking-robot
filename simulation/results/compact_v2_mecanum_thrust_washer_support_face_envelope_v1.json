@@ -1,0 +1,101 @@
+{
+  "audit": "compact_v2_mecanum_thrust_washer_support_face_envelope_v1",
+  "date": "2026-12-31",
+  "status": "WASHER_ENVELOPE_ONLY_ANTI_ROTATION_AND_RETENTION_OPEN",
+  "source_files": {
+    "scene": "cad/assemblies/vehicle-robot/elantra_se_2025_compact_v2/compact_v2_mecanum_oblique_pin_retention_neck_boss_candidate_v1.blend",
+    "scene_sha256_before": "699394d188ce5d0636a4b8a60d50bc8131933cd154edadc5326d9aabf6dbcdfb",
+    "scene_sha256_after": "699394d188ce5d0636a4b8a60d50bc8131933cd154edadc5326d9aabf6dbcdfb",
+    "scene_unchanged": true,
+    "pin_thrust_source": {
+      "path": "simulation/results/compact_v2_mecanum_pin_axial_retention_thrust_screen_v1.json",
+      "sha256": "116646c5fd27e06674ee56089bffbfaaa6caf9edd47ff7573a16925c29c47e0a"
+    },
+    "prior_washer_stack_screen": {
+      "path": "simulation/results/compact_v2_mecanum_roller_thrust_washer_stack_v1.json",
+      "sha256": "277c450bab0b98347ff38d73b5d1761c97ab8db2eeb1a8367d9337ebed0e779c"
+    }
+  },
+  "inventory": {
+    "wheel_assemblies": 8,
+    "rollers": 72,
+    "stationary_pins": 72,
+    "support_end_sites": 144,
+    "scenario_rows": 864
+  },
+  "measured_proxy_geometry": {
+    "pin_axis_minimum_abs_dot_to_roller": 0.9999999999996034,
+    "support_face_normal_minimum_abs_dot_to_roller": 0.9999999999996245,
+    "maximum_pin_centerline_offset_mm": 3.0975786359745227e-06,
+    "maximum_support_centerline_offset_mm": 7.958731961430748e-06,
+    "maximum_gap_deviation_vs_source_mm": 8.500252331167246e-05,
+    "maximum_support_thickness_error_mm": 8.669429822205643e-05,
+    "gap_min_mm": 0.24991499747668833,
+    "gap_max_mm": 0.249989160142702
+  },
+  "scenario_assumptions": {
+    "washer_id_mm": 8.1,
+    "washer_od_scenarios_mm": [
+      11.8,
+      12.0,
+      12.05
+    ],
+    "washer_thickness_scenarios_mm": [
+      0.1,
+      0.125
+    ],
+    "washer_id_is_a_synthetic_envelope_not_a_catalog_selection": true,
+    "washer_od_and_thickness_are_synthetic_envelopes_not_catalog_selections": true,
+    "gap_tolerance_per_end_mm": 0.05,
+    "washer_thickness_tolerance_mm": 0.02,
+    "tolerance_values_are_inherited_exploratory_scenarios_not_controlled_drawings": true,
+    "support_overlap_minimum_fraction": 0.98,
+    "bushing_face_coverage_minimum_fraction": 0.98,
+    "support_face_model": "ideal_annular_face_from_proxy_OD_and_bore_properties",
+    "bushing_face_model": "minimum_catalog_OD_and_maximum_catalog_ID_annulus"
+  },
+  "screen_summary": {
+    "passing_rows": 288,
+    "candidate_site_scenario_counts": {
+      "OD12.05_T0.100": 144,
+      "OD12.05_T0.125": 144
+    },
+    "all_support_sites_have_positive_nominal_gap": true,
+    "minimum_neighbor_sphere_clearance_mm_by_wheel_root": {
+      "DRIVE_CORNER_ROOT | Front | 13": 7.770120468105521,
+      "DRIVE_CORNER_ROOT | Front | 18": 7.770120468105521,
+      "DRIVE_CORNER_ROOT | Front | 23": 7.770121998772982,
+      "DRIVE_CORNER_ROOT | Front | 8": 7.770121998772982,
+      "DRIVE_CORNER_ROOT | Rear | 13": 7.770120468105521,
+      "DRIVE_CORNER_ROOT | Rear | 18": 7.770120468105521,
+      "DRIVE_CORNER_ROOT | Rear | 23": 7.770121998772982,
+      "DRIVE_CORNER_ROOT | Rear | 8": 7.770121998772982
+    },
+    "minimum_neighbor_sphere_clearance_mm": 7.770120468105521,
+    "neighbor_check_is_conservative_circumscribed_sphere_bound": true
+  },
+  "decision": {
+    "selected_washer": null,
+    "selected_carrier": null,
+    "anti_rotation_feature_defined": false,
+    "bushing_retention_defined": false,
+    "conclusion": "OD 12.05 mm and the two thin stack-screen scenarios may be retained as geometry envelopes for further study only; face overlap and nominal gap do not establish a captured stationary thrust washer.",
+    "next_required_evidence": [
+      "positive anti-rotation capture feature integrated into a controlled support carrier",
+      "actual washer manufacturer drawing, thickness tolerance, flatness and material",
+      "defined rotating bushing face and bushing-to-roller retention in both directions",
+      "measured/approved axial thrust and relative sliding speed",
+      "lubrication, wear, temperature and inspection/replacement method",
+      "full service-tool access, installation sequence and physical fit validation"
+    ]
+  },
+  "limitations": [
+    "All Blender parts are study proxies, not physical or manufacturing geometry.",
+    "The washer is an ideal annular envelope; no tabs, slots, carrier pocket, anti-rotation or fastener is modeled.",
+    "Face areas are ideal annulus-overlap calculations, not contact-pressure or load-capacity checks.",
+    "The tolerance stack is inherited from explicitly illustrative scenarios, not controlled tolerance drawings.",
+    "No bushing retention, axial thrust load, speed, lubrication, PV, wear, heat, fatigue, FEA or physical test is evaluated.",
+    "Stationary pin retention and rotating roller thrust retention are separate functions.",
+    "ROB-02 and MOB-01 remain BLOCKED; no manufacturing or loaded-operation release is authorized."
+  ]
+}
