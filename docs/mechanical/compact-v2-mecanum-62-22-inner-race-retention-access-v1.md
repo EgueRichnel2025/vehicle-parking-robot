@@ -1,6 +1,6 @@
 # Compact V2 Mecanum — accès à la retenue des bagues intérieures 62/22 (V1)
 
-**Date : 31 décembre 2026**  
+**Date : 31 décembre 2026**
 **Statut : corridors axiaux nominaux dépistés par AABB ; retenue, ajustement et assemblage non validés.**
 
 ## 1. Objet
