@@ -15,7 +15,7 @@ La classe moteur servo BLDC/PMSM d'environ 500 W à 1 500 tr/min et l'étage 2:1
 
 ## 2. Inventaire du dépôt complet à la révision auditée
 
-L'inventaire est calculé sur les chemins suivis dans l'index Git, donc indépendamment du sparse checkout local. À la révision inscrite dans le rapport machine, 3 269 fichiers suivis sont recensés :
+L'inventaire est calculé sur les chemins suivis dans l'index Git, donc indépendamment du sparse checkout local. À la révision inscrite dans le rapport machine, 3 271 fichiers suivis sont recensés :
 
 | Classe | Quantité | Lecture correcte |
 |---|---:|---|
