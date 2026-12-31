@@ -179,7 +179,7 @@ def build_report() -> dict[str, Any]:
             "id": "outboard_shaft_extension",
             "status": "GEOMETRY_SCREEN_ONLY_LEGACY_OPEN_PROXY_AMBIGUITY",
             "finding": "The extension probe clears closed/manifold neighbours, while four positive diagnostic results remain against legacy open base proxies; this is not a selected shaft length or release.",
-            "measured": {"shafts": extension_summary["output_shafts"], "closed_mesh_checks": extension_summary["closed_manifold_neighbour_checks"], "closed_mesh_positive_intersections": extension_summary["closed_manifold_positive_intersections"], "legacy_open_proxy_positive_intersections": extension_summary["legacy_open_proxy_positive_intersections"], "extension_selected": extension["decision"]["shaft_extension_selected"]},
+            "measured": {"shafts": extension_summary["output_shafts"], "closed_mesh_checks": extension_summary["closed_manifold_neighbour_checks"], "closed_mesh_positive_intersections": extension_summary["closed_manifold_positive_intersections"], "legacy_open_proxy_positive_intersections": extension_summary["open_proxy_positive_intersections"], "extension_selected": extension["decision"]["shaft_extension_selected"]},
             "evidence": ["outboard_extension", "legacy_proxy_mapping"],
             "closure_inputs": ["authoritative base and wheel geometry", "defined shaft end, shoulder and retention", "bearing/coupling span and assembly path"],
         },
