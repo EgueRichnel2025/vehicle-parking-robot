@@ -104,3 +104,21 @@ def test_independent_validation_passes_every_check() -> None:
     assert validation["status"] == "MECANUM_DRIVE_DUTY_PROVENANCE_VALIDATION_PASSED"
     assert validation["summary"]["checks"] == validation["summary"]["passed"] == 53
     assert validation["summary"]["failed"] == 0
+
+
+def test_mechanical_input_register_keeps_drive_evidence_missing() -> None:
+    import csv
+    with (ROOT / "docs/mechanical/registers/mechanical-input-evidence-register-v1.csv").open(newline="", encoding="utf-8") as stream:
+        rows = {row["id"]: row for row in csv.DictReader(stream)}
+    for key in ("DRV-001", "DRV-002", "DRV-003"):
+        assert rows[key]["status"] == "MISSING"
+        assert "compact-v2-mecanum-drive-duty-provenance-v1.md" in rows[key]["notes"]
+
+
+def test_project_register_keeps_rob02_and_mob01_blocked() -> None:
+    import csv
+    with (ROOT / "docs/project/project-task-register-v1.csv").open(newline="", encoding="utf-8") as stream:
+        rows = {row["id"]: row for row in csv.DictReader(stream)}
+    for key in ("ROB-02", "MOB-01"):
+        assert rows[key]["statut"] == "BLOCKED"
+        assert "compact-v2-mecanum-drive-duty-provenance-v1.md" in rows[key]["preuves_et_limites"]
