@@ -1,6 +1,6 @@
 # Compact V2 — cartographie complète des 40 anciens proxies de traction (V1)
 
-**Date : 31 décembre 2026**  
+**Date : 31 décembre 2026**
 **Statut : les 40 références historiques sont reliées aux 40 objets de l'étude de continuité ; aucune autorité physique ou libération industrielle n'est établie.**
 
 ## 1. Pourquoi étendre l'audit
