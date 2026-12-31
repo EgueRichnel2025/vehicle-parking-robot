@@ -1,7 +1,7 @@
 # Compact V2 Mecanum — registre d'autorité et d'interfaces du train de traction V1
 
-**Date :** 31 décembre 2026  
-**Statut :** `TRACTION_DRIVE_INTERFACES_INCOMPLETE_NO_PHYSICAL_AUTHORITY`  
+**Date :** 31 décembre 2026
+**Statut :** `TRACTION_DRIVE_INTERFACES_INCOMPLETE_NO_PHYSICAL_AUTHORITY`
 **Décision :** consolidation des preuves existantes ; aucune géométrie physique, aucun accouplement, roulement, ajustement, dispositif de retenue ou assemblage n'est approuvé. `ROB-02` et `MOB-01` restent `BLOCKED`.
 
 ## 1. Objet et périmètre
