@@ -1,6 +1,6 @@
 # Compact V2 Mecanum — accessibilité des extrémités d'arbres de sortie (V1)
 
-**Date : 31 décembre 2026**  
+**Date : 31 décembre 2026**
 **Statut : extrémités d'arbres en retrait dans les enveloppes voisines ; aucune portée de retenue externe démontrée.**
 
 ## 1. Objet et continuité
