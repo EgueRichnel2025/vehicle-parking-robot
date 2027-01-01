@@ -19,7 +19,7 @@ Ils ne donnent pas, à ce stade, un plan coté complet du volume libre sous une 
 
 Le manuel du propriétaire Elantra 2025, section « Changing tires », indique que les positions de cric se trouvent sous le châssis, au plus près de la roue à remplacer. Il les décrit comme des plaques soudées au châssis avec deux encoches. Il précise qu'il faut utiliser uniquement les emplacements désignés.
 
-La documentation de service CN7 montre également les positions des blocs d'un pont élévateur à l'avant et à l'arrière, au niveau des zones renforcées du bas de caisse.
+Un miroir tiers de documentation de service CN7 illustre également des blocs de pont à l'avant et à l'arrière. Cette information est une piste de lecture secondaire, pas une preuve OEM contrôlée : elle doit être comparée à la page `Hoist/Jack` du Shop Manual récupéré sur Hyundai TechInfo avant de figer les positions ou les utiliser dans un modèle coté.
 
 Ces points sont des zones de support du véhicule par un cric ou un pont. **Ils ne sont pas les surfaces de prise en charge de notre robot**, qui doit soulever la voiture par ses roues. Ils restent néanmoins des repères utiles pour l'étude du soubassement et pour éviter les confusions.
 
