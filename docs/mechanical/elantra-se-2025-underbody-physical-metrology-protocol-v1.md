@@ -60,7 +60,16 @@ Ne pas traiter les quatre points de calibration eux-mêmes comme preuve indépen
 
 Pour chaque composant, enregistrer les points/contours requis pour reconstruire une enveloppe conservative. Si une géométrie complète n'est pas mesurable, marquer la limite de visibilité et ne pas remplir le volume manquant par interpolation non contrôlée.
 
-## 5. Instrumentation et répétabilité
+## 5. Instrumentation, dimensions projetées/réelles et répétabilité
+
+Le manuel de service CN7 consulté (miroir secondaire, à confirmer dans TechInfo) distingue deux familles de cotes de carrosserie :
+
+- **Dimension projetée (`projected dimension`) :** projeter les points de mesure de la surface du véhicule sur les dimensions/plans de référence. Si la jauge permet d'ajuster la longueur des sondes, compenser la différence de hauteur entre les deux surfaces conformément à la procédure.
+- **Dimension réelle (`actual dimension`) :** distance linéaire réelle entre les deux points de mesure ; les sondes de la jauge doivent d'abord être réglées à la même longueur (`A = A'`).
+
+Le miroir de manuel indique que les mesures sont normalement réalisées avec une jauge de contrôle de carrosserie (`tracking gauge`), que les sondes et articulations doivent être sans jeu, que les mètres rubans doivent être exempts d'allongement, torsion ou courbure, et que le point de mesure se prend au centre du trou de référence.
+
+Pour notre dossier, **une cote projetée et une distance réelle sont deux caractéristiques distinctes** : ne jamais substituer l'une à l'autre, même si elles ont les mêmes deux points d'identification. Enregistrer le type de cote, les deux points/datum, les hauteurs de sondes, l'orientation et le schéma de la méthode. Les valeurs de cette procédure décrivent la méthode de carrosserie ; elles ne remplacent pas les datums 3D et les coordonnées du système robot.
 
 Choisir l'instrument adapté à la surface et à la précision réellement nécessaire :
 
@@ -70,7 +79,7 @@ Choisir l'instrument adapté à la surface et à la précision réellement néce
 - jauge d'épaisseur à ultrasons qualifiée uniquement si l'épaisseur est nécessaire et inaccessible, avec procédure et référence d'étalonnage adaptées ;
 - photographie quasi orthogonale et homographie seulement pour aider à cartographier le plan XY, jamais pour inventer la hauteur Z.
 
-Pour chaque caractéristique, conserver au minimum : trois observations indépendantes lorsque la méthode le permet, méthode, instrument/ID, résolution, référence d'étalonnage valable à la date, datum, incertitude élargie, opérateur, horodatage et références photo/scan/rapport.
+Pour chaque caractéristique, conserver au minimum : trois observations indépendantes lorsque la méthode le permet, méthode, instrument/ID, résolution, référence d'étalonnage valable à la date, datum, incertitude élargie, opérateur, horodatage et références photo/scan/rapport. Pour une jauge de carrosserie, enregistrer en plus l'identité de la jauge, la longueur/position des sondes, le contrôle du jeu libre, la configuration `A = A'` pour les distances réelles ou la compensation de hauteur pour les dimensions projetées, et le numéro du trou/point mesuré au centre.
 
 Une image calibrée au plan des roues subit encore de la parallaxe pour les composants à des hauteurs différentes. Elle peut aider au repérage XY mais ne remplace pas une acquisition 3D ou une cote OEM pour Z.
 
@@ -83,7 +92,23 @@ Une image calibrée au plan des roues subit encore de la parallaxe pour les comp
 - Ne pas appliquer de charge robot ou de charge d'essai sur les points de cric, longerons, bas de caisse ou pneus pendant cette campagne de relevé.
 - Consigner toute partie masquée ou inaccessible comme `NOT_MEASURED` et documenter la méthode supplémentaire nécessaire.
 
-## 7. Contrôle qualité et classification des preuves
+## 7. Identification des matériaux de carrosserie : classe ≠ propriété mécanique
+
+I-CAR indique qu'Hyundai fournit, dans les BRM spécifiques au véhicule, des illustrations couleur de construction des matériaux (`Body Construction`). I-CAR précise également qu'Hyundai ne publie pas dans ces informations les valeurs de résistance en MPa pour les aciers identifiés. Le BRM doit donc servir à identifier la famille/le type de matériau et sa localisation, pas à fabriquer une limite d'élasticité ou une résistance à la traction numérique.
+
+Pour chaque zone de carrosserie concernée, enregistrer séparément :
+
+1. référence et révision du BRM applicable au VIN/build ;
+2. extrait de la carte couleur avec sa légende, le repère de la pièce et le nom du type de matériau tel que donné par Hyundai ;
+3. épaisseur mesurée ou cote OEM explicite, avec emplacement et méthode ;
+4. revêtement/traitement et assemblage/jointage, uniquement si la source les identifie ;
+5. propriétés mécaniques numériques uniquement si une source traçable les fournit pour le matériau exact.
+
+Ne pas assimiler `mild steel`, `HSS` ou `UHSS` à une nuance telle que S235/S355, ni leur affecter un MPa par estimation, couleur, aimant ou apparence. Si le BRM ne donne qu'une famille de matériau, noter la famille et maintenir les résistances numériques à `UNKNOWN`. Pour un calcul, il faudra un dossier matériau traçable applicable à la pièce exacte, ou une méthode d'identification/qualification approuvée par l'autorité d'ingénierie ; la dureté seule ou une conversion générique ne suffit pas à établir des admissibles de conception.
+
+La déclaration Hyundai sur l'utilisation de chaleur pendant la réparation (30 janvier 2025) distingue les aciers doux/HSS des UHSS et renvoie au BRM pour identifier leur localisation. Ces restrictions sont des règles de réparation après dommage, **pas** des propriétés de résistance ou des autorisations de conception, de fixation, de soudage ou de modification pour nos robots.
+
+## 8. Contrôle qualité et classification des preuves
 
 Chaque mesure doit être classée :
 
@@ -97,7 +122,7 @@ La validation de structure de fichier ne prouve pas l'exactitude physique. Une r
 
 Aucune géométrie mesurée n'est copiée dans le modèle maître avant que le dossier soit complet et accepté. Les zones inconnues restent des zones d'exclusion prudentes, pas des espaces libres.
 
-## 8. Usage de l'outil photo déjà présent dans le dépôt
+## 9. Usage de l'outil photo déjà présent dans le dépôt
 
 `cad/vehicle/tools/underbody_photo_calibrator.py` utilise les quatre centres de roues et les dimensions de référence (empattement et voies) pour rectifier une photographie en carte XY approximative. Le script documente lui-même les limites suivantes :
 
@@ -108,7 +133,7 @@ Aucune géométrie mesurée n'est copiée dans le modèle maître avant que le d
 
 Cet outil peut être conservé pour indexer les composants et préparer une carte XY de revue. Son résultat ne peut pas être classé `PHYSICAL_MEASUREMENT_REVIEW_PENDING` pour une hauteur, une épaisseur ou une surface de contact.
 
-## 9. Livrables attendus
+## 10. Livrables attendus
 
 1. Dossier d'identité véhicule/configuration et état de mesure.
 2. Carte de repère physique et rapport d'enregistrement.
@@ -118,6 +143,6 @@ Cet outil peut être conservé pour indexer les composants et préparer une cart
 6. Rapport de qualité et liste des zones non observées.
 7. Enveloppe CAO dérivée, versionnée séparément, après revue ; scène source conservée inchangée.
 
-## 10. État
+## 11. État
 
 Ce protocole est une procédure de collecte, pas une mesure. Aucune nouvelle coordonnée XYZ, hauteur locale, épaisseur, masse ou capacité n'est fournie. `VEH-04` reste `BLOCKED` jusqu'à la réception et à l'acceptation de preuves adaptées au véhicule exact.

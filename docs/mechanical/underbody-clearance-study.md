@@ -542,3 +542,11 @@ Ajouter aux volumes d'exclusion qualitatifs les zones de service et d'accès du 
 ### Limites et statuts
 
 Aucune coordonnée de pièce, hauteur locale, épaisseur, nuance matière ou charge admissible n'a été ajoutée à la scène. Le manuel de service miroir n'est pas l'exemplaire OEM authentifié. `VEH-04`, `ROB-02`, `MOB-01`, `MET-001` à `MET-004` et `LOAD-003` conservent leurs états bloqués/manquants existants.
+
+## 21. Complément — métrologie carrosserie et preuve matériau (1 janvier 2027)
+
+Les pages de service CN7 indexées distinguent les dimensions projetées des distances linéaires réelles entre points. Elles décrivent l'emploi d'une `tracking gauge`, le contrôle du jeu des sondes, la mise à longueur égale des sondes pour les distances réelles et la mesure au centre du trou. Le protocole spécifique du projet enregistre désormais le type de dimension, les points/datum, les sondes, la compensation de hauteur et les incertitudes sans confondre ces cotes de carrosserie avec des coordonnées XYZ complètes. Source secondaire à confirmer dans TechInfo : https://www.helantra7.com/hyundai_elantra_cn7_general_service_information_general_information-3275.html.
+
+I-CAR rapporte que Hyundai représente les familles de matériaux dans les Body Repair Manuals par des illustrations codées en couleur, mais ne publie pas de valeurs MPa correspondantes dans cette documentation. Les classes `mild steel`, HSS et UHSS ne donnent donc pas, à elles seules, une nuance ni une limite d'élasticité/traction exploitable pour le calcul. Voir https://rts.i-car.com/crn-1667.html. La position Hyundai du 30 janvier 2025 sur la réparation thermique établit des restrictions de réparation différentes pour les aciers HSS et UHSS, mais ne fournit pas leurs propriétés de conception : https://rts.i-car.com/images/pdf/oem-info/hyundai/position-statements/77401.pdf.
+
+**Conséquence :** la carte de matériaux du BRM aidera à identifier les zones de carrosserie, mais chaque propriété mécanique numérique utilisée pour dimensionner le robot doit provenir d'une preuve traçable du matériau exact et être examinée indépendamment. Aucun MPa, épaisseur ou grade n'est ajouté au modèle à partir d'une couleur ou d'une famille générique.

@@ -167,3 +167,37 @@ Ce résultat constitue uniquement une piste d'acquisition. Le vendeur n'est pas 
 Un PDF ancien intitulé « Hyundai Elantra Body Repair Manual » a également été trouvé en accès public avec des tableaux de dimensions sous caisse. Il concerne une génération Elantra antérieure (HD, millésime 2007 environ), pas la CN7 2025. Ses cotes ne doivent pas être copiées ni transposées au véhicule actuel : https://www.mrc.com.my/assets/images/download/training/material/qap2/repair_manual/Hyundai_Elantra_Body_Repair_Manual.pdf
 
 Cette exclusion est importante : un document contenant des tableaux de dimensions sous caisse n'est pertinent que si son code de carrosserie, son marché, sa variante et sa période de production correspondent exactement au véhicule cible.
+
+## 9. Dimensions de carrosserie : mesures projetées et mesures réelles
+
+La rubrique `General Service Information > Measuring Body Dimensions` du miroir CN7 décrit explicitement deux types de mesures :
+
+- `Projected Dimensions` : les points sur la surface du véhicule sont projetés sur les dimensions de référence. Si la longueur des sondes de la jauge est réglable, l'une d'elles est prolongée pour compenser la différence de hauteur entre surfaces.
+- `Measuring Actual Dimensions` : distance linéaire réelle entre les points. Les deux sondes sont d'abord réglées à la même longueur (`A = A'`).
+
+La procédure précise en outre :
+- les mesures sont normalement réalisées avec une jauge de contrôle de carrosserie (`tracking gauge`) ;
+- un mètre ruban doit être vérifié contre allongement, torsion et flexion ;
+- les sondes et la jauge doivent être sans jeu libre ;
+- un point de mesure doit être pris au centre du trou.
+
+Source secondaire consultée : https://www.helantra7.com/hyundai_elantra_cn7_general_service_information_general_information-3275.html ; pages 2025 SE indexées :
+- https://lemon-manuals.org.ua/Hyundai/2025/Elantra%20SE/Repair%20and%20Diagnosis%20%28Single%20Page%29/General%20Information/Towing/General%20Information%20%28Except%20HEV%29/General%20Service%20Information/General%20Information/General%20Service%20Information/Measuring%20Body%20Dimensions/
+- https://lemon-manuals.org.ua/Hyundai/2025/Elantra%20SE/Repair%20and%20Diagnosis%20%28Single%20Page%29/General%20Information/OEM%20General%20Information/General%20Information%20%28Except%20HEV%29/General%20Service%20Information/General%20Information/General%20Service%20Information/Projected%20Dimensions/
+- https://lemon-manuals.org.ua/Hyundai/2025/Elantra%20SE/Repair%20and%20Diagnosis%20%28Single%20Page%29/General%20Information/Towing/General%20Information%20%28Except%20HEV%29/General%20Service%20Information/General%20Information/General%20Service%20Information/Measuring%20Actual%20Dimensions/
+
+**Application au projet :** toute mesure de réparation de carrosserie reprise dans notre registre doit porter un champ `dimension_type` valant `PROJECTED` ou `ACTUAL_LINEAR`. Les deux ne sont pas interchangeables. Pour les mesures 3D de passage du robot, conserver également le repère véhicule, les coordonnées XYZ et les incertitudes ; la méthode de contrôle de carrosserie ne suffit pas à elle seule à fournir le volume d'encombrement installé.
+
+## 10. Matériaux de carrosserie Hyundai — portée de la documentation
+
+I-CAR décrit l'information Hyundai disponible dans le BRM : les matériaux de construction sont représentés par des illustrations codées en couleur dans `Body Repair > Body Repair Manual > Body Construction`. I-CAR précise expressément que Hyundai ne publie pas de valeurs de résistance en MPa pour les aciers identifiés dans ces informations.
+
+Source : https://rts.i-car.com/crn-1667.html (publié le 20 octobre 2022, article indiqué comme validé en 2024).
+
+Un document de position Hyundai Motor America du 30 janvier 2025 précise les restrictions de réparation thermique : pour des éléments structurels en acier doux/HSS réparés à chaud, la zone doit ensuite être remplacée et ne peut pas être réutilisée ; aucune chaleur n'est permise pour les éléments structurels UHSS ; les éléments UHSS endommagés doivent être remplacés aux jonctions usine. Il renvoie au BRM applicable pour localiser les types d'acier et les procédures.
+
+Source PDF : https://rts.i-car.com/images/pdf/oem-info/hyundai/position-statements/77401.pdf
+
+### Limite essentielle pour notre ingénierie
+
+La carte couleur peut nous aider à savoir où se trouvent les familles de matériaux dans la carrosserie, mais elle ne fournit pas à elle seule `yield_strength_MPa`, `ultimate_tensile_strength_MPa`, module, allongement, épaisseur garantie ou admissible de conception. Ne pas convertir une désignation de famille (mild steel/HSS/UHSS) en nuance ou résistance numérique. Les propriétés mécaniques utilisables dans les calculs exigent une source traçable pour le matériau exact et une revue d'ingénierie. Les consignes de réparation thermique ne sont pas une approbation de soudage, perçage ou fixation du robot.
