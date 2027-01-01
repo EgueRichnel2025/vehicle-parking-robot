@@ -57,3 +57,15 @@ Le registre de politiques `simulation/experiments/scenes/cad_gltf_source_frame_p
 Tous les STL temporaires passent donc à un repère commun en mètres avant compilation ; l'échelle MJCF devient `1 1 1`. Les nouveaux assets inconnus échouent volontairement avec une erreur de provenance au lieu de recevoir une unité inférée depuis leur boîte englobante. Les sources glTF/GLB restent en lecture seule.
 
 Les dix tests autonomes de politique d'unité/repère et les contrôles VTK associés passent localement ; les 24 exports ont tous été importés/normalisés par VTK sans modifier les sources. Le workflow ajoute un job dédié `glTF/MuJoCo visual inventory` sous Python 3.14, qui installe explicitement les extras `dev` et `visualization` puis exécute les deux modules de test. Ce job compile effectivement les 24 exports par MuJoCo en tant que meshes visuels non collidables et vérifie les empreintes des sources. Le manifeste JSON versionné ci-dessus reste l'instantané historique 22/22 tant qu'il n'a pas été régénéré dans un environnement MuJoCo équipé ; il ne doit pas être interprété comme un résultat courant pour les 24 exports. `P0-04` demeure `PARTIAL`.
+
+
+## Conservation de la structure objet
+
+Le complément de compilation objet par objet et de correspondance nœud/matériau glTF est documenté dans [Conservation des objets de scène glTF dans MuJoCo — v1](cad-gltf-mujoco-scene-object-preservation-v1.md). Il conserve les identités et compile trois scènes multi-objets en géométries visuelles distinctes ; il ne qualifie toujours aucune collision ou dynamique.
+
+
+## Inventaire MuJoCo objet par objet — 1 janvier 2027
+
+Le second audit, distinct de l'inventaire à mesh fusionné, conserve les objets et leurs chemins/nœuds/maillages source : [Conservation des objets de scène glTF dans MuJoCo — v1](cad-gltf-mujoco-scene-object-preservation-v1.md). Sur les 24 exports glTF/GLB : **2 354 acteurs identifiés**, **2 351 surfaces triangulaires compilées séparément** en meshes/geoms/bodies visuels, et **3 primitives `LINES`** conservées en catalogue uniquement. Les 24 exports sont traités, sans échec, les hashes sont inchangés et toutes les boîtes englobantes par objet sont retrouvées à moins de 0,1 mm après reconstruction de la pose MuJoCo. Le delta maximum observé est `1,0972×10⁻⁷ m`. Aucun des geoms compilés n'est collidable.
+
+Le manifeste agrégé est `simulation/results/cad_gltf_mujoco_scene_object_inventory_v1/cad_gltf_mujoco_scene_object_inventory_v1.json`. Quatre aperçus RGB 1280×800 et leurs rapports d'objet se trouvent dans `simulation/results/cad_gltf_mujoco_scene_object_inventory_v1/previews/`. Les trois objets lignes n'ont ni rayon ni épaisseur dérivés : ils ne sont pas transformés en solides. Cette chaîne conserve des éléments visuels fixes uniquement ; elle ne valide pas une scène dynamique, un pipeline collision, des contacts ou un comportement physique. `P0-04` reste `PARTIAL`.
