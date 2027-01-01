@@ -26,16 +26,16 @@ Le générateur lit les métadonnées d'identité et de provenance du rapport so
 
 ## 3. Points d'audit à résoudre avant la campagne
 
-Le registre révèle des lacunes de traçabilité à traiter, sans les masquer :
+Le registre et la recherche complémentaire docs/project/research/elantra-underbody-source-reference-resolution-v1.md ont maintenant localisé les trois références de source manquantes. Le générateur les classe REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED : la référence documentaire existe, mais elle ne confirme ni la compatibilité VIN/build ni une géométrie installée. Aucune des trois n'a une autorité géométrique.
 
 | Point | Constat | Traitement |
 |---|---|---|
-| Sources d'identité | Trois clés mentionnées par les composants ne possèdent pas de fiche dans source_evidence du rapport : engine_room_under_cover_service_reference, exact_se_parts_catalog, rear_torsion_beam_service_reference. | Retrouver le document et son URL/révision exacte ou maintenir la référence explicitement non résolue. |
+| Sources d'identité | Trois clés initialement absentes du bloc source du rapport sont maintenant liées à des références documentaires secondaires ; le compteur de clés sans source retrouvée est à zéro, mais les trois références restent à portée limitée. | Garder l'applicabilité build à confirmer. Les deux caches latéraux sont annotés « Korea built, without N » ; la référence de traverse de torsion est un candidat pour Elantra à essieu torsion, pas une preuve pour le VIN exact. |
 | Photos non référencées | center_exhaust_pipe_rear, rear_muffler, rear_torsion_beam ne comportent pas de référence photo dans le rapport. | Identifier une preuve applicable, ou relever ces pièces en campagne sans prétendre qu'une photo actuelle les documente. |
 | Candidats de pièce absents | front_steering_rack, front_stabilizer_bar, front_engine_sump_guard n'ont aucun candidat de référence OEM enregistré. | Identifier la pièce exacte par build/VIN contrôlé ou conserver l'identité comme inconnue. |
 | Photos dans le sparse-checkout | Trois ressources image distinctes sont suivies dans Git mais ne sont pas matérialisées dans la copie de travail actuelle. | Récupérer les fichiers via le chemin contrôlé avant revue visuelle ; ne pas confondre non-matérialisation locale et absence du dépôt. |
 
-Les candidats OEM conservés par le registre gardent leur état de fitment original (variant_fitment_confirmed, plant_restriction_unresolved, emissions_option_unresolved, etc.). Un statut qui confirme une famille/variante ne prouve pas l'identité exacte du composant installé, sa géométrie ni ses coordonnées.
+Les candidats de pièce conservés par le registre gardent leur état de fitment original (variant_fitment_confirmed, plant_restriction_unresolved, emissions_option_unresolved, etc.). Un statut qui confirme une famille/variante ne prouve pas l'identité exacte du composant installé, sa géométrie ni ses coordonnées. Un SOURCE_RECORD_PRESENT ou REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED ne donne pas d'autorité géométrique.
 
 ## 4. Utilisation pendant le relevé
 
