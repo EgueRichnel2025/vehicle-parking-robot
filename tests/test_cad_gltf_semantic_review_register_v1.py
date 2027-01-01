@@ -80,7 +80,10 @@ def test_collision_flags_must_remain_explicit_false():
     blockers = validate_semantic_review_row(row)
     assert "COLLISION_QUALIFICATION_MUST_REMAIN_FALSE" in blockers
     assert "MUJOCO_COLLISION_MUST_REMAIN_DISABLED" in blockers
-    assert validate_semantic_review_row(_row(collision_qualified="unknown"))[0] == "COLLISION_QUALIFICATION_MUST_REMAIN_FALSE"
+    assert (
+        validate_semantic_review_row(_row(collision_qualified="unknown"))[0]
+        == "COLLISION_QUALIFICATION_MUST_REMAIN_FALSE"
+    )
 
 
 def test_completed_display_only_review_can_close_without_physical_dimensions():
@@ -109,7 +112,10 @@ def test_proxy_study_eligibility_requires_primary_source_and_primary_dimensions(
         dimension_evidence_status="VERIFIED_SECONDARY",
     )
     blockers = validate_semantic_review_row(row)
-    assert "PROXY_STUDY_ELIGIBILITY_REQUIRES:source_authority_status=PRIMARY_SOURCE_VERIFIED" in blockers
+    assert (
+        "PROXY_STUDY_ELIGIBILITY_REQUIRES:"
+        "source_authority_status=PRIMARY_SOURCE_VERIFIED"
+    ) in blockers
     assert "PROXY_STUDY_ELIGIBILITY_REQUIRES:dimension_evidence_status=VERIFIED_PRIMARY" in blockers
 
 
@@ -134,6 +140,7 @@ def test_audit_detects_duplicate_actor_identity():
     result = audit_semantic_review_register([row, dict(row)])
     assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
     assert result["duplicate_actor_identity_count"] == 1
+    assert result["blocker_row_count"] == 1
     assert any("DUPLICATE_ACTOR_IDENTITY" in item["blockers"] for item in result["blockers"])
 
 
@@ -164,10 +171,14 @@ def test_repository_queue_builds_complete_unreviewed_register(tmp_path):
     assert all(row["semantic_role"] == "UNCLASSIFIED" for row in rows)
     assert all(row["collision_qualified"] == "False" for row in rows)
     assert all(row["mujoco_collision_enabled"] == "False" for row in rows)
+    assert all(row["source_evidence_reference"] == "" for row in rows)
+    assert all(row["dimension_evidence_reference"] == "" for row in rows)
     audit = validate_semantic_review_register_file(register_path)
     assert audit["status"] == "SEMANTIC_REVIEW_REGISTER_AUDITED"
     assert audit["row_count"] == 2270
     assert audit["blocker_row_count"] == 0
+    assert audit["review_completion_percent"] == 0.0
+    assert audit["physical_boundary_confirmed_count"] == 0
 
 
 def test_generator_refuses_to_overwrite_existing_human_register(tmp_path):
@@ -192,6 +203,9 @@ def test_empty_register_is_not_a_successful_audit():
     result = audit_semantic_review_register([])
     assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
     assert result["blockers"][0]["blockers"] == ["REGISTER_HAS_NO_ROWS"]
+    assert result["blocker_counts"] == {"REGISTER_HAS_NO_ROWS": 1}
+    assert result["all_collision_qualification_false"] is False
+    assert result["all_mujoco_collision_disabled"] is False
 
 
 def test_completed_dimension_claim_requires_evidence_reference():
@@ -206,3 +220,129 @@ def test_completed_dimension_claim_requires_evidence_reference():
 def test_malformed_source_hash_fails_closed():
     blockers = validate_semantic_review_row(_row(source_sha256="z" * 64))
     assert "SOURCE_IDENTITY_INCOMPLETE" in blockers
+
+
+def test_unreviewed_row_rejects_any_semantic_field_change():
+    row = _row(
+        semantic_role="OEM_COMPONENT",
+        source_authority_status="PRIMARY_SOURCE_VERIFIED",
+        source_evidence_reference="docs/oem.pdf",
+        source_revision="rev-a",
+    )
+    blockers = validate_semantic_review_row(row)
+    assert "UNREVIEWED_ROW_HAS_NONDEFAULT_FIELD:semantic_role" in blockers
+    assert "UNREVIEWED_ROW_HAS_NONDEFAULT_FIELD:source_authority_status" in blockers
+
+
+def test_oem_component_requires_primary_source_authority():
+    row = _complete_display_only_row(
+        semantic_role="OEM_COMPONENT",
+        source_authority_status="SECONDARY_SOURCE_VERIFIED",
+        source_evidence_reference="catalogue.pdf#page=2",
+        source_revision="edition-4",
+    )
+    blockers = validate_semantic_review_row(row)
+    assert "OEM_COMPONENT_REQUIRES_PRIMARY_SOURCE_AUTHORITY" in blockers
+
+
+def test_design_geometry_requires_verified_authority():
+    row = _complete_display_only_row(
+        semantic_role="DERIVED_DESIGN_GEOMETRY",
+        source_authority_status="NOT_APPLICABLE",
+        source_evidence_reference="",
+        source_revision="",
+    )
+    blockers = validate_semantic_review_row(row)
+    assert "DESIGN_GEOMETRY_REQUIRES_VERIFIED_SOURCE_AUTHORITY" in blockers
+
+
+def test_physical_boundary_requires_primary_identity_and_dimension_evidence():
+    row = _proxy_study_eligible_row(
+        semantic_identity_status="AMBIGUOUS",
+        source_authority_status="SECONDARY_SOURCE_VERIFIED",
+        dimension_evidence_status="VERIFIED_SECONDARY",
+    )
+    blockers = validate_semantic_review_row(row)
+    assert "PHYSICAL_BOUNDARY_REQUIRES:semantic_identity_status=IDENTIFIED" in blockers
+    assert "PHYSICAL_BOUNDARY_REQUIRES:source_authority_status=PRIMARY_SOURCE_VERIFIED" in blockers
+    assert "PHYSICAL_BOUNDARY_REQUIRES:dimension_evidence_status=VERIFIED_PRIMARY" in blockers
+
+
+def test_display_only_geometry_cannot_be_relevant_for_physical_interaction():
+    row = _complete_display_only_row(interaction_relevance="RELEVANT")
+    assert (
+        "DISPLAY_ONLY_GEOMETRY_CANNOT_BE_PHYSICALLY_INTERACTION_RELEVANT"
+        in validate_semantic_review_row(row)
+    )
+
+
+def test_review_audit_reports_semantic_and_evidence_coverage_counters():
+    rows = [
+        _row(actor_id="7"),
+        _complete_display_only_row(actor_id="8"),
+        _proxy_study_eligible_row(actor_id="9"),
+    ]
+    result = audit_semantic_review_register(rows)
+    assert result["status"] == "SEMANTIC_REVIEW_REGISTER_AUDITED"
+    assert result["review_completion_percent"] == 66.67
+    assert result["source_asset_count"] == 1
+    assert result["semantic_identity_status_counts"]["IDENTIFIED"] == 2
+    assert result["semantic_identity_status_counts"]["UNVERIFIED"] == 1
+    assert result["source_evidence_reference_count"] == 1
+    assert result["dimension_evidence_reference_count"] == 1
+    assert result["physical_boundary_confirmed_count"] == 1
+    assert result["semantic_role_counts"]["UNCLASSIFIED"] == 1
+    assert result["semantic_role_counts"]["DISPLAY_ONLY"] == 1
+    assert result["semantic_role_counts"]["OEM_COMPONENT"] == 1
+    assert result["source_authority_status_counts"]["PRIMARY_SOURCE_VERIFIED"] == 1
+    assert result["geometry_scope_status_counts"]["PHYSICAL_BOUNDARY_CONFIRMED"] == 1
+    assert result["dimension_evidence_status_counts"]["VERIFIED_PRIMARY"] == 1
+    assert result["blocker_counts"] == {}
+
+
+
+def test_reference_only_role_cannot_be_eligible_for_proxy_study():
+    row = _proxy_study_eligible_row(semantic_role="REFERENCE_ONLY")
+    assert (
+        "PROXY_STUDY_REQUIRES_PHYSICAL_COMPONENT_OR_ENVELOPE_ROLE"
+        in validate_semantic_review_row(row)
+    )
+
+
+def test_display_only_role_cannot_claim_physical_boundary():
+    row = _proxy_study_eligible_row(semantic_role="DISPLAY_ONLY")
+    assert (
+        "PHYSICAL_BOUNDARY_CONFLICTS_WITH_NONPHYSICAL_SEMANTIC_ROLE"
+        in validate_semantic_review_row(row)
+    )
+
+
+def test_audit_blocker_histogram_includes_duplicate_identities():
+    row = _row(actor_id="11")
+    result = audit_semantic_review_register([row, dict(row)])
+    assert result["blocker_counts"]["DUPLICATE_ACTOR_IDENTITY"] == 1
+
+
+def test_display_only_complete_review_does_not_need_physical_boundary_evidence():
+    row = _complete_display_only_row(
+        geometry_scope_status="DISPLAY_GEOMETRY_ONLY",
+        dimension_evidence_status="NOT_REQUIRED",
+    )
+    assert validate_semantic_review_row(row) == []
+
+
+
+def test_audit_completion_percentage_counts_only_valid_completed_reviews():
+    valid = _complete_display_only_row(actor_id="20")
+    invalid = _complete_display_only_row(
+        actor_id="21",
+        semantic_role="OEM_COMPONENT",
+        source_authority_status="SECONDARY_SOURCE_VERIFIED",
+        source_evidence_reference="secondary-catalogue.pdf#page=2",
+        source_revision="edition-2",
+    )
+    result = audit_semantic_review_register([valid, invalid])
+    assert result["review_status_counts"]["REVIEWED_COMPLETE"] == 2
+    assert result["valid_reviewed_complete_count"] == 1
+    assert result["review_completion_percent"] == 50.0
+    assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
