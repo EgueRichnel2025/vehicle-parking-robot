@@ -1,0 +1,29 @@
+{
+  "schema_id": "load_003_mass_properties_capture_v1",
+  "schema_version": 1,
+  "record_status": "NOT_ESTABLISHED",
+  "authority": "MASS_PROPERTIES_EVIDENCE_CAPTURE_ONLY_NOT_DESIGN_AUTHORITY",
+  "required_entity_types": [
+    "vehicle",
+    "robot_system"
+  ],
+  "study_context": {
+    "scope_definition_ref": null,
+    "vehicle_build_id": null,
+    "vehicle_configuration_revision": null,
+    "robot_assembly_id": null,
+    "robot_assembly_revision": null,
+    "mission_or_load_state_scope_ref": null,
+    "coordinate_convention_ref": "docs/project/specifications/units-frames-and-naming-conventions-v1.md"
+  },
+  "records": [],
+  "capture_rules": [
+    "Create separate records for vehicle, robot system, individual robot platforms and combined vehicle-robot states when their properties are used.",
+    "Every CG coordinate must declare its frame, origin, axis convention and datum registration evidence; use metres and the controlled project axis convention.",
+    "Mass, each CG coordinate and their uncertainties must be sourced from an OEM build-specific report, a qualified measurement report or a qualified calculation report.",
+    "A complete mass distribution requires either a complete component mass ledger in one declared frame or a qualified distribution report with explicit scope and exclusions.",
+    "Do not infer vertical CG from static horizontal-plane weighing alone. LOAD-002 reactions require verified support coordinates and a qualified moment method to contribute to horizontal CG projection.",
+    "Do not enter illustrative or proxy values as measurements. Unknown uncertainty is not zero.",
+    "Each entity record requires independent qualified review. Completeness or review does not authorize sizing, FEA, fabrication or physical operation."
+  ]
+}
