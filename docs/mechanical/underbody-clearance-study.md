@@ -574,3 +574,9 @@ L'audit de provenance docs/project/research/elantra-underbody-source-reference-r
 Le catalogue des caches liste 84217-AA000 à gauche et 84227-AA000 à droite, mais les décrit « Korea built, without N » ; l'usine/VIN de l'exemplaire de référence n'est pas confirmé. 55101-AAHY0 reste un candidat de catalogue pour l'Elantra à essieu torsion, non une preuve du build exact. Le miroir de service CN7 aide à nommer les familles et les procédures, sans fournir de géométrie cotée.
 
 Bilan automatisé : zéro clé d'identité sans référence localisée, trois clés à applicabilité limitée. Cela ne résout aucune observation physique : les trois cibles sans photo référencée et les trois sans candidat OEM demeurent telles quelles. VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04/ROB-02/MOB-01 restent BLOCKED.
+
+## 25. Complément — candidats de pièces du train avant et cache inférieur (1 janvier 2027)
+
+La recherche de catalogues secondaires associée à la route Elantra SE 2025 2.0L a identifié les candidats `56531-AA000` (rack gear), `56500-AA000` (steering gear assembly) et `54810-AA000` (barre stabilisatrice avant, 2.0L sans suspension arrière multibras). Leurs sources, restrictions et limites VIN sont détaillées dans `docs/project/research/elantra-underbody-remaining-part-candidates-v1.md` et matérialisées dans le registre d'inspection. Ils ne prouvent pas les pièces installées sur un VIN exact et n'ajoutent aucune géométrie.
+
+La référence `29110-AA000` décrit un « Radiator Support Splash Shield / Under Cover » avant restreint à « Korea built ». Elle est enregistrée comme référence apparentée seulement, sans équivalence prouvée avec le `front_engine_sump_guard` hypothétique. Cette cible reste donc sans candidat OEM équivalent. Les 25 cibles demeurent non inspectées et sans autorité géométrique. VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04, ROB-02 et MOB-01 restent BLOCKED.

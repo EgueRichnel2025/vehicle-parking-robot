@@ -132,9 +132,12 @@ def test_missing_photo_and_part_references_are_reported_without_invention():
     assert set(data["summary"]["targets_without_photo_reference"]) == {
         "center_exhaust_pipe_rear", "rear_muffler", "rear_torsion_beam"
     }
-    assert set(data["summary"]["targets_without_oem_part_candidate"]) == {
-        "front_steering_rack", "front_stabilizer_bar", "front_engine_sump_guard"
-    }
+    assert data["summary"]["targets_without_oem_part_candidate"] == [
+        "front_engine_sump_guard"
+    ]
+    assert data["summary"]["targets_with_related_catalog_reference_only"] == [
+        "front_engine_sump_guard"
+    ]
 
 
 def test_part_candidates_retain_source_url_and_fitment_status():
@@ -144,6 +147,38 @@ def test_part_candidates_retain_source_url_and_fitment_status():
     assert candidate["part_number"] == "54500-AA100"
     assert candidate["fitment_status_from_source_report"] == "variant_fitment_confirmed"
     assert candidate["source_url"].startswith("https://")
+
+
+def test_secondary_catalog_part_candidates_keep_vin_and_geometry_limits():
+    data = register()
+    steering = next(t for t in data["targets"] if t["target_id"] == "front_steering_rack")
+    steering_parts = {part["part_number"]: part for part in steering["oem_part_candidates"]}
+    assert set(steering_parts) == {"56531-AA000", "56500-AA000"}
+    assert steering_parts["56531-AA000"]["candidate_status"] == "VARIANT_CANDIDATE_NOT_VIN_VERIFIED"
+    assert steering_parts["56531-AA000"]["exact_build_fitment_confirmed"] is False
+    assert steering_parts["56531-AA000"]["geometry_authority"] == "NONE"
+    assert "2.0L" in steering_parts["56531-AA000"]["fitment_statement"]
+
+    stabilizer = next(t for t in data["targets"] if t["target_id"] == "front_stabilizer_bar")
+    assert len(stabilizer["oem_part_candidates"]) == 1
+    bar = stabilizer["oem_part_candidates"][0]
+    assert bar["part_number"] == "54810-AA000"
+    assert "without multi-link rear suspension" in bar["fitment_statement"]
+    assert bar["exact_build_fitment_confirmed"] is False
+    assert bar["geometry_authority"] == "NONE"
+
+
+def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "front_engine_sump_guard")
+    assert target["oem_part_candidates"] == []
+    assert len(target["related_catalog_references"]) == 1
+    related = target["related_catalog_references"][0]
+    assert related["part_number"] == "29110-AA000"
+    assert related["reference_status"] == "RELATED_CATALOG_REFERENCE_NOT_EQUIVALENT_IDENTITY_UNCONFIRMED"
+    assert related["exact_build_fitment_confirmed"] is False
+    assert related["geometry_authority"] == "NONE"
+    assert "not identified as an oil-sump guard" in related["limitations"]
 
 
 def test_generator_is_deterministic_and_does_not_mutate_source():

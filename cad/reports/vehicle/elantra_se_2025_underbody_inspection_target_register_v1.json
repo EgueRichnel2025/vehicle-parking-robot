@@ -35,8 +35,9 @@
     ],
     "photo_refs_without_catalog_entry": [],
     "targets_without_oem_part_candidate": [
-      "front_steering_rack",
-      "front_stabilizer_bar",
+      "front_engine_sump_guard"
+    ],
+    "targets_with_related_catalog_reference_only": [
       "front_engine_sump_guard"
     ],
     "photo_refs_not_materialized_due_to_sparse_checkout": [
@@ -47,7 +48,8 @@
   },
   "interpretation": [
     "Component presence, exact variant and installed positions are not established by this register.",
-    "Part-number candidates retain the fitment status and URL recorded in the source report; they are not silently promoted to exact-build identity.",
+    "Part-number candidates retain their provenance and fitment limits; secondary dealer-catalog candidates are not silently promoted to exact-build identity.",
+    "Related catalog references are not counted as OEM part candidates when component equivalence is not established.",
     "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
     "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
     "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",
@@ -89,6 +91,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -187,6 +190,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -274,6 +278,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -341,6 +346,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -408,6 +414,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -477,7 +484,31 @@
       ],
       "unresolved_identity_source_keys": [],
       "scope_limited_identity_source_keys": [],
-      "oem_part_candidates": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "56531-AA000",
+          "catalog_name": "Rack And Pinion Rack Gear",
+          "fitment_statement": "Catalog row: Elantra 2.0L, without N / without N-Line; shown on the 2025 Elantra SE 2.0L L4 Gas-filtered steering catalog route.",
+          "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+          "candidate_status": "VARIANT_CANDIDATE_NOT_VIN_VERIFIED",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/steering--steering-gear-and-linkage",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "limitations": "The catalog labels this rack gear as included with the steering gear assembly and lists the 2.0L/non-N application. Its page still prompts the buyer to confirm fitment by vehicle/VIN. It is a secondary catalog record, not a VIN-specific Hyundai EPC extract or a dimensioned drawing."
+        },
+        {
+          "part_number": "56500-AA000",
+          "catalog_name": "Gear Assembly-Steering (Rack Assembly)",
+          "fitment_statement": "Catalog row: 2025 Elantra 2.0L MPI, without N / without N-Line; complete assembly.",
+          "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+          "candidate_status": "ASSEMBLY_CROSS_REFERENCE_NOT_VIN_VERIFIED",
+          "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/chassis/power_steering_gear_box.html",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "limitations": "The catalog distinguishes the DOHC-MPI assembly from the TCI/GDI candidate. This assembly reference supports the rack-gear candidate relationship only; it does not confirm the exact installed VIN/build or provide geometry."
+        }
+      ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -535,7 +566,20 @@
       ],
       "unresolved_identity_source_keys": [],
       "scope_limited_identity_source_keys": [],
-      "oem_part_candidates": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "54810-AA000",
+          "catalog_name": "Bar Assy-FR Stabilizer",
+          "fitment_statement": "Catalog row: 2025 Elantra SE 2.0L L4 Gas route; front position; without multi-link rear suspension; 2.0L.",
+          "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+          "candidate_status": "VARIANT_CANDIDATE_NOT_VIN_VERIFIED",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "limitations": "The listing states that brackets and bushings are included and differentiates the 2.0L/no-multi-link candidate from the 1.6L/multi-link candidate. Fitment still requires vehicle/VIN confirmation; the catalog is not an authenticated VIN-specific Hyundai EPC extract and supplies no installed geometry."
+        }
+      ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -602,6 +646,7 @@
           "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -668,6 +713,7 @@
           "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -734,6 +780,7 @@
           "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -800,6 +847,7 @@
           "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
@@ -884,6 +932,7 @@
           "source_url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -968,6 +1017,7 @@
           "source_url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1028,6 +1078,18 @@
         "engine_room_under_cover_service_reference"
       ],
       "oem_part_candidates": [],
+      "related_catalog_references": [
+        {
+          "part_number": "29110-AA000",
+          "catalog_name": "Radiator Support Splash Shield / Under Cover",
+          "reference_status": "RELATED_CATALOG_REFERENCE_NOT_EQUIVALENT_IDENTITY_UNCONFIRMED",
+          "fitment_statement": "2025 Elantra catalog row: front under cover; without N; Korea built.",
+          "source_url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--radiator-support?assembly=1",
+          "exact_build_fitment_confirmed": false,
+          "geometry_authority": "NONE",
+          "limitations": "This is cataloged as a front radiator-support splash shield/under cover, not identified as an oil-sump guard. The Korea-built restriction and unconfirmed vehicle assembly plant prevent an exact-build match. Keep it as a related lead, not an OEM part candidate for the hypothesized sump-guard target."
+        }
+      ],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1114,6 +1176,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1187,6 +1250,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1253,6 +1317,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1333,6 +1398,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1406,6 +1472,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1479,6 +1546,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [],
       "inspection_questions": [
         "Confirm exact exhaust/emissions variant and installed route.",
@@ -1524,6 +1592,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [],
       "inspection_questions": [
         "Confirm whether the canister is physically present and identify its exact variant/part.",
@@ -1569,6 +1638,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1635,6 +1705,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
@@ -1721,6 +1792,7 @@
           "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [
         {
           "repo_path": "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
@@ -1793,6 +1865,7 @@
           "source_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-torsion-axle-complete~55101-aahy0.html"
         }
       ],
+      "related_catalog_references": [],
       "photo_references": [],
       "inspection_questions": [
         "Identify the physical links, arms, stabilizer and joints individually.",

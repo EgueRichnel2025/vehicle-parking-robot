@@ -95,6 +95,102 @@ SOURCE_REFERENCE_CATALOG = {
 }
 
 
+# Secondary dealer-catalog references discovered after the first register audit.
+# These are traceable candidates, not VIN-confirmed installed parts or geometry.
+PART_REFERENCE_CATALOG = {
+    "front_steering_rack": [
+        {
+            "part_number": "56531-AA000",
+            "catalog_name": "Rack And Pinion Rack Gear",
+            "fitment_statement": (
+                "Catalog row: Elantra 2.0L, without N / without N-Line; shown on the "
+                "2025 Elantra SE 2.0L L4 Gas-filtered steering catalog route."
+            ),
+            "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+            "candidate_status": "VARIANT_CANDIDATE_NOT_VIN_VERIFIED",
+            "source_url": (
+                "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+                "steering--steering-gear-and-linkage"
+            ),
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+            "limitations": (
+                "The catalog labels this rack gear as included with the steering gear assembly "
+                "and lists the 2.0L/non-N application. Its page still prompts the buyer to confirm "
+                "fitment by vehicle/VIN. It is a secondary catalog record, not a VIN-specific "
+                "Hyundai EPC extract or a dimensioned drawing."
+            ),
+        },
+        {
+            "part_number": "56500-AA000",
+            "catalog_name": "Gear Assembly-Steering (Rack Assembly)",
+            "fitment_statement": (
+                "Catalog row: 2025 Elantra 2.0L MPI, without N / without N-Line; complete assembly."
+            ),
+            "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+            "candidate_status": "ASSEMBLY_CROSS_REFERENCE_NOT_VIN_VERIFIED",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/chassis/power_steering_gear_box.html",
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+            "limitations": (
+                "The catalog distinguishes the DOHC-MPI assembly from the TCI/GDI candidate. "
+                "This assembly reference supports the rack-gear candidate relationship only; "
+                "it does not confirm the exact installed VIN/build or provide geometry."
+            ),
+        },
+    ],
+    "front_stabilizer_bar": [
+        {
+            "part_number": "54810-AA000",
+            "catalog_name": "Bar Assy-FR Stabilizer",
+            "fitment_statement": (
+                "Catalog row: 2025 Elantra SE 2.0L L4 Gas route; front position; without "
+                "multi-link rear suspension; 2.0L."
+            ),
+            "candidate_provenance": "SECONDARY_DEALER_PARTS_CATALOG",
+            "candidate_status": "VARIANT_CANDIDATE_NOT_VIN_VERIFIED",
+            "source_url": (
+                "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+                "suspension--front-suspension"
+            ),
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+            "limitations": (
+                "The listing states that brackets and bushings are included and differentiates "
+                "the 2.0L/no-multi-link candidate from the 1.6L/multi-link candidate. Fitment "
+                "still requires vehicle/VIN confirmation; the catalog is not an authenticated "
+                "VIN-specific Hyundai EPC extract and supplies no installed geometry."
+            ),
+        },
+    ],
+}
+
+RELATED_PART_REFERENCE_CATALOG = {
+    "front_engine_sump_guard": [
+        {
+            "part_number": "29110-AA000",
+            "catalog_name": "Radiator Support Splash Shield / Under Cover",
+            "reference_status": "RELATED_CATALOG_REFERENCE_NOT_EQUIVALENT_IDENTITY_UNCONFIRMED",
+            "fitment_statement": (
+                "2025 Elantra catalog row: front under cover; without N; Korea built."
+            ),
+            "source_url": (
+                "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+                "body--radiator-support?assembly=1"
+            ),
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+            "limitations": (
+                "This is cataloged as a front radiator-support splash shield/under cover, not "
+                "identified as an oil-sump guard. The Korea-built restriction and unconfirmed "
+                "vehicle assembly plant prevent an exact-build match. Keep it as a related lead, "
+                "not an OEM part candidate for the hypothesized sump-guard target."
+            ),
+        },
+    ],
+}
+
+
 KIND_QUESTIONS = {
     "subframe": [
         "Confirm physical presence and exact installed part/build identity.",
@@ -244,6 +340,11 @@ def build_register(
                 "source_url": part.get("source"),
             })
 
+        catalog_candidates = [dict(item) for item in PART_REFERENCE_CATALOG.get(component["id"], [])]
+        related_catalog_references = [
+            dict(item) for item in RELATED_PART_REFERENCE_CATALOG.get(component["id"], [])
+        ]
+
         targets.append({
             "target_id": component["id"],
             "component_family": component.get("kind"),
@@ -266,7 +367,8 @@ def build_register(
                 key for key in identity_keys
                 if key in SOURCE_REFERENCE_CATALOG
             ],
-            "oem_part_candidates": part_candidates,
+            "oem_part_candidates": part_candidates + catalog_candidates,
+            "related_catalog_references": related_catalog_references,
             "photo_references": photos,
             "inspection_questions": KIND_QUESTIONS.get(component.get("kind"), [
                 "Confirm physical presence and exact installed identity/variant.",
@@ -296,6 +398,10 @@ def build_register(
         if photo["catalog_status"] != "CATALOG_ENTRY_PRESENT"
     })
     no_part = [target["target_id"] for target in targets if not target["oem_part_candidates"]]
+    related_only = [
+        target["target_id"] for target in targets
+        if target["related_catalog_references"] and not target["oem_part_candidates"]
+    ]
 
     return {
         "schema_id": "elantra_se_2025_underbody_inspection_target_register_v1",
@@ -320,6 +426,7 @@ def build_register(
             "targets_without_photo_reference": no_photo,
             "photo_refs_without_catalog_entry": photo_without_catalog,
             "targets_without_oem_part_candidate": no_part,
+            "targets_with_related_catalog_reference_only": related_only,
             "photo_refs_not_materialized_due_to_sparse_checkout": sorted({
                 photo["repo_path"]
                 for target in targets for photo in target["photo_references"]
@@ -329,7 +436,8 @@ def build_register(
         },
         "interpretation": [
             "Component presence, exact variant and installed positions are not established by this register.",
-            "Part-number candidates retain the fitment status and URL recorded in the source report; they are not silently promoted to exact-build identity.",
+            "Part-number candidates retain their provenance and fitment limits; secondary dealer-catalog candidates are not silently promoted to exact-build identity.",
+            "Related catalog references are not counted as OEM part candidates when component equivalence is not established.",
             "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
             "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
             "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",
