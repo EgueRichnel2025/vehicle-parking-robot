@@ -242,6 +242,33 @@ RELATED_PART_REFERENCE_CATALOG = {
             "part_detail_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-protector~21591-2j000.html",
             "part_detail_fitment": "2021-2026 Hyundai Elantra, DOHC - MPI; vehicle selection required to confirm exact fit.",
             "catalog_group_context": "Belt Cover & Oil Pan; four diagrams are listed, including 2.0L - NU PE variants.",
+            "exploded_diagram_reference": {
+                "source_page_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-protector~21591-2j000.html",
+                "diagram_image_url": "https://www.hyundaipartsdeal.com/resources/encry/diagram/hpd/2025/large/2fead23d7ecef0add3f4f544ea193342/7f9f7cf685dd398dd450339bffa1d67d.png",
+                "source_type": "SECONDARY_DEALER_CATALOG_EXPLODED_DIAGRAM",
+                "callout_code": "21097",
+                "corresponding_part_number": "21591-2J000",
+                "depicted_context": (
+                    "The callout 21097 is shown as a separate component in the same exploded-diagram panel "
+                    "as the 21510 engine oil-pan assembly."
+                ),
+                "visual_review_status": "REVIEWED_AS_EXPLODED_DIAGRAM_ONLY",
+                "supports": (
+                    "The catalog illustration visually associates a distinct Protector callout with the "
+                    "Belt Cover & Oil Pan exploded assembly; it does not establish the installed position "
+                    "or the exact component that the protector shields."
+                ),
+                "limitations": (
+                    "Exploded parts diagram, not an installed-view photograph or dimensioned engineering drawing. "
+                    "Callout placement is not an installation coordinate, scale, clearance, mounting-point, "
+                    "material, thickness, or functional specification. The diagram is a secondary dealer-catalog "
+                    "asset; repository copy and public redistribution are not cleared."
+                ),
+                "repository_copy_created": False,
+                "public_redistribution": "NOT_CLEARED",
+                "metric_use": False,
+                "geometry_authority": "NONE",
+            },
             "contrast_part_reference": {
                 "part_number": "21591-2M800",
                 "catalog_name": "Protector",
