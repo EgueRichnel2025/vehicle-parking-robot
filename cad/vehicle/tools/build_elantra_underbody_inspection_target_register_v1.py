@@ -191,6 +191,166 @@ RELATED_PART_REFERENCE_CATALOG = {
 }
 
 
+EXTERNAL_VISUAL_REFERENCE_RIGHTS = {
+    "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+    "repository_copy_created": False,
+    "public_redistribution": "NOT_CLEARED",
+    "metric_use": False,
+    "geometry_authority": "NONE",
+}
+
+EXTERNAL_VISUAL_REFERENCE_CATALOG = {
+    "center_exhaust_pipe_rear": [
+        {
+            "reference_id": "copart_2025_elantra_se_undercarriage_listing",
+            "media_type": "auction_undercarriage_photo_listing",
+            "source_url": "https://www.copart.com/lot/70725496/Photos/clean-title-2025-hyundai-elantra-se-fl-miami-south",
+            "direct_media_url": None,
+            "vehicle_scope": "2025 Hyundai Elantra SE, US auction listing; lot-level vehicle identity only.",
+            "source_media_note": "Listing reports 36 photos, including one item categorized Undercarriage.",
+            "supports": "A potentially relevant underside photograph exists for the exact model year and SE trim listing.",
+            "target_visibility_status": "NOT_VISUALLY_VERIFIED_FOR_THIS_COMPONENT",
+            "visual_review_status": "LISTING_METADATA_ONLY",
+            "limitations": (
+                "The image page was not accessible for visual inspection in this research pass. "
+                "Its single Undercarriage item may not show the rear pipe segment or this target. "
+                "No VIN/build details are adopted from the listing, and no photo is downloaded."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+                "note": "Copart content is protected; the existing rights audit records no permission for reuse or redistribution. Keep as a link only unless an applicable written license is obtained.",
+            },
+        },
+        {
+            "reference_id": "hyundaipartsdeal_2025_elantra_exhaust_exploded_diagram",
+            "media_type": "exploded_parts_diagram",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "direct_media_url": "https://www.hyundaipartsdeal.com/resources/encry/diagram/hpd/2025/medium/e8e83136f2fb2112b0a2d0e60646a153/4f37f6dca68f56609a851130de50e17e.png",
+            "vehicle_scope": "2025 Hyundai Elantra Gas parts catalog; separate 2.0L NU PE diagram, with emissions/tail-trim variants in the listing.",
+            "source_media_note": "Exploded system diagram with front pipe, center assembly, rear muffler, hangers and heat protectors.",
+            "supports": "Qualitative separation and naming of exhaust-system assemblies, including the center assembly and rear muffler.",
+            "target_visibility_status": "ASSEMBLY_TOPOLOGY_ONLY",
+            "visual_review_status": "REVIEWED_AS_EXPLODED_DIAGRAM",
+            "limitations": (
+                "This is an exploded parts illustration, not an as-installed photograph or a dimensioned drawing. "
+                "It does not establish pipe routing, local height, clearances, support locations or exact-build fitment. "
+                "Part rows vary by emissions regulation and tail-trim option."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "note": "Third-party parts-catalog illustration; no redistribution permission is recorded. Retain citation/link only.",
+            },
+        },
+    ],
+    "rear_muffler": [
+        {
+            "reference_id": "copart_2025_elantra_se_undercarriage_listing",
+            "media_type": "auction_undercarriage_photo_listing",
+            "source_url": "https://www.copart.com/lot/70725496/Photos/clean-title-2025-hyundai-elantra-se-fl-miami-south",
+            "direct_media_url": None,
+            "vehicle_scope": "2025 Hyundai Elantra SE, US auction listing; lot-level vehicle identity only.",
+            "source_media_note": "Listing reports 36 photos, including one item categorized Undercarriage.",
+            "supports": "A potentially relevant underside photograph exists for the exact model year and SE trim listing.",
+            "target_visibility_status": "NOT_VISUALLY_VERIFIED_FOR_THIS_COMPONENT",
+            "visual_review_status": "LISTING_METADATA_ONLY",
+            "limitations": (
+                "The image page was not accessible for visual inspection in this research pass. "
+                "The single Undercarriage item may not show the rear muffler. No VIN/build details are adopted, "
+                "and no photo is downloaded."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+                "note": "Copart content is protected; the existing rights audit records no permission for reuse or redistribution. Keep as a link only unless an applicable written license is obtained.",
+            },
+        },
+        {
+            "reference_id": "hyundaipartsdeal_2025_elantra_exhaust_exploded_diagram",
+            "media_type": "exploded_parts_diagram",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "direct_media_url": "https://www.hyundaipartsdeal.com/resources/encry/diagram/hpd/2025/medium/e8e83136f2fb2112b0a2d0e60646a153/4f37f6dca68f56609a851130de50e17e.png",
+            "vehicle_scope": "2025 Hyundai Elantra Gas parts catalog; 2.0L NU PE DOHC-MPI row lists rear muffler 28710-AA600, with single-twin-tip note.",
+            "source_media_note": "Exploded system diagram shows the rear muffler canister and system relationships.",
+            "supports": "Qualitative part-family identification for the rear muffler assembly.",
+            "target_visibility_status": "ASSEMBLY_TOPOLOGY_ONLY",
+            "visual_review_status": "REVIEWED_AS_EXPLODED_DIAGRAM",
+            "limitations": (
+                "Not an installed photograph, dimensional drawing or VIN-specific EPC. The 2.0L DOHC-MPI "
+                "catalog row and tail-trim/emissions qualifiers remain conditional; 28710-AA600 is not "
+                "promoted beyond the source report's plant_restriction_unresolved status."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "note": "Third-party parts-catalog illustration; no redistribution permission is recorded. Retain citation/link only.",
+            },
+        },
+    ],
+    "rear_torsion_beam": [
+        {
+            "reference_id": "copart_2025_elantra_se_undercarriage_listing",
+            "media_type": "auction_undercarriage_photo_listing",
+            "source_url": "https://www.copart.com/lot/70725496/Photos/clean-title-2025-hyundai-elantra-se-fl-miami-south",
+            "direct_media_url": None,
+            "vehicle_scope": "2025 Hyundai Elantra SE, US auction listing; lot-level vehicle identity only.",
+            "source_media_note": "Listing reports 36 photos, including one item categorized Undercarriage.",
+            "supports": "Potential source for an in-situ underside photograph of the 2025 SE; target coverage is unknown.",
+            "target_visibility_status": "NOT_VISUALLY_VERIFIED_FOR_THIS_COMPONENT",
+            "visual_review_status": "LISTING_METADATA_ONLY",
+            "limitations": (
+                "The image page was not accessible for visual inspection in this research pass. "
+                "The single Undercarriage item may not show the rear axle beam. No VIN/build details are adopted, "
+                "and no photo is downloaded."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "rights_audit_ref": "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md",
+                "note": "Copart content is protected; the existing rights audit records no permission for reuse or redistribution. Keep as a link only unless an applicable written license is obtained.",
+            },
+        },
+        {
+            "reference_id": "cn7_rear_torsion_beam_service_location_illustration",
+            "media_type": "service_location_illustration",
+            "source_url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3484.html",
+            "direct_media_url": "https://www.helantra7.com/images/components_and_components_location-3484/3259/scnss10303d.webp",
+            "vehicle_scope": "Hyundai Elantra CN7 2021-2026 service-manual mirror; generic CN7 family reference.",
+            "source_media_note": "Service illustration labels rear torsion beam axle (1) and rear torsion beam chassis bracket (2).",
+            "supports": "Qualitative component naming and rear-axle topology only.",
+            "target_visibility_status": "TOPOLOGY_ONLY_NOT_AS_INSTALLED_PHOTO",
+            "visual_review_status": "REVIEWED_AS_SERVICE_ILLUSTRATION",
+            "limitations": (
+                "Third-party service-manual mirror, not an authenticated VIN-specific Hyundai TechInfo extract. "
+                "The illustration is not dimensioned and does not establish installed coordinates, section, "
+                "clearance, material, capacity or exact-build applicability."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "note": "Third-party service-manual illustration; no redistribution permission is recorded. Retain citation/link only.",
+            },
+        },
+        {
+            "reference_id": "ebay_2023_2026_elantra_removed_rear_axle_beam_gallery",
+            "media_type": "removed_component_photograph_listing",
+            "source_url": "https://www.ebay.com/itm/136945029898",
+            "direct_media_url": None,
+            "vehicle_scope": "Seller listing describes a 2023-2026 Hyundai Elantra rear axle beam assembly; seller description says removed from a 2024 Elantra.",
+            "source_media_note": "Search listing presents multiple photographs of the removed axle-beam assembly on a workshop floor.",
+            "supports": "Qualitative component-family appearance only; removed component, not installed underbody evidence.",
+            "target_visibility_status": "REMOVED_COMPONENT_NOT_INSTALLED",
+            "visual_review_status": "GALLERY_METADATA_ONLY",
+            "limitations": (
+                "Not an in-situ vehicle photograph. Exact donor trim/VIN, component fitment, authenticity and "
+                "image rights have not been independently verified. Do not use for installed geometry or dimensions."
+            ),
+            "rights": {
+                **EXTERNAL_VISUAL_REFERENCE_RIGHTS,
+                "note": "Seller/listing photographs; no redistribution permission is recorded. Retain listing link only.",
+            },
+        },
+    ],
+}
+
+
 KIND_QUESTIONS = {
     "subframe": [
         "Confirm physical presence and exact installed part/build identity.",
@@ -344,6 +504,9 @@ def build_register(
         related_catalog_references = [
             dict(item) for item in RELATED_PART_REFERENCE_CATALOG.get(component["id"], [])
         ]
+        external_visual_references = [
+            dict(item) for item in EXTERNAL_VISUAL_REFERENCE_CATALOG.get(component["id"], [])
+        ]
 
         targets.append({
             "target_id": component["id"],
@@ -369,6 +532,7 @@ def build_register(
             ],
             "oem_part_candidates": part_candidates + catalog_candidates,
             "related_catalog_references": related_catalog_references,
+            "external_visual_references": external_visual_references,
             "photo_references": photos,
             "inspection_questions": KIND_QUESTIONS.get(component.get("kind"), [
                 "Confirm physical presence and exact installed identity/variant.",
@@ -398,6 +562,9 @@ def build_register(
         if photo["catalog_status"] != "CATALOG_ENTRY_PRESENT"
     })
     no_part = [target["target_id"] for target in targets if not target["oem_part_candidates"]]
+    targets_with_external_visual_references = [
+        target["target_id"] for target in targets if target["external_visual_references"]
+    ]
     related_only = [
         target["target_id"] for target in targets
         if target["related_catalog_references"] and not target["oem_part_candidates"]
@@ -427,6 +594,7 @@ def build_register(
             "photo_refs_without_catalog_entry": photo_without_catalog,
             "targets_without_oem_part_candidate": no_part,
             "targets_with_related_catalog_reference_only": related_only,
+            "targets_with_external_visual_references": targets_with_external_visual_references,
             "photo_refs_not_materialized_due_to_sparse_checkout": sorted({
                 photo["repo_path"]
                 for target in targets for photo in target["photo_references"]
@@ -438,6 +606,7 @@ def build_register(
             "Component presence, exact variant and installed positions are not established by this register.",
             "Part-number candidates retain their provenance and fitment limits; secondary dealer-catalog candidates are not silently promoted to exact-build identity.",
             "Related catalog references are not counted as OEM part candidates when component equivalence is not established.",
+            "External visual references are source links only; they do not count as repository photo references or physical inspection evidence.",
             "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
             "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
             "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",
