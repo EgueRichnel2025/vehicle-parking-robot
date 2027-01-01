@@ -103,3 +103,10 @@ Hyundai USA indique pour l'Elantra SE 2025 une suspension avant MacPherson avec 
 La famille de suspension avant est donc confirmée pour la finition publiée SE ; `54810-AA000` reste un candidat catalogue, non une pièce identifiée sur le véhicule physique. Le VIN, l'usine, la date de production, la supersession et l'installation réelle ne sont pas confirmés. La référence ne fournit ni géométrie installée, ni coordonnées, ni dimensions, ni matière, ni capacité structurale. `front_stabilizer_bar` reste `NOT_INSPECTED`, avec `geometry_authority=NONE` et sans mesure physique nouvelle. Aucune autorité de contact, support, levage ou dégagement n'est ajoutée.
 
 Détails et limites : `docs/project/research/elantra-se-2025-front-suspension-configuration-crosscheck-v1.md`.
+
+
+## 34. Complément — protecteur thermique du collecteur 2.0 MPI et variante avant (1 janvier 2027)
+
+Le catalogue 2025 Exhaust Components classe `28788-BY000` comme écran thermique avant pour 1.6L hybride, 1.6L turbo et 2.0L avec turbo ; il ne soutient donc pas cette référence pour la SE 2.0L atmosphérique. Un autre composant, `28525-2J300` (`Protector-Heat`, code 28525A), apparaît dans le diagramme du collecteur `2.0L - NU PE` et est associé à `2.0L - NU PE / DOHC - MPI / CVT 2WD`. La même ligne limite toutefois l'application à un groupe moteur ATKINSON, LEV-3 SULEV 30, étiquette Mexico type. Sa fiche produit détaillée mentionne les Elantra 2021–2026 DOHC-MPI mais demande la sélection du véhicule pour confirmer le fit exact.
+
+`28525-2J300` est donc ajouté à `front_heat_shield` sous `supplemental_catalog_evidence` uniquement. Il n'est pas promu comme pièce installée ni comme candidat équivalent à la cible : l'option d'émissions de la SE US et l'équivalence avec l'écran avant du rapport restent inconnues. Le candidat historique `28788-BY000` reste `not_supported_for_target_variant`. `front_heat_shield` demeure `NOT_INSPECTED`, `geometry_authority=NONE`, sans mesure ni cote nouvelle. Détails : `docs/project/research/elantra-front-exhaust-heat-protector-variant-crosscheck-v1.md`.
