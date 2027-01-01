@@ -248,6 +248,63 @@ def test_exhaust_exploded_diagram_does_not_establish_installed_pipe_or_muffler_g
         assert "drawing" in ref["limitations"]
 
 
+def test_center_exhaust_variant_catalog_evidence_preserves_option_uncertainty():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "center_exhaust_pipe_rear")
+    records = {r["part_number"]: r for r in target["supplemental_catalog_evidence"]}
+    assert set(records) == {"28600-AA600", "28650-AA600"}
+    assert "2.0L - NU PE / DOHC - MPI" in " ".join(records["28650-AA600"]["catalog_fit_notes"])
+    assert "LEV-3 SULEV 30" in records["28650-AA600"]["catalog_fit_notes"]
+    assert "without rear catalytic converter" in records["28650-AA600"]["corroborating_catalog_entry"]["description"]
+    assert "with rear catalytic converter" in records["28600-AA600"]["corroborating_catalog_entry"]["description"]
+    assert all(r["geometry_authority"] == "NONE" for r in records.values())
+    assert all(r["applicability_status"] == "SECONDARY_CATALOG_VARIANT_EVIDENCE_NOT_VIN_VERIFIED" for r in records.values())
+    assert target["variant_fitment_status_from_source_report"] == "emissions_option_unresolved"
+
+
+def test_rear_muffler_catalog_cross_check_does_not_clear_plant_or_vin_restriction():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "rear_muffler")
+    record = target["supplemental_catalog_evidence"][0]
+    assert record["part_number"] == "28710-AA600"
+    assert "2.0L - NU PE / DOHC - MPI" in " ".join(record["catalog_fit_notes"])
+    assert "single twin tip" in " ".join(record["catalog_fit_notes"])
+    assert "Korea built" in record["corroborating_catalog_entry"]["description"]
+    assert record["applicability_status"] == "VARIANT_CANDIDATE_PLANT_AND_VIN_UNRESOLVED"
+    assert record["geometry_authority"] == "NONE"
+    assert target["variant_fitment_status_from_source_report"] == "plant_restriction_unresolved"
+
+
+def test_center_and_rear_heat_shield_catalog_cross_checks_have_no_geometry_authority():
+    data = register()
+    expected = {
+        "center_heat_shield": ("28793-AA000", "2.0L without turbo, center"),
+        "rear_heat_shield": ("28795-AA000", "2.0L without turbo, rear"),
+    }
+    for target_id, (part_number, note) in expected.items():
+        target = next(t for t in data["targets"] if t["target_id"] == target_id)
+        record = target["supplemental_catalog_evidence"][0]
+        assert record["part_number"] == part_number
+        assert note in record["catalog_fit_notes"]
+        assert record["geometry_authority"] == "NONE"
+        assert record["applicability_status"] == "SUPPLEMENTAL_2L_NA_CATALOG_CROSS_CHECK_NOT_VIN_VERIFIED"
+
+
+def test_supplemental_catalog_evidence_is_separate_from_original_candidate_records():
+    data = register()
+    center = next(t for t in data["targets"] if t["target_id"] == "center_exhaust_pipe_rear")
+    original = {p["part_number"] for p in center["oem_part_candidates"]}
+    supplemental = {p["part_number"] for p in center["supplemental_catalog_evidence"]}
+    assert original == {"28600-AA600", "28650-AA600"}
+    assert supplemental == original
+    rear = next(t for t in data["targets"] if t["target_id"] == "rear_muffler")
+    assert rear["oem_part_candidates"][0]["fitment_status_from_source_report"] == "plant_restriction_unresolved"
+    assert rear["supplemental_catalog_evidence"][0]["geometry_authority"] == "NONE"
+    assert set(data["summary"]["targets_with_supplemental_catalog_evidence"]) == {
+        "center_exhaust_pipe_rear", "rear_muffler", "center_heat_shield", "rear_heat_shield"
+    }
+
+
 def test_generator_is_deterministic_and_does_not_mutate_source():
     original = SOURCE.read_bytes()
     a = MODULE.build_register(source_report(), set())

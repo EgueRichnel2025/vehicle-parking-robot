@@ -351,6 +351,114 @@ EXTERNAL_VISUAL_REFERENCE_CATALOG = {
 }
 
 
+EXHAUST_VARIANT_CATALOG_EVIDENCE = {
+    "center_exhaust_pipe_rear": [
+        {
+            "evidence_id": "hyundaipartsdeal_2025_28650_aa600_2l_nu_pe",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "diagram_family": "2025 Elantra Gas / 2.0L - NU PE",
+            "part_number": "28650-AA600",
+            "catalog_description": "Muffler Assy-Center",
+            "catalog_fit_notes": [
+                "LEV-3 SULEV 30",
+                "muffler tail trim - single twin tip",
+                "fitting vehicle options: 2.0L - NU PE / DOHC - MPI",
+            ],
+            "corroborating_catalog_entry": {
+                "source_url": "https://hyundai.oempartsonline.com/v/2025/hyundai/elantra/exhaust--exhaust-components",
+                "description": "Muffler & Pipe Assembly / Muffler; 2.0L without turbo; Elantra; without rear catalytic converter.",
+            },
+            "applicability_status": "SECONDARY_CATALOG_VARIANT_EVIDENCE_NOT_VIN_VERIFIED",
+            "geometry_authority": "NONE",
+            "limitations": (
+                "Catalog evidence narrows one 2.0L DOHC-MPI branch but does not verify the target VIN, "
+                "emissions certification label, installed rear-catalyst configuration or exact assembly. "
+                "The second catalog describes the same part number as a 2.0L assembly without rear catalytic "
+                "converter. No route, dimensions, position or local clearance is supplied."
+            ),
+        },
+        {
+            "evidence_id": "hyundaipartsdeal_2025_28600_aa600_2l_nu_pe",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "diagram_family": "2025 Elantra Gas / 2.0L - NU PE",
+            "part_number": "28600-AA600",
+            "catalog_description": "Muffler Complete-Center",
+            "catalog_fit_notes": [
+                "LEV-3 SULEV 30",
+                "muffler tail trim - single twin tip",
+                "fitting vehicle options: 2.0L - NU PE / DOHC - MPI",
+            ],
+            "corroborating_catalog_entry": {
+                "source_url": "https://hyundai.oempartsonline.com/v/2025/hyundai/elantra/exhaust--exhaust-components",
+                "description": "Muffler & Pipe Assembly / Center Muffler; 2.0L without turbo; Elantra; with rear catalytic converter.",
+            },
+            "applicability_status": "SECONDARY_CATALOG_VARIANT_EVIDENCE_NOT_VIN_VERIFIED",
+            "geometry_authority": "NONE",
+            "limitations": (
+                "Catalog evidence lists the 2.0L DOHC-MPI branch but does not verify the target VIN, "
+                "emissions certification label or installed rear-catalyst configuration. The second catalog "
+                "describes the same part number as an assembly with rear catalytic converter. No route, "
+                "dimensions, position or local clearance is supplied."
+            ),
+        },
+    ],
+    "rear_muffler": [
+        {
+            "evidence_id": "hyundaipartsdeal_2025_28710_aa600_2l_nu_pe",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "diagram_family": "2025 Elantra Gas / 2.0L - NU PE",
+            "part_number": "28710-AA600",
+            "catalog_description": "Muffler Assy-Rear",
+            "catalog_fit_notes": [
+                "muffler tail trim - single twin tip",
+                "fitting vehicle options: 2.0L - NU PE / DOHC - MPI",
+            ],
+            "corroborating_catalog_entry": {
+                "source_url": "https://hyundai.oempartsonline.com/v/2025/hyundai/elantra/exhaust--exhaust-components",
+                "description": "Rear Muffler; Elantra; Korea built; 2.0L without turbo.",
+            },
+            "applicability_status": "VARIANT_CANDIDATE_PLANT_AND_VIN_UNRESOLVED",
+            "geometry_authority": "NONE",
+            "limitations": (
+                "The 2.0L NU PE / DOHC-MPI and single-twin-tip listing is a more specific catalog cross-check, "
+                "but the second catalog restricts the part to Korea-built Elantra. The actual assembly plant, "
+                "VIN and installed tail-trim/emissions state remain unverified. No dimensions or installed "
+                "geometry are supplied. Preserve the source report's plant_restriction_unresolved state."
+            ),
+        },
+    ],
+    "center_heat_shield": [
+        {
+            "evidence_id": "hyundaipartsdeal_2025_28793_aa000_center_heat_shield",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "part_number": "28793-AA000",
+            "catalog_description": "Heat Shield",
+            "catalog_fit_notes": ["2.0L without turbo, center", "position: center rear"],
+            "applicability_status": "SUPPLEMENTAL_2L_NA_CATALOG_CROSS_CHECK_NOT_VIN_VERIFIED",
+            "geometry_authority": "NONE",
+            "limitations": "Parts-catalog naming/position only; not a dimensioned part drawing or as-installed geometry.",
+        },
+    ],
+    "rear_heat_shield": [
+        {
+            "evidence_id": "hyundaipartsdeal_2025_28795_aa000_rear_heat_shield",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/muffler_exhaust_pipe.html",
+            "part_number": "28795-AA000",
+            "catalog_description": "Heat Shield",
+            "catalog_fit_notes": ["2.0L without turbo, rear", "position: rear"],
+            "applicability_status": "SUPPLEMENTAL_2L_NA_CATALOG_CROSS_CHECK_NOT_VIN_VERIFIED",
+            "geometry_authority": "NONE",
+            "limitations": "Parts-catalog naming/position only; not a dimensioned part drawing or as-installed geometry.",
+        },
+    ],
+}
+
+
 KIND_QUESTIONS = {
     "subframe": [
         "Confirm physical presence and exact installed part/build identity.",
@@ -507,6 +615,9 @@ def build_register(
         external_visual_references = [
             dict(item) for item in EXTERNAL_VISUAL_REFERENCE_CATALOG.get(component["id"], [])
         ]
+        supplemental_catalog_evidence = [
+            dict(item) for item in EXHAUST_VARIANT_CATALOG_EVIDENCE.get(component["id"], [])
+        ]
 
         targets.append({
             "target_id": component["id"],
@@ -533,6 +644,7 @@ def build_register(
             "oem_part_candidates": part_candidates + catalog_candidates,
             "related_catalog_references": related_catalog_references,
             "external_visual_references": external_visual_references,
+            "supplemental_catalog_evidence": supplemental_catalog_evidence,
             "photo_references": photos,
             "inspection_questions": KIND_QUESTIONS.get(component.get("kind"), [
                 "Confirm physical presence and exact installed identity/variant.",
@@ -565,6 +677,9 @@ def build_register(
     targets_with_external_visual_references = [
         target["target_id"] for target in targets if target["external_visual_references"]
     ]
+    targets_with_supplemental_catalog_evidence = [
+        target["target_id"] for target in targets if target["supplemental_catalog_evidence"]
+    ]
     related_only = [
         target["target_id"] for target in targets
         if target["related_catalog_references"] and not target["oem_part_candidates"]
@@ -595,6 +710,7 @@ def build_register(
             "targets_without_oem_part_candidate": no_part,
             "targets_with_related_catalog_reference_only": related_only,
             "targets_with_external_visual_references": targets_with_external_visual_references,
+            "targets_with_supplemental_catalog_evidence": targets_with_supplemental_catalog_evidence,
             "photo_refs_not_materialized_due_to_sparse_checkout": sorted({
                 photo["repo_path"]
                 for target in targets for photo in target["photo_references"]
@@ -607,6 +723,7 @@ def build_register(
             "Part-number candidates retain their provenance and fitment limits; secondary dealer-catalog candidates are not silently promoted to exact-build identity.",
             "Related catalog references are not counted as OEM part candidates when component equivalence is not established.",
             "External visual references are source links only; they do not count as repository photo references or physical inspection evidence.",
+            "Supplemental catalog evidence refines variant descriptions only; it does not establish the VIN-installed part or any geometry.",
             "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
             "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
             "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",

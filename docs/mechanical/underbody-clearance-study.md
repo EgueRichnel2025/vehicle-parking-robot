@@ -588,3 +588,13 @@ Le registre de cibles porte désormais `external_visual_references` pour `center
 Les ressources sont des liens de provenance uniquement : droits de redistribution non établis, aucune copie dans le dépôt, aucun usage métrique et aucune autorité géométrique. Les trois cibles conservent `photo_references=[]`, `NOT_INSPECTED` et restent dans `targets_without_photo_reference`. Voir `docs/project/research/elantra-underbody-missing-visual-references-v1.md`.
 
 Le diagramme de pièces aide à distinguer les sous-ensembles d'échappement et leurs variantes d'émissions/embouts ; il ne définit aucune route, hauteur ou cote. L'illustration de traverse CN7 confirme les noms et la topologie, pas la géométrie installée. La spécification Hyundai SE 2025 corrobore l'architecture d'essieu de torsion, sans confirmer l'identité par VIN du candidat `55101-AAHY0`. Aucun statut mécanique n'est levé : VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04, ROB-02 et MOB-01 restent BLOCKED.
+
+## 27. Complément — recoupement des variantes de catalogue d'échappement 2.0L (1 janvier 2027)
+
+La revue croisée de la page HyundaiPartsDeal « 2025 Elantra Gas / 2.0L - NU PE » et d'OEM Parts Online permet d'enregistrer les mentions spécifiques suivantes : `28650-AA600` et `28600-AA600` sont catalogués comme ensembles centraux avec des notes différentes de sous-assemblage/catalyseur arrière ; le premier est décrit par un catalogue comme 2.0L NU PE DOHC-MPI / LEV-3 SULEV 30 / embout single twin tip, et le second est également listé sous ce moteur et ces notes par HyundaiPartsDeal. OEM Parts Online les distingue respectivement par « without rr catalytic converter » et « with rr catalytic converter ». Cette divergence de nomenclature doit rester explicite ; aucune option d'émissions n'est choisie.
+
+Pour le silencieux arrière, `28710-AA600` est décrit par HyundaiPartsDeal comme `Muffler Assy-Rear`, moteur 2.0L NU PE DOHC-MPI, embout single twin tip. OEM Parts Online conserve la restriction « Korea built, 2.0L without turbo ». Le candidat reste donc soumis à vérification de l'usine et du VIN, sans modifier `plant_restriction_unresolved`.
+
+Le même catalogue 2.0L sans turbo liste `28793-AA000` comme écran thermique central et `28795-AA000` comme écran thermique arrière. Ces mentions enrichissent la provenance mais ne sont pas des plans dimensionnés ou des preuves de montage. Les ajouts sont inscrits dans `supplemental_catalog_evidence` du registre, séparés des candidats d'origine et des références visuelles. Aucune géométrie ni mesure n'en découle.
+
+Sources et limites détaillées : `docs/project/research/elantra-exhaust-variant-catalog-crosscheck-v1.md`. VEH-02 reste PARTIAL ; VEH-001/002 restent MISSING ; VEH-04, ROB-02 et MOB-01 restent BLOCKED.
