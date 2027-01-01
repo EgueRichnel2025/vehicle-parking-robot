@@ -43,3 +43,17 @@ L'inventaire de disponibilité de compilation visuelle est couvert pour les 22 e
 ## Découverte dynamique des nouveaux exports — 28 décembre 2026
 
 Le nombre d'assets n'est pas une constante fonctionnelle du dépôt. Les assertions automatisées utilisent désormais le nombre réellement découvert, avec 22 comme seuil historique minimal, et continuent d'exiger la réussite de tous les imports/compilations et l'absence de modification des sources. Au contrôle suivant, un 23e fichier GLB était présent sous `cad/exports/vehicle/elantra_se_2025_body_coordinate_aligned_v2.glb` ; les deux inventaires ont alors détecté et traité les 23 fichiers présents. Ce GLB est encore non suivi par Git dans l'arbre de travail observé ; il n'est donc pas intégré au manifeste v1 versionné, qui reste un instantané 22/22. Relancer le générateur actualise le manifeste selon le contenu effectif de `cad/exports`.
+
+## Correction de provenance des unités et des repères — 1 janvier 2027
+
+L'audit initial appliquait `0.001` à chaque fichier. Cette règle était incorrecte pour les exports déjà normalisés en mètres et ne corrigeait pas les axes de plusieurs exports VTK historiques. La spécification glTF 2.0 fixe les distances linéaires en mètres et définit un repère droitier avec −X à droite, +Y en haut et +Z vers l’avant : [Khronos glTF 2.0 — Coordinate System and Units](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units).
+
+Le registre de politiques `simulation/experiments/scenes/cad_gltf_source_frame_policy_v1.py` traite explicitement les 24 exports actuellement présents :
+
+- 21 anciens exports VTK conservent les coordonnées projet X longitudinal, Y latéral, Z haut en millimètres. Ce sont des exports historiques non conformes à la convention d'unités/axes glTF ; ils sont identifiés par une liste d'autorisation explicite, puis convertis sans modifier les fichiers sources vers les mètres et le repère glTF standard.
+- `parking_robot_compact_v2_retracted_standard_pilot.gltf` contient déjà la conversion racine et ses métadonnées `asset.extras.coordinate_conversion`. Il n'est ni mis à l'échelle une seconde fois ni tourné une seconde fois.
+- Les deux GLB véhicule exportés par Blender sont déjà en mètres et +Y-haut, mais conservent l'avant projet sur +X après l'export `export_yup=True`. Une rotation documentée les replace dans le repère canonique glTF avec +Z avant ; aucune conversion d'unité n'est appliquée.
+
+Tous les STL temporaires passent donc à un repère commun en mètres avant compilation ; l'échelle MJCF devient `1 1 1`. Les nouveaux assets inconnus échouent volontairement avec une erreur de provenance au lieu de recevoir une unité inférée depuis leur boîte englobante. Les sources glTF/GLB restent en lecture seule.
+
+Les dix tests autonomes de politique d'unité/repère et les contrôles VTK associés passent localement ; les 24 exports ont tous été importés/normalisés par VTK sans modifier les sources. Le workflow ajoute un job dédié `glTF/MuJoCo visual inventory` sous Python 3.14, qui installe explicitement les extras `dev` et `visualization` puis exécute les deux modules de test. Ce job compile effectivement les 24 exports par MuJoCo en tant que meshes visuels non collidables et vérifie les empreintes des sources. Le manifeste JSON versionné ci-dessus reste l'instantané historique 22/22 tant qu'il n'a pas été régénéré dans un environnement MuJoCo équipé ; il ne doit pas être interprété comme un résultat courant pour les 24 exports. `P0-04` demeure `PARTIAL`.

@@ -56,3 +56,40 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+  gltf-mujoco-inventory:
+    name: glTF/MuJoCo visual inventory (Python 3.14)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MUJOCO_GL: egl
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install headless MuJoCo EGL system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglfw3
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install development, MuJoCo and VTK dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,visualization]"
+
+      - name: Check installed dependencies
+        run: python -m pip check
+
+      - name: Run source-frame and full glTF/MuJoCo inventory tests
+        run: >-
+          python -m pytest -q
+          tests/test_cad_gltf_source_frame_policy_v1.py
+          tests/test_cad_gltf_mujoco_compile_inventory_v1.py
