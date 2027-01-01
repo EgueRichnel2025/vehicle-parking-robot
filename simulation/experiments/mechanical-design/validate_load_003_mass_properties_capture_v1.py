@@ -52,11 +52,12 @@ def nonempty(value: object) -> bool:
 
 
 def finite(value: object) -> bool:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-    )
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, ValueError):
+        return False
 
 
 def positive(value: object) -> bool:
@@ -128,7 +129,7 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
     entity_type = record.get("entity_type")
     if not nonempty(record_id):
         issues.append(f"{prefix}.record_id: required")
-    if entity_type not in ALLOWED_ENTITY_TYPES:
+    if not isinstance(entity_type, str) or entity_type not in ALLOWED_ENTITY_TYPES:
         issues.append(f"{prefix}.entity_type: unsupported entity type")
     for field in (
         "entity_build_or_assembly_id",
@@ -190,7 +191,7 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
         source = {}
         issues.append(f"{prefix}.source: object required")
     method = source.get("method_type")
-    if method not in SOURCE_METHODS:
+    if not isinstance(method, str) or method not in SOURCE_METHODS:
         issues.append(f"{prefix}.source.method_type: unsupported evidence method")
     for field in (
         "method_description",
@@ -236,7 +237,10 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
     if distribution.get("status") != "complete":
         issues.append(f"{prefix}.mass_distribution.status: complete inventory or report required")
     distribution_method = distribution.get("method_type")
-    if distribution_method not in DISTRIBUTION_METHODS:
+    if (
+        not isinstance(distribution_method, str)
+        or distribution_method not in DISTRIBUTION_METHODS
+    ):
         issues.append(f"{prefix}.mass_distribution.method_type: unsupported method")
     for field in (
         "inventory_scope_ref",
@@ -264,6 +268,16 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
     elif distribution_method == "qualified_distribution_report":
         if not nonempty(distribution.get("distribution_report_ref")):
             issues.append(f"{prefix}.mass_distribution.distribution_report_ref: required")
+        if components:
+            component_ids: set[str] = set()
+            for component_index, component in enumerate(components):
+                component_prefix = f"{prefix}.mass_distribution.components[{component_index}]"
+                validate_component(component, component_prefix, frame_id, issues)
+                if isinstance(component, dict) and nonempty(component.get("component_id")):
+                    component_id = component["component_id"]
+                    if component_id in component_ids:
+                        issues.append(f"{component_prefix}.component_id: duplicate ID")
+                    component_ids.add(component_id)
 
     review = record.get("review")
     if not isinstance(review, dict):
@@ -302,7 +316,10 @@ def validate(data: object) -> dict:
     if (
         not isinstance(required_types, list)
         or not required_types
-        or not all(entity_type in ALLOWED_ENTITY_TYPES for entity_type in required_types)
+        or not all(
+            isinstance(entity_type, str) and entity_type in ALLOWED_ENTITY_TYPES
+            for entity_type in required_types
+        )
         or not REQUIRED_ENTITY_TYPES.issubset(set(required_types))
     ):
         issues.append("required_entity_types: must include vehicle and robot_system")
