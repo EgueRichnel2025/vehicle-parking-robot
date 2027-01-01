@@ -157,3 +157,13 @@ Aucune scène Blender, pièce CAO, enveloppe géométrique ou valeur de charge n
 - Front Lower Arm removal : https://lemon-manuals.org.ua/Hyundai/2025/Elantra%20SE/Repair%20and%20Diagnosis%20%28Single%20Page%29/Suspension/Front%20Suspension/Front%20Suspension%20System%20%28Except%20HEV%29/Front%20Lower%20Arm/Repair%20Procedures/Removal/
 
 Les pages du miroir secondaire doivent être confrontées au contenu téléchargé depuis Hyundai TechInfo avant toute acceptation comme référence OEM du véhicule.
+
+## 8. Recherche du BRM CN7 2021–2027 et exclusions
+
+Un catalogue commercial tiers présente un « Hyundai Elantra (CN7) 2021–2027 Body Repair Manual », annoncé à 277 pages en anglais, avec deux archives d'images/documentation distinguées 2021–2023 et 2024–2027. Le vendeur affirme que le contenu inclut dimensions de carrosserie, points de contrôle, matières, procédés de soudage et emplacements de mastics. La page affiche un prix de 35 USD : https://cargeometry.org/hyundai/1076-hyundai-elantra-cn7-20212027-body-repair-manual.html
+
+Ce résultat constitue uniquement une piste d'acquisition. Le vendeur n'est pas Hyundai, la provenance, l'intégrité, la révision, le marché, le VIN/build et les droits de redistribution du fichier ne sont pas établis par la page. Aucun fichier n'a été acheté ou téléchargé. **Ne pas utiliser ce listing comme preuve technique et ne pas le payer avant d'avoir vérifié la correspondance exacte avec le véhicule et la provenance du manuel.** Le canal de référence reste Hyundai TechInfo.
+
+Un PDF ancien intitulé « Hyundai Elantra Body Repair Manual » a également été trouvé en accès public avec des tableaux de dimensions sous caisse. Il concerne une génération Elantra antérieure (HD, millésime 2007 environ), pas la CN7 2025. Ses cotes ne doivent pas être copiées ni transposées au véhicule actuel : https://www.mrc.com.my/assets/images/download/training/material/qap2/repair_manual/Hyundai_Elantra_Body_Repair_Manual.pdf
+
+Cette exclusion est importante : un document contenant des tableaux de dimensions sous caisse n'est pertinent que si son code de carrosserie, son marché, sa variante et sa période de production correspondent exactement au véhicule cible.
