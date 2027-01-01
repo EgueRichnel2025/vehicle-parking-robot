@@ -24,6 +24,10 @@ def review(state="pending"):
             "review_date": "2027-01-01",
             "review_record_ref": "reviews/load-003-record.pdf",
         })
+    if state == "accepted":
+        data["checklist"] = {
+            field: True for field in MODULE.REVIEW_CHECKLIST_FIELDS
+        }
     return data
 
 
@@ -387,3 +391,26 @@ def test_robot_record_must_match_study_assembly_and_revision():
     assert result["status"] == "INCOMPLETE"
     assert any("does not match study robot assembly" in issue for issue in result["issues"])
     assert any("does not match study robot revision" in issue for issue in result["issues"])
+
+
+def test_acceptance_requires_all_independent_review_checklist_items():
+    data = complete_record()
+    data["records"][0]["review"] = review("accepted")
+    data["records"][0]["review"]["checklist"][
+        "mass_distribution_completeness_verified"
+    ] = False
+    result = MODULE.validate(data)
+    assert result["status"] == "INCOMPLETE"
+    assert any(
+        "mass_distribution_completeness_verified" in issue
+        for issue in result["issues"]
+    )
+
+
+def test_acceptance_without_review_checklist_is_rejected():
+    data = complete_record()
+    data["records"][0]["review"] = review("accepted")
+    data["records"][0]["review"].pop("checklist")
+    result = MODULE.validate(data)
+    assert result["status"] == "INCOMPLETE"
+    assert any("review.checklist: object required" in issue for issue in result["issues"])

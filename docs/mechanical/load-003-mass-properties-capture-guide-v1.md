@@ -74,7 +74,9 @@ Une liste partielle ou une maquette CAO sans masses sourcées ne constitue pas u
 
 ### Revue indépendante
 
-Pour accepter un enregistrement, régler `review.state` à `accepted` uniquement après vérification indépendante des sources, du build, de la révision, du repère, du calcul/méthode, de la distribution et des incertitudes. Enregistrer nom, qualification, organisme, date ISO et référence de revue. `pending` signifie que l'examen n'est pas terminé ; `rejected` bloque l'acceptation.
+Pour accepter un enregistrement, régler `review.state` à `accepted` uniquement après vérification indépendante des sources, du build, de la révision, du repère, du calcul/méthode, de la distribution et des incertitudes. Enregistrer nom, qualification, organisme, date ISO et référence de revue.
+
+L'acceptation exige également `review.checklist` avec chaque indicateur explicitement à `true` : identité/configuration, correspondance d'état, repère/datums, méthode/source, masse/incertitude, coordonnées et incertitudes CG par axe, complétude de distribution, exclusions, sensibilité et cohérence des périmètres `LOAD-001`/`LOAD-002`. Une case absente ou fausse bloque l'acceptation. `pending` signifie que l'examen n'est pas terminé ; `rejected` bloque l'acceptation.
 
 ## 4. Interprétation des sorties
 

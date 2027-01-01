@@ -61,6 +61,8 @@ Renseigner une incertitude de masse et une incertitude par axe de CG, en mètres
 
 Chaque enregistrement doit être revu indépendamment : identité et configuration, repère/datum, méthode, cohérence masse-distribution, exclusions, incertitude, correspondance des états et limites d'utilisation. Conserver nom, qualification, organisme, date ISO (`YYYY-MM-DD`) et référence du rapport d'acceptation.
 
+L'acceptation exige également `review.checklist` avec chaque indicateur explicitement à `true` : identité/configuration, correspondance d'état, repère/datums, méthode/source, masse/incertitude, coordonnées et incertitudes CG par axe, complétude de distribution, exclusions, sensibilité et cohérence des périmètres `LOAD-001`/`LOAD-002`. Une case absente ou fausse bloque l'acceptation.
+
 Même un dossier complet et accepté reste une preuve d'entrée : il n'approuve pas les combinaisons `LOAD-004`, les efforts aux interfaces, le dimensionnement des roues, la FEA, la fabrication ou l'exploitation physique.
 
 ## Livrables

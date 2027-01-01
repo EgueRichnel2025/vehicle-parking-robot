@@ -39,6 +39,18 @@ REVIEW_FIELDS = (
     "review_date",
     "review_record_ref",
 )
+REVIEW_CHECKLIST_FIELDS = (
+    "configuration_identity_verified",
+    "load_state_match_verified",
+    "coordinate_frame_and_datums_verified",
+    "source_method_and_report_verified",
+    "mass_value_and_uncertainty_verified",
+    "cg_coordinates_and_axis_uncertainties_verified",
+    "mass_distribution_completeness_verified",
+    "exclusions_and_unresolved_items_reviewed",
+    "uncertainty_and_sensitivity_reviewed",
+    "load_001_load_002_scope_consistency_reviewed",
+)
 COORDINATES = ("x_m", "y_m", "z_m")
 UNCERTAINTY_FIELDS = (
     "expanded_uncertainty_x_m",
@@ -148,18 +160,26 @@ def validate_record(
             issues.append(f"{prefix}.{field}: required")
     if entity_type == "vehicle":
         if record.get("entity_build_or_assembly_id") != study_context.get("vehicle_build_id"):
-            issues.append(f"{prefix}.entity_build_or_assembly_id: does not match study vehicle build")
+            issues.append(
+                f"{prefix}.entity_build_or_assembly_id: does not match study vehicle build"
+            )
         if record.get("configuration_revision") != study_context.get(
             "vehicle_configuration_revision"
         ):
-            issues.append(f"{prefix}.configuration_revision: does not match study vehicle revision")
+            issues.append(
+                f"{prefix}.configuration_revision: does not match study vehicle revision"
+            )
     elif entity_type == "robot_system":
         if record.get("entity_build_or_assembly_id") != study_context.get("robot_assembly_id"):
-            issues.append(f"{prefix}.entity_build_or_assembly_id: does not match study robot assembly")
+            issues.append(
+                f"{prefix}.entity_build_or_assembly_id: does not match study robot assembly"
+            )
         if record.get("configuration_revision") != study_context.get(
             "robot_assembly_revision"
         ):
-            issues.append(f"{prefix}.configuration_revision: does not match study robot revision")
+            issues.append(
+                f"{prefix}.configuration_revision: does not match study robot revision"
+            )
 
     frame = record.get("reference_frame")
     if not isinstance(frame, dict):
@@ -329,6 +349,16 @@ def validate_record(
             valid = valid_iso_date(value) if field == "review_date" else nonempty(value)
             if not valid:
                 issues.append(f"{prefix}.review.{field}: valid review record required")
+    if review_state == "accepted":
+        checklist = review.get("checklist")
+        if not isinstance(checklist, dict):
+            checklist = {}
+            issues.append(f"{prefix}.review.checklist: object required for acceptance")
+        for field in REVIEW_CHECKLIST_FIELDS:
+            if checklist.get(field) is not True:
+                issues.append(
+                    f"{prefix}.review.checklist.{field}: explicit true required for acceptance"
+                )
 
     record_has_issues = any(issue.startswith(prefix) for issue in issues)
     return entity_type if entity_type in ALLOWED_ENTITY_TYPES else None, (
