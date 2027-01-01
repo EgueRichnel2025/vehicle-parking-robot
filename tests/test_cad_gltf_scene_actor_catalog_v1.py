@@ -101,7 +101,8 @@ def test_scene_actor_manifest_records_display_appearance_and_transform():
     assert record["actor_id"] == 0
     assert len(record["source_world_matrix"]) == 4
     assert len(record["vtk_rgba"]) == 4
-    assert record["point_count"] > 0 and record["triangle_count"] > 0
+    assert record["point_count"] > 0 and record["polygon_count"] > 0
+    assert record["source_primitive_modes"] == [4]
     assert record["appearance_authority"] == "VTK_IMPORTED_DISPLAY_PROPERTY_ONLY_NOT_PBR_MATERIAL_PRESERVATION"
 
 
@@ -188,3 +189,46 @@ def test_all_current_exports_map_every_vtk_actor_to_one_glTF_source_node():
         assert all(item.polydata.GetNumberOfCells() > 0 for item in actors)
         total_actors += len(actors)
     assert total_actors == 2354
+
+
+def test_line_only_source_primitives_are_not_labelled_as_triangles_in_manifest():
+    source = ROOT / "cad/exports/vehicle/vehicle_underbody_clearance_scene_v0.gltf"
+    policy = resolve_source_frame_policy(source, ROOT)
+    actors, _ = import_scene_actor_catalog(
+        source, world_transform_matrix_column_major=policy["world_transform_matrix_column_major"]
+    )
+    line_actors = [item.to_manifest() for item in actors if item.source_materials[0]["mode"] == 1]
+    assert len(line_actors) == 3
+    assert all(item["cell_count"] == 1 for item in line_actors)
+    assert all(item["line_count"] == 1 and item["polygon_count"] == 0 for item in line_actors)
+    assert all(item["source_primitive_modes"] == [1] for item in line_actors)
+    assert all("triangle_count" not in item for item in line_actors)
+
+
+def test_complete_scene_actor_catalog_manifest_preserves_all_source_objects(tmp_path):
+    import json
+
+    from simulation.experiments.scenes.audit_cad_gltf_scene_actor_catalog_v1 import (
+        audit_scene_actor_catalog,
+    )
+
+    result = audit_scene_actor_catalog(ROOT, tmp_path)
+    assert result["asset_count"] == 24
+    assert result["successful_asset_count"] == 24
+    assert result["failed_asset_count"] == 0
+    assert result["total_actor_count"] == 2354
+    assert result["total_primitive_count"] == 2354
+    assert result["total_material_reference_count"] == 2354
+    assert result["all_source_hashes_unchanged"]
+    assert result["all_actor_paths_unique_per_source"]
+    assert result["all_actor_meshes_nonempty"]
+    assert result["all_hierarchy_mappings_complete"]
+    assert result["all_assets_catalogued"]
+    report_path = Path(result["report_path"])
+    assert report_path.is_file()
+    saved = json.loads(report_path.read_text(encoding="utf-8"))
+    assert saved["total_actor_count"] == 2354
+    underbody = next(item for item in saved["assets"] if item["source"].endswith("vehicle_underbody_clearance_scene_v0.gltf"))
+    line_actors = [actor for actor in underbody["actors"] if actor["source_primitive_modes"] == [1]]
+    assert len(line_actors) == 3
+    assert all(item["line_count"] > 0 and item["polygon_count"] == 0 for item in line_actors)
