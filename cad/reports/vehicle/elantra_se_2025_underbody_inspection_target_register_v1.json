@@ -1,0 +1,1275 @@
+{
+  "schema_id": "elantra_se_2025_underbody_inspection_target_register_v1",
+  "schema_version": 1,
+  "status": "INSPECTION_PLAN_ONLY_NOT_PHYSICAL_INVENTORY",
+  "vehicle_candidate": "2025 Hyundai Elantra SE (US) provisional reference",
+  "source_report": "cad/reports/robot/underbody_component_collision_report_v1_1.json",
+  "source_report_status": "detailed_component_scene_v1_1_generated",
+  "source_report_assumption": "Every component footprint and cross-section is provisional; the lowest point of the assumed geometry is constrained to stay at or above the published vehicle minimum clearance. Service diagrams confirm the component topology, not the numeric dimensions used here.",
+  "component_target_count": 25,
+  "geometry_copied_from_source": false,
+  "physical_observations_present": false,
+  "clearance_authority": false,
+  "vehicle_contact_or_support_authority": false,
+  "loaded_lift_or_operation_authority": false,
+  "summary": {
+    "unresolved_identity_source_key_count": 3,
+    "unresolved_identity_source_keys": [
+      "engine_room_under_cover_service_reference",
+      "exact_se_parts_catalog",
+      "rear_torsion_beam_service_reference"
+    ],
+    "targets_without_photo_reference": [
+      "center_exhaust_pipe_rear",
+      "rear_muffler",
+      "rear_torsion_beam"
+    ],
+    "targets_without_oem_part_candidate": [
+      "front_steering_rack",
+      "front_stabilizer_bar",
+      "front_engine_sump_guard"
+    ],
+    "photo_refs_not_materialized_due_to_sparse_checkout": [
+      "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
+      "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+      "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg"
+    ]
+  },
+  "interpretation": [
+    "Component presence, exact variant and installed positions are not established by this register.",
+    "Part-number candidates retain the fitment status and URL recorded in the source report; they are not silently promoted to exact-build identity.",
+    "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
+    "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository."
+  ],
+  "targets": [
+    {
+      "target_id": "front_subframe_front_crossmember",
+      "component_family": "subframe",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and position; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "The part identity/variant is supported; sub-feature decomposition, position and section remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "62405-AA100",
+          "catalog_name": "Front cross-member",
+          "fitment_statement": "2.0L; without multi-link rear suspension; without N",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        },
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm physical presence and exact installed part/build identity.",
+        "Capture the as-installed 3D envelope and actual section transitions; do not reuse proxy tube sections.",
+        "Record visible attachment locations and nearby structures without treating them as approved robot interfaces.",
+        "Record local lowest points and inaccessible/occluded regions with method and uncertainty."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_subframe_rear_crossmember",
+      "component_family": "subframe",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and position; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "The part identity/variant is supported; sub-feature decomposition, position and section remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        },
+        {
+          "source_key": "front_subframe_service_procedure",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
+          "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
+          "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "62405-AA100",
+          "catalog_name": "Front cross-member",
+          "fitment_statement": "2.0L; without multi-link rear suspension; without N",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        },
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm physical presence and exact installed part/build identity.",
+        "Capture the as-installed 3D envelope and actual section transitions; do not reuse proxy tube sections.",
+        "Record visible attachment locations and nearby structures without treating them as approved robot interfaces.",
+        "Record local lowest points and inaccessible/occluded regions with method and uncertainty."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_subframe_left_rail",
+      "component_family": "subframe",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and position; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "The part identity/variant is supported; sub-feature decomposition, position and section remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "62405-AA100",
+          "catalog_name": "Front cross-member",
+          "fitment_statement": "2.0L; without multi-link rear suspension; without N",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm physical presence and exact installed part/build identity.",
+        "Capture the as-installed 3D envelope and actual section transitions; do not reuse proxy tube sections.",
+        "Record visible attachment locations and nearby structures without treating them as approved robot interfaces.",
+        "Record local lowest points and inaccessible/occluded regions with method and uncertainty."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_subframe_right_rail",
+      "component_family": "subframe",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and position; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "The part identity/variant is supported; sub-feature decomposition, position and section remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "62405-AA100",
+          "catalog_name": "Front cross-member",
+          "fitment_statement": "2.0L; without multi-link rear suspension; without N",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm physical presence and exact installed part/build identity.",
+        "Capture the as-installed 3D envelope and actual section transitions; do not reuse proxy tube sections.",
+        "Record visible attachment locations and nearby structures without treating them as approved robot interfaces.",
+        "Record local lowest points and inaccessible/occluded regions with method and uncertainty."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_subframe_center_brace",
+      "component_family": "subframe",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and position; topology source-backed",
+      "source_report_confidence_class": "approximate_visual_topology",
+      "source_report_oem_geometry_note": "The part identity/variant is supported; sub-feature decomposition, position and section remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_subframe_service_procedure",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
+          "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
+          "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "62405-AA100",
+          "catalog_name": "Front cross-member",
+          "fitment_statement": "2.0L; without multi-link rear suspension; without N",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm physical presence and exact installed part/build identity.",
+        "Capture the as-installed 3D envelope and actual section transitions; do not reuse proxy tube sections.",
+        "Record visible attachment locations and nearby structures without treating them as approved robot interfaces.",
+        "Record local lowest points and inaccessible/occluded regions with method and uncertainty."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_steering_rack",
+      "component_family": "steering",
+      "assembly_group": "front_steering",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed housing envelope; named component source-backed",
+      "source_report_confidence_class": "component_family_supported_position_assumed",
+      "source_report_oem_geometry_note": "No exact part number or installed dimensions verified in the current OEM extract.",
+      "variant_fitment_status_from_source_report": "service_topology_only",
+      "variant_fitment_label_from_source_report": "Topologie service uniquement",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        },
+        {
+          "source_key": "front_subframe_service_procedure",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
+          "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
+          "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical steering assembly and installed variant.",
+        "Capture the housing, rack, rods and connected envelope in safely controlled steering states.",
+        "Record motion-dependent keep-outs only under an approved inspection procedure."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_stabilizer_bar",
+      "component_family": "suspension",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed bar diameter/route; named component source-backed",
+      "source_report_confidence_class": "component_family_supported_position_assumed",
+      "source_report_oem_geometry_note": "Front stabilizer-bar family is supported; dimensions and exact SKU not isolated.",
+      "variant_fitment_status_from_source_report": "component_family_confirmed_no_exact_sku",
+      "variant_fitment_label_from_source_report": "Famille confirmée, SKU non isolé",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_left_lower_arm_outer",
+      "component_family": "suspension",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed position/section; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "Two CAD tubes are a conceptual decomposition of one complete LH lower arm, not two OEM parts.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "54500-AA100",
+          "catalog_name": "Arm complete-front lower, LH",
+          "fitment_statement": "Rear suspension torsion axle; production from 08/2023",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_left_lower_arm_inner",
+      "component_family": "suspension",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed position/section; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "Two CAD tubes are a conceptual decomposition of one complete LH lower arm, not two OEM parts.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "54500-AA100",
+          "catalog_name": "Arm complete-front lower, LH",
+          "fitment_statement": "Rear suspension torsion axle; production from 08/2023",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_right_lower_arm_outer",
+      "component_family": "suspension",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed position/section; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "Two CAD tubes are a conceptual decomposition of one complete RH lower arm, not two OEM parts.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "54501-AA100",
+          "catalog_name": "Arm complete-front lower, RH",
+          "fitment_statement": "Rear suspension torsion axle; production from 08/2023",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_right_lower_arm_inner",
+      "component_family": "suspension",
+      "assembly_group": "front_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed position/section; topology source-backed",
+      "source_report_confidence_class": "topology_supported_position_assumed",
+      "source_report_oem_geometry_note": "Two CAD tubes are a conceptual decomposition of one complete RH lower arm, not two OEM parts.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "front_suspension_topology",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_components_and_components_location-3478.html",
+          "image_url": "https://www.helantra7.com/images/components_and_components_location-3478/3259/scnss10302d.webp",
+          "supports": "Front subframe, front axle, stabilizer bar, steering gearbox, lower arms and stabilizer links are separate components.",
+          "limitations": "Perspective component-location drawing; no installed coordinates or dimensions."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "54501-AA100",
+          "catalog_name": "Arm complete-front lower, RH",
+          "fitment_statement": "Rear suspension torsion axle; production from 08/2023",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/body/front_suspension_crossmember.html"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_under_cover_left",
+      "component_family": "under_cover",
+      "assembly_group": "front_under_cover",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "approximate panel footprint and height; exact SE parts catalog confirms left under-cover category",
+      "source_report_confidence_class": "panel_family_supported_footprint_assumed",
+      "source_report_oem_geometry_note": "Panel boundary and height assumed; do not assign to US-built configuration until plant/VIN match.",
+      "variant_fitment_status_from_source_report": "plant_restriction_unresolved",
+      "variant_fitment_label_from_source_report": "Usine de fabrication à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exact_se_parts_catalog",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        },
+        {
+          "source_key": "engine_room_under_cover_service_reference",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        }
+      ],
+      "unresolved_identity_source_keys": [
+        "exact_se_parts_catalog",
+        "engine_room_under_cover_service_reference"
+      ],
+      "oem_part_candidates": [
+        {
+          "part_number": "84217-AA000",
+          "catalog_name": "Under cover LH",
+          "fitment_statement": "Catalog description: Korea built, without N",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm exact panel identity, side, installed state and variant applicability.",
+        "Capture the visible panel boundary, local lower surface, seams and visible attachment locations.",
+        "Record hidden overlaps and areas masked by adjacent panels as not inspected."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_under_cover_right",
+      "component_family": "under_cover",
+      "assembly_group": "front_under_cover",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "approximate panel footprint and height; exact SE parts catalog confirms right under-cover category",
+      "source_report_confidence_class": "panel_family_supported_footprint_assumed",
+      "source_report_oem_geometry_note": "Panel boundary and height assumed; do not assign to US-built configuration until plant/VIN match.",
+      "variant_fitment_status_from_source_report": "plant_restriction_unresolved",
+      "variant_fitment_label_from_source_report": "Usine de fabrication à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exact_se_parts_catalog",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        },
+        {
+          "source_key": "engine_room_under_cover_service_reference",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        }
+      ],
+      "unresolved_identity_source_keys": [
+        "exact_se_parts_catalog",
+        "engine_room_under_cover_service_reference"
+      ],
+      "oem_part_candidates": [
+        {
+          "part_number": "84227-AA000",
+          "catalog_name": "Under cover RH",
+          "fitment_statement": "Catalog description: Korea built, without N",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/body--floor?assembly=5"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm exact panel identity, side, installed state and variant applicability.",
+        "Capture the visible panel boundary, local lower surface, seams and visible attachment locations.",
+        "Record hidden overlaps and areas masked by adjacent panels as not inspected."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_engine_sump_guard",
+      "component_family": "under_cover",
+      "assembly_group": "engine_underbody",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "illustrative envelope; component geometry not documented",
+      "source_report_confidence_class": "visual_component_family_position_assumed",
+      "source_report_oem_geometry_note": "No separate matching part identified in the retrieved 2025 SE diagram.",
+      "variant_fitment_status_from_source_report": "visual_assumption_only",
+      "variant_fitment_label_from_source_report": "Hypothèse visuelle uniquement",
+      "identity_source_references": [
+        {
+          "source_key": "engine_room_under_cover_service_reference",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        }
+      ],
+      "unresolved_identity_source_keys": [
+        "engine_room_under_cover_service_reference"
+      ],
+      "oem_part_candidates": [],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        },
+        {
+          "repo_path": "assets/references/underbody_photos/cn7_front_underbody_workshop_reference.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm exact panel identity, side, installed state and variant applicability.",
+        "Capture the visible panel boundary, local lower surface, seams and visible attachment locations.",
+        "Record hidden overlaps and areas masked by adjacent panels as not inspected."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "exhaust_front_pipe",
+      "component_family": "exhaust_pipe",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic centerline and diameter; exhaust service diagram confirms the connected component family",
+      "source_report_confidence_class": "partial_visual_topology_position_assumed",
+      "source_report_oem_geometry_note": "Routing and diameter are assumed; catalog diagram is not dimensioned.",
+      "variant_fitment_status_from_source_report": "plant_restriction_unresolved",
+      "variant_fitment_label_from_source_report": "Usine de fabrication à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28610-AA400",
+          "catalog_name": "Front pipe",
+          "fitment_statement": "Catalog description: Elantra, Korea built; 2.0L without turbo exhaust group",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm exact exhaust/emissions variant and installed route.",
+        "Capture the complete outer pipe envelope, joints, hangers and heat-shield relationships.",
+        "Record thermal/service exclusion zones separately from mechanical support geometry."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "catalytic_converter",
+      "component_family": "exhaust_canister",
+      "assembly_group": "exhaust_emissions",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic placement and envelope; service diagram identifies catalytic converter",
+      "source_report_confidence_class": "component_family_supported_position_assumed",
+      "source_report_oem_geometry_note": "No independent catalytic-converter component is established by this extract; the rear-catalyst option is tied to an exhaust assembly.",
+      "variant_fitment_status_from_source_report": "emissions_option_unresolved",
+      "variant_fitment_label_from_source_report": "Option d'émissions à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28600-AA600",
+          "catalog_name": "Muffler & pipe assembly / center muffler",
+          "fitment_statement": "2.0L without turbo; with rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        },
+        {
+          "part_number": "28650-AA600",
+          "catalog_name": "Muffler & pipe assembly",
+          "fitment_statement": "2.0L without turbo; without rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm whether the canister is physically present and identify its exact variant/part.",
+        "Capture the installed 3D envelope, connections, hangers and local lowest points.",
+        "Record catalyst/emissions option uncertainty and service-removal access."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_muffler",
+      "component_family": "exhaust_canister",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic placement and envelope; service diagram identifies front muffler",
+      "source_report_confidence_class": "component_family_supported_position_assumed",
+      "source_report_oem_geometry_note": "A separate front muffler is not independently named for the selected 2.0L NA configuration in the extracted catalog; CAD ellipsoid remains illustrative.",
+      "variant_fitment_status_from_source_report": "not_separately_confirmed",
+      "variant_fitment_label_from_source_report": "Pas de pièce séparée confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28610-AA400",
+          "catalog_name": "Front pipe",
+          "fitment_statement": "Catalog description: Elantra, Korea built; 2.0L without turbo exhaust group",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm whether the canister is physically present and identify its exact variant/part.",
+        "Capture the installed 3D envelope, connections, hangers and local lowest points.",
+        "Record catalyst/emissions option uncertainty and service-removal access."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "center_exhaust_pipe_front",
+      "component_family": "exhaust_pipe",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic centerline and diameter",
+      "source_report_confidence_class": "partial_visual_topology_position_assumed",
+      "source_report_oem_geometry_note": "Pipe centerline is not measured; assemblies vary by emissions option.",
+      "variant_fitment_status_from_source_report": "emissions_option_unresolved",
+      "variant_fitment_label_from_source_report": "Option d'émissions à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28610-AA400",
+          "catalog_name": "Front pipe",
+          "fitment_statement": "Catalog description: Elantra, Korea built; 2.0L without turbo exhaust group",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        },
+        {
+          "part_number": "28600-AA600",
+          "catalog_name": "Muffler & pipe assembly / center muffler",
+          "fitment_statement": "2.0L without turbo; with rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        },
+        {
+          "part_number": "28650-AA600",
+          "catalog_name": "Muffler & pipe assembly",
+          "fitment_statement": "2.0L without turbo; without rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm exact exhaust/emissions variant and installed route.",
+        "Capture the complete outer pipe envelope, joints, hangers and heat-shield relationships.",
+        "Record thermal/service exclusion zones separately from mechanical support geometry."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "center_muffler",
+      "component_family": "exhaust_canister",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic placement and envelope; service diagram identifies center muffler",
+      "source_report_confidence_class": "component_family_supported_position_assumed",
+      "source_report_oem_geometry_note": "Resolve presence of rear catalytic converter before selecting the assembly.",
+      "variant_fitment_status_from_source_report": "emissions_option_unresolved",
+      "variant_fitment_label_from_source_report": "Option d'émissions à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28600-AA600",
+          "catalog_name": "Muffler & pipe assembly / center muffler",
+          "fitment_statement": "2.0L without turbo; with rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        },
+        {
+          "part_number": "28650-AA600",
+          "catalog_name": "Muffler & pipe assembly",
+          "fitment_statement": "2.0L without turbo; without rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Confirm whether the canister is physically present and identify its exact variant/part.",
+        "Capture the installed 3D envelope, connections, hangers and local lowest points.",
+        "Record catalyst/emissions option uncertainty and service-removal access."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "center_exhaust_pipe_rear",
+      "component_family": "exhaust_pipe",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic centerline and diameter",
+      "source_report_confidence_class": "service_diagram_only_position_assumed",
+      "source_report_oem_geometry_note": "Pipe centerline is not measured; assemblies vary by emissions option.",
+      "variant_fitment_status_from_source_report": "emissions_option_unresolved",
+      "variant_fitment_label_from_source_report": "Option d'émissions à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28600-AA600",
+          "catalog_name": "Muffler & pipe assembly / center muffler",
+          "fitment_statement": "2.0L without turbo; with rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        },
+        {
+          "part_number": "28650-AA600",
+          "catalog_name": "Muffler & pipe assembly",
+          "fitment_statement": "2.0L without turbo; without rear catalytic converter option",
+          "fitment_status_from_source_report": "emissions_option_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [],
+      "inspection_questions": [
+        "Confirm exact exhaust/emissions variant and installed route.",
+        "Capture the complete outer pipe envelope, joints, hangers and heat-shield relationships.",
+        "Record thermal/service exclusion zones separately from mechanical support geometry."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "rear_muffler",
+      "component_family": "exhaust_canister",
+      "assembly_group": "exhaust",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "schematic placement and envelope; service diagram identifies rear muffler",
+      "source_report_confidence_class": "service_diagram_only_position_assumed",
+      "source_report_oem_geometry_note": "Envelope and position remain assumed; part listing has Korea-built qualifier.",
+      "variant_fitment_status_from_source_report": "plant_restriction_unresolved",
+      "variant_fitment_label_from_source_report": "Usine de fabrication à confirmer",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28710-AA600",
+          "catalog_name": "Rear muffler",
+          "fitment_statement": "2.0L without turbo; catalog description Korea built",
+          "fitment_status_from_source_report": "plant_restriction_unresolved",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [],
+      "inspection_questions": [
+        "Confirm whether the canister is physically present and identify its exact variant/part.",
+        "Capture the installed 3D envelope, connections, hangers and local lowest points.",
+        "Record catalyst/emissions option uncertainty and service-removal access."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "front_heat_shield",
+      "component_family": "heat_shield",
+      "assembly_group": "exhaust_heat_shields",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "illustrative shield panel; service procedure confirms heat protector",
+      "source_report_confidence_class": "visual_topology_position_assumed",
+      "source_report_oem_geometry_note": "Keep as inactive/illustrative only; 2.0L naturally aspirated SE applicability is not shown.",
+      "variant_fitment_status_from_source_report": "not_supported_for_target_variant",
+      "variant_fitment_label_from_source_report": "Non confirmé pour 2.0L atmosphérique",
+      "identity_source_references": [
+        {
+          "source_key": "front_subframe_service_procedure",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_sub_frame-3482.html",
+          "image_url": "https://www.helantra7.com/images/sub_frame-3482/3259/scnss10019d.webp",
+          "supports": "Shows the front underside and subframe removal context; also distinguishes heat protector, steering gear and stabilizer bar.",
+          "limitations": "Photographs are not dimensioned and are for the CN7 service family."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28788-BY000",
+          "catalog_name": "Front heat shield",
+          "fitment_statement": "1.6L hybrid front or 2.0L turbo front; not listed for 2.0L naturally aspirated SE",
+          "fitment_status_from_source_report": "not_supported_for_target_variant",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the exact shield and installed position.",
+        "Capture its actual contour, stand-off, attachment locations and relationship to hot components.",
+        "Do not treat a shield as a structural member or approved support surface."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "center_heat_shield",
+      "component_family": "heat_shield",
+      "assembly_group": "exhaust_heat_shields",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "illustrative shield corridor; exact contours and stand-off unknown",
+      "source_report_confidence_class": "visual_topology_other_year_position_assumed",
+      "source_report_oem_geometry_note": "Shape, mounting points and installed height remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28793-AA000",
+          "catalog_name": "Center heat shield",
+          "fitment_statement": "2.0L without turbo, center",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2025_elantra_sel_sport_undercarriage_iaai.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        },
+        {
+          "repo_path": "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the exact shield and installed position.",
+        "Capture its actual contour, stand-off, attachment locations and relationship to hot components.",
+        "Do not treat a shield as a structural member or approved support surface."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "rear_heat_shield",
+      "component_family": "heat_shield",
+      "assembly_group": "exhaust_heat_shields",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "illustrative shield panel; exact contours and stand-off unknown",
+      "source_report_confidence_class": "other_year_visual_position_assumed",
+      "source_report_oem_geometry_note": "Shape, mounting points and installed height remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "exhaust_components",
+          "resolution_status": "SOURCE_RECORD_PRESENT",
+          "url": "https://www.helantra7.com/hyundai_elantra_cn7_muffler-3332.html",
+          "image_url": "https://www.helantra7.com/images/muffler-3332/3259/scnem13506l.webp",
+          "supports": "Separates front muffler, catalytic converter and center muffler, rear muffler, hangers and gaskets.",
+          "limitations": "Exploded diagram; not an installed underbody drawing or scaled routing plan."
+        }
+      ],
+      "unresolved_identity_source_keys": [],
+      "oem_part_candidates": [
+        {
+          "part_number": "28795-AA000",
+          "catalog_name": "Rear heat shield",
+          "fitment_statement": "2.0L without turbo, rear",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/exhaust--exhaust-components"
+        }
+      ],
+      "photo_references": [
+        {
+          "repo_path": "assets/references/underbody_photos/2021_elantra_sel_rear_underbody_fuel_tank_nhtsa.jpg",
+          "repository_tracking": "TRACKED",
+          "working_tree_materialization": "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
+        }
+      ],
+      "inspection_questions": [
+        "Identify the exact shield and installed position.",
+        "Capture its actual contour, stand-off, attachment locations and relationship to hot components.",
+        "Do not treat a shield as a structural member or approved support surface."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    },
+    {
+      "target_id": "rear_torsion_beam",
+      "component_family": "suspension",
+      "assembly_group": "rear_suspension",
+      "inspection_status": "NOT_INSPECTED",
+      "geometry_authority": "NONE",
+      "source_report_geometry_status": "assumed section and location; CN7 rear torsion beam topology source-backed",
+      "source_report_confidence_class": "service_diagram_only_position_assumed",
+      "source_report_oem_geometry_note": "Torsion-beam topology and part reference supported; centerline, section, mount coordinates and height remain assumed.",
+      "variant_fitment_status_from_source_report": "variant_fitment_confirmed",
+      "variant_fitment_label_from_source_report": "Variante 2.0L confirmée",
+      "identity_source_references": [
+        {
+          "source_key": "rear_torsion_beam_service_reference",
+          "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+          "url": null,
+          "supports": null,
+          "limitations": "The source report references this key but does not define its source record."
+        }
+      ],
+      "unresolved_identity_source_keys": [
+        "rear_torsion_beam_service_reference"
+      ],
+      "oem_part_candidates": [
+        {
+          "part_number": "55101-AAHY0",
+          "catalog_name": "Torsion axle complete / axle beam",
+          "fitment_statement": "Elantra torsion axle from 08/07/2023; 2024–2026 Elantra",
+          "fitment_status_from_source_report": "variant_fitment_confirmed",
+          "source_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-torsion-axle-complete~55101-aahy0.html"
+        }
+      ],
+      "photo_references": [],
+      "inspection_questions": [
+        "Identify the physical links, arms, stabilizer and joints individually.",
+        "Capture the installed geometry and state-dependent swept envelope using an approved safe suspension procedure.",
+        "Record tire/wheel relationships and occlusions without assuming a static photo represents full travel."
+      ],
+      "capture_record_ref": null,
+      "numeric_measurements": [],
+      "notes": "This is an inspection target, not a physical inventory or measured geometry. No source proxy coordinates, centerlines, radii, dimensions or shape parameters are carried into this register."
+    }
+  ]
+}
