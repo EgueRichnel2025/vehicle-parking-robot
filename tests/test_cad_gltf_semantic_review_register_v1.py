@@ -162,6 +162,12 @@ def test_repository_queue_builds_complete_unreviewed_register(tmp_path):
     assert result["actor_count"] == 2270
     assert result["all_rows_initially_unreviewed"]
     assert result["no_semantic_identity_or_role_inferred"]
+    assert result["source_queue_reconciliation"]["status"] == "SOURCE_QUEUE_RECONCILIATION_PASSED"
+    assert result["source_queue_reconciliation"]["baseline_digest_matches"] is True
+    assert result["source_queue_reconciliation"]["source_queue_canonical_sha256"] == (
+        result["source_queue_reconciliation"]["baseline_source_queue_canonical_sha256"]
+    )
+    assert result["source_queue_reconciliation"]["baseline_metadata_status"] == "PRESENT"
     with register_path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2270
@@ -346,3 +352,345 @@ def test_audit_completion_percentage_counts_only_valid_completed_reviews():
     assert result["valid_reviewed_complete_count"] == 1
     assert result["review_completion_percent"] == 50.0
     assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
+
+
+
+def test_repository_register_reconciles_to_exact_source_queue():
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        validate_semantic_review_register_file,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    result = validate_semantic_review_register_file(register)
+    reconciliation = result["source_queue_reconciliation"]
+    assert reconciliation["status"] == "SOURCE_QUEUE_RECONCILIATION_PASSED"
+    assert result["source_queue_reconciliation_status"] == "SOURCE_QUEUE_RECONCILIATION_PASSED"
+    assert reconciliation["source_queue_actor_count"] == 2270
+    assert reconciliation["register_actor_count"] == 2270
+    assert reconciliation["matched_identity_count"] == 2270
+    assert reconciliation["missing_register_identity_count"] == 0
+    assert reconciliation["unexpected_register_identity_count"] == 0
+    assert reconciliation["immutable_field_mismatch_row_count"] == 0
+
+
+def test_reconciliation_detects_modified_source_hash_and_topology_metrics(tmp_path):
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        build_semantic_review_register,
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    build_semantic_review_register(queue, tmp_path)
+    register = tmp_path / "cad_gltf_semantic_review_register_v1.csv"
+    headers, rows = read_csv(register)
+    rows[0]["source_sha256"] = "0" * 64
+    rows[0]["triangle_count"] = str(int(rows[0]["triangle_count"]) + 1)
+    result = reconcile_semantic_review_register(headers, rows, queue)
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["immutable_field_mismatch_row_count"] == 1
+    assert result["immutable_field_mismatch_field_count"] == 2
+    assert set(result["immutable_field_mismatches"][0]["changed_fields"]) == {
+        "source_sha256",
+        "triangle_count",
+    }
+
+
+def test_reconciliation_detects_missing_and_unexpected_actor_identities(tmp_path):
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        build_semantic_review_register,
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    build_semantic_review_register(queue, tmp_path)
+    register = tmp_path / "cad_gltf_semantic_review_register_v1.csv"
+    headers, rows = read_csv(register)
+    removed_identity = (rows[0]["source"], rows[0]["actor_id"])
+    rows.pop(0)
+    extra_row = dict(rows[0])
+    extra_row["actor_id"] = "999999999"
+    rows.append(extra_row)
+    result = reconcile_semantic_review_register(headers, rows, queue)
+    assert result["missing_register_identity_count"] == 1
+    assert result["unexpected_register_identity_count"] == 1
+    assert result["missing_register_identities"][0] == {
+        "source": removed_identity[0],
+        "actor_id": removed_identity[1],
+    }
+    assert result["unexpected_register_identities"][0]["actor_id"] == "999999999"
+
+
+def test_reconciliation_detects_missing_immutable_source_columns():
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    headers, rows = read_csv(register)
+    headers.remove("source_frame_policy_id")
+    result = reconcile_semantic_review_register(headers, rows, queue)
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["missing_source_column_count"] == 1
+    assert result["missing_source_columns"] == ["source_frame_policy_id"]
+
+
+
+def test_source_queue_duplicates_are_reported_as_drift(tmp_path):
+    import csv
+
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    headers, source_rows = read_csv(queue)
+    duplicate_queue = tmp_path / "duplicate_queue.csv"
+    with duplicate_queue.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(source_rows + [dict(source_rows[0])])
+
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    register_headers, register_rows = read_csv(register)
+    result = reconcile_semantic_review_register(
+        register_headers, register_rows, duplicate_queue
+    )
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["duplicate_source_identity_count"] == 1
+
+
+def test_register_validation_status_fails_when_immutable_source_field_changes(tmp_path):
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        build_semantic_review_register,
+        read_csv,
+        validate_semantic_review_register_file,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    build_semantic_review_register(queue, tmp_path)
+    register = tmp_path / "cad_gltf_semantic_review_register_v1.csv"
+    headers, rows = read_csv(register)
+    rows[0]["source_mesh_name"] = "edited-without-source-change"
+    with register.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    result = validate_semantic_review_register_file(register, source_queue=queue)
+    assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
+    assert result["source_queue_reconciliation_status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["source_queue_reconciliation"]["immutable_field_mismatch_row_count"] == 1
+    assert result["source_queue_reconciliation_blocker_count"] >= 1
+    assert result["blocker_counts"]["SOURCE_QUEUE_IMMUTABLE_FIELD_MISMATCH_ROWS"] == 1
+
+
+
+def test_csv_reader_rejects_rows_with_column_count_mismatch(tmp_path):
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        read_csv,
+    )
+
+    malformed = tmp_path / "malformed.csv"
+    malformed.write_text("source,actor_id\ncar.gltf,1,unexpected\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="column-count mismatch"):
+        read_csv(malformed)
+
+
+def test_reconciliation_is_independent_of_source_queue_row_order(tmp_path):
+    import csv
+
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    source_headers, source_rows = read_csv(queue)
+    reordered_queue = tmp_path / "reordered_queue.csv"
+    with reordered_queue.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=source_headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(reversed(source_rows))
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    register_headers, register_rows = read_csv(register)
+    result = reconcile_semantic_review_register(
+        register_headers, register_rows, reordered_queue
+    )
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_PASSED"
+    assert result["matched_identity_count"] == 2270
+
+
+
+def test_reconciliation_detects_duplicate_register_identity():
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    headers, rows = read_csv(register)
+    rows.append(dict(rows[0]))
+    result = reconcile_semantic_review_register(headers, rows, queue)
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["duplicate_register_identity_count"] == 1
+    assert result["register_actor_count"] == 2271
+    assert result["matched_identity_count"] == 2270
+
+
+
+def test_reconciliation_canonical_hash_ignores_row_and_column_order(tmp_path):
+    import csv
+
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        canonical_queue_sha256,
+        read_csv,
+        reconcile_semantic_review_register,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    source_headers, source_rows = read_csv(queue)
+    expected_hash = canonical_queue_sha256(source_headers, source_rows)
+    reordered_headers = list(reversed(source_headers))
+    reordered_rows = [
+        {field: row[field] for field in reordered_headers}
+        for row in reversed(source_rows)
+    ]
+    reordered_queue = tmp_path / "reordered_columns_and_rows.csv"
+    with reordered_queue.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=reordered_headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(reordered_rows)
+
+    register = (
+        root / "simulation/results/cad_gltf_semantic_review_register_v1/"
+        "cad_gltf_semantic_review_register_v1.csv"
+    )
+    register_headers, register_rows = read_csv(register)
+    result = reconcile_semantic_review_register(
+        register_headers,
+        register_rows,
+        reordered_queue,
+        expected_source_queue_canonical_sha256=expected_hash,
+    )
+    assert result["status"] == "SOURCE_QUEUE_RECONCILIATION_PASSED"
+    assert result["baseline_digest_matches"] is True
+
+
+def test_reconciliation_detects_coordinated_source_and_register_mutation(tmp_path):
+    import csv
+    import json
+
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        build_semantic_review_register,
+        read_csv,
+        validate_semantic_review_register_file,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    original_queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    queue_copy = tmp_path / "source_queue.csv"
+    queue_headers, queue_rows = read_csv(original_queue)
+    with queue_copy.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=queue_headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(queue_rows)
+
+    output_dir = tmp_path / "register"
+    build_semantic_review_register(queue_copy, output_dir)
+    register = output_dir / "cad_gltf_semantic_review_register_v1.csv"
+    register_headers, register_rows = read_csv(register)
+
+    changed_value = "changed-source-mesh-name"
+    queue_rows[0]["source_mesh_name"] = changed_value
+    register_rows[0]["source_mesh_name"] = changed_value
+    with queue_copy.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=queue_headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(queue_rows)
+    with register.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=register_headers, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(register_rows)
+
+    result = validate_semantic_review_register_file(register, source_queue=queue_copy)
+    assert result["source_queue_reconciliation"]["immutable_field_mismatch_row_count"] == 0
+    assert result["source_queue_reconciliation"]["baseline_digest_matches"] is False
+    assert result["source_queue_reconciliation_status"] == "SOURCE_QUEUE_RECONCILIATION_HAS_DRIFT"
+    assert result["blocker_counts"]["SOURCE_QUEUE_BASELINE_DIGEST_MISMATCH"] == 1
+
+
+def test_validation_requires_baseline_summary_metadata(tmp_path):
+    from simulation.experiments.scenes.audit_cad_gltf_semantic_review_register_v1 import (
+        build_semantic_review_register,
+        validate_semantic_review_register_file,
+    )
+
+    root = Path(__file__).resolve().parents[1]
+    queue = (
+        root / "simulation/results/cad_gltf_topology_review_gate_v1/"
+        "cad_gltf_semantic_review_queue_v1.csv"
+    )
+    build_semantic_review_register(queue, tmp_path)
+    register = tmp_path / "cad_gltf_semantic_review_register_v1.csv"
+    (tmp_path / "cad_gltf_semantic_review_register_v1.json").unlink()
+    result = validate_semantic_review_register_file(register, source_queue=queue)
+    assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
+    assert result["source_queue_reconciliation"]["baseline_metadata_status"] == "MISSING"
+    assert result["blocker_counts"]["SOURCE_QUEUE_BASELINE_DIGEST_MISMATCH"] == 1
