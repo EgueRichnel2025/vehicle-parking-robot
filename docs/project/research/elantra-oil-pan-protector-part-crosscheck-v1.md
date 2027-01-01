@@ -50,3 +50,8 @@ Elle n'est pas ajoutée à `oem_part_candidates`, car l'équivalence avec la cib
 - `VEH-02` reste `PARTIAL`; `VEH-001`/`VEH-002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
 
 Prochaine preuve utile : obtenir le diagramme OEM correspondant précisément au sous-groupe 2.0L NU PE et la nomenclature attachée à la position 21097, ou un EPC Hyundai authentifié et filtré par VIN/build. Aucune décision de contact, support, levage, fabrication ou dégagement ne découle de la piste catalogue.
+
+
+## 5. Revue de l'illustration éclatée du repère 21097
+
+La fiche dédiée au `21591-2J000` expose une illustration éclatée où le repère `21097` apparaît comme composant distinct dans le même panneau de diagramme que l'ensemble carter d'huile `21510`. Ce recoupement visuel confirme la présence du Protector dans le groupe éclaté `Belt Cover & Oil Pan`, sans prouver son point de montage, le composant qu'il protège, ni son équivalence avec un sump guard. Le diagramme n'est pas coté et ne peut pas fournir de géométrie ou de position installée. Détails : `docs/project/research/elantra-protector-exploded-diagram-review-v1.md`.
