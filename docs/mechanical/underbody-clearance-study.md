@@ -612,3 +612,8 @@ Cette clarification de nomenclature n'ajoute aucune enveloppe ni cote à la scè
 Le catalogue 2025 Elantra Gas `Belt Cover & Oil Pan` liste `21591-2J000` sous le libellé `Protector` pour l'option 2.0L NU PE / DOHC-MPI / CVT 2WD ; sa fiche produit indique Elantra 2021–2026 / DOHC-MPI, sans validation VIN automatique. Le numéro opposé `21591-2M800` est associé à la variante 1.6L TCI/GDI / DCT. Voir `docs/project/research/elantra-oil-pan-protector-part-crosscheck-v1.md`.
 
 Cette piste pourrait être pertinente pour la cible historique `front_engine_sump_guard`, mais son rôle précis et l'organe protégé restent indéterminés. Aucun emplacement, volume, cote, matériau ou fixation n'est ajouté à la scène ; l'autorité géométrique reste nulle et `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
+
+
+## 30. Complément documentaire — diagramme du Protector 21591-2J000 (1 janvier 2027)
+
+Le diagramme éclaté du catalogue identifie le Protector par son callout `21097` dans le même panneau que l'ensemble carter d'huile `21510`. Cette preuve est topologique et documentaire seulement : elle ne fournit pas de position installée, d'enveloppe, de cote, de matériau, de fixation ou d'organe protégé. La cible `front_engine_sump_guard` reste sans pièce OEM équivalente confirmée et ne reçoit aucune géométrie nouvelle. Détails : `docs/project/research/elantra-protector-exploded-diagram-review-v1.md`.
