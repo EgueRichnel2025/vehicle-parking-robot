@@ -66,7 +66,7 @@ def import_gltf_scene(
             continue
         transform = vtk.vtkTransform()
         transform.SetMatrix(actor.GetMatrix())
-        bake = vtk.vtkTransformPolyDataFilter()
+        bake = vtk.vtkTransformFilter()
         bake.SetTransform(transform)
         bake.SetInputData(poly)
         bake.Update()
@@ -86,7 +86,7 @@ def import_gltf_scene(
                 matrix.SetElement(row, column, float(world_transform_matrix_column_major[column * 4 + row]))
         transform = vtk.vtkTransform()
         transform.SetMatrix(matrix)
-        transform_filter = vtk.vtkTransformPolyDataFilter()
+        transform_filter = vtk.vtkTransformFilter()
         transform_filter.SetTransform(transform)
         transform_filter.SetInputConnection(append.GetOutputPort())
         transform_filter.Update()
