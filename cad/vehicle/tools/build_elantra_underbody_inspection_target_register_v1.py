@@ -95,6 +95,74 @@ SOURCE_REFERENCE_CATALOG = {
 }
 
 
+# Manufacturer trim specification and a filtered dealer-catalog route are kept
+# separate from service identity sources: they establish variant architecture,
+# not inspected geometry or VIN-specific installed-part identity.
+VEHICLE_CONFIGURATION_REFERENCE_CATALOG = {
+    "rear_torsion_beam": [
+        {
+            "reference_id": "hyundai_usa_2025_elantra_se_trim_specification",
+            "source_type": "official_manufacturer_trim_specification",
+            "source_url": "https://www.hyundaiusa.com/us/en/vehicles/2025-elantra/se",
+            "vehicle_scope": "2025 US-market Hyundai Elantra; SE is the first trim column in the manufacturer comparison table.",
+            "supports": (
+                "The manufacturer comparison identifies the SE trim as the first column and lists "
+                "a coupled torsion beam axle as standard; multi-link rear suspension is not available "
+                "for the first four trims and is standard only for N Line. The same SE column specifies "
+                "a 2.0 L inline-four engine, multi-point fuel injection (MPI), and IVT."
+            ),
+            "trim_column_order": [
+                "SE", "SEL Sport", "SEL Convenience", "Limited", "N Line"
+            ],
+            "se_configuration": {
+                "engine_displacement_l": 2.0,
+                "engine_type": "INLINE_4",
+                "fuel_system": "MPI",
+                "transmission": "IVT",
+                "rear_suspension": "COUPLED_TORSION_BEAM_AXLE",
+                "multi_link_rear_suspension": "NOT_AVAILABLE",
+            },
+            "limitations": (
+                "Manufacturer trim specification confirms the published SE configuration only. "
+                "It does not identify the VIN/build/plant of a particular candidate vehicle, prove "
+                "the installed part number, or provide installed coordinates, geometry, dimensions, "
+                "material, structural capacity, clearance, or suspension travel."
+            ),
+            "exact_vin_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+        },
+        {
+            "reference_id": "2025_se_filtered_catalog_torsion_axle_candidate",
+            "source_type": "secondary_dealer_parts_catalog",
+            "source_url": (
+                "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+                "suspension--suspension-springs-and-related-components"
+            ),
+            "corroborating_catalog_url": (
+                "https://www.oemhyundaiparts.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+                "suspension--suspension-springs-and-related-components?assembly=5"
+            ),
+            "vehicle_scope": "Filtered catalog route: 2025 Hyundai Elantra SE 2.0L L4 Gas.",
+            "supports": (
+                "The filtered route lists 55101-AAHY0 as Axle Beam and describes it as "
+                "Elantra torsion axle, from 08/07/2023. This candidate is consistent with "
+                "the manufacturer-published SE torsion-beam architecture."
+            ),
+            "part_number": "55101-AAHY0",
+            "catalog_name": "Axle Beam",
+            "limitations": (
+                "Secondary dealer catalog, not an authenticated VIN-specific Hyundai EPC extract. "
+                "The filtered route is not proof that this exact part is installed on a particular "
+                "vehicle; VIN/build/plant applicability and supersession still require confirmation. "
+                "The catalog supplies no installed geometry or dimensions."
+            ),
+            "exact_vin_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
+        },
+    ],
+}
+
+
 # Secondary dealer-catalog references discovered after the first register audit.
 # These are traceable candidates, not VIN-confirmed installed parts or geometry.
 PART_REFERENCE_CATALOG = {
@@ -757,6 +825,10 @@ def build_register(
             "scope_limited_identity_source_keys": [
                 key for key in identity_keys
                 if key in SOURCE_REFERENCE_CATALOG
+            ],
+            "vehicle_configuration_references": [
+                dict(item)
+                for item in VEHICLE_CONFIGURATION_REFERENCE_CATALOG.get(component["id"], [])
             ],
             "oem_part_candidates": part_candidates + catalog_candidates,
             "related_catalog_references": related_catalog_references,
