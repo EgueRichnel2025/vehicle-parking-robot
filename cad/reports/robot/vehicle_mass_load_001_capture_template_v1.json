@@ -1,0 +1,115 @@
+{
+  "schema_id": "vehicle_mass_load_001_v1",
+  "schema_version": 1,
+  "record_status": "NOT_MEASURED",
+  "authority": "MASS_EVIDENCE_CAPTURE_ONLY_NOT_DESIGN_AUTHORITY",
+  "vehicle_context": {
+    "vehicle_build_id": null,
+    "configuration_revision": null,
+    "vehicle_identity_evidence_ref": null,
+    "installed_options_configuration_ref": null
+  },
+  "mass_records": [
+    {
+      "record_id": "LOAD-001-CURB-001",
+      "mass_state": "curb_mass",
+      "state_definition": null,
+      "payload_state_ref": null,
+      "status": "not_measured",
+      "reported_mass_kg": null,
+      "source": {
+        "method": null,
+        "evidence_ref": null,
+        "issuer": null,
+        "document_date": null,
+        "mass_definition_as_published_or_measured": null,
+        "build_match_rationale": null,
+        "uncertainty_or_tolerance_basis": null
+      },
+      "weighbridge": {
+        "instrument_id": null,
+        "calibration_certificate_ref": null,
+        "calibration_valid_on_measurement_date": null,
+        "capacity_kg": null,
+        "resolution_kg": null,
+        "zero_check_evidence_ref": null,
+        "measurement_date": null,
+        "location_ref": null,
+        "platform_setup_method": null,
+        "entire_vehicle_supported_by_platform": null,
+        "readings_kg": [null, null, null],
+        "expanded_uncertainty_kg": null,
+        "measurement_evidence_refs": []
+      },
+      "vehicle_state": {
+        "fuel_or_battery_state": null,
+        "fluid_state_and_definition": null,
+        "occupant_count": null,
+        "cargo_and_payload_description": null,
+        "installed_accessories_and_options": null,
+        "robot_attachment_state": null,
+        "tire_configuration_and_pressure_ref": null,
+        "other_mass_affecting_conditions": null
+      }
+    },
+    {
+      "record_id": "LOAD-001-OPERATING-001",
+      "mass_state": "operating_payload_mass",
+      "state_definition": null,
+      "payload_state_ref": null,
+      "status": "not_measured",
+      "reported_mass_kg": null,
+      "source": {
+        "method": null,
+        "evidence_ref": null,
+        "issuer": null,
+        "document_date": null,
+        "mass_definition_as_published_or_measured": null,
+        "build_match_rationale": null,
+        "uncertainty_or_tolerance_basis": null
+      },
+      "weighbridge": {
+        "instrument_id": null,
+        "calibration_certificate_ref": null,
+        "calibration_valid_on_measurement_date": null,
+        "capacity_kg": null,
+        "resolution_kg": null,
+        "zero_check_evidence_ref": null,
+        "measurement_date": null,
+        "location_ref": null,
+        "platform_setup_method": null,
+        "entire_vehicle_supported_by_platform": null,
+        "readings_kg": [null, null, null],
+        "expanded_uncertainty_kg": null,
+        "measurement_evidence_refs": []
+      },
+      "vehicle_state": {
+        "fuel_or_battery_state": null,
+        "fluid_state_and_definition": null,
+        "occupant_count": null,
+        "cargo_and_payload_description": null,
+        "installed_accessories_and_options": null,
+        "robot_attachment_state": null,
+        "tire_configuration_and_pressure_ref": null,
+        "other_mass_affecting_conditions": null
+      }
+    }
+  ],
+  "review": {
+    "state": "pending",
+    "reviewer_name": null,
+    "reviewer_qualification": null,
+    "organization": null,
+    "review_date": null,
+    "review_record_ref": null,
+    "discrepancy_resolution_notes": null
+  },
+  "capture_rules": [
+    "Keep curb-mass definition exactly as stated by the OEM or describe the actual measured empty state; do not assume different manufacturers use identical curb-mass definitions.",
+    "Capture each materially different operating/payload configuration as a separate record; enumerate occupants, fuel/battery, cargo, options and attachments.",
+    "Use only build-specific OEM evidence or a calibrated weighbridge record. A published range for a nearby model/trim is not evidence for this vehicle build.",
+    "For weighbridge records, preserve at least three independent readings, calibration, capacity, resolution, zero check, measurement date and uncertainty evidence.",
+    "Do not derive four individual wheel reactions, axle shares or centre of gravity from total mass; those are separate evidence items LOAD-002 and LOAD-003.",
+    "This capture does not approve LOAD-001, define design loads, authorize wheel/motor sizing, structural FEA, fabrication or physical operation."
+  ]
+}
