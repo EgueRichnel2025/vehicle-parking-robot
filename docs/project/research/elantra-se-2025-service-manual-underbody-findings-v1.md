@@ -201,4 +201,3 @@ Source PDF : https://rts.i-car.com/images/pdf/oem-info/hyundai/position-statemen
 ### Limite essentielle pour notre ingénierie
 
 La carte couleur peut nous aider à savoir où se trouvent les familles de matériaux dans la carrosserie, mais elle ne fournit pas à elle seule `yield_strength_MPa`, `ultimate_tensile_strength_MPa`, module, allongement, épaisseur garantie ou admissible de conception. Ne pas convertir une désignation de famille (mild steel/HSS/UHSS) en nuance ou résistance numérique. Les propriétés mécaniques utilisables dans les calculs exigent une source traçable pour le matériau exact et une revue d'ingénierie. Les consignes de réparation thermique ne sont pas une approbation de soudage, perçage ou fixation du robot.
-
