@@ -617,3 +617,8 @@ Cette piste pourrait être pertinente pour la cible historique `front_engine_sum
 ## 30. Complément documentaire — diagramme du Protector 21591-2J000 (1 janvier 2027)
 
 Le diagramme éclaté du catalogue identifie le Protector par son callout `21097` dans le même panneau que l'ensemble carter d'huile `21510`. Cette preuve est topologique et documentaire seulement : elle ne fournit pas de position installée, d'enveloppe, de cote, de matériau, de fixation ou d'organe protégé. La cible `front_engine_sump_guard` reste sans pièce OEM équivalente confirmée et ne reçoit aucune géométrie nouvelle. Détails : `docs/project/research/elantra-protector-exploded-diagram-review-v1.md`.
+
+
+## 31. Complément documentaire — détail de la vue éclatée 21097 (1 janvier 2027)
+
+Le callout `21097` pointe vers un composant dessiné distinct près du carter `21510` dans le panneau éclaté du groupe `Belt Cover & Oil Pan`. Les callouts `1140EM` et `1140FX` sont présents dans la même vue, sans relation de fixation interprétée. Les catalogues Elantra US Alabama made 2022/2023 conservent le numéro `21591-2J000` sous le même code PNC. Cela renforce la piste de nomenclature, mais n'établit ni la fonction exacte de la pièce ni sa position installée. Aucune géométrie ou cote n'est ajoutée ; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`. Voir `docs/project/research/elantra-protector-diagram-detail-review-v1.md`.
