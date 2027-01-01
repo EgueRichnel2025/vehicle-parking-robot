@@ -605,3 +605,10 @@ Sources et limites détaillées : `docs/project/research/elantra-exhaust-variant
 Le numéro `29110-AA000` apparaît comme `Panel Assy-Under Cover` pour une variante 2.0L NU PE / DOHC-MPI dans un catalogue 2025 Elantra Gas, et comme `Radiator Support Splash Shield / Under Cover` de position avant dans une route filtrée Elantra SE 2.0L avec restriction Korea-built. Le carter moteur lui-même est une ligne distincte (`21510-2J150`, `Oil Pan`, 2.0L à partir du 4 décembre 2024). Voir `docs/project/research/elantra-front-under-cover-catalog-crosscheck-v1.md`.
 
 Cette clarification de nomenclature n'ajoute aucune enveloppe ni cote à la scène. Elle ne permet pas d'associer le panneau 29110-AA000 au proxy `front_engine_sump_guard`, ne confirme pas son montage sur le VIN/build candidat et ne prouve aucune protection distincte du carter d'huile. Aucune donnée géométrique, matériau, épaisseur, charge, interface ou jeu physique n'est ajouté ; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
+
+
+## 29. Complément documentaire — référence moteur Protector 21591-2J000 (1 janvier 2027)
+
+Le catalogue 2025 Elantra Gas `Belt Cover & Oil Pan` liste `21591-2J000` sous le libellé `Protector` pour l'option 2.0L NU PE / DOHC-MPI / CVT 2WD ; sa fiche produit indique Elantra 2021–2026 / DOHC-MPI, sans validation VIN automatique. Le numéro opposé `21591-2M800` est associé à la variante 1.6L TCI/GDI / DCT. Voir `docs/project/research/elantra-oil-pan-protector-part-crosscheck-v1.md`.
+
+Cette piste pourrait être pertinente pour la cible historique `front_engine_sump_guard`, mais son rôle précis et l'organe protégé restent indéterminés. Aucun emplacement, volume, cote, matériau ou fixation n'est ajouté à la scène ; l'autorité géométrique reste nulle et `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.

@@ -63,3 +63,8 @@ Le compteur `targets_without_oem_part_candidate` reste donc à `front_engine_sum
 - `VEH-02` reste `PARTIAL`; `VEH-001`/`VEH-002` restent `MISSING`; `VEH-04`, `ROB-02` et `MOB-01` restent `BLOCKED`.
 
 Une preuve supplémentaire nécessiterait un EPC Hyundai authentifié pour le VIN/build exact ou l'inspection physique avec marquage et preuve de provenance. Aucune décision de contact, de support, de levage, de fabrication ou de dégagement ne découle de ce recoupement.
+
+
+## 5. Piste complémentaire — Protector 21591-2J000
+
+Le catalogue 2025 Elantra Gas / `Belt Cover & Oil Pan` liste aussi `21591-2J000` (`Protector`, code 21097) pour l'option `2.0L - NU PE / DOHC - MPI / CVT 2WD`. Sa fiche dédiée indique les Elantra 2021–2026 DOHC-MPI, avec vérification du véhicule requise. Le même groupe distingue `21591-2M800` pour la variante 1.6L GAMMA II / DOHC-TCI/GDI / DCT. Cette référence est une piste de composant « Protector » pertinente à examiner près du carter, mais aucune source consultée ne précise explicitement l'élément protégé ni son emplacement. Elle reste donc sous `related_catalog_references`, sans équivalence prouvée avec `front_engine_sump_guard`. Voir `docs/project/research/elantra-oil-pan-protector-part-crosscheck-v1.md`.
