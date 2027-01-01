@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -154,6 +155,33 @@ def audit_surface_topology_inventory(
             for actor in asset["actors"]
         )
 
+    flagged_actors = [
+        {
+            "source": asset["source"],
+            "actor_id": actor["actor_id"],
+            "scene_node_name": actor["scene_node_name"],
+            "scene_node_path": actor["scene_node_path"],
+            "source_node_index": actor["source_node_index"],
+            "source_node_path": actor["source_node_path"],
+            "source_mesh_index": actor["source_mesh_index"],
+            "source_mesh_name": actor["source_mesh_name"],
+            "topology_classification": actor["topology_classification"],
+            "triangle_count": actor.get("welded_mesh_metrics", {}).get("triangle_count", 0),
+            "boundary_edge_count": actor.get("welded_mesh_metrics", {}).get("boundary_edge_count", 0),
+            "non_manifold_edge_count": actor.get("welded_mesh_metrics", {}).get("non_manifold_edge_count", 0),
+            "zero_area_triangle_count_exact": actor.get("welded_mesh_metrics", {}).get("zero_area_triangle_count_exact", 0),
+            "same_direction_two_face_edge_count": actor.get("welded_mesh_metrics", {}).get("same_direction_two_face_edge_count", 0),
+            "duplicate_triangle_count": actor.get("welded_mesh_metrics", {}).get("duplicate_triangle_count", 0),
+            "connected_component_count": actor.get("connected_component_count", 0),
+            "collision_qualified": False,
+            "mujoco_collision_enabled": False,
+        }
+        for asset in asset_records
+        for actor in asset["actors"]
+        if actor["surface_topology_screen_performed"]
+        and actor["topology_classification"] != "CLOSED_CONNECTED_MANIFOLD_TOPOLOGY_SCREEN"
+    ]
+
     report: dict[str, Any] = {
         "schema_version": 1,
         "status": "READ_ONLY_GLTF_SURFACE_TOPOLOGY_SCREEN",
@@ -164,6 +192,7 @@ def audit_surface_topology_inventory(
         "total_actor_count": total_actor_count,
         "total_surface_actor_count": total_surface_actor_count,
         "total_catalog_only_actor_count": total_catalog_only_actor_count,
+        "flagged_surface_actor_count": len(flagged_actors),
         "classification_counts": dict(sorted(classification_counts.items())),
         "total_triangle_count_after_exact_weld": total_surface_metric("triangle_count"),
         "total_boundary_edge_count": total_surface_metric("boundary_edge_count"),
@@ -197,6 +226,7 @@ def audit_surface_topology_inventory(
             "No actor is collision-qualified and no collision geometry is enabled in MuJoCo.",
         ],
         "assets": asset_records,
+        "flagged_actors": flagged_actors,
         "failures": failures,
     }
     report["all_assets_screened"] = (
@@ -208,10 +238,29 @@ def audit_surface_topology_inventory(
         output_dir = Path(output_dir).resolve()
         output_dir.mkdir(parents=True, exist_ok=True)
         path = output_dir / "cad_gltf_surface_topology_screen_v1.json"
-        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        triage_path = output_dir / "cad_gltf_surface_topology_triage_v1.csv"
         report["report_path"] = (
             path.relative_to(root).as_posix() if path.is_relative_to(root) else str(path)
         )
+        report["triage_csv_path"] = (
+            triage_path.relative_to(root).as_posix()
+            if triage_path.is_relative_to(root)
+            else str(triage_path)
+        )
+        fields = [
+            "source", "actor_id", "scene_node_name", "scene_node_path",
+            "source_node_index", "source_node_path", "source_mesh_index",
+            "source_mesh_name", "topology_classification", "triangle_count",
+            "boundary_edge_count", "non_manifold_edge_count",
+            "zero_area_triangle_count_exact", "same_direction_two_face_edge_count",
+            "duplicate_triangle_count", "connected_component_count",
+            "collision_qualified", "mujoco_collision_enabled",
+        ]
+        with triage_path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(flagged_actors)
+        path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return report
 
 
@@ -224,14 +273,14 @@ def main() -> None:
     keys = (
         "asset_count", "successful_asset_count", "failed_asset_count",
         "total_actor_count", "total_surface_actor_count",
-        "total_catalog_only_actor_count", "classification_counts",
+        "total_catalog_only_actor_count", "flagged_surface_actor_count", "classification_counts",
         "total_triangle_count_after_exact_weld", "total_boundary_edge_count",
         "total_non_manifold_edge_count", "total_zero_area_triangle_count_exact",
         "total_same_direction_two_face_edge_count", "total_duplicate_triangle_count",
         "all_source_hashes_unchanged", "all_hierarchy_mappings_complete",
         "all_source_node_paths_unique", "all_actors_accounted_for",
         "collision_qualified_actor_count", "mujoco_collision_enabled_actor_count",
-        "all_assets_screened", "report_path",
+        "all_assets_screened", "report_path", "triage_csv_path",
     )
     print(json.dumps({key: result[key] for key in keys}, indent=2))
     if not result["all_assets_screened"]:

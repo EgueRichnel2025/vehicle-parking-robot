@@ -7,6 +7,7 @@ pytest.importorskip("vtk", reason="requires optional VTK visualization profile")
 
 
 def test_all_repository_exports_are_screened_without_enabling_collision(tmp_path):
+    import csv
     import json
 
     from simulation.experiments.scenes.audit_cad_gltf_surface_topology_v1 import (
@@ -20,6 +21,7 @@ def test_all_repository_exports_are_screened_without_enabling_collision(tmp_path
     assert result["failed_asset_count"] == 0
     assert result["total_actor_count"] == 2354
     assert result["total_surface_actor_count"] + result["total_catalog_only_actor_count"] == 2354
+    assert result["flagged_surface_actor_count"] == 81
     assert result["all_source_hashes_unchanged"]
     assert result["all_hierarchy_mappings_complete"]
     assert result["all_source_node_paths_unique"]
@@ -47,7 +49,15 @@ def test_all_repository_exports_are_screened_without_enabling_collision(tmp_path
     assert all(not actor["mujoco_collision_enabled"] for actor in line_actors)
 
     report_path = Path(result["report_path"])
+    triage_path = Path(result["triage_csv_path"])
     assert report_path.is_file()
+    assert triage_path.is_file()
     saved = json.loads(report_path.read_text(encoding="utf-8"))
     assert saved["total_actor_count"] == 2354
+    assert saved["flagged_surface_actor_count"] == 81
     assert saved["mujoco_collision_enabled_actor_count"] == 0
+    with triage_path.open(newline="", encoding="utf-8") as handle:
+        triage_rows = list(csv.DictReader(handle))
+    assert len(triage_rows) == 81
+    assert all(row["collision_qualified"] == "False" for row in triage_rows)
+    assert all(row["mujoco_collision_enabled"] == "False" for row in triage_rows)
