@@ -181,6 +181,73 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     assert "not identified as an oil-sump guard" in related["limitations"]
 
 
+def test_external_visual_references_do_not_count_as_inspection_photos():
+    data = register()
+    missing_photo_ids = {
+        "center_exhaust_pipe_rear", "rear_muffler", "rear_torsion_beam"
+    }
+    assert set(data["summary"]["targets_without_photo_reference"]) == missing_photo_ids
+    assert set(data["summary"]["targets_with_external_visual_references"]) == missing_photo_ids
+    for target_id in missing_photo_ids:
+        target = next(t for t in data["targets"] if t["target_id"] == target_id)
+        assert target["photo_references"] == []
+        assert target["inspection_status"] == "NOT_INSPECTED"
+        assert target["geometry_authority"] == "NONE"
+        assert target["external_visual_references"]
+
+
+def test_external_visual_references_are_link_only_and_not_geometry_authority():
+    data = register()
+    for target in data["targets"]:
+        for ref in target["external_visual_references"]:
+            assert ref["source_url"].startswith("https://")
+            assert ref["rights"]["rights_status"] == "THIRD_PARTY_RIGHTS_NOT_CLEARED"
+            assert ref["rights"]["repository_copy_created"] is False
+            assert ref["rights"]["public_redistribution"] == "NOT_CLEARED"
+            assert ref["rights"]["metric_use"] is False
+            assert ref["rights"]["geometry_authority"] == "NONE"
+
+
+def test_copart_undercarriage_listing_is_not_treated_as_target_visible_photo():
+    data = register()
+    for target_id in ("center_exhaust_pipe_rear", "rear_muffler", "rear_torsion_beam"):
+        target = next(t for t in data["targets"] if t["target_id"] == target_id)
+        ref = next(
+            r for r in target["external_visual_references"]
+            if r["reference_id"] == "copart_2025_elantra_se_undercarriage_listing"
+        )
+        assert ref["visual_review_status"] == "LISTING_METADATA_ONLY"
+        assert ref["target_visibility_status"] == "NOT_VISUALLY_VERIFIED_FOR_THIS_COMPONENT"
+        assert "not accessible" in ref["limitations"]
+
+
+def test_rear_torsion_beam_visual_refs_separate_service_schematic_and_removed_part_photo():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "rear_torsion_beam")
+    by_id = {r["reference_id"]: r for r in target["external_visual_references"]}
+    service = by_id["cn7_rear_torsion_beam_service_location_illustration"]
+    assert service["media_type"] == "service_location_illustration"
+    assert service["visual_review_status"] == "REVIEWED_AS_SERVICE_ILLUSTRATION"
+    removed = by_id["ebay_2023_2026_elantra_removed_rear_axle_beam_gallery"]
+    assert removed["media_type"] == "removed_component_photograph_listing"
+    assert removed["target_visibility_status"] == "REMOVED_COMPONENT_NOT_INSTALLED"
+    assert "Not an in-situ" in removed["limitations"]
+
+
+def test_exhaust_exploded_diagram_does_not_establish_installed_pipe_or_muffler_geometry():
+    data = register()
+    for target_id in ("center_exhaust_pipe_rear", "rear_muffler"):
+        target = next(t for t in data["targets"] if t["target_id"] == target_id)
+        ref = next(
+            r for r in target["external_visual_references"]
+            if r["reference_id"] == "hyundaipartsdeal_2025_elantra_exhaust_exploded_diagram"
+        )
+        assert ref["media_type"] == "exploded_parts_diagram"
+        assert ref["target_visibility_status"] == "ASSEMBLY_TOPOLOGY_ONLY"
+        assert "photograph" in ref["limitations"]
+        assert "drawing" in ref["limitations"]
+
+
 def test_generator_is_deterministic_and_does_not_mutate_source():
     original = SOURCE.read_bytes()
     a = MODULE.build_register(source_report(), set())
