@@ -132,4 +132,3 @@ Une vue photographique seule peut aider à identifier une pièce et sa zone, mai
 - Hyundai Motor America — Structural Components : https://www.hyundaitechinfo.com/external/files/positioning_statements/Structural%20Components.pdf
 - I-CAR — 2025 Hyundai Elantra : https://rts.i-car.com/prm-10010.html
 - HyundaiPartsDeal — 2025 Elantra Under Cover : https://www.hyundaipartsdeal.com/parts-list/2025-hyundai-elantra-gas/engine/under_cover.html
-
