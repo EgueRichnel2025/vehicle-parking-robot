@@ -41,7 +41,19 @@
       "rear_right": null
     },
     "leveling_method": null,
-    "zero_check_evidence_refs": []
+    "zero_check_evidence_refs": {
+      "front_left": null,
+      "front_right": null,
+      "rear_left": null,
+      "rear_right": null
+    },
+    "calibration_valid_on_weighing_date": {
+      "front_left": null,
+      "front_right": null,
+      "rear_left": null,
+      "rear_right": null
+    },
+    "simultaneous_setup_evidence_ref": null
   },
   "corner_reactions": {
     "front_left": {
@@ -55,7 +67,13 @@
       "instrument_id": null,
       "calibration_certificate_ref": null,
       "expanded_uncertainty_kg": null,
-      "position_evidence_ref": null
+      "position_evidence_ref": null,
+      "readings_evidence_ref": null,
+      "reading_round_ids": [
+        null,
+        null,
+        null
+      ]
     },
     "front_right": {
       "status": "not_measured",
@@ -68,7 +86,13 @@
       "instrument_id": null,
       "calibration_certificate_ref": null,
       "expanded_uncertainty_kg": null,
-      "position_evidence_ref": null
+      "position_evidence_ref": null,
+      "readings_evidence_ref": null,
+      "reading_round_ids": [
+        null,
+        null,
+        null
+      ]
     },
     "rear_left": {
       "status": "not_measured",
@@ -81,7 +105,13 @@
       "instrument_id": null,
       "calibration_certificate_ref": null,
       "expanded_uncertainty_kg": null,
-      "position_evidence_ref": null
+      "position_evidence_ref": null,
+      "readings_evidence_ref": null,
+      "reading_round_ids": [
+        null,
+        null,
+        null
+      ]
     },
     "rear_right": {
       "status": "not_measured",
@@ -94,11 +124,23 @@
       "instrument_id": null,
       "calibration_certificate_ref": null,
       "expanded_uncertainty_kg": null,
-      "position_evidence_ref": null
+      "position_evidence_ref": null,
+      "readings_evidence_ref": null,
+      "reading_round_ids": [
+        null,
+        null,
+        null
+      ]
     }
   },
   "capture_rules": {
     "minimum_independent_readings_per_corner": 3,
-    "note": "Use four scales simultaneously on a level floor; preserve actual vehicle configuration and payload. Three repeated readings are repeatability evidence, not a substitute for calibration."
+    "note": "Use four uniquely identified scales simultaneously on a level floor. Calibration must be valid on the weighing date; record a zero-check evidence reference for each scale. Capture each reading round across all four corners using the same ordered round IDs. Preserve the vehicle configuration and payload. Repeated readings are repeatability evidence, not a substitute for calibration."
+  },
+  "mass_reference_comparison": {
+    "reference_record_ref": null,
+    "reference_mass_kg": null,
+    "configuration_and_payload_match_evidence_ref": null,
+    "comparison_note": null
   }
 }
