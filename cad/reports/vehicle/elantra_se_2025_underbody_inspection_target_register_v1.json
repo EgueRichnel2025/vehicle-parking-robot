@@ -597,7 +597,42 @@
       ],
       "unresolved_identity_source_keys": [],
       "scope_limited_identity_source_keys": [],
-      "vehicle_configuration_references": [],
+      "vehicle_configuration_references": [
+        {
+          "reference_id": "hyundai_usa_2025_elantra_se_front_suspension_specification",
+          "source_type": "official_manufacturer_trim_specification",
+          "source_url": "https://www.hyundaiusa.com/us/en/vehicles/2025-elantra/se",
+          "vehicle_scope": "2025 US-market Hyundai Elantra; SE is the first trim column in the manufacturer comparison table.",
+          "supports": "Hyundai lists MacPherson strut front suspension with coil springs and a front stabilizer bar as standard across all five published trims, including SE.",
+          "trim_column_order": [
+            "SE",
+            "SEL Sport",
+            "SEL Convenience",
+            "Limited",
+            "N Line"
+          ],
+          "se_configuration": {
+            "front_suspension": "MACPHERSON_STRUT_WITH_COIL_SPRINGS",
+            "front_stabilizer_bar": "STANDARD"
+          },
+          "limitations": "Manufacturer trim specification confirms the published SE architecture only. It does not identify the VIN/build/plant of a particular candidate vehicle, prove the installed part number, or provide installed coordinates, geometry, dimensions, material, structural capacity, clearance, or suspension travel.",
+          "exact_vin_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
+        },
+        {
+          "reference_id": "2025_se_filtered_catalog_front_stabilizer_candidate",
+          "source_type": "secondary_dealer_parts_catalog",
+          "source_url": "https://hyundai.oempartsonline.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension",
+          "corroborating_catalog_url": "https://hyundai.worldoemparts.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/suspension--front-suspension",
+          "vehicle_scope": "Filtered catalog route: 2025 Hyundai Elantra SE 2.0L L4 Gas.",
+          "supports": "The filtered front-suspension catalog lists 54810-AA000 as Bar Assy-FR Stabilizer for the front position and describes the 2.0L application without multi-link rear suspension.",
+          "part_number": "54810-AA000",
+          "catalog_name": "Bar Assy-FR Stabilizer",
+          "limitations": "Secondary dealer catalog, not an authenticated VIN-specific Hyundai EPC extract. The filtered route is not proof that this exact part is installed on a particular vehicle; VIN/build/plant applicability and supersession still require confirmation. The catalog supplies no installed geometry or dimensions.",
+          "exact_vin_build_fitment_confirmed": false,
+          "geometry_authority": "NONE"
+        }
+      ],
       "oem_part_candidates": [
         {
           "part_number": "54810-AA000",
