@@ -393,6 +393,34 @@ def test_center_and_rear_heat_shield_catalog_cross_checks_have_no_geometry_autho
         assert record["applicability_status"] == "SUPPLEMENTAL_2L_NA_CATALOG_CROSS_CHECK_NOT_VIN_VERIFIED"
 
 
+def test_front_heat_protector_variant_evidence_does_not_promote_a_part_or_geometry():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "front_heat_shield")
+    record = target["supplemental_catalog_evidence"][0]
+    assert record["part_number"] == "28525-2J300"
+    assert record["catalog_callout"] == "28525A"
+    assert "2.0L - NU PE / DOHC - MPI / CVT 2WD" in " ".join(record["catalog_fit_notes"])
+    assert "Mexico-type emissions label" in " ".join(record["catalog_fit_notes"])
+    assert record["part_detail_reference"]["source_url"].startswith("https://")
+    assert record["contrasting_front_heat_shield_catalog_entry"]["part_number"] == "28788-BY000"
+    assert record["contrasting_front_heat_shield_catalog_entry"]["catalog_applications"] == [
+        "1.6L hybrid", "1.6L turbo", "2.0L with turbo"
+    ]
+    assert record["applicability_status"] == (
+        "CONDITIONAL_2L_MPI_MANIFOLD_CATALOG_REFERENCE_EMISSIONS_AND_VIN_UNRESOLVED"
+    )
+    assert record["geometry_authority"] == "NONE"
+    assert "not prove that this manifold heat protector is identical" in record["limitations"]
+
+    candidates = {p["part_number"]: p for p in target["oem_part_candidates"]}
+    assert "28788-BY000" in candidates
+    assert candidates["28788-BY000"]["fitment_status_from_source_report"] == "not_supported_for_target_variant"
+    assert "28525-2J300" not in candidates
+    assert target["inspection_status"] == "NOT_INSPECTED"
+    assert target["geometry_authority"] == "NONE"
+    assert target["numeric_measurements"] == []
+
+
 def test_supplemental_catalog_evidence_is_separate_from_original_candidate_records():
     data = register()
     center = next(t for t in data["targets"] if t["target_id"] == "center_exhaust_pipe_rear")
@@ -404,7 +432,8 @@ def test_supplemental_catalog_evidence_is_separate_from_original_candidate_recor
     assert rear["oem_part_candidates"][0]["fitment_status_from_source_report"] == "plant_restriction_unresolved"
     assert rear["supplemental_catalog_evidence"][0]["geometry_authority"] == "NONE"
     assert set(data["summary"]["targets_with_supplemental_catalog_evidence"]) == {
-        "center_exhaust_pipe_rear", "rear_muffler", "center_heat_shield", "rear_heat_shield"
+        "center_exhaust_pipe_rear", "rear_muffler", "center_heat_shield", "rear_heat_shield",
+        "front_heat_shield",
     }
 
 
