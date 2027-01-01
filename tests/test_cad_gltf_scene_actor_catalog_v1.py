@@ -55,9 +55,11 @@ def test_existing_standard_pilot_is_not_reoriented_twice():
         pilot, world_transform_matrix_column_major=pilot_policy["world_transform_matrix_column_major"]
     )
     assert len(legacy_actors) == len(pilot_actors) == 48
-    assert [item.bounds_normalized_frame for item in legacy_actors] == pytest.approx(
-        [item.bounds_normalized_frame for item in pilot_actors], abs=1e-6
-    )
+    for legacy_item, pilot_item in zip(legacy_actors, pilot_actors, strict=True):
+        assert legacy_item.scene_node_path == pilot_item.scene_node_path
+        assert legacy_item.bounds_normalized_frame == pytest.approx(
+            pilot_item.bounds_normalized_frame, abs=1e-6
+        )
 
 
 def test_vehicle_glb_is_in_canonical_project_length_axes_after_policy_transform():
