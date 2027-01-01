@@ -94,3 +94,12 @@ Le repère reste `RELATED_CATALOG_PROTECTOR_ROLE_UNRESOLVED` : organe protégé 
 Hyundai USA confirme dans sa table officielle de comparaison que la finition SE 2025 US dispose d'un essieu arrière à poutre de torsion couplée ; la suspension multibras n'est pas disponible sur cette finition et reste réservée à N Line. La même colonne SE indique un moteur 2,0 L MPI et une transmission IVT. Un catalogue secondaire filtré sur 2025 Elantra SE 2.0L L4 Gas liste 55101-AAHY0 comme Axle Beam, description « Elantra. Torsion axle, from 08/07/2023. »
 
 La famille d'architecture arrière est donc confirmée pour la finition publiée SE. Le numéro 55101-AAHY0 reste un candidat de catalogue sans confirmation VIN/build/plant ; le montage exact, les dimensions, sections, coordonnées, matière et capacité structurale demeurent inconnus. rear_torsion_beam reste NOT_INSPECTED avec geometry_authority=NONE, sans photo d'installation acceptée ni mesure physique. Aucun statut de support, contact, levage ou dégagement n'est modifié. Détails : docs/project/research/elantra-se-2025-rear-suspension-configuration-crosscheck-v1.md.
+
+
+## 33. Complément — confirmation de l'architecture de suspension avant SE 2025 (1 janvier 2027)
+
+Hyundai USA indique pour l'Elantra SE 2025 une suspension avant MacPherson avec ressorts hélicoïdaux et une barre stabilisatrice avant de série. Le catalogue secondaire filtré sur 2025 Elantra SE 2.0L L4 Gas recense `54810-AA000` comme `Bar Assy-FR Stabilizer`, en position avant et pour l'application 2.0L sans suspension arrière multibras. Un second catalogue Hyundai de pièces présente la même référence sur une route filtrée SE 2.0L.
+
+La famille de suspension avant est donc confirmée pour la finition publiée SE ; `54810-AA000` reste un candidat catalogue, non une pièce identifiée sur le véhicule physique. Le VIN, l'usine, la date de production, la supersession et l'installation réelle ne sont pas confirmés. La référence ne fournit ni géométrie installée, ni coordonnées, ni dimensions, ni matière, ni capacité structurale. `front_stabilizer_bar` reste `NOT_INSPECTED`, avec `geometry_authority=NONE` et sans mesure physique nouvelle. Aucune autorité de contact, support, levage ou dégagement n'est ajoutée.
+
+Détails et limites : `docs/project/research/elantra-se-2025-front-suspension-configuration-crosscheck-v1.md`.

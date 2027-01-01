@@ -132,6 +132,33 @@ def test_rear_torsion_beam_se_configuration_is_confirmed_without_geometry_author
     assert target["numeric_measurements"] == []
 
 
+def test_front_suspension_se_configuration_is_confirmed_without_geometry_authority():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "front_stabilizer_bar")
+    refs = {r["reference_id"]: r for r in target["vehicle_configuration_references"]}
+
+    manufacturer = refs["hyundai_usa_2025_elantra_se_front_suspension_specification"]
+    assert manufacturer["source_type"] == "official_manufacturer_trim_specification"
+    assert manufacturer["trim_column_order"] == [
+        "SE", "SEL Sport", "SEL Convenience", "Limited", "N Line"
+    ]
+    assert manufacturer["se_configuration"]["front_suspension"] == "MACPHERSON_STRUT_WITH_COIL_SPRINGS"
+    assert manufacturer["se_configuration"]["front_stabilizer_bar"] == "STANDARD"
+    assert manufacturer["exact_vin_build_fitment_confirmed"] is False
+    assert manufacturer["geometry_authority"] == "NONE"
+
+    catalog = refs["2025_se_filtered_catalog_front_stabilizer_candidate"]
+    assert catalog["part_number"] == "54810-AA000"
+    assert catalog["catalog_name"] == "Bar Assy-FR Stabilizer"
+    assert "2025 Hyundai Elantra SE 2.0L L4 Gas" in catalog["vehicle_scope"]
+    assert catalog["exact_vin_build_fitment_confirmed"] is False
+    assert catalog["geometry_authority"] == "NONE"
+
+    assert target["inspection_status"] == "NOT_INSPECTED"
+    assert target["geometry_authority"] == "NONE"
+    assert target["numeric_measurements"] == []
+
+
 def test_service_manual_mirror_does_not_become_oem_geometry_authority():
     data = register()
     target = next(t for t in data["targets"] if t["target_id"] == "front_engine_sump_guard")
