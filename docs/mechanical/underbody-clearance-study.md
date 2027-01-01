@@ -19,12 +19,13 @@ Ils ne donnent pas, à ce stade, un plan coté complet du volume libre sous une 
 
 Le manuel du propriétaire Elantra 2025, section « Changing tires », indique que les positions de cric se trouvent sous le châssis, au plus près de la roue à remplacer. Il les décrit comme des plaques soudées au châssis avec deux encoches. Il précise qu'il faut utiliser uniquement les emplacements désignés.
 
-La documentation de service CN7 montre également les positions des blocs d'un pont élévateur à l'avant et à l'arrière, au niveau des zones renforcées du bas de caisse.
+Un miroir tiers de documentation de service CN7 illustre également des blocs de pont à l'avant et à l'arrière. Cette information est une piste de lecture secondaire, pas une preuve OEM contrôlée : elle doit être comparée à la page `Hoist/Jack` du Shop Manual récupéré sur Hyundai TechInfo avant de figer les positions ou les utiliser dans un modèle coté.
 
 Ces points sont des zones de support du véhicule par un cric ou un pont. **Ils ne sont pas les surfaces de prise en charge de notre robot**, qui doit soulever la voiture par ses roues. Ils restent néanmoins des repères utiles pour l'étude du soubassement et pour éviter les confusions.
 
 Références :
-- Manuel propriétaire Elantra 2025, section « Changing tires », page imprimée 8-15 : https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantra.pdf#page=408
+- Manuel officiel interactif Hyundai, Elantra CN7 2025 US, « Changing tires » : https://ownersmanual.hyundai.com/full_webhelp/cn7/2025/en_us/id661305bc6a8.html
+- Copie PDF de consultation du manuel 2025 (source secondaire de distribution) : https://cdn.dealereprocess.org/cdn/servicemanuals/hyundai/2025-elantra.pdf#page=408
 - Procédure de service CN7 « Lift and Support Points » : https://www.helantra7.com/hyundai_elantra_cn7_lift_and_support_points_general_information-3269.html
 - Illustration des blocs avant et arrière : https://www.helantra7.com/images/lift_and_support_points_general_information-3269/3259/sadgi60003l.webp
 
@@ -501,3 +502,24 @@ Le principe de serrage latéral des flancs, présent dans les premiers dessins d
 Le design et son pré-dimensionnement sont documentés dans docs/mechanical/wheel-lift-mechanism-design.md. Le modèle 3D est dans cad/exports/robot/mechanisms/wheel-lift/wheel_lift_module_deployed_v1.gltf, wheel_lift_module_raised_v1.gltf et vehicle_two_robot_tread_lift_system_v1.gltf.
 
 Cette modification s'aligne sur le principe général des bras/rouleaux/butées illustré dans le brevet Hyundai WIA WO2026089261A1, sans prétendre reproduire le mécanisme commercial. Les efforts calculés dépendent d'un scénario de 1 600 kg et de charges avant/arrière 60/40 ; ils ne sont pas encore des données véhicule validées. Voir la note dédiée pour les vérifications structurelles et les limites.
+
+
+## 19. Complément documentaire OEM — audit des sources publiques (1 janvier 2027)
+
+Un audit des sources techniques publiques a été ajouté dans `docs/project/research/elantra-se-2025-underbody-documentation-source-audit-v1.md`. Il distingue les sources officielles Hyundai, les documents publiés par Hyundai via NHTSA et les miroirs/catalogues secondaires.
+
+### Résultats vérifiés
+
+- Le manuel interactif officiel Hyundai CN7 2025 US confirme que les positions de cric sont des plaques soudées au cadre avec deux encoches, à proximité de la roue concernée. Il interdit d'utiliser d'autres zones. Ce sont des points de cric d'urgence, pas des points d'interface ou des capacités admissibles pour nos robots.
+- La page officielle d'entretien sous caisse nomme notamment les conduites de carburant, le cadre, le plancher et l'échappement ; elle ne publie pas leurs positions ni leurs cotes locales.
+- Le bulletin Hyundai 25-FL-003H (mai 2025, NHTSA) montre que la dépose du réservoir implique de séparer et soutenir l'échappement arrière. Cela identifie une interaction de maintenance à intégrer dans la carte des risques, sans apporter de coordonnées dimensionnelles. L'applicabilité dépend du VIN et de la date de production.
+- Hyundai indique que les Body Repair Manuals applicables sont disponibles sur Hyundai TechInfo dans `Service Information > Body`. Le portail vise les véhicules vendus aux États-Unis ; l'accès au manuel complet nécessite un compte et un abonnement. Aucun achat n'a été effectué.
+- Les catalogues de pièces et manuels CN7 reproduits par des tiers restent des pistes d'identification seulement. Ils ne remplacent ni le BRM ni la vérification de fitment par VIN.
+
+### Conséquence pour la scène et les statuts
+
+Aucune géométrie ni aucun chiffre du modèle 3D n'a été recalibré dans cet addendum. Les 25 enveloppes de composants restent des volumes de risque qualitatifs ; la garde au sol minimale reste une valeur globale, et non un corridor libre continu. Les matériaux, épaisseurs, coordonnées installées et réactions admissibles restent inconnus. `VEH-04`, `ROB-02` et `MOB-01` demeurent bloqués.
+
+### Prochaine acquisition documentaire
+
+Obtenir dans TechInfo, pour l'Elantra SE 2025 US 2.0L et le VIN/build exact : le Shop Manual (points de levage, under covers, carburant, échappement, suspension avant et essieu arrière), le Body Repair Manual (dimensions sous caisse, points de contrôle, matériaux et procédures de réparation) et les références de pièces/EPC associées. Vérifier la révision, le marché, le code d'émissions et la date de production avant d'appliquer une information au modèle.
