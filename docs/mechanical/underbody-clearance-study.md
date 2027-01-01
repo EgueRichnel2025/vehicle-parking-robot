@@ -523,3 +523,22 @@ Aucune géométrie ni aucun chiffre du modèle 3D n'a été recalibré dans cet 
 ### Prochaine acquisition documentaire
 
 Obtenir dans TechInfo, pour l'Elantra SE 2025 US 2.0L et le VIN/build exact : le Shop Manual (points de levage, under covers, carburant, échappement, suspension avant et essieu arrière), le Body Repair Manual (dimensions sous caisse, points de contrôle, matériaux et procédures de réparation) et les références de pièces/EPC associées. Vérifier la révision, le marché, le code d'émissions et la date de production avant d'appliquer une information au modèle.
+
+## 20. Complément — manuel de service Elantra SE 2025 et structure carrosserie (1 janvier 2027)
+
+Les recherches supplémentaires sont consignées dans `docs/project/research/elantra-se-2025-service-manual-underbody-findings-v1.md`.
+
+### Nouvelles informations documentaires
+
+- L'index I-CAR propre à l'Elantra 2025 distingue les rails avant inférieur/supérieur, le longeron latéral extérieur et ses renforts, le longeron intérieur, le rail arrière et le plancher de coffre. Il répertorie les procédures OEM de remplacement partiel disponibles et les cas sans procédure de sectionnement. Il ne donne pas les dimensions, matières ou capacités des pièces.
+- Un miroir tiers d'un manuel de service Elantra SE 2025 expose les rubriques `Lift and Support Points` et `Measuring Body Dimensions`. Il indique une mise en garde de basculement du véhicule sur pont lors du retrait de composants lourds arrière, car le centre de gravité se déplace. Ce rappel impose de conserver l'état de configuration dans `LOAD-003`, mais ne fournit aucun centre de gravité de notre voiture.
+- Le même miroir explique la méthode de mesure de carrosserie par jauge de contrôle, dimensions projetées et distances réelles, avec prises de mesure au centre des trous. Ces indications restent secondaires et doivent être comparées à TechInfo.
+- Le bulletin officiel Hyundai 25-FL-003H via NHTSA décrit le démontage de deux fixations de bride du silencieux arrière, la séparation/suspension de l'échappement et l'abaissement du réservoir. La procédure établit une interaction de maintenance entre ces ensembles, pas leur géométrie installée.
+
+### Conséquence pour la conception
+
+Ajouter aux volumes d'exclusion qualitatifs les zones de service et d'accès du réservoir, de l'échappement et des supports arrière. Les longerons avant/arrière, bas de caisse et plancher doivent être traités comme structure de carrosserie sensible ; aucune fixation ou découpe de robot ne peut être conçue dessus à partir du seul index I-CAR.
+
+### Limites et statuts
+
+Aucune coordonnée de pièce, hauteur locale, épaisseur, nuance matière ou charge admissible n'a été ajoutée à la scène. Le manuel de service miroir n'est pas l'exemplaire OEM authentifié. `VEH-04`, `ROB-02`, `MOB-01`, `MET-001` à `MET-004` et `LOAD-003` conservent leurs états bloqués/manquants existants.
