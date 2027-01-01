@@ -91,6 +91,8 @@ Le dépôt contient notamment :
 
 Les résultats de simulation sont des résultats de modèles et d’expériences délimités par leurs hypothèses. Ils ne démontrent pas à eux seuls les performances d’un robot réel, la résistance des pièces ou la sécurité du système complet.
 
+La revue de provenance et d’identité de chaque acteur glTF est préparée dans le [registre de revue sémantique et d’autorité des sources](docs/software/architecture/cad-gltf-semantic-review-register-v1.md). Ses 2 270 lignes sont initialisées comme non revues ; aucun nom de mesh ne vaut preuve physique et aucun objet n’est qualifié ou activé en collision.
+
 ## État du projet et limites connues
 
 | Domaine | État actuel |
