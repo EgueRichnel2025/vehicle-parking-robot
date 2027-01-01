@@ -56,7 +56,8 @@ def test_existing_standard_pilot_is_not_reoriented_twice():
     )
     assert len(legacy_actors) == len(pilot_actors) == 48
     for legacy_item, pilot_item in zip(legacy_actors, pilot_actors, strict=True):
-        assert legacy_item.scene_node_path == pilot_item.scene_node_path
+        assert legacy_item.parent_node_name == pilot_item.parent_node_name
+        assert legacy_item.scene_node_name == pilot_item.scene_node_name
         assert legacy_item.bounds_normalized_frame == pytest.approx(
             pilot_item.bounds_normalized_frame, abs=1e-6
         )
