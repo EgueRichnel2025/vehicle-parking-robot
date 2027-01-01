@@ -62,16 +62,56 @@ def test_source_confidence_and_fitment_status_are_preserved_not_promoted():
     assert "section" in target["source_report_geometry_status"]
 
 
-def test_unresolved_identity_source_keys_are_explicit():
+def test_missing_source_keys_are_resolved_only_to_scope_limited_references():
     data = register()
-    unresolved = set(data["summary"]["unresolved_identity_source_keys"])
-    assert unresolved == {
+    assert data["summary"]["unresolved_identity_source_keys"] == []
+    assert data["summary"]["scope_limited_identity_source_keys"] == [
         "engine_room_under_cover_service_reference",
         "exact_se_parts_catalog",
         "rear_torsion_beam_service_reference",
-    }
+    ]
     target = next(t for t in data["targets"] if t["target_id"] == "front_under_cover_left")
-    assert set(target["unresolved_identity_source_keys"]) == {"exact_se_parts_catalog", "engine_room_under_cover_service_reference"}
+    assert target["unresolved_identity_source_keys"] == []
+    assert set(target["scope_limited_identity_source_keys"]) == {
+        "exact_se_parts_catalog", "engine_room_under_cover_service_reference"
+    }
+
+
+def test_located_source_references_keep_fitment_and_geometry_authority_unresolved():
+    data = register()
+    under_cover = next(t for t in data["targets"] if t["target_id"] == "front_under_cover_left")
+    source = next(
+        s for s in under_cover["identity_source_references"]
+        if s["source_key"] == "exact_se_parts_catalog"
+    )
+    assert source["resolution_status"] == "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED"
+    assert source["candidate_part_numbers"] == ["84217-AA000", "84227-AA000"]
+    assert "Korea built" in source["limitations"]
+    assert source["exact_build_fitment_confirmed"] is False
+    assert source["geometry_authority"] == "NONE"
+
+    rear = next(t for t in data["targets"] if t["target_id"] == "rear_torsion_beam")
+    source = next(
+        s for s in rear["identity_source_references"]
+        if s["source_key"] == "rear_torsion_beam_service_reference"
+    )
+    assert source["part_catalog_url"].startswith("https://")
+    assert source["candidate_part_numbers"] == ["55101-AAHY0"]
+    assert "multi-link" in source["limitations"]
+    assert source["exact_build_fitment_confirmed"] is False
+    assert source["geometry_authority"] == "NONE"
+
+
+def test_service_manual_mirror_does_not_become_oem_geometry_authority():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "front_engine_sump_guard")
+    source = next(
+        s for s in target["identity_source_references"]
+        if s["source_key"] == "engine_room_under_cover_service_reference"
+    )
+    assert source["source_type"] == "third_party_service_manual_mirror"
+    assert "TechInfo" in source["limitations"]
+    assert source["geometry_authority"] == "NONE"
 
 
 def test_photo_tracking_distinguishes_git_presence_from_sparse_materialization():
@@ -123,3 +163,42 @@ def test_source_report_must_have_component_models():
         assert "non-empty list" in str(exc)
     else:
         raise AssertionError("empty component model list must be rejected")
+
+
+
+def test_photo_catalog_metadata_and_no_metric_use_are_attached():
+    data = register()
+    target = next(t for t in data["targets"] if t["target_id"] == "front_subframe_front_crossmember")
+    photo = next(
+        p for p in target["photo_references"]
+        if p["repo_path"].endswith("cn7_front_underbody_workshop_reference.jpg")
+    )
+    assert photo["catalog_status"] == "CATALOG_ENTRY_PRESENT"
+    assert "CN7" in photo["vehicle_scope"]
+    assert photo["source_url"].startswith("https://")
+    assert photo["metric_use"] is False
+    assert photo["rights"]["public_redistribution"] == "NOT_CLEARED"
+    assert photo["rights"]["rights_audit_ref"].endswith("THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md")
+
+
+def test_photo_rights_policy_is_not_overridden_by_project_cc_by_license():
+    data = register()
+    assert data["photo_rights_policy"]["rights_status"] == "THIRD_PARTY_RIGHTS_NOT_CLEARED"
+    assert data["photo_rights_policy"]["public_redistribution"] == "NOT_CLEARED"
+    for target in data["targets"]:
+        for photo in target["photo_references"]:
+            assert photo["rights"]["public_redistribution"] == "NOT_CLEARED"
+            assert photo["metric_use"] is False
+
+
+def test_photo_catalog_loader_rejects_duplicate_files(tmp_path):
+    catalog = tmp_path / "reference_catalog.json"
+    catalog.write_text(
+        '[{"file":"same.jpg"},{"file":"same.jpg"}]', encoding="utf-8"
+    )
+    try:
+        MODULE.load_photo_catalog(catalog)
+    except ValueError as exc:
+        assert "duplicate photo catalog entry" in str(exc)
+    else:
+        raise AssertionError("duplicate photo catalog entries must be rejected")
