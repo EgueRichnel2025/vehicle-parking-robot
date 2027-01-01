@@ -253,6 +253,22 @@ RELATED_PART_REFERENCE_CATALOG = {
                     "as the 21510 engine oil-pan assembly."
                 ),
                 "visual_review_status": "REVIEWED_AS_EXPLODED_DIAGRAM_ONLY",
+                "detailed_visual_observations": {
+                    "callout_21097_rendering": (
+                        "The 21097 leader identifies a separate small component symbol drawn near the oil-pan "
+                        "assembly within the exploded-diagram panel."
+                    ),
+                    "oil_pan_callout": "21510 labels the engine oil-pan assembly in the same diagram panel.",
+                    "other_visible_hardware_callouts": ["1140EM", "1140FX"],
+                    "hardware_relationship": (
+                        "These bolt callouts are visible in the same oil-pan exploded view; no specific "
+                        "fastener-to-Protector attachment relationship is asserted."
+                    ),
+                    "spatial_relationship_status": "SAME_EXPLODED_PANEL_ONLY_NO_INSTALLED_POSITION_INFERRED",
+                    "protected_component_status": "UNRESOLVED",
+                    "part_function_status": "UNRESOLVED",
+                    "visual_source_is_installed_photograph": False,
+                },
                 "supports": (
                     "The catalog illustration visually associates a distinct Protector callout with the "
                     "Belt Cover & Oil Pan exploded assembly; it does not establish the installed position "
