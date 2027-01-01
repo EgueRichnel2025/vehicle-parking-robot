@@ -176,6 +176,7 @@ Pour consulter les options du visualiseur CAO :
 Les scripts de construction et les expériences peuvent écrire ou remplacer des fichiers dans cad/, simulation/, assets/ ou leurs sous-dossiers. Avant d’en lancer un, lire ses chemins d’entrée et de sortie et vérifier les fichiers existants.
 
 ## Documentation technique
+- [Audit topologique des surfaces glTF](docs/software/architecture/cad-gltf-surface-topology-screen-v1.md) — écran diagnostique des 2 354 objets, sans qualification ni activation des collisions.
 - [Dépistage phase-résolu de la charge des galets et de la flexion des axes Mecanum V3](docs/mechanical/compact-v2-mecanum-phase-aware-roller-pin-load-v1.md) — relie les 324 cas de contact MuJoCo à la géométrie V3 actuelle ; sensibilité statique, pas une validation structurelle.
 - Écran corrigé de la référence Bosch Rexroth BSHP SNS taille 20 (axes A/B, longueur de course et interface de montage) : `docs/mechanical/front-arm-v5-y100-bshp-size20-reference-screen-v2.md`. Le dossier V1 est marqué obsolète.
 - Extraction topologique du STEP de famille BSHP SNS taille 20 (face Y=0, motif M5 32 × 36 mm, transformation native→Y100) : `docs/mechanical/front-arm-v5-y100-bshp-size20-step-topology-v1.md`. Le STEP générique n’est pas une variante commandable et n’a pas été validé par un noyau B-Rep.
