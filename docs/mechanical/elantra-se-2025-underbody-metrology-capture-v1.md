@@ -13,6 +13,8 @@ Il couvre les observations géométriques du soubassement, les positions et enve
 
 Le véhicule candidat reste l'Elantra SE 2025 US 2.0L MPI, CN7. La finition, le marché, le moteur et le code carrosserie décrivent le candidat documentaire ; ils ne prouvent pas que l'exemplaire physique correspond. L'identité exacte et le build doivent être confirmés avant qu'une capture puisse être déclarée complète.
 
+Pour confirmer l'usine et le pays, décoder le VIN complet sur le [décodeur officiel NHTSA](https://www.nhtsa.gov/vin-decoder), qui restitue notamment le champ de l'usine de fabrication. Comparer le résultat à l'étiquette de certification du véhicule, à sa date de fabrication, à son groupe motopropulseur et à son étiquette d'émissions. Le WMI seul n'est qu'un contrôle préliminaire. Le VIN brut doit rester dans un dossier à accès restreint : ne pas le copier dans le dépôt, les commits, les PR, les rapports publics ou les journaux. Renseigner `build_id_or_restricted_reference` avec un identifiant contrôlé et lier la preuve restreinte dans `identity_evidence_refs`. Un résultat de décodage NHTSA ne remplace pas une vérification EPC Hyundai par VIN pour chaque pièce. Voir `docs/project/research/elantra-se-2025-vin-build-origin-resolution-v1.md`.
+
 ## 2. Fichiers et commandes
 
 - Modèle vierge : cad/reports/vehicle/elantra_se_2025_underbody_metrology_capture_template_v1.json
