@@ -167,3 +167,24 @@ def test_glb_actor_names_resolve_back_to_original_unsanitized_source_nodes():
     assert any(item.source_node_path.endswith("_-0.36") for item in door_nodes)
     assert all(item.source_primitive_count == 1 for item in source_nodes.values())
     assert all(item.source_materials[0]["material_index"] is not None for item in actors)
+
+
+def test_all_current_exports_map_every_vtk_actor_to_one_glTF_source_node():
+    exports = ROOT / "cad/exports"
+    paths = sorted([*exports.rglob("*.gltf"), *exports.rglob("*.glb")])
+    assert len(paths) == 24
+    total_actors = 0
+    for source in paths:
+        policy = resolve_source_frame_policy(source, ROOT)
+        actors, summary = import_scene_actor_catalog(
+            source, world_transform_matrix_column_major=policy["world_transform_matrix_column_major"]
+        )
+        assert summary["actor_count"] == summary["mapped_actor_count"]
+        assert summary["hierarchy_mapping_complete"]
+        assert summary["source_mesh_actor_count"] == summary["actor_count"]
+        assert len({item.source_node_index for item in actors}) == len(actors)
+        assert len({item.source_node_path for item in actors}) == len(actors)
+        assert all(item.source_primitive_count > 0 for item in actors)
+        assert all(item.polydata.GetNumberOfCells() > 0 for item in actors)
+        total_actors += len(actors)
+    assert total_actors == 2354
