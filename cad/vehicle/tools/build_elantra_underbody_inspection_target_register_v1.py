@@ -17,6 +17,83 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "cad/reports/robot/underbody_component_collision_report_v1_1.json"
 OUTPUT = ROOT / "cad/reports/vehicle/elantra_se_2025_underbody_inspection_target_register_v1.json"
 PHOTO_ROOT = "assets/references/underbody_photos"
+PHOTO_CATALOG_PATH = ROOT / PHOTO_ROOT / "reference_catalog.json"
+PHOTO_RIGHTS_AUDIT = "docs/project/repository/THIRD_PARTY_ASSET_RIGHTS_AUDIT_2026-12-12.md"
+PHOTO_RIGHTS_POLICY = {
+    "rights_status": "THIRD_PARTY_RIGHTS_NOT_CLEARED",
+    "license_status": "NO_GENERAL_REDISTRIBUTION_PERMISSION_RECORDED",
+    "public_redistribution": "NOT_CLEARED",
+    "rights_audit_ref": PHOTO_RIGHTS_AUDIT,
+    "note": (
+        "The project documentation license does not license these third-party photographs. "
+        "The source/rights audit records no general permission to redistribute originals or derivatives."
+    ),
+}
+
+SOURCE_REFERENCE_CATALOG = {
+    "engine_room_under_cover_service_reference": {
+        "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+        "source_type": "third_party_service_manual_mirror",
+        "url": "https://www.helantra7.com/hyundai_elantra_cn7_engine_room_under_cover-3284.html",
+        "supports": (
+            "The CN7 2021-2026 service-manual mirror contains an Engine Room Under Cover "
+            "chapter and a removal/installation procedure naming the front under-cover component."
+        ),
+        "limitations": (
+            "Third-party mirror, not an authenticated Hyundai TechInfo copy. It establishes the "
+            "component family and service chapter only; it does not supply installed coordinates, "
+            "panel contours, dimensions, or exact-build fitment evidence."
+        ),
+        "exact_build_fitment_confirmed": False,
+        "geometry_authority": "NONE",
+        "vehicle_scope": "Hyundai Elantra CN7 service-family mirror, model years 2021-2026; not VIN-specific.",
+    },
+    "exact_se_parts_catalog": {
+        "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+        "source_type": "secondary_hyundai_parts_catalog",
+        "url": (
+            "https://www.hyundaioempartsdirect.com/v-2025-hyundai-elantra--se--2-0l-l4-gas/"
+            "body--floor?assembly=5"
+        ),
+        "supports": (
+            "The page is filtered to 2025 Hyundai Elantra SE 2.0L L4 Gas and lists left/right "
+            "under-cover candidates 84217-AA000 and 84227-AA000."
+        ),
+        "limitations": (
+            "The same catalog explicitly qualifies both candidates as Korea built, without N. "
+            "The candidate vehicle's assembly plant and exact VIN/build are not confirmed, so "
+            "these references remain conditional and must not be promoted to installed part identity. "
+            "The catalog provides no installed geometry or dimensions."
+        ),
+        "exact_build_fitment_confirmed": False,
+        "geometry_authority": "NONE",
+        "vehicle_scope": "2025 Elantra SE 2.0L L4 Gas filtered catalog entry; Korea-built restriction remains.",
+        "candidate_part_numbers": ["84217-AA000", "84227-AA000"],
+    },
+    "rear_torsion_beam_service_reference": {
+        "resolution_status": "REFERENCE_LOCATED_APPLICABILITY_UNRESOLVED",
+        "source_type": "third_party_service_manual_mirror_with_secondary_parts_cross_reference",
+        "url": "https://www.helantra7.com/hyundai_elantra_cn7_rear_torsion_beam_axle-3487.html",
+        "supports": (
+            "The CN7 2021-2026 rear torsion beam axle chapter identifies the torsion beam axle "
+            "and chassis bracket and describes service removal/replacement context. A separate "
+            "parts-catalog candidate cross-reference is 55101-AAHY0."
+        ),
+        "limitations": (
+            "The service-manual mirror is not an authenticated Hyundai TechInfo copy and does "
+            "not provide installed coordinates, section dimensions, envelope or structural capacity. "
+            "The 55101-AAHY0 parts-catalog candidate is listed for Elantra torsion-axle applications "
+            "from 2023-08-07 / 2024-2026, without multi-link rear suspension; exact VIN/build "
+            "applicability still requires confirmation."
+        ),
+        "exact_build_fitment_confirmed": False,
+        "geometry_authority": "NONE",
+        "vehicle_scope": "CN7 2021-2026 service-family mirror; separate 55101-AAHY0 candidate has conditional torsion-axle application.",
+        "part_catalog_url": "https://www.hyundaipartsdeal.com/genuine/hyundai-torsion-axle-complete~55101-aahy0.html",
+        "candidate_part_numbers": ["55101-AAHY0"],
+    },
+}
+
 
 KIND_QUESTIONS = {
     "subframe": [
@@ -65,28 +142,59 @@ def git_tracked_paths(root: Path) -> set[str]:
     return {item.decode("utf-8") for item in result.stdout.split(b"\0") if item}
 
 
+def load_photo_catalog(path: Path = PHOTO_CATALOG_PATH) -> dict[str, dict[str, Any]]:
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("underbody photo reference_catalog must be a list")
+    catalog: dict[str, dict[str, Any]] = {}
+    for item in data:
+        if not isinstance(item, dict) or not isinstance(item.get("file"), str):
+            continue
+        if item["file"] in catalog:
+            raise ValueError(f"duplicate photo catalog entry: {item['file']}")
+        catalog[item["file"]] = item
+    return catalog
+
+
 def source_reference(key: str, source_evidence: dict[str, Any]) -> dict[str, Any]:
     evidence = source_evidence.get(key)
-    if not isinstance(evidence, dict):
+    if isinstance(evidence, dict):
         return {
             "source_key": key,
-            "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
-            "url": None,
-            "supports": None,
-            "limitations": "The source report references this key but does not define its source record.",
+            "resolution_status": "SOURCE_RECORD_PRESENT",
+            "source_type": "source_report_record",
+            "url": evidence.get("url"),
+            "image_url": evidence.get("image"),
+            "supports": evidence.get("supports"),
+            "limitations": evidence.get("limitation"),
+            "exact_build_fitment_confirmed": False,
+            "geometry_authority": "NONE",
         }
+    fallback = SOURCE_REFERENCE_CATALOG.get(key)
+    if fallback is not None:
+        return {"source_key": key, **fallback}
     return {
         "source_key": key,
-        "resolution_status": "SOURCE_RECORD_PRESENT",
-        "url": evidence.get("url"),
-        "image_url": evidence.get("image"),
-        "supports": evidence.get("supports"),
-        "limitations": evidence.get("limitation"),
+        "resolution_status": "UNRESOLVED_SOURCE_KEY_IN_SOURCE_REPORT",
+        "source_type": "unresolved",
+        "url": None,
+        "supports": None,
+        "limitations": "The source report references this key but no source record or traceable fallback has been located.",
+        "exact_build_fitment_confirmed": False,
+        "geometry_authority": "NONE",
     }
 
 
-def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str, Any]:
+def build_register(
+    report: dict[str, Any],
+    tracked_paths: set[str],
+    photo_catalog: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     source_evidence = report.get("source_evidence", {})
+    if photo_catalog is None:
+        photo_catalog = load_photo_catalog()
     models = report.get("component_models")
     if not isinstance(models, list) or not models:
         raise ValueError("source report component_models must be a non-empty list")
@@ -105,6 +213,7 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
         photos = []
         for filename in photo_refs:
             path = f"{PHOTO_ROOT}/{filename}"
+            catalog_entry = photo_catalog.get(filename)
             photos.append({
                 "repo_path": path,
                 "repository_tracking": "TRACKED" if path in tracked_paths else "NOT_FOUND_IN_GIT_INDEX",
@@ -112,6 +221,15 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
                     "PRESENT" if (ROOT / path).is_file()
                     else "NOT_MATERIALIZED_OR_NOT_PRESENT_IN_WORKTREE"
                 ),
+                "catalog_status": "CATALOG_ENTRY_PRESENT" if catalog_entry else "NO_CATALOG_ENTRY",
+                "vehicle_scope": catalog_entry.get("vehicle") if catalog_entry else None,
+                "zone": catalog_entry.get("zone") if catalog_entry else None,
+                "source_url": catalog_entry.get("source") if catalog_entry else None,
+                "direct_image_url": catalog_entry.get("direct_image") if catalog_entry else None,
+                "source_evidence_note": catalog_entry.get("evidence") if catalog_entry else None,
+                "permitted_qualitative_use": catalog_entry.get("use") if catalog_entry else None,
+                "metric_use": catalog_entry.get("metric_use") if catalog_entry else None,
+                "rights": dict(PHOTO_RIGHTS_POLICY),
             })
 
         part_candidates = []
@@ -141,7 +259,12 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
                 source_reference(key, source_evidence) for key in identity_keys
             ],
             "unresolved_identity_source_keys": [
-                key for key in identity_keys if key not in source_evidence
+                key for key in identity_keys
+                if key not in source_evidence and key not in SOURCE_REFERENCE_CATALOG
+            ],
+            "scope_limited_identity_source_keys": [
+                key for key in identity_keys
+                if key in SOURCE_REFERENCE_CATALOG
             ],
             "oem_part_candidates": part_candidates,
             "photo_references": photos,
@@ -163,7 +286,15 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
     unresolved = sorted({
         key for target in targets for key in target["unresolved_identity_source_keys"]
     })
+    scope_limited = sorted({
+        key for target in targets for key in target["scope_limited_identity_source_keys"]
+    })
     no_photo = [target["target_id"] for target in targets if not target["photo_references"]]
+    photo_without_catalog = sorted({
+        photo["repo_path"]
+        for target in targets for photo in target["photo_references"]
+        if photo["catalog_status"] != "CATALOG_ENTRY_PRESENT"
+    })
     no_part = [target["target_id"] for target in targets if not target["oem_part_candidates"]]
 
     return {
@@ -180,10 +311,14 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
         "clearance_authority": False,
         "vehicle_contact_or_support_authority": False,
         "loaded_lift_or_operation_authority": False,
+        "photo_rights_policy": dict(PHOTO_RIGHTS_POLICY),
         "summary": {
             "unresolved_identity_source_key_count": len(unresolved),
             "unresolved_identity_source_keys": unresolved,
+            "scope_limited_identity_source_key_count": len(scope_limited),
+            "scope_limited_identity_source_keys": scope_limited,
             "targets_without_photo_reference": no_photo,
+            "photo_refs_without_catalog_entry": photo_without_catalog,
             "targets_without_oem_part_candidate": no_part,
             "photo_refs_not_materialized_due_to_sparse_checkout": sorted({
                 photo["repo_path"]
@@ -195,8 +330,10 @@ def build_register(report: dict[str, Any], tracked_paths: set[str]) -> dict[str,
         "interpretation": [
             "Component presence, exact variant and installed positions are not established by this register.",
             "Part-number candidates retain the fitment status and URL recorded in the source report; they are not silently promoted to exact-build identity.",
+            "A located secondary source resolves a missing source key only at the document-reference level; applicability and geometry authority remain unresolved.",
             "Source report geometry is excluded. All 25 targets require physical/OEM evidence before any clearance claim.",
             "A missing photo in a sparse working tree is not evidence that the asset is absent from the repository.",
+            "Photo references are qualitative only (metric_use=false) and are not cleared for public redistribution; see the linked third-party rights audit.",
         ],
         "targets": targets,
     }
