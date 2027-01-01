@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import PurePosixPath
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 
 REVIEW_STATUSES = {
     "NOT_REVIEWED",
@@ -78,6 +80,40 @@ def _truthy_csv(value: Any) -> bool:
 def _explicitly_false_csv(value: Any) -> bool:
     return str(value).strip().lower() in {"false", "0", "no"}
 
+
+def validate_evidence_reference(value: Any) -> bool:
+    """Check locator syntax only; this does not establish source authenticity or authority."""
+    reference = str(value).strip()
+    if not reference or any(character.isspace() or ord(character) < 32 for character in reference):
+        return False
+    try:
+        parsed = urlsplit(reference)
+    except ValueError:
+        return False
+    if parsed.scheme:
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.hostname:
+            return False
+        if parsed.username is not None or parsed.password is not None:
+            return False
+        try:
+            _ = parsed.port
+        except ValueError:
+            return False
+        return True
+    if reference.startswith(("/", "\\")) or "\\" in reference:
+        return False
+    path = parsed.path
+    if not path or path.startswith("//"):
+        return False
+    if any(part in {"", ".", ".."} for part in path.split("/")):
+        return False
+    if parsed.query:
+        return False
+    if parsed.fragment and any(character.isspace() for character in parsed.fragment):
+        return False
+    return PurePosixPath(path).is_absolute() is False
+
+
 def _parse_utc_timestamp(value: str) -> bool:
     if not value:
         return False
@@ -134,6 +170,10 @@ def validate_semantic_review_row(row: dict[str, Any]) -> list[str]:
     for field, allowed in enum_fields.items():
         if row[field] not in allowed:
             blockers.append(f"INVALID_ENUM:{field}:{row[field]}")
+    for field in ("source_evidence_reference", "dimension_evidence_reference"):
+        reference = str(row[field]).strip()
+        if reference and not validate_evidence_reference(reference):
+            blockers.append(f"INVALID_EVIDENCE_REFERENCE_FORMAT:{field}")
     status = row["semantic_review_status"]
     reviewer = str(row["reviewer_id"]).strip()
     reviewed_at = str(row["reviewed_at_utc"]).strip()
@@ -347,6 +387,22 @@ def audit_semantic_review_register(rows: Iterable[dict[str, Any]]) -> dict[str, 
         "dimension_evidence_reference_count": sum(
             bool(str(row.get("dimension_evidence_reference", "")).strip())
             for row in materialized
+        ),
+        "valid_source_evidence_locator_count": sum(
+            validate_evidence_reference(row.get("source_evidence_reference", ""))
+            for row in materialized
+            if str(row.get("source_evidence_reference", "")).strip()
+        ),
+        "valid_dimension_evidence_locator_count": sum(
+            validate_evidence_reference(row.get("dimension_evidence_reference", ""))
+            for row in materialized
+            if str(row.get("dimension_evidence_reference", "")).strip()
+        ),
+        "invalid_evidence_reference_count": sum(
+            bool(str(row.get(field, "")).strip())
+            and not validate_evidence_reference(row.get(field, ""))
+            for row in materialized
+            for field in ("source_evidence_reference", "dimension_evidence_reference")
         ),
         "physical_boundary_confirmed_count": sum(
             row.get("geometry_scope_status") == "PHYSICAL_BOUNDARY_CONFIRMED"

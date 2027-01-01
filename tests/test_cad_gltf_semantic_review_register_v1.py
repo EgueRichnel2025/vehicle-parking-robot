@@ -7,6 +7,7 @@ import pytest
 from simulation.experiments.scenes.cad_gltf_semantic_review_register_v1 import (
     SEMANTIC_REVIEW_DEFAULTS,
     audit_semantic_review_register,
+    validate_evidence_reference,
     validate_semantic_review_row,
 )
 
@@ -63,6 +64,67 @@ def _proxy_study_eligible_row(**overrides):
     values.update(overrides)
     return _row(**values)
 
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "docs/oem/datasheet.pdf#page=4",
+        "catalogue.pdf#page=2",
+        "https://manufacturer.example.com/docs/drawing.pdf#page=8",
+    ],
+)
+def test_evidence_reference_accepts_repository_locators_and_http_urls(reference):
+    assert validate_evidence_reference(reference)
+
+
+@pytest.mark.parametrize(
+    "reference",
+    [
+        "",
+        "/etc/passwd",
+        "../outside/source.pdf",
+        "docs/../../outside.pdf",
+        r"C:\private\source.pdf",
+        "javascript:alert(1)",
+        "file:///tmp/source.pdf",
+        "https://user:password@example.com/source.pdf",
+        "https://example.com:invalid/source.pdf",
+        "docs/source file.pdf",
+        "https://",
+    ],
+)
+def test_evidence_reference_rejects_unsafe_or_malformed_locators(reference):
+    assert not validate_evidence_reference(reference)
+
+
+def test_completed_review_rejects_malformed_source_and_dimension_locators():
+    row = _proxy_study_eligible_row(
+        source_evidence_reference="../outside/oem.pdf",
+        dimension_evidence_reference="javascript:alert(1)",
+    )
+    blockers = validate_semantic_review_row(row)
+    assert "INVALID_EVIDENCE_REFERENCE_FORMAT:source_evidence_reference" in blockers
+    assert "INVALID_EVIDENCE_REFERENCE_FORMAT:dimension_evidence_reference" in blockers
+
+
+def test_audit_counts_syntactically_valid_evidence_locators():
+    rows = [
+        _proxy_study_eligible_row(actor_id="41"),
+        _complete_display_only_row(
+            actor_id="42",
+            source_evidence_reference="https://manufacturer.example.com/manual.pdf",
+        ),
+        _complete_display_only_row(
+            actor_id="43",
+            dimension_evidence_reference="../untrusted/drawing.pdf",
+        ),
+    ]
+    result = audit_semantic_review_register(rows)
+    assert result["valid_source_evidence_locator_count"] == 2
+    assert result["valid_dimension_evidence_locator_count"] == 1
+    assert result["invalid_evidence_reference_count"] == 1
+    assert result["status"] == "SEMANTIC_REVIEW_REGISTER_HAS_BLOCKERS"
 
 def test_new_register_row_is_conservatively_unreviewed():
     assert validate_semantic_review_row(_row()) == []
