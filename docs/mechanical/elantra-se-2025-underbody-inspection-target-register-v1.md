@@ -1,0 +1,63 @@
+# Elantra SE 2025 — registre des cibles d'inspection du soubassement V1
+
+**Date :** 1 janvier 2027
+**Statut :** INSPECTION_PLAN_ONLY_NOT_PHYSICAL_INVENTORY
+**Source :** cad/reports/robot/underbody_component_collision_report_v1_1.json
+**Objectif :** préparer la campagne qui alimentera le modèle de capture physique VEH-001/VEH-002, sans promouvoir les volumes paramétriques existants en observations.
+
+## 1. Résultat
+
+Le registre automatisé liste les 25 cibles nommées par le rapport de soubassement. Il conserve les familles de composants, groupes d'assemblage, références d'identité déclarées par le rapport, candidats de numéros de pièce et références photographiques. Il ajoute pour chaque cible un état NOT_INSPECTED, une autorité géométrique NONE et des questions d'inspection propres à sa famille.
+
+Le registre est une liste de tâches de terrain ; il n'est ni une nomenclature physique, ni une liste confirmée de pièces installées, ni une source de géométrie. Le générateur ne copie pas les champs centerline, radius_mm, shape, les coordonnées, ou toute autre dimension du rapport source. Les mesures restent absentes jusqu'à l'observation d'un exemplaire identifié ou à la réception d'une source OEM contrôlée.
+
+## 2. Fichiers et régénération
+
+- Générateur : cad/vehicle/tools/build_elantra_underbody_inspection_target_register_v1.py
+- Registre : cad/reports/vehicle/elantra_se_2025_underbody_inspection_target_register_v1.json
+- Rapport géométrique source : cad/reports/robot/underbody_component_collision_report_v1_1.json
+- Tests : tests/test_elantra_underbody_inspection_target_register_v1.py
+
+Commande depuis la racine du dépôt :
+
+    python3 cad/vehicle/tools/build_elantra_underbody_inspection_target_register_v1.py
+
+Le générateur lit les métadonnées d'identité et de provenance du rapport source, puis vérifie les chemins de photos avec l'index Git. Il signale séparément un fichier suivi par Git mais non matérialisé dans le sparse-checkout. Il ne modifie pas le rapport source et n'ouvre ni ne modifie les scènes Blender.
+
+## 3. Points d'audit à résoudre avant la campagne
+
+Le registre révèle des lacunes de traçabilité à traiter, sans les masquer :
+
+| Point | Constat | Traitement |
+|---|---|---|
+| Sources d'identité | Trois clés mentionnées par les composants ne possèdent pas de fiche dans source_evidence du rapport : engine_room_under_cover_service_reference, exact_se_parts_catalog, rear_torsion_beam_service_reference. | Retrouver le document et son URL/révision exacte ou maintenir la référence explicitement non résolue. |
+| Photos non référencées | center_exhaust_pipe_rear, rear_muffler, rear_torsion_beam ne comportent pas de référence photo dans le rapport. | Identifier une preuve applicable, ou relever ces pièces en campagne sans prétendre qu'une photo actuelle les documente. |
+| Candidats de pièce absents | front_steering_rack, front_stabilizer_bar, front_engine_sump_guard n'ont aucun candidat de référence OEM enregistré. | Identifier la pièce exacte par build/VIN contrôlé ou conserver l'identité comme inconnue. |
+| Photos dans le sparse-checkout | Trois ressources image distinctes sont suivies dans Git mais ne sont pas matérialisées dans la copie de travail actuelle. | Récupérer les fichiers via le chemin contrôlé avant revue visuelle ; ne pas confondre non-matérialisation locale et absence du dépôt. |
+
+Les candidats OEM conservés par le registre gardent leur état de fitment original (variant_fitment_confirmed, plant_restriction_unresolved, emissions_option_unresolved, etc.). Un statut qui confirme une famille/variante ne prouve pas l'identité exacte du composant installé, sa géométrie ni ses coordonnées.
+
+## 4. Utilisation pendant le relevé
+
+Pour chaque cible :
+
+1. Confirmer sa présence sur le véhicule physique, sa position réelle et son identité ; photographier le marquage ou la preuve OEM correspondante.
+2. Consigner le marché, le build, les options, la date de production et l'état de mesure auxquels l'observation s'applique.
+3. Matérialiser le repère physique selon elantra-se-2025-underbody-metrology-capture-v1.md.
+4. Définir les caractéristiques à relever : points XYZ, dimensions réelles/projetées, enveloppe/scanner, zones masquées, relations avec les éléments adjacents et accès de service.
+5. Décrire méthode, instrument, calibration, répétitions, incertitude, datums et preuves pour chaque caractéristique.
+6. Laisser les zones inaccessibles en unknown_not_accessible ou not_measured, avec raison ; ne pas interpoler les volumes manquants depuis les maillages proxy.
+7. Faire examiner indépendamment le dossier avant tout transfert de géométrie vers une scène maître ou une analyse de dégagement.
+
+Les questions par famille sont des aides de relevé, pas des consignes de démontage. Aucune pièce ne doit être desserrée/déposée, et aucune mesure ne justifie de placer une personne sous un véhicule insuffisamment sécurisé.
+
+## 5. Limites et portes
+
+Le rapport source affirme lui-même que les empreintes et sections des composants sont provisoires et que les schémas de service établissent une topologie, pas les dimensions numériques utilisées. Le registre ne réduit donc aucune incertitude de géométrie.
+
+- VEH-02 reste PARTIAL : scène et familles de composants existent, mais la géométrie as-built n'est pas acquise.
+- VEH-001 et VEH-002 restent MISSING : aucune géométrie contrôlée ou mesure installée n'est acceptée.
+- VEH-04 reste BLOCKED : aucun corridor continu d'insertion avec incertitudes et tolérances n'est prouvé.
+- ROB-02 et MOB-01 restent BLOCKED.
+
+Aucun chiffre de géométrie, matière, charge, capacité d'appui ou dégagement physique n'est ajouté. Aucun contact robot-véhicule, levage chargé, fabrication ou exploitation n'est autorisé par ce registre.

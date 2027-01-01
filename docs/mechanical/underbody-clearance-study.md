@@ -558,3 +558,11 @@ Le protocole de capture docs/mechanical/elantra-se-2025-underbody-metrology-capt
 Le modèle est volontairement vide (TEMPLATE_EMPTY, 0 composants, 0 caractéristiques). Le validateur refuse les identités provisoires, états essentiels inconnus, points de contrôle indépendants réutilisant des points d'ajustement, données sans trois répétitions et métadonnées, cotes OEM sans applicabilité documentée, ainsi que les statuts photo/proxy/non mesuré lorsqu'ils seraient présentés comme une capture complète. Une capture complète reste en attente de revue indépendante et ne donne aucune autorité de dégagement, contact, support, levage, mouvement ou mise à jour du modèle maître.
 
 Aucune observation, coordonnée, hauteur locale, épaisseur, géométrie OEM ou enveloppe de composant n'a été ajoutée par ce travail. Les 25 enveloppes de soubassement restent des proxies qualitatifs ; VEH-001 et VEH-002 demeurent MISSING, et VEH-04, ROB-02 et MOB-01 demeurent BLOCKED.
+
+## 23. Complément — registre des 25 cibles d'inspection du soubassement (1 janvier 2027)
+
+Le générateur cad/vehicle/tools/build_elantra_underbody_inspection_target_register_v1.py produit cad/reports/vehicle/elantra_se_2025_underbody_inspection_target_register_v1.json à partir des métadonnées du rapport de collision qualitatif. Il conserve 25 noms de composants et leurs pistes de provenance, mais exclut tous les champs de géométrie source (centerline, rayons, formes et coordonnées). Chaque entrée reste NOT_INSPECTED, sans autorité géométrique ni valeur mesurée.
+
+L'audit du registre révèle trois clés de preuve d'identité non résolues dans le bloc de sources du rapport, trois cibles sans photo référencée (center_exhaust_pipe_rear, rear_muffler, rear_torsion_beam) et trois cibles sans candidat de pièce OEM (front_steering_rack, front_stabilizer_bar, front_engine_sump_guard). Trois fichiers photo distincts sont suivis dans Git mais non matérialisés dans le sparse-checkout de cette copie. Les états de fitment fournis par le rapport sont conservés tels quels, sans promotion en preuve de géométrie.
+
+Aucune mesure et aucun composant installé ne sont confirmés par cet index. VEH-02 reste PARTIAL, VEH-001/VEH-002 restent MISSING et VEH-04/ROB-02/MOB-01 restent BLOCKED. Voir docs/mechanical/elantra-se-2025-underbody-inspection-target-register-v1.md pour la procédure d'utilisation et les limites.
