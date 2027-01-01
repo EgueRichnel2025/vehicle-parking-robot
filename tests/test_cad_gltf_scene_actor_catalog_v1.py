@@ -164,8 +164,12 @@ def test_glb_actor_names_resolve_back_to_original_unsanitized_source_nodes():
     door_nodes = [item for item in actors if "Door_Handle" in item.parent_node_name]
     assert len(door_nodes) == 4
     assert any(item.source_node_transform and item.source_mesh_index is not None for item in door_nodes)
-    assert any(item.parent_node_name.endswith("_036") for item in door_nodes)
-    assert any(item.source_node_path.endswith("_-0.36") for item in door_nodes)
+    source_paths = {item.source_node_path for item in door_nodes}
+    assert len(source_paths) == 4
+    assert any(path.endswith("_-0.36") for path in source_paths)
+    assert any(path.endswith("_0.53") for path in source_paths)
+    assert any("Left_Door_Handle" in path for path in source_paths)
+    assert any("Right_Door_Handle" in path for path in source_paths)
     assert all(item.source_primitive_count == 1 for item in source_nodes.values())
     assert all(item.source_materials[0]["material_index"] is not None for item in actors)
 
