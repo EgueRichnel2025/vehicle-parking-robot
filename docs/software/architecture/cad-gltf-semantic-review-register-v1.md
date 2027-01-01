@@ -22,7 +22,7 @@ Le registre reprend exactement les 2 270 identités de cad_gltf_semantic_review_
 | semantic_role | UNCLASSIFIED, OEM_COMPONENT, DERIVED_DESIGN_GEOMETRY, VEHICLE_ENVELOPE, DISPLAY_ONLY, REFERENCE_ONLY, UNKNOWN | Rôle établi par le relecteur, jamais inféré automatiquement. |
 | source_authority_status | UNVERIFIED, PRIMARY_SOURCE_VERIFIED, SECONDARY_SOURCE_VERIFIED, CONFLICTED, NOT_APPLICABLE | Niveau d'autorité documentaire de la source. |
 | geometry_scope_status | UNASSESSED, PHYSICAL_BOUNDARY_CONFIRMED, DISPLAY_GEOMETRY_ONLY, UNKNOWN | Ce que la géométrie représente effectivement. |
-| interaction_relevance | UNASSESSED, RELEVANT, NOT_RELEVANT, UNKNOWN | Pertinence démontrée pour l'interaction étudiée. |
+| interaction_relevance | UNASSESSED, RELEVANT, NOT_RELEVANT, UNKNOWN | Pertinence pour l'interaction physique / le contact étudié. |
 | dimension_evidence_status | UNVERIFIED, VERIFIED_PRIMARY, VERIFIED_SECONDARY, PARTIAL, NOT_REQUIRED | Qualité des preuves dimensionnelles. |
 | proxy_study_disposition | NOT_ASSESSED, ELIGIBLE_FOR_SEPARATE_PROXY_STUDY, NO_PROXY_STUDY, HOLD | Décision sur la possibilité d'ouvrir une étude distincte de proxy. |
 
@@ -33,9 +33,13 @@ reviewer_id identifie la personne ou l'équipe responsable ; reviewed_at_utc doi
 - NOT_REVIEWED est l'état initial ; les champs restent conservateurs et les références de preuve restent vides.
 - IN_PROGRESS exige un relecteur, mais aucune date de clôture.
 - REVIEWED_BLOCKED exige un relecteur, une date UTC et une explication.
-- REVIEWED_COMPLETE exige une identité identifiée, un rôle classé, une autorité de source résolue, un statut de périmètre géométrique, une décision de pertinence, un statut de preuves dimensionnelles et une décision sur l'étude de proxy. Une source déclarée NOT_APPLICABLE doit être justifiée dans les notes.
-- Une autorité primaire ou secondaire déclarée vérifiée exige une référence documentaire et une révision précises.
-- ELIGIBLE_FOR_SEPARATE_PROXY_STUDY exige au minimum une revue complète, une source primaire et sa révision, une frontière physique confirmée, une interaction pertinente, ainsi qu'une preuve dimensionnelle primaire référencée.
+- NOT_REVIEWED doit conserver exactement les valeurs initiales des champs de revue : un rôle ou une référence renseignés sans changer l'état est rejeté.
+- REVIEWED_COMPLETE exige une identité identifiée, un rôle classé, une autorité de source résolue, un statut de périmètre géométrique, une décision de pertinence, un statut de preuves dimensionnelles et une décision sur l'étude de proxy.
+- Une autorité primaire ou secondaire déclarée vérifiée exige une référence documentaire et une révision précises. Le rôle OEM_COMPONENT exige une autorité primaire ; DERIVED_DESIGN_GEOMETRY et VEHICLE_ENVELOPE exigent une autorité primaire ou secondaire vérifiée.
+- NOT_APPLICABLE n'est accepté que pour DISPLAY_ONLY ou REFERENCE_ONLY, avec une justification dans les notes.
+- PHYSICAL_BOUNDARY_CONFIRMED exige une identité identifiée, un rôle compatible avec une frontière physique, une autorité primaire, une révision, ainsi qu'une preuve dimensionnelle primaire référencée.
+- DISPLAY_GEOMETRY_ONLY ne peut pas être déclaré pertinent pour l'interaction physique.
+- ELIGIBLE_FOR_SEPARATE_PROXY_STUDY exige un rôle OEM_COMPONENT, DERIVED_DESIGN_GEOMETRY ou VEHICLE_ENVELOPE, une revue complète, une source primaire et sa révision, une frontière physique confirmée, une interaction pertinente, ainsi qu'une preuve dimensionnelle primaire référencée.
 - Toute ligne conserve collision_qualified=False et mujoco_collision_enabled=False. Le statut ELIGIBLE_FOR_SEPARATE_PROXY_STUDY **n'est pas** une qualification de collision, une autorisation de contact MuJoCo ou un feu vert mécanique. Il signifie uniquement qu'une étude ultérieure et indépendante de proxy peut être ouverte.
 
 Aucun champ de ce registre ne permet d'établir une masse, un matériau, une tolérance, un effort, une dimension non documentée, un ajustement au véhicule, une pièce installée ou une performance physique.
@@ -52,7 +56,7 @@ Après édition manuelle du CSV, valider sans le modifier :
 
     python simulation/experiments/scenes/audit_cad_gltf_semantic_review_register_v1.py --validate-register simulation/results/cad_gltf_semantic_review_register_v1/cad_gltf_semantic_review_register_v1.csv --audit-output simulation/results/cad_gltf_semantic_review_register_v1/cad_gltf_semantic_review_register_audit_v1.json
 
-Le validateur contrôle les colonnes, les valeurs autorisées, les identités dupliquées, les horodatages, les références nécessaires, les transitions de statut et les invariants de collision. Il ne corrige pas automatiquement les données et ne modifie pas le registre.
+Le validateur contrôle les colonnes, les valeurs autorisées, les identités dupliquées, les horodatages, les références nécessaires, la cohérence entre rôle et autorité de source, les prérequis de frontière physique et les invariants de collision. Le JSON d'audit expose les répartitions par état, identité, rôle, autorité, périmètre et qualité dimensionnelle, le nombre de revues complètes valides (celles sans blocker) et leur taux d'achèvement, le nombre de sources, les références documentaires disponibles, les frontières physiques déclarées et les motifs de blocage. Il ne corrige pas automatiquement les données et ne modifie pas le registre.
 
 ## Livrables versionnés et état initial
 
@@ -62,6 +66,6 @@ Dans simulation/results/cad_gltf_semantic_review_register_v1/ :
 - cad_gltf_semantic_review_register_v1.json — résumé et SHA-256 de la file d'entrée ;
 - cad_gltf_semantic_review_register_audit_v1.json — résultat de l'audit du registre généré.
 
-Résultat initial : 2 270/2 270 lignes NOT_REVIEWED, 2 270 identités uniques, aucune annotation sémantique préremplie, zéro collision qualifiée, zéro collision MuJoCo activée et zéro blocage de validation. Le fichier de revue reste à compléter par une personne disposant des sources justificatives.
+Résultat initial : 2 270/2 270 lignes NOT_REVIEWED, 2 270 identités uniques, aucune annotation sémantique préremplie, taux d'achèvement 0 %, zéro collision qualifiée, zéro collision MuJoCo activée et zéro blocage de validation. Le fichier de revue reste à compléter par une personne disposant des sources justificatives.
 
 P0-04 reste **PARTIAL**. Le registre améliore la traçabilité et prépare une revue humaine ; il ne valide pas les autorités documentaires, les géométries physiques, les proxies, les contacts, les efforts, ni l'intégration dynamique.
