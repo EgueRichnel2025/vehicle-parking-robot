@@ -198,6 +198,17 @@ def test_related_under_cover_reference_is_not_promoted_to_sump_guard_identity():
     assert "2.0L - NU PE / DOHC - MPI / CVT 2WD" in protector["fitment_statement"]
     assert protector["part_detail_url"].startswith("https://")
     assert "2021-2026 Hyundai Elantra" in protector["part_detail_fitment"]
+    diagram = protector["exploded_diagram_reference"]
+    assert diagram["source_type"] == "SECONDARY_DEALER_CATALOG_EXPLODED_DIAGRAM"
+    assert diagram["callout_code"] == "21097"
+    assert diagram["corresponding_part_number"] == "21591-2J000"
+    assert diagram["diagram_image_url"].startswith("https://")
+    assert "21510 engine oil-pan assembly" in diagram["depicted_context"]
+    assert diagram["visual_review_status"] == "REVIEWED_AS_EXPLODED_DIAGRAM_ONLY"
+    assert diagram["repository_copy_created"] is False
+    assert diagram["public_redistribution"] == "NOT_CLEARED"
+    assert diagram["metric_use"] is False
+    assert diagram["geometry_authority"] == "NONE"
     assert protector["contrast_part_reference"]["part_number"] == "21591-2M800"
     assert "does not identify the protected component" in protector["candidate_target_relation"]
     assert protector["exact_build_fitment_confirmed"] is False
