@@ -105,11 +105,16 @@ def validate_component(component: object, prefix: str, frame_id: str, issues: li
         if not nonempty(component.get(field)):
             issues.append(f"{prefix}.{field}: required")
     if component.get("reference_frame_id") != frame_id:
-        issues.append(f"{prefix}.reference_frame_id: must match entity reference frame")
+        issues.append(
+            f"{prefix}.reference_frame_id: must match entity reference frame"
+        )
     if not positive(component.get("mass_kg")):
         issues.append(f"{prefix}.mass_kg: positive finite mass required")
     if not nonnegative(component.get("expanded_mass_uncertainty_kg")):
-        issues.append(f"{prefix}.expanded_mass_uncertainty_kg: nonnegative finite uncertainty required")
+        issues.append(
+            f"{prefix}.expanded_mass_uncertainty_kg: "
+            "nonnegative finite uncertainty required"
+        )
     for axis in COORDINATES:
         if not finite(component.get(f"cg_{axis}")):
             issues.append(f"{prefix}.cg_{axis}: finite coordinate required")
@@ -176,10 +181,15 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
         if not finite(cg.get(axis)):
             issues.append(f"{prefix}.center_of_gravity.{axis}: finite coordinate required")
     if cg.get("frame_id") != frame_id or not nonempty(frame_id):
-        issues.append(f"{prefix}.center_of_gravity.frame_id: must match declared reference frame")
+        issues.append(
+            f"{prefix}.center_of_gravity.frame_id: must match declared reference frame"
+        )
     for field in UNCERTAINTY_FIELDS:
         if not nonnegative(cg.get(field)):
-            issues.append(f"{prefix}.center_of_gravity.{field}: nonnegative finite uncertainty required")
+            issues.append(
+                f"{prefix}.center_of_gravity.{field}: "
+                "nonnegative finite uncertainty required"
+            )
     if not nonempty(cg.get("uncertainty_basis_ref")):
         issues.append(f"{prefix}.center_of_gravity.uncertainty_basis_ref: required")
     refs = cg.get("source_evidence_refs")
@@ -215,7 +225,11 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
         for field in ("method_procedure_ref", "instrumentation_and_calibration_refs"):
             value = source.get(field)
             if field.endswith("refs"):
-                valid = isinstance(value, list) and bool(value) and all(nonempty(ref) for ref in value)
+                valid = (
+                    isinstance(value, list)
+                    and bool(value)
+                    and all(nonempty(ref) for ref in value)
+                )
             else:
                 valid = nonempty(value)
             if not valid:
@@ -224,7 +238,11 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
         for field in ("model_revision_ref", "input_evidence_refs"):
             value = source.get(field)
             if field.endswith("refs"):
-                valid = isinstance(value, list) and bool(value) and all(nonempty(ref) for ref in value)
+                valid = (
+                    isinstance(value, list)
+                    and bool(value)
+                    and all(nonempty(ref) for ref in value)
+                )
             else:
                 valid = nonempty(value)
             if not valid:
@@ -255,7 +273,10 @@ def validate_record(record: object, index: int, issues: list[str]) -> tuple[str 
         issues.append(f"{prefix}.mass_distribution.components: array required")
     if distribution_method == "component_mass_ledger":
         if not components:
-            issues.append(f"{prefix}.mass_distribution.components: nonempty component ledger required")
+            issues.append(
+                f"{prefix}.mass_distribution.components: "
+                "nonempty component ledger required"
+            )
         component_ids: set[str] = set()
         for component_index, component in enumerate(components):
             component_prefix = f"{prefix}.mass_distribution.components[{component_index}]"
@@ -320,6 +341,7 @@ def validate(data: object) -> dict:
             isinstance(entity_type, str) and entity_type in ALLOWED_ENTITY_TYPES
             for entity_type in required_types
         )
+        or len(set(required_types)) != len(required_types)
         or not REQUIRED_ENTITY_TYPES.issubset(set(required_types))
     ):
         issues.append("required_entity_types: must include vehicle and robot_system")
@@ -375,6 +397,12 @@ def validate(data: object) -> dict:
         and seen_entity_types.issuperset(set(required_types))
         and not issues
         and all(
+            isinstance(record, dict)
+            and isinstance(record.get("review"), dict)
+            and record["review"].get("state") in ("pending", "accepted")
+            for record in records
+        )
+        and any(
             isinstance(record, dict)
             and isinstance(record.get("review"), dict)
             and record["review"].get("state") == "pending"
